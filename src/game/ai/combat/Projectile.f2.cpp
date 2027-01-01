@@ -48,6 +48,7 @@
 #include "types/MagicCaster.h"
 #include "types/BSTempEffectParticle.h"
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fcc3b0  game/ai/combat/Projectile.cpp:1867
 namespace ns_Projectile_Update {
@@ -426,16 +427,16 @@ extern "C" float TESObjectREFR_SetAngleOnReferenceX(void* aSelf, float aValue);
 
 // Clamps the value to the symmetric limit.
 // src: reasoned name
-float Projectile_SetLooking(void* self, float afAngle)
+void Projectile_SetLooking(void* self, float afAngle)
 {
     float fmaxLookingDown = 89.0f * DEG_1_Projectile;
     if (afAngle < -fmaxLookingDown)
-        return TESObjectREFR_SetAngleOnReferenceX(self, -fmaxLookingDown);
+        { TESObjectREFR_SetAngleOnReferenceX(self, -fmaxLookingDown); return; }
 
     if (afAngle > fmaxLookingDown)
-        return TESObjectREFR_SetAngleOnReferenceX(self, fmaxLookingDown);
+        { TESObjectREFR_SetAngleOnReferenceX(self, fmaxLookingDown); return; }
 
-    return TESObjectREFR_SetAngleOnReferenceX(self, afAngle);
+    TESObjectREFR_SetAngleOnReferenceX(self, afAngle);
 }
 
 // @f4 0x140fd0ac0  game/ai/combat/Projectile.cpp:4853
@@ -1085,17 +1086,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long uiRefCount;
-  void IncRefCount() throw() { _InterlockedIncrement(&uiRefCount); }
-  void DecRefCount() throw() {
-    if (!(_InterlockedDecrement(&uiRefCount) & 0x3ff))
-      DeleteThis();
-  }
-};
 template <class T> class NiPointer {
 public:
   T *pObject;
@@ -1145,7 +1135,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned int>(spSmartPointerOut.pObject->uiRefCount) >>
+        (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >>
          11) != iIndex) {
       spSmartPointerOut = 0;
     }

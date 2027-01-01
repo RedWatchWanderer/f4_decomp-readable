@@ -1,4 +1,11 @@
 // Functions of bsresource/BSResourceCacheDrive in the original source (src: PDB 1.10.155).
+#define BSSPINLOCK_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTEVENTSOURCE_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
@@ -18,6 +25,8 @@
 #include "enums/BSResource.h"
 #include "types/BSResource_ICacheDriveOp.h"
 #include "types/BSResource_LooseFileLocation.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 // @f4 0x141b88680  bsresource/BSResourceCacheDrive.cpp:37
 namespace ns_BSResource_ICacheDriveOp_dtor {
@@ -410,6 +419,9 @@ void* BSResource_CacheDrive_Op_ctor(Op* apArg1, void* arPath, Location* arSource
 
 // @f4 0x141b88b90  bsresource/BSResourceCacheDrive.cpp:1182
 namespace ns_BSResource_CacheDrive_Task_ctor {
+// plain data here: this function runs the constructors or destructors itself
+struct BSTArrayBase { uint32_t size; };
+class BSTArrayHeapAllocator { public: void* data; uint32_t capacity; };
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 void BSTArrayBase_ctor(BSTArrayBase*);
 
@@ -1164,7 +1176,7 @@ public:
     virtual ~Op();
     virtual void v08();
     virtual void Begin(LocalCacheDrive* apDrive);                           // +0x10
-    virtual void Progress(LocalCacheDrive* apDrive, uint64_t auiBytes);     // +0x18
+    virtual void OnPacketWrite(LocalCacheDrive* apDrive, uint64_t auiBytes);     // +0x18
     virtual void Finish(LocalCacheDrive* apDrive);                          // +0x20
 
     uint64_t pad08;
@@ -1244,7 +1256,7 @@ int Task::CopyStreamASync(CacheContext& arCtx, const BSTSmartPointer_BSResource_
                 uibytesWritten += uireadSize[1 - current];
                 if (!bInitialCachingCompleted)
                     ReportProgress(uiwritten);
-                arspOp->Progress(arCtx.rCacheDrive, uiwritten);
+                arspOp->OnPacketWrite(arCtx.rCacheDrive, uiwritten);
             }
             if (result == 0) {
                 if (remaining) {
@@ -1275,7 +1287,7 @@ int Task::CopyStreamASync(CacheContext& arCtx, const BSTSmartPointer_BSResource_
         if (!bCancel) {
             arspDest->DoWait(uiwritten, true);
             if (uiwritten)
-                arspOp->Progress(arCtx.rCacheDrive, uiwritten);
+                arspOp->OnPacketWrite(arCtx.rCacheDrive, uiwritten);
             const uint64_t uiextra = uiwritten - uireadSize[1 - current];
             if (uiextra)
                 result = arspDest->DoTruncate(uiextra);
@@ -1525,7 +1537,7 @@ struct LooseFileLocation {
 // Virtual table of an element; the process slot is at +0x38.  src: reasoned name
 struct ElementVtbl {
     void* pad000[7];
-    int (*process)(LooseFileLocation* self, void* arg2, void* arg3, void* arg4);   // +0x38
+    int (*DoGetInfo)(LooseFileLocation* self, void* arg2, void* arg3, void* arg4);   // +0x38
 };
 
 // Queue of elements processed in order.  src: reasoned name
@@ -1547,7 +1559,7 @@ int BSResource_CacheDrive_DoGetInfo_LocationTraverser(CacheDrive* self, void* ap
             --uicount;
             if (keepGoing == 0)
                 break;
-            keepGoing = ((ElementVtbl*)ppart->vtable)->process(ppart, apPath, arResult, apTraverser);
+            keepGoing = ((ElementVtbl*)ppart->vtable)->DoGetInfo(ppart, apPath, arResult, apTraverser);
             ppart = (LooseFileLocation*)((char*)ppart + 0x20);
         } while (uicount != 0);
     }
@@ -1572,7 +1584,7 @@ struct CacheRecordVTable {
     void* fn20;
     void* fn28;
     void* fn30;
-    int (*accepts)(CacheRecord* self, void* query, void* context, uint32_t zero);
+    int (*DoGetInfo)(CacheRecord* self, void* query, void* context, uint32_t zero);
 };
 
 struct CacheRecord {
@@ -1602,7 +1614,7 @@ int BSResource_CacheDrive_DoGetInfo_Location(CacheDrive* drive, void* apPath, vo
             --uicount;
             if (!allAccepted)
                 break;
-            allAccepted = ppart->vtable->accepts(ppart, apPath, arResult, 0);
+            allAccepted = ppart->vtable->DoGetInfo(ppart, apPath, arResult, 0);
             if (!allAccepted)
                 *arpLocation = ppart;
             ++ppart;
@@ -2701,26 +2713,8 @@ void BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor(const char* ap
 }   // namespace ns_BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor
 
 // @f4 0x141b8b030  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_ctor {
-// The allocator and the count are built by their own constructors, which the
-// shared headers do not declare yet: they are called by placeholder.
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-void BSTArrayBase_ctor(BSTArrayBase* self);
-
-// A record's dynamic array: the heap allocator first, its count at 0x10.
-struct RecordArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase count;
-};
-
-// Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_ctor(RecordArray* self)
-{
-    BSTArrayHeapAllocator_ctor(&self->allocator);
-    BSTArrayBase_ctor(&self->count);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_ctor
+namespace BSResource { class CacheEvent; }
+template BSTArray<BSTEventSink<BSResource::CacheEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x141b8b050  bscore/BSTArray.inl:43
 extern "C" {
@@ -2737,47 +2731,8 @@ void* BSTArray_ctor_CacheDrive(void* array)
 }
 
 // @f4 0x141b8b0d0  bscore/bstevent.h:126
-namespace ns_BSTEventSource_BSResource_CacheEvent_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_BSResource_CacheEvent {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_BSResource_CacheEvent();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_BSResource_CacheEvent::BSTEventSource_BSResource_CacheEvent() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_BSResource_CacheEvent_ctor
+namespace BSResource { class CacheEvent; }
+template BSTEventSource<BSResource::CacheEvent>::BSTEventSource();
 
 // @f4 0x141b8b280  bsresource/BSResourceCacheDrive.cpp:429
 namespace ns_BSResource_CacheDrive_CacheContext_ctor {
@@ -3016,29 +2971,8 @@ uint64_t BSResource_CacheDrive_ValidateContext_ctor(uint64_t self, uint64_t arCa
 }
 
 // @f4 0x141b8b660  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkBSResource_CacheEvent;  // BSTEventSink<BSResource::CacheEvent>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<BSResource::CacheEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_CacheEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBSResource_CacheEventPtrArray::BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_dtor
+namespace BSResource { class CacheEvent; }
+template BSTArray<BSTEventSink<BSResource::CacheEvent>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x141b8b6a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_CacheDrive {
@@ -3080,41 +3014,8 @@ void BSTArray_dtor_CacheDrive(BSTArray* self) {
 }   // namespace ns_BSTArray_dtor_CacheDrive
 
 // @f4 0x141b8b760
-namespace ns_BSTEventSource_BSResource_CacheEvent_dtor {
-void BSTArrayBase_dtor(BSTArrayBase* base) throw();
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator) throw();
-
-// A BSTArray<T, BSTArrayHeapAllocator> as its destructor sees it.  src: reasoned name (BSTArray layout from BSTArray.h)
-struct HeapArray {
-    ~HeapArray() throw()
-    {
-        if (allocator.data) {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-        BSTArrayHeapAllocator_dtor(&allocator);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A static object holding three heap arrays; its exit-time destructor calls this.  src: reasoned name
-struct HeapArrayTriple {
-    ~HeapArrayTriple();
-
-    void* owner;
-    HeapArray first;
-    HeapArray second;
-    HeapArray third;
-};
-
-// src: reasoned name (destroys the three arrays in reverse order)
-HeapArrayTriple::~HeapArrayTriple()
-{
-}
-}   // namespace ns_BSTEventSource_BSResource_CacheEvent_dtor
+namespace BSResource { class CacheEvent; }
+template BSTEventSource<BSResource::CacheEvent>::~BSTEventSource();
 
 // @f4 0x141b8b8e0  bsresource/BSResourceCacheDrive.cpp:446
 namespace ns_BSResource_CacheDrive_CacheContext_dtor {
@@ -3577,25 +3478,8 @@ extern "C" void BSResource_CacheDrive_Impl_Begin(Impl* self)
 }   // namespace ns_BSResource_CacheDrive_Impl_Begin
 
 // @f4 0x141b8c040  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkBSResource_CacheEvent;  // BSTEventSink<BSResource::CacheEvent>
-
-// BSTArray<BSTEventSink<BSResource::CacheEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_CacheEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSResource_CacheEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_Clear
+namespace BSResource { class CacheEvent; }
+template void BSTArray<BSTEventSink<BSResource::CacheEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141b8c070  bscore/BSTArray.inl:1188
 struct RefCountedObject {
@@ -3798,146 +3682,8 @@ void BSTSmartPointerBSResource_CacheDrive_OpBSTSmartPointerIntrusiveRefCountArra
 }   // namespace ns_BSTArray_MoveItems_CacheDrive
 
 // @f4 0x141b8c2f0  bscore/bstevent.h:207
-namespace ns_BSTEventSource_BSResource_CacheEvent_Notify {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-template <class T>
-inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        T* first = nullptr;
-        if (size) {
-            first = static_cast<T*>(data);
-        }
-        return BSTArrayIterator<T>(first);
-    }
-    BSTArrayIterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(data) + size;
-        }
-        return BSTArrayIterator<T>(last);
-    }
-
-    uint32_t GetItemIndex(const T& item) const
-    {
-        uint32_t index = (uint32_t)-1;
-        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
-            if (static_cast<T*>(data)[i] == item) {
-                index = i;
-            }
-        }
-        return index;
-    }
-
-    void Add(const T& item)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != (uint32_t)-1) {
-            T* slot = static_cast<T*>(data) + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    void Clear()
-    {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    void RemoveFast(uint32_t index)
-    {
-        uint32_t moved = 1;
-        uint32_t count = size - index - 1;
-        if (count < moved) {
-            moved = count;
-        }
-        MoveItems(data, index, size - moved, moved, sizeof(T));
-        --size;
-    }
-};
-
-class UnknownEvent;
-class BSTEventSource_BSResource_CacheEvent;
-
-// A receiver of events.  src: RTTI (BSTEventSink)
-class UnknownSink {
-public:
-    virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSResource_CacheEvent* source) = 0;
-};
-
-// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
-// src: RTTI (BSTEventSource)
-class BSTEventSource_BSResource_CacheEvent {
-public:
-    BSSpinLock mLock;
-    BSTArray<UnknownSink*> pSinksA;
-    BSTArray<UnknownSink*> pPendingRegistersA;
-    BSTArray<UnknownSink*> pPendingUnregistersA;
-    int8_t cNotifying;
-
-    void BSTEventSource_BSResource_CacheEvent_Notify(const UnknownEvent* event);
-};
-
-// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
-// unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BSResource_CacheEvent::BSTEventSource_BSResource_CacheEvent_Notify(const UnknownEvent* arEvent)
-{
-    BSSpinLock_Lock(&mLock, nullptr);
-    if (!cNotifying && pPendingRegistersA.size) {
-        for (auto& sink : pPendingRegistersA) {
-            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
-                pSinksA.Add(sink);
-            }
-        }
-        pPendingRegistersA.Clear();
-    }
-    ++cNotifying;
-    for (auto& sink : pSinksA) {
-        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(arEvent, this)) {
-                break;
-            }
-        }
-    }
-    if (!--cNotifying && pPendingUnregistersA.size) {
-        for (auto& sink : pPendingUnregistersA) {
-            uint32_t index = pSinksA.GetItemIndex(sink);
-            if (index != (uint32_t)-1) {
-                pSinksA.RemoveFast(index);
-            }
-        }
-        pPendingUnregistersA.Clear();
-    }
-    mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_BSResource_CacheEvent_Notify
+namespace BSResource { class CacheEvent; }
+template void BSTEventSource<BSResource::CacheEvent>::Notify(const BSResource::CacheEvent&);
 
 // @f4 0x141b8c650  bsresource/BSResourceCacheDrive.cpp:558
 namespace ns_BSResource_CacheDrive_Impl_Pause {
@@ -4585,6 +4331,8 @@ void InitializeCacheBufferFixedString()
 
 // @f4 0x142aee5e0  bsresource/BSResourceCacheDrive.cpp:31
 namespace ns_init_BSResource_CacheEventSource {
+// plain data here: this function runs the constructors or destructors itself
+struct BSSpinLock { uint32_t owningThread; volatile uint32_t lockCount; };
 class BSTArrayHeapAllocator_ctor_ : public BSTArrayHeapAllocator
 {
 public:

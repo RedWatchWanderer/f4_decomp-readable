@@ -4015,17 +4015,17 @@ template Rect<float>& Rect<float>::Contract(float l, float t, float r, float b);
 // @f4 0x142284a50  Scaleform/kernel/sf_allocator.h:377
 void* memmove_2(void* dest, const void* src, size_t count);
 
-void* Scaleform_ConstructorMov_CopyArrayBackward_Render(void* dest, const void* src, size_t count)
+void Scaleform_ConstructorMov_CopyArrayBackward_Render(void* dest, const void* src, size_t count)
 {
-    return memmove_2(dest, src, count * 0x38);
+    memmove_2(dest, src, count * 0x38);
 }
 
 // @f4 0x142284a60  Scaleform/kernel/sf_allocator.h:372
 void* memmove_2(void* dest, const void* src, size_t count);
 
-void* Scaleform_ConstructorMov_CopyArrayForward_Render(void* dest, const void* src, size_t count)
+void Scaleform_ConstructorMov_CopyArrayForward_Render(void* dest, const void* src, size_t count)
 {
-    return memmove_2(dest, src, count * 0x38);
+    memmove_2(dest, src, count * 0x38);
 }
 
 // @f4 0x142284a70  Scaleform/render/text/text_fontmanager.h:154
@@ -9546,13 +9546,13 @@ struct DocView
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void OnDocumentParagraphRemoving();
 };
 
 
 void Scaleform_Render_Text_DocView_DocumentText_OnParagraphRemoving(DocumentText* apArg1)
 {
-    apArg1->pDocument->vf2();
+    apArg1->pDocument->OnDocumentParagraphRemoving();
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_DocumentText_OnParagraphRemoving
 
@@ -11912,7 +11912,7 @@ struct MemoryHeap
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual Object3* vf14(void*, int, void*);
+    virtual Object3* AllocAutoHeap(void*, int, void*);
 };
 
 struct Object3
@@ -11949,7 +11949,7 @@ void DocView::SetSelection(void* startPos, void* endPos, bool highlightSelection
         if (pHighlight == 0)
         {
             tmp = 0x4a;
-            Object3* result = Scaleform_Memory_pGlobalHeap->vf14(this, 0 + 0x48, &tmp);
+            Object3* result = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, 0 + 0x48, &tmp);
             Object3* value4;
             if (result != 0)
             {
@@ -11976,7 +11976,7 @@ void DocView::SetSelection(void* startPos, void* endPos, bool highlightSelection
             if (pHighlight == 0)
             {
                 tmp = 0x4a;
-                Object3* result3 = Scaleform_Memory_pGlobalHeap->vf14(this, 0x48, &tmp);
+                Object3* result3 = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, 0x48, &tmp);
                 Object3* value10;
                 if (result3 != 0)
                 {

@@ -180,7 +180,7 @@ public:
 // src: PC_PDB_2019 BGSKeywordForm
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
 public:
-    virtual BGSKeyword* Unknown38() const;
+    virtual BGSKeyword* GetDefaultKeyword() const;
 
     void CollectAllKeywords(BSScrapArray<const BGSKeyword*>& arOutKeywordA, const TBO_InstanceData* apData) const;
 
@@ -198,7 +198,7 @@ public:
 void BGSKeywordForm::CollectAllKeywords(BSScrapArray<const BGSKeyword*>& arOutKeywordA, const TBO_InstanceData* apData) const
 {
     const BGSKeywordForm* pdata = apData ? GetDataKeywordForm(apData) : this;
-    const BGSKeyword* pDefault = pdata->Unknown38();
+    const BGSKeyword* pDefault = pdata->GetDefaultKeyword();
     if (pDefault) {
         arOutKeywordA.Add(pDefault);
     }
@@ -879,8 +879,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSKe
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSKeywordForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSKeywordForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSKeywordForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSKeywordForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSKeywordForm);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSKeywordForm
 
@@ -889,8 +889,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSKey
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSKeywordForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSKeywordForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSKeywordForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSKeywordForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSKeywordForm);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSKeywordForm
 
@@ -899,8 +899,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSKeywordForm
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSKeywordForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSKeywordForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSKeywordForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSKeywordForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSKeywordForm);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSKeywordForm
 

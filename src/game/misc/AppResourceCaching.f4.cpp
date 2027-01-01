@@ -1,4 +1,5 @@
 // Functions of game/misc/AppResourceCaching in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <string.h>
@@ -13,6 +14,7 @@
 #include "BSTArray_inst.h"
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
+#include "BSFixedString.h"
 
 // @f4 0x140d0d310  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_AppResourceCaching_Internal_HPol_NoOpPreviousValueFunctor {
@@ -175,14 +177,6 @@ __forceinline MemoryManager& GetMemoryManager() {
     return *(MemoryManager*)&MemoryManager_Instance_cbuffer;
 }
 
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    void* pData;
-};
-
 struct BSTSmartPointerIntrusiveRefCount {};
 
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -304,16 +298,6 @@ struct TESDataHandlerPostBuildFileListEvent;
 namespace BSStringPool {
     class Entry;
 }
-
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
-
-
 
 struct BSTSmartPointerIntrusiveRefCount {
     static void Acquire(BSIntrusiveRefCounted* apObj) {

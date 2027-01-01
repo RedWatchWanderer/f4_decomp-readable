@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/BGSLargeRefData in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -33,6 +34,7 @@
 #include "types/OverlapRefDataRemoverFunc.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
 
 // @f4 0x140374430  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -2677,44 +2679,19 @@ void* QueuedPromoteLargeReferencesTask_scalar_deleting_dtor(void* object, uint32
 
 // @f4 0x140377830  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
+struct REF_CELL_DATA {
+    uint64_t f[1];   // size 0x8
 };
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
 }   // namespace ns_BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_Add::REF_CELL_DATA, BSTArrayHeapAllocator>::Add(const ns_BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_Add::REF_CELL_DATA&);
 
 // @f4 0x140377890  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSLargeRefData {
-struct BGSLargeRefData_REF_CELL_DATA;  // BGSLargeRefData::REF_CELL_DATA
-
-// BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator>
-struct BGSLargeRefData_REF_CELL_DATAArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct REF_CELL_DATA {
+    uint64_t f[1];   // size 0x8
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSLargeRefData_REF_CELL_DATAArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BGSLargeRefData::REF_CELL_DATA) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BGSLargeRefData
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1403778d0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSLargeRefData {
@@ -2802,24 +2779,11 @@ void* UintNiPointerQueuedPromoteLargeReferencesTaskEntryAllocator::BSTScatterTab
 
 // @f4 0x1403779b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_Clear {
-struct BGSLargeRefData_REF_CELL_DATA;  // BGSLargeRefData::REF_CELL_DATA
-
-// BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator>
-struct BGSLargeRefData_REF_CELL_DATAArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct REF_CELL_DATA {
+    uint64_t f[1];   // size 0x8
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSLargeRefData_REF_CELL_DATAArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_Clear::REF_CELL_DATA, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140377a40  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSLargeRefData {
@@ -3228,31 +3192,19 @@ BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_Q
 
 // @f4 0x140377fa0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BGSLargeRefData {
-extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
-
-void BSTArray_InitialReserve_BGSLargeRefData(void* self, uint32_t aiReserveSize)
-{
-    DispatchView view = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, aiReserveSize, 8);
-}
+struct REF_CELL_DATA {
+    uint64_t f[1];   // size 0x8
+};
 }   // namespace ns_BSTArray_InitialReserve_BGSLargeRefData
+template bool BSTArray<ns_BSTArray_InitialReserve_BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140378030  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_MoveItems {
-struct BGSLargeRefData_REF_CELL_DATA;  // BGSLargeRefData::REF_CELL_DATA
-
-// BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator>
-struct BGSLargeRefData_REF_CELL_DATAArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct REF_CELL_DATA {
+    uint64_t f[1];   // size 0x8
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSLargeRefData_REF_CELL_DATAArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(BGSLargeRefData::REF_CELL_DATA) */);
-}
 }   // namespace ns_BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_MoveItems::REF_CELL_DATA, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140378060  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSLargeRefData {
@@ -3735,22 +3687,11 @@ uintptr_t BSTScatterTableKernel_Remove_QueuedPromoteLargeReferencesTask(void* se
 
 // @f4 0x140378550  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_RemoveFast {
-struct BGSLargeRefData_REF_CELL_DATA;  // BGSLargeRefData::REF_CELL_DATA
-
-// BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator>
-struct BGSLargeRefData_REF_CELL_DATAArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+struct REF_CELL_DATA {
+    uint64_t f[1];   // size 0x8
 };
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BGSLargeRefData_REF_CELL_DATAArray::BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, 8  /* sizeof(BGSLargeRefData::REF_CELL_DATA) */);
-    size -= aiHowMany;
-}
 }   // namespace ns_BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_RemoveFast
+template void BSTArray<ns_BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_RemoveFast::REF_CELL_DATA, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1403785b0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_QueuedPromoteLargeReferencesTask {
@@ -3777,22 +3718,11 @@ void* BSTScatterTableBase_RemoveImpl_QueuedPromoteLargeReferencesTask(BSTScatter
 
 // @f4 0x140378600  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BGSLargeRefData {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_BGSLargeRefData(uint32_t count);
+struct REF_CELL_DATA {
+    uint64_t f[1];   // size 0x8
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BGSLargeRefData(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
 }   // namespace ns_BSTArray_SetAllocSize_BGSLargeRefData
+template bool BSTArray<ns_BSTArray_SetAllocSize_BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140378670  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTScatterTableHeapAllocator {
@@ -3946,38 +3876,11 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_NiPointer_QueuedPr
 
 // @f4 0x140378a30  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_SetSize {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
+struct REF_CELL_DATA {
+    uint64_t f[1];   // size 0x8
 };
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<ns_BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_SetSize::REF_CELL_DATA, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1429cac00  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSLargeRefData[];

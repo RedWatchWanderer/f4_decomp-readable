@@ -1,4 +1,8 @@
 // Functions of shared/tesforms/character/BGSKeyword in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -21,6 +25,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "types/BGSAttractionRule.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -933,18 +938,8 @@ void BSTScatterTableBase_SetAtImpl_BGSKeyword_BGSAttractionRule_BSTScatterTableK
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSKeyword_BGSAttractionRule_BSTScatterTableKernel
 
 // @f4 0x1405697f0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BGSKeyword_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_ctor
+class BGSKeyword;
+template BSTArray<BGSKeyword*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140569930  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSKeyword_4_ctor {
@@ -972,29 +967,8 @@ ConcreteFormFactory<BGSKeyword, 4>::ConcreteFormFactory(const char* name)
 }   // namespace ns_ConcreteFormFactory_BGSKeyword_4_ctor
 
 // @f4 0x1405699a0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_dtor {
-struct BGSKeyword;  // BGSKeyword
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSKeyword*, BSTArrayHeapAllocator>
-struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BGSKeyword_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSKeywordPtrArray::BSTArray_BGSKeyword_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_dtor
+class BGSKeyword;
+template BSTArray<BGSKeyword*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140569a20  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSAttractionRule {
@@ -1201,47 +1175,12 @@ void* BGSKeyword_scalar_deleting_dtor(BGSKeyword* apArg1, int apArg2)
 }   // namespace ns_BGSKeyword_scalar_deleting_dtor
 
 // @f4 0x140569d90  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSKeyword_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_Add
+class BGSKeyword;
+template unsigned int BSTArray<BGSKeyword*, BSTArrayHeapAllocator>::Add(BGSKeyword* const&);
 
 // @f4 0x140569df0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_AddUninitialized {
-// Element type of the array; only its pointer is ever stored.
-struct BGSKeyword;
-
-// A BSTArray of BGSKeyword pointers: the heap block followed by the element count.
-struct BGSKeywordArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_BGSKeyword_BSTArrayHeapAllocator_AddUninitialized(BGSKeywordArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BGSKeyword*));
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_AddUninitialized
+class BGSKeyword;
+template unsigned int BSTArray<BGSKeyword*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140569e30  bscore/BSTScatterTable.h:1665
 class MemoryManager;
@@ -1263,23 +1202,8 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSAttractionRule(ArrayAllocator*, u
 }
 
 // @f4 0x140569e80  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_Clear {
-// BSTArray<BGSKeyword*, BSTArrayHeapAllocator>
-struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Empties the array; the element pointers need no destructor, so only the
-// block is released, and only when freeMemory is set.
-void BSTArray_BGSKeyword_BSTArrayHeapAllocator_Clear(BGSKeywordPtrArray* array, bool abFreeMemory)
-{
-    if (array->data) {
-        if (abFreeMemory) {
-            array->Deallocate();
-        }
-        array->size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_Clear
+class BGSKeyword;
+template void BSTArray<BGSKeyword*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140569ed0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSKeyword_4_Create {
@@ -1362,28 +1286,13 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSAttractionRule(void*, void* apBl
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSAttractionRule
 
 // @f4 0x140569fa0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
-void BSTArray_BGSKeyword_BSTArrayHeapAllocator_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_DestructItems
+class BGSKeyword;
+template void BSTArray<BGSKeyword*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140569fb0  bscore/BSTArray.inl:481
-namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_GetAt {
-// BSTArray_BGSKeyword_BSTArrayHeapAllocator_GetAt: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
-// src: reasoned (name unknown)
-struct BSTArray_BGSKeyword_ptr {
-    uint64_t* pBuffer;  // 00
-
-    uint64_t* BSTArray_BGSKeyword_BSTArrayHeapAllocator_GetAt(uint32_t a_index);
-};
-
-uint64_t* BSTArray_BGSKeyword_ptr::BSTArray_BGSKeyword_BSTArrayHeapAllocator_GetAt(uint32_t aiIndex)
-{
-    return &pBuffer[aiIndex];
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_GetAt
+class BGSKeyword;
+template BGSKeyword* const& BSTArray<BGSKeyword*, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 
 // @f4 0x140569fc0  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_BGSAttractionRule {

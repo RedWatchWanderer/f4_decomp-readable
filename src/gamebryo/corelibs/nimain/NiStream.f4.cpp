@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nimain/NiStream in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
@@ -65,48 +66,6 @@ void NiStream::InsertObject(NiObject* pkObject) {
 // @f4 0x141bb93c0  gamebryo/corelibs/nimain/NiStream.cpp:384
 namespace ns_NiStream_RemoveObject {
 
-// src: PDB 1.10.155 (the class template and its members; template parameter name ours)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    NiPointer(const NiPointer& arPtr)
-    {
-        T* pObject = arPtr.m_pObject; // Q14: local pointer
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject; // Q14: stored after the reference is taken
-    }
-    ~NiPointer()
-    {
-        T* pObject = m_pObject; // Q14: local pointer
-        if (pObject)
-            pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject);
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        T* pNewObject = arPtr.m_pObject;
-        T* pOldObject = m_pObject;
-        if (pOldObject != pNewObject)
-        {
-            if (pNewObject)
-                pNewObject->IncRefCount();
-            m_pObject = pNewObject;
-            if (pOldObject)
-                pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-    bool operator==(const NiPointer& ptr) const { return m_pObject == ptr.m_pObject; }
-    bool operator==(T* apObject) const { return m_pObject == apObject; }
-    bool operator!=(const NiPointer& ptr) const { return m_pObject != ptr.m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the class template, its members and method parameter names; template parameter names ours)
 template <class T0, class T1>
@@ -206,7 +165,7 @@ void NiStream::RemoveObject(NiObject* pkObject)
     unsigned int uiSize = m_kTopObjects.GetSize();
     for (unsigned int i = 0; i < uiSize; ++i)
     {
-        if (pkObject == m_kTopObjects.GetAt(i).m_pObject) // Q14: operand order
+        if (pkObject == m_kTopObjects.GetAt(i)) // Q14: operand order
         {
             m_kTopObjects.RemoveAt(i);
             break;
@@ -787,24 +746,6 @@ void NiStream::_SDMInit() throw()
 // @f4 0x141bbb300  gamebryo/corelibs/nimain/NiStream.cpp:682
 namespace ns_NiStream_LoadTopLevelObjects {
 
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer(T* p) : m_pObject(p) { if (p) p->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    bool operator==(const NiPointer& other) const { return m_pObject == other.m_pObject; }
-    bool operator!=(const NiPointer& other) const { return m_pObject != other.m_pObject; }
-    NiPointer& operator=(const NiPointer& other) {
-        T* old = m_pObject;
-        if (old != other.m_pObject) {
-            if (other.m_pObject) other.m_pObject->IncRefCount();
-            m_pObject = other.m_pObject;
-            if (old) old->DecRefCount();
-        }
-        return *this;
-    }
-};
-
 template<class T> class NiTLargeObjectArray {
 public:
     virtual ~NiTLargeObjectArray();
@@ -856,7 +797,7 @@ void NiStream::LoadTopLevelObjects()
     for (unsigned i = 0; i < uiTopObjects; ++i) {
         unsigned uiLinkID;
         m_pkIstr->Read(uiLinkID);
-        m_kTopObjects.SetAt(i, uiLinkID == ~0u ? 0 : m_kObjects.m_pBase[uiLinkID].m_pObject);
+        m_kTopObjects.SetAt(i, uiLinkID == ~0u ? 0 : m_kObjects.m_pBase[uiLinkID].getPtr());
     }
 }
 }   // namespace ns_NiStream_LoadTopLevelObjects
@@ -1559,19 +1500,6 @@ public:
     };
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* pcString);
-    ~BSFixedString();
-
-    const char* QString() const;
-    unsigned int QLength() const;
-
-    const char* pString;
-};
-
-
 template <class T>
 inline void NiStreamLoadBinary(NiBinaryStream& kStream, T& kValue)
 {
@@ -1902,15 +1830,6 @@ BSFixedString* NiTNewInterface_BSFixedString_Allocate(uint32_t uiNumElements)
 
 // @f4 0x141bbea90  gamebryo/corelibs/nimain/NiTLargeArray.inl:290
 namespace ns_NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_RemoveAll {
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    BSFixedString& operator=(BSFixedString&& arSource);
-
-    void* pData;
-};
 
 
 template <class T, class Interface>

@@ -34,6 +34,7 @@
 #include "types/NiCullingProcess.h"
 #include "types/BSSceneGraph.h"
 #include "types/MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x141cde650  bsmain/BSSceneGraph.cpp:100
 namespace ns_BSSceneGraph_dtor {
@@ -143,7 +144,6 @@ class NiRTTI; class NiNode; class NiSwitchNode; class NiTriStrips; class NiTriBa
 class NiParticleSystem; class NiLight; class bhkNiCollisionObject; class bhkBlendCollisionObject;
 class bhkRigidBody; class bhkLimitedHingeConstraint; class bhkNPCollisionObject; class NiStream; class NiObjectGroup; class NiTimeController; class PerformOpFunc; class NiCamera;
 class NiUpdateData;
-template<class T> struct NiPointer { T* m_pObject; };
 class NiAVObject : public NiObjectNET {
 public:
     virtual void UpdateControllers(NiUpdateData&);
@@ -205,11 +205,11 @@ public:
 // src: PC_PDB_2019 0x141cde720
 void BSSceneGraph::SetCameraScene()
 {
-    NiCamera* camera = spCamera.m_pObject;
-    if (camera->m_pkParent != (m_kChildren.m_usSize == 0 ? 0 : m_kChildren.m_pBase[0].m_pObject)) {
-        static_cast<NiNode*>(m_kChildren.m_usSize == 0 ? 0 : m_kChildren.m_pBase[0].m_pObject)->AttachChild(camera, true);
+    NiCamera* camera = spCamera.getPtr();
+    if (camera->m_pkParent != (m_kChildren.m_usSize == 0 ? 0 : m_kChildren.m_pBase[0].getPtr())) {
+        static_cast<NiNode*>(m_kChildren.m_usSize == 0 ? 0 : m_kChildren.m_pBase[0].getPtr())->AttachChild(camera, true);
         NiUpdateData UpdateData;
-        spCamera.m_pObject->Update(UpdateData);
+        spCamera->Update(UpdateData);
     }
 }
 }   // namespace ns_BSSceneGraph_SetCameraScene

@@ -142,7 +142,7 @@ struct BSTSmartPointer_BSScript_IVirtualMachine {
 // Reports entry 45 as "ActorBase".  src: STRING "ActorBase"
 void GameScript_BindTESNPCTypeToScript(BSTSmartPointer_BSScript_IVirtualMachine* apVM)
 {
-    apVM->pPtr->Report(45, "ActorBase");
+    apVM->pPtr->RegisterObjectType(45, "ActorBase");
 }
 }   // namespace ns_GameScript_BindTESNPCTypeToScript
 
@@ -1285,7 +1285,7 @@ struct SinkVTable {
     void* slot_20;
     void* slot_28;
     void* (*current)(IObjectHandlePolicy* self);
-    void* (*open)(IObjectHandlePolicy* self, uint32_t kind, void* context);
+    void* (*GetHandleForObject)(IObjectHandlePolicy* self, uint32_t kind, void* context);
 };
 struct IObjectHandlePolicy {
     SinkVTable* vtable;
@@ -1305,7 +1305,7 @@ struct SourceVTable {
     void* slot_48;
     void* slot_50;
     void* slot_58;
-    bool (*probe)(IVirtualMachine* self, void* payload, uint32_t* result);
+    bool (*GetTypeIDForScriptObject)(IVirtualMachine* self, void* payload, uint32_t* result);
     void* slot_0x68;
     void* slot_70;
     void* slot_78;
@@ -1346,7 +1346,7 @@ struct SourceVTable {
     void* slot_190;
     void* slot_198;
     void* slot_1a0;
-    void* (*target)(IVirtualMachine* self);
+    void* (*GetObjectBindPolicy)(IVirtualMachine* self);
 };
 struct IVirtualMachine {
     SourceVTable* vtable;
@@ -1363,10 +1363,10 @@ void BSScript_Internal_BindCObject_Actor_BGSTESNPCBindings(BSTSmartPointer_BSScr
         held = holder->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
-    if (arVM->vtable->probe(arVM, &held->sName, &value)) {
-        void* item = akHandlePolicy->vtable->open(akHandlePolicy, 0x41, akCObj);
+    if (arVM->vtable->GetTypeIDForScriptObject(arVM, &held->sName, &value)) {
+        void* item = akHandlePolicy->vtable->GetHandleForObject(akHandlePolicy, 0x41, akCObj);
         if (akHandlePolicy->vtable->accept(akHandlePolicy, value, item) || item == akHandlePolicy->vtable->current(akHandlePolicy)) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->target(arVM), holder, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->GetObjectBindPolicy(arVM), holder, item);
         }
     }
     if (held) {
@@ -2136,7 +2136,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x2du, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x2du, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -2145,7 +2145,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x2du, handle);
             }
         }
@@ -2992,7 +2992,7 @@ public:
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void Slot8();
-    virtual bool Slot9(int, void*);
+    virtual bool GetScriptObjectType(int, void*);
 };
 
 // Release target: vptr + refc@8, slot0(int).
@@ -3015,7 +3015,7 @@ public:
 BSScript_TypeInfo* BSScript_TypeInfo::BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESNPCBindings(LocalV9* arVM)
 {
     uint64_t slot = 0;
-    bool ok = arVM->Slot9(13, &slot);
+    bool ok = arVM->GetScriptObjectType(13, &slot);
     LocalE* src;
     if (ok) {
         LocalE dst;
@@ -3084,7 +3084,7 @@ public:
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void Slot8();
-    virtual bool Slot9(int, void*);
+    virtual bool GetScriptObjectType(int, void*);
 };
 
 // Release target: vptr + refc@8, slot0(int).
@@ -3107,7 +3107,7 @@ public:
 BSScript_TypeInfo* BSScript_TypeInfo::BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESNPCBindings_2(LocalV9* arVM)
 {
     uint64_t slot = 0;
-    bool ok = arVM->Slot9(13, &slot);
+    bool ok = arVM->GetScriptObjectType(13, &slot);
     LocalE* src;
     if (ok) {
         LocalE dst;

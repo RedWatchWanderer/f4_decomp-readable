@@ -717,7 +717,7 @@ class TESNPC {
   public:
     struct Operations {
         void *formOperations[13];
-        void (*addChange)(TESNPC *, unsigned);
+        void (*AddChange)(TESNPC *, unsigned);
     } *methods;
     float GetMorphSliderValue(unsigned) const;
     void SetMorphSliderValue(unsigned, float);
@@ -783,7 +783,7 @@ void BGSChargenUtils::SetFacialMorphPresetValue(unsigned auiRegionID, unsigned a
         fvalue += (afValue - activePresetValue);
         MorphSliderDeltas.kernel.SetAt(active->morph, fvalue);
         pTargetNPC->SetMorphSliderValue(active->id, afValue);
-        pTargetNPC->methods->addChange(pTargetNPC, 0x800);
+        pTargetNPC->methods->AddChange(pTargetNPC, 0x800);
         bNeedsMorphUpdate = true;
         bNeedsCustomizationUpdate = true;
     } else {
@@ -794,7 +794,7 @@ void BGSChargenUtils::SetFacialMorphPresetValue(unsigned auiRegionID, unsigned a
             fvalue -= activePresetValue;
             MorphSliderDeltas.kernel.SetAt(active->morph, fvalue);
             pTargetNPC->SetMorphSliderValue(active->id, 0.0f);
-            pTargetNPC->methods->addChange(pTargetNPC, 0x800);
+            pTargetNPC->methods->AddChange(pTargetNPC, 0x800);
         }
         if (selected) {
             fvalue = 0;
@@ -802,7 +802,7 @@ void BGSChargenUtils::SetFacialMorphPresetValue(unsigned auiRegionID, unsigned a
             fvalue += afValue;
             MorphSliderDeltas.kernel.SetAt(selected->morph, fvalue);
             pTargetNPC->SetMorphSliderValue(selected->id, afValue);
-            pTargetNPC->methods->addChange(pTargetNPC, 0x800);
+            pTargetNPC->methods->AddChange(pTargetNPC, 0x800);
         }
         bNeedsMorphUpdate = true;
         bNeedsCustomizationUpdate = !active || !selected || active->textureSet != selected->textureSet;

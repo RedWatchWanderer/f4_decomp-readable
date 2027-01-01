@@ -262,116 +262,20 @@ void* DeletehclClothData(void* object, uint32_t flags) {
 }   // namespace ns_hclClothData_scalar_deleting_dtor
 
 // @f4 0x141df9370  Havok/common/base/container/array/hkarray.inl:169
-namespace ns_hkArrayBase_hclBufferDefinition_clearAndDeallocate {
-typedef void* Element;
-
-struct hkMemoryAllocator
-{
-    virtual void slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void*, int);
-};
-struct hkArrayBase_hclBufferDefinition_ptr
-{
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hclBufferDefinition_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-// src: New Vegas Havok array clear and deallocate reference.
-void hkArrayBase_hclBufferDefinition_ptr::hkArrayBase_hclBufferDefinition_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
-}   // namespace ns_hkArrayBase_hclBufferDefinition_clearAndDeallocate
+class hclBufferDefinition;
+template void hkArrayBase<hclBufferDefinition const*>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141df93d0  Havok/common/base/container/array/hkarray.inl:169
-namespace ns_hkArrayBase_hclClothState_clearAndDeallocate {
-typedef void* Element;
-struct hkMemoryAllocator {
-    virtual void slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void*, int);
-};
-struct hkArrayBase_hclClothState_ptr {
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hclClothState_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-// src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void hkArrayBase_hclClothState_ptr::hkArrayBase_hclClothState_clearAndDeallocate(hkMemoryAllocator& alloc) {
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
-}   // namespace ns_hkArrayBase_hclClothState_clearAndDeallocate
+class hclClothState;
+template void hkArrayBase<hclClothState const*>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141df9430  Havok/common/base/container/array/hkarray.inl:169
-namespace ns_hkArrayBase_hclOperator_clearAndDeallocate {
-typedef void* Element;
-
-struct hkMemoryAllocator
-{
-    virtual void slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void*, int);
-};
-struct hkArrayBase_hclOperator_ptr
-{
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hclOperator_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-// src: New Vegas Havok array clear and deallocate reference.
-void hkArrayBase_hclOperator_ptr::hkArrayBase_hclOperator_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
-}   // namespace ns_hkArrayBase_hclOperator_clearAndDeallocate
+class hclOperator;
+template void hkArrayBase<hclOperator const*>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141df9490  Havok/common/base/container/array/hkarray.inl:169
-namespace ns_hkArrayBase_hclSimClothData_clearAndDeallocate {
-typedef void* Element;
-struct hkMemoryAllocator {
-    virtual void slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void*, int);
-};
-struct hkArrayBase_hclSimClothData_ptr {
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hclSimClothData_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-// src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void hkArrayBase_hclSimClothData_ptr::hkArrayBase_hclSimClothData_clearAndDeallocate(hkMemoryAllocator& alloc) {
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
-}   // namespace ns_hkArrayBase_hclSimClothData_clearAndDeallocate
+class hclSimClothData;
+template void hkArrayBase<hclSimClothData const*>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141df94f0  Havok/common/base/container/array/hkarray.inl:169
 
@@ -398,133 +302,24 @@ void HeapPointerArray::hkArrayBase_hclTransformSetDefinition_clearAndDeallocate(
 }
 
 // @f4 0x141df95a0  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_hclBufferDefinition_hkContainerHeapAllocator_clearAndDeallocate {
-struct hkArray_hclBufferDefinition_ptr {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hclBufferDefinition_hkContainerHeapAllocator_clearAndDeallocate(hkArray_hclBufferDefinition_ptr* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 8);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
-}   // namespace ns_hkArray_hclBufferDefinition_hkContainerHeapAllocator_clearAndDeallocate
+class hclBufferDefinition;
+template void hkArray<hclBufferDefinition const*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141df9600  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_hclClothState_hkContainerHeapAllocator_clearAndDeallocate {
-// hkArray of 8-byte elements: clears the size and, when the storage is heap-allocated (capacity flag clear), frees
-// it through the container heap allocator; leaves the array empty with the "don't free" flag set.
-
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unk00() = 0;
-	virtual void blockAlloc() = 0;
-	virtual void blockFree() = 0;
-	virtual void bufAlloc() = 0;
-	virtual void bufFree(void* a_ptr, int32_t a_numBytes) = 0;  // 0x20
-};
-
-extern uint64_t hkContainerHeapAllocator_s_alloc;
-
-struct Element8
-{
-	uint64_t unk00;  // 00
-};
-
-struct hkArray_hclClothState_ptr
-{
-	void hkArray_hclClothState_hkContainerHeapAllocator_clearAndDeallocate();
-
-	Element8* m_data;                 // 00
-	int32_t m_size;                    // 08
-	int32_t m_capacityAndFlags;        // 0C
-};
-
-void hkArray_hclClothState_ptr::hkArray_hclClothState_hkContainerHeapAllocator_clearAndDeallocate()
-{
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-		reinterpret_cast<hkContainerHeapAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(Element8));
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-}   // namespace ns_hkArray_hclClothState_hkContainerHeapAllocator_clearAndDeallocate
+class hclClothState;
+template void hkArray<hclClothState const*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141df9660  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_hclOperator_hkContainerHeapAllocator_clearAndDeallocate {
-struct hkArray_hclOperator_ptr {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hclOperator_hkContainerHeapAllocator_clearAndDeallocate(hkArray_hclOperator_ptr* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 8);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
-}   // namespace ns_hkArray_hclOperator_hkContainerHeapAllocator_clearAndDeallocate
+class hclOperator;
+template void hkArray<hclOperator const*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141df96c0  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_hclSimClothData_hkContainerHeapAllocator_clearAndDeallocate {
-struct hkArray_hclSimClothData_ptr {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hclSimClothData_hkContainerHeapAllocator_clearAndDeallocate(hkArray_hclSimClothData_ptr* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 8);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
-}   // namespace ns_hkArray_hclSimClothData_hkContainerHeapAllocator_clearAndDeallocate
+class hclSimClothData;
+template void hkArray<hclSimClothData const*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141df9720  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_clearAndDeallocate_hclTransformSetDefinition {
-struct hkArray_hclTransformSetDefinition_ptr {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hclTransformSetDefinition(hkArray_hclTransformSetDefinition_ptr* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 8);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
-}   // namespace ns_hkArray_clearAndDeallocate_hclTransformSetDefinition
+class hclTransformSetDefinition;
+template void hkArray<hclTransformSetDefinition const*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b0bcd0  Havok/cloth/cloth/classes/reflections/hclClothDataReflection.cpp:101
 namespace ns_init_hclClothDataClass {

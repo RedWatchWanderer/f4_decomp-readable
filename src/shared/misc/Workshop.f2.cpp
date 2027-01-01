@@ -44,6 +44,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "enums/BSContainer.h"
 #include "ActorValueOwner.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1401ee770  shared/misc/Workshop.cpp:15339
 extern uint32_t Workshop_Budget_TriangleCount;
@@ -365,11 +366,11 @@ extern "C" void* CanBePoweredAV_pForm;
 
 struct CheckVtbl {
     void* pad000;
-    bool (*check)(void* self, void* key, int mode);
+    bool (*HasKeyword)(void* self, void* key, int mode);
 };
 struct ValueVtbl {
     void* pad000;
-    float (*value)(void* self, void* key);
+    float (*GetActorValue)(void* self, void* key);
 };
 struct SubCheck { CheckVtbl* vtable; };
 struct SubValue { ValueVtbl* vtable; };
@@ -389,10 +390,10 @@ Ret Workshop_GetNavmeshLayer(TESObjectREFR* apRef)
     Ret r = { false };
     if (apRef) {
         SubCheck* sub = &apRef->sub50;
-        bool ok = sub->vtable->check(sub, CanBePowered_pForm, 0);
+        bool ok = sub->vtable->HasKeyword(sub, CanBePowered_pForm, 0);
         if (!ok && CanBePoweredAV_pForm != 0) {
             SubValue* value = &apRef->sub58;
-            ok = !(value->vtable->value(value, CanBePoweredAV_pForm) == 0.0f);
+            ok = !(value->vtable->GetActorValue(value, CanBePoweredAV_pForm) == 0.0f);
         }
         if (ok) {
             if (Workshop_IsPowered(apRef)) {
@@ -3327,22 +3328,6 @@ namespace ns_Workshop_FindCurrentPowerGenerator_IsValid {
 class ActorValueInfo;
 class TBO_InstanceData;
 
-// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject() throw();
-    virtual void DeleteThis() throw();
-
-    void IncRefCount() throw() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount() throw()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 class IKeywordFormBase {
 public:
@@ -3465,7 +3450,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = nullptr;
         }

@@ -672,7 +672,7 @@ struct WorldLock
 class bhkPhysicsSystem { public: const hknpBSWorld* getWorld() const; };
 class bhkNPCollisionObject {
 public:
-    struct Methods { void* baseMethods[44]; void (*lockMotion)(bhkNPCollisionObject*); };
+    struct Methods { void* baseMethods[44]; void (*LockMotionImpl)(bhkNPCollisionObject*); };
     Methods* methods;
     char objectState[0x18];
     bhkPhysicsSystem* spSystem;
@@ -688,7 +688,7 @@ public:
 void bhkNPCollisionProxyObject::LockMotionImpl() {
     WorldLock lock;
     lock.Enter(spCollisionObject->world());
-    spCollisionObject->methods->lockMotion(spCollisionObject);
+    spCollisionObject->methods->LockMotionImpl(spCollisionObject);
     lock.Leave();
 }
 }   // namespace ns_bhkNPCollisionProxyObject_LockMotionImpl

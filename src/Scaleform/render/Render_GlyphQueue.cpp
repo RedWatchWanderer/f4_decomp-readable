@@ -2626,7 +2626,7 @@ void Scaleform_Render_GlyphQueue_PrintMemStats()
 namespace ns_Scaleform_List2_PushBack {
 struct Scaleform_List2 { layout::Render_GlyphSlot Root; };   // the members used here
 
-uint64_t Scaleform_List2_PushBack(Scaleform_List2* self, layout::Render_GlyphSlot* p)
+void Scaleform_List2_PushBack(Scaleform_List2* self, layout::Render_GlyphSlot* p)
 {
     layout::Render_GlyphSlot* value1 = self->Root.pPrevInBand;
     p->pNextInBand = reinterpret_cast<layout::Render_GlyphSlot*>(self);
@@ -2634,7 +2634,6 @@ uint64_t Scaleform_List2_PushBack(Scaleform_List2* self, layout::Render_GlyphSlo
     layout::Render_GlyphSlot* value4 = self->Root.pPrevInBand;
     value4->pNextInBand = p;
     self->Root.pPrevInBand = p;
-    return reinterpret_cast<uint64_t>(value4);
 }
 }   // namespace ns_Scaleform_List2_PushBack
 
@@ -2682,7 +2681,7 @@ void Scaleform_List_PushBack_TextNotifier(ListNode* node, ListNode* p)
 namespace ns_Scaleform_List2_PushFront {
 struct Scaleform_List2 { layout::Render_GlyphSlot Root; };   // the members used here
 
-uint64_t Scaleform_List2_PushFront(Scaleform_List2* self, layout::Render_GlyphSlot* p)
+void Scaleform_List2_PushFront(Scaleform_List2* self, layout::Render_GlyphSlot* p)
 {
     layout::Render_GlyphSlot* value1 = self->Root.pNextActive;
     p->pPrevActive = reinterpret_cast<layout::Render_GlyphSlot*>(self);
@@ -2690,12 +2689,11 @@ uint64_t Scaleform_List2_PushFront(Scaleform_List2* self, layout::Render_GlyphSl
     layout::Render_GlyphSlot* value4 = self->Root.pNextActive;
     value4->pPrevActive = p;
     self->Root.pNextActive = p;
-    return reinterpret_cast<uint64_t>(value4);
 }
 }   // namespace ns_Scaleform_List2_PushFront
 
 // @f4 0x142474910  Scaleform/kernel/sf_list.h:162
-uint64_t Scaleform_List_PushFront_GlyphSlot(uint64_t self, uint64_t p)
+void Scaleform_List_PushFront_GlyphSlot(uint64_t self, uint64_t p)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     *reinterpret_cast<uint64_t*>(p) = self;
@@ -2703,7 +2701,6 @@ uint64_t Scaleform_List_PushFront_GlyphSlot(uint64_t self, uint64_t p)
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     *reinterpret_cast<uint64_t*>(value4) = p;
     *reinterpret_cast<uint64_t*>(self + 0x8) = p;
-    return value4;
 }
 
 // @f4 0x142474930  Scaleform/kernel/sf_hash.h:1307
@@ -3059,7 +3056,7 @@ struct MemoryHeap
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual Object4* vf14(void*, int, void*);
+    virtual Object4* AllocAutoHeap(void*, int, void*);
 };
 
 struct Object4
@@ -3093,7 +3090,7 @@ void* Scaleform_ListAllocBase_allocate_GlyphSlot(Scaleform_ListAllocBase* apArg1
     }
     void* value4 = apArg1->pHeapOrPtr;
     tmp = 0x4b;
-    Object4* result = (Object4*)(Scaleform_Memory_pGlobalHeap->vf14(value4, 0x33a0, &tmp));
+    Object4* result = (Object4*)(Scaleform_Memory_pGlobalHeap->AllocAutoHeap(value4, 0x33a0, &tmp));
     result->m3398 = 0;
     if (apArg1->LastPage != 0)
     {

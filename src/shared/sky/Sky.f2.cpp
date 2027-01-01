@@ -2243,8 +2243,8 @@ struct EffectMethods {
   void (*destroy)(ReferenceEffect *);
   void (*deleteThis)(ReferenceEffect *);
   void *entries[42];
-  ReferenceEffect *(*asModel)(ReferenceEffect *);
-  void (*setActive)(ReferenceEffect *, bool);
+  ReferenceEffect *(*Get3D)(ReferenceEffect *);
+  void (*SetAppCulled)(ReferenceEffect *, bool);
 };
 struct ReferenceEffect {
   EffectMethods *methods;
@@ -2357,16 +2357,16 @@ void Sky::UpdateEffects() {
     spLastReferenceEffect.clear();
   }
   if (spCurrentReferenceEffect.m_pObject) {
-    ReferenceEffect *model = spCurrentReferenceEffect.m_pObject->methods->asModel(
+    ReferenceEffect *model = spCurrentReferenceEffect.m_pObject->methods->Get3D(
         spCurrentReferenceEffect.m_pObject);
     if (model)
-      model->methods->setActive(model, !Sky_EffectsEnabled);
+      model->methods->SetAppCulled(model, !Sky_EffectsEnabled);
   }
   if (spLastReferenceEffect.m_pObject) {
     ReferenceEffect *model =
-        spLastReferenceEffect.m_pObject->methods->asModel(spLastReferenceEffect.m_pObject);
+        spLastReferenceEffect.m_pObject->methods->Get3D(spLastReferenceEffect.m_pObject);
     if (model)
-      model->methods->setActive(model, !Sky_EffectsEnabled);
+      model->methods->SetAppCulled(model, !Sky_EffectsEnabled);
   }
 }
 }   // namespace ns_Sky_UpdateEffects

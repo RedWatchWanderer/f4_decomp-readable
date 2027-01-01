@@ -161,25 +161,6 @@ struct BSStreamHeader
     unsigned int uiVersion;      // +0x00
 };
 
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void v1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual unsigned __int64 DoRead(void* pvBuffer, unsigned int uiBytes);
-
-    unsigned __int64 m_uiAbsoluteCurrentPos;   // +0x08
-    unsigned __int64 Read(void* apBuffer, unsigned int auiBytes)
-    {
-        const unsigned __int64 uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 class NiStream
 {
 public:
@@ -1136,7 +1117,7 @@ struct NiUpdateData {
 struct NiCollisionObject;
 struct CollisionOperations {
     void* inherited[41];
-    void (*updateWorldData)(NiCollisionObject*, NiUpdateData&);
+    void (*UpdateWorldData)(NiCollisionObject*, NiUpdateData&);
 };
 struct NiCollisionObject { CollisionOperations* operations; };
 struct NiAVObject {
@@ -1155,7 +1136,7 @@ struct NiAVObject {
 void NiAVObject::UpdateWorldData(NiUpdateData* apData) {
     if (apData && m_spCollisionObject) {
         if (!apData->skipsCollisionUpdate())
-            m_spCollisionObject->operations->updateWorldData(m_spCollisionObject, *apData);
+            m_spCollisionObject->operations->UpdateWorldData(m_spCollisionObject, *apData);
         return;
     }
     m_kPreviousWorld = m_kWorld;

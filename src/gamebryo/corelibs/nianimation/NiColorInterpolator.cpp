@@ -432,7 +432,7 @@ public:
     virtual void DeleteThis() = 0;
 };
 
-uint32_t NiColorInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
+void NiColorInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (!(value131 == 0)) {
@@ -451,7 +451,6 @@ uint32_t NiColorInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
     *reinterpret_cast<uint32_t*>(self + 0x20) = value561;
     const uint32_t value621 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0xc);
     *reinterpret_cast<uint32_t*>(self + 0x24) = value621;
-    return value621;
 }
 
 // @f4 0x141c1f2c0  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:41
@@ -696,7 +695,7 @@ void NiColorInterpolator_dtor(NiColorInterpolator* self)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -717,7 +716,7 @@ RefCell42a* NiPointer_NiColorData_operator_assign_NiColorInterpolator(RefCell42a
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

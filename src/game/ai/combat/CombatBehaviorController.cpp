@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorController in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -39,6 +40,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1021,17 +1023,17 @@ struct CombatBehaviorResource { char unk00[0x18]; uint64_t ResourceID; };
 struct CombatBehaviorController {
     char unk00[8];
     struct Buckets { char unk00[0x20]; void* table; } buckets;
-    bool RemoveResource(CombatBehaviorResource* key);
+    void RemoveResource(CombatBehaviorResource* key);
 };
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t key, uint32_t seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorResource(void* self, void* table, uint32_t tag, void* key, void* context);
 }
-bool CombatBehaviorController::RemoveResource(CombatBehaviorResource* key) {
+void CombatBehaviorController::RemoveResource(CombatBehaviorResource* key) {
     char ctx; uint32_t tag;
     CombatBehaviorController::Buckets* buckets = &this->buckets;
     BSCRC32_GenerateCRC_uint64(&tag, key->ResourceID, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorResource(buckets, buckets->table, tag, &key->ResourceID, &ctx);
+    BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorResource(buckets, buckets->table, tag, &key->ResourceID, &ctx);
 }
 }   // namespace ns_CombatBehaviorController_RemoveResource
 
@@ -2715,7 +2717,7 @@ InitObject* BSTHashMapBase_ctor_CombatBehaviorThread(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_CombatBehaviorThread;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2822,7 +2824,7 @@ InitObject* BSTScrapHashMap_unsigned_int_CombatBehaviorThread_ctor(InitObject* s
     self->vtable = &BSTScatterTableKernel_deadbeef_CombatBehaviorThread;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3031,7 +3033,7 @@ void BSTScatterTableBase_dtor_CombatBehaviorResource(BSTScatterTableBase* table)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -3052,7 +3054,7 @@ RefCell42a* NiPointer_CombatBehaviorResource_operator_assign(RefCell42a* self, R
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3108,36 +3110,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorResource(void* apA
 }
 
 // @f4 0x1410c2310  bscore/BSTArray.inl:584
-namespace ns_BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<CombatBehaviorThread*, BSScrapArrayAllocator>::Add(CombatBehaviorThread* const&);
 
 // @f4 0x1410c2370  bscore/BSTArray.inl:584
 namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_Add {
@@ -3161,23 +3134,7 @@ uint32_t CombatBehaviorThreadPtrArray::Add(CombatBehaviorThread* const& aValue)
 }   // namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_Add
 
 // @f4 0x1410c23d0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_AddUninitialized {
-struct CombatBehaviorThread;  // CombatBehaviorThread
-class ScrapHeap;
-
-// BSTArray<CombatBehaviorThread*, BSScrapArrayAllocator>
-struct CombatBehaviorThreadPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CombatBehaviorThreadPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(CombatBehaviorThread*));
-}
-}   // namespace ns_BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<CombatBehaviorThread*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1410c2410  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_AddUninitialized {
@@ -3218,30 +3175,7 @@ void* BSTScatterTableHeapAllocator_Allocate_CombatBehaviorResource(ArrayAllocato
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatBehaviorResource
 
 // @f4 0x1410c2500  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_Clear
+template void BSTArray<CombatBehaviorThread*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1410c2530  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_Clear {
@@ -4383,7 +4317,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorController() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorController() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4392,7 +4326,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorController);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorController);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorController
 

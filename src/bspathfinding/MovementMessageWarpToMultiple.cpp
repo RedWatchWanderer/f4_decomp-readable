@@ -1,4 +1,5 @@
 // Functions of bspathfinding/MovementMessageWarpToMultiple in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -13,6 +14,7 @@
 #include "shared/MovementMessage.h"
 #include "shared/BSPathingStreamRead.h"
 #include "enums/BSCRC32.h"
+#include "BSTArray.inl"
 
 // @f4 0x142535d60  bspathfinding/MovementMessageWarpToMultiple.cpp:31
 namespace ns_MovementMessageWarpToMultiple_ctor {
@@ -597,21 +599,11 @@ void* MovementMessageWarpToMultiple_scalar_deleting_dtor(void** self, uint32_t f
 
 // @f4 0x142536480  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_MovementMessageWarpToLocation {
-struct MovementMessageWarpToLocation;  // MovementMessageWarpToLocation
-
-// BSTArray<MovementMessageWarpToLocation, BSTArrayHeapAllocator>
-struct MovementMessageWarpToLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct MovementMessageWarpToLocation {
+    uint64_t f[10];   // size 0x50
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t MovementMessageWarpToLocationArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 80  /* sizeof(MovementMessageWarpToLocation) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_MovementMessageWarpToLocation
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_MovementMessageWarpToLocation::MovementMessageWarpToLocation, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1425364c0  bscore/BSTArray.inl:1188
 // Clears an array of 0x50-byte polymorphic elements: destroys each element in place and, when asked to, frees the
@@ -863,7 +855,7 @@ struct BSPathingStreamWrite;
 
 struct OwnerVtbl {
     void* pad000[4];                                    // +0x00 .. +0x1f
-    void (*reserve)(BSPathingStreamWrite* self, uint32_t count);       // +0x20
+    void (*DoWrite)(BSPathingStreamWrite* self, uint32_t count);       // +0x20
 };
 
 struct BSPathingStreamWrite {
@@ -882,7 +874,7 @@ struct BSTArray_MovementMessageWarpToLocation {
 bool BSPathingStream_Trait_Write_MovementMessageWarpToLocation(BSPathingStreamWrite* arStream, BSTArray_MovementMessageWarpToLocation* arVal)
 {
     uint32_t count = arVal->iSize;
-    arStream->vtable->reserve(arStream, count);
+    arStream->vtable->DoWrite(arStream, count);
 
     if (count) {
         uint64_t offset = 0;

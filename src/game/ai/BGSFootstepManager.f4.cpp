@@ -1,4 +1,5 @@
 // Functions of game/ai/BGSFootstepManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -11,6 +12,7 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSTSetKeyValuePolicy.h"
+#include "BSFixedString.h"
 
 // @f4 0x140e8f250  game/ai/BGSFootstepManager.cpp:68
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -91,13 +93,6 @@ BGSFootstepManager::BGSFootstepManager()
 
 // @f4 0x140e8f300  game/ai/BGSFootstepManager.cpp:74
 namespace ns_BGSFootstepManager_dtor {
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pString;
-};
 
 // BSTScatterTableKernel<...>::NoOpFunctor (empty; folded, no map name)
 void BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTSetKeyValuePolicy(const BSFixedString& arKey, const BSFixedString& arValue);

@@ -384,7 +384,7 @@ OwnedRef** NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm(OwnedRef
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -396,7 +396,7 @@ OwnedRef** NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm(OwnedRef
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -417,7 +417,7 @@ RefCell42a* NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm_2(RefCe
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -481,8 +481,8 @@ BGSAttackDataForm* BGSAttackDataForm_scalar_deleting_dtor(BGSAttackDataForm* for
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDataForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDataForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDataForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDataForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDataForm);
 }
 
 // @f4 0x1429aa6f0  bsresource/bsresourcestreamer.h:162
@@ -490,8 +490,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAtt
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackDataForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackDataForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackDataForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackDataForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackDataForm);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackDataForm
 
@@ -499,8 +499,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackDataForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackDataForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackDataForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackDataForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackDataForm);
 }
 
 // @f4 0x1429aa710  bscore/bscoremath.h:47

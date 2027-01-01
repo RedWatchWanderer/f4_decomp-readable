@@ -85,7 +85,7 @@ struct Camera
 extern "C" Camera *BSShaderManager_spCamera;
 
 // src: reasoned (distance from the camera position, written out)
-float ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound(const NiBound& aWorldBound, NiPoint2* aParams)
+void ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound(const NiBound& aWorldBound, NiPoint2* aParams)
 {
     NiBound p = aWorldBound;
     NiBound c = BSShaderManager_spCamera->pos;
@@ -99,7 +99,6 @@ float ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound(const NiBound& aWorl
     sum += dz * dz;
 
     aParams->x = sqrtf(sum);
-    return aParams->x;
 }
 }   // namespace ns_ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound
 

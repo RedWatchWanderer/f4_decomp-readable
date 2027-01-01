@@ -1,4 +1,5 @@
 // Functions of bsplatform/BSCoreServicesManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define _VARIADIC_MAX 10
 #include "f4_common.h"
 #include <functional>
@@ -452,137 +453,6 @@ uint64_t BSCoreServicesManager::GetExternalServerStatusAsync(Fn_t aCallback) {
 } // namespace BSPlatform
 }   // namespace ns_BSPlatform_BSCoreServicesManager_GetExternalServerStatusAsync
 #pragma pop_macro("_VARIADIC_MAX")
-
-// @f4 0x1425da9a0  bsplatform/BSCoreServicesManager.cpp:312
-#pragma push_macro("creationClubService")
-#pragma push_macro("freeStringStorage")
-#pragma push_macro("modsService")
-#pragma push_macro("orphanStringIterators")
-namespace ns_BSPlatform_BSCoreServicesManager_OnGetExternalServerStatus {
-#define creationClubService str_CreationClub
-#define modsService str_Mods
-#define orphanStringIterators imp_Orphan_all_Container_base0_std_QEAAXXZ
-#define freeStringStorage bnet_impl_detail_ToValue_ctor_helper
-extern const char creationClubService[], modsService[];
-extern void (*orphanStringIterators)(std::_Container_base0*);
-extern void (*freeStringStorage)(void*);
-namespace bnet {
-enum BNetError : uint64_t { kSuccess = 0 };
-class HttpResponseInfo;
-template <class T> class UniquePtr {
-public:
-    T* m_ptr;
-    void (*m_deleter)(T*);
-};
-
-template <size_t N> class FixedString : public std::_Container_base0 {
-public:
-    char* first;
-    char* last;
-    char* limit;
-    size_t length;
-    char buffer[N];
-    const char* c_str() const { return (limit - first) == 0 ? buffer : first; }
-    __forceinline ~FixedString() {
-        if (first) {
-            orphanStringIterators(this);
-            freeStringStorage(first);
-            first = 0; last = 0; limit = 0;
-        }
-    }
-};
-namespace Status {
-class ExtServerStatusResult {
-public:
-    class StatusEntry {
-    public:
-        enum Value { kUnknown = 2 };
-        FixedString<56> m_name;
-        Value m_value;
-        FixedString<64> m_valueRepresentation;
-        StatusEntry(const StatusEntry&);
-    };
-    StatusEntry* first;
-    StatusEntry* last;
-    StatusEntry* limit;
-    size_t count;
-    StatusEntry buffer[1];
-    const StatusEntry* begin() const { return first == last ? buffer : first; }
-};
-}
-}
-
-namespace BSPlatform {
-enum BNetResult { kSuccess = 0 };
-struct BSExternalServerStatusInfo {
-    enum Status { kUnknown = 2 };
-    Status eCreationClubStatus;
-    Status eModsStatus;
-};
-BNetResult GetBNetResult(bnet::BNetError);
-BSExternalServerStatusInfo::Status GetBNetExtServerStatus(bnet::Status::ExtServerStatusResult::StatusEntry::Value);
-class BSBNetLogger {
-public:
-    static void SubmitResponseForLogging(uint64_t, bnet::BNetError, const bnet::HttpResponseInfo&);
-};
-class BSAsyncRequestBase {
-public:
-    virtual ~BSAsyncRequestBase();
-    unsigned char asyncProxy[32];
-    int64_t iCreateTime;
-    BSFixedString sName;
-    unsigned uNameCrc32;
-};
-template <class Callback> class BSAsyncRequest : public BSAsyncRequestBase {
-public:
-    Callback callback;
-};
-class BSBethesdaPlatform {
-    friend class BSCoreServicesManager;
-    BSAsyncRequestBase* GetRequest(uint64_t) const;
-public:
-    bool DeleteRequest(uint64_t);
-};
-class BSCoreServicesManager {
-    BSBethesdaPlatform* pParent;
-    void OnGetExternalServerStatus(uint64_t, bnet::UniquePtr<bnet::Status::ExtServerStatusResult>&&, bnet::BNetError, const bnet::HttpResponseInfo&);
-};
-
-// src: symbol map
-void BSCoreServicesManager::OnGetExternalServerStatus(uint64_t aOperationId, bnet::UniquePtr<bnet::Status::ExtServerStatusResult>&& aupResult, bnet::BNetError aeErrorCode, const bnet::HttpResponseInfo& arHttpResponseInfo) {
-    BSBNetLogger::SubmitResponseForLogging(aOperationId, aeErrorCode, arHttpResponseInfo);
-    BSAsyncRequestBase* pPequestBase = pParent->GetRequest(aOperationId);
-    if (pPequestBase) {
-        typedef std::function<void(BNetResult, uint64_t, const BSExternalServerStatusInfo&)> Callback;
-        BSAsyncRequest<Callback>* pRequest = dynamic_cast<BSAsyncRequest<Callback>*>(pPequestBase);
-        if (pRequest) {
-            BNetResult eResult = GetBNetResult(aeErrorCode);
-            BSExternalServerStatusInfo statusInfo = { BSExternalServerStatusInfo::kUnknown, BSExternalServerStatusInfo::kUnknown };
-            if (aupResult.m_ptr && eResult == kSuccess) {
-                typedef bnet::Status::ExtServerStatusResult::StatusEntry Entry;
-                size_t count = aupResult.m_ptr->count;
-                const Entry* it = aupResult.m_ptr->begin();
-                const Entry* end = it + count;
-                for (; it != end; ++it) {
-                    Entry status(*it);
-                    if (!_stricmp(creationClubService, status.m_name.c_str()))
-                        statusInfo.eCreationClubStatus = GetBNetExtServerStatus(status.m_value);
-                    else if (!_stricmp(modsService, status.m_name.c_str()))
-                        statusInfo.eModsStatus = GetBNetExtServerStatus(status.m_value);
-                }
-            }
-            if (pRequest->callback)
-                pRequest->callback(eResult, aOperationId, statusInfo);
-        }
-        pParent->DeleteRequest(aOperationId);
-    }
-}
-}
-}   // namespace ns_BSPlatform_BSCoreServicesManager_OnGetExternalServerStatus
-#pragma pop_macro("creationClubService")
-#pragma pop_macro("freeStringStorage")
-#pragma pop_macro("modsService")
-#pragma pop_macro("orphanStringIterators")
 
 // @f4 0x1425dad40  VC/functional:673
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_ctor_lambda_b868380e {
@@ -1854,14 +1724,6 @@ void std_Func_class_Reset_alloc_BSExternalServerStatusInfo(std__Func_class *func
 namespace ns_BSPlatform_BSAsyncRequest_ctor_BSExternalServerStatusInfo {
 #define _VARIADIC_MAX 10
 
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(BSFixedString&&);
-    ~BSFixedString();
-private:
-    const char* data;
-};
 namespace bnet {
 class AsyncOperationProxy {
 public:

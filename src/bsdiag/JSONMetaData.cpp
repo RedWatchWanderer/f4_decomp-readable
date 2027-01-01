@@ -1066,13 +1066,13 @@ struct Entry;
 Entry* Json_Value_operator_index_char_jsoncpp(Table* table, void* key);
 void* Json_Value_operator_assign(Entry* entry, StringToken* token);
 
-void* BGSJSONUtil_Add64BitValue(Table* arData, void* apDataElementName, uint64_t auiValue)
+void BGSJSONUtil_Add64BitValue(Table* arData, void* apDataElementName, uint64_t auiValue)
 {
     StringToken token;
     char pvalue64[0x15];
     FormatTextBuffer(pvalue64, sizeof(pvalue64), "%llu", auiValue);
     StringToken* name = token.InitFromString(pvalue64);
-    return Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arData, apDataElementName), name);
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arData, apDataElementName), name);
 }
 }   // namespace ns_BGSJSONUtil_Add64BitValue
 

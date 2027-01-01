@@ -1,11 +1,70 @@
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "BSTArray_inst.h"
+#include "MemoryManager.h"
+
+// The game's operator new, which the standard allocator uses here.
+inline void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+
 #include <functional>
-#include <new>
-#include <typeinfo>
 
 // BSPlatform/BSCreationClubManager.cpp
+// src: PC_PDB_2019
+
+template <class T> class BSTArrayConstIterator
+{
+public:
+    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
+    ~BSTArrayConstIterator() {}
+    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
+    BSTArrayConstIterator& operator++() { ++pCurrent; return *this; }
+    const T& operator*() const { return *pCurrent; }
+    const T* operator->() const { return pCurrent; }
+
+private:
+    const T* pCurrent;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    BSTArray() {}
+    ~BSTArray() { Clear(); }
+
+    bool QEmpty() const { return size == 0; }
+    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(QEmpty() ? nullptr : QItems()); }
+    BSTArrayConstIterator<T> end() const { return BSTArrayConstIterator<T>(QEmpty() ? nullptr : QItems() + size); }
+    unsigned int Add(const T& arItem)
+    {
+        unsigned int iindex = AddUninitialized();
+        if (iindex != 0xffffffff)
+            ConstructItems(iindex, 1, arItem);
+        return iindex;
+    }
+
+private:
+    T* QItems() { return static_cast<T*>(this->QBuffer()); }
+    const T* QItems() const { return static_cast<const T*>(this->QBuffer()); }
+    unsigned int AddUninitialized() { return BSTArrayBase::AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->QAllocSize(), sizeof(T)); }
+    void ConstructItems(unsigned int auiIndex, unsigned int auiCount, const T& arSource);
+    void DestructItems(unsigned int auiIndex, unsigned int auiCount)
+    {
+        T* pitem = QItems() + auiIndex;
+        for (unsigned int i = 0; i < auiCount; i++, pitem++)
+            pitem->~T();
+    }
+    void Clear()
+    {
+        if (this->QBuffer())
+        {
+            DestructItems(0, size);
+            this->Deallocate();
+            size = 0;
+        }
+    }
+};
 
 namespace BSPlatform
 {
@@ -16,99 +75,59 @@ namespace BSPlatform
 
     class BSCreation
     {
+    public:
+        ~BSCreation();
+
+        bool bIsBrief;
+        bool bIsOwned;
+        bool bIsBundle;
+        unsigned char unk03[0x105];
     };
 
-    class BSCreationClubManager;
-}
+    typedef BSTArray<unsigned int, BSTArrayHeapAllocator> EntitlementIdList;
+    typedef BSTArray<BSCreation, BSTArrayHeapAllocator> CreationList;
+    typedef std::function<void(BNetResult, unsigned __int64, const EntitlementIdList&)> EntitlementListCallback;
+    typedef std::function<void(BNetResult, unsigned __int64, const CreationList&)> CreationListCallback;
 
-typedef std::function<void (BSPlatform::BNetResult, unsigned __int64, BSTArray<unsigned int, BSTArrayHeapAllocator> const&)> EntitlementListCallback;
-typedef std::function<void (BSPlatform::BNetResult, unsigned __int64, BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> const&)> CreationListCallback;
-
-namespace BSPlatform
-{
     class BSCreationClubManager
     {
     public:
-        unsigned __int64 GetVccsCatalogItemEntitlementListAsync(char const* apCatalogItemId, EntitlementListCallback aCallback);
-        unsigned __int64 GetBundleChildCreationsAsync(char const* apCatalogItemId, CreationListCallback aCallback);
+        unsigned __int64 GetBundleChildCreationsAsync(const char* apCatalogItemId, CreationListCallback aCallback);
+
+    private:
+        unsigned __int64 GetVccsCatalogItemEntitlementListAsync(const char* apCatalogItemId, EntitlementListCallback aCallback);
+        unsigned __int64 GetCreationsListFromVccsEntitlementsAsync(const EntitlementIdList& arEntitlementIdList, CreationListCallback aCallback);
     };
 }
 
-struct FunctionImplBase;
-
-// the storage of a std::function object: room for a small callable, then the pointer to the stored object
-struct FunctionStorage
-{
-    void* _Space[3];            // 0x00
-    FunctionImplBase* _Impl;    // 0x18
-};
-
-// what a std::function object points at
-struct FunctionImplBase
-{
-    virtual FunctionImplBase* Copy(void* apWhere) = 0;
-    virtual FunctionImplBase* Move(void* apWhere) = 0;
-    virtual void DoCall(BSPlatform::BNetResult, unsigned __int64, BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> const&) = 0;
-    virtual const type_info& TargetType() const = 0;
-    virtual void DeleteThis(bool abDeallocate) = 0;
-    virtual ~FunctionImplBase()
-    {
-    }
-};
-
-// the game's lambda: remembers the manager and the caller's callback
-struct BundleChildCreationsFunctor
-{
-    void operator()(BSPlatform::BNetResult, unsigned __int64, BSTArray<unsigned int, BSTArrayHeapAllocator> const&) const
-    {
-    }
-
-    BundleChildCreationsFunctor(BSPlatform::BSCreationClubManager* apManager, const CreationListCallback& arCallback)
-        : m_pManager(apManager)
-    {
-        new (&m_aCallback) CreationListCallback(arCallback);
-    }
-
-    ~BundleChildCreationsFunctor()
-    {
-        if (m_aCallback._Impl != 0)
-            m_aCallback._Impl->DeleteThis(m_aCallback._Impl != reinterpret_cast<FunctionImplBase*>(&m_aCallback));
-    }
-
-    BSPlatform::BSCreationClubManager* m_pManager;   // 0x00
-    FunctionStorage m_aCallback;                     // 0x08
-};
-
-// src: PC_PDB_2019 0x1425cf4b0
-namespace std_Func_class_Do_alloc_lambda_f0b55f18
-{
-    // stores a copy of the functor in the function object, using the allocator
-    void QDoAlloc(void* apFunction, BundleChildCreationsFunctor* apFunctor, void* apAllocator);
-}
-
-namespace std
-{
-    // the conversion of the game's functor: stores it through the game's allocator helper
-    template <>
-    template <>
-    inline
-#ifndef __clang__
-    void
-#endif
-    function<void (BSPlatform::BNetResult, unsigned __int64, BSTArray<unsigned int, BSTArrayHeapAllocator> const&)>::
-#ifdef __clang__   // _Reset is a member of the base class, which cannot be specialized through this one
-        function(BundleChildCreationsFunctor&& _Val)
-#else
-        _Reset<BundleChildCreationsFunctor>(BundleChildCreationsFunctor&& _Val)
-#endif
-    {
-        std::allocator<EntitlementListCallback> _Ax;
-        std_Func_class_Do_alloc_lambda_f0b55f18::QDoAlloc(this, &_Val, &_Ax);
-    }
-}
-
 // src: PC_PDB_2019 0x1425c7470
-unsigned __int64 BSPlatform::BSCreationClubManager::GetBundleChildCreationsAsync(char const* apCatalogItemId, CreationListCallback aCallback)
+// Asks for the entitlements of a bundle, and with their ids for the creations that belong to them. The caller gets those that are not
+// bundles themselves.
+unsigned __int64 BSPlatform::BSCreationClubManager::GetBundleChildCreationsAsync(const char* apCatalogItemId, CreationListCallback aCallback)
 {
-    return GetVccsCatalogItemEntitlementListAsync(apCatalogItemId, BundleChildCreationsFunctor(this, aCallback));
+    unsigned __int64 uirequestId = GetVccsCatalogItemEntitlementListAsync(apCatalogItemId,
+        [this, aCallback](BNetResult aeResult, unsigned __int64 auiOriginalRequestId, const EntitlementIdList& arEntitlementIdList)
+        {
+            if (aeResult == BNET_SUCCESS && !arEntitlementIdList.QEmpty())
+            {
+                GetCreationsListFromVccsEntitlementsAsync(arEntitlementIdList,
+                    [aCallback, auiOriginalRequestId](BNetResult aeResult, unsigned __int64, const CreationList& arCreations)
+                    {
+                        CreationList creations;
+                        if (aeResult == BNET_SUCCESS)
+                        {
+                            for (BSTArrayConstIterator<BSCreation> it = arCreations.begin(); it != arCreations.end(); ++it)
+                            {
+                                if (!it->bIsBundle)
+                                    creations.Add(*it);
+                            }
+                        }
+                        if (aCallback)
+                            aCallback(aeResult, auiOriginalRequestId, creations);
+                    });
+            }
+            else if (aCallback)
+                aCallback(aeResult, auiOriginalRequestId, CreationList());
+        });
+    return uirequestId;
 }

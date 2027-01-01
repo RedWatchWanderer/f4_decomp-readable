@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/Explosion in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -15,6 +16,7 @@
 #include "types/ActorCause.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "layout/BSPointerHandle_Explosion.h"
+#include "BSTArray.inl"
 
 // @f4 0x140facda0  game/ai/combat/Explosion.cpp:2394
 namespace ns_Explosion_Revert {
@@ -249,21 +251,11 @@ uint32_t BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Add(SmallPointerAr
 
 // @f4 0x140fb5a30  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_Manager {
-struct Explosion_Manager_TransientRefData;  // Explosion::Manager::TransientRefData
-
-// BSTArray<Explosion::Manager::TransientRefData, BSTArrayHeapAllocator>
-struct Explosion_Manager_TransientRefDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct TransientRefData {
+    uint64_t f[1];   // size 0x8
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t Explosion_Manager_TransientRefDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(Explosion::Manager::TransientRefData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_Manager
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_Manager::TransientRefData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140fb5a70  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSPointerHandle_Explosion {
@@ -312,53 +304,16 @@ uint32_t Array::BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_AddUninitia
 
 // @f4 0x140fb6150  bscore/BSTArray.inl:745
 namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert {
-// A BSTArray of 24-byte items laid out as the engine's arrays are.
-struct Item24Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A 24-byte item of three words.
 struct ExplodedLimb {
-    uint64_t word0;
-    uint64_t pLimbCondition;
-    uint64_t word2;
+    uint64_t f[3];   // size 0x18
 };
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* items, uint32_t capacity,
-                   uint32_t index, uint32_t itemSize);
-
-bool BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert(Item24Array* array, uint32_t aiIndex, const ExplodedLimb* aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex,
-                                  sizeof(ExplodedLimb));
-    if (bres) {
-        ExplodedLimb* slot = &static_cast<ExplodedLimb*>(array->allocator.data)[aiIndex];
-        if (slot) {
-            *slot = *aValue;
-        }
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert
+template bool BSTArray<ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert::ExplodedLimb, BSTArrayHeapAllocator>::Insert(unsigned int, const ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert::ExplodedLimb&);
 
 // @f4 0x140fb61e0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_Explosion {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_InsertUninitialized_Explosion(uint32_t count);
+struct ExplodedLimb {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_InsertUninitialized_Explosion(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 24);
-}
 }   // namespace ns_BSTArray_InsertUninitialized_Explosion
+template bool BSTArray<ns_BSTArray_InsertUninitialized_Explosion::ExplodedLimb, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);

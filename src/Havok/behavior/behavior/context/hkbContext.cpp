@@ -915,7 +915,7 @@ extern "C" void hkQueue_hkbEvent_enqueue(void* self, void* value);
 
 struct VTable {
     uint64_t unk_field_1[4];
-    uint32_t (*func20)(void* self, uint32_t value);
+    uint32_t (*getExternal)(void* self, uint32_t value);
 };
 
 struct hkbSymbolIdMap {
@@ -925,7 +925,7 @@ struct hkbSymbolIdMap {
 extern "C" void hkbEventQueue_enqueueWithInternalId_hkbEvent(void* self, hkbEvent* event, hkbSymbolIdMap* eventIdMap)
 {
     if (eventIdMap != nullptr) {
-        uint32_t result = eventIdMap->vtable->func20(eventIdMap, static_cast<uint32_t>(event->m_id));
+        uint32_t result = eventIdMap->vtable->getExternal(eventIdMap, static_cast<uint32_t>(event->m_id));
         event->m_id = result;
     }
     hkQueue_hkbEvent_enqueue(self, event);

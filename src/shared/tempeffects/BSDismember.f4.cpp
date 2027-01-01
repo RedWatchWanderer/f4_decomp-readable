@@ -272,7 +272,7 @@ public:
     void (*destructor)(NiAVObject *, unsigned);
     void (*DeleteThis)(NiAVObject *);
     void *other[43];
-    void (*setCulled)(NiAVObject *, bool);
+    void (*SetAppCulled)(NiAVObject *, bool);
   } *vtable;
   long m_uiRefCount;
   char sceneState[0xfc];
@@ -481,7 +481,7 @@ void BGSDismembermentManager::AddFinalizeDismembermentObject(
     detachObj.Second = abRetarget3D;
     pfinalizeData->DetachObjects.Add(detachObj);
   } else {
-    apObject->vtable->setCulled(apObject, true);
+    apObject->vtable->SetAppCulled(apObject, true);
     pfinalizeData->UncullObjects.Add(apObject);
   }
 }

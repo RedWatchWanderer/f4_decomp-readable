@@ -1,4 +1,6 @@
 // Functions of game/interface/menus/CreationClubMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
@@ -59,6 +61,7 @@
 #include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
 #include "layout/BSTArray_BNetImage.h"
 #include "layout/std_unique_ptr_char_0.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace CreationClub { struct DownloadImageRequest; }
@@ -496,10 +499,10 @@ namespace ns_CreationClubMenu_UpdateCreationClub_RenderLock {
 void CreationClub_ProcessPendingImageLoads();
 void* CreationClub_TryCleanUpTextureData();
 
-void* CreationClubMenu_UpdateCreationClub_RenderLock()
+void CreationClubMenu_UpdateCreationClub_RenderLock()
 {
     CreationClub_ProcessPendingImageLoads();
-    return CreationClub_TryCleanUpTextureData();
+    CreationClub_TryCleanUpTextureData();
 }
 }   // namespace ns_CreationClubMenu_UpdateCreationClub_RenderLock
 
@@ -510,10 +513,10 @@ namespace ns_CreationClubMenu_PreDisplay {
 void CreationClub_ProcessPendingImageLoads();
 void* CreationClub_TryCleanUpTextureData();
 
-void* CreationClubMenu_PreDisplay()
+void CreationClubMenu_PreDisplay()
 {
     CreationClub_ProcessPendingImageLoads();
-    return CreationClub_TryCleanUpTextureData();
+    CreationClub_TryCleanUpTextureData();
 }
 }   // namespace ns_CreationClubMenu_PreDisplay
 
@@ -10293,71 +10296,16 @@ void* ScalarDeletingDestructor(CreationClub::StringStringRequest* object, unsign
 }   // namespace ns_CreationClub_StringStringRequest_scalar_deleting_dtor
 
 // @f4 0x140b5c930  bscore/BSTArray.inl:584
-namespace ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_Add
+namespace ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_Add { struct AsyncModRequest; }   // CreationClub::AsyncModRequest
+template unsigned int BSTArray<ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_Add::AsyncModRequest*, BSTArrayHeapAllocator>::Add(ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_Add::AsyncModRequest* const&);
 
 // @f4 0x140b5c990  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& keyword)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
-    return iindex;
-}
+namespace CreationClub { struct DownloadCreationData; }
+template unsigned int BSTArray<CreationClub::DownloadCreationData*, BSTArrayHeapAllocator>::Add(CreationClub::DownloadCreationData*&&);
 
 // @f4 0x140b5c9f0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_CreationClub_DownloadImageRequest_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_CreationClub_DownloadImageRequest_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_CreationClub_DownloadImageRequest_BSTArrayHeapAllocator_Add
+namespace ns_BSTArray_CreationClub_DownloadImageRequest_BSTArrayHeapAllocator_Add { struct DownloadImageRequest; }   // CreationClub::DownloadImageRequest
+template unsigned int BSTArray<ns_BSTArray_CreationClub_DownloadImageRequest_BSTArrayHeapAllocator_Add::DownloadImageRequest*, BSTArrayHeapAllocator>::Add(ns_BSTArray_CreationClub_DownloadImageRequest_BSTArrayHeapAllocator_Add::DownloadImageRequest* const&);
 
 // @f4 0x140b5cae0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_Add_CreationClubMenu {
@@ -10476,58 +10424,16 @@ uint32_t BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_Add(BSTArray_
 }   // namespace ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_Add_CreationClubMenu
 
 // @f4 0x140b5cc70  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_CreationClub_AsyncModRequest {
-struct CreationClub_AsyncModRequest;  // CreationClub::AsyncModRequest
-
-// BSTArray<CreationClub::AsyncModRequest*, BSTArrayHeapAllocator>
-struct CreationClub_AsyncModRequestPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CreationClub_AsyncModRequestPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(CreationClub_AsyncModRequest*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_CreationClub_AsyncModRequest
+namespace ns_BSTArray_AddUninitialized_CreationClub_AsyncModRequest { struct AsyncModRequest; }   // CreationClub::AsyncModRequest
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_CreationClub_AsyncModRequest::AsyncModRequest*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140b5ccb0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_DownloadCreationData {
-struct CreationClub_DownloadCreationData;  // CreationClub::DownloadCreationData
-
-// BSTArray<CreationClub::DownloadCreationData*, BSTArrayHeapAllocator>
-struct CreationClub_DownloadCreationDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CreationClub_DownloadCreationDataPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(CreationClub_DownloadCreationData*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_DownloadCreationData
+namespace ns_BSTArray_AddUninitialized_DownloadCreationData { struct DownloadCreationData; }   // CreationClub::DownloadCreationData
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_DownloadCreationData::DownloadCreationData*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140b5ccf0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_CreationClub_DownloadImageRequest {
-struct CreationClub_DownloadImageRequest;  // CreationClub::DownloadImageRequest
-
-// BSTArray<CreationClub::DownloadImageRequest*, BSTArrayHeapAllocator>
-struct CreationClub_DownloadImageRequestPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CreationClub_DownloadImageRequestPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(CreationClub_DownloadImageRequest*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_CreationClub_DownloadImageRequest
+namespace ns_BSTArray_AddUninitialized_CreationClub_DownloadImageRequest { struct DownloadImageRequest; }   // CreationClub::DownloadImageRequest
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_CreationClub_DownloadImageRequest::DownloadImageRequest*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140b5cd30  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_CreationClubMenu {
@@ -10549,120 +10455,39 @@ uint32_t BSStringTChar1DynamicMemoryManagementPolArray::AddUninitialized()
 
 // @f4 0x140b5cd70  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_AddUninitialized {
-struct BSPlatform_BNetImage;  // BSPlatform::BNetImage
-
-// BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>
-struct BSPlatform_BNetImageArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BNetImage {
+    uint64_t f[3];   // size 0x18
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPlatform_BNetImageArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(BSPlatform::BNetImage) */);
-}
 }   // namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_AddUninitialized::BNetImage, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140b5cdb0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_AddUninitialized {
-struct BSPlatform_BSCreation;  // BSPlatform::BSCreation
-
-// BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>
-struct BSPlatform_BSCreationArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BSCreation {
+    uint64_t f[33];   // size 0x108
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPlatform_BSCreationArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 264  /* sizeof(BSPlatform::BSCreation) */);
-}
 }   // namespace ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_AddUninitialized::BSCreation, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140b5cdf0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSLegalDocument {
-struct BSPlatform_BSLegalDocument;  // BSPlatform::BSLegalDocument
-
-// BSTArray<BSPlatform::BSLegalDocument, BSTArrayHeapAllocator>
-struct BSPlatform_BSLegalDocumentArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BSLegalDocument {
+    uint64_t f[8];   // size 0x40
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPlatform_BSLegalDocumentArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 64  /* sizeof(BSPlatform::BSLegalDocument) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BSLegalDocument
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BSLegalDocument::BSLegalDocument, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140b5ce30  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_Clear {
-struct CreationClub_AsyncModRequest;  // CreationClub::AsyncModRequest
-
-// BSTArray<CreationClub::AsyncModRequest*, BSTArrayHeapAllocator>
-struct CreationClub_AsyncModRequestPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CreationClub_AsyncModRequestPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_Clear
+namespace ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_Clear { struct AsyncModRequest; }   // CreationClub::AsyncModRequest
+template void BSTArray<ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_Clear::AsyncModRequest*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140b5ce60  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator_Clear {
-struct CreationClub_DownloadCreationData;  // CreationClub::DownloadCreationData
-
-// BSTArray<CreationClub::DownloadCreationData*, BSTArrayHeapAllocator>
-struct CreationClub_DownloadCreationDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CreationClub_DownloadCreationDataPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator_Clear
+namespace ns_BSTArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator_Clear { struct DownloadCreationData; }   // CreationClub::DownloadCreationData
+template void BSTArray<ns_BSTArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator_Clear::DownloadCreationData*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140b5ce90  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_CreationClub_DownloadImageRequest_BSTArrayHeapAllocator_Clear {
-struct CreationClub_DownloadImageRequest;  // CreationClub::DownloadImageRequest
-
-// BSTArray<CreationClub::DownloadImageRequest*, BSTArrayHeapAllocator>
-struct CreationClub_DownloadImageRequestPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CreationClub_DownloadImageRequestPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_CreationClub_DownloadImageRequest_BSTArrayHeapAllocator_Clear
+namespace ns_BSTArray_CreationClub_DownloadImageRequest_BSTArrayHeapAllocator_Clear { struct DownloadImageRequest; }   // CreationClub::DownloadImageRequest
+template void BSTArray<ns_BSTArray_CreationClub_DownloadImageRequest_BSTArrayHeapAllocator_Clear::DownloadImageRequest*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140b5cec0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_CreationClubMenu {
@@ -10881,28 +10706,16 @@ void BSPlatform_BSLegalDocumentArray::ConstructDefaultItems(uint32_t aiStartInde
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSLegalDocument
 
 // @f4 0x140b5d210  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_AsyncModRequest {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_AsyncModRequest()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_AsyncModRequest
+namespace ns_BSTArray_DestructItems_AsyncModRequest { struct AsyncModRequest; }   // CreationClub::AsyncModRequest
+template void BSTArray<ns_BSTArray_DestructItems_AsyncModRequest::AsyncModRequest*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140b5d220  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_DownloadCreationData {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_DownloadCreationData()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_DownloadCreationData
+namespace ns_BSTArray_DestructItems_DownloadCreationData { struct DownloadCreationData; }   // CreationClub::DownloadCreationData
+template void BSTArray<ns_BSTArray_DestructItems_DownloadCreationData::DownloadCreationData*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140b5d230  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_CreationClub_DownloadImageRequest {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_CreationClub_DownloadImageRequest()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_CreationClub_DownloadImageRequest
+namespace ns_BSTArray_DestructItems_CreationClub_DownloadImageRequest { struct DownloadImageRequest; }   // CreationClub::DownloadImageRequest
+template void BSTArray<ns_BSTArray_DestructItems_CreationClub_DownloadImageRequest::DownloadImageRequest*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140b5d240  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_CreationClubMenu {
@@ -11164,23 +10977,11 @@ void Array::BSTArray_InitialReserve_CreationClubMenu(uint32_t aiReserveSize)
 
 // @f4 0x140b5d630  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_InitialReserve {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
+struct BNetImage {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 24);
-}
 }   // namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_InitialReserve::BNetImage, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140b5d6c0  game/interface/menus/CreationClubMenu.cpp:477
 namespace ns_CreationClub_DownloadedTextureData_IsTextureNameMatch {
@@ -11207,74 +11008,20 @@ extern "C" bool CreationClub_DownloadedTextureData_IsTextureNameMatch(void* self
 }   // namespace ns_CreationClub_DownloadedTextureData_IsTextureNameMatch
 
 // @f4 0x140b5d730  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_MoveItems {
-struct CreationClub_AsyncModRequest;  // CreationClub::AsyncModRequest
-
-// BSTArray<CreationClub::AsyncModRequest*, BSTArrayHeapAllocator>
-struct CreationClub_AsyncModRequestPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void CreationClub_AsyncModRequestPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(CreationClub_AsyncModRequest*));
-}
-}   // namespace ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_MoveItems
+namespace ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_MoveItems { struct AsyncModRequest; }   // CreationClub::AsyncModRequest
+template void BSTArray<ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_MoveItems::AsyncModRequest*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140b5d760  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_CreationClub {
-struct CreationClub_DownloadCreationData;  // CreationClub::DownloadCreationData
-
-// BSTArray<CreationClub::DownloadCreationData*, BSTArrayHeapAllocator>
-struct CreationClub_DownloadCreationDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void CreationClub_DownloadCreationDataPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(CreationClub_DownloadCreationData*));
-}
-}   // namespace ns_BSTArray_MoveItems_CreationClub
+namespace ns_BSTArray_MoveItems_CreationClub { struct DownloadCreationData; }   // CreationClub::DownloadCreationData
+template void BSTArray<ns_BSTArray_MoveItems_CreationClub::DownloadCreationData*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140b5d9f0  bscore/BSTArray.inl:1040
-void BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+namespace CreationClub { struct AsyncModRequest; }
+template void BSTArray<CreationClub::AsyncModRequest*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140b5da50  bscore/BSTArray.inl:1040
-void BSTArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+namespace CreationClub { struct DownloadCreationData; }
+template void BSTArray<CreationClub::DownloadCreationData*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140b5dab0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_RemoveAt {
@@ -11325,67 +11072,24 @@ BSTArrayIterator_CreationClub_AsyncModRequest_ptr PointerArray::BSTArray_Creatio
 }   // namespace ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_RemoveAt
 
 // @f4 0x140b5db70  bscore/BSTArray.h:588
-namespace ns_BSTArray_RemoveFirst_CreationClub {
-struct BSTArray_CreationClub_DownloadCreationData_ptr { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
-
-void BSTArrayBase_MoveItems(char*, char*, uint32_t, uint32_t, uint32_t, uint32_t);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTArray_RemoveFirst_CreationClub(BSTArray_CreationClub_DownloadCreationData_ptr* self)
-{
-    uint32_t value1 = self->iSize;
-    if (value1 == 1) {
-        char* value5 = reinterpret_cast<char*>(self->pBuffer);
-        if (value5 != 0) {
-            self->iSize = 0;
-            return;
-        }
-        return;
-    }
-    char* value2 = reinterpret_cast<char*>(self->pBuffer);
-    uint32_t value3 = value1 - 1;
-    BSTArrayBase_MoveItems((reinterpret_cast<char*>(self) + 0x10), value2, 0, 1, value3, 0x8);
-    self->iSize -= 1;
-}
-}   // namespace ns_BSTArray_RemoveFirst_CreationClub
+namespace ns_BSTArray_RemoveFirst_CreationClub { struct DownloadCreationData; }   // CreationClub::DownloadCreationData
+template void BSTArray<ns_BSTArray_RemoveFirst_CreationClub::DownloadCreationData*, BSTArrayHeapAllocator>::RemoveFirst();
 
 // @f4 0x140b5dbc0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct BSCreation {
+    uint64_t f[33];   // size 0x108
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 264);
-}
 }   // namespace ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_SetAllocSize::BSCreation, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140b5dc00  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct BSLegalDocument {
+    uint64_t f[8];   // size 0x40
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 64);
-}
 }   // namespace ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_SetAllocSize::BSLegalDocument, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140b5dc90  Scaleform/src/gfx/gfx_player.h:945
 namespace ns_Scaleform_GFx_Value_SetNull {
@@ -12132,12 +11836,12 @@ struct std_Func_impl_Do_call_Callable_fun_BSPlatform_Callback
     void* unk00;
     void* (*function)(uint32_t id, void* object); // 0x08
 
-    void* std_Func_impl_Do_call_Callable_fun_BSPlatform(const uint32_t* id, void* const* object) const;
+    void std_Func_impl_Do_call_Callable_fun_BSPlatform(const uint32_t* id, void* const* object) const;
 };
 
-void* std_Func_impl_Do_call_Callable_fun_BSPlatform_Callback::std_Func_impl_Do_call_Callable_fun_BSPlatform(const uint32_t* id, void* const* object) const
+void std_Func_impl_Do_call_Callable_fun_BSPlatform_Callback::std_Func_impl_Do_call_Callable_fun_BSPlatform(const uint32_t* id, void* const* object) const
 {
-    return function(*id, *object);
+    function(*id, *object);
 }
 
 // @f4 0x140b5e520  VC/functional:239
@@ -12171,12 +11875,12 @@ struct std_Func_impl_Do_call_Callable_fun_int_Callback
     void* unk00;
     void* (*function)(uint32_t id, void* object, uint32_t value); // 0x08
 
-    void* std_Func_impl_Do_call_Callable_fun_int(const uint32_t* id, void* const* object, const uint32_t* value) const;
+    void std_Func_impl_Do_call_Callable_fun_int(const uint32_t* id, void* const* object, const uint32_t* value) const;
 };
 
-void* std_Func_impl_Do_call_Callable_fun_int_Callback::std_Func_impl_Do_call_Callable_fun_int(const uint32_t* id, void* const* object, const uint32_t* value) const
+void std_Func_impl_Do_call_Callable_fun_int_Callback::std_Func_impl_Do_call_Callable_fun_int(const uint32_t* id, void* const* object, const uint32_t* value) const
 {
-    return function(*id, *object, *value);
+    function(*id, *object, *value);
 }
 
 // @f4 0x140b5e5c0  VC/functional:239
@@ -12186,12 +11890,12 @@ struct std_Func_impl_Do_call_Callable_fun_char_Callback
     void* unk00;
     void* (*function)(uint32_t id, void* object, void* value); // 0x08
 
-    void* std_Func_impl_Do_call_Callable_fun_char(const uint32_t* id, void* const* object, void* const* value) const;
+    void std_Func_impl_Do_call_Callable_fun_char(const uint32_t* id, void* const* object, void* const* value) const;
 };
 
-void* std_Func_impl_Do_call_Callable_fun_char_Callback::std_Func_impl_Do_call_Callable_fun_char(const uint32_t* id, void* const* object, void* const* value) const
+void std_Func_impl_Do_call_Callable_fun_char_Callback::std_Func_impl_Do_call_Callable_fun_char(const uint32_t* id, void* const* object, void* const* value) const
 {
-    return function(*id, *object, *value);
+    function(*id, *object, *value);
 }
 
 // @f4 0x140b5e5e0  VC/xrefwrap:321
@@ -12936,7 +12640,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -12955,7 +12659,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_int_CreationClubMenu(std__
     OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
+        block->_Delete_this(static_cast<const void*>(block) != self);
         self->_Impl = NULL;
     }
 }
@@ -13002,7 +12706,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -13021,7 +12725,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_CreationClubMenu(std__Func
     OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
+        block->_Delete_this(static_cast<const void*>(block) != self);
         self->_Impl = NULL;
     }
 }
@@ -13266,103 +12970,43 @@ void* BSTArray_begin_CreationClubMenu(BSTArray_BSStringT_char_1_DynamicMemoryMan
 
 // @f4 0x140b5f000  bscore/BSTArray.inl:276
 namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_begin {
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct BSTArray_BSPlatform_BNetImage {
-    void* pBuffer;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t iSize;      // +0x10
+struct BNetImage {
+    uint64_t f[3];   // size 0x18
 };
-
-void* BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_begin(BSTArray_BSPlatform_BNetImage* self, void** dst)
-{
-    if (self->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->pBuffer;
-    return dst;
-}
 }   // namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_begin
+template BSTArrayConstIterator<ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_begin::BNetImage> BSTArray<ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_begin::BNetImage, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x140b5f020  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_begin_CreationClubMenu {
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct BSTArray_BSPlatform_BSCreation {
-    void* pBuffer;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t iSize;      // +0x10
+struct BSCreation {
+    uint64_t f[33];   // size 0x108
 };
-
-void* BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_begin_CreationClubMenu(BSTArray_BSPlatform_BSCreation* self, void** dst)
-{
-    if (self->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->pBuffer;
-    return dst;
-}
 }   // namespace ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_begin_CreationClubMenu
+template BSTArrayIterator<ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_begin_CreationClubMenu::BSCreation> BSTArray<ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_begin_CreationClubMenu::BSCreation, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140b5f040  bscore/BSTArray.inl:276
 namespace ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_begin_CreationClubMenu_2 {
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct BSTArray_BSPlatform_BSCreation {
-    void* pBuffer;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t iSize;      // +0x10
+struct BSCreation {
+    uint64_t f[33];   // size 0x108
 };
-
-void* BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_begin_CreationClubMenu_2(BSTArray_BSPlatform_BSCreation* self, void** dst)
-{
-    if (self->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->pBuffer;
-    return dst;
-}
 }   // namespace ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_begin_CreationClubMenu_2
+template BSTArrayConstIterator<ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_begin_CreationClubMenu_2::BSCreation> BSTArray<ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_begin_CreationClubMenu_2::BSCreation, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x140b5f060  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_begin_CreationClubMenu {
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct BSTArray_BSPlatform_BSLegalDocument {
-    void* pBuffer;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t iSize;      // +0x10
+struct BSLegalDocument {
+    uint64_t f[8];   // size 0x40
 };
-
-void* BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_begin_CreationClubMenu(BSTArray_BSPlatform_BSLegalDocument* self, void** dst)
-{
-    if (self->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->pBuffer;
-    return dst;
-}
 }   // namespace ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_begin_CreationClubMenu
+template BSTArrayIterator<ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_begin_CreationClubMenu::BSLegalDocument> BSTArray<ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_begin_CreationClubMenu::BSLegalDocument, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140b5f080  bscore/BSTArray.inl:276
 namespace ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_begin_CreationClubMenu_2 {
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct BSTArray_BSPlatform_BSLegalDocument {
-    void* pBuffer;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t iSize;      // +0x10
+struct BSLegalDocument {
+    uint64_t f[8];   // size 0x40
 };
-
-void* BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_begin_CreationClubMenu_2(BSTArray_BSPlatform_BSLegalDocument* self, void** dst)
-{
-    if (self->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->pBuffer;
-    return dst;
-}
 }   // namespace ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_begin_CreationClubMenu_2
+template BSTArrayConstIterator<ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_begin_CreationClubMenu_2::BSLegalDocument> BSTArray<ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_begin_CreationClubMenu_2::BSLegalDocument, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x140b5f0a0  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_Callable_fun_BNetResult {
@@ -13528,82 +13172,27 @@ extern "C" uint64_t* BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_end(Sou
 
 // @f4 0x140b5f340  bscore/BSTArray.inl:308
 namespace ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_end_CreationClubMenu {
-struct BSTArray_BSPlatform_BSCreation
-{
-    uint64_t pBuffer;
-    uint64_t unk08;
-    uint32_t iSize;
+struct BSCreation {
+    uint64_t f[33];   // size 0x108
 };
-
-extern "C" uint64_t* BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_end_CreationClubMenu(BSTArray_BSPlatform_BSCreation* rcx, uint64_t* rdx)
-{
-    if (rcx->iSize == 0)
-    {
-        *rdx = 0;
-        return rdx;
-    }
-
-    uint64_t val = rcx->pBuffer + (static_cast<uint64_t>(rcx->iSize) * 0x108);
-    *rdx = val;
-    return rdx;
-}
 }   // namespace ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_end_CreationClubMenu
+template BSTArrayIterator<ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_end_CreationClubMenu::BSCreation> BSTArray<ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_end_CreationClubMenu::BSCreation, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140b5f370  bscore/BSTArray.inl:297
 namespace ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_end_CreationClubMenu_2 {
-struct BSTArray_BSPlatform_BSCreation
-{
-    uint64_t pBuffer;
-    uint64_t unk08;
-    uint32_t iSize;
+struct BSCreation {
+    uint64_t f[33];   // size 0x108
 };
-
-extern "C" uint64_t* BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_end_CreationClubMenu_2(BSTArray_BSPlatform_BSCreation* rcx, uint64_t* rdx)
-{
-    if (rcx->iSize == 0)
-    {
-        *rdx = 0;
-        return rdx;
-    }
-
-    uint64_t val = rcx->pBuffer + (static_cast<uint64_t>(rcx->iSize) * 0x108);
-    *rdx = val;
-    return rdx;
-}
 }   // namespace ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_end_CreationClubMenu_2
+template BSTArrayConstIterator<ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_end_CreationClubMenu_2::BSCreation> BSTArray<ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_end_CreationClubMenu_2::BSCreation, BSTArrayHeapAllocator>::end() const;
 
 // @f4 0x140b5f3a0  bscore/BSTArray.inl:308
 namespace ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_end_CreationClubMenu {
-struct ArrayEntry
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+struct BSLegalDocument {
+    uint64_t f[8];   // size 0x40
 };
-
-struct EntryIterator
-{
-    ArrayEntry* current;
-
-    EntryIterator(ArrayEntry* entry) : current(entry) {}
-};
-
-struct EntryArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    EntryIterator BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_end_CreationClubMenu() const;
-};
-
-// Returns the iterator one past the last entry (null for an empty array).
-EntryIterator EntryArray::BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_end_CreationClubMenu() const
-{
-    return EntryIterator(size == 0 ? 0 : static_cast<ArrayEntry*>(data) + size);
-}
 }   // namespace ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_end_CreationClubMenu
+template BSTArrayIterator<ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_end_CreationClubMenu::BSLegalDocument> BSTArray<ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_end_CreationClubMenu::BSLegalDocument, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140b5f3c0  bscore/BSTArray.inl:297
 extern "C" uint64_t* BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_end_CreationClubMenu_2(SourceStruct* self, uint64_t* dest) {
@@ -13644,7 +13233,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Cre
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CreationClubMenu() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CreationClubMenu() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -13653,7 +13242,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Creati
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CreationClubMenu);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CreationClubMenu);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CreationClubMenu
 
@@ -13774,10 +13363,10 @@ void atexit_CreationClub_CurrentCreation();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_CreationClub_CurrentCreation()
+void init_CreationClub_CurrentCreation()
 {
     BSPlatform_BSCreation_ctor(&CreationClub_CurrentCreation);
-    return atexit_atonexit(atexit_CreationClub_CurrentCreation);
+    atexit_atonexit(atexit_CreationClub_CurrentCreation);
 }
 }   // namespace ns_init_CreationClub_CurrentCreation
 
@@ -13927,14 +13516,14 @@ void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
 void TMenuFactory_CreationClubMenu_g_pCreationClubMenuNameA_CreateMenu();
 
-uint64_t init_g_CreationClubMenuFactory()
+void init_g_CreationClubMenuFactory()
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "CreationClubMenu", (void*)&TMenuFactory_CreationClubMenu_g_pCreationClubMenuNameA_CreateMenu, 0);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "CreationClubMenu", (void*)&TMenuFactory_CreationClubMenu_g_pCreationClubMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_CreationClubMenuFactory
 

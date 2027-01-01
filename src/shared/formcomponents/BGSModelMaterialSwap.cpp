@@ -229,7 +229,7 @@ public:
     virtual void GetEnchantmentArray();
     virtual void DeleteEnchantmentArray();
     virtual void CreateEnchantmentArray();
-    virtual const MaterialSwapArray* GetMaterialSwaps() const;
+    virtual const MaterialSwapArray* GetMaterialSwapArray() const;
     virtual void DeleteMaterialSwapArray();
     virtual void CreateMaterialSwapArray();
     virtual void GetWeight();
@@ -307,7 +307,7 @@ void BGSModelMaterialSwap::SwapMaterials(
 
     if (apInstData)
     {
-        const MaterialSwapArray* pswapA = apInstData->GetMaterialSwaps();
+        const MaterialSwapArray* pswapA = apInstData->GetMaterialSwapArray();
         if (pswapA)
         {
             SwapMaterialsFunctor functor;
@@ -669,11 +669,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -691,9 +691,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_c3b424f4(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
+        if (Leaf* leaf = apAVObject->IsGeometry()) {
             result = BGSModelMaterialSwap_lambda_c3b424f4_operator_call(visitor, leaf);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -1286,9 +1286,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSModelMat
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSModelMaterialSwap()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSModelMaterialSwap()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSModelMaterialSwap);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSModelMaterialSwap);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSModelMaterialSwap
 
@@ -1297,9 +1297,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSModelMate
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSModelMaterialSwap()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSModelMaterialSwap()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSModelMaterialSwap);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSModelMaterialSwap);
 }
 
 // @f4 0x1429a2910  bsanimation/BSSubGraphDataTypes.h:71

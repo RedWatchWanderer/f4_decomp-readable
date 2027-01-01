@@ -12,45 +12,8 @@
 #include "types/BaseExtraList.h"
 #include "types/PositionPlayerEvent.h"
 #include "enums/DETECTION_PRIORITY.h"
+#include "NiPointer.h"
 
-// src: PC_PDB_2019 (NiPointer<Actor>, the one member); the special members are the engine's usual intrusive
-// reference counting, written out here.
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-            {
-                apObject->IncRefCount();
-            }
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-            {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-};
 
 // One entry of the handle manager's table. src: reasoned from GetSmartPointer.
 struct HandleEntry
@@ -83,7 +46,7 @@ public:
             uint32_t uiEntryFlags = rEntry.uiFlags;
             if ((uiEntryFlags & 0x04000000) && (uiEntryFlags & 0x3E00000) == uiAge)
             {
-                if ((static_cast<uint32_t>(arSmartPointer.m_pObject->m_uiRefCount) >> 11) == uiIndex)
+                if ((static_cast<uint32_t>(arSmartPointer->m_uiRefCount) >> 11) == uiIndex)
                 {
                     return arSmartPointer != 0;
                 }

@@ -315,25 +315,6 @@ void BSEffectShaderProperty_RegisterStreamables(void)
 // @f4 0x1427ca810  bsshader/shaders/BSEffectShaderProperty.cpp:163
 namespace ns_BSEffectShaderProperty_SaveBinary {
 
-struct NiBinaryStream
-{
-    virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void Seek() = 0;
-    virtual void GetPosition() = 0;
-    virtual void GetBufferInfo() = 0;
-    virtual void DoRead() = 0;
-    virtual uint64_t DoWrite(const void* data, uint32_t size) = 0;
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream
 {
     uint8_t unk00[0x3a0];
@@ -1145,26 +1126,6 @@ void NiStreamLoadBinary<NiColorA>(NiStream& kStream, NiColorA& value)
 
 // @f4 0x1427cbc60  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiColorA {
-// Binary output with a running byte position.
-struct NiBinaryStream
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(const void* data, uint32_t size);  // slot 6
-
-    uint64_t m_uiAbsoluteCurrentPos;  // 0x08
-    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // Stream that objects save themselves into.
 struct NiStream
 {

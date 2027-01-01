@@ -324,7 +324,7 @@ public:
     virtual ~BSISoundOutputModel();
     virtual bool ReservedSlot01();
     virtual bool DoGetHasSpeakerBias() const;
-    virtual void GetSpeakerPosition(uint32_t auiChannels, uint32_t auiChannel, BSSpeakerPosition& arPosition) const;
+    virtual void DoGetSpeakerBias(uint32_t auiChannels, uint32_t auiChannel, BSSpeakerPosition& arPosition) const;
     virtual void ReservedSlot04();
     virtual void ReservedSlot05();
     virtual void ReservedSlot06();
@@ -462,7 +462,7 @@ void BSXAudio2GameSound::OutputModelChangedImpl()
         for (uint32_t uisrcChan = 0; uisrcChan < DSPSettings.SrcChannelCount; ++uisrcChan)
         {
             BSSpeakerPosition position;
-            pOutputModel->GetSpeakerPosition(DSPSettings.SrcChannelCount, uisrcChan, position);
+            pOutputModel->DoGetSpeakerBias(DSPSettings.SrcChannelCount, uisrcChan, position);
             MixToSpeakerConfig(position, BSXAudio2GameSound_pAudioImplementation->QChannelMask(), pfloats);
             for (uint32_t j = 0; j < DSPSettings.DstChannelCount; ++j)
                 DSPSettings.pMatrixCoefficients[DSPSettings.SrcChannelCount * j + uisrcChan] = pfloats[j];

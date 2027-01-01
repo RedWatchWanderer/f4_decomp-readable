@@ -190,7 +190,7 @@ namespace BSScript {
 	public:
 		virtual ~IObjectHandlePolicy();
 		virtual bool HandleIsType(unsigned int auiType, unsigned __int64 aHandle) const;
-		virtual bool IsHandleObjectAvailable(unsigned __int64 aHandle) const;   // slot 2? see below
+		virtual bool GetHandleType(unsigned __int64 aHandle, unsigned int& typeId) const;
 		virtual bool IsHandleLoaded(unsigned __int64 aHandle) const;
 		virtual void* Unused4();
 		virtual void* Unused5();

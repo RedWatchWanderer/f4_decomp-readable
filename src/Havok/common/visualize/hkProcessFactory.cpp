@@ -368,7 +368,7 @@ void hkProcessFactory_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkProcessFactory_operator_delete
 
@@ -435,67 +435,10 @@ void* hkProcessFactory::hkProcessFactory_scalar_deleting_dtor(unsigned flags) {
 
 // @f4 0x1419d1550  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkProcessFactory_ProcessIdPair_clearAndDeallocate {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytes);
-    virtual void bufFree(void* p, int numBytes);
-};
-extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkResult { hkResult() {} hkResult(int e) : m_enum(e) {} int m_enum; };
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void clear() { m_size = 0; }
-    void _clearAndDeallocate(hkMemoryAllocator& alloc);
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    ~hkArray() {
-        this->m_size = 0;
-        releaseMemory();
-    }
-    void releaseMemory() {
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(this->m_data, this->getCapacity() * sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
-};
 class hkStringPtr { public: ~hkStringPtr(); const char* m_stringAndFlag; };
 class hkProcessFactory { public: struct ProcessIdPair { hkStringPtr m_name; int m_id; void* m_func; }; };
-typedef hkProcessFactory::ProcessIdPair DynNodeCtx;
-template <class T> __forceinline void hkArrayDestruct(T* p, int n) {
-    for (int i = n - 1; i >= 0; --i)
-        p[i].~T();
-}
-
-// src: PC_PDB_2019 0x1419d1550
-template <>
-void hkArrayBase<DynNodeCtx>::_clearAndDeallocate(hkMemoryAllocator& alloc) {
-    hkArrayDestruct(m_data, m_size);
-    clear();
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        alloc.bufFree(m_data, getCapacity() * sizeof(DynNodeCtx));
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    m_data = 0;
-}
 }   // namespace ns_hkArrayBase_hkProcessFactory_ProcessIdPair_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkProcessFactory_ProcessIdPair_clearAndDeallocate::hkProcessFactory::ProcessIdPair>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1419d1680  Havok/common/base/container/array/hkarray.inl:76
 struct HashTable
@@ -527,7 +470,6 @@ HashSlot* hkArrayBase_hkProcessFactory_ProcessIdPair_reserve(HashTable* table, H
 
 // @f4 0x1419d16d0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkProcessFactory_ProcessIdPair_clear {
-
 class hkProcessFactory
 {
 public:
@@ -538,30 +480,8 @@ public:
         unsigned __int64 m_flags;
     };
 };
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clear();
-};
-
-// src: PC_PDB_2019 0x1419d16d0
-template<>
-void hkArrayBase<hkProcessFactory::ProcessIdPair>::clear()
-{
-    hkProcessFactory::ProcessIdPair* data = m_data;
-    for (int i = m_size - 1; i >= 0; --i)
-    {
-        data[i].m_processName.~hkStringPtr();
-    }
-    m_size = 0;
-}
 }   // namespace ns_hkArrayBase_hkProcessFactory_ProcessIdPair_clear
+template void hkArrayBase<ns_hkArrayBase_hkProcessFactory_ProcessIdPair_clear::hkProcessFactory::ProcessIdPair>::clear();
 
 // @f4 0x1419d1720  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkProcessFactory {

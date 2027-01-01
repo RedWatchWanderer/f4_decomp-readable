@@ -356,40 +356,11 @@ public:
 private:
     char m_bool;
 };
-
-
 class hkaBone
 {
 public:
     hkStringPtr m_name;
     hkBool m_lockTranslation;
 };
-
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-};
-
-
-template <class Element, class Allocator>
-class hkArray : public hkArrayBase<Element>
-{
-public:
-    Element& expandOne();
-};
-
-// src: PC_PDB_2019 0x1419c49d0
-template <>
-hkaBone& hkArray<hkaBone, hkContainerHeapAllocator>::expandOne()
-{
-    if (m_size == (m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkaBone));
-    new (m_data + m_size) hkaBone;
-    return m_data[m_size++];
-}
 }   // namespace ns_hkArray_hkaBone_hkContainerHeapAllocator_expandOne
+template ns_hkArray_hkaBone_hkContainerHeapAllocator_expandOne::hkaBone& hkArray<ns_hkArray_hkaBone_hkContainerHeapAllocator_expandOne::hkaBone, hkContainerHeapAllocator>::expandOne();

@@ -21,6 +21,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiNode.h"
 #include "layout/NiTObjectArray_NiAVObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140266160  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -912,7 +913,7 @@ OwnedRef** NiPointer_NVFlex_DebrisNode_operator_assign_DebrisRenderer(OwnedRef**
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -924,7 +925,7 @@ OwnedRef** NiPointer_NVFlex_DebrisNode_operator_assign_DebrisRenderer(OwnedRef**
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -945,7 +946,7 @@ RefCell42a* NiPointer_NVFlex_DebrisNode_operator_assign_DebrisRenderer_2(RefCell
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -970,11 +971,6 @@ struct DebrisNode {
 };
 } // namespace NVFlex
 
-template <class T>
-struct NiPointer {
-    T* m_pObject;
-};
-
 template <class TKey, class TValue>
 struct BSTScatterTableDefaultKVStorage {
     TKey Key;
@@ -995,7 +991,7 @@ DebrisNodeEntry* BSTScatterTableEntry_scalar_deleting_dtor_DebrisNode(DebrisNode
 {
     entry->pNext = nullptr;
 
-    NVFlex::DebrisNode* object = entry->Value.m_pObject;
+    NVFlex::DebrisNode* object = entry->Value;
     if (object != nullptr && _InterlockedDecrement(&object->m_uiRefCount) == 0)
         object->DeleteThis();
 

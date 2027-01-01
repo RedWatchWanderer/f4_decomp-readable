@@ -890,22 +890,6 @@ void TESObjectCELL::AddActivatingRef(RefHandle ahRef)
 // @f4 0x1403e2160  shared/tesforms/world/TESObjectCELL_Reference.cpp:2321
 namespace ns_TESObjectCELL_RemoveActivatingRef {
 
-// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -996,7 +980,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = nullptr;
         }
@@ -1018,7 +1002,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
         }
     } else {
@@ -1642,38 +1626,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 NiPointer template; modding community ownership semantics
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* object)
-    {
-        if (m_pObject != object) {
-            if (object)
-                object->IncRefCount();
-            if (m_pObject)
-                m_pObject->DecRefCount();
-            m_pObject = object;
-        }
-        return *this;
-    }
-
-    T* get() const { return m_pObject; }
-
-private:
-    NiPointer(const NiPointer& other);
-    NiPointer& operator=(const NiPointer& other);
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 cell bases, fields and lock methods
 class TESObjectCELL : public TESForm, public TESFullName {
@@ -1705,8 +1657,8 @@ TESObjectREFR* TESObjectCELL::GetFirstRefr(TESObject* apObject, bool abSkipDelet
     NiPointer<TESObjectREFR> result;
     if (apObject) {
         CellRefLockEnter();
-        for (int index = static_cast<int>(ReferencesA.size) - 1; index >= 0 && !result.get(); --index) {
-            TESObjectREFR* reference = ReferencesA[index].get();
+        for (int index = static_cast<int>(ReferencesA.size) - 1; index >= 0 && !result; --index) {
+            TESObjectREFR* reference = ReferencesA[index];
             if (reference) {
                 reference->IncRefCount();
                 TESObject* baseObject = reference->data.pObjectReference;
@@ -1718,7 +1670,7 @@ TESObjectREFR* TESObjectCELL::GetFirstRefr(TESObject* apObject, bool abSkipDelet
         }
         CellRefLockLeave();
     }
-    return result.get();
+    return result;
 }
 }   // namespace ns_TESObjectCELL_GetFirstRefr_TESObject
 
@@ -1745,24 +1697,6 @@ public:
 
 extern BSFixedString NodeChildLockTag;
 
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(nullptr) {}
-
-    ~NiPointer() {
-        T* object = m_pObject;
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* get() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // The unused virtual slots preserve the inherited positions of the calls below.
 class NiObjectNET : public NiObject {
@@ -2201,7 +2135,7 @@ void TESObjectCELL::PerformCellNodeAttach(TESObjectREFR* apRef, NiNode* apParent
                 REFR_LIGHT lightData;
                 if (apRef->GetLight(lightData)) {
                     ShadowSceneNode* pshadowSceneNode = BSShaderManager_St.pShadowSceneNode[0];
-                    pshadowSceneNode->AddLight(lightData.spLight.get(), true);
+                    pshadowSceneNode->AddLight(lightData.spLight, true);
                     pactor->ReAddCasterLights(*pshadowSceneNode);
                 }
                 if (pactor->GetEditorDead()) {
@@ -3004,30 +2938,6 @@ class NiNode;
 class NiTimeController;
 template <class T> class NiTNewInterface;
 
-// src: PC_PDB_2019 (m_pObject and the pointer operations)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldObject) pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 layouts
 class NiObjectNET : public NiObject
@@ -3125,7 +3035,7 @@ public:
         {
             aspObject = 0;
         }
-        return aspObject.getPtr() != 0;
+        return aspObject != 0;
     }
 };
 
@@ -3238,9 +3148,9 @@ public:
     {
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spChildRef(
             hUnknown00);
-        if (spChildRef.getPtr() && spChildRef->Get3D() != 0)
+        if (spChildRef && spChildRef->Get3D() != 0)
         {
-            apPerformAttachFunc(*spChildRef.getPtr(), aspParent.getPtr(), bUnknown04);
+            apPerformAttachFunc(*spChildRef, aspParent, bUnknown04);
         }
     }
 };
@@ -3259,10 +3169,10 @@ public:
 // src: PC_PDB_2019 0x1403e92b0
 void QueuedNodeAttaches::PerformAttaches() const
 {
-    if (spUnknown00.getPtr() &&
+    if (spUnknown00 &&
         static_cast<unsigned int>(spUnknown00->m_kChildren.m_usMaxSize) - spUnknown00->m_kChildren.m_usESize < kUnknown10.Size)
     {
-        BSChildLockExtra::AutoLock lock(*spUnknown00.getPtr());
+        BSChildLockExtra::AutoLock lock(*spUnknown00);
         spUnknown00->m_kChildren.SetSize(static_cast<unsigned int>(spUnknown00->m_kChildren.m_usGrowBy) +
                                         spUnknown00->m_kChildren.m_usESize + kUnknown10.Size);
     }

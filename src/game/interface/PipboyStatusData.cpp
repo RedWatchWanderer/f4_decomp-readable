@@ -1,4 +1,5 @@
 // Functions of game/interface/PipboyStatusData in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
@@ -82,11 +83,6 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-
-struct BSFixedString
-{
-    void* pData;
-};
 
 // member names
 extern BSFixedString PipboyStatusData_IsDataUnavailableKeySC;
@@ -3499,7 +3495,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyStatusData() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyStatusData() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3508,7 +3504,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyStatusData);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyStatusData);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyStatusData
 
@@ -3805,10 +3801,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyStatusData {
 extern float fHk2BSScaleSC_PipboyStatusData;
 extern float fBS2HkScaleSC_PipboyStatusData;
 
-float init_bhkConvert_fBS2HkScaleSC_PipboyStatusData()
+void init_bhkConvert_fBS2HkScaleSC_PipboyStatusData()
 {
     fBS2HkScaleSC_PipboyStatusData = 1.0f / fHk2BSScaleSC_PipboyStatusData;
-    return 1.0f / fHk2BSScaleSC_PipboyStatusData;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyStatusData
 

@@ -1,4 +1,5 @@
 // Functions of shared/fileio/BGSPluginsFile in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <intrin.h>
@@ -11,6 +12,7 @@
 #include <stdio.h>
 #include "Setting.h"
 #include "layout/BSSystemFile.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -402,22 +404,7 @@ uint32_t BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(BSTArra
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile
 
 // @f4 0x140046aa0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_AddUninitialized {
-struct BSFixedString;  // BSFixedString
-
-// BSTArray<BSFixedString, BSTArrayHeapAllocator>
-struct BSFixedStringArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSFixedStringArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSFixedString) */);
-}
-}   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BSFixedString, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140046b00  bssystem/BSSystemFile.h:141
 extern "C" uint32_t BSSystemFile_DoFlush();

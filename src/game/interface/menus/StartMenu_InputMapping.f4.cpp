@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/StartMenu_InputMapping in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -310,15 +311,6 @@ namespace BSStringPool
 }
 
 // src: PC_PDB_2019 0x141b41e60 (the destructor); src: PDB 1.10.155 (its member)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 
 // src: PC_PDB_2019 0x1412c1230

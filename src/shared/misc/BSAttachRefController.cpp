@@ -242,6 +242,11 @@ struct BSAttachRefController {
     RefCounted* spParentNode;
 };
 
+struct NiAVObject {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" void BSAttachRefController_SetParent(BSAttachRefController* self, TESObjectREFR* arParentRef, RefCounted* apParentNode)
 {
     RefCounted* rcx = self->spParentNode;
@@ -254,7 +259,7 @@ extern "C" void BSAttachRefController_SetParent(BSAttachRefController* self, TES
             long count28 = _InterlockedDecrement(&rcx->refCount);
             if (count28 == 0) {
                 void** vtbl = *reinterpret_cast<void***>(rcx);
-                reinterpret_cast<void(*)(void*)>(vtbl[1])(rcx);
+                reinterpret_cast<NiAVObject*>(rcx)->DeleteThis();
             }
         }
     }
@@ -699,8 +704,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSAtt
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSAttachRefController;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSAttachRefController(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSAttachRefController);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSAttachRefController(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSAttachRefController);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSAttachRefController
 
@@ -708,8 +713,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSAttachRefC
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSAttachRefController;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSAttachRefController(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSAttachRefController);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSAttachRefController(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSAttachRefController);
 }
 
 // @f4 0x1429af900  shared/misc/BSAttachRefController.cpp:25

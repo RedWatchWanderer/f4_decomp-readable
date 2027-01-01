@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nianimation/NiControllerManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -269,7 +270,7 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t NiControllerManager_LoadBinary(uint64_t self, uint64_t kStream)
+void NiControllerManager_LoadBinary(uint64_t self, uint64_t kStream)
 {
     uint8_t bCumulative;
     NiTimeController_LoadBinary();
@@ -289,16 +290,16 @@ uint64_t NiControllerManager_LoadBinary(uint64_t self, uint64_t kStream)
             const uint32_t atomicValue1201 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value871)->value));
             if (!(atomicValue1201 != 0)) {
                 const uint64_t value1261 = *reinterpret_cast<const uint64_t*>(value871);
-                const uint64_t callResult1291 = reinterpret_cast<DispatchInterface_81*>(value871)->DeleteThis();
-                return callResult1291;
+                reinterpret_cast<DispatchInterface_81*>(value871)->DeleteThis();
+                return;
             } else {
-                return callResult821;
+                return;
             }
         } else {
-            return callResult821;
+            return;
         }
     } else {
-        return callResult821;
+        return;
     }
 }
 
@@ -713,12 +714,6 @@ void NiControllerManager_RemoveSequence(void* self, NiControllerSequence* pkSequ
 
 // @f4 0x141c0d9a0  gamebryo/corelibs/nianimation/NiControllerManager.cpp:289
 namespace ns_NiControllerManager_RemoveAllSequences {
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 
 template <class T>
@@ -3229,6 +3224,11 @@ struct Inner {
     uint32_t unk68;
 };
 
+struct NiControllerSequence {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" void* NiControllerManager_FindControllerSequence(NiControllerManager* self, NiInterpolator* apInterpolator, bool abActiveOnly)
 {
     for (uint32_t n = 0; n < self->m_kSequenceArray_m_usSize; ++n) {
@@ -3257,7 +3257,7 @@ extern "C" void* NiControllerManager_FindControllerSequence(NiControllerManager*
                                 long old = _InterlockedDecrement(&rc->refCount);
                                 if (old == 0) {
                                     void** vtbl = *reinterpret_cast<void***>(rbx);
-                                    reinterpret_cast<void(*)(void*)>(vtbl[1])(rbx);
+                                    reinterpret_cast<NiControllerSequence*>(rbx)->DeleteThis();
                                 }
                                 return rbx;
                             }
@@ -3270,7 +3270,7 @@ extern "C" void* NiControllerManager_FindControllerSequence(NiControllerManager*
             long old = _InterlockedDecrement(&rc->refCount);
             if (old == 0) {
                 void** vtbl = *reinterpret_cast<void***>(rbx);
-                reinterpret_cast<void(*)(void*)>(vtbl[1])(rbx);
+                reinterpret_cast<NiControllerSequence*>(rbx)->DeleteThis();
             }
         }
     }
@@ -3667,7 +3667,7 @@ bool NiControllerManager_TargetIsRequiredType(const NiControllerManager* object)
 namespace ns_NiControllerManager_CreateTempBlendSequence {
 struct NiRefObject {
     virtual void s0();
-    virtual void s1(__int64);
+    virtual void DeleteThis(__int64);
 };
 struct IntHolder {
     volatile int value;
@@ -3850,7 +3850,7 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
                 t41 = (int)_InterlockedDecrement((long*)(t39));
                 if (t41 == (int)0) {
                     v1123 = (__int64)(*(__int64*)((char*)(v1122)));
-                    ((NiRefObject*)(v1122))->s1((__int64)(v1120));
+                    ((NiRefObject*)(v1122))->DeleteThis((__int64)(v1120));
                 }
             }
         }
@@ -4410,7 +4410,7 @@ OwnedRef** NiPointer_NiControllerSequence_operator_assign_NiControllerManager(Ow
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -4422,7 +4422,7 @@ OwnedRef** NiPointer_NiControllerSequence_operator_assign_NiControllerManager(Ow
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -4443,7 +4443,7 @@ RefCell42a* NiPointer_NiControllerSequence_operator_assign_NiControllerManager_2
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -4911,7 +4911,7 @@ void BSTScatterTableKernel_ConstructEntry_NiControllerSequence(ChainTarget* apEn
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_NiControllerSequence
 
@@ -5485,18 +5485,11 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& hash, uint64_t value, unsigned int seed);
 }
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& rhs);
-    const char* data;
-};
-
 template <class Key> struct BSTScatterTableDefaultHashPolicy;
 template <> struct BSTScatterTableDefaultHashPolicy<BSFixedString> {
     static size_t Hash(const BSFixedString& key) {
         unsigned int hash;
-        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key.data), 0);
+        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key.pData), 0);
         return hash;
     }
 };

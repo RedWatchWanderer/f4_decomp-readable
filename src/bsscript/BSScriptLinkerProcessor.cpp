@@ -5877,9 +5877,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSScriptLinkerProcessor(BSTScatte
 
 // @f4 0x1427a3520  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSScriptLinkerProcessor_2 {
-struct BSFixedString {
-    const void* pData;
-};
 
 extern "C" void BSFixedString_ctor_2(BSFixedString* dst, const BSFixedString* src);
 
@@ -5989,9 +5986,6 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
 
 // @f4 0x1427a36d0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSScriptLinkerProcessor_3 {
-struct BSFixedString {
-    const void* pData;
-};
 
 extern "C" void BSFixedString_ctor_2(BSFixedString* dst, const BSFixedString* src);
 
@@ -6859,7 +6853,7 @@ InitObject* BSTHashMapBase_ctor_BSFixedString_uchar(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_uchar_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6886,7 +6880,7 @@ InitObject* BSTHashMapBase_ctor_BSFixedString_BSScript_UnlinkedTypes_ObjStruct_B
     self->vtable = &BSTScatterTableKernel_deadbeef_ObjStruct;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6913,7 +6907,7 @@ InitObject* BSTHashMapBase_ctor_BSFixedString_BSScript_UnlinkedTypes_Property_BS
     self->vtable = &BSTScatterTableKernel_deadbeef_Property;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6940,7 +6934,7 @@ InitObject* BSTHashMapBase_ctor_BSFixedString_BSTScrapHashMap_BSScriptLinkerProc
     self->vtable = &BSTScatterTableKernel_deadbeef_BSTScrapHashMap_Function;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7017,7 +7011,7 @@ InitObject* BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptL
     self->vtable = &BSTScatterTableKernel_deadbeef_BSScript_IFunction;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7044,7 +7038,7 @@ InitObject* BSTHashMapBase_ctor_PropertyTypeInfo(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_PropertyTypeInfo;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7070,7 +7064,7 @@ InitObject* BSTHashMapBase_ctor_TypeInfo(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_TypeInfo;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7720,7 +7714,7 @@ InitObject* BSTScrapHashMap_BSFixedString_unsigned_char_ctor(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_uchar_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7747,7 +7741,7 @@ InitObject* BSTScrapHashMap_BSFixedString_BSScript_UnlinkedTypes_ObjStruct_ctor_
     self->vtable = &BSTScatterTableKernel_deadbeef_ObjStruct;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7774,7 +7768,7 @@ InitObject* BSTScrapHashMap_BSFixedString_BSScript_UnlinkedTypes_Property_ctor_B
     self->vtable = &BSTScatterTableKernel_deadbeef_Property;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7801,7 +7795,7 @@ InitObject* BSTScrapHashMap_ctor_BSFixedString_UnlinkedTypes_Function(InitObject
     self->vtable = &BSTScatterTableKernel_deadbeef_BSTScrapHashMap_Function;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7828,7 +7822,7 @@ InitObject* BSTScrapHashMap_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScript
     self->vtable = &BSTScatterTableKernel_deadbeef_BSTScrapHashMap_IFunction;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7867,7 +7861,7 @@ InitObject* BSTScrapHashMap_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScript
     self->vtable = &BSTScatterTableKernel_deadbeef_BSScript_IFunction;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7894,7 +7888,7 @@ InitObject* BSTScrapHashMap_BSFixedString_BSScript_PropertyTypeInfo_ctor(InitObj
     self->vtable = &BSTScatterTableKernel_deadbeef_PropertyTypeInfo;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7921,7 +7915,7 @@ InitObject* BSTScrapHashMap_BSFixedString_BSScript_TypeInfo_ctor(InitObject* sel
     self->vtable = &BSTScatterTableKernel_deadbeef_TypeInfo;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -9804,7 +9798,7 @@ class CallableImpl {
 public:
     virtual void _Copy();
     virtual void _Move();
-    virtual CallResult DoCall();
+    virtual CallResult _Do_call();
 };
 
 // A std::function<CallResult()> layout stand-in: small-buffer space, then the callable.
@@ -9823,7 +9817,7 @@ CallResult std__Func_class::std_Func_class_operator_call_BSScriptLinkerProcessor
     if (!_Impl) {
         std::_Xbad_function_call();
     }
-    return _Impl->DoCall();
+    return _Impl->_Do_call();
 }
 }   // namespace ns_std_Func_class_operator_call_BSScriptLinkerProcessor
 
@@ -11651,7 +11645,7 @@ void BSTScatterTableKernel_ConstructEntry_BSTScrapHashMap_IFunction(ChainTarget*
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSTScrapHashMap_IFunction
 
@@ -12191,7 +12185,7 @@ void BSScriptLinkerProcessor_lambda_1ab21519_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_1ab21519_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_1ab21519_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -12201,7 +12195,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_1ab21519_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptLinkerProcessor_lambda_1ab21519_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_1ab21519_GetErrorMsg
 
@@ -12217,7 +12211,7 @@ void BSScriptLinkerProcessor_lambda_1b434c7e_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_1b434c7e_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_1b434c7e_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -12227,7 +12221,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_1b434c7e_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptLinkerProcessor_lambda_1b434c7e_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_1b434c7e_GetErrorMsg
 
@@ -12243,7 +12237,7 @@ void BSScriptLinkerProcessor_lambda_216c63ee_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_216c63ee_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_216c63ee_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -12253,7 +12247,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_216c63ee_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptLinkerProcessor_lambda_216c63ee_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_216c63ee_GetErrorMsg
 
@@ -12290,15 +12284,15 @@ struct CachedErrorMessage
     const ErrorFormatter* Functor;
     BSFixedString sCachedValue;
 
-    BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_22821478_GetErrorMsg(BSFixedString* output);
+    void BSScript_Internal_CachedErrorMessageImpl_lambda_22821478_GetErrorMsg(BSFixedString* output);
 };
 
-BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_22821478_GetErrorMsg(BSFixedString* arMessage)
+void CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_22821478_GetErrorMsg(BSFixedString* arMessage)
 {
     if (sCachedValue.pData == EmptyMessage().pData)
         BSScriptLinkerProcessor_lambda_22821478_operator_call(Functor, &sCachedValue);
 
-    return BSFixedString_operator_assign(arMessage, &sCachedValue);
+    BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_22821478_GetErrorMsg
 
@@ -12314,7 +12308,7 @@ void BSScriptLinkerProcessor_lambda_2d49c3f2_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_2d49c3f2_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_2d49c3f2_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -12324,7 +12318,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_2d49c3f2_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptLinkerProcessor_lambda_2d49c3f2_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2d49c3f2_GetErrorMsg
 
@@ -12340,7 +12334,7 @@ void BSScriptLinkerProcessor_lambda_45e5f2e4_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_45e5f2e4_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_45e5f2e4_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -12350,7 +12344,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_45e5f2e4_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptLinkerProcessor_lambda_45e5f2e4_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_45e5f2e4_GetErrorMsg
 
@@ -12366,7 +12360,7 @@ void BSScriptLinkerProcessor_lambda_4c8747d9_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_4c8747d9_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_4c8747d9_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -12376,7 +12370,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_4c8747d9_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptLinkerProcessor_lambda_4c8747d9_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4c8747d9_GetErrorMsg
 
@@ -12392,7 +12386,7 @@ void BSScriptLinkerProcessor_lambda_4d412be8_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_4d412be8_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_4d412be8_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -12402,7 +12396,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_4d412be8_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptLinkerProcessor_lambda_4d412be8_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4d412be8_GetErrorMsg
 
@@ -12418,7 +12412,7 @@ void BSScriptLinkerProcessor_lambda_5fc1c900_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_5fc1c900_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_5fc1c900_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -12428,7 +12422,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_5fc1c900_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptLinkerProcessor_lambda_5fc1c900_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5fc1c900_GetErrorMsg
 
@@ -12444,7 +12438,7 @@ void BSScriptLinkerProcessor_lambda_681e88a3_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_681e88a3_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_681e88a3_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -12454,7 +12448,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_681e88a3_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptLinkerProcessor_lambda_681e88a3_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_681e88a3_GetErrorMsg
 
@@ -12470,7 +12464,7 @@ void BSScriptLinkerProcessor_lambda_71dece70_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_71dece70_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_71dece70_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -12480,7 +12474,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_71dece70_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptLinkerProcessor_lambda_71dece70_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_71dece70_GetErrorMsg
 
@@ -12517,15 +12511,15 @@ struct CachedErrorMessage
     const ErrorFormatter* Functor;
     BSFixedString sCachedValue;
 
-    BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_75b59144_GetErrorMsg(BSFixedString* output);
+    void BSScript_Internal_CachedErrorMessageImpl_lambda_75b59144_GetErrorMsg(BSFixedString* output);
 };
 
-BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_75b59144_GetErrorMsg(BSFixedString* arMessage)
+void CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_75b59144_GetErrorMsg(BSFixedString* arMessage)
 {
     if (sCachedValue.pData == EmptyMessage().pData)
         BSScriptLinkerProcessor_lambda_75b59144_operator_call(Functor, &sCachedValue);
 
-    return BSFixedString_operator_assign(arMessage, &sCachedValue);
+    BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_75b59144_GetErrorMsg
 
@@ -12541,7 +12535,7 @@ void BSScriptLinkerProcessor_lambda_86f5c463_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_86f5c463_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_86f5c463_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -12551,7 +12545,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_86f5c463_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptLinkerProcessor_lambda_86f5c463_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_86f5c463_GetErrorMsg
 
@@ -12567,7 +12561,7 @@ void BSScriptLinkerProcessor_lambda_a2400bae_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_a2400bae_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_a2400bae_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -12577,7 +12571,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_a2400bae_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptLinkerProcessor_lambda_a2400bae_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_a2400bae_GetErrorMsg
 
@@ -12593,7 +12587,7 @@ void BSScriptLinkerProcessor_lambda_a7eab265_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_a7eab265_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_a7eab265_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -12603,7 +12597,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_a7eab265_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptLinkerProcessor_lambda_a7eab265_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_a7eab265_GetErrorMsg
 
@@ -12660,7 +12654,7 @@ void BSScriptLinkerProcessor_lambda_aff48f6c_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_aff48f6c_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_aff48f6c_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -12670,7 +12664,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_aff48f6c_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptLinkerProcessor_lambda_aff48f6c_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_aff48f6c_GetErrorMsg
 
@@ -12686,7 +12680,7 @@ void BSScriptLinkerProcessor_lambda_ca150dd4_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_ca150dd4_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_ca150dd4_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -12696,7 +12690,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_ca150dd4_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptLinkerProcessor_lambda_ca150dd4_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ca150dd4_GetErrorMsg
 
@@ -12712,7 +12706,7 @@ void BSScriptLinkerProcessor_lambda_ca49331d_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_ca49331d_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_ca49331d_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -12722,7 +12716,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_ca49331d_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptLinkerProcessor_lambda_ca49331d_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ca49331d_GetErrorMsg
 
@@ -12738,7 +12732,7 @@ void BSScriptLinkerProcessor_lambda_cd1bdde0_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_cd1bdde0_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_cd1bdde0_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -12748,7 +12742,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_cd1bdde0_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptLinkerProcessor_lambda_cd1bdde0_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_cd1bdde0_GetErrorMsg
 
@@ -12822,7 +12816,7 @@ void BSScriptLinkerProcessor_lambda_d95749bd_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_d95749bd_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_d95749bd_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -12832,7 +12826,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_d95749bd_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptLinkerProcessor_lambda_d95749bd_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d95749bd_GetErrorMsg
 
@@ -12848,7 +12842,7 @@ void BSScriptLinkerProcessor_lambda_dbe18e55_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_dbe18e55_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_dbe18e55_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -12858,7 +12852,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_dbe18e55_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptLinkerProcessor_lambda_dbe18e55_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_dbe18e55_GetErrorMsg
 
@@ -12874,7 +12868,7 @@ void BSScriptLinkerProcessor_lambda_e0106635_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_e0106635_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_e0106635_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -12884,7 +12878,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_e0106635_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptLinkerProcessor_lambda_e0106635_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e0106635_GetErrorMsg
 
@@ -12900,7 +12894,7 @@ void BSScriptLinkerProcessor_lambda_e8d4e30e_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_e8d4e30e_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_e8d4e30e_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -12910,7 +12904,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_e8d4e30e_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptLinkerProcessor_lambda_e8d4e30e_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e8d4e30e_GetErrorMsg
 
@@ -12926,7 +12920,7 @@ void BSScriptLinkerProcessor_lambda_edce4f99_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_edce4f99_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_edce4f99_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -12936,7 +12930,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_edce4f99_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptLinkerProcessor_lambda_edce4f99_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_edce4f99_GetErrorMsg
 
@@ -12952,7 +12946,7 @@ void BSScriptLinkerProcessor_lambda_f5d7b5b7_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_f5d7b5b7_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_f5d7b5b7_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -12962,7 +12956,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_f5d7b5b7_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptLinkerProcessor_lambda_f5d7b5b7_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f5d7b5b7_GetErrorMsg
 

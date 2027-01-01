@@ -978,7 +978,7 @@ extern "C" Vec3* ComputeRandomPoint(Vec3* self, const Vec3* aStartPoint, float a
 struct ActorValue
 {
     char pad0[0xE8];
-    void* pIDLE_CHATTER_TIME_MIN; // +0xE8
+    ActorValueInfo* pIDLE_CHATTER_TIME_MIN; // +0xE8
 };
 
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();

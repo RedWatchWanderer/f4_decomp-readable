@@ -300,7 +300,7 @@ public:
 class Actor {
   struct Methods {
     void *beforeView[142];
-    bool (*IsThirdPerson)(Actor *);
+    bool (*Is3rdPersonVisible)(Actor *);
   };
 
 public:
@@ -423,7 +423,7 @@ UI_MESSAGE_RESULTS ScopeMenu::ProcessMessage(UIMessage &arMessage) throw() {
       break;
     case kShow:
       if (pmessageData) {
-        bWasIn3rdPerson = pPlayer->methods->IsThirdPerson(pPlayer);
+        bWasIn3rdPerson = pPlayer->methods->Is3rdPersonVisible(pPlayer);
         BGSObjectInstanceT<TESObjectWEAP> weapon =
             pPlayer->Actor_GetCurrentWeapon(BGSEquipIndex_DEFAULT);
         BGSZoomData *zoom = weapon.pObject
@@ -1314,7 +1314,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sco
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ScopeMenu() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ScopeMenu() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1323,7 +1323,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ScopeM
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ScopeMenu);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ScopeMenu);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ScopeMenu
 
@@ -1466,14 +1466,14 @@ void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
 void TMenuFactory_ScopeMenu_g_pScopeMenuNameA_CreateMenu();
 
-uint64_t init_g_ScopeMenuFactory()
+void init_g_ScopeMenuFactory()
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "ScopeMenu", (void*)&TMenuFactory_ScopeMenu_g_pScopeMenuNameA_CreateMenu, 0);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "ScopeMenu", (void*)&TMenuFactory_ScopeMenu_g_pScopeMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_ScopeMenuFactory
 

@@ -1,4 +1,5 @@
 // Functions of shared/audio/BGSAudio in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSoundHandle.h"
 #include "BSTArray.h"
@@ -33,6 +34,7 @@
 #include "types/BSAudioManager.h"
 #include "types/BGSKeyword.h"
 #include "enums/BSContainer.h"
+#include "BSFixedString.h"
 
 // @f4 0x14082f0a0  bsmain/Setting.h:704
 namespace ns_BGSAudio_lambda_b4f61d57_operator_call {
@@ -3521,13 +3523,6 @@ void Anonymous_namespace_LooseAudioRegistrarSDMBase::KillSDM()
 // @f4 0x140832060  shared/audio/BGSAudio.cpp:78
 namespace ns_LooseAudioRegistrar_ProcessEvent {
 
-class BSFixedString {
-public:
-    BSFixedString(const char* apData) throw();
-    ~BSFixedString() throw();
-    const char* pData;
-};
-
 namespace BSResource {
     enum ErrorCode { E_ERROR_NONE = 0 };
     struct ID {
@@ -3772,10 +3767,10 @@ void BGSDefaultObject_ctor(DefaultObjectDefinition* definition, const char* key,
                    uint8_t formType, const char* description);
 int atexit_atonexit(void (*cleanup)());
 
-int init_PlayerVoiceSoundCategory()
+void init_PlayerVoiceSoundCategory()
 {
     BGSDefaultObject_ctor(&PlayerVoiceSoundCategory, "PlayerVoiceSoundCategory_DO", 0x86, "The SoundCategory to use for all player voice sounds.");
-    return atexit_atonexit(atexit_PlayerVoiceSoundCategory);
+    atexit_atonexit(atexit_PlayerVoiceSoundCategory);
 }
 }   // namespace ns_init_PlayerVoiceSoundCategory
 

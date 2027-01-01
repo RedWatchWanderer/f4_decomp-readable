@@ -49,7 +49,7 @@ struct BSPathingStreamWriteVTable
     void* unusedSlots[4];
     void (*doWrite5)(BSPathingStreamWrite*, unsigned int);
     void* unusedSlot5;
-    void (*doWrite7)(BSPathingStreamWrite*, unsigned short);
+    void (*DoWrite)(BSPathingStreamWrite*, unsigned short);
 };
 
 struct BSPathingStreamWrite
@@ -60,8 +60,8 @@ struct BSPathingStreamWrite
 
 void BSNavmeshCoverEdge_Write(BSNavmeshCoverEdge* edge, BSPathingStreamWrite* arStream)
 {
-    arStream->vtable->doWrite7(arStream, edge->usVertexArray[0]);
-    arStream->vtable->doWrite7(arStream, edge->usVertexArray[1]);
+    arStream->vtable->DoWrite(arStream, edge->usVertexArray[0]);
+    arStream->vtable->DoWrite(arStream, edge->usVertexArray[1]);
     arStream->vtable->doWrite5(arStream, edge->uiData);
 }
 
@@ -73,7 +73,7 @@ struct BSNavmeshCoverEdge_Read_VTable {
     void* unk18;
     void (*unk20)(void* self, void* dst);
     void* unk28;
-    void (*unk30)(void* self, void* dst);
+    void (*DoRead)(void* self, void* dst);
 };
 
 struct BSNavmeshCoverEdge_Read_Object {
@@ -83,9 +83,9 @@ struct BSNavmeshCoverEdge_Read_Object {
 extern "C" void BSNavmeshCoverEdge_Read(void* dst, BSNavmeshCoverEdge_Read_Object* arStream)
 {
     BSNavmeshCoverEdge_Read_VTable* vt = arStream->vtable;
-    vt->unk30(arStream, dst);
+    vt->DoRead(arStream, dst);
     vt = arStream->vtable;
-    vt->unk30(arStream, static_cast<uint8_t*>(dst) + 2);
+    vt->DoRead(arStream, static_cast<uint8_t*>(dst) + 2);
     vt = arStream->vtable;
     vt->unk20(arStream, static_cast<uint8_t*>(dst) + 4);
 }
@@ -695,9 +695,9 @@ class BSNavmesh;
 void* BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge_2(void* object, uint16_t from, uint16_t to, void* first, void* second);
 
 // Calls BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge_2 with the same 16-bit id as both its start and end ids.
-void* BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge(void* apNavmesh, uint16_t ausCoverEdgeIndex, void* arLeftVertex, void* arRightVertex)
+void BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge(void* apNavmesh, uint16_t ausCoverEdgeIndex, void* arLeftVertex, void* arRightVertex)
 {
-    return BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge_2(apNavmesh, ausCoverEdgeIndex, ausCoverEdgeIndex, arLeftVertex, arRightVertex);
+    BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge_2(apNavmesh, ausCoverEdgeIndex, ausCoverEdgeIndex, arLeftVertex, arRightVertex);
 }
 }   // namespace ns_BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge
 

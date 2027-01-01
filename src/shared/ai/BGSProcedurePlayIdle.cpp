@@ -1,4 +1,7 @@
 // Functions of shared/ai/BGSProcedurePlayIdle in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
@@ -31,6 +34,8 @@
 #include "layout/BGSProcessParams.h"
 #include "layout/EquippedItem.h"
 #include "layout/NiTFlags_unsigned_int.h"
+#include "BSTArray.inl"
+#include "BSFixedString.h"
 
 // @f4 0x140012980  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1418,29 +1423,7 @@ void* BGSProcedurePlayIdleExecState_scalar_deleting_dtor(void* self, uint32_t fl
 }   // namespace ns_BGSProcedurePlayIdleExecState_scalar_deleting_dtor
 
 // @f4 0x140014410  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Clear {
-struct BSTArray_unsigned_int_BSScrapArrayAllocator
-{
-    uint8_t unknown000[0x8];
-    void* pBuffer;
-    uint8_t unknown010[0x8];
-    uint32_t iSize;
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_unsigned_int_BSScrapArrayAllocator* object);
-
-void BSTArray_unsigned_int_BSScrapArrayAllocator_Clear(BSTArray_unsigned_int_BSScrapArrayAllocator* object, bool abFreeMemory)
-{
-    if (object->pBuffer != NULL)
-    {
-        if (abFreeMemory)
-        {
-            BSScrapArrayAllocator_Deallocate(object);
-        }
-        object->iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Clear
+template void BSTArray<unsigned int, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140014450  shared/misc/BGSActionData.h:130
 class C {
@@ -1470,14 +1453,6 @@ class TESIdleForm;
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount> class BSTSmartPointer { T* object; };
 namespace BSStringPool { struct Entry; }
-
-class BSFixedString {
-public:
-    BSFixedString& operator=(const BSFixedString& source);
-
-private:
-    BSStringPool::Entry* entry;
-};
 
 class ActionInput {
 public:
@@ -1554,9 +1529,7 @@ void BSTDerivedCreator<BGSProcedurePlayIdle, IProcedure>::Destroy(IProcedure* ap
 
 // @f4 0x140014650  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_unsigned_int_BSScrapArrayAllocator_DestructItems()
-{
-}
+template void BSTArray<unsigned int, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140014660  shared/misc/BGSActionData.h:163
 // Always false (a trivial override).
@@ -1884,57 +1857,10 @@ unsigned char* NiAVObject_GetWorldTranslate(unsigned char* object)
 }
 
 // @f4 0x140014730  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_InitialReserve {
-void BSTArrayBase_InitialReserve(void* a, void* b, uint32_t c, uint32_t d);
-
-void BSTArray_unsigned_int_BSScrapArrayAllocator_InitialReserve(void* self, uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> f((BSScrapArrayAllocator*)self);
-    BSTArrayBase_InitialReserve((char*)self + 0x18, &f, aiReserveSize, 4);
-}
-}   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<unsigned int, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140014770  bscore/BSTArray.inl:1495
-namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_InitialSetup {
-class ScrapHeap;        // src: PDB 1.10.155
-
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator>  // src: PDB 1.10.155
-struct ScrapAllocatorFunctor
-{
-    const void* __vftable;
-    BSScrapArrayAllocator* pAllocator;
-};
-
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::`vftable`  // src: PDB 1.10.155
-extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-// BSTArrayBase::InitialReserve  // src: PDB 1.10.155
-bool BSTArrayBase_InitialReserve(BSTArrayBase* apBase, ScrapAllocatorFunctor* arFunctor, unsigned int auiReserveSize, unsigned int auiElemSize);
-
-// BSTArray<unsigned int, BSScrapArrayAllocator>  // src: PDB 1.10.155
-struct UIntScrapArray
-{
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// BSTArray<unsigned int, BSScrapArrayAllocator>::InitialSetup  // src: PDB 1.10.155
-bool BSTArray_unsigned_int_BSScrapArrayAllocator_InitialSetup(UIntScrapArray* this_, unsigned int aiReserveSize, unsigned int aiInitialSize)
-{
-    BSTArrayBase* base = &this_->base;
-    unsigned int initial = aiInitialSize;
-    if (aiReserveSize > aiInitialSize)
-        aiInitialSize = aiReserveSize;
-    base->size = 0;
-    ScrapAllocatorFunctor functor;
-    functor.pAllocator = &this_->allocator;
-    functor.__vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    bool bres = BSTArrayBase_InitialReserve(base, &functor, aiInitialSize, 4);
-    if (bres && initial != 0)
-        base->size = initial;
-    return bres;
-}
-}   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_InitialSetup
+template bool BSTArray<unsigned int, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 
 // @f4 0x140014820  shared/ai/BGSProcedure.h:342
 extern void* kProcedurePlayIdleParamTypes[];
@@ -2121,49 +2047,10 @@ void BSTArrayInternal_SwapItems_unsigned_int_4_Swap(int* apItem1, int* apItem2)
 }
 
 // @f4 0x1400149a0  bscore/BSTArray.inl:286
-namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_begin {
-struct BSTArray_unsigned_int_BSScrapArrayAllocator
-{
-    char pad0[8];
-    void* pBuffer;
-    char pad1[8];
-    uint32_t iSize;
-};
-
-void** BSTArray_unsigned_int_BSScrapArrayAllocator_begin(BSTArray_unsigned_int_BSScrapArrayAllocator* self, void** out)
-{
-    if (self->iSize == 0)
-    {
-        *out = nullptr;
-        return out;
-    }
-    *out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_begin
+template BSTArrayIterator<unsigned int> BSTArray<unsigned int, BSScrapArrayAllocator>::begin();
 
 // @f4 0x1400149c0  bscore/BSTArray.inl:308
-namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_end {
-struct BSTArray_unsigned_int_BSScrapArrayAllocator
-{
-    char pad0[8];
-    void* pBuffer;
-    char pad1[8];
-    uint32_t iSize;
-};
-
-void** BSTArray_unsigned_int_BSScrapArrayAllocator_end(BSTArray_unsigned_int_BSScrapArrayAllocator* self, void** out)
-{
-    uint32_t count = self->iSize;
-    if (count == 0)
-    {
-        *out = nullptr;
-        return out;
-    }
-    *out = (char*)self->pBuffer + (uint64_t)count * 4;
-    return out;
-}
-}   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_end
+template BSTArrayIterator<unsigned int> BSTArray<unsigned int, BSScrapArrayAllocator>::end();
 
 // @f4 0x1429a06c0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePlayIdle {
@@ -2172,7 +2059,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePlayIdle() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePlayIdle() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2181,7 +2068,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePlayIdle);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePlayIdle);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePlayIdle
 
@@ -2189,8 +2076,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedurePlayIdle(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedurePlayIdle(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429a0700  bsresource/bsresourcestreamer.h:162
@@ -2199,9 +2086,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedur
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedurePlayIdle()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedurePlayIdle()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedurePlayIdle);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedurePlayIdle);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedurePlayIdle
 
@@ -2211,9 +2098,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedure
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedurePlayIdle()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedurePlayIdle()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedurePlayIdle);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedurePlayIdle);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedurePlayIdle
 
@@ -2223,9 +2110,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedurePlayI
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedurePlayIdle()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedurePlayIdle()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedurePlayIdle);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedurePlayIdle);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedurePlayIdle
 
@@ -2235,9 +2122,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedurePlayIdle
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedurePlayIdle()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedurePlayIdle()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedurePlayIdle);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedurePlayIdle);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedurePlayIdle
 
@@ -2530,7 +2417,7 @@ extern void* BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector;
 void* atexit_atonexit(void (*)());
 void atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector();
 
-void* init_kProcedurePlayIdleParamTypes()
+void init_kProcedurePlayIdleParamTypes()
 {
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataTargetSelector & 1) == 0)
     {
@@ -2540,7 +2427,6 @@ void* init_kProcedurePlayIdleParamTypes()
     }
     kProcedurePlayIdleParamTypes_0_bRequired = 0;
     kProcedurePlayIdleParamTypes_0_pTypeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector;
-    return &BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector;
 }
 }   // namespace ns_init_kProcedurePlayIdleParamTypes
 

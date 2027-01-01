@@ -6694,7 +6694,7 @@ public:
     VSLOT(80) VSLOT(81) VSLOT(82) VSLOT(83) VSLOT(84) VSLOT(85) VSLOT(86) VSLOT(87) VSLOT(88) VSLOT(89)
     VSLOT(90) VSLOT(91)
     virtual void* GetCurrentProcess();          // +0x2e0
-    virtual void UpdateProcess(bool abFlag);    // +0x2e8
+    virtual void SetCurrentScene(bool abFlag);    // +0x2e8
     VSLOT(94) VSLOT(95) VSLOT(96) VSLOT(97) VSLOT(98) VSLOT(99)
     VSLOT(100) VSLOT(101) VSLOT(102) VSLOT(103) VSLOT(104) VSLOT(105) VSLOT(106) VSLOT(107) VSLOT(108) VSLOT(109)
     VSLOT(110) VSLOT(111) VSLOT(112) VSLOT(113) VSLOT(114) VSLOT(115) VSLOT(116) VSLOT(117) VSLOT(118) VSLOT(119)
@@ -6849,7 +6849,7 @@ bool DisableImpl(TESObjectREFR* apSelf, bool abFade, bool abLatent, BSScript::IV
                         {
                             if (pact->kUpdateLock.TryLock())
                             {
-                                pact->UpdateProcess(false);
+                                pact->SetCurrentScene(false);
                                 pact->kUpdateLock.Unlock();
                             }
                         }
@@ -7406,63 +7406,6 @@ public:
 
 // src: PC_PDB_2019 (TESForm)
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Slot28();
-    virtual void Slot30();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual bool IsBoundObject() const;
-
-    TESFileArray* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 
 // src: PC_PDB_2019 (OBJ_REFR)
@@ -7794,63 +7737,6 @@ public:
 
 // src: PC_PDB_2019 (TESForm)
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Slot28();
-    virtual void Slot30();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual bool IsBoundObject() const;
-
-    TESFileArray* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 
 // src: PC_PDB_2019 (OBJ_REFR)
@@ -8328,7 +8214,7 @@ namespace BSScript
 struct IVirtualMachineVtbl
 {
 	char	pad000[0x1e0];
-	void	(*ReportError)(void* aThis, BSScript::ICachedErrorMessage* apError, uint32_t auiStackID, int32_t aeSeverity);
+	void	(*PostCachedErrorToLogger)(void* aThis, BSScript::ICachedErrorMessage* apError, uint32_t auiStackID, int32_t aeSeverity);
 };
 
 namespace BSScript
@@ -8351,7 +8237,7 @@ namespace GameScript
 				return apSelf->GetDistanceFromReference(arg1, true, false);
 			} else {
 				BSScript::Internal::CachedErrorMessageImpl<const char*> error("Cannot calculate distance between and object and None");
-				apVM->vtbl->ReportError(apVM, &error, auiStackID, 2);
+				apVM->vtbl->PostCachedErrorToLogger(apVM, &error, auiStackID, 2);
 				return 3.402823466e+38f;
 			}
 		}
@@ -20153,19 +20039,6 @@ enum EXTRA_DATA_TYPE
 
 
 
-// src: PDB 1.10.155 (base, IncRefCount, DecRefCount, QHandleEntryIndex)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    // The low ten bits count the references; the bits from 11 up hold the object's handle entry index.
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, getPtr, the conversion, the arrow, the assignment from an
 // object, Acquire, Release and their parameters); an assignment takes the new object through Acquire, stores it, then lets the
@@ -51826,14 +51699,6 @@ template bool NativeFunction5<TESObjectREFR, bool, BSFixedString const &, BSFixe
 
 // @f4 0x1414381c0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings {
-// src: PC_PDB_2019 0x1414381c0
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -59002,14 +58867,6 @@ template bool NativeFunction3<GameScript::RefrOrInventoryObj, bool, TESObjectREF
 
 // @f4 0x1414397d0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2 {
-// src: PC_PDB_2019 0x1414397d0
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

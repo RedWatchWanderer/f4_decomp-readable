@@ -6710,7 +6710,7 @@ struct RefCountVImpl
 struct GlobalVTable
 {
     char m_pad[0x60];
-    void (*m_method)(void* self, void* arg);
+    void (*Free)(void* self, void* arg);
 };
 
 struct GlobalObj
@@ -6749,7 +6749,7 @@ void* BitmapData::destroy(unsigned int flags)
     if (flags & 1)
     {
         GlobalObj* global = Scaleform_Memory_pGlobalHeap;
-        global->m_vtable->m_method(global, this);
+        global->m_vtable->Free(global, this);
     }
     return this;
 }
@@ -14848,7 +14848,7 @@ CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_display_AVM1Movie_MakeObject(void* object, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_display_AVM1Movie_MakeObject(void* object, void* result, void* t)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (created != NULL)
@@ -14860,7 +14860,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_AVM1Movie_MakeObject(void* obj
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, created);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_display_AVM1Movie_MakeObject
 
@@ -14942,12 +14942,12 @@ void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_display_DisplayObject_MakeObject(void* object, void* destination, void* source)
+void Scaleform_GFx_AS3_InstanceTraits_fl_display_DisplayObject_MakeObject(void* object, void* destination, void* source)
 {
     void* found = Scaleform_GFx_AS3_Traits_Alloc(source);
     if (found)
         found = Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(found, source);
-    return Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
+    Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
 }
 
 // @f4 0x142253650  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobjectcontainer.cpp:588
@@ -15461,7 +15461,7 @@ CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_display_MorphShape_MakeObject(void* object, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_display_MorphShape_MakeObject(void* object, void* result, void* t)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (created != NULL)
@@ -15473,7 +15473,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_MorphShape_MakeObject(void* ob
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, created);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_display_MorphShape_MakeObject
 

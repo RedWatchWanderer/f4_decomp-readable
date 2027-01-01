@@ -3664,13 +3664,33 @@ Scaleform::Render::Matrix2x4Float& Scaleform::Render::Matrix2x4Float::SetRectToR
 // src: PDB 1.10.155 name Scaleform::Render::Tessellator::SetToleranceParam.
 // name: copy record
 
-// description (ours): (copies a float, its >0 flag and a dword from a source record into a target object)
-void Scaleform_Render_Tessellator_SetToleranceParam(void* target, const void* source)
+// src: reasoned name (copies a float, its >0 flag and a dword from a source record into a target object)
+namespace Scaleform
+{
+    namespace Render
+    {
+        struct Tessellator
+        {
+            char pad0[0x20];
+            bool HasEpsilon; // +0x20
+            char pad21[0x393];
+            float IntersectionEpsilon; // +0x3B4
+        };
+
+        struct ToleranceParams
+        {
+            char pad0[0xC];
+            float IntersectionEpsilon; // +0xC
+        };
+    }
+}
+
+void CopyFloatAndPositiveFlag(void* target, const void* source)
 {
     float value = *(const float*)source;
     *(float*)((char*)target + 0x1c) = value;
-    *(uint8_t*)((char*)target + 0x20) = value > 0.0f;
-    *(uint32_t*)((char*)target + 0x3b4) = *(const uint32_t*)((const char*)source + 0xc);
+    ((Scaleform::Render::Tessellator*)target)->HasEpsilon = value > 0.0f;
+    ((Scaleform::Render::Tessellator*)target)->IntersectionEpsilon = ((Scaleform::Render::ToleranceParams*)source)->IntersectionEpsilon;
 }
 
 // @f4 0x142374790  Scaleform/render/Render_Tessellator.cpp:2180
@@ -3693,7 +3713,7 @@ struct LookupTable;
 void* Scaleform_Alg_QuickSortSliced_ArrayJagged(Scaleform_Render_ArrayJagged_ArrayAdaptor* pair, uint32_t flags, void* name, LookupTable* table);
 
 struct Tessellator {
-    void* Scaleform_Render_Tessellator_SortTrianglesByVertex1(uint32_t index);
+    void Scaleform_Render_Tessellator_SortTrianglesByVertex1(uint32_t index);
 
     uint64_t unk00;
     uint64_t pHeap1;
@@ -3799,14 +3819,14 @@ struct Tessellator {
 };
 
 // Looks up the name and scope of the indexed entry in the resolver's table.
-void* Tessellator::Scaleform_Render_Tessellator_SortTrianglesByVertex1(uint32_t meshIdx)
+void Tessellator::Scaleform_Render_Tessellator_SortTrianglesByVertex1(uint32_t meshIdx)
 {
     uint64_t slot = meshIdx;
     void* name = MeshTriangles_Arrays[slot].Size;
     Scaleform_Render_ArrayJagged_ArrayAdaptor adaptor;
     adaptor.Pages = MeshTriangles_Arrays[slot].Pages;
     adaptor.Size = name;
-    return Scaleform_Alg_QuickSortSliced_ArrayJagged(&adaptor, 0, name, reinterpret_cast<LookupTable*>(table));
+    Scaleform_Alg_QuickSortSliced_ArrayJagged(&adaptor, 0, name, reinterpret_cast<LookupTable*>(table));
 }
 }   // namespace ns_Scaleform_Render_Tessellator_SortTrianglesByVertex1
 

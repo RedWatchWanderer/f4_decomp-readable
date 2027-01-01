@@ -8787,8 +8787,8 @@ namespace ns_BSGraphics_RenderTargetManager_DestroyTarget_RenderTargetProperties
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_DestroyRenderTarget(void*);
 
-void* BSGraphics_RenderTargetManager_DestroyTarget_RenderTargetProperties(void) {
-    return BSGraphics_Renderer_DestroyRenderTarget(&BSGraphics_gRenderer);
+void BSGraphics_RenderTargetManager_DestroyTarget_RenderTargetProperties(void) {
+    BSGraphics_Renderer_DestroyRenderTarget(&BSGraphics_gRenderer);
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_DestroyTarget_RenderTargetProperties
 
@@ -8796,8 +8796,8 @@ void* BSGraphics_RenderTargetManager_DestroyTarget_RenderTargetProperties(void) 
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_DestroyDepthStencilTarget(void*);
 
-void* BSGraphics_RenderTargetManager_DestroyTarget_DepthStencilTargetProperties(void) {
-    return BSGraphics_Renderer_DestroyDepthStencilTarget(&BSGraphics_gRenderer);
+void BSGraphics_RenderTargetManager_DestroyTarget_DepthStencilTargetProperties(void) {
+    BSGraphics_Renderer_DestroyDepthStencilTarget(&BSGraphics_gRenderer);
 }
 
 // @f4 0x141d33320  bsgraphics/BSGraphicsRenderTargetManager.cpp:1293
@@ -8805,8 +8805,8 @@ namespace ns_BSGraphics_RenderTargetManager_DestroyTarget_CubeMapRenderTargetPro
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_DestroyCubeMapRenderTarget(void*);
 
-void* BSGraphics_RenderTargetManager_DestroyTarget_CubeMapRenderTargetProperties(void) {
-    return BSGraphics_Renderer_DestroyCubeMapRenderTarget(&BSGraphics_gRenderer);
+void BSGraphics_RenderTargetManager_DestroyTarget_CubeMapRenderTargetProperties(void) {
+    BSGraphics_Renderer_DestroyCubeMapRenderTarget(&BSGraphics_gRenderer);
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_DestroyTarget_CubeMapRenderTargetProperties
 
@@ -8835,17 +8835,16 @@ bool TryAcquireOwner(TargetHandle* arHandle, uint32_t aTarget, uint32_t* arId, v
 // Reasoned: marks the slot (0x08) as -1 if it still holds the expected value; reports -1.
 struct ReleaseTarget_Slot
 {
-    long ReleaseTarget(long expected, uint32_t* result);
+    void ReleaseTarget(long expected, uint32_t* result);
 
     uint64_t      unk00;
     volatile long Reserved; // 0x08
 };
 
-long ReleaseTarget_Slot::ReleaseTarget(long expected, uint32_t* result)
+void ReleaseTarget_Slot::ReleaseTarget(long expected, uint32_t* result)
 {
-    long previous = _InterlockedCompareExchange(&Reserved, -1, expected);
+    _InterlockedCompareExchange(&Reserved, -1, expected);
     *result = 0xFFFFFFFF;
-    return previous;
 }
 
 // @f4 0x141d33390  bsgraphics/BSGraphicsRenderTargetManager.cpp:89
@@ -9609,7 +9608,7 @@ acquired:
 namespace ns_FindHandles_BSGraphics_CubeMapRenderTargetProperties {
 uint64_t BSTArray_ForEach_CubeMapRenderTargetProperties(uint64_t, uint64_t);
 
-uint64_t FindHandles_BSGraphics_CubeMapRenderTargetProperties(uint64_t aprHandles, uint64_t arProps, uint64_t arList)
+void FindHandles_BSGraphics_CubeMapRenderTargetProperties(uint64_t aprHandles, uint64_t arProps, uint64_t arList)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -9619,8 +9618,7 @@ uint64_t FindHandles_BSGraphics_CubeMapRenderTargetProperties(uint64_t aprHandle
     localState1.value1 = arProps;
     *reinterpret_cast<uint64_t*>(aprHandles) = 0;
     localState1.value2 = aprHandles;
-    const uint64_t callResult1 = BSTArray_ForEach_CubeMapRenderTargetProperties(arList, reinterpret_cast<uintptr_t>(&localState1));
-    return callResult1;
+    BSTArray_ForEach_CubeMapRenderTargetProperties(arList, reinterpret_cast<uintptr_t>(&localState1));
 }
 }   // namespace ns_FindHandles_BSGraphics_CubeMapRenderTargetProperties
 
@@ -16853,82 +16851,6 @@ void* BSTList_end(void* apArg1, void* apArg2)
 }
 }   // namespace ns_BSTList_end
 
-// @f4 0x142af6de0  bsgraphics/BSGraphicsRenderTargetManager.cpp:56
-namespace ns_init_CubeMapRenderTargetHandleA {
-class BSTArrayHeapAllocator;
-class BSTArrayBase;
-
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
-extern void BSTArrayBase_ctor(BSTArrayBase*);
-extern BSTArrayHeapAllocator CubeMapRenderTargetHandleA;
-extern BSTArrayBase CubeMapRenderTargetHandleA_iSize;
-extern void atexit_CubeMapRenderTargetHandleA();
-extern "C" int atexit(void (*)());
-
-void init_CubeMapRenderTargetHandleA()
-{
-    try {
-        BSTArrayHeapAllocator_ctor(&CubeMapRenderTargetHandleA);
-    } catch (...) {
-    }
-    try {
-        BSTArrayBase_ctor(&CubeMapRenderTargetHandleA_iSize);
-    } catch (...) {
-    }
-    atexit(atexit_CubeMapRenderTargetHandleA);
-}
-}   // namespace ns_init_CubeMapRenderTargetHandleA
-
-// @f4 0x142af6e20  bsgraphics/BSGraphicsRenderTargetManager.cpp:54
-class BSTArrayHeapAllocator;
-class BSTArrayBase;
-
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
-extern void BSTArrayBase_ctor(BSTArrayBase*);
-extern BSTArrayHeapAllocator DepthStencilTargetHandleA;
-extern BSTArrayBase DepthStencilTargetHandleA_iSize;
-extern void atexit_DepthStencilTargetHandleA();
-extern "C" int atexit(void (*)());
-
-void init_DepthStencilTargetHandleA()
-{
-    try {
-        BSTArrayHeapAllocator_ctor(&DepthStencilTargetHandleA);
-    } catch (...) {
-    }
-    try {
-        BSTArrayBase_ctor(&DepthStencilTargetHandleA_iSize);
-    } catch (...) {
-    }
-    atexit(atexit_DepthStencilTargetHandleA);
-}
-
-// @f4 0x142af6e60  bsgraphics/BSGraphicsRenderTargetManager.cpp:52
-namespace ns_init_RenderTargetHandleA {
-class BSTArrayHeapAllocator;
-class BSTArrayBase;
-
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
-extern void BSTArrayBase_ctor(BSTArrayBase*);
-extern BSTArrayHeapAllocator RenderTargetHandleA;
-extern BSTArrayBase RenderTargetHandleA_iSize;
-extern void atexit_RenderTargetHandleA();
-extern "C" int atexit(void (*)());
-
-void init_RenderTargetHandleA()
-{
-    try {
-        BSTArrayHeapAllocator_ctor(&RenderTargetHandleA);
-    } catch (...) {
-    }
-    try {
-        BSTArrayBase_ctor(&RenderTargetHandleA_iSize);
-    } catch (...) {
-    }
-    atexit(atexit_RenderTargetHandleA);
-}
-}   // namespace ns_init_RenderTargetHandleA
-
 // @f4 0x142af6ea0  bsgraphics/BSGraphicsRenderTargetManager.cpp:31
 namespace ns_init_bForceAllRenderTarget {
 // src: placeholder name init_bForceAllRenderTarget (dynamic initializer for 'bForceAllRenderTarget', PC_PDB_2019 0x142af6ea0)
@@ -16959,10 +16881,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_bForceAllRenderTarget()
+void init_bForceAllRenderTarget()
 {
     reinterpret_cast<SettingInit &>(bForceAllRenderTarget).SettingInit::SettingInit();
-    return atexit(atexit_bForceAllRenderTarget);
+    atexit(atexit_bForceAllRenderTarget);
 }
 }   // namespace ns_init_bForceAllRenderTarget
 
@@ -16975,106 +16897,12 @@ void atexit_BSGraphics_gRenderTargetManager();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BSGraphics_gRenderTargetManager()
+void init_BSGraphics_gRenderTargetManager()
 {
     BSGraphics_RenderTargetManager_InitializeTargets(&BSGraphics_gRenderTargetManager);
-    return atexit_atonexit(atexit_BSGraphics_gRenderTargetManager);
+    atexit_atonexit(atexit_BSGraphics_gRenderTargetManager);
 }
 }   // namespace ns_init_BSGraphics_gRenderTargetManager
-
-// @f4 0x142bff6e0
-namespace ns_atexit_CubeMapRenderTargetHandleA {
-struct BSTArrayBase
-{
-    uint32_t iSize;
-};
-
-extern BSTArrayHeapAllocator CubeMapRenderTargetHandleA;
-extern BSTArrayBase CubeMapRenderTargetHandleA_iSize;
-
-extern void BSTArray_DestructItems_CubeMapRenderTargetProperties(BSTArrayHeapAllocator* array, uint32_t first, uint32_t count);
-extern void BSTArrayBase_dtor(BSTArrayBase* state);
-extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* array);
-
-void atexit_CubeMapRenderTargetHandleA()
-{
-    try
-    {
-        if (CubeMapRenderTargetHandleA.data != 0)
-        {
-            BSTArray_DestructItems_CubeMapRenderTargetProperties(&CubeMapRenderTargetHandleA, 0, CubeMapRenderTargetHandleA_iSize.iSize);
-            CubeMapRenderTargetHandleA.Deallocate();
-            CubeMapRenderTargetHandleA_iSize.iSize = 0;
-        }
-    }
-    catch (...)
-    {
-    }
-    BSTArrayBase_dtor(&CubeMapRenderTargetHandleA_iSize);
-    __nop();
-    BSTArrayHeapAllocator_dtor(&CubeMapRenderTargetHandleA);
-}
-}   // namespace ns_atexit_CubeMapRenderTargetHandleA
-
-// @f4 0x142bff740
-namespace ns_atexit_DepthStencilTargetHandleA {
-void BSTArray_DestructItems_DepthStencilTargetProperties(void* arr, uint32_t itemSize, uint32_t count);
-void BSTArrayHeapAllocator_Deallocate(void* alloc);
-void BSTArrayBase_dtor(void* base);
-void BSTArrayHeapAllocator_dtor(void* alloc);
-extern "C" void* DepthStencilTargetHandleA;
-extern "C" uint32_t DepthStencilTargetHandleA_iSize;
-
-struct Dtor {
-    ~Dtor() { BSTArrayHeapAllocator_dtor(&DepthStencilTargetHandleA); }
-};
-
-void atexit_DepthStencilTargetHandleA() {
-    Dtor d;
-    if (DepthStencilTargetHandleA) {
-        BSTArray_DestructItems_DepthStencilTargetProperties(&DepthStencilTargetHandleA, 0, DepthStencilTargetHandleA_iSize);
-        BSTArrayHeapAllocator_Deallocate(&DepthStencilTargetHandleA);
-        DepthStencilTargetHandleA_iSize = 0;
-    }
-    BSTArrayBase_dtor(&DepthStencilTargetHandleA_iSize);
-}
-}   // namespace ns_atexit_DepthStencilTargetHandleA
-
-// @f4 0x142bff7a0
-namespace ns_atexit_RenderTargetHandleA {
-struct ArrayState;
-
-struct LocalArrayState
-{
-    uint32_t count;
-};
-
-extern BSTArrayHeapAllocator RenderTargetHandleA;
-extern LocalArrayState RenderTargetHandleA_iSize;
-
-extern void BSTArray_DestructItems_RenderTargetProperties(BSTArrayHeapAllocator* array, uint32_t first, uint32_t count);
-void BSTArrayBase_dtor(ArrayState*);
-extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* array);
-
-void atexit_RenderTargetHandleA()
-{
-    try
-    {
-        if (RenderTargetHandleA.data != 0)
-        {
-            BSTArray_DestructItems_RenderTargetProperties(&RenderTargetHandleA, 0, RenderTargetHandleA_iSize.count);
-            RenderTargetHandleA.Deallocate();
-            RenderTargetHandleA_iSize.count = 0;
-        }
-    }
-    catch (...)
-    {
-    }
-    BSTArrayBase_dtor((ArrayState*)&RenderTargetHandleA_iSize);
-    __nop();
-    BSTArrayHeapAllocator_dtor(&RenderTargetHandleA);
-}
-}   // namespace ns_atexit_RenderTargetHandleA
 
 // @f4 0x142bff800
 namespace ns_atexit_bForceAllRenderTarget {

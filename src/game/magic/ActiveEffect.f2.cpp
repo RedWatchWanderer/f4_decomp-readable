@@ -1,4 +1,6 @@
 // Functions of game/magic/ActiveEffect in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSSimpleList.h"
@@ -17,6 +19,7 @@
 #include "types/TESConditionItem.h"
 #include "types/NiNode.h"
 #include "enums/ActiveEffectFactory_CheckTargetArgs_FailReason.h"
+#include "NiPoint3.h"
 
 // @f4 0x140c4e230  game/magic/ActiveEffect.cpp:1112
 namespace ns_ActiveEffectFactory_CheckTargetLevelMagnitude {
@@ -128,18 +131,6 @@ class TESConditionItem;
 class TESFile;
 class TESObjectLIGH;
 class TESEffectShader;
-
-class TESForm {
-public:
-    bool IsCreated() const;
-    virtual ~TESForm();
-
-    TESFile** sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 
 class BSHandleRefObject {
 public:
@@ -258,15 +249,6 @@ public:
 
 private:
     unsigned int refCount;
-};
-
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
 };
 
 extern const NiPoint3 NiPoint3_ZERO;
@@ -412,7 +394,7 @@ ActiveEffect::ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEf
     }
 
     const unsigned char kAlchemyFormType = 0x30;
-    if (pSpell && pSpell->formType == kAlchemyFormType && pSpell->IsCreated()) {
+    if (pSpell && pSpell->cFormType == kAlchemyFormType && pSpell->IsCreated()) {
         const SaveLoadState* saveLoad = pSaveLoadGame;
         if (!saveLoad || !saveLoad->IsLoading()) {
             BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager->IncrementRef(static_cast<AlchemyItem*>(pSpell));
@@ -661,12 +643,12 @@ public:
     uint32_t unk80;
     uint32_t unk84;
 
-    bool OnAdd();
+    void OnAdd();
 };
 
 // Evaluates whether the effect still applies to its source and records the result in the
 // effect's flag word.
-bool ActiveEffect::OnAdd()
+void ActiveEffect::OnAdd()
 {
     Unk038(0.0f, true);
 
@@ -697,8 +679,6 @@ bool ActiveEffect::OnAdd()
         unk84 |= 0x4000;
     else
         unk84 &= ~0x4000;
-
-    return bpermanent;
 }
 }   // namespace ns_ActiveEffect_OnAdd
 

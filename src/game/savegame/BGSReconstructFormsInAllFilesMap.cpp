@@ -99,7 +99,7 @@ class TESForm;
 class TESObjectREFR;
 struct FormMethods {
     void* baseSlots[51];
-    TESObjectREFR* (*getReference)(TESForm*);
+    TESObjectREFR* (*IsReference)(TESForm*);
     void* refSlots[88];
     void* (*getEquipment)(TESObjectREFR*);
 };
@@ -114,7 +114,7 @@ namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 class BGSReconstructFormsInAllFilesMap { public: static BSContainer::ForEachResult InitReconstructedForm(const ConstructFormData&); };
 // src: PC_PDB_2019 0x140cd7c10
 BSContainer::ForEachResult BGSReconstructFormsInAllFilesMap::InitReconstructedForm(const ConstructFormData& data) {
-    TESObjectREFR* pref = data.pForm->methods->getReference(data.pForm);
+    TESObjectREFR* pref = data.pForm->methods->IsReference(data.pForm);
     if (pref) {
         Actor* pactor = pref->cFormType == 0x41 ? static_cast<Actor*>(pref) : 0;
         if (pactor) {
@@ -229,7 +229,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSReconstructFormsInAllFilesMap() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSReconstructFormsInAllFilesMap() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -238,7 +238,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRec
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSReconstructFormsInAllFilesMap);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSReconstructFormsInAllFilesMap);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSReconstructFormsInAllFilesMap
 

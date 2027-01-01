@@ -41,14 +41,14 @@ void SettingDestructor_fHUDOpacity();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fHUDOpacity()
+void init_fHUDOpacity()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INIPrefSettingCollection_InitCollection();
 	SettingT_INIPrefSettingCollection_pCollection->Add(&fHUDOpacity);
 	etMemContextS = saved;
-	return atexit_atonexit(SettingDestructor_fHUDOpacity);
+	atexit_atonexit(SettingDestructor_fHUDOpacity);
 }
 }   // namespace ns_init_fHUDOpacity
 

@@ -1309,8 +1309,8 @@ void BSTScatterTableBase_SetAtImpl_TESForm_BGSLocalizedString_BSTScatterTableHea
 extern uint8_t atexit_SparseFullNameMap;
 void* atexit_atonexit(void*);
 
-void* init_SparseFullNameMap(void) {
-    return atexit_atonexit(&atexit_SparseFullNameMap);
+void init_SparseFullNameMap(void) {
+    atexit_atonexit(&atexit_SparseFullNameMap);
 }
 
 // @f4 0x142b57d70

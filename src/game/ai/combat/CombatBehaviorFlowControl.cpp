@@ -1,4 +1,9 @@
 // Functions of game/ai/combat/CombatBehaviorFlowControl in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -29,6 +34,9 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "shared/BSTTuple.h"
+#include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x1410c35e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorFlowControl_lambda_3917b636_operator_call {
@@ -1888,86 +1896,13 @@ unsigned int BSTArray_Add_BSTTuple_uint_float(Object* apThis, unsigned int auiAr
 }
 
 // @f4 0x1410c5400  bscore/BSScrapArray.inl:35
-namespace ns_BSScrapArray_BSTTuple_unsigned_int_float_ctor_CombatBehaviorFlowControl {
-// A scratch-memory allocator: a block pointer, a second pointer and a capacity.
-class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-};
-
-struct ScrapArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-void BSTArrayBase_ctor(BSTArrayBase* base);
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t itemSize);
-
-// Constructs an empty scratch array and reserves room for the requested number of eight byte items.
-ScrapArray* BSScrapArray_BSTTuple_unsigned_int_float_ctor_CombatBehaviorFlowControl(ScrapArray* array, uint32_t auiReserveSize)
-{
-    array->allocator.pScrapHeap = 0;
-    array->allocator.pBuffer = 0;
-    array->allocator.uiAllocSize = 0;
-    BSTArrayBase_ctor(&array->base);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    BSTArrayBase_InitialReserve(&array->base, functor, auiReserveSize, 8);
-    return array;
-}
-}   // namespace ns_BSScrapArray_BSTTuple_unsigned_int_float_ctor_CombatBehaviorFlowControl
+template BSScrapArray<BSTTuple<unsigned int,float> >::BSScrapArray(unsigned int);
 
 // @f4 0x1410c5470  bscore/BSTArray.inl:56
-namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_ctor_CombatBehaviorFlowControl {
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSTArray<BSTTuple<uint,float>, BSScrapArrayAllocator>
-class BSTTupleUintFloatScrapBSTArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSTArray::BSTArray(uint)  // src: modding community (Buffout 4 PDB)
-    BSTTupleUintFloatScrapBSTArray* BSTArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-BSTTupleUintFloatScrapBSTArray* BSTTupleUintFloatScrapBSTArray::BSTArray(uint32_t aiReserveSize)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, 8  /* sizeof(BSTTuple<uint,float>) */);
-    return this;
-}
-}   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_ctor_CombatBehaviorFlowControl
+template BSTArray<BSTTuple<unsigned int,float>, BSScrapArrayAllocator>::BSTArray(unsigned int);
 
 // @f4 0x1410c5590  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_CombatBehaviorFlowControl {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_InitialReserve_CombatBehaviorFlowControl(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_InitialReserve_CombatBehaviorFlowControl(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_InitialReserve_CombatBehaviorFlowControl
+template bool BSTArray<BSTTuple<unsigned int,float>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1410c5600  bscore/BSTArray.inl:1076
 struct Iterator {
@@ -2022,7 +1957,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlowControl() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlowControl() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2031,7 +1966,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlowControl);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlowControl);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlowControl
 

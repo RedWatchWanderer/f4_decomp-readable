@@ -99,7 +99,7 @@ struct TextureDesc
 struct Texture2DVTable
 {
     char pad00[8];
-    void (*Release)(ID3D11Texture2D*);
+    void (*AddRef)(ID3D11Texture2D*);
     char pad10[0x40];
     void (*GetDesc)(ID3D11Texture2D*, TextureDesc*);
 };
@@ -112,7 +112,7 @@ struct Texture2DLayout
 struct ThisVTable
 {
     char pad00[0x58];
-    void (*ReleaseHWTexture)(void*, bool);
+    void (*ReleaseHWTextures)(void*, bool);
 };
 
 struct ThisLayout
@@ -125,7 +125,7 @@ struct RenderTargetImpl;
 struct RenderTargetVTable
 {
     char pad00[0x90];
-    HWTextureDesc* (*GetTexture)(void*, uint32_t);
+    HWTextureDesc* (*getTextureFormat)(void*, uint32_t);
 };
 
 struct RenderTargetImpl
@@ -202,10 +202,10 @@ bool Scaleform::Render::D3D1x::Texture::Initialize(ID3D11Texture2D* ptexture)
 
     if (pTextures->pTexture != ptexture)
     {
-        ((ThisLayout*)this)->vtable->ReleaseHWTexture(this, true);
+        ((ThisLayout*)this)->vtable->ReleaseHWTextures(this, true);
         pTextures->pTexture = ptexture;
         ID3D11Texture2D* stored = pTextures->pTexture;
-        ((Texture2DLayout*)stored)->vtable->Release(stored);
+        ((Texture2DLayout*)stored)->vtable->AddRef(stored);
     }
 
     TextureDesc texDesc;
@@ -218,7 +218,7 @@ bool Scaleform::Render::D3D1x::Texture::Initialize(ID3D11Texture2D* ptexture)
     {
         uint32_t fmt = (pImage)->vtable->GetFormat(pImage);
         fmt &= 0xffefffff;
-        pFormat = (target)->vtable->GetTexture(target, fmt);
+        pFormat = (target)->vtable->getTextureFormat(target, fmt);
     }
 
     if (!pFormat)
@@ -230,7 +230,7 @@ bool Scaleform::Render::D3D1x::Texture::Initialize(ID3D11Texture2D* ptexture)
             {
                 if (entry->field4 == texDesc.field10)
                 {
-                    pFormat = (target)->vtable->GetTexture(target, entry->field0);
+                    pFormat = (target)->vtable->getTextureFormat(target, entry->field0);
                     break;
                 }
             }

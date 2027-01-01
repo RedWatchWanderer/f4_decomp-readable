@@ -1,5 +1,8 @@
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "BSTArray.h"
 #include <new>
+#include "NiPoint3.h"
 
 extern const void *BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -56,11 +59,6 @@ void Reverse(BSTArray<T, Allocator> &arArray) {
   }
 }
 
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(const NiPoint3 &r) : x(r.x), y(r.y), z(r.z) {}
-};
 class BSNavmeshInfo;
 struct BSFastNavmeshTriLocation {
   struct Tri {

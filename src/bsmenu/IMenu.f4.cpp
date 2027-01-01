@@ -1,4 +1,5 @@
 // Functions of bsmenu/IMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "shared/SWFToCodeFunctionHandler.h"
@@ -43,14 +44,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
 
 // The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name)
 class SWFToCodeFunctionHandler : public Scaleform::GFx::FunctionHandler {

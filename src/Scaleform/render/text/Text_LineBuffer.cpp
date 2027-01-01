@@ -130,6 +130,24 @@ extern "C" void* Scaleform_Alg_LowerBoundSliced_float(void* self, int64_t lo, in
 // @f4 0x1423e9190  Scaleform/render/text/Text_LineBuffer.h:334
 // src: PC_PDB_2019 0x1423e9190 (declaration types; members are read and written at byte offsets)
 
+namespace Scaleform
+{
+    namespace Render
+    {
+        namespace Text
+        {
+            namespace LineBuffer
+            {
+                struct GlyphIterator
+                {
+                    char pad0[0x68];
+                    uint8_t HighlighterIter_CurDesc_Info_Flags; // +0x68
+                };
+            }
+        }
+    }
+}
+
 uint64_t Scaleform_Render_Text_Highlighter_GetPosIterator(uint64_t, uint8_t*, uint64_t, uint64_t);
 void Scaleform_Render_Text_LineBuffer_GlyphIterator_UpdateDesc(uint8_t*);
 
@@ -144,7 +162,7 @@ uint64_t Scaleform_Render_Text_LineBuffer_GlyphIterator_ctor_Highlighter(uint8_t
     *(uint64_t*)(self + 0x50) = (uint64_t)0;
     *(uint64_t*)(self + 0x58) = (uint64_t)0;
     *(uint64_t*)(self + 0x60) = (uint64_t)0;
-    ((uint8_t*)(self + 0x68))[0] = (uint8_t)0x0;
+    (&((Scaleform::Render::Text::LineBuffer::GlyphIterator*)self)->HighlighterIter_CurDesc_Info_Flags)[0] = (uint8_t)0x0;
     *(uint64_t*)(self + 0x28) = (uint64_t)0;
     *(uint64_t*)(self + 0x20) = (uint64_t)0;
     *(uint64_t*)(self + 0x70) = (uint64_t)0;
@@ -3128,7 +3146,7 @@ struct MemoryHeap {
     virtual void s9();
     virtual void s10();
     virtual void s11();
-    virtual __int64 s12(__int64, __int64, __int64);
+    virtual __int64 Free(__int64, __int64, __int64);
 };
 
 extern unsigned char Scaleform_Memory_pGlobalHeap[];
@@ -3168,7 +3186,7 @@ void Scaleform_ArrayBase_RemoveMultipleAt_Text(ArrayBase* self, __int64 index, _
                 if (v1009 != (__int64)0) {
                     v1010 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
                     v1011 = (__int64)(*(__int64*)((char*)(v1010)));
-                    v1001 = (__int64)((MemoryHeap*)(v1010))->s12((__int64)(v1009), (__int64)(v1005), (__int64)(v1006));
+                    v1001 = (__int64)((MemoryHeap*)(v1010))->Free((__int64)(v1009), (__int64)(v1005), (__int64)(v1006));
                     v1007->Data.Data = reinterpret_cast<Line**>((__int64)(v1008));
                 }
                 v1007->Data.Policy.Capacity = (__int64)(v1008);

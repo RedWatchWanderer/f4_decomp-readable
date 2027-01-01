@@ -1887,7 +1887,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Free(uint64_t) = 0;
 };
 class DispatchInterface_32 {
 public:
@@ -1941,7 +1941,7 @@ uint64_t Scaleform_Render_GlyphTextureMapper_dtor(const GlyphTextureMapper* type
         } else {
             const uint64_t value761 = Scaleform_Memory_pGlobalHeap;
             const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value761);
-            return reinterpret_cast<MemoryHeap*>(value761)->Invoke(value621);
+            return reinterpret_cast<MemoryHeap*>(value761)->Free(value621);
         }
     }
 }
@@ -3114,7 +3114,7 @@ void Scaleform_HashsetCachedEntry_Clear_VectorGlyphShape(Scaleform_HashsetCached
 {
     VectorGlyphShape* child = holder->Value;
     if (child != NULL)
-        child->virtualObject.unknown010();
+        child->virtualObject.Release();
     holder->NextInChain = (VirtualObject*)-2;
 }
 }   // namespace ns_Scaleform_HashsetCachedEntry_Clear_VectorGlyphShape
@@ -3730,7 +3730,7 @@ void Scaleform_Render_GlyphCache_EvictText(void*, void* value)
 }
 
 // @f4 0x142434ad0  Scaleform/render/Render_GlyphCache.h:172
-uint32_t Scaleform_Render_GlyphScanlineFilter_Filter(uint64_t self, uint64_t src, uint64_t dst)
+void Scaleform_Render_GlyphScanlineFilter_Filter(uint64_t self, uint64_t src, uint64_t dst)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(src + 0x2);
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<uint32_t>(value1)) + self) + 0x200);
@@ -3743,7 +3743,6 @@ uint32_t Scaleform_Render_GlyphScanlineFilter_Filter(uint64_t self, uint64_t src
     *reinterpret_cast<uint8_t*>(dst + 0x3) = (*reinterpret_cast<const uint8_t*>(dst + 0x3) + static_cast<uint8_t>(static_cast<uint32_t>(value8)));
     const uint8_t value10 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<uint32_t>(value1)) + self) + 0x200);
     *reinterpret_cast<uint8_t*>(dst + 0x4) = (*reinterpret_cast<const uint8_t*>(dst + 0x4) + static_cast<uint8_t>(static_cast<uint32_t>(value10)));
-    return static_cast<uint32_t>(value10);
 }
 
 // @f4 0x142434b10  Scaleform/render/Render_Stroker.h:286
@@ -3804,7 +3803,7 @@ void Scaleform_HashsetCachedEntry_Free_VectorGlyphShape(Scaleform_HashsetCachedE
 {
     VectorGlyphShape* child = holder->Value;
     if (child != NULL)
-        child->virtualObject.unknown010();
+        child->virtualObject.Release();
     holder->NextInChain = (VirtualObject*)-2;
 }
 }   // namespace ns_Scaleform_HashsetCachedEntry_Free_VectorGlyphShape

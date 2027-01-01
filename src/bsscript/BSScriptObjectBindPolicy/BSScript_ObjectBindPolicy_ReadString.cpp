@@ -1,9 +1,11 @@
 // src: PC_PDB_2019 0x1426e4710
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <stdlib.h>
 #include <new>
 #include "types/ScrapHeap.h"
+#include "BSFixedString.h"
 
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -19,16 +21,6 @@ enum ErrorCode {
 };
 }
 
-// src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    BSFixedString& operator=(const char* apString);
-    BSFixedString& operator=(const BSFixedString& arOther);
-
-    void* pData;
-};
 
 
 // src: PC_PDB_2019 (class name)

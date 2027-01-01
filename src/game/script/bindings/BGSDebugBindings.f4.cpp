@@ -1,4 +1,6 @@
 // Functions of game/script/bindings/BGSDebugBindings in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
@@ -31,6 +33,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/PositionPlayerEvent.h"
 #include "BSTSingletonSDM.h"
+#include "NiPoint3.h"
 
 // @f4 0x1413b9130  game/script/bindings/BGSDebugBindings.cpp:51
 namespace ns_GameScript_st_Debug_CenterOnCell {
@@ -38,20 +41,6 @@ namespace BSStringPool
 {
 class Entry;
 }
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* QString() const;
-    unsigned int QLength() const;
-
-    BSStringPool::Entry* pData;
-};
-
-
 
 class PlayerCharacter
 {
@@ -223,15 +212,6 @@ public:
 
 int FormatTextBuffer(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 
-// src: modding community (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 namespace BSContainer
 {
@@ -786,14 +766,6 @@ void st_Debug_EnableDetection(BSScript::IVirtualMachine* apVM, unsigned int auiS
 
 // @f4 0x1413b99b0  game/script/bindings/BGSDebugBindings.cpp:550
 namespace ns_GameScript_st_Debug_StartScriptProfiling {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 // src: PC_PDB_2019 (BSTSmartPointer)
 template <class T> class BSTSmartPointer
@@ -1119,16 +1091,6 @@ void GameScript_st_Debug_StopScriptProfiling(IVirtualMachine* apVM, uint32_t aui
 // @f4 0x1413ba460  game/script/bindings/BGSDebugBindings.cpp:801
 namespace ns_GameScript_st_Debug_TraceUser {
 namespace BSStringPool { class Entry; }
-
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer;
@@ -1825,7 +1787,7 @@ public:
     virtual void Slot0D();
     virtual void Slot0E();
     virtual void Slot0F();
-    virtual void SetLinkedCallback();
+    virtual void ReloadType();
     virtual void Slot11();
     virtual void Slot12();
     virtual void Slot13();
@@ -1833,7 +1795,7 @@ public:
     virtual void Slot15();
     virtual void Slot16();
     virtual void Slot17();
-    virtual void Update();
+    virtual void CreateStruct();
     virtual void Slot19();
     virtual void Slot1A();
     virtual void Slot1B();
@@ -1841,7 +1803,7 @@ public:
     virtual void Slot1D();
     virtual void Slot1E();
     virtual void Slot1F();
-    virtual void UpdateTasklets();
+    virtual void MoveBoundObjects();
     virtual void Slot21();
     virtual void Slot22();
     virtual void Slot23();
@@ -1849,7 +1811,7 @@ public:
     virtual void Slot25();
     virtual void Slot26();
     virtual void Slot27();
-    virtual void SetOverstressed();
+    virtual void AddEventRelay();
     virtual void Slot29();
     virtual void Slot2A();
     virtual void Slot2B();
@@ -1857,7 +1819,7 @@ public:
     virtual void Slot2D();
     virtual void Slot2E();
     virtual void Slot2F();
-    virtual void IsCompletelyFrozen();
+    virtual void IsWaitingOnLatent();
     virtual void Slot31();
     virtual void Slot32();
     virtual void Slot33();
@@ -1865,7 +1827,7 @@ public:
     virtual void Slot35();
     virtual void Slot36();
     virtual void Slot37();
-    virtual void RegisterObjectType();
+    virtual void RegisterForLogEvent();
     virtual void Slot39();
     virtual void Slot3A();
     virtual void Slot3B();
@@ -1926,7 +1888,7 @@ public:
     virtual void Slot05();
     virtual void Slot06();
     virtual void Slot07();
-    virtual void SetLoader();
+    virtual void GetScriptObjectType();
     virtual void Slot09();
     virtual void Slot0A();
     virtual void Slot0B();
@@ -1934,7 +1896,7 @@ public:
     virtual void Slot0D();
     virtual void Slot0E();
     virtual void Slot0F();
-    virtual void SetLinkedCallback();
+    virtual void ReloadType();
     virtual void Slot11();
     virtual void Slot12();
     virtual void Slot13();
@@ -1942,7 +1904,7 @@ public:
     virtual void Slot15();
     virtual void Slot16();
     virtual void Slot17();
-    virtual void Update();
+    virtual void CreateStruct();
     virtual void Slot19();
     virtual void Slot1A();
     virtual void Slot1B();
@@ -1950,7 +1912,7 @@ public:
     virtual void Slot1D();
     virtual void Slot1E();
     virtual void Slot1F();
-    virtual void UpdateTasklets();
+    virtual void MoveBoundObjects();
     virtual void Slot21();
     virtual void Slot22();
     virtual void Slot23();
@@ -1958,7 +1920,7 @@ public:
     virtual void Slot25();
     virtual void Slot26();
     virtual void Slot27();
-    virtual void SetOverstressed();
+    virtual void AddEventRelay();
     virtual void Slot29();
     virtual void Slot2A();
     virtual void Slot2B();
@@ -1966,7 +1928,7 @@ public:
     virtual void Slot2D();
     virtual void Slot2E();
     virtual void Slot2F();
-    virtual void IsCompletelyFrozen();
+    virtual void IsWaitingOnLatent();
     virtual void Slot31();
     virtual void Slot32();
     virtual void Slot33();
@@ -1974,7 +1936,7 @@ public:
     virtual void Slot35();
     virtual void Slot36();
     virtual void Slot37();
-    virtual void RegisterObjectType();
+    virtual void RegisterForLogEvent();
     virtual void Slot39();
     virtual void Slot3A();
     virtual void Slot3B();
@@ -2035,7 +1997,7 @@ public:
     virtual void Slot05();
     virtual void Slot06();
     virtual void Slot07();
-    virtual void SetLoader();
+    virtual void GetScriptObjectType();
     virtual void Slot09();
     virtual void Slot0A();
     virtual void Slot0B();
@@ -2043,7 +2005,7 @@ public:
     virtual void Slot0D();
     virtual void Slot0E();
     virtual void Slot0F();
-    virtual void SetLinkedCallback();
+    virtual void ReloadType();
     virtual void Slot11();
     virtual void Slot12();
     virtual void Slot13();
@@ -2051,7 +2013,7 @@ public:
     virtual void Slot15();
     virtual void Slot16();
     virtual void Slot17();
-    virtual void Update();
+    virtual void CreateStruct();
     virtual void Slot19();
     virtual void Slot1A();
     virtual void Slot1B();
@@ -2059,7 +2021,7 @@ public:
     virtual void Slot1D();
     virtual void Slot1E();
     virtual void Slot1F();
-    virtual void UpdateTasklets();
+    virtual void MoveBoundObjects();
     virtual void Slot21();
     virtual void Slot22();
     virtual void Slot23();
@@ -2067,7 +2029,7 @@ public:
     virtual void Slot25();
     virtual void Slot26();
     virtual void Slot27();
-    virtual void SetOverstressed();
+    virtual void AddEventRelay();
     virtual void Slot29();
     virtual void Slot2A();
     virtual void Slot2B();
@@ -2075,7 +2037,7 @@ public:
     virtual void Slot2D();
     virtual void Slot2E();
     virtual void Slot2F();
-    virtual void IsCompletelyFrozen();
+    virtual void IsWaitingOnLatent();
     virtual void Slot31();
     virtual void Slot32();
     virtual void Slot33();
@@ -2083,7 +2045,7 @@ public:
     virtual void Slot35();
     virtual void Slot36();
     virtual void Slot37();
-    virtual void RegisterObjectType();
+    virtual void RegisterForLogEvent();
     virtual void Slot39();
     virtual void Slot3A();
     virtual void Slot3B();
@@ -3307,16 +3269,6 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_bool_BSFixe
 
 // @f4 0x1413be6b0  game/script/bindings/BGSDebugBindings.cpp:121
 namespace ns_GameScript_LatentPlayerMover_MovePlayer {
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-
-    void* pData;
-};
 
 namespace BSScript
 {
@@ -3483,22 +3435,6 @@ public:
 class TESWorldSpace;
 class TESObjectREFR;
 
-// src: PC_PDB_2019 (NiPoint3)
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& arPt)
-    {
-        x = arPt.x;
-        y = arPt.y;
-        z = arPt.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PC_PDB_2019 (NiPoint3A)
 class NiPoint3A : public NiPoint3
@@ -3938,15 +3874,6 @@ BSEventNotifyControl LatentPlayerMover::ProcessEvent(const BGSActorCellEvent& ar
 
 // @f4 0x1413bebb0  game/script/bindings/BGSDebugBindings.cpp:84
 namespace ns_GameScript_LatentPlayerMover_TryMovePlayer {
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    unsigned int QLength() const;
-    void* pData;
-};
 
 namespace BSScript
 {

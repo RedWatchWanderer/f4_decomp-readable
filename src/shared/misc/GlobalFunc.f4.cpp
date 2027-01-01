@@ -1,4 +1,5 @@
 // Functions of shared/misc/GlobalFunc in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiExtraData.h"
@@ -10,6 +11,8 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "types/NiTextKey.h"
+#include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1401cec80  shared/misc/GlobalFunc.cpp:358
 namespace ns_RemoveEditorMarkers {
@@ -19,39 +22,6 @@ class NiAVObject;
 class NiNode;
 class NiObjectNET;
 
-
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-};
 
 class NiIntegerExtraData : public NiExtraData
 {
@@ -138,7 +108,7 @@ bool RemoveEditorMarkers(NiNode* apNode)
         NiControllerManager* pManager =
             static_cast<NiControllerManager*>(apNode->GetController(&NiControllerManager_ms_RTTI));
         if (pManager)
-            removeVisitor.spPalette = pManager->spUnknownC0.m_pObject;
+            removeVisitor.spPalette = pManager->spUnknownC0;
         BSVisit_TraverseScenegraphAVObjects_EditorMarkerRemover(removeVisitor.spRoot, removeVisitor);
         if (!bLoadMarkers_uValue_str)
             pbsx->m_iValue &= ~0x20u;
@@ -159,16 +129,6 @@ void AddAlphaProperties(NiAVObject* apObject){if(!apObject)return;Geometry* pgeo
 // @f4 0x1401cf6d0  shared/misc/GlobalFunc.cpp:487
 namespace ns_FindTimeForNoteKey {
 extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char* a, const char* b, size_t n);
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* s) throw();
-    ~BSFixedString() throw();
-    const char* QString() const;
-    const char* data;
-};
-
 
 struct NiTextKeyExtraData
 {

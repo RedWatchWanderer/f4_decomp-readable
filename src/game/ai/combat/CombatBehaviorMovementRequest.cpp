@@ -2997,7 +2997,7 @@ void CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextMovementRequest(vo
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
             ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            child->DestroyObject(static_cast<char*>(object) + child->offset);
         }
     }
 }
@@ -3089,7 +3089,7 @@ void CombatStaticBlackboard_dtor_CombatBehaviorContextMovementRequest(void* obje
     if (children->base.size != 0) {
         for (uint32_t i = 0; i < children->base.size; ++i) {
             ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[i];
-            pmember->Slot4(static_cast<char*>(object) + pmember->offset);
+            pmember->DestroyObject(static_cast<char*>(object) + pmember->offset);
         }
     }
 }
@@ -3268,7 +3268,7 @@ OwnedRef** NiPointer_CombatMovementRequest_operator_assign_CombatBehaviorMovemen
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -5453,7 +5453,7 @@ struct Entry;
 
 struct EntryVtable {
     void* slots_00[6];
-    void (*write)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
+    void (*SaveObject)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
 };
 
 struct Entry {
@@ -5488,7 +5488,7 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextMovementRequest(Owner*
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&pmember->field_08), 0);
         uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
         uint32_t iposition1 = apSaveGameBuffer->iBufferPosition;
-        pmember->vtable->write(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
+        pmember->vtable->SaveObject(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
         BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - iposition1, isizePosition);
     }
 }
@@ -5785,7 +5785,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMovementRequest() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMovementRequest() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -5794,7 +5794,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMovementRequest);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMovementRequest);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMovementRequest
 
@@ -5935,10 +5935,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorMovementRequest {
 extern float fHk2BSScaleSC_CombatBehaviorMovementRequest;
 extern float fBS2HkScaleSC_CombatBehaviorMovementRequest;
 
-float init_bhkConvert_fBS2HkScaleSC_CombatBehaviorMovementRequest()
+void init_bhkConvert_fBS2HkScaleSC_CombatBehaviorMovementRequest()
 {
     fBS2HkScaleSC_CombatBehaviorMovementRequest = 1.0f / fHk2BSScaleSC_CombatBehaviorMovementRequest;
-    return 1.0f / fHk2BSScaleSC_CombatBehaviorMovementRequest;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorMovementRequest
 

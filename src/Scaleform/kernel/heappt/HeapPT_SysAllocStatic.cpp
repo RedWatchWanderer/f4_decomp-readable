@@ -445,14 +445,13 @@ struct Info
 };
 
 
-int Scaleform_SysAllocStatic_GetInfo(SysAllocStatic* apArg1, Info* i)
+void Scaleform_SysAllocStatic_GetInfo(SysAllocStatic* apArg1, Info* i)
 {
     void* value = apArg1->pAllocator->m8;
     i->HasRealloc = 1;
     i->MaxAlign = 0;
     i->Granularity = 0;
     i->MinAlign = value;
-    return 0;
 }
 }   // namespace ns_Scaleform_SysAllocStatic_GetInfo
 

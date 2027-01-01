@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stddef.h>
 #include <type_traits>
@@ -10,6 +11,7 @@
 #include "types/NiParticleSystem.h"
 #include "types/NiStream.h"
 #include "shared/NiBinaryStream.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c6b550  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:364
 namespace ns_NiPSysBoundUpdateModifier_CreateClone {
@@ -99,23 +101,6 @@ namespace ns_NiPSysBoundUpdateModifier_LoadBinary {
 // NiPSysBoundUpdateModifier::LoadBinary (vtable slot 27): loads the base
 // modifier data, then the update skip count and applies it.
 
-struct NiBinaryStream
-{
-	virtual void v00();
-	virtual void v01();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream
 {
 	char pad000[0x200];
@@ -191,11 +176,10 @@ bool NiPSysBoundUpdateModifier::RegisterStreamables(NiStream& kStream)
 // @f4 0x141c6b720  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:410
 uint64_t NiPSysModifier_SaveBinary();
 
-uint64_t NiPSysBoundUpdateModifier_SaveBinary(uint64_t self, NiStream* kStream)
+void NiPSysBoundUpdateModifier_SaveBinary(uint64_t self, NiStream* kStream)
 {
     NiPSysModifier_SaveBinary();
-    const uint64_t callResult2 = kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x30), 2);
-    return callResult2;
+    kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x30), 2);
 }
 
 // @f4 0x141c6b770  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:417
@@ -278,15 +262,6 @@ NiObject* NiPSysBoundUpdateModifier::CreateObject()
 
 // @f4 0x141c6b870  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:32
 namespace ns_NiPSysBoundUpdateModifier_ctor_char {
-// src: symbol map (??0BSFixedString@@QEAA@PEBD@Z)
-class BSFixedString
-{
-public:
-	BSFixedString(const char* string) throw();
-	~BSFixedString() throw();
-
-	const char* data;
-};
 
 // Stand-in for NiPSysModifier (src: RTTI); its constructor is NiPSysModifier_ctor_BSFixedString.
 class NiPSysModifier_ctor_BSFixedString_

@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESObjectCELL in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "hkPlanarPrelude.h"
@@ -7,6 +8,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "types/BSInstanceTriShape.h"
+#include "BSFixedString.h"
 
 // @f4 0x1403c5c00  shared/tesforms/world/TESObjectCELL.cpp:13408
 namespace ns_CellGrassData_dtor {
@@ -61,16 +63,6 @@ public:
 
     T* m_pObject;
 };
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    void* pData;
-};
-
-
 
 class CellGrassData
 {

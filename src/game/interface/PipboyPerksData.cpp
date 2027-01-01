@@ -1,4 +1,5 @@
 // Functions of game/interface/PipboyPerksData in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include "BSTArray.h"
@@ -23,6 +24,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTBTreePolicy_BGSPerk.h"
+#include "BSTArray.inl"
 
 // @f4 0x140c332f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyPerksData_lambda_3917b636_operator_call {
@@ -1263,45 +1265,12 @@ void* ScalarDeletingDestructor(PipboyPerksData* object, unsigned int flags)
 }   // namespace ns_PipboyPerksData_scalar_deleting_dtor
 
 // @f4 0x140c34a30  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_Add_PipboyPerksData {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSPerk_BSTArrayHeapAllocator_Add_PipboyPerksData(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_Add_PipboyPerksData
+class BGSPerk;
+template unsigned int BSTArray<BGSPerk const*, BSTArrayHeapAllocator>::Add(const BGSPerk* const&);
 
 // @f4 0x140c34aa0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_AddUninitialized_PipboyPerksData {
-struct BGSPerk;  // BGSPerk
-
-// BSTArray<BGSPerk*, BSTArrayHeapAllocator>
-struct BGSPerkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSPerkPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSPerk*));
-}
-}   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_AddUninitialized_PipboyPerksData
+class BGSPerk;
+template unsigned int BSTArray<BGSPerk const*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140c34ae0  bscore/bstbtree.h:151
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BGSPerk {
@@ -1568,7 +1537,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPerksData() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPerksData() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1577,7 +1546,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPerksData);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPerksData);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPerksData
 
@@ -1802,10 +1771,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyPerksData()
 extern float fHk2BSScaleSC_PipboyPerksData;
 extern float fBS2HkScaleSC_PipboyPerksData;
 
-float init_bhkConvert_fBS2HkScaleSC_PipboyPerksData()
+void init_bhkConvert_fBS2HkScaleSC_PipboyPerksData()
 {
     fBS2HkScaleSC_PipboyPerksData = 1.0f / fHk2BSScaleSC_PipboyPerksData;
-    return 1.0f / fHk2BSScaleSC_PipboyPerksData;
 }
 
 // @f4 0x142a91ff0  bspathfinding/MovementDefines.h:247

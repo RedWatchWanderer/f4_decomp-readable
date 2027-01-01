@@ -348,7 +348,7 @@ struct NiAGDDataStream   // the members used here
 };
 
 
-uint64_t NiAdditionalGeometryData_NiAGDDataStream_LoadBinary(NiAGDDataStream* self, NiStream* kStream)
+void NiAdditionalGeometryData_NiAGDDataStream_LoadBinary(NiAGDDataStream* self, NiStream* kStream)
 {
     uint8_t uivalue;
     kStream->m_pkIstr->Read(&uivalue, 4);
@@ -363,8 +363,7 @@ uint64_t NiAdditionalGeometryData_NiAGDDataStream_LoadBinary(NiAGDDataStream* se
     self->m_uiStride = static_cast<uint8_t>(static_cast<uint32_t>(value21));
     kStream->m_pkIstr->Read(&uivalue, 4);
     kStream->m_pkIstr->Read(reinterpret_cast<char*>(self) + 0x8, 4);
-    const uint64_t callResult7 = kStream->m_pkIstr->Read(reinterpret_cast<void*>(reinterpret_cast<uint64_t>(self)), 1);
-    return callResult7;
+    kStream->m_pkIstr->Read(reinterpret_cast<void*>(reinterpret_cast<uint64_t>(self)), 1);
 }
 }   // namespace ns_NiAdditionalGeometryData_NiAGDDataStream_LoadBinary
 
@@ -495,25 +494,6 @@ namespace ns_NiAdditionalGeometryData_NiAGDDataBlock_LoadBinary {
 // bytes those components describe for every vertex. The block owns the memory it reads
 // into, so it frees it when the data are replaced.
 
-
-// The stream's underlying byte source. Read fills the buffer and returns how many
-// bytes it took; written counts the bytes consumed so far.
-class NiBinaryStream {
-public:
-    virtual void slot0();
-    virtual void slot1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual size_t DoRead(void*, size_t);
-    size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 class NiStream {
 public:
@@ -853,23 +833,6 @@ void NiBinaryStreamSave_NiTFlags(NiBinaryStream* os, const void* pValue, unsigne
 
 // @f4 0x141bda170  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // The reader's stream sits at +0x398.  src: reasoned name
 struct NiStream {
     char unknown000[0x398];

@@ -1,8 +1,10 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <utility>
 #include <new>
 #include "types/ScrapHeap.h"
+#include "BSFixedString.h"
 
 class ExtraDataList;
 
@@ -11,15 +13,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arRhs);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 // std::_Func_base<void, ExtraDataList&>
 class __declspec(novtable) ExtraDataFunctionImplBase

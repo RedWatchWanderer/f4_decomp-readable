@@ -50,7 +50,7 @@ static inline void InsertEntry(BSTScatterTable* table, const BSFixedString& key,
 
 // Dynamic initializer for AutoRegisterMovementAgentCreator<MovementStateTweener>.
 // src: PC_PDB_2019 0x142b3ef00
-int InitMovementStateTweenerCreator() {
+void InitMovementStateTweenerCreator() {
     {
         if ((S4_MovementStateTweener & 1) == 0) {
             S4_MovementStateTweener |= 1;
@@ -64,5 +64,5 @@ int InitMovementStateTweenerCreator() {
         autoRegisterMovementStateTweener = const_cast<void*>(static_cast<const void*>(&AutoRegisterMovementAgentCreator_MovementStateTweener_vftable));
         MovementAgent::RegisterSaveType(1, typeString_MovementStateTweener);
     }
-    return atexit(atexit_autoRegisterMovementStateTweener);
+    atexit(atexit_autoRegisterMovementStateTweener);
 }

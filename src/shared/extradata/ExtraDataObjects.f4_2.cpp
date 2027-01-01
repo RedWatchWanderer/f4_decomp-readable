@@ -1,4 +1,5 @@
 // Functions of shared/extradata/ExtraDataObjects in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include <intrin.h>
@@ -193,19 +194,9 @@ extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *self) throw();
 extern void BSTArrayBase_ctor(BSTArrayBase *self) throw();
 
-class BSFixedString;
 extern void BSFixedString_ctor(BSFixedString *self) throw();
 extern BSFixedString &BSFixedString_operator_assign(BSFixedString *self,
                                     const BSFixedString &aRhs) throw();
-
-class BSFixedString {
-public:
-  const char *pData;
-  BSFixedString() { BSFixedString_ctor(this); }
-  BSFixedString &operator=(const BSFixedString &aRhs) {
-    return BSFixedString_operator_assign(this, aRhs);
-  }
-};
 
 template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
   BSTArray() {
@@ -809,17 +800,6 @@ public:
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& other);
-
-    const char* pData;
-};
-
-
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -1109,15 +1089,6 @@ void BSTArrayBase_ctor(BSTArrayBase* base) throw();
 void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, const Unknown_Functor& functor, uint32_t count, uint32_t itemSize);
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString members)
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-
-    const char* pData;
-};
 
 // The in-place buffer of a fixed-length string.  src: PC_PDB_2019 FixedLengthMemoryManagementPol<char,260>
 struct Unknown_Buffer {
@@ -1706,13 +1677,6 @@ void ExtraAnimGraphPreload::ReloadWeaponGraph(Actor& arActor)
 
 // @f4 0x1400c9ff0  shared/extradata/ExtraDataObjects.cpp:6487
 namespace ns_ExtraDataObjects_lambda_41d616da_operator_call {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 class BGSMaterialType {
 public:

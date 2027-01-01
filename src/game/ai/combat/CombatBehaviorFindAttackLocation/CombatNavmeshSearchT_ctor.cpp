@@ -1,3 +1,5 @@
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "shared/AStarNode.h"
 #include "BSIntrusiveRefCounted.h"
 #include "shared/AStarSearchBase.h"
@@ -71,6 +73,7 @@ template<class K,class V> class BSTScrapHashMap:public BSTHashMapBase<BSTHashMap
 
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPoint3.h"
 class CombatNavmeshSearch; class CombatPathBuilder; class CombatNavmeshSearchNode; class BSFastNavmeshEdgeHandle;
 class CombatPathingRequest {
 public:
@@ -81,7 +84,6 @@ public:
 };
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T,class P> class BSTSmartPointer { public: T* pPtr; T& operator*() const { return *pPtr; } T* operator->() const { return pPtr; } };
-class NiPoint3 { public: float x,y,z; NiPoint3() {} NiPoint3(const NiPoint3& p):x(p.x),y(p.y),z(p.z) {} };
 extern NiPoint3 NiPoint3_ZERO;
 struct BSTObjectArenaHeapAlloc {};
 template<class T,class Alloc,unsigned int N> class BSTObjectArena : public Alloc {

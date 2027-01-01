@@ -1,4 +1,6 @@
 // Functions of gamebryo/corelibs/nicollision/NiCollisionTraversals in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include "BSIntrusiveRefCounted.h"
@@ -3287,25 +3289,6 @@ private:
     T* m_pObject;
 };
 
-// src: PDB 1.10.155 (members, constructors, assignment)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 
 // src: PDB 1.10.155 (members, the constructor over four components)
@@ -3611,12 +3594,12 @@ struct InstalledIntersectionTests
     uint32_t pTestsA_iAllocSize;
     uint32_t unk0c;
     uint32_t pTestsA_iSize;
-    uint32_t AddIntersectionTest(void* const& entry);
+    void AddIntersectionTest(void* const& entry);
 };
 
 uint32_t BSTArray_Add_NiCollisionTraversals(InstalledIntersectionTests* array, void* const& entry);
 
-uint32_t InstalledIntersectionTests::AddIntersectionTest(void* const& arTest)
+void InstalledIntersectionTests::AddIntersectionTest(void* const& arTest)
 {
     uint32_t found = UINT32_MAX;
     for (uint32_t index = 0; index < pTestsA_iSize && found == UINT32_MAX; ++index)
@@ -3626,9 +3609,9 @@ uint32_t InstalledIntersectionTests::AddIntersectionTest(void* const& arTest)
     }
 
     if (found != UINT32_MAX)
-        return found;
+        return;
 
-    return BSTArray_Add_NiCollisionTraversals(this, arTest);
+    BSTArray_Add_NiCollisionTraversals(this, arTest);
 }
 }   // namespace ns_NiCollisionTraversals_InstalledIntersectionTests_AddIntersectionTest
 

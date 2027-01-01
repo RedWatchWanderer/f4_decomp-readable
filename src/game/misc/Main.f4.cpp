@@ -1,4 +1,5 @@
 // Functions of game/misc/Main in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -679,16 +680,6 @@ void Main::Shutdown() {
 
 // @f4 0x140d37830  game/misc/Main.cpp:3319
 namespace ns_Main_Main_AudioInit {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char *apString);
-    ~BSFixedString();
-    BSFixedString &operator=(BSFixedString &&aRhs);
-
-    void *pData;
-};
 
 extern void BSAudioCallbacks_DoNothingPostProcessFunc();
 extern void TESAudio_AudioThreadPostProc();
@@ -816,14 +807,6 @@ static inline void* HeapAllocate(size_t size, uint32_t alignment, bool aligned)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return MemoryManager_Instance_cbuffer.Allocate(size, alignment, aligned);
 }
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-    void* pData;
-};
 
 struct Flags64 { void Set(uint64_t m) { bits |= m; } uint64_t bits; };
 struct SceneObj

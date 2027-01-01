@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "types/NiBSplineData.h"
 #include "types/NiBSplineBasisData.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c36ba0  gamebryo/corelibs/nianimation/NiBSplineCompColorInterpolator.cpp:133
 namespace ns_NiBSplineCompColorInterpolator_CopyMembers {
@@ -25,8 +26,7 @@ struct NiBSplineCompColorInterpolator
 struct Arg1
 {
 	char pad00[0x48];
-	unsigned int u48;
-	unsigned int u4c;
+	unsigned int m_afCompScalars[2]; // +0x48
 };
 
 void NiBSplineColorInterpolator_CopyMembers();
@@ -34,31 +34,14 @@ void NiBSplineColorInterpolator_CopyMembers();
 void NiBSplineCompColorInterpolator::CopyMembers(Arg1* pkDest)
 {
 	NiBSplineColorInterpolator_CopyMembers();
-	pkDest->u48 = u48;
+	pkDest->m_afCompScalars[0] = u48;
 	unsigned int u4c2 = u4c;
-	pkDest->u4c = u4c2;
+	pkDest->m_afCompScalars[1] = u4c2;
 }
 }   // namespace ns_NiBSplineCompColorInterpolator_CopyMembers
 
 // @f4 0x141c36be0  gamebryo/corelibs/nianimation/NiBSplineCompColorInterpolator.cpp:150
 namespace ns_NiBSplineCompColorInterpolator_LoadBinary {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // The file's stream sits at +0x398.  src: reasoned name
 struct NiStream {
     char unknown000[0x398];
@@ -104,24 +87,6 @@ bool NiBSplineCompColorInterpolator_RegisterStreamables()
 
 // @f4 0x141c36c60  gamebryo/corelibs/nianimation/NiBSplineCompColorInterpolator.cpp:170
 namespace ns_NiBSplineCompColorInterpolator_SaveBinary {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // The file's stream sits at +0x3a0.  src: reasoned name
 struct NiStream {
     char unknown000[0x3a0];

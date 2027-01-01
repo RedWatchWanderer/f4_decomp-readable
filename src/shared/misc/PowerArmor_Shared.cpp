@@ -720,8 +720,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Power
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PowerArmor_Shared;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PowerArmor_Shared(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PowerArmor_Shared);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PowerArmor_Shared(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PowerArmor_Shared);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PowerArmor_Shared
 
@@ -730,8 +730,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PowerA
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PowerArmor_Shared;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PowerArmor_Shared(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PowerArmor_Shared);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PowerArmor_Shared(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PowerArmor_Shared);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PowerArmor_Shared
 
@@ -740,8 +740,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PowerArmor_Sha
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PowerArmor_Shared;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PowerArmor_Shared(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PowerArmor_Shared);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PowerArmor_Shared(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PowerArmor_Shared);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PowerArmor_Shared
 

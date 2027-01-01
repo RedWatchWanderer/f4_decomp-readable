@@ -3,13 +3,7 @@
 #include "hkAabb16.h"
 #include "NiPoint3.h"
 #include "TESObjectREFR.h"
-
-template<class T0>
-class NiPointer
-{
-public:
-    T0* m_pObject;   // 0x0
-};
+#include "NiPointer.h"
 
 class hknpBSWorld
 {
@@ -61,9 +55,9 @@ namespace NVFlex
     // Inlined body of NVFlex::getHavokWorld (0x140274b10).
     static inline const hknpBSWorld* getHavokWorldImpl()
     {
-        if (!pPlayer.m_pObject)
+        if (!pPlayer)
             return 0;
-        TESObjectCELL* cell = pPlayer.m_pObject->pParentCell;
+        TESObjectCELL* cell = pPlayer->pParentCell;
         if (!cell)
             return 0;
         bhkWorld* world = cell->GetHavokWorld();

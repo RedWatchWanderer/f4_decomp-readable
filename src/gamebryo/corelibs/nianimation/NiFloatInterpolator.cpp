@@ -87,29 +87,29 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t NiFloatInterpolator_LoadBinary(NiFloatInterpolator* self, NiStream* kStream)
+void NiFloatInterpolator_LoadBinary(NiFloatInterpolator* self, NiStream* kStream)
 {
     NiKeyBasedInterpolator_LoadBinary();
     kStream->m_pkIstr->Read(reinterpret_cast<char*>(self) + 0x18, 4);
     const uint64_t callResult591 = NiStream_ResolveLinkID(kStream);
     NiFloatData* value641 = self->m_spFloatData.m_pObject;
     if (reinterpret_cast<uint64_t>(value641) == callResult591) {
-        return callResult591;
+        return;
     } else {
         if (!(callResult591 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult591)->value);
         }
         self->m_spFloatData.m_pObject = reinterpret_cast<NiFloatData*>(callResult591);
         if (value641 == 0) {
-            return callResult591;
+            return;
         } else {
             const uint32_t atomicValue911 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value641)->value));
             if (atomicValue911 != 0) {
-                return callResult591;
+                return;
             } else {
                 const uint64_t value971 = *reinterpret_cast<const uint64_t*>(value641);
-                const uint64_t callResult1001 = reinterpret_cast<DispatchInterface141c1dc50_64*>(value641)->DeleteThis();
-                return callResult1001;
+                reinterpret_cast<DispatchInterface141c1dc50_64*>(value641)->DeleteThis();
+                return;
             }
         }
     }
@@ -169,24 +169,6 @@ bool NiFloatInterpolator::NiFloatInterpolator_RegisterStreamables(NiStream& kStr
 
 // @f4 0x141c1dd30  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:271
 namespace ns_NiFloatInterpolator_SaveBinary {
-struct NiBinaryStream {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual size_t DoWrite(const void* data, uint32_t size);
-
-    size_t m_uiAbsoluteCurrentPos;
-    size_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream {
     virtual void Slot0();
     virtual void Slot1();
@@ -697,7 +679,7 @@ void NiFloatInterpolator_dtor(NiFloatInterpolator* apThis)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -718,7 +700,7 @@ RefCell42a* NiPointer_NiFloatData_operator_assign_NiFloatInterpolator(RefCell42a
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

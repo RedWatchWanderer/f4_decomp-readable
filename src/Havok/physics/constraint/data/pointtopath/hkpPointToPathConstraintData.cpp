@@ -299,7 +299,7 @@ struct ConstraintInfo
 };
 
 
-void* hkpPointToPathConstraintData_getConstraintInfo(hkpPointToPathConstraintData* apArg1, ConstraintInfo* info)
+void hkpPointToPathConstraintData_getConstraintInfo(hkpPointToPathConstraintData* apArg1, ConstraintInfo* info)
 {
     info->m_sizeOfAllAtoms = 0x20;
     info->m_maxSizeOfSchema = 0;
@@ -307,7 +307,6 @@ void* hkpPointToPathConstraintData_getConstraintInfo(hkpPointToPathConstraintDat
     info->m_numSolverResults = 8;
     info->m_numSolverElemTemps = 8;
     info->m_atoms = &apArg1->m20;
-    return &apArg1->m20;
 }
 }   // namespace ns_hkpPointToPathConstraintData_getConstraintInfo
 
@@ -711,7 +710,7 @@ void hkpPointToPathConstraintData_operator_delete(GameObject* object, uint64_t i
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141931b30

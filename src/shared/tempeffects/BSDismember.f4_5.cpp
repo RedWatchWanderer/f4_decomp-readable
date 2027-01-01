@@ -28,7 +28,7 @@ struct NodeMethods {
   void *typeChecks[6];
   NiNode *(*asFadeNode)(NiNode *);
   void *sceneMethods[51];
-  void (*attachChild)(NiNode *, NiNode *, bool);
+  void (*AttachChild)(NiNode *, NiNode *, bool);
 };
 class BSScrapArrayAllocator {
 public:
@@ -136,7 +136,7 @@ NiNode *CloneBoneFunctor::DoClone(NiNode *apNode, bool abParentNeedsClone,
       if (apNode->m_kName.pData == rInput.hitBone->m_kName.pData)
         pHitBone = pclone;
       for (auto child : childCloneA)
-        pclone->methods->attachChild(pclone, child, true);
+        pclone->methods->AttachChild(pclone, child, true);
     } else if (childCloneA.size == 1)
       pclone = childCloneA.data[0];
   }

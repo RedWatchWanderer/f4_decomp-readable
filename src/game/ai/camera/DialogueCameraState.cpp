@@ -1,4 +1,5 @@
 // Functions of game/ai/camera/DialogueCameraState in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint2.h"
 #include <xmmintrin.h>
@@ -1231,7 +1232,7 @@ namespace ns_DialogueCameraState_SetCameraLocationAndTarget {
 class TESObjectREFR;
 struct ReferenceMethods {
   void *referenceMethods[139];
-  NiAVObject *(*get3D)(TESObjectREFR *, bool);
+  NiAVObject *(*Get3D)(TESObjectREFR *, bool);
 };
 class TESObjectREFR {
 public:
@@ -1268,7 +1269,7 @@ void DialogueCameraState::SetCameraLocationAndTarget(
     BGSCameraShot *apCamera, TESObjectREFR *apLocationRef,
     TESObjectREFR *apTargetRef) {
   NiAVObject *pprimary3d =
-      apLocationRef ? apLocationRef->methods->get3D(apLocationRef, false) : 0;
+      apLocationRef ? apLocationRef->methods->Get3D(apLocationRef, false) : 0;
   NiAVObject *pprimaryTorso = 0, *pprimaryHead = 0;
   if (pprimary3d && apLocationRef) {
     Actor *pprimaryActor = apLocationRef->asActor();
@@ -1278,7 +1279,7 @@ void DialogueCameraState::SetCameraLocationAndTarget(
     }
   }
   NiAVObject *ptarget3d =
-      apTargetRef ? apTargetRef->methods->get3D(apTargetRef, false) : 0;
+      apTargetRef ? apTargetRef->methods->Get3D(apTargetRef, false) : 0;
   NiAVObject *ptargetTorso = 0, *ptargetHead = 0;
   if (ptarget3d) {
     Actor *ptargetActor = apTargetRef ? apTargetRef->asActor() : 0;
@@ -1872,15 +1873,6 @@ template <class T> struct CameraPointer {
       if (previous)
         previous->release();
     }
-  }
-};
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &other) {
-    x = other.x;
-    y = other.y;
-    z = other.z;
-    return *this;
   }
 };
 extern const NiPoint3 NiPoint3_ZERO;
@@ -2597,7 +2589,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Dia
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueCameraState() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueCameraState() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2606,7 +2598,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Dialog
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueCameraState);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueCameraState);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueCameraState
 
@@ -2650,8 +2642,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DialogueCameraState;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DialogueCameraState(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DialogueCameraState);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DialogueCameraState(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DialogueCameraState);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DialogueCameraState
 

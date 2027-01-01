@@ -1,5 +1,6 @@
 // Functions of shared/misc/Workshop in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/loaded_cells.h"
 #include "NiBound.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiTransform.h"
@@ -9546,150 +9547,17 @@ template<> ForEachResult TES::ForEachLoadedCell(const LoadedRefFunc& arFunc, TES
 
 // @f4 0x140226cb0  shared/fileio/TES.h:728
 namespace ns_TES_ForEachLoadedReference_lambda_0d86108d {
-struct GridDistantArray;
-struct NiDirectionalLight;
-class Lambda0d86108d;
-typedef Lambda0d86108d LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
-using BSContainer::ForEachResult;
-class TESObjectCELL;
-class GridCellArray {
-public:
-    ForEachResult GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d(const ForEachReferenceFunc<LoadedRefFunc>& func);
-};
-
-
-class TESObjectCELL : public TESForm, public TESFullName {
-public:
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-    ForEachResult TESObjectCELL_ForEachReference_lambda_0d86108d(const Lambda0d86108d& func);
-};
-
-namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-
-class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
-public:
-    GridDistantArray* pGridDistantA;
-    GridCellArray* pGridCellA;
-    NiNode* pObjRoot;
-    NiNode* pLODLandRoot;
-    NiNode* pObjLODWaterRoot;
-    NiDirectionalLight* pObjLight;
-    NiFogProperty* pObjFog;
-    int iCurrentGridX;
-    int iCurrentGridY;
-    int iCurrentQueuedX;
-    int iCurrentQueuedY;
-    TESObjectCELL* pInteriorCell;
-
-    TESObjectCELL* GetSkyCell() const;
-    template<class F> ForEachResult ForEachLoadedReference(const F& arFunc, TESObjectCELL* apStartCell) const;
-};
-
-extern TES* tes;
-
 // src: PC_PDB_2019 0x140226cb0
-template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc, TESObjectCELL* apStartCell) const
-{
-    ForEachResult result;
-    TESObjectCELL* interior = tes->pInteriorCell;
-    {
-        ForEachReferenceFunc<LoadedRefFunc> func(arFunc);
-        if (interior)
-            goto visitInterior;
-        result = pGridCellA->GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d(func);
-    }
-    if (result == BSContainer::Continue) {
-        TESObjectCELL* sky = GetSkyCell();
-        if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
-            result = sky->TESObjectCELL_ForEachReference_lambda_0d86108d(arFunc);
-    }
-    goto done;
-
-visitInterior:
-    result = interior->TESObjectCELL_ForEachReference_lambda_0d86108d(arFunc);
-done:
-    return result;
-}
+class Lambda0d86108d;
 }   // namespace ns_TES_ForEachLoadedReference_lambda_0d86108d
+template BSContainer::ForEachResult loaded_cells::TES::ForEachLoadedReference(const ns_TES_ForEachLoadedReference_lambda_0d86108d::Lambda0d86108d& arFunc, loaded_cells::TESObjectCELL* apStartCell) const;
 
 // @f4 0x140226d40  shared/fileio/TES.h:728
 namespace ns_TES_ForEachLoadedReference_lambda_e6d372fb {
-struct GridDistantArray;
-struct NiDirectionalLight;
-class lambda_3f2169ccefc70eb09a2669d4a0b9edc6 {};
-class lambda_e6d372fb0353050c23c27b164e4f5965 : public lambda_3f2169ccefc70eb09a2669d4a0b9edc6 {};
-typedef lambda_e6d372fb0353050c23c27b164e4f5965 LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
-using BSContainer::ForEachResult;
-class TESObjectCELL;
-class GridCellArray {
-public:
-    ForEachResult GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d372fb(const ForEachReferenceFunc<LoadedRefFunc>& func);
-};
-
-
-class TESObjectCELL : public TESForm, public TESFullName {
-public:
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-    ForEachResult TESObjectCELL_ForEachReference_lambda_e6d372fb(const lambda_3f2169ccefc70eb09a2669d4a0b9edc6& func);
-};
-
-namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-
-class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
-public:
-    GridDistantArray* pGridDistantA;
-    GridCellArray* pGridCellA;
-    NiNode* pObjRoot;
-    NiNode* pLODLandRoot;
-    NiNode* pObjLODWaterRoot;
-    NiDirectionalLight* pObjLight;
-    NiFogProperty* pObjFog;
-    int iCurrentGridX;
-    int iCurrentGridY;
-    int iCurrentQueuedX;
-    int iCurrentQueuedY;
-    TESObjectCELL* pInteriorCell;
-
-    TESObjectCELL* GetSkyCell() const;
-    template<class F> ForEachResult ForEachLoadedReference(const F& arFunc, TESObjectCELL* apStartCell) const;
-};
-
-extern TES* tes;
-
 // src: PC_PDB_2019 0x140226d40
-template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc, TESObjectCELL* apStartCell) const
-{
-    ForEachResult result;
-    TESObjectCELL* interior = tes->pInteriorCell;
-    {
-        ForEachReferenceFunc<LoadedRefFunc> func(arFunc);
-        if (interior)
-            goto visitInterior;
-        result = pGridCellA->GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d372fb(func);
-    }
-    if (result == BSContainer::Continue) {
-        TESObjectCELL* sky = GetSkyCell();
-        if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
-            result = sky->TESObjectCELL_ForEachReference_lambda_e6d372fb(arFunc);
-    }
-    goto done;
-
-visitInterior:
-    result = interior->TESObjectCELL_ForEachReference_lambda_e6d372fb(arFunc);
-done:
-    return result;
-}
+class lambda_e6d372fb0353050c23c27b164e4f5965;
 }   // namespace ns_TES_ForEachLoadedReference_lambda_e6d372fb
+template BSContainer::ForEachResult loaded_cells::TES::ForEachLoadedReference(const ns_TES_ForEachLoadedReference_lambda_e6d372fb::lambda_e6d372fb0353050c23c27b164e4f5965& arFunc, loaded_cells::TESObjectCELL* apStartCell) const;
 
 // @f4 0x140226dd0  shared/extradata/BGSObjectInstanceExtra.h:162
 // Second argument points at an 8-byte value the callee reads.
@@ -14643,9 +14511,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -14667,13 +14535,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_a927b49a(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = Workshop_lambda_a927b49a_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -14784,9 +14652,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -14808,13 +14676,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_4a399da0(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = Workshop_lambda_4a399da0_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -14835,9 +14703,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -14859,13 +14727,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_c99006e5(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = Workshop_lambda_c99006e5_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -15089,9 +14957,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    NiAVObject* (*getOwner)(NiAVObject* self);
+    NiAVObject* (*IsNode)(NiAVObject* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(NiAVObject* self);
+    void* (*IsbhkNPCollisionObject)(NiAVObject* self);
 };
 
 struct NiAVObject {
@@ -15113,13 +14981,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_e42b014b(NiAVObject* apAVObject
     int econtrol = 0;
     if (apAVObject) {
         NiAVObject* child = apAVObject->m_spCollisionObject;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             econtrol = Workshop_lambda_e42b014b_operator_call(visitor, child);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            NiAVObject* owner = apAVObject->vtable->getOwner(apAVObject);
+            NiAVObject* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int icount = owner->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -15140,9 +15008,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    NiAVObject* (*getOwner)(NiAVObject* self);
+    NiAVObject* (*IsNode)(NiAVObject* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(NiAVObject* self);
+    void* (*IsbhkNPCollisionObject)(NiAVObject* self);
 };
 
 struct NiAVObject {
@@ -15164,13 +15032,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_f4853aa7(NiAVObject* apAVObject
     int econtrol = 0;
     if (apAVObject) {
         NiAVObject* child = apAVObject->m_spCollisionObject;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             econtrol = Workshop_lambda_f4853aa7_operator_call(visitor, child);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            NiAVObject* owner = apAVObject->vtable->getOwner(apAVObject);
+            NiAVObject* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int icount = owner->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -15673,7 +15541,7 @@ namespace ns_std_Callable_obj_ApplyX_GridAdjacencyMapNode {
 struct ActorValue
 {
     char pad0[0x410];
-    void* pLOGIC_OUTPUT; // +0x410
+    ActorValueInfo* pLOGIC_OUTPUT; // +0x410
 };
 
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);

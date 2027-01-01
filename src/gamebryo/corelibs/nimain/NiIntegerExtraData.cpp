@@ -108,25 +108,6 @@ void NiIntegerExtraData::CopyMembers(Arg1* pDest)
 
 // @f4 0x141bb5570  gamebryo/corelibs/nimain/NiIntegerExtraData.cpp:41
 namespace ns_NiIntegerExtraData_LoadBinary {
-// The reader a stream pulls its bytes from; the sixth virtual function reads into a buffer.
-class NiBinaryStream {
-public:
-    virtual void Slot00() throw();
-    virtual void Slot01() throw();
-    virtual void Seek() throw();
-    virtual void GetPosition() throw();
-    virtual void GetBufferInfo() throw();
-    virtual size_t DoRead(void* buffer, size_t size) throw();
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 class NiStream {
 public:
     uint64_t unk00;
@@ -291,11 +272,10 @@ void NiIntegerExtraData_RegisterStreamables(void)
 // @f4 0x141bb55e0  gamebryo/corelibs/nimain/NiIntegerExtraData.cpp:57
 uint64_t NiExtraData_SaveBinary();
 
-uint64_t NiIntegerExtraData_SaveBinary(uint64_t self, NiStream* kStream)
+void NiIntegerExtraData_SaveBinary(uint64_t self, NiStream* kStream)
 {
     NiExtraData_SaveBinary();
-    const uint64_t callResult2 = kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x18), 4);
-    return callResult2;
+    kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x18), 4);
 }
 
 // @f4 0x141bb5630  gamebryo/corelibs/nimain/NiIntegerExtraData.cpp:63

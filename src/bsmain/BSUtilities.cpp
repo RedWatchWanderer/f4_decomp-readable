@@ -755,9 +755,9 @@ extern "C" __declspec(dllimport) int __cdecl strcpy_s(char* destination, unsigne
 extern char BSUtilities_pLocalAppDataPath[];
 
 // src: CRT import (strcpy_s); copies the text into the first global MAX_PATH buffer. Name unknown.
-int BSUtilities_SetLocalAppDataPath(const char* apPath)
+void BSUtilities_SetLocalAppDataPath(const char* apPath)
 {
-    return strcpy_s(BSUtilities_pLocalAppDataPath, 0x104, apPath);
+    strcpy_s(BSUtilities_pLocalAppDataPath, 0x104, apPath);
 }
 
 // @f4 0x141c95310  bsmain/BSUtilities.cpp:688
@@ -766,9 +766,9 @@ extern "C" __declspec(dllimport) int __cdecl strcpy_s(char* destination, unsigne
 extern char BSUtilities_pPersonalPath[];
 
 // src: CRT import (strcpy_s); copies the text into the second global MAX_PATH buffer. Name unknown.
-int BSUtilities_SetPersonalPath(const char* apPath)
+void BSUtilities_SetPersonalPath(const char* apPath)
 {
-    return strcpy_s(BSUtilities_pPersonalPath, 0x104, apPath);
+    strcpy_s(BSUtilities_pPersonalPath, 0x104, apPath);
 }
 
 // @f4 0x141c95330  bsmain/BSUtilities.cpp:563

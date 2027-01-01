@@ -4848,6 +4848,15 @@ void StrFormatter::Scaleform_StrFormatter_Convert() { IsConverted = true; }
 }   // namespace ns_Scaleform_StrFormatter_Convert
 
 // @f4 0x1421b7150  Scaleform/kernel/SF_MsgFormat.cpp:131
+namespace Scaleform
+{
+    struct SwitchFormatter
+    {
+        char pad0[0x10];
+        bool IsConverted; // +0x10
+    };
+}
+
 __int64 Scaleform_HashSetBase_findIndexAlt_StringDataPtr(__int64, __int64);
 
 void Scaleform_SwitchFormatter_Convert(__int64 obj)
@@ -4857,7 +4866,7 @@ void Scaleform_SwitchFormatter_Convert(__int64 obj)
     __int64 stringDataPtr;
     __int64 ptr2;
     __int64 value3;
-    if (*(unsigned char*)(obj + 0x10) == 0) {
+    if (((Scaleform::SwitchFormatter*)obj)->IsConverted == 0) {
         value = obj + 24;
         ptr = obj + 40;
         stringDataPtr = Scaleform_HashSetBase_findIndexAlt_StringDataPtr(obj + 32, value);
@@ -4875,7 +4884,7 @@ void Scaleform_SwitchFormatter_Convert(__int64 obj)
         done:
         *(__int64*)(ptr + 8) = value3;
         done2:
-        *(unsigned char*)(obj + 0x10) = 1;
+        ((Scaleform::SwitchFormatter*)obj)->IsConverted = 1;
     }
 }
 

@@ -37,7 +37,7 @@ struct VTable {
     void* VTMethods_Data_Data;
     void* VTMethods_Data_Size;
     void* VTMethods_Data_Policy_Capacity;
-    void (*func20)(void* self, uint32_t* out);
+    void (*DoRead)(void* self, uint32_t* out);
 };
 
 struct BSPathingStreamRead {
@@ -47,9 +47,9 @@ struct BSPathingStreamRead {
 extern "C" void MovementLargeDelta_CurrentState_LoadGame(layout::MovementLargeDelta_CurrentState* out, BSPathingStreamRead& arStream)
 {
     uint32_t value;
-    arStream.vtable->func20(&arStream, &value);
+    arStream.vtable->DoRead(&arStream, &value);
     out->eFromSpeed = value;
-    arStream.vtable->func20(&arStream, &value);
+    arStream.vtable->DoRead(&arStream, &value);
     out->eFromDirection = value;
 }
 }   // namespace ns_MovementLargeDelta_CurrentState_LoadGame
@@ -94,7 +94,7 @@ struct VTable {
     void* VTMethods_Data_Data;
     void* VTMethods_Data_Size;
     void* VTMethods_Data_Policy_Capacity;
-    void (*func20)(void* self, uint32_t* out);
+    void (*DoRead)(void* self, uint32_t* out);
 };
 
 struct BSPathingStreamRead {
@@ -104,9 +104,9 @@ struct BSPathingStreamRead {
 extern "C" void MovementLargeDelta_DesiredState_LoadGame(layout::MovementLargeDelta_DesiredState* out, BSPathingStreamRead& arStream)
 {
     uint32_t value;
-    arStream.vtable->func20(&arStream, &value);
+    arStream.vtable->DoRead(&arStream, &value);
     out->eToSpeed = value;
-    arStream.vtable->func20(&arStream, &value);
+    arStream.vtable->DoRead(&arStream, &value);
     out->eToDirection = value;
 }
 }   // namespace ns_MovementLargeDelta_DesiredState_LoadGame
@@ -179,7 +179,7 @@ public:
     virtual bool DoRead(uint64_t) = 0;
 };
 
-uint32_t MovementLargeDelta_IdleSelectionData_LoadGame(layout::MovementLargeDelta_IdleSelectionData* self, uint64_t arStream)
+void MovementLargeDelta_IdleSelectionData_LoadGame(layout::MovementLargeDelta_IdleSelectionData* self, uint64_t arStream)
 {
     uint32_t outputValue1;
     reinterpret_cast<DispatchInterface_1b*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
@@ -194,7 +194,6 @@ uint32_t MovementLargeDelta_IdleSelectionData_LoadGame(layout::MovementLargeDelt
     reinterpret_cast<DispatchInterface_59*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value15 = outputValue1;
     self->ToState.eToDirection = value15;
-    return value15;
 }
 
 // @f4 0x1424f3490  bspathfinding/MovementLargeDelta.cpp:299

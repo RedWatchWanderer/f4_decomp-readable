@@ -318,7 +318,7 @@ struct Holder {
 // Reports entry 26 as "Scroll".  src: STRING "Scroll"
 void GameScript_BindScrollItemTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(26, "Scroll");
+    holder->pPtr->RegisterObjectType(26, "Scroll");
 }
 
 // @f4 0x1413e5fc0  bsmain/BSQueuedResourceCollection.h:216
@@ -972,7 +972,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x1au, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x1au, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -981,7 +981,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x1au, handle);
             }
         }
@@ -1180,7 +1180,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*function)());
 
 // Dynamic initializer: clears every slot of the table, then registers its exit-time destructor.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScrollItemBindings()
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScrollItemBindings()
 {
     int i = 0x200000 - 1;
     PointerTableSlot* slot = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject;
@@ -1188,7 +1188,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScr
         slot->object = 0;
         ++slot;
     }
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScrollItemBindings);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScrollItemBindings);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScrollItemBindings
 

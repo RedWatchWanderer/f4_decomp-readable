@@ -1,4 +1,5 @@
 // Functions of shared/pathfinding/searches/PathingRequestLOS in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <new>
@@ -12,6 +13,7 @@
 #include "BSTArray_inst.h"
 #include "shared/BSPathingRequest.h"
 #include "enums/BSCRC32.h"
+#include "BSTArray.inl"
 
 // @f4 0x140796cd0  shared/pathfinding/searches/PathingRequestLOS.cpp:36
 namespace ns_PathingRequestLOS_ctor_2 {
@@ -851,7 +853,7 @@ struct VisitorVtable {
     void (*visit)(Visitor*, int32_t*);          // 0x08
     void (*slot2)(Visitor*);                    // 0x10
     void (*slot3)(Visitor*);                    // 0x18
-    void (*getCount)(Visitor*, int32_t*);       // 0x20
+    void (*DoRead)(Visitor*, int32_t*);       // 0x20
 };
 
 // The visitor object.
@@ -878,7 +880,7 @@ extern "C" void BSTArray_NiPoint3_BSTArrayHeapAllocator_SetSize(Container* conta
 bool BSPathingStream_Trait_BSTArray_NiPoint3_Read(Visitor* visitor, Container* container)
 {
     int32_t isize;
-    visitor->vtable->getCount(visitor, &isize);
+    visitor->vtable->DoRead(visitor, &isize);
     BSTArray_NiPoint3_BSTArrayHeapAllocator_SetSize(container, (uint32_t)isize);
 
     for (uint32_t i = 0; i < (uint32_t)isize; ++i) {
@@ -892,23 +894,7 @@ bool BSPathingStream_Trait_BSTArray_NiPoint3_Read(Visitor* visitor, Container* c
 }
 
 // @f4 0x140797810  bscore/BSTArray.inl:451
-namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_NiPoint3_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_NiPoint3_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 12);
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<NiPoint3, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140797880  bspathfinding/bspathingstreamhelper.h:226
 namespace ns_BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write {

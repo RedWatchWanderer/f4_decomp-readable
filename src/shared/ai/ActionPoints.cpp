@@ -408,10 +408,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_ActionPoints {
 extern float fHk2BSScaleSC_ActionPoints;
 extern float fBS2HkScaleSC_ActionPoints;
 
-float init_bhkConvert_fBS2HkScaleSC_ActionPoints()
+void init_bhkConvert_fBS2HkScaleSC_ActionPoints()
 {
     fBS2HkScaleSC_ActionPoints = 1.0f / fHk2BSScaleSC_ActionPoints;
-    return 1.0f / fHk2BSScaleSC_ActionPoints;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ActionPoints
 

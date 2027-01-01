@@ -479,70 +479,7 @@ hkbHandIkModifier::~hkbHandIkModifier() {
 
 // @f4 0x141ee4c20  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbHandIkModifier_InternalHandData_clearAndDeallocate {
-typedef uint16_t hkUint16;
-typedef uint32_t hkUint32;
-
-
-
-
-
-namespace hkArrayUtil
-{
-    // (Havok declares this HK_FORCE_INLINE.)
-    template<typename T>
-    __forceinline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-}
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    // Destroys the elements and frees the buffer (unless it is not owned).
-    // src: PC_PDB_2019 0x141ee4c20
-    void _clearAndDeallocate(hkMemoryAllocator& alloc)
-    {
-        clear();
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        {
-            alloc.bufFree(m_data, getCapacity() * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
-
-
-
-
 class hkbCharacter;
-
 class hkbHandle : public hkReferencedObject
 {
 public:
@@ -551,7 +488,6 @@ public:
     hkbCharacter*                m_character;
     short                        m_animationBoneIndex;
 };
-
 class hkbHandIkModifier
 {
 public:
@@ -565,76 +501,12 @@ public:
         hkVector4f unk70;
     };
 };
-
-template void hkArrayBase<hkbHandIkModifier::InternalHandData>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkbHandIkModifier_InternalHandData_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkbHandIkModifier_InternalHandData_clearAndDeallocate::hkbHandIkModifier::InternalHandData>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141ee4f50  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkbHandIkModifier_InternalHandData_clear {
-typedef uint16_t hkUint16;
-typedef uint32_t hkUint32;
-
-
-
-
-
-namespace hkArrayUtil
-{
-    // (Havok declares this HK_FORCE_INLINE.)
-    template<typename T>
-    __forceinline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-}
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // Destroys the elements.
-    // src: PC_PDB_2019 0x141ee4f50
-    void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    // Destroys the elements and frees the buffer (unless it is not owned).
-    void _clearAndDeallocate(hkMemoryAllocator& alloc)
-    {
-        clear();
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        {
-            alloc.bufFree(m_data, getCapacity() * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
-
-
-
-
 class hkbCharacter;
-
 class hkbHandle : public hkReferencedObject
 {
 public:
@@ -643,7 +515,6 @@ public:
     hkbCharacter*                m_character;
     short                        m_animationBoneIndex;
 };
-
 class hkbHandIkModifier
 {
 public:
@@ -657,9 +528,8 @@ public:
         hkVector4f unk70;
     };
 };
-
-template void hkArrayBase<hkbHandIkModifier::InternalHandData>::clear();
 }   // namespace ns_hkArrayBase_hkbHandIkModifier_InternalHandData_clear
+template void hkArrayBase<ns_hkArrayBase_hkbHandIkModifier_InternalHandData_clear::hkbHandIkModifier::InternalHandData>::clear();
 
 // @f4 0x141ee50b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbHandIkModifier_InternalHandData {
@@ -732,51 +602,6 @@ template hkArrayOut<Elem, hkContainerHeapAllocator>::~hkArrayOut();
 
 // @f4 0x141ee5270  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkbHandIkModifier_Hand_copyFromArray {
-class hkMemoryAllocator {};
-
-
-struct hkArrayUtil {
-    static hkResult __cdecl _reserve(hkMemoryAllocator& a, void* array, int32_t reqElem, int32_t sizeElem);
-};
-
-
-namespace hkTrait {
-template <bool B>
-struct TraitBool {};
-}
-
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    static __forceinline void destruct(T* p, int32_t n)
-    {
-        for (int32_t i = n - 1; i >= 0; --i) {
-            p[i].~T();
-        }
-    }
-
-    static __forceinline void copy(T* dst, const T* src, int32_t n)
-    {
-        for (int32_t i = 0; i < n; ++i) {
-            dst[i] = src[i];
-        }
-    }
-
-    static __forceinline void construct(T* dst, const T* src, int32_t n)
-    {
-        for (int32_t i = 0; i < n; ++i) {
-            new (&dst[i]) T(src[i]);
-        }
-    }
-
-protected:
-    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<false>);
-};
-
 class hkbHandIkModifier {
 public:
     struct __declspec(align(16)) Hand {
@@ -796,28 +621,5 @@ public:
         hkStringPtr m_localFrameName;
     };
 };
-
-// src: PC_PDB_2019 0x141ee5270
-template <>
-hkArrayBase<hkbHandIkModifier::Hand>&
-hkArrayBase<hkbHandIkModifier::Hand>::copyFromArray(
-    hkMemoryAllocator& alloc,
-    const hkArrayBase<hkbHandIkModifier::Hand>& a,
-    hkTrait::TraitBool<false>)
-{
-    int32_t oldSize = m_size;
-    int32_t newSize = a.m_size;
-    int32_t common = (newSize > oldSize) ? oldSize : newSize;
-    int32_t cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < newSize) {
-        int32_t cap2 = 2 * cap;
-        int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
-        hkArrayUtil::_reserve(alloc, this, nextCap, sizeof(hkbHandIkModifier::Hand));
-    }
-    destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, a.m_data, common);
-    construct(m_data + common, a.m_data + common, newSize - common);
-    m_size = newSize;
-    return *this;
-}
 }   // namespace ns_hkArrayBase_hkbHandIkModifier_Hand_copyFromArray
+template hkArrayBase<ns_hkArrayBase_hkbHandIkModifier_Hand_copyFromArray::hkbHandIkModifier::Hand>& hkArrayBase<ns_hkArrayBase_hkbHandIkModifier_Hand_copyFromArray::hkbHandIkModifier::Hand>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<ns_hkArrayBase_hkbHandIkModifier_Hand_copyFromArray::hkbHandIkModifier::Hand>&, hkTrait::TraitBool<0>);

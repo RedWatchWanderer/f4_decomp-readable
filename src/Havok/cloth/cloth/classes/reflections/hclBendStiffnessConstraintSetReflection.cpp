@@ -243,25 +243,11 @@ void Array::hkArrayBase_hclBendStiffnessConstraintSet_Link_clearAndDeallocate(Al
 
 // @f4 0x141df5050  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclBendStiffnessConstraintSet {
-struct hkArray_hclBendStiffnessConstraintSet_Link {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct Link {
+    uint64_t f[4];   // size 0x20
 };
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hclBendStiffnessConstraintSet(hkArray_hclBendStiffnessConstraintSet_Link* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 32);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hclBendStiffnessConstraintSet
+template void hkArray<ns_hkArray_clearAndDeallocate_hclBendStiffnessConstraintSet::Link, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b0aeb0  Havok/cloth/cloth/classes/reflections/hclBendStiffnessConstraintSetReflection.cpp:115
 extern unsigned char hclBendStiffnessConstraintSetClass_Members[];

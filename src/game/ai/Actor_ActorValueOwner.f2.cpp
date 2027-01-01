@@ -279,9 +279,9 @@ protected:
 private:
     struct VTable {
         void* formAndReferenceMethods[0x110];
-        void (*OnHealthDamage)(Actor*, Actor*, float);
+        void (*HandleHealthDamage)(Actor*, Actor*, float);
         void* actorMethods[0x20];
-        float (*AdjustDamageModifier)(Actor*, const ActorValueInfo&, float);
+        float (*CheckClampDamageModifier)(Actor*, const ActorValueInfo&, float);
     };
 
     const VTable* vtable;
@@ -303,7 +303,7 @@ void Actor::ModActorValue(ACTOR_VALUE_MODIFIER aeModifier, const ActorValueInfo&
     }
 
     if (aeModifier == AVM_DAMAGE) {
-        afDelta = vtable->AdjustDamageModifier(this, arInfo, afDelta);
+        afDelta = vtable->CheckClampDamageModifier(this, arInfo, afDelta);
     }
     float total = afDelta + modifiers->fModifiers[aeModifier];
     if (aeModifier == AVM_DAMAGE) {
@@ -326,7 +326,7 @@ checkEpsilon:
     ModActorValueFunctor procedure = {modifiers, aeModifier, total};
     AlterActorValue(arInfo, procedure, apSource);
     if (&arInfo == ActorValue::QInstance().health && afDelta < 0.0f) {
-        vtable->OnHealthDamage(this, apSource, afDelta);
+        vtable->HandleHealthDamage(this, apSource, afDelta);
     }
     if (modifiers->GetAllZero() && !GetLocalModifiers(arInfo)) {
         actorValues.DeleteModifiers(arInfo);
@@ -477,7 +477,7 @@ public:
 
 struct ActorValueOwner_vtbl {
 	void* slot0;
-	float (*GetValue)(void* self, const ActorValueInfo* apActorValue);
+	float (*GetActorValue)(void* self, const ActorValueInfo* apActorValue);
 };
 
 class ActorValueOwner {
@@ -497,10 +497,10 @@ bool Actor::IsCrippled(const ActorValueInfo* apActorValue) const
 {
 	if (apActorValue) {
 		const ActorValueOwner* owner = &actorValueOwner;
-		float value = owner->__vftable->GetValue((void*)owner, apActorValue);
+		float value = owner->__vftable->GetActorValue((void*)owner, apActorValue);
 		if (!(value > 0.0f)) {
 			ActorValue& av = BSTSingletonImplicit<ActorValue>::QInstance();
-			float ignoreValue = owner->__vftable->GetValue((void*)owner, av.pIGNORE_CRIPPLED_LIMBS);
+			float ignoreValue = owner->__vftable->GetActorValue((void*)owner, av.pIGNORE_CRIPPLED_LIMBS);
 			if (ignoreValue == 0.0f) {
 				return true;
 			}
@@ -764,7 +764,7 @@ protected:
 private:
     struct VirtualFunctions {
         void (*precedingFunctions[0x880 / sizeof(void*)])();
-        void (*killIfHealthDepleted)(Actor* actor, Actor* source, float excessDamage);
+        void (*HandleHealthDamage)(Actor* actor, Actor* source, float excessDamage);
     };
 
     const VirtualFunctions* virtualFunctions;
@@ -803,7 +803,7 @@ void Actor::RadsModifiedCallback(Actor* apActor, const ActorValueInfo& arInfo, f
         const float adjustment = fhealthMax - fhealth;
         apActor->ModActorValue(AVM_DAMAGE, healthValue, adjustment, apActorSource);
     } else if (fhealth < 0.0f) {
-        apActor->virtualFunctions->killIfHealthDepleted(apActor, apActorSource, -fhealth);
+        apActor->virtualFunctions->HandleHealthDamage(apActor, apActorSource, -fhealth);
     }
 }
 }   // namespace ns_Actor_RadsModifiedCallback

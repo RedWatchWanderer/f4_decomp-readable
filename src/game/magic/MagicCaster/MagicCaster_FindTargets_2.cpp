@@ -9,6 +9,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "types/EffectItem.h"
 #include "types/EffectSetting.h"
+#include "NiPointer.h"
 
 class ActorValueInfo;
 class BGSProjectile;
@@ -58,34 +59,6 @@ template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BST
     }
 };
 
-template <class T> class NiPointer {
-  public:
-    NiPointer() : m_pObject(0) {}
-    explicit NiPointer(T *p) : m_pObject(p) {
-        if (p)
-            p->IncRefCount();
-    }
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer &operator=(T *apObject) {
-        if (m_pObject != apObject) {
-            T *pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T *() const { return m_pObject; }
-    T *operator->() const { return m_pObject; }
-
-    T *m_pObject;
-};
-
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 
 template <class H> class BSPointerHandleManager {
@@ -106,14 +79,14 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<TESObjectREFR *>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = static_cast<TESObjectREFR *>(rEntry.spPointer.getPtr());
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-            (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex)
+            (spSmartPointerOut->m_uiRefCount >> 11) != iIndex)
             spSmartPointerOut = nullptr;
     } else {
         spSmartPointerOut = nullptr;
     }
-    return spSmartPointerOut.m_pObject != nullptr;
+    return spSmartPointerOut != nullptr;
 }
 
 template <class T> class BSPointerHandleSmartPointer : public NiPointer<T> {
@@ -443,10 +416,10 @@ BSContainer::ForEachResult MagicCaster_FindTargetsInAreaFunctor_operator_call(Ma
                                          TESObjectREFR *apObject) {
     NiPointer<Actor> actor(apObject->cFormType == ACHR_ID ? static_cast<Actor *>(apObject) : 0);
     MagicTarget *target = (*reinterpret_cast<ReferenceDispatch **>(apObject))->GetMagicTarget(apObject);
-    const bool isCaster = actor && actor.m_pObject == visitor.pActorCaster;
+    const bool isCaster = actor && actor == visitor.pActorCaster;
     if (target && !isCaster && target != visitor.pTarget &&
         (!actor ||
-         ((*reinterpret_cast<ReferenceDispatch **>(actor.m_pObject))->Get3D(actor) && !Actor_GetGhost(actor))) &&
+         ((*reinterpret_cast<ReferenceDispatch **>(actor.getPtr()))->Get3D(actor) && !Actor_GetGhost(actor))) &&
         (visitor.bSkipAreaCheck || !(TESObjectREFR_GetDistanceSqFromPoint(apObject, visitor.rLocation) > visitor.fAreaSq))) {
         float magnitude = visitor.pEffectItem->GetMagnitude();
         if (visitor.rCaster.fMagnitudeOverride != 0.0f)
@@ -492,7 +465,7 @@ void MagicCaster::FindTargets(const NiPoint3 &arLocation, Projectile *apProjecti
 
     Actor *pCasterActor = 0;
     if (spshooter)
-        pCasterActor = spshooter->cFormType == 0x41 ? static_cast<Actor *>(spshooter.m_pObject) : 0;
+        pCasterActor = spshooter->cFormType == 0x41 ? static_cast<Actor *>(spshooter.getPtr()) : 0;
     if (!pCasterActor)
         pCasterActor = GetCasterAsActor();
 

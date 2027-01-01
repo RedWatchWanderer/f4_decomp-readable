@@ -6,6 +6,7 @@
 #include "shared/FixedString.h"
 #include "NiObject.h"
 #include "types/NiRTTI.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c802f0  gamebryo/corelibs/niparticle/NiPSysFieldModifier.cpp:47
 namespace ns_NiPSysFieldModifier_CopyMembers {
@@ -57,23 +58,6 @@ namespace ns_NiPSysFieldModifier_LoadBinary {
 // NiPSysFieldModifier::LoadBinary (vtable slot 27): loads the base modifier
 // data, the field object link, magnitude, attenuation and max distance, and
 // keeps the squared max distance.
-
-struct NiBinaryStream
-{
-	virtual void v00();
-	virtual void v01();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 struct NiStream
 {
@@ -152,27 +136,6 @@ void NiPSysFieldModifier_RegisterStreamables(void)
 
 // @f4 0x141c80460  gamebryo/corelibs/niparticle/NiPSysFieldModifier.cpp:115
 namespace ns_NiPSysFieldModifier_SaveBinary {
-// src: modding community (NiBinaryStream: Write in slot 6, absolute position at 0x08)
-class NiBinaryStream
-{
-public:
-    virtual void     Unk00();
-    virtual void     Unk01();
-    virtual void     Seek();
-    virtual void     GetPosition();
-    virtual void     GetBufferInfo();
-    virtual void     DoRead();
-    virtual uint64_t DoWrite(const void* buffer, uint32_t bytes); // slot 6
-
-    uint64_t m_uiAbsoluteCurrentPos; // 0x08
-    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // Writes one value and advances the stream's position.
 template <class T>
 inline void SaveBinary(NiBinaryStream* stream, const T& value)

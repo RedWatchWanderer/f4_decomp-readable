@@ -9,15 +9,7 @@ namespace ns_ImageSpaceBaseData_ctor {
 #pragma pack(push, 1)
 struct ImageSpaceBaseData
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
+	unsigned int fHDRDataA[9]; // +0x0
 	unsigned int u24;
 	unsigned int u28;
 	unsigned __int64 u2c;
@@ -31,19 +23,19 @@ struct ImageSpaceBaseData
 
 ImageSpaceBaseData* ImageSpaceBaseData_ctor(ImageSpaceBaseData* apThis)
 {
-	apThis->u0 = 0x40400000;
-	apThis->u4 = 0x40e00000;
+	apThis->fHDRDataA[0] = 0x40400000;
+	apThis->fHDRDataA[1] = 0x40e00000;
 	apThis->u34 = 0;
 	apThis->u3c = 0;
 	apThis->u44 = 0;
 	apThis->u54 = 0;
-	apThis->u8 = 0x3f19999a;
-	apThis->uc = 0x3f000000;
-	apThis->u10 = 0x3e19999a;
-	apThis->u14 = 0x3e19999a;
-	apThis->u1c = 0x3fc00000;
-	apThis->u18 = 0x3fe66666;
-	apThis->u20 = 0x40600000;
+	apThis->fHDRDataA[2] = 0x3f19999a;
+	apThis->fHDRDataA[3] = 0x3f000000;
+	apThis->fHDRDataA[4] = 0x3e19999a;
+	apThis->fHDRDataA[5] = 0x3e19999a;
+	apThis->fHDRDataA[7] = 0x3fc00000;
+	apThis->fHDRDataA[6] = 0x3fe66666;
+	apThis->fHDRDataA[8] = 0x40600000;
 	apThis->u24 = 0x3f666666;
 	apThis->u28 = 0x3fc00000;
 	apThis->u2c = 0x3f8ccccd;
@@ -56,83 +48,47 @@ ImageSpaceBaseData* ImageSpaceBaseData_ctor(ImageSpaceBaseData* apThis)
 namespace ns_ImageSpaceBaseData_WeightedAdd {
 struct Object2
 {
-    float m0;
-    float m4;
-    float m8;
-    float mc;
-    float m10;
-    float m14;
-    float m18;
-    float m1c;
-    float m20;
-    float m24;
-    float m28;
-    float m2c;
-    float m30;
-    float m34;
-    float m38;
-    float m3c;
-    float m40;
-    float m44;
-    float m48;
-    float m4c;
-    float m50;
-    float m54;
+    float fHDRDataA[9]; // +0x0
+    float fCinematicDataA[3]; // +0x24
+    float fTintDataA[4]; // +0x30
+    float fDOFDataA[6]; // +0x40
 };
 
 struct ImageSpaceBaseData
 {
-    float m0;
-    float m4;
-    float m8;
-    float mc;
-    float m10;
-    float m14;
-    float m18;
-    float m1c;
-    float m20;
-    float m24;
-    float m28;
-    float m2c;
-    float m30;
-    float m34;
-    float m38;
-    float m3c;
-    float m40;
-    float m44;
-    float m48;
-    float m4c;
-    float m50;
-    float m54;
+    float fHDRDataA[9]; // +0x0
+    float fCinematicDataA[3]; // +0x24
+    float fTintDataA[4]; // +0x30
+    float fDOFDataA[6]; // +0x40
 };
 
 void ImageSpaceBaseData_WeightedAdd(Object2* aOp1AndDest, ImageSpaceBaseData* aOp2, float afOp2Weigtht)
 {
-    aOp1AndDest->m0 = (afOp2Weigtht * aOp2->m0) + aOp1AndDest->m0;
-    aOp1AndDest->m4 = (afOp2Weigtht * aOp2->m4) + aOp1AndDest->m4;
-    aOp1AndDest->m8 = (afOp2Weigtht * aOp2->m8) + aOp1AndDest->m8;
-    aOp1AndDest->mc = (afOp2Weigtht * aOp2->mc) + aOp1AndDest->mc;
-    aOp1AndDest->m10 = (afOp2Weigtht * aOp2->m10) + aOp1AndDest->m10;
-    aOp1AndDest->m14 = (afOp2Weigtht * aOp2->m14) + aOp1AndDest->m14;
-    aOp1AndDest->m18 = (afOp2Weigtht * aOp2->m18) + aOp1AndDest->m18;
-    aOp1AndDest->m1c = (afOp2Weigtht * aOp2->m1c) + aOp1AndDest->m1c;
-    aOp1AndDest->m20 = (afOp2Weigtht * aOp2->m20) + aOp1AndDest->m20;
-    aOp1AndDest->m24 = (afOp2Weigtht * aOp2->m24) + aOp1AndDest->m24;
-    aOp1AndDest->m28 = (afOp2Weigtht * aOp2->m28) + aOp1AndDest->m28;
-    aOp1AndDest->m2c = (afOp2Weigtht * aOp2->m2c) + aOp1AndDest->m2c;
-    aOp1AndDest->m30 = (afOp2Weigtht * aOp2->m30) + aOp1AndDest->m30;
-    aOp1AndDest->m34 = (afOp2Weigtht * aOp2->m34) + aOp1AndDest->m34;
-    aOp1AndDest->m38 = (afOp2Weigtht * aOp2->m38) + aOp1AndDest->m38;
-    aOp1AndDest->m3c = (afOp2Weigtht * aOp2->m3c) + aOp1AndDest->m3c;
-    aOp1AndDest->m40 = (afOp2Weigtht * aOp2->m40) + aOp1AndDest->m40;
-    aOp1AndDest->m44 = (afOp2Weigtht * aOp2->m44) + aOp1AndDest->m44;
-    aOp1AndDest->m48 = (afOp2Weigtht * aOp2->m48) + aOp1AndDest->m48;
-    aOp1AndDest->m50 = (afOp2Weigtht * aOp2->m50) + aOp1AndDest->m50;
-    aOp1AndDest->m54 = (afOp2Weigtht * aOp2->m54) + aOp1AndDest->m54;
+    aOp1AndDest->fHDRDataA[0] = (afOp2Weigtht * aOp2->fHDRDataA[0]) + aOp1AndDest->fHDRDataA[0];
+    aOp1AndDest->fHDRDataA[1] = (afOp2Weigtht * aOp2->fHDRDataA[1]) + aOp1AndDest->fHDRDataA[1];
+    aOp1AndDest->fHDRDataA[2] = (afOp2Weigtht * aOp2->fHDRDataA[2]) + aOp1AndDest->fHDRDataA[2];
+    aOp1AndDest->fHDRDataA[3] = (afOp2Weigtht * aOp2->fHDRDataA[3]) + aOp1AndDest->fHDRDataA[3];
+    aOp1AndDest->fHDRDataA[4] = (afOp2Weigtht * aOp2->fHDRDataA[4]) + aOp1AndDest->fHDRDataA[4];
+    aOp1AndDest->fHDRDataA[5] = (afOp2Weigtht * aOp2->fHDRDataA[5]) + aOp1AndDest->fHDRDataA[5];
+    aOp1AndDest->fHDRDataA[6] = (afOp2Weigtht * aOp2->fHDRDataA[6]) + aOp1AndDest->fHDRDataA[6];
+    aOp1AndDest->fHDRDataA[7] = (afOp2Weigtht * aOp2->fHDRDataA[7]) + aOp1AndDest->fHDRDataA[7];
+    aOp1AndDest->fHDRDataA[8] = (afOp2Weigtht * aOp2->fHDRDataA[8]) + aOp1AndDest->fHDRDataA[8];
+    aOp1AndDest->fCinematicDataA[0] = (afOp2Weigtht * aOp2->fCinematicDataA[0]) + aOp1AndDest->fCinematicDataA[0];
+    aOp1AndDest->fCinematicDataA[1] = (afOp2Weigtht * aOp2->fCinematicDataA[1]) + aOp1AndDest->fCinematicDataA[1];
+    aOp1AndDest->fCinematicDataA[2] = (afOp2Weigtht * aOp2->fCinematicDataA[2]) + aOp1AndDest->fCinematicDataA[2];
+    aOp1AndDest->fTintDataA[0] = (afOp2Weigtht * aOp2->fTintDataA[0]) + aOp1AndDest->fTintDataA[0];
+    aOp1AndDest->fTintDataA[1] = (afOp2Weigtht * aOp2->fTintDataA[1]) + aOp1AndDest->fTintDataA[1];
+    aOp1AndDest->fTintDataA[2] = (afOp2Weigtht * aOp2->fTintDataA[2]) + aOp1AndDest->fTintDataA[2];
+    aOp1AndDest->fTintDataA[3] = (afOp2Weigtht * aOp2->fTintDataA[3]) + aOp1AndDest->fTintDataA[3];
+    aOp1AndDest->fDOFDataA[0] = (afOp2Weigtht * aOp2->fDOFDataA[0]) + aOp1AndDest->fDOFDataA[0];
+    aOp1AndDest->fDOFDataA[1] = (afOp2Weigtht * aOp2->fDOFDataA[1]) + aOp1AndDest->fDOFDataA[1];
+    aOp1AndDest->fDOFDataA[2] = (afOp2Weigtht * aOp2->fDOFDataA[2]) + aOp1AndDest->fDOFDataA[2];
+    aOp1AndDest->fDOFDataA[4] = (afOp2Weigtht * aOp2->fDOFDataA[4]) + aOp1AndDest->fDOFDataA[4];
+    aOp1AndDest->fDOFDataA[5] = (afOp2Weigtht * aOp2->fDOFDataA[5]) + aOp1AndDest->fDOFDataA[5];
 
-    uint32_t uiDst = (uint32_t)(__int64)(&aOp1AndDest->m4c)[0];
-    uint32_t uiSrc = (uint32_t)(__int64)(&aOp2->m4c)[0];
-    (&aOp1AndDest->m4c)[0] = (float)(__int64)((((uint32_t)((float)(__int64)(uiSrc >> 3) * afOp2Weigtht + (float)(__int64)(uiDst >> 3)) << 3) | ((uiSrc | uiDst) & 0xffffff87u)));
+    uint32_t uiDst = (uint32_t)(__int64)(&aOp1AndDest->fDOFDataA[3])[0];
+    uint32_t uiSrc = (uint32_t)(__int64)(&aOp2->fDOFDataA[3])[0];
+    (&aOp1AndDest->fDOFDataA[3])[0] = (float)(__int64)((((uint32_t)((float)(__int64)(uiSrc >> 3) * afOp2Weigtht + (float)(__int64)(uiDst >> 3)) << 3) | ((uiSrc | uiDst) & 0xffffff87u)));
 }
 }   // namespace ns_ImageSpaceBaseData_WeightedAdd
 

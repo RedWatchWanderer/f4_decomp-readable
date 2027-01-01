@@ -152,9 +152,9 @@ struct TESForm;
 struct FormVTable
 {
     void* unk00[51];
-    TESObjectREFR* (*unk198)(TESForm* form);
+    TESObjectREFR* (*IsReference)(TESForm* form);
     void* unk1a0[6];
-    const char* (*unk1d0)(TESForm* form);
+    const char* (*GetFormEditorID)(TESForm* form);
 };
 
 struct TESForm
@@ -210,7 +210,7 @@ void BGSLoadGameSubBuffer::LoadHavokData(TESForm* apForm)
 
     BGSLoadGameSubBuffer_CreateLoadFormData(this, &lfb, apForm);
 
-    TESObjectREFR* pref = apForm->vptr->unk198(apForm);
+    TESObjectREFR* pref = apForm->vptr->IsReference(apForm);
     if (pref)
     {
         if (FlagsEnabled(pref->pLoadedData))
@@ -221,7 +221,7 @@ void BGSLoadGameSubBuffer::LoadHavokData(TESForm* apForm)
     else
     {
         uint32_t formId = apForm->iFormID;
-        const char* name = apForm->vptr->unk1d0(apForm);
+        const char* name = apForm->vptr->GetFormEditorID(apForm);
         SaveGameWarning_char("Form '%s' %08X with queued havok data is not a reference", name, formId);
     }
 
@@ -1932,7 +1932,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLoadGameSubBuffer() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLoadGameSubBuffer() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1941,7 +1941,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLoa
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLoadGameSubBuffer);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLoadGameSubBuffer);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLoadGameSubBuffer
 
@@ -2040,10 +2040,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSLoadGameSubBuffer {
 extern float fHk2BSScaleSC_BGSLoadGameSubBuffer;
 extern float fBS2HkScaleSC_BGSLoadGameSubBuffer;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSLoadGameSubBuffer()
+void init_bhkConvert_fBS2HkScaleSC_BGSLoadGameSubBuffer()
 {
     fBS2HkScaleSC_BGSLoadGameSubBuffer = 1.0f / fHk2BSScaleSC_BGSLoadGameSubBuffer;
-    return 1.0f / fHk2BSScaleSC_BGSLoadGameSubBuffer;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSLoadGameSubBuffer
 

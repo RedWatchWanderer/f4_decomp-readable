@@ -59,23 +59,6 @@ namespace ns_NiPSysSpawnModifier_LoadBinary {
 // NiPSysSpawnModifier::LoadBinary (vtable slot 27): loads the base modifier
 // data, then the spawn generations, percentage, counts, speed and life values.
 
-struct NiBinaryStream
-{
-	virtual void v00();
-	virtual void v01();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream
 {
 	char pad000[0x200];
@@ -143,7 +126,7 @@ void NiPSysSpawnModifier_RegisterStreamables(void)
 // @f4 0x141c78f90  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:297
 uint64_t NiPSysModifier_SaveBinary();
 
-uint64_t NiPSysSpawnModifier_SaveBinary(uint64_t self, NiStream* kStream)
+void NiPSysSpawnModifier_SaveBinary(uint64_t self, NiStream* kStream)
 {
     NiPSysModifier_SaveBinary();
     kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x30), 2);
@@ -153,8 +136,7 @@ uint64_t NiPSysSpawnModifier_SaveBinary(uint64_t self, NiStream* kStream)
     kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x3c), 4);
     kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x40), 4);
     kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x44), 4);
-    const uint64_t callResult9 = kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x48), 4);
-    return callResult9;
+    kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x48), 4);
 }
 
 // @f4 0x141c79140  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:270

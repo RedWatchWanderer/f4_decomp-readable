@@ -1,4 +1,5 @@
 // Functions of game/ai/movement/MovementControllerNPC in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -52,13 +53,6 @@ public:
 };
 class TESIdleForm : public TESForm {};
 struct IdleMovementData;
-
-class BSFixedString
-{
-public:
-    void* pData;
-    ~BSFixedString();
-};
 
 class IMovementSelectIdle
 {
@@ -143,12 +137,6 @@ bool MovementControllerNPC::RetrieveIdleData(uint32_t aIdleFormIDC, BSFixedStrin
 
 // @f4 0x140f28150  game/ai/movement/MovementControllerNPC.cpp:874
 namespace ns_MovementControllerNPC_StopIdle {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 class TESIdleForm;
 class ActionInput {
 public:
@@ -432,7 +420,7 @@ extern bool Actor_ShouldSaveAnimationData(const Actor *self);
 namespace BSPathingStream { template <class T> struct Trait; }
 class BSPathingStreamWrite {
 public:
-  virtual ~BSPathingStreamWrite();
+  virtual void Unk00();
   template <class T> bool Write(const T &arValue) { return BSPathingStream::Trait<T>::Write(*this, arValue); }
   virtual bool WriteFloat(float afValue);
   virtual void Reserved02();

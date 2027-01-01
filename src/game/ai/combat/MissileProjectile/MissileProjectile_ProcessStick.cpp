@@ -94,7 +94,7 @@ public:
     virtual void SetSceneGraphObject(NiAVObject* apSceneObject);   // slot 40 (+0x140)
     virtual void VSlot041(); virtual void VSlot042(); virtual void VSlot043(); virtual void VSlot044(); virtual void VSlot045();
     virtual void VSlot046();
-    virtual void VSlot047();   // slot 47 (+0x178)
+    virtual void RemoveFromWorld();   // slot 47 (+0x178)
 
     const hknpBody* GetBody() const;
 
@@ -490,7 +490,7 @@ void MissileProjectile::ProcessStick()
             {
                 if (spCollisionObject)
                 {
-                    spCollisionObject->VSlot047();
+                    spCollisionObject->RemoveFromWorld();
                     spCollisionObject->SetSceneGraphObject(0);
                 }
                 spCollisionObject = spModelCollision;

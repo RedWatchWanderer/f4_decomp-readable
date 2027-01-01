@@ -1,4 +1,9 @@
 // Functions of shared/tesforms/objects/TESObjectWEAP in the original source (src: PDB 1.10.155).
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTEVENTSOURCE_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -32,6 +37,8 @@
 #include "layout/TESObjectWEAP.h"
 #include "layout/TESObjectWEAP_Data.h"
 #include "layout/TESObjectWEAP_InstanceData.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 // @f4 0x1403592e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear {
@@ -79,27 +86,7 @@ void BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear(BSTArray_NiPointe
 }   // namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear
 
 // @f4 0x140359370  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPoint2_BSScrapArrayAllocator_Clear {
-struct BSTArray_NiPoint2_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t pad14;
-    uint32_t iSize;
-};
-
-extern void BSScrapArrayAllocator_Deallocate(BSTArray_NiPoint2_BSScrapArrayAllocator* buffer);
-
-// src: reasoned name (empties the buffer, optionally releasing its storage)
-void BSTArray_NiPoint2_BSScrapArrayAllocator_Clear(BSTArray_NiPoint2_BSScrapArrayAllocator* buffer, bool abFreeMemory)
-{
-    if (buffer->pBuffer) {
-        if (abFreeMemory)
-            BSScrapArrayAllocator_Deallocate(buffer);
-        buffer->iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPoint2_BSScrapArrayAllocator_Clear
+template void BSTArray<NiPoint2, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1403593d0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectWEAP_43_Create {
@@ -1211,7 +1198,7 @@ struct WeaponPropertyBridge;
 struct WeaponPropertyOperations
 {
     std::aligned_storage<0x10, 8>::type baseOperations;
-    const char* (*getEncodedName)(const WeaponPropertyBridge*);
+    const char* (*GetPropertyName)(const WeaponPropertyBridge*);
 };
 
 struct WeaponPropertyBridge
@@ -1223,7 +1210,7 @@ struct WeaponPropertyBridge
 
 const char* WeaponPropertyBridge::BGSMod_Property_Bridge_GetViewablePropertyName_TESObjectWEAP() const
 {
-    const char* name = operations->getEncodedName(this);
+    const char* name = operations->GetPropertyName(this);
     switch (name[0])
     {
     case 'e':
@@ -1239,13 +1226,6 @@ const char* WeaponPropertyBridge::BGSMod_Property_Bridge_GetViewablePropertyName
 namespace ns_TESLeveledList_HasObject {
 // src: PC_PDB_2019 0x140359dc0
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
-
-class TESForm
-{
-public:
-    char pad[0x14];
-    unsigned int iFormID; // +0x14
-};
 
 struct LEVELED_OBJECT
 {
@@ -1365,17 +1345,8 @@ void WeaponUtils_InitializeArrays()
 }   // namespace ns_WeaponUtils_InitializeArrays
 
 // @f4 0x14035a0d0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_MoveItems {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_MoveItems
+class WeaponFiredEvent;
+template void BSTArray<BSTEventSink<WeaponFiredEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14035a100  bscore/bstbtree.h:952
 // Copies a run of elements to the destination, then the matching run seven elements further on.
@@ -1441,226 +1412,12 @@ void BSTScatterTableKernel_NoOpFunctor_MELEE_ATTACK_SPEED()
 }
 
 // @f4 0x14035a1e0  bscore/bstevent.h:207
-namespace ns_BSTEventSource_WeaponFiredEvent_Notify {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-template <class T>
-inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        T* first = nullptr;
-        if (size) {
-            first = static_cast<T*>(data);
-        }
-        return BSTArrayIterator<T>(first);
-    }
-    BSTArrayIterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(data) + size;
-        }
-        return BSTArrayIterator<T>(last);
-    }
-
-    uint32_t GetItemIndex(const T& item) const
-    {
-        uint32_t index = (uint32_t)-1;
-        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
-            if (static_cast<T*>(data)[i] == item) {
-                index = i;
-            }
-        }
-        return index;
-    }
-
-    void Add(const T& item)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != (uint32_t)-1) {
-            T* slot = static_cast<T*>(data) + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    void Clear()
-    {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    void RemoveFast(uint32_t index)
-    {
-        uint32_t moved = 1;
-        uint32_t count = size - index - 1;
-        if (count < moved) {
-            moved = count;
-        }
-        MoveItems(data, index, size - moved, moved, sizeof(T));
-        --size;
-    }
-};
-
-class UnknownEvent;
-class BSTEventSource_WeaponFiredEvent;
-
-// A receiver of events.  src: RTTI (BSTEventSink)
-class UnknownSink {
-public:
-    virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_WeaponFiredEvent* source) = 0;
-};
-
-// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
-// src: RTTI (BSTEventSource)
-class BSTEventSource_WeaponFiredEvent {
-public:
-    BSSpinLock mLock;
-    BSTArray<UnknownSink*> pSinksA;
-    BSTArray<UnknownSink*> pPendingRegistersA;
-    BSTArray<UnknownSink*> pPendingUnregistersA;
-    int8_t cNotifying;
-
-    void BSTEventSource_WeaponFiredEvent_Notify(const UnknownEvent* event);
-};
-
-// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
-// unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_WeaponFiredEvent::BSTEventSource_WeaponFiredEvent_Notify(const UnknownEvent* arEvent)
-{
-    BSSpinLock_Lock(&mLock, nullptr);
-    if (!cNotifying && pPendingRegistersA.size) {
-        for (auto& sink : pPendingRegistersA) {
-            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
-                pSinksA.Add(sink);
-            }
-        }
-        pPendingRegistersA.Clear();
-    }
-    ++cNotifying;
-    for (auto& sink : pSinksA) {
-        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(arEvent, this)) {
-                break;
-            }
-        }
-    }
-    if (!--cNotifying && pPendingUnregistersA.size) {
-        for (auto& sink : pPendingUnregistersA) {
-            uint32_t index = pSinksA.GetItemIndex(sink);
-            if (index != (uint32_t)-1) {
-                pSinksA.RemoveFast(index);
-            }
-        }
-        pPendingUnregistersA.Clear();
-    }
-    mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_WeaponFiredEvent_Notify
+class WeaponFiredEvent;
+template void BSTEventSource<WeaponFiredEvent>::Notify(const WeaponFiredEvent&);
 
 // @f4 0x14035a900  bscore/bstevent.h:131
-namespace ns_BSTEventSource_WeaponFiredEvent_RegisterSink {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource_WeaponFiredEvent
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-// Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_WeaponFiredEvent_RegisterSink(BSTEventSource_WeaponFiredEvent* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pendingRegisters;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    uint32_t index = source->pPendingUnregistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingUnregistersA.RemoveAt(index);
-    source->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_WeaponFiredEvent_RegisterSink
+class WeaponFiredEvent;
+template void BSTEventSource<WeaponFiredEvent>::RegisterSink(BSTEventSink<WeaponFiredEvent>*);
 
 // @f4 0x14035aab0  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
@@ -1808,23 +1565,8 @@ void Table::BSTScatterTableBase_RemoveAtImpl_MELEE_ATTACK_SPEED(const uint32_t& 
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_MELEE_ATTACK_SPEED
 
 // @f4 0x14035ad00  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_RemoveFast {
-struct BSTEventSinkWeaponFiredEvent;  // BSTEventSink<WeaponFiredEvent>
-
-// BSTArray<BSTEventSink<WeaponFiredEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkWeaponFiredEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkWeaponFiredEventPtrArray::BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkWeaponFiredEvent*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_RemoveFast
+class WeaponFiredEvent;
+template void BSTArray<BSTEventSink<WeaponFiredEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14035add0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_BSTScatterTableHeapAllocator {
@@ -2024,43 +1766,7 @@ void BSTScatterTableBase_SetAtImpl_uint_MELEE_ATTACK_SPEED_BSTScatterTableHeapAl
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_MELEE_ATTACK_SPEED_BSTScatterTableHeapAllocator
 
 // @f4 0x14035b240  bscore/BSTArray.inl:380
-namespace ns_BSTArray_NiPoint2_BSScrapArrayAllocator_SetSize {
-class ScrapHeap;
-
-// BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Reallocate(BSScrapArrayAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<NiPoint2, BSScrapArrayAllocator>
-struct NiPoint2ArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool NiPoint2ArrayScrap::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, 8  /* sizeof(NiPoint2) */);
-        } else {
-            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 8  /* sizeof(NiPoint2) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_NiPoint2_BSScrapArrayAllocator_SetSize
+template bool BSTArray<NiPoint2, BSScrapArrayAllocator>::SetSize(unsigned int);
 
 // @f4 0x14035b330  bscore/bstbtree.h:883
 // Shifts the slots above index up by one in both 64-bit arrays.
@@ -2075,91 +1781,8 @@ void BSTBTreePolicy_ShiftRight_SubgraphIdentifier(uint64_t* items, uint32_t inde
 }
 
 // @f4 0x14035b3d0  bscore/bstevent.h:166
-namespace ns_BSTEventSource_WeaponFiredEvent_UnregisterSink {
-struct ListedObject;
-
-// A BSTArray<ListedObject*> laid out as the engine's arrays are.
-struct ListedObjectArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A lock-guarded set of object lists.
-struct BSTEventSource_WeaponFiredEvent {
-    BSSpinLock mLock;
-    ListedObjectArray pSinksA;
-    ListedObjectArray pPendingRegistersA;
-    ListedObjectArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_RemoveFast(ListedObjectArray* array, uint32_t index, uint32_t count);
-
-void BSTEventSource_WeaponFiredEvent_UnregisterSink(BSTEventSource_WeaponFiredEvent* lists, ListedObject* pSink)
-{
-    if (!pSink) {
-        return;
-    }
-    BSSpinLock_Lock(&lists->mLock, NULL);
-
-    uint32_t index = 0xFFFFFFFF;
-    if (lists->cNotifying > 0) {
-        ListedObjectArray& deferred = lists->pPendingUnregistersA;
-        for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index == 0xFFFFFFFF) {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&deferred.allocator);
-            uint32_t slot = deferred.base.AddUninitialized(functor, deferred.allocator.capacity, sizeof(ListedObject*));
-            if (slot != 0xFFFFFFFF) {
-                ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
-                if (entry) {
-                    *entry = pSink;
-                }
-            }
-        }
-    } else {
-        ListedObjectArray& active = lists->pSinksA;
-        for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index != 0xFFFFFFFF) {
-            BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_RemoveFast(&active, index, 1);
-        }
-    }
-
-    ListedObjectArray& pending = lists->pPendingRegistersA;
-    uint32_t pendingIndex = 0xFFFFFFFF;
-    for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
-            pendingIndex = j;
-        }
-    }
-    if (pendingIndex != 0xFFFFFFFF) {
-        uint32_t count = 1;
-        uint32_t tail = pending.base.size - pendingIndex - 1;
-        if (tail < count) {
-            count = tail;
-        }
-        pending.base.MoveItems(pending.allocator.data, pendingIndex, pending.base.size - count, count, sizeof(ListedObject*));
-        --pending.base.size;
-    }
-
-    uint32_t lockCount = lists->mLock.lockCount;
-    if (lockCount - 1 == 0) {
-        lists->mLock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, lockCount);
-    } else {
-        _InterlockedDecrement((long*)&lists->mLock.lockCount);
-    }
-}
-}   // namespace ns_BSTEventSource_WeaponFiredEvent_UnregisterSink
+class WeaponFiredEvent;
+template void BSTEventSource<WeaponFiredEvent>::UnregisterSink(BSTEventSink<WeaponFiredEvent>*);
 
 // @f4 0x1429c6650  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESObjectWEAP {

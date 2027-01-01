@@ -266,10 +266,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_LocalMapSnapshotCommand {
 extern float fHk2BSScaleSC_LocalMapSnapshotCommand;
 extern float fBS2HkScaleSC_LocalMapSnapshotCommand;
 
-float init_bhkConvert_fBS2HkScaleSC_LocalMapSnapshotCommand()
+void init_bhkConvert_fBS2HkScaleSC_LocalMapSnapshotCommand()
 {
     fBS2HkScaleSC_LocalMapSnapshotCommand = 1.0f / fHk2BSScaleSC_LocalMapSnapshotCommand;
-    return 1.0f / fHk2BSScaleSC_LocalMapSnapshotCommand;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_LocalMapSnapshotCommand
 

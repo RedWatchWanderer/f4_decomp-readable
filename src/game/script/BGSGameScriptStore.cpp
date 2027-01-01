@@ -1,4 +1,5 @@
 // Functions of game/script/BGSGameScriptStore in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -12,6 +13,7 @@
 #include "types/BSScript_ObjectTypeInfo.h"
 #include "types/GameScript_Store.h"
 #include "enums/BSStorageDefs.h"
+#include "BSFixedString.h"
 
 // @f4 0x1413580b0  game/script/BGSGameScriptStore.cpp:222
 namespace ns_GameScript_Store_dtor {
@@ -355,12 +357,6 @@ public:
     }
 
     ScrapHeap* GetThreadScrapHeap();
-};
-
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char* apString);
-    void* pData;
 };
 
 namespace BSResource {

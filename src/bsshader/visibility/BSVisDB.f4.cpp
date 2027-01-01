@@ -1,9 +1,11 @@
 // Functions of bsshader/visibility/BSVisDB in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
 #include "enums/BSResource_EntryDBBaseUtil_LoadFromQueueAction.h"
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
+#include "BSFixedString.h"
 
 // @f4 0x1427b6750  bsshader/visibility/BSVisDB.cpp:76
 namespace ns_BSPrecomputedVisibility_BSVisDB_InitSDM {
@@ -166,13 +168,6 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSPrecomputedVisibility {
 // src: PDB 1.10.155
 
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString();
-    ~BSFixedString();
-};
-
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class R = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer { public: T* p; };
 namespace BSPrecomputedVisibility { class CellVisibilityData; namespace BSVisDB { struct DBTraits {}; } }
@@ -257,13 +252,6 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSPrecomputedVisibility::
 
 // @f4 0x1427b98d0  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSPrecomputedVisibility {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount {

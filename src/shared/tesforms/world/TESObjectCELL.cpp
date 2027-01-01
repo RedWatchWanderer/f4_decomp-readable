@@ -1587,7 +1587,7 @@ public:
     virtual void UnknownVirtual0B6();
     virtual void UnknownVirtual0B7();
     virtual void UnknownVirtual0B8();
-    virtual void UpdateCellState();
+    virtual void TryMoveToMiddleLow();
 };
 
 
@@ -1739,7 +1739,7 @@ void TESObjectCELL::SetLowestProcessToMiddleLow(bool abFlag)
             TESObjectREFR* reference = ReferencesA[index];
             if (reference) {
                 _InterlockedIncrement(&reference->handleRefCount);
-                reference->UpdateCellState();
+                reference->TryMoveToMiddleLow();
                 BSHandleRefObject* handle = reference;
                 if ((_InterlockedDecrement(&handle->handleRefCount) & 0x3ff) == 0)
                     handle->DeleteThis();
@@ -4588,7 +4588,7 @@ namespace ns_TESObjectCELL_AttachToPortalGraph {
 struct NiNode;
 struct NodeMethods {
   void *destructor;
-  void (*deleteThis)(NiNode *);
+  void (*DeleteThis)(NiNode *);
   void *sceneMethods[56];
   void (*attachChild)(NiNode *, NiNode *, bool);
 };
@@ -4673,7 +4673,7 @@ void TESObjectCELL::AttachToPortalGraph() {
         BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, node);
         long remaining = _InterlockedDecrement(&node->m_uiRefCount);
         if (!remaining)
-          node->methods->deleteThis(node);
+          node->methods->DeleteThis(node);
       }
     }
   }
@@ -10168,12 +10168,6 @@ unsigned int TESObjectCELL::FindTeleportDoorsForLocation(const NiPoint3 &arLocat
 
 // @f4 0x1403bafb0  shared/tesforms/world/TESObjectCELL.cpp:6966
 namespace ns_TESObjectCELL_GetCOCPlacementInfo {
-// A three-component vector.  src: reasoned name
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 // The sub-object the reference's position is read from.  src: reasoned name
 struct EXTERIOR_DATA {
@@ -10766,7 +10760,7 @@ struct TESObjectCELL;
 
 struct TextureSourceDispatch {
     void (*inheritedMethods[58])();
-    const char* (*GetTextureStem)(TESObjectCELL*);
+    const char* (*GetFormEditorID)(TESObjectCELL*);
 };
 
 extern void TESObjectCELL_GetLocalMapTexturePath(TESObjectCELL* source);
@@ -10785,7 +10779,7 @@ void TESObjectCELL::TESObjectCELL_GetInteriorLocalMapTextureName(TextureName* aS
     if (textureFlags & 1) {
         TESObjectCELL_GetLocalMapTexturePath(this);
         char pfilename[260];
-        BSsprintf_char_uint64(pfilename, sizeof(pfilename), "%s.dds", dispatch->GetTextureStem(this));
+        BSsprintf_char_uint64(pfilename, sizeof(pfilename), "%s.dds", dispatch->GetFormEditorID(this));
         BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(aString, pfilename);
     }
 }
@@ -11795,13 +11789,8 @@ void TESObjectCELL::TESObjectCELL_SetHasTempData(bool abVal)
 // @f4 0x1403be490  shared/tesforms/world/TESObjectCELL.cpp:8933
 namespace ns_TESObjectCELL_GetVisibilityFilename {
 class TESFile;
-class TESForm;
 class TESObjectCELL;
 int BSsprintf(char *, unsigned __int64, char const *, ...);
-class TESForm {
-public:
-    TESFile * GetFile(int);
-};
 class TESObjectCELL {
 public:
     void GetVisibilityFilename(char * apOutBuffer, unsigned int auiBufferSize) const;
@@ -13050,7 +13039,7 @@ public:
     virtual void VirtualSlot133();
     virtual void VirtualSlot134();
     virtual void VirtualSlot135();
-    virtual void ClearPersistent3D(unsigned int aValue, bool aFlag);
+    virtual void Set3D(unsigned int aValue, bool aFlag);
 
     char pad[0x20 - sizeof(void*)];
 };
@@ -13102,7 +13091,7 @@ void TESObjectCELL::TESObjectCELL_ClearPersistentRef3D()
             continue;
         pRef->IncRefCount();
         if (pRef != TESObjectREFR_pPlayerRefr && TESObjectREFR_GetRefPersists(pRef))
-            pRef->ClearPersistent3D(0, true);
+            pRef->Set3D(0, true);
         pRef->DecRefCount();
     }
     kSpinLock.Unlock();
@@ -14944,8 +14933,6 @@ struct TESObjectCELL {
     void* strFullName; void* f30; void* f38; void* f40; void* spExtraList;
 };
 
-struct NiPoint3 { float x; float y; float z; };
-
 NiPoint3* TESObjectCELL_GetAutoWaterLinearVelocity(TESObjectCELL* self, NiPoint3* out)
 {
     out->x = NiPoint3_ZERO;
@@ -14967,8 +14954,6 @@ struct TESObjectCELL {
     void* f00; void* SourceFiles; void* f10; void* f18; void* f20;
     void* strFullName; void* f30; void* f38; void* f40; void* spExtraList;
 };
-
-struct NiPoint3 { float x; float y; float z; };
 
 NiPoint3* TESObjectCELL_GetAutoWaterRotationalVelocity(TESObjectCELL* self, NiPoint3* out)
 {
@@ -15148,6 +15133,142 @@ struct TESObjectCELL
 extern "C" void TESObjectCELL_CellRefLockEnter(void* pOwner);
 extern "C" void* ExtraDataList_GetPrimitive(void* pObject);
 
+struct TESObjectREFR {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual void Unk3A();
+    virtual void Unk3B();
+    virtual void Unk3C();
+    virtual void Unk3D();
+    virtual void Unk3E();
+    virtual void Unk3F();
+    virtual void Unk40();
+    virtual void Unk41();
+    virtual void Unk42();
+    virtual void Unk43();
+    virtual void Unk44();
+    virtual void Unk45();
+    virtual void Unk46();
+    virtual void Unk47();
+    virtual void Unk48();
+    virtual void Unk49();
+    virtual void Unk4A();
+    virtual void Unk4B();
+    virtual void Unk4C();
+    virtual void Unk4D();
+    virtual void Unk4E();
+    virtual void Unk4F();
+    virtual void Unk50();
+    virtual void Unk51();
+    virtual void Unk52();
+    virtual void Unk53();
+    virtual void Unk54();
+    virtual void Unk55();
+    virtual void Unk56();
+    virtual void Unk57();
+    virtual void Unk58();
+    virtual void Unk59();
+    virtual void Unk5A();
+    virtual void Unk5B();
+    virtual void Unk5C();
+    virtual void Unk5D();
+    virtual void Unk5E();
+    virtual void Unk5F();
+    virtual void Unk60();
+    virtual void Unk61();
+    virtual void Unk62();
+    virtual void Unk63();
+    virtual void Unk64();
+    virtual void Unk65();
+    virtual void Unk66();
+    virtual void Unk67();
+    virtual void Unk68();
+    virtual void Unk69();
+    virtual void Unk6A();
+    virtual void Unk6B();
+    virtual void Unk6C();
+    virtual void Unk6D();
+    virtual void Unk6E();
+    virtual void Unk6F();
+    virtual void Unk70();
+    virtual void Unk71();
+    virtual void Unk72();
+    virtual void Unk73();
+    virtual void Unk74();
+    virtual void Unk75();
+    virtual void Unk76();
+    virtual void Unk77();
+    virtual void Unk78();
+    virtual void Unk79();
+    virtual void Unk7A();
+    virtual void Unk7B();
+    virtual void Unk7C();
+    virtual void Unk7D();
+    virtual void Unk7E();
+    virtual void Unk7F();
+    virtual void Unk80();
+    virtual void Unk81();
+    virtual void Unk82();
+    virtual void Unk83();
+    virtual void DetachHavok(uint32_t);
+};
+
 // Processes the entries of type 0x41.  src: reasoned name
 void TESObjectCELL::DetachHavokForActors()
 {
@@ -15178,7 +15299,7 @@ void TESObjectCELL::DetachHavokForActors()
                 continue;
             }
         }
-        (*(void (**)(void*, uint32_t))((char*)*(void***)pEntry + 0x420))(pEntry, 0);
+        reinterpret_cast<TESObjectREFR*>(pEntry)->DetachHavok(0);
         pEntry->m_kRef.DecRef();
     }
     // Release the recursive lock.
@@ -15626,6 +15747,142 @@ struct NiPointer_TESObjectREFR {
     void* m_pObject;
 };
 
+struct TESObjectREFR {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual void Unk3A();
+    virtual void Unk3B();
+    virtual void Unk3C();
+    virtual void Unk3D();
+    virtual void Unk3E();
+    virtual void Unk3F();
+    virtual void Unk40();
+    virtual void Unk41();
+    virtual void Unk42();
+    virtual void Unk43();
+    virtual void Unk44();
+    virtual void Unk45();
+    virtual void Unk46();
+    virtual void Unk47();
+    virtual void Unk48();
+    virtual void Unk49();
+    virtual void Unk4A();
+    virtual void Unk4B();
+    virtual void Unk4C();
+    virtual void Unk4D();
+    virtual void Unk4E();
+    virtual void Unk4F();
+    virtual void Unk50();
+    virtual void Unk51();
+    virtual void Unk52();
+    virtual void Unk53();
+    virtual void Unk54();
+    virtual void Unk55();
+    virtual void Unk56();
+    virtual void Unk57();
+    virtual void Unk58();
+    virtual void Unk59();
+    virtual void Unk5A();
+    virtual void Unk5B();
+    virtual void Unk5C();
+    virtual void Unk5D();
+    virtual void Unk5E();
+    virtual void Unk5F();
+    virtual void Unk60();
+    virtual void Unk61();
+    virtual void Unk62();
+    virtual void Unk63();
+    virtual void Unk64();
+    virtual void Unk65();
+    virtual void Unk66();
+    virtual void Unk67();
+    virtual void Unk68();
+    virtual void Unk69();
+    virtual void Unk6A();
+    virtual void Unk6B();
+    virtual void Unk6C();
+    virtual void Unk6D();
+    virtual void Unk6E();
+    virtual void Unk6F();
+    virtual void Unk70();
+    virtual void Unk71();
+    virtual void Unk72();
+    virtual void Unk73();
+    virtual void Unk74();
+    virtual void Unk75();
+    virtual void Unk76();
+    virtual void Unk77();
+    virtual void Unk78();
+    virtual void Unk79();
+    virtual void Unk7A();
+    virtual void Unk7B();
+    virtual void Unk7C();
+    virtual void Unk7D();
+    virtual void Unk7E();
+    virtual void Unk7F();
+    virtual void Unk80();
+    virtual void Unk81();
+    virtual void Unk82();
+    virtual void Unk83();
+    virtual void DetachHavok(int);
+};
+
 extern "C" void TESObjectCELL_DetachHavok_NiPointer(const TESObjectCELL* self, NiPointer_TESObjectREFR* arspRef)
 {
     if (self->flags40 & 1) {
@@ -15646,7 +15903,7 @@ extern "C" void TESObjectCELL_DetachHavok_NiPointer(const TESObjectCELL* self, N
     }
     void* vtable3 = arspRef->m_pObject;
     void** fn = *reinterpret_cast<void***>(vtable3);
-    reinterpret_cast<void(*)(void*, int)>(fn[0x420 / 8])(vtable3, 0);
+    reinterpret_cast<TESObjectREFR*>(vtable3)->DetachHavok(0);
 }
 }   // namespace ns_TESObjectCELL_DetachHavok_NiPointer
 
@@ -18946,7 +19203,7 @@ struct CollisionObject {
 
 struct NiAVObjectVtable {
     uint8_t pad[0x460];
-    NiObjectNET* (*getControllerTarget)(NiAVObject*);
+    NiObjectNET* (*Get3D)(NiAVObject*);
 };
 
 struct NiAVObject {
@@ -18979,7 +19236,7 @@ int32_t RunAnimVisitor::TESObjectCELL_lambda_acd994bc_operator_call(AttachedRefD
         useController = obj->collisionObject->HasFlagBit13();
     }
     if (useController) {
-        NiObjectNET* target = obj->vtable->getControllerTarget(obj);
+        NiObjectNET* target = obj->vtable->Get3D(obj);
         NiTimeController* controller = static_cast<NiTimeController*>(NiObjectNET_GetController(target, &BSAttachRefController_ms_RTTI));
         if (controller) {
             data->object = controller->targetObject;

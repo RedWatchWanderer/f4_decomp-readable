@@ -169,7 +169,7 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint32_t NiMeshPSysData_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kCloning)
+void NiMeshPSysData_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kCloning)
 {
     NiPSysData_CopyMembers();
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0xb0);
@@ -190,7 +190,6 @@ uint32_t NiMeshPSysData_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kCl
     }
     const uint8_t value931 = *reinterpret_cast<const uint8_t*>(self + 0xb8);
     *reinterpret_cast<uint8_t*>(pkDest + 0xb8) = static_cast<uint8_t>(static_cast<uint32_t>(value931));
-    return static_cast<uint32_t>(value931);
 }
 }   // namespace ns_NiMeshPSysData_CopyMembers
 
@@ -346,28 +345,28 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t NiMeshPSysData_LinkObject(NiMeshPSysData* self, uint64_t kStream)
+void NiMeshPSysData_LinkObject(NiMeshPSysData* self, uint64_t kStream)
 {
     NiPSysData_LinkObject();
     const uint64_t callResult241 = NiStream_GetObjectFromLinkID(kStream);
     NiNode* value291 = self->m_spParticleMeshes.m_pObject;
     if (reinterpret_cast<uint64_t>(value291) == callResult241) {
-        return callResult241;
+        return;
     } else {
         if (!(callResult241 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
         self->m_spParticleMeshes.m_pObject = reinterpret_cast<NiNode*>(callResult241);
         if (value291 == 0) {
-            return callResult241;
+            return;
         } else {
             const uint32_t atomicValue621 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
             if (atomicValue621 != 0) {
-                return callResult241;
+                return;
             } else {
                 const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value291);
-                const uint64_t callResult711 = reinterpret_cast<NiRefObject*>(value291)->DeleteThis();
-                return callResult711;
+                reinterpret_cast<NiRefObject*>(value291)->DeleteThis();
+                return;
             }
         }
     }

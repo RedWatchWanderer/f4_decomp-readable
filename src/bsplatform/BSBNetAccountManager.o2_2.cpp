@@ -1,4 +1,5 @@
 // Functions of bsplatform/BSBNetAccountManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define _VARIADIC_MAX 10
 #include "f4_common.h"
 #include <stdint.h>
@@ -14,6 +15,7 @@
 #include "BSTArray_inst.h"
 #include "enums/BSPlatform.h"
 #include "enums/bnet_AuthScheme.h"
+#include "BSFixedString.h"
 
 // @f4 0x1425b2790  bsplatform/BSBNetAccountManager.cpp:47
 // src: REASONED initializes selected object fields from the argument and defaults.
@@ -237,183 +239,10 @@ bool BSPlatform::BSBNetAccountManager::IsLoggedIn(bool abValidateCDP) const
 }
 }   // namespace ns_BSPlatform_BSBNetAccountManager_IsLoggedIn
 
-// @f4 0x1425b2ac0  bsplatform/BSBNetAccountManager.cpp:159
-#pragma push_macro("_VARIADIC_MAX")
-namespace ns_BSPlatform_BSBNetAccountManager_LoginAsync {
-#define _VARIADIC_MAX 10
-
-extern "C" {
-__declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
-extern void* bnet_BaseCallback_vftable[];
-extern void* BSPlatform_BSAsyncRequestBase_vftable[];
-extern void* bnet_CallbackBind_vftable_AccountResult[];
-extern void* BSPlatform_BSAsyncRequest_vftable[];
-extern void* bnet_Callback_vftable_AccountResult[];
-}
-extern void BSPlatform_BSBNetAccountManager_OnAuthenticate();
-extern void* operator_new(size_t size);
-extern bool BSPlatform_BSBNetAccountManager_IsValidUsernameCharacters(const void* acctMgr, const char* s);
-extern bool BSPlatform_BSBNetAccountManager_IsValidPasswordCharacters(const void* acctMgr, const char* s);
-extern void bnet_AccountAuthenticationStatus_System_ctor(void* elem);
-extern void bnet_AccountAuthenticationStatus_System_dtor(void* elem);
-extern void eh_vector_constructor_iterator(void* ptr, size_t sz, int count, void (*ctor)(void*), void (*dtor)(void*));
-extern void eh_vector_destructor_iterator(void* ptr, size_t sz, int count, void (*dtor)(void*));
-extern void bnet_AsyncOperationProxy_ctor(void* dstOp, void* srcOp);
-extern void BSFixedString_ctor(void* str);
-extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t reqId, void* req);
-extern void BSPlatform_BSBNetLogger_SubmitRequestForLogging(uint64_t reqId, const char* name);
-extern void bnet_impl_Observer_Release(void* op);
-
-class DynamicMemoryManagementPol;
-template <class T, int N, class Alloc> class BSStringT;
-class BSTArrayHeapAllocator;
-template <class T, class Alloc> class BSTArray;
-
-namespace BSPlatform {
-
-enum BNetResult { BNET_SUCCESS = 0 };
-class BSUserContent;
-class BSEntitlement;
-struct BSExternalServerStatusInfo;
-
-typedef std::function<void(BNetResult, uint64_t)> LocalFn;
-
-struct AsyncOp {
-    uint64_t raw[3];
-    uint64_t uiRequestId;
-    AsyncOp() {}
-    AsyncOp(const AsyncOp& o) { bnet_AsyncOperationProxy_ctor(this, (void*)&o); }
-    ~AsyncOp() { bnet_impl_Observer_Release(this); }
-};
-
-struct BaseCallback {
-    void* volatile vtbl;
-    uint64_t m08;
-    uint8_t m10;
-    uint8_t pad11[7];
-    void* m18;
-    void (*m20)(void*);
-    void* m28;
-    BaseCallback() : vtbl(bnet_Callback_vftable_AccountResult), m08((uint64_t)-1), m10(0), m18(0), m20(0), m28(0) {}
-    ~BaseCallback() {
-        if (m20) {
-            m20(m18);
-        }
-        m18 = 0;
-        vtbl = bnet_BaseCallback_vftable;
-    }
-};
-
-struct MidCallback : public BaseCallback {
-    uint8_t elems[5 * 0x258];
-    MidCallback() : BaseCallback() {
-        eh_vector_constructor_iterator(elems, 0x258, 5, bnet_AccountAuthenticationStatus_System_ctor, bnet_AccountAuthenticationStatus_System_dtor);
-    }
-    ~MidCallback() {
-        vtbl = bnet_Callback_vftable_AccountResult;
-        eh_vector_destructor_iterator(elems, 0x258, 5, bnet_AccountAuthenticationStatus_System_dtor);
-    }
-};
-
-struct CallbackBind : public MidCallback {
-    void* pObj;
-    void (*pHandler)();
-    CallbackBind(void* obj, void (*handler)()) : MidCallback() {
-        vtbl = bnet_CallbackBind_vftable_AccountResult;
-        pObj = obj;
-        pHandler = handler;
-    }
-};
-
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
-};
-
-struct BSAsyncRequestBase {
-    void* vtbl;
-    AsyncOp kOp;
-    int64_t iTimestamp;
-    BSFixedString kName;
-    uint32_t uiFlags;
-    uint32_t pad3c;
-    BSAsyncRequestBase(const AsyncOp& arOp)
-        : vtbl(BSPlatform_BSAsyncRequestBase_vftable), kOp(arOp), iTimestamp(0), kName(), uiFlags(0) {
-        iTimestamp = _Xtime_get_ticks() / 10000;
-    }
-    ~BSAsyncRequestBase() {}
-};
-
-struct BSAsyncRequest : public BSAsyncRequestBase {
-    LocalFn kCallback;
-    __forceinline void* operator new(size_t sz) { return operator_new(sz); }
-    void operator delete(void* p);
-    LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable; return std::move(arCb); }
-    BSAsyncRequest(const AsyncOp& arOp, LocalFn&& arCb)
-        : BSAsyncRequestBase(arOp), kCallback(SetVtbl(std::move(arCb))) {}
-};
-
-struct Platform { uint8_t pad00[0x0a]; uint8_t bInitialized; };
-
-} // namespace BSPlatform
-
-typedef BSPlatform::CallbackBind CallbackBind_t;
-typedef BSPlatform::LocalFn Fn_t;
-extern BSPlatform::AsyncOp bnet_Account_CredentialsAuthenticate(const char* user, const char* pass, const BSPlatform::BaseCallback& cb);
-
-namespace BSPlatform {
-
-struct BSBNetAccountManager {
-    Platform* pParent;
-    int32_t iEntitlementsProductId;
-    uint32_t pad0c;
-    void* upUser_m_ptr;
-    void (*upUser_m_deleter)(void*);
-    uint64_t LoginAsync(const char* apUser, const char* apPass, Fn_t aCallback);
-};
-
-// Submits LoginAsync request and registers its completion callback.
-// src: PC_PDB_2019 0x1425b2ac0
-uint64_t BSBNetAccountManager::LoginAsync(const char* apUsername, const char* apPassword, Fn_t aCallback) {
-    uint64_t uiReqId = (uint64_t)-1;
-    if (upUser_m_deleter) {
-        upUser_m_deleter(upUser_m_ptr);
-    }
-    upUser_m_ptr = 0;
-    if (pParent && pParent->bInitialized) {
-        if (BSPlatform_BSBNetAccountManager_IsValidUsernameCharacters(this, apUsername) && BSPlatform_BSBNetAccountManager_IsValidPasswordCharacters(this, apPassword)) {
-            AsyncOp asyncProxy = bnet_Account_CredentialsAuthenticate(apUsername, apPassword, CallbackBind_t(this, (void(*)())BSPlatform_BSBNetAccountManager_OnAuthenticate));
-            uiReqId = asyncProxy.uiRequestId;
-            if (uiReqId != (uint64_t)-1) {
-                BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-                BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uiReqId, pReq);
-                BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Account::CredentialsAuthenticate");
-            }
-        } else if (aCallback) {
-            aCallback(static_cast<BNetResult>(0x6a), uiReqId);
-        }
-    }
-    return uiReqId;
-}
-
-} // namespace BSPlatform
-}   // namespace ns_BSPlatform_BSBNetAccountManager_LoginAsync
-#pragma pop_macro("_VARIADIC_MAX")
-
 // @f4 0x1425b2e70  bsplatform/BSBNetAccountManager.cpp:220
 namespace ns_BSPlatform_BSBNetAccountManager_LoginSteamAsync {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void*);
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    const char* data;
-};
 
 namespace bnet
 {
@@ -952,11 +781,6 @@ struct CallbackBind : public BaseCallback {
     }
 };
 
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
-};
-
 struct BSAsyncRequestBase {
     void* vtbl;
     AsyncOp kOp;
@@ -1134,11 +958,6 @@ struct SteamCreds : public SteamCredsBase {
     __forceinline SteamCreds(const uint8_t* data, size_t sz) : SteamCredsBase(bnet_SteamExternalAuthInfo_SetPayload(data, sz)) { vtbl = bnet_SteamExternalAuthInfo_vftable; }
 };
 
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
-};
-
 struct BSAsyncRequestBase {
     void* vtbl;
     AsyncOp kOp;
@@ -1272,13 +1091,6 @@ int64_t BSPlatform_BSBNetAccountManager_LinkXboxOneAsync(void* context, std_func
 namespace ns_BSPlatform_BSBNetAccountManager_UnlinkSteamAsync {
 // src: PC_PDB_2019 0x1425b4570
 #define _VARIADIC_MAX 10
-
-class BSFixedString {
-public:
-  BSFixedString();
-  ~BSFixedString();
-  void* pData;
-};
 
 namespace bnet_std {
 struct void_t {};
@@ -1486,13 +1298,6 @@ namespace ns_BSPlatform_BSBNetAccountManager_UnlinkPS4Async {
 // src: PC_PDB_2019 0x1425b4880
 #define _VARIADIC_MAX 10
 
-class BSFixedString {
-public:
-  BSFixedString();
-  ~BSFixedString();
-  void* pData;
-};
-
 namespace bnet_std {
 struct void_t {};
 }
@@ -1698,13 +1503,6 @@ uint64_t BSBNetAccountManager::UnlinkPS4Async(const char* apPassword, UnlinkCall
 namespace ns_BSPlatform_BSBNetAccountManager_UnlinkXboxOneAsync {
 // src: PC_PDB_2019 0x1425b4b90
 #define _VARIADIC_MAX 10
-
-class BSFixedString {
-public:
-  BSFixedString();
-  ~BSFixedString();
-  void* pData;
-};
 
 namespace bnet_std {
 struct void_t {};
@@ -1987,11 +1785,6 @@ struct CallbackBind : public BaseCallback {
     }
 };
 
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
-};
-
 struct BSAsyncRequestBase {
     void* vtbl;
     AsyncOp kOp;
@@ -2140,11 +1933,6 @@ struct CallbackBind : public BaseCallback {
     }
 };
 
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
-};
-
 struct BSAsyncRequestBase {
     void* vtbl;
     AsyncOp kOp;
@@ -2278,11 +2066,6 @@ struct CallbackBind : public BaseCallback {
     CallbackBind(void* obj, void (*handler)()) : BaseCallback() {
         vtbl = bnet_CallbackBind_vftable_bool; pObj = obj; pHandler = handler;
     }
-};
-
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 struct BSAsyncRequestBase {
@@ -2794,11 +2577,6 @@ struct CallbackBind : public BaseCallback {
     }
 };
 
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
-};
-
 struct BSAsyncRequestBase {
     void* vtbl;
     AsyncOp kOp;
@@ -2944,11 +2722,6 @@ struct CallbackBind : public MidCallback {
         pObj = obj;
         pHandler = handler;
     }
-};
-
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 struct BSAsyncRequestBase {

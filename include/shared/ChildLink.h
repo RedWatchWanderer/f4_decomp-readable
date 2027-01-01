@@ -7,7 +7,7 @@ struct ChildLink {
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
     virtual void Slot3() = 0;
-    virtual void Slot4(void* target) = 0;
+    virtual void DestroyObject(void* target) = 0;
 
     uint64_t field_8;
     uint32_t offset;

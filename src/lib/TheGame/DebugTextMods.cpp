@@ -320,7 +320,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Deb
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DebugTextMods() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DebugTextMods() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -329,7 +329,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DebugT
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DebugTextMods);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DebugTextMods);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DebugTextMods
 
@@ -418,10 +418,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_DebugTextMods {
 extern float fHk2BSScaleSC_DebugTextMods;
 extern float fBS2HkScaleSC_DebugTextMods;
 
-float init_bhkConvert_fBS2HkScaleSC_DebugTextMods()
+void init_bhkConvert_fBS2HkScaleSC_DebugTextMods()
 {
     fBS2HkScaleSC_DebugTextMods = 1.0f / fHk2BSScaleSC_DebugTextMods;
-    return 1.0f / fHk2BSScaleSC_DebugTextMods;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DebugTextMods
 

@@ -1309,56 +1309,6 @@ void hkaSplineCompressedAnimation_PerTrackCompressionParams_dtor(PerTrackCompres
 
 // @f4 0x141eca4c0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkaSplineCompressedAnimation {
-// Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
-// to every operation that allocates or frees.
-
-
-namespace hkArrayUtil
-{
-// Destroys n elements, last first.
-template <class T>
-__forceinline void destruct(T* ptr, int numElements)
-{
-    for (int i = numElements - 1; i >= 0; --i)
-        ptr[i].~T();
-}
-}
-
-template <class T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3fffffff,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    __forceinline void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <class T>
-__forceinline void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    clear();
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        alloc._bufFree<T>(m_data, getCapacity());
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
-
 class hkaSplineCompressedAnimation
 {
 public:
@@ -1374,18 +1324,8 @@ public:
         int unk18;
     };
 };
-
-// src: PC_PDB_2019 0x141eca4c0
-template <>
-void hkArrayBase<hkaSplineCompressedAnimation::TrackCompressionParams>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    clear();
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        alloc._bufFree<hkaSplineCompressedAnimation::TrackCompressionParams>(m_data, getCapacity());
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkaSplineCompressedAnimation
+template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_hkaSplineCompressedAnimation::hkaSplineCompressedAnimation::TrackCompressionParams>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141eca520  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkaSplineCompressedAnimation_TrackCompressionParams_pushBack {
@@ -1399,82 +1339,20 @@ struct TrackCompressionParams
     uint32_t unk14;
     uint32_t unk18;
 };
-
-struct hkArrayBase_hkaSplineCompressedAnimation_TrackCompressionParams
-{
-    TrackCompressionParams* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(void* lock, hkArrayBase_hkaSplineCompressedAnimation_TrackCompressionParams* array, int itemSize);
-
-void hkArrayBase_hkaSplineCompressedAnimation_TrackCompressionParams_pushBack(hkArrayBase_hkaSplineCompressedAnimation_TrackCompressionParams* array, void* alloc, const TrackCompressionParams* t)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(alloc, array, 0x1c);
-
-    TrackCompressionParams* slot = &array->m_data[array->m_size];
-    if (slot != 0)
-        *slot = *t;
-
-    ++array->m_size;
-}
 }   // namespace ns_hkArrayBase_hkaSplineCompressedAnimation_TrackCompressionParams_pushBack
+template void hkArrayBase<ns_hkArrayBase_hkaSplineCompressedAnimation_TrackCompressionParams_pushBack::TrackCompressionParams>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkaSplineCompressedAnimation_TrackCompressionParams_pushBack::TrackCompressionParams&);
 
 // @f4 0x141eca610  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkaSplineCompressedAnimation {
-// src: PC_PDB_2019 0x141eca610
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-struct Elem
+struct TrackCompressionParams
 {
 	char m_pad[28];
 };
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void clearAndDeallocate();
-};
-
-// src: PC_PDB_2019 0x141eca610
-template <typename T, typename A>
-void hkArray<T, A>::clearAndDeallocate()
-{
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template void hkArray<Elem, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_clearAndDeallocate_hkaSplineCompressedAnimation
+template void hkArray<ns_hkArray_clearAndDeallocate_hkaSplineCompressedAnimation::TrackCompressionParams, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141eca680  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hkaSplineCompressedAnimation {
-struct EntryArray;
-class LocalObject;
-
 struct TrackCompressionParams
 {
     uint32_t m_rotationTolerance;
@@ -1485,26 +1363,5 @@ struct TrackCompressionParams
     uint32_t unk14;
     uint32_t unk18;
 };
-
-struct hkArray_hkaSplineCompressedAnimation_TrackCompressionParams
-{
-    TrackCompressionParams* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-extern LocalObject hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserveMore(void*,EntryArray*,int);
-
-void hkArray_pushBack_hkaSplineCompressedAnimation(hkArray_hkaSplineCompressedAnimation_TrackCompressionParams* array, const TrackCompressionParams* e)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (EntryArray*)array, 0x1c);
-
-    TrackCompressionParams* slot = array->m_data + array->m_size;
-    if (slot != 0)
-        *slot = *e;
-
-    array->m_size++;
-}
 }   // namespace ns_hkArray_pushBack_hkaSplineCompressedAnimation
+template void hkArray<ns_hkArray_pushBack_hkaSplineCompressedAnimation::TrackCompressionParams, hkContainerHeapAllocator>::pushBack(const ns_hkArray_pushBack_hkaSplineCompressedAnimation::TrackCompressionParams&);

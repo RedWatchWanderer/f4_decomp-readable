@@ -1,9 +1,11 @@
 // Functions of bsmain/BSBoneLODExtraData in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <stdlib.h>
 #include "BSTArray.h"
 #include "NiObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x141cf8d50  bsmain/BSBoneLODExtraData.cpp:85
 namespace ns_BSBoneLODExtraData_LoadBinary {
@@ -174,14 +176,6 @@ struct Unknown_Functor {
 // BSTArrayBase::InsertUninitialized.  src: f4decomp_symbols.json
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, Unknown_Functor& functor, void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
-// A pooled string.  src: modding community (BSFixedString)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& aString);
-    ~BSFixedString();
-
-    void* pData;
-};
 
 // A bone and the distance from which it is used.  src: PC_PDB_2019 (BSBoneLODTuple layout)
 class BSBoneLODTuple {

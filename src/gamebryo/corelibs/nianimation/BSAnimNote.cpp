@@ -12,26 +12,6 @@
 
 // @f4 0x141c47c80  gamebryo/corelibs/nianimation/BSAnimNote.cpp:66
 namespace ns_BSAnimNote_LoadBinary {
-// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
-class NiBinaryStream {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
-    virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
-
-    uint64_t m_uiAbsoluteCurrentPos;  // 08
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct NiStream {
     uint8_t unk000[0x398];
@@ -51,7 +31,7 @@ template <class T>
 inline void PairSaveBinary(NiStream& stream, const T& value)
 {
     NiBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    output->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSAnimNote@@); the two fields this function streams
@@ -94,26 +74,6 @@ bool BSAnimNote_RegisterStreamables()
 
 // @f4 0x141c47d20  gamebryo/corelibs/nianimation/BSAnimNote.cpp:104
 namespace ns_BSAnimNote_SaveBinary {
-// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
-class NiBinaryStream {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
-    virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
-
-    uint64_t m_uiAbsoluteCurrentPos;  // 08
-    size_t Write(const void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct NiStream {
     uint8_t unk000[0x398];
@@ -126,7 +86,7 @@ template <class T>
 inline void PairLoadBinary(NiStream& stream, T& value)
 {
     NiBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
+    input->Read(&value, sizeof(T));
 }
 
 template <class T>
@@ -236,25 +196,6 @@ bool BSAnimNote::ParseTextKey(uint32_t* apTextKey)
 // @f4 0x141c47e60  gamebryo/corelibs/nianimation/BSAnimNote.cpp:219
 namespace ns_BSAnimNotes_LoadBinary {
 class Stream;
-
-class NiBinaryStream
-{
-public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 class NiStream
 {
@@ -410,26 +351,6 @@ bool RegisterStreamables(BSAnimNotes* notes, NiStream& arStream)
 
 // @f4 0x141c48030  gamebryo/corelibs/nianimation/BSAnimNote.cpp:276
 namespace ns_BSAnimNotes_SaveBinary {
-// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
-class NiBinaryStream {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
-    virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
-
-    uint64_t m_uiAbsoluteCurrentPos;  // 08
-    size_t Write(const void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct PairStream {
     uint8_t unk000[0x398];
@@ -442,7 +363,7 @@ template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
     NiBinaryStream* input = stream.input;
-    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
+    input->Read(&value, sizeof(T));
 }
 
 template <class T>
@@ -756,24 +677,6 @@ void NiBinaryStreamSave_BSAnimNote_AnimNoteType(NiBinaryStream& os, uint32_t* pV
 
 // @f4 0x141c48320  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_BSAnimNote_AnimNoteType {
-struct NiBinaryStream
-{
-	virtual void F0();
-	virtual void F1();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
-	virtual __int64 DoWrite(const void* apBuffer, unsigned int auiSize);
-	__int64 m_uiAbsoluteCurrentPos;
-    __int64 Read(void* apBuffer, unsigned int auiBytes)
-    {
-        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 void NiStreamLoadBinary_BSAnimNote_AnimNoteType(char* kStream, void* value)
 {
 	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
@@ -792,7 +695,7 @@ struct NiStream
 void NiStreamSaveBinary_BSAnimNote_AnimNoteType(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 4);
+    uint64_t value = vo->DoWrite(context, 4);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveBinary_BSAnimNote_AnimNoteType

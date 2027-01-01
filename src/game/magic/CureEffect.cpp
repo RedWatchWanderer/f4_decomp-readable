@@ -350,7 +350,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Cur
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CureEffect() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CureEffect() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -359,7 +359,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CureEf
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CureEffect);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CureEffect);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CureEffect
 
@@ -498,10 +498,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_CureEffect {
 extern float fHk2BSScaleSC_CureEffect;
 extern float fBS2HkScaleSC_CureEffect;
 
-float init_bhkConvert_fBS2HkScaleSC_CureEffect()
+void init_bhkConvert_fBS2HkScaleSC_CureEffect()
 {
     fBS2HkScaleSC_CureEffect = 1.0f / fHk2BSScaleSC_CureEffect;
-    return 1.0f / fHk2BSScaleSC_CureEffect;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CureEffect
 

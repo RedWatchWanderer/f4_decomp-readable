@@ -782,7 +782,7 @@ bool HUDCompassMarker_CanStickToSides(const KindAtdc* object)
 // A fixed-capacity buffer: data at 0x20, capacity at 0x2a.
 struct Buffer
 {
-    int BSStringT_char_32_FixedLengthMemoryManagementPol_CopyFrom(size_t auiDestOffset, const char* apSrcStart, size_t auiElemCount);
+    void BSStringT_char_32_FixedLengthMemoryManagementPol_CopyFrom(size_t auiDestOffset, const char* apSrcStart, size_t auiElemCount);
 
     uint8_t  unk00[0x20];
     char*    pString;     // 0x20
@@ -791,16 +791,17 @@ struct Buffer
 };
 
 // Copies into the buffer at offset, clamped to the space left; memmove when the ranges overlap.
-int Buffer::BSStringT_char_32_FixedLengthMemoryManagementPol_CopyFrom(size_t auiDestOffset, const char* apSrcStart, size_t auiElemCount)
+void Buffer::BSStringT_char_32_FixedLengthMemoryManagementPol_CopyFrom(size_t auiDestOffset, const char* apSrcStart, size_t auiElemCount)
 {
     size_t available = sMaxLen - auiDestOffset;
     size_t uidestElem = available < auiElemCount ? available : auiElemCount;
     char* pdestStart = pString + auiDestOffset;
     if (apSrcStart + auiElemCount > pdestStart && pString + uidestElem > apSrcStart)
     {
-        return memmove_s(pdestStart, uidestElem, apSrcStart, auiElemCount);
+        memmove_s(pdestStart, uidestElem, apSrcStart, auiElemCount);
+        return;
     }
-    return memcpy_s(pdestStart, uidestElem, apSrcStart, auiElemCount);
+    memcpy_s(pdestStart, uidestElem, apSrcStart, auiElemCount);
 }
 
 // @f4 0x140a22560  bscore/bsstring.h:939
@@ -1122,7 +1123,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCompassMarker() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCompassMarker() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1131,7 +1132,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCom
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCompassMarker);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCompassMarker);
 }
 
 // @f4 0x142a78b60  bsmain/bspointerhandlemanager.h:614
@@ -1235,10 +1236,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDCompassMarker {
 extern float fHk2BSScaleSC_HUDCompassMarker;
 extern float fBS2HkScaleSC_HUDCompassMarker;
 
-float init_bhkConvert_fBS2HkScaleSC_HUDCompassMarker()
+void init_bhkConvert_fBS2HkScaleSC_HUDCompassMarker()
 {
     fBS2HkScaleSC_HUDCompassMarker = 1.0f / fHk2BSScaleSC_HUDCompassMarker;
-    return 1.0f / fHk2BSScaleSC_HUDCompassMarker;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDCompassMarker
 

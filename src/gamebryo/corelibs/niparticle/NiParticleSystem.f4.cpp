@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/niparticle/NiParticleSystem in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "NiBound.h"
@@ -87,7 +88,6 @@ public:
     void MakeIdentity() throw();
 };
 
-struct NiPoint3 { float x, y, z; NiPoint3 &operator=(const NiPoint3 &o) throw() { x = o.x; y = o.y; z = o.z; return *this; } };
 extern const NiPoint3 NiPoint3_ZERO;
 
 struct NiBound {

@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nianimation/NiMultiTargetTransformController in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "NiTransform.h"
@@ -37,6 +38,7 @@
 #include "types/NiInterpolator.h"
 #include "NiObjectNET.h"
 #include "types/NiTimeController.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c1c1c0  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:280
 namespace ns_NiMultiTargetTransformController_CopyMembers {
@@ -205,26 +207,6 @@ void NiMultiTargetTransformController_RegisterStreamables(void)
 
 // @f4 0x141c1c350  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:355
 namespace ns_NiMultiTargetTransformController_SaveBinary {
-// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
-class NiBinaryStream {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
-    virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
-
-    uint64_t m_uiAbsoluteCurrentPos;  // 08
-    size_t Write(const void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct PairStream {
     uint8_t unk000[0x398];
@@ -237,7 +219,7 @@ template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
     NiBinaryStream* input = stream.input;
-    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
+    input->Read(&value, sizeof(T));
 }
 
 template <class T>
@@ -456,14 +438,6 @@ namespace ns_NiMultiTargetTransformController_GetInterpolatorID {
 
 
 
-// src: CommonLibF4 BSFixedString.h (RTTI names it as a template argument)
-class BSFixedString
-{
-public:
-    const char* BSFixedString_QString() const;   // the string's text
-
-    void* pData;
-};
 
 // src: RTTI (NiAVObject; base NiObjectNET); the name field after CommonLibF4 NiObjectNET.h
 class NiAVObject : public NiObject
@@ -485,7 +459,7 @@ public:
 
 const char* NiMultiTargetTransformController::NiMultiTargetTransformController_GetInterpolatorID(uint16_t usIndex)
 {
-    return m_ppkTargets[usIndex]->m_kName.BSFixedString_QString();
+    return m_ppkTargets[usIndex]->m_kName.QString();
 }
 }   // namespace ns_NiMultiTargetTransformController_GetInterpolatorID
 

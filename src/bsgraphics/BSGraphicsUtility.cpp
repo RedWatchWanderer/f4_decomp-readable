@@ -79,6 +79,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 // @f4 0x141d23a20  bsgraphics/BSGraphicsUtility.cpp:102
 namespace ns_BSGraphics_Utility_CalculateBoneMatrices {
@@ -845,12 +846,11 @@ void BSGraphics_Utility_ConvertHALFToNiPoint3Stream(int64_t apSrc,int64_t apDest
 // @f4 0x141d279c0  bsgraphics/BSGraphicsUtility.cpp:1015
 uint64_t DirectX_PackedVector_XMConvertFloatToHalfStream(uint64_t, uint32_t, uint64_t, uint32_t, uint64_t);
 
-uint64_t BSGraphics_Utility_ConvertNiPoint3ToHALFStream(uint64_t apSrc, uint64_t apDest, uint64_t auiCount)
+void BSGraphics_Utility_ConvertNiPoint3ToHALFStream(uint64_t apSrc, uint64_t apDest, uint64_t auiCount)
 {
     DirectX_PackedVector_XMConvertFloatToHalfStream(apDest, static_cast<uint32_t>(static_cast<uint64_t>(12) - 0x4), apSrc, 12, static_cast<uint64_t>(static_cast<uint32_t>(auiCount)));
     DirectX_PackedVector_XMConvertFloatToHalfStream(apDest + 0x2, 8, apSrc + 0x4, static_cast<uint32_t>(static_cast<uint64_t>(8) + 0x4), static_cast<uint64_t>(static_cast<uint32_t>(auiCount)));
-    const uint64_t callResult3 = DirectX_PackedVector_XMConvertFloatToHalfStream(apDest + 0x4, 8, apSrc + 0x8, static_cast<uint32_t>(static_cast<uint64_t>(8) + 0x4), static_cast<uint64_t>(static_cast<uint32_t>(auiCount)));
-    return callResult3;
+    DirectX_PackedVector_XMConvertFloatToHalfStream(apDest + 0x4, 8, apSrc + 0x8, static_cast<uint32_t>(static_cast<uint64_t>(8) + 0x4), static_cast<uint64_t>(static_cast<uint32_t>(auiCount)));
 }
 
 // @f4 0x141d27a40  bsgraphics/BSGraphicsUtility.cpp:307
@@ -994,7 +994,6 @@ void BSGraphics_Utility_CopyNiColorToFloat(Value* afConstant, const Value* aNewV
 
 // @f4 0x141d28150  bsgraphics/BSGraphicsUtility.cpp:1399
 namespace ns_BSGraphics_Utility_ConvertBSTriShapeToBSDynamicTriShape {
-template <class T> class NiPointer;
 class BSDynamicTriShape;
 class BSGeometry;
 class BSTriShape;
@@ -1063,21 +1062,6 @@ class NiCollisionObject : public NiObject {
 public:
   NiAVObject *m_pkSceneObject;
   virtual void SetSceneGraphObject(NiAVObject *);
-};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer &operator=(T *object) {
-    T *old = m_pObject;
-    if (old != object) {
-      if (object)
-        object->IncRefCount();
-      m_pObject = object;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
 };
 class NiObjectNET : public NiObject {
 public:
@@ -1172,9 +1156,9 @@ public:
   }
   __forceinline void SetCollisionObject(NiCollisionObject *object) {
     m_spCollisionObject = object;
-    if (m_spCollisionObject.m_pObject &&
-        m_spCollisionObject.m_pObject->m_pkSceneObject != this)
-      m_spCollisionObject.m_pObject->SetSceneGraphObject(this);
+    if (m_spCollisionObject &&
+        m_spCollisionObject->m_pkSceneObject != this)
+      m_spCollisionObject->SetSceneGraphObject(this);
   }
 };
 class __declspec(align(16)) BSTriShape : public BSGeometry {
@@ -1235,11 +1219,11 @@ BSDynamicTriShape *
 ConvertBSTriShapeToBSDynamicTriShape(BSTriShape *apTriShape,
                                      NiDefaultAVObjectPalette *apObjectPal) {
   BSDynamicTriShape *pgeom = 0;
-  if (apTriShape->spShaderProperty.m_pObject) {
+  if (apTriShape->spShaderProperty) {
     NiBinaryExtraData *vertices = static_cast<NiBinaryExtraData *>(
         apTriShape->GetExtraData(BSDynPosData_TagS));
     if (vertices) {
-      BSShaderProperty *pprop = apTriShape->spShaderProperty.m_pObject;
+      BSShaderProperty *pprop = apTriShape->spShaderProperty;
       bool preserveAttribute8 = pprop && pprop->GetFlag(17) > 0;
       unsigned uidynamicSize = apTriShape->GetVertexCount() * 12;
       pgeom = new BSDynamicTriShape(apTriShape->GetVertexDesc(),
@@ -1257,11 +1241,11 @@ ConvertBSTriShapeToBSDynamicTriShape(BSTriShape *apTriShape,
       BSGeometry_SetRendererData(pgeom, BSGraphics_gRenderer.ConvertTriShapeToDynamicTriShape(
                                renderer, apTriShape->GetVertexCount()));
       pgeom->AttachProperty(apTriShape->spAlphaProperty);
-      pgeom->SetShaderProperty(apTriShape->spShaderProperty.m_pObject);
+      pgeom->SetShaderProperty(apTriShape->spShaderProperty);
       pgeom->SetSegmentData(apTriShape->GetSegmentData());
       pgeom->CopyTransforms(apTriShape);
       NiObjectNET_SetName(pgeom, static_cast<BSFixedString &&>(apTriShape->m_kName));
-      pgeom->SetCollisionObject(apTriShape->m_spCollisionObject.m_pObject);
+      pgeom->SetCollisionObject(apTriShape->m_spCollisionObject);
       pgeom->m_uFlags = apTriShape->m_uFlags;
       pgeom->SetSkinInstance(apTriShape->spSkinInstance);
       CopyExtraData copy = {pgeom};
@@ -2123,15 +2107,6 @@ namespace BSStringPool
 }
 
 
-// src: PDB 1.10.155 (member)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the allocator base's members, its constructor, destructor, Deallocate and buffer accessors)
 class BSTAlignedHeapArrayAllocatorBase
@@ -2162,7 +2137,7 @@ struct BSTAlignedHeapArrayAllocator
 template <>
 struct BSTAlignedHeapArrayAllocator<16>
 {
-    class Allocator;
+    class Allocator : public BSTAlignedHeapArrayAllocatorBase {};
 };
 
 // src: PDB 1.10.155 (bases; the constructor that reserves and constructs, the item access, the appending and the
@@ -2183,7 +2158,7 @@ public:
     }
 
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
 
     unsigned int Add(T aItem)
     {
@@ -2523,29 +2498,6 @@ namespace BSSkin
 
 }
 
-// src: PDB 1.10.155 (the aligned instance: bases, the constructor that reserves and constructs, the item access,
-// the destructor and InitialSetup; the reserve parameter names are ours)
-template <>
-class BSTArray<BSSkin::BoundTransform, BSTAlignedHeapArrayAllocator<16>::Allocator> : public BSTAlignedHeapArrayAllocatorBase, public BSTArrayBase
-{
-public:
-    BSTArray(unsigned int aiReserveSize, unsigned int aiInitialSize) { InitialSetup(aiReserveSize, aiInitialSize); }
-    ~BSTArray()
-    {
-        if (QBuffer())
-        {
-            Deallocate();
-            size = 0;
-        }
-    }
-
-    BSSkin::BoundTransform& operator[](unsigned int auiIndex) { return static_cast<BSSkin::BoundTransform*>(QBuffer())[auiIndex]; }
-    const BSSkin::BoundTransform& operator[](unsigned int auiIndex) const { return static_cast<const BSSkin::BoundTransform*>(QBuffer())[auiIndex]; }
-
-private:
-    bool InitialSetup(unsigned int aiReserveSize, unsigned int aiInitialSize);
-};
-
 namespace BSSkin
 {
     // src: PDB 1.10.155 (base, the constructors, the item access, Set with its parameter names, the member at its offset, the size, 0x28)
@@ -2677,7 +2629,7 @@ class NiAVObject {
 public:
   struct Dispatch {
     void *objectMethods[4];
-    NiAVObject *(*AsNode)(const NiAVObject *);
+    NiAVObject *(*IsNode)(const NiAVObject *);
     void *nodeMethod;
     NiAVObject *(*AsFadeNode)(NiAVObject *);
     void *sceneMethods[39];
@@ -2918,7 +2870,7 @@ bool CreateCustomizationRemapData(BSTriShape *apDestTriShape,
     if (index == 0xff) {
       if (!root) {
         NiAVObject *last =
-            dst->BoneA.data[0]->vtable->AsNode(dst->BoneA.data[0]);
+            dst->BoneA.data[0]->vtable->IsNode(dst->BoneA.data[0]);
         for (root = dst->BoneA.data[0]->parent;
              root && !root->vtable->AsFadeNode(root); root = root->parent)
           last = root;
@@ -4393,7 +4345,7 @@ struct Instance {
 };
 struct GeometryMethods {
     void *objectQueries[11];
-    BSDynamicTriShape *(*AsDynamicTriShape)(BSGeometry *);
+    BSDynamicTriShape *(*IsDynamicTriShape)(BSGeometry *);
 };
 class BSGeometry {
 public:
@@ -4449,7 +4401,7 @@ void PrepareSkinningData(BSTriShape *apTriShape, SoftwareSkinningData *apSkinnin
     apSkinningData->ptridata = apTriShape->type != 4
         ? BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(&BSGraphics_gRenderer, apTriShape->rendererData, true)
         : BSGraphics_Renderer_GetDynamicTriShapeStaticDataAccess(&BSGraphics_gRenderer, apTriShape->rendererData, true);
-    apSkinningData->pdtrishape = apTriShape->methods->AsDynamicTriShape(apTriShape);
+    apSkinningData->pdtrishape = apTriShape->methods->IsDynamicTriShape(apTriShape);
     apSkinningData->uivertcount = apTriShape->VertexCount;
     apSkinningData->pvertices = apSkinningData->ptridata->pData;
     apSkinningData->uiposstream = ((uivertdesc >> 44) & 1) == 0;
@@ -5450,11 +5402,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -5472,9 +5424,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_9468df09(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
+        if (Leaf* leaf = apAVObject->IsGeometry()) {
             result = BSGraphicsUtility_lambda_9468df09_operator_call(visitor, leaf);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -5956,40 +5908,7 @@ LocalBSStringT& LocalBSStringT::Append(const char* apStr) {
 }
 
 // @f4 0x141d2f720  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_Add_BSGraphicsUtility {
-// src: PDB 1.10.155
-
-class BSTriShape;
-
-extern "C" void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-extern "C" void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-struct LocalFunctor {
-    void* vftable;
-    BSScrapArrayAllocator* allocator;
-    __forceinline LocalFunctor(BSScrapArrayAllocator* a) : vftable(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable), allocator(a) {}
-    __forceinline ~LocalFunctor() { vftable = BSTArrayBase_IAllocatorFunctor_vftable; }
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t Add(const T& item);
-};
-
-template <>
-uint32_t BSTArray<BSTriShape*, BSScrapArrayAllocator>::Add(BSTriShape* const& aValue) {
-    uint32_t iindex;
-    {
-        LocalFunctor func(this);
-        iindex = AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), capacity, sizeof(BSTriShape*));
-    }
-    if (iindex != 0xffffffffu) {
-        ::new (static_cast<BSTriShape**>(data) + iindex) BSTriShape*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_Add_BSGraphicsUtility
+template unsigned int BSTArray<BSTriShape*, BSScrapArrayAllocator>::Add(BSTriShape* const&);
 
 // @f4 0x141d2f790  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Add {
@@ -6024,7 +5943,7 @@ uint32_t BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Add(BSTObjectAren
 namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Begin {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -6040,13 +5959,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Begin
@@ -6257,7 +6176,7 @@ void BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQu
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -7015,7 +6934,7 @@ namespace DirectX
 namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_begin {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -7031,13 +6950,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_begin

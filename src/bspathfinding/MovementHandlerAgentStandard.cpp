@@ -428,7 +428,7 @@ public:
     virtual void v03();
     virtual void WriteUInt32(uint32_t value);
     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void WriteBool(bool value);
+    virtual void DoWrite(bool value);
 };
 
 // src: RTTI (.?AVMovementHandlerAgentStandard@@); fields from this function
@@ -468,7 +468,7 @@ void MovementHandlerAgentStandard_SaveGame(MovementHandlerAgentStandard* agent, 
     arStream->WriteFloat(agent->State_LastFrameMomentumVectorRotationVelocity_x);
     arStream->WriteFloat(agent->State_LastFrameMomentumVectorRotationVelocity_y);
     arStream->WriteFloat(agent->State_LastFrameMomentumVectorRotationVelocity_z);
-    arStream->WriteBool(agent->State_bLastFrameNonAnimatedNoSpeedRotateTowardsDesired);
+    arStream->DoWrite(agent->State_bLastFrameNonAnimatedNoSpeedRotateTowardsDesired);
 }
 }   // namespace ns_MovementHandlerAgentStandard_SaveGame
 
@@ -486,7 +486,7 @@ public:
     virtual bool ReadChar(char&);
     virtual bool ReadByte(unsigned char&);
     virtual bool ReadString(char*&);
-    virtual bool ReadBool(bool&);
+    virtual bool DoRead(bool&);
     virtual void Slot11();
     virtual void Slot12();
     virtual void DoReadPathingRequest();
@@ -563,7 +563,7 @@ void MovementHandlerAgentStandard::LoadGame(BSPathingStreamRead& arStream)
 
     ReadPoint(arStream, lastRequestedVelocity);
     if (arStream.GetDynamicDataVersionNumber() >= 9)
-        arStream.ReadBool(useRequestedMovement);
+        arStream.DoRead(useRequestedMovement);
     else
         useRequestedMovement = false;
 
@@ -1458,14 +1458,14 @@ struct AllocationContextScope
     void Leave() { etMemContextS = previous; }
 };
 
-int init_bAttemptMovementTransitionAnimationsS()
+void init_bAttemptMovementTransitionAnimationsS()
 {
     AllocationContextScope context;
     context.Enter(0x63);
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&bAttemptMovementTransitionAnimationsS);
     context.Leave();
-    return atexit_atonexit(atexit_bAttemptMovementTransitionAnimationsS);
+    atexit_atonexit(atexit_bAttemptMovementTransitionAnimationsS);
 }
 }   // namespace ns_init_bAttemptMovementTransitionAnimationsS
 
@@ -1515,7 +1515,7 @@ __int64 atexit_atonexit(__int64);          // register an atexit callback
 void atexit_bTweenToFullRotationSpeedS();                    // atexit destructor for the setting
 
 
-__int64 init_bTweenToFullRotationSpeedS()
+void init_bTweenToFullRotationSpeedS()
 {
     int savedGuard = etMemContextS;
     etMemContextS = 99;
@@ -1527,7 +1527,7 @@ __int64 init_bTweenToFullRotationSpeedS()
 
     etMemContextS = savedGuard;
 
-    return atexit_atonexit((__int64)atexit_bTweenToFullRotationSpeedS);
+    atexit_atonexit((__int64)atexit_bTweenToFullRotationSpeedS);
 }
 }   // namespace ns_init_bTweenToFullRotationSpeedS
 

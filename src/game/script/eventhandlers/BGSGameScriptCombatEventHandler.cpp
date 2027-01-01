@@ -1451,7 +1451,7 @@ struct TESForm;
 struct Matcher;
 struct Matcher_Vtbl {
     void* unk00;
-    bool (*Matches)(Matcher* self, TESForm* form, void* context);
+    bool (*HasKeyword)(Matcher* self, TESForm* form, void* context);
 };
 struct Matcher {
     Matcher_Vtbl* vtbl;
@@ -1481,7 +1481,7 @@ struct Process {
 
 struct Form_Vtbl {
     void* unk000[0x190 / 8];
-    void* (*GetData190)(TESForm* self);
+    void* (*IsReference)(TESForm* self);
     void* unk198[(0x850 - 0x198) / 8];
     bool (*Contains850)(TESForm* self, TESForm* form);
 };
@@ -1508,15 +1508,15 @@ bool GameScript_SimpleFormPassesFilter(TESForm* aFormToCheck, TESForm* apFormToC
             int type = apFormToCheckAgainst->cFormType;
             switch (type) {
             case 4: {
-                MatcherOwner* prefr = (MatcherOwner*)aFormToCheck->vtbl->GetData190(aFormToCheck);
+                MatcherOwner* prefr = (MatcherOwner*)aFormToCheck->vtbl->IsReference(aFormToCheck);
                 if (prefr) {
-                    bretVal = prefr->matcher.vtbl->Matches(&prefr->matcher, apFormToCheckAgainst, 0);
+                    bretVal = prefr->matcher.vtbl->HasKeyword(&prefr->matcher, apFormToCheckAgainst, 0);
                     if (bretVal)
                         break;
                 }
                 BGSKeywordForm* pkeywordForm = BGSKeywordForm_GetFormAsKeywordFormConst(aFormToCheck);
                 if (pkeywordForm)
-                    bretVal = pkeywordForm->matcher.vtbl->Matches(&pkeywordForm->matcher, apFormToCheckAgainst, 0);
+                    bretVal = pkeywordForm->matcher.vtbl->HasKeyword(&pkeywordForm->matcher, apFormToCheckAgainst, 0);
                 break;
             }
             case 0xe: {
@@ -1526,7 +1526,7 @@ bool GameScript_SimpleFormPassesFilter(TESForm* aFormToCheck, TESForm* apFormToC
                 break;
             }
             default: {
-                Process* prefr = (Process*)aFormToCheck->vtbl->GetData190(aFormToCheck);
+                Process* prefr = (Process*)aFormToCheck->vtbl->IsReference(aFormToCheck);
                 if (prefr) {
                     TESActorBase* pleveledBase = ExtraDataList_GetLevCreaOriginalBase(prefr->lookup);
                     if ((pleveledBase && pleveledBase->iFormID == uiformIDToCheckAgainst) || (prefr->current && prefr->current->iFormID == uiformIDToCheckAgainst))
@@ -4662,7 +4662,7 @@ struct RadiationDamageRegistrationList
     uint64_t unk00;                  // 0x00
     uint64_t unk08;                  // 0x08
     Table table;           // 0x10
-    bool RemoveRegistration(const uint64_t* key);
+    void RemoveRegistration(const uint64_t* key);
 };
 
 // Hashes a 64-bit key.
@@ -4672,13 +4672,13 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(Table
                    uint8_t* removed);
 
 // Removes key from the owner's table.
-bool RadiationDamageRegistrationList::RemoveRegistration(const uint64_t* apObjToUnregister)
+void RadiationDamageRegistrationList::RemoveRegistration(const uint64_t* apObjToUnregister)
 {
     Table* table = &this->table;
     uint8_t removed;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *apObjToUnregister, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(table, table->entries, hash, apObjToUnregister, &removed);
+    BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(table, table->entries, hash, apObjToUnregister, &removed);
 }
 }   // namespace ns_GameScript_Internal_RadiationDamageRegistrationList_RemoveRegistration
 
@@ -9547,7 +9547,7 @@ struct BSTSetBase {
 };
 
 extern int BGSGameScriptCombatEventHandler_lambda_3667a701_operator_call(void* context, Slot* slot);
-int BSTSetBase_ForEach_lambda_3667a701(BSTSetBase* table, void* arFunctor) {
+void BSTSetBase_ForEach_lambda_3667a701(BSTSetBase* table, void* arFunctor) {
     Slot* begin = table->pTable;
     Slot* current = nullptr;
     Slot* end = nullptr;
@@ -9568,7 +9568,6 @@ int BSTSetBase_ForEach_lambda_3667a701(BSTSetBase* table, void* arFunctor) {
             ++current;
         } while (current < end && current->key == 0);
     }
-    return result;
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_3667a701
 
@@ -19468,10 +19467,6 @@ bool BSTScatterTableBase_GetAtImpl_RadiationDamageRegistrationList(BSTScatterTab
 
 // @f4 0x141302950  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_GetErrorMsg {
-// Engine string handle, stored as one pointer-sized field.
-struct BSFixedString {
-    const char* pData;
-};
 
 struct CachedErrorMessageStandIn {
     void* field_00;
@@ -19496,7 +19491,7 @@ void* BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormattedMessag
 void* BSFixedString_operator_assign(void* name, BSFixedString* message);
 
 // Virtual slot 1: formats the message once and binds it when the name is still the default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_GetErrorMsg(CachedErrorMessageStandIn* self, void* arMessage) {
+void BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_GetErrorMsg(CachedErrorMessageStandIn* self, void* arMessage) {
     const char* text = "";
     uint32_t guard = BSFixedString_QEmptyString_local_static_guard;
     if ((guard & 1) == 0) {
@@ -19515,16 +19510,12 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_GetErrorMsg(Cache
         }
         BSFixedString_operator_shl(&self->sCachedValue, text);
     }
-    return BSFixedString_operator_assign(arMessage, &self->sCachedValue);
+    BSFixedString_operator_assign(arMessage, &self->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_GetErrorMsg
 
 // @f4 0x141302a20  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_GetErrorMsg {
-// Engine string handle, stored as one pointer-sized field.
-struct BSFixedString {
-    const char* pData;
-};
 
 struct CachedErrorMessageStandIn {
     void* field_00;
@@ -19549,7 +19540,7 @@ void* BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormattedMessag
 void* BSFixedString_operator_assign(void* name, BSFixedString* message);
 
 // Virtual slot 1: formats the message once and binds it when the name is still the default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_GetErrorMsg(CachedErrorMessageStandIn* self, void* arMessage) {
+void BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_GetErrorMsg(CachedErrorMessageStandIn* self, void* arMessage) {
     const char* text = "";
     uint32_t guard = BSFixedString_QEmptyString_local_static_guard;
     if ((guard & 1) == 0) {
@@ -19568,7 +19559,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_GetErrorMsg(Cache
         }
         BSFixedString_operator_shl(&self->sCachedValue, text);
     }
-    return BSFixedString_operator_assign(arMessage, &self->sCachedValue);
+    BSFixedString_operator_assign(arMessage, &self->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_GetErrorMsg
 
@@ -19584,7 +19575,7 @@ void BGSGameScriptCombatEventHandler_lambda_466dd68b_operator_call(void* owner, 
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -19594,7 +19585,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptCombatEventHandler_lambda_466dd68b_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_GetErrorMsg
 
@@ -19708,7 +19699,7 @@ extern "C" {
     __declspec(nothrow) BSFixedString& BSFixedString_operator_assign(BSFixedString& dst, const BSFixedString& src);
 }
 
-__declspec(nothrow) BSFixedString& BSScript_Internal_CachedErrorMessageImpl_lambda_5f801f6d_GetErrorMsg(CachedErrorMessageImpl* self, BSFixedString& arMessage)
+__declspec(nothrow) void BSScript_Internal_CachedErrorMessageImpl_lambda_5f801f6d_GetErrorMsg(CachedErrorMessageImpl* self, BSFixedString& arMessage)
 {
     const char* fallback = "";
     uint32_t guard = BSFixedString_QEmptyString_local_static_guard;
@@ -19722,7 +19713,7 @@ __declspec(nothrow) BSFixedString& BSScript_Internal_CachedErrorMessageImpl_lamb
         BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buf, "Object with save ID 0x%016I64X is missing, discarding radiation damage registrations", (uint64_t)self->callback->vtbl->first);
         self->message = buf.result ? buf.result : fallback;
     }
-    return BSFixedString_operator_assign(arMessage, self->message);
+    BSFixedString_operator_assign(arMessage, self->message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5f801f6d_GetErrorMsg
 

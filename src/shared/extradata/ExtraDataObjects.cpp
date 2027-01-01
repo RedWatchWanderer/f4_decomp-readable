@@ -1,4 +1,5 @@
 // Functions of shared/extradata/ExtraDataObjects in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
@@ -640,12 +641,6 @@ void ExtraCulledBone::AddCulledBone(const BSFixedString& arCulledBoneC, const BS
 // @f4 0x1400b7980  shared/extradata/ExtraDataObjects.cpp:388
 namespace ns_ExtraCulledBone_RemoveCulledBone {
 // src: PC_PDB_2019 0x1400b7980
-
-class BSFixedString
-{
-public:
-	const char* pData;
-};
 
 template <class T1, class T2>
 class BSTTuple
@@ -8086,7 +8081,7 @@ struct UpdateContext;
 struct FormVTable
 {
     void* inheritedMethods[51];
-    TESObjectREFR* (*AsReference)(TESObjectREFR* form);
+    TESObjectREFR* (*IsReference)(TESObjectREFR* form);
 };
 
 class TESFileArray;
@@ -8145,7 +8140,7 @@ void ExtraGuardedRefData::NotifyGuardsAboutActivation(UpdateContext* apObject, T
             TESObjectREFR* form = TESForm_GetFormByNumericID(info.GuardFormID);
             if (form)
             {
-                TESObjectREFR* pref = form->vtable->AsReference(form);
+                TESObjectREFR* pref = form->vtable->IsReference(form);
                 if (pref)
                 {
                     const uint8_t actorFormType = 0x41;
@@ -8618,15 +8613,6 @@ struct BREADCRUMB_STATE
     BREADCRUMB_STATE() : unk00(0) {}
 
     uint32_t unk00;   // 00
-};
-
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-
-    float x;
-    float y;
-    float z;
 };
 
 extern NiPoint3 NiPoint3_ZERO;
@@ -10487,7 +10473,7 @@ void MemoryManager_Deallocate(__int64, __int64, int);
 void MemoryManager_UpdateInitState(__int64, __int64);
 __int64 BSFixedStringCS_QString(__int64);
 
-__int64 ExtraTextDisplayData_BuildDisplayName(__int64 obj, __int64 arOutString, __int64 apBaseObject)
+void ExtraTextDisplayData_BuildDisplayName(__int64 obj, __int64 arOutString, __int64 apBaseObject)
 {
     struct Locals {
         __int64 first;
@@ -10579,7 +10565,6 @@ __int64 ExtraTextDisplayData_BuildDisplayName(__int64 obj, __int64 arOutString, 
         value12 = result;
         result = ReplaceTagsWithText_TextPairParserFunc(arOutString, value11);
     }
-    return result;
 }
 }   // namespace ns_ExtraTextDisplayData_BuildDisplayName
 
@@ -11092,21 +11077,6 @@ void DataItem::FadeOut()
 namespace ns_ExtraAttachedArrows3D_DataItem_SaveGame {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 
-// src: PC_PDB_2019 (NiPoint3)
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019 (NiPoint4)
 class __declspec(align(16)) NiPoint4
@@ -11155,15 +11125,6 @@ namespace bhkUtilFunctions
 int GetCollisionObjectIndexInSceneGraph(NiAVObject* apRoot, bhkNPCollisionObject* apCollisionObject, bool abArg3,
                                         bool abArg4, bool abArg5);
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019
 class TESForm
@@ -11395,7 +11356,7 @@ public:
         bool GetArrowIndex(NiAVObject* apRoot3D, uint16_t& arIndex) const
         {
             bool bfound = false;
-            if (spArrow3D.m_pObject && apRoot3D) {
+            if (spArrow3D.getPtr() && apRoot3D) {
                 const int iindex = GetCollisionObjectIndexInSceneGraph(
                     apRoot3D, bhkUtilFunctions::FindFirstCollisionObject((NiAVObject*)spArrow3D->m_pkParent), true,
                     true, true);
@@ -11433,7 +11394,7 @@ void ExtraAttachedArrows3D::DataItem::SaveGame(BGSSaveFormBuffer* apSaveGameBuff
     if (pSource) {
         uint16_t usindex;
         bool bdataOK = false;
-        if (spArrow3D.m_pObject) {
+        if (spArrow3D.getPtr()) {
             NiAVObject* proot3D = GetCurrent3D(apSaveGameBuffer->GetActor());
             bdataOK = GetArrowIndex(proot3D, usindex);
         }
@@ -12002,14 +11963,6 @@ inline RefPointer LookupRef(const ObjectRefHandle& h)
     return ref;
 }
 
-// src: PC_PDB_2019 (NiPoint3)
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -12551,11 +12504,6 @@ extern uint8_t ExtraGroupConstraint_vftable;
 
 void BSFixedString_ctor_2(void* destination, const void* source);
 
-struct BSFixedString
-{
-    void* pData;
-};
-
 struct NiPoint3
 {
     uint32_t x;
@@ -12620,7 +12568,7 @@ uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t
 uint64_t BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(uint64_t, uint64_t);
 uint64_t BGSLoadGameBuffer_LoadStringA_BSFixedString(uint64_t, uint64_t);
 
-uint64_t ExtraGroupConstraint_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void ExtraGroupConstraint_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x18, 4, 4);
     BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, self + 0x1c);
@@ -12629,7 +12577,7 @@ uint64_t ExtraGroupConstraint_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x30, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x3c, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x48, 4, 4);
-    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x4c, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x4c, 4, 4);
 }
 }   // namespace ns_ExtraGroupConstraint_LoadGame
 
@@ -12679,14 +12627,6 @@ inline RefPointer LookupRef(const ObjectRefHandle& h)
     return ref;
 }
 
-// src: PC_PDB_2019 (NiPoint3)
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -13457,15 +13397,6 @@ void ExtraMagicCaster_dtor(ExtraMagicCaster* apThis)
 
 // @f4 0x1400c4bf0  shared/extradata/ExtraDataObjects.cpp:5585
 namespace ns_ExtraBendableSplineParams_ctor {
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 extern NiPoint3 NiPoint3_ZERO;
 
@@ -13550,14 +13481,6 @@ struct BSTArray {
     BSTArrayBase base;
 };
 
-// A point or a direction in 3D.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct NiPoint3 {
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // The point (0, 0, 0).  src: reasoned (.data)
 extern NiPoint3 NiPoint3_ZERO;
@@ -15731,7 +15654,7 @@ struct NiCollisionObject;
 struct CollisionVtbl
 {
     void* pad[25];
-    bhkNPCollisionObject* (*asNP)(NiCollisionObject*);
+    bhkNPCollisionObject* (*IsbhkNPCollisionObject)(NiCollisionObject*);
 };
 
 struct NiCollisionObject
@@ -15743,7 +15666,7 @@ struct NiAVObject;
 struct SceneVtbl
 {
     void* pad[46];
-    NiAVObject* (*find)(NiAVObject*, const BSFixedString&);
+    NiAVObject* (*GetObjectByName)(NiAVObject*, const BSFixedString&);
 };
 
 
@@ -15760,7 +15683,7 @@ struct TESObjectREFR;
 struct RefVtbl
 {
     void* pad[140];
-    NiAVObject* (*get3D)(const TESObjectREFR*);
+    NiAVObject* (*Get3D)(const TESObjectREFR*);
 };
 
 struct TESObjectREFR
@@ -15811,13 +15734,13 @@ bool ExtraObjectBreakable::DamageBodyHealth(float afDamageAmount, const TESObjec
     NiCollisionObject* object = arBody3d.m_spCollisionObject;
     bhkNPCollisionObject* pbodyColObj;
     if (object)
-        pbodyColObj = object->vtbl->asNP(object);
+        pbodyColObj = object->vtbl->IsbhkNPCollisionObject(object);
     else
         pbodyColObj = nullptr;
 
     bool bbreak = false;
-    NiAVObject* root = arRefr.vtbl->get3D(&arRefr);
-    NiAVObject* destruction = root->vtbl->find(root, DestructionNodeNameSC);
+    NiAVObject* root = arRefr.vtbl->Get3D(&arRefr);
+    NiAVObject* destruction = root->vtbl->GetObjectByName(root, DestructionNodeNameSC);
 
     if (pbodyColObj && destruction)
     {

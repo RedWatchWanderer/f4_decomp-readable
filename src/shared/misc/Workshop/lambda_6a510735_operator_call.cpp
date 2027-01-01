@@ -24,6 +24,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSDefaultObject.h"
 #include "BSTSingletonImplicit.h"
+#include "NiPointer.h"
 
 // src: PDB 1.10.155 0x140204c10 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -63,47 +64,6 @@ public:
     unsigned int iBits; // 0x00
 };
 
-// src: PDB 1.10.155 (the member, the default and copy constructors, the destructor, the assignment from a
-// pointer, the conversion, the dereference, getPtr, Acquire and Release)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(Acquire(arPtr.m_pObject)) {}
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-protected:
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject; // 0x00
-};
 
 // src: PDB 1.10.155 (base, the copy constructor)
 template <class T, class Handle>

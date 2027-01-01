@@ -2318,12 +2318,12 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t) = 0;
+    virtual uint64_t Free(uint64_t, uint64_t) = 0;
 };
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 
-uint64_t Scaleform_Render_MatrixPoolImpl_MatrixPool_freeDataPage(uint64_t self, uint64_t page)
+void Scaleform_Render_MatrixPoolImpl_MatrixPool_freeDataPage(uint64_t self, uint64_t page)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(page);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(page + 0x8);
@@ -2339,12 +2339,11 @@ uint64_t Scaleform_Render_MatrixPoolImpl_MatrixPool_freeDataPage(uint64_t self, 
     if (!(value9 == 0)) {
         const uint64_t value12 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value13 = *reinterpret_cast<const uint64_t*>(value12);
-        const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value12)->Invoke(value9, value4);
+        reinterpret_cast<MemoryHeap*>(value12)->Free(value9, value4);
         *reinterpret_cast<uint64_t*>(self + 0x80) = page;
-        return callResult1;
+        return;
     }
     *reinterpret_cast<uint64_t*>(self + 0x80) = page;
-    return value5;
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_freeDataPage
 
@@ -3027,7 +3026,7 @@ extern float Scaleform_Render_Matrix2x4_float_Identity_M_1_3;
 extern unsigned char Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable_0_Offsets_4;
 extern unsigned char Scaleform_Render_MatrixPoolImpl_HMatrix_DefaultMatrixData_DataBytes_16[];
 
-void* init_Scaleform_Render_MatrixPoolImpl_HMatrix_DefaultMatrixData()
+void init_Scaleform_Render_MatrixPoolImpl_HMatrix_DefaultMatrixData()
 {
     Object* sub;
     auto t1 = Scaleform_Render_MatrixPoolImpl_HMatrix_DefaultMatrixData_DataBytes_16;
@@ -3040,6 +3039,5 @@ void* init_Scaleform_Render_MatrixPoolImpl_HMatrix_DefaultMatrixData()
     sub->m14 = Scaleform_Render_Matrix2x4_float_Identity_M_1_1;
     sub->m18 = Scaleform_Render_Matrix2x4_float_Identity_M_1_2;
     sub->m1c = Scaleform_Render_Matrix2x4_float_Identity_M_1_3;
-    return Scaleform_Render_MatrixPoolImpl_HMatrix_DefaultMatrixData_DataBytes_16;
 }
 }   // namespace ns_init_Scaleform_Render_MatrixPoolImpl_HMatrix_DefaultMatrixData

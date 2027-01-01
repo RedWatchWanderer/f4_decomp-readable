@@ -5074,7 +5074,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -5093,7 +5093,7 @@ void std_Func_class_Tidy_BSContainer_uint(std__Func_class* self)
     OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
+        block->_Delete_this(block != static_cast<const void*>(self));
         self->_Impl = NULL;
     }
 }

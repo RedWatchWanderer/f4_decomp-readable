@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/WorkbenchMenuBase in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -25,6 +26,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/ScrapHeap.h"
 #include "types/TESContainer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140bea5a0  game/interface/menus/WorkbenchMenuBase.cpp:423
 #pragma push_macro("SF_INLINE")
@@ -198,15 +200,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    BSFixedString(const char* string);
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    void* pData;
-};
 
 // Sent to the tutorial system.  src: PC_PDB_2019 (class name); layout src: reasoned (a name and a null pointer)
 class TutorialEvent {
@@ -1114,15 +1107,6 @@ public:
     WorkbenchCondition condition;
     char padding1[0xa8];
     ExtraDataList* spExtraList;
-};
-
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    BSFixedString(const BSFixedString& arOther);
-    ~BSFixedString();
-
-    void* pData;
 };
 
 class TutorialEvent {

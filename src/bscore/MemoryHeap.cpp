@@ -222,9 +222,9 @@ void* MemoryHeap_DoHeapAllocation(MemoryHeap* alloc, size_t aiSize, size_t aiIni
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* address, unsigned long long size, unsigned long freeType);
 
 // src: Windows import (VirtualFree with MEM_RELEASE); releases the whole reservation. Name unknown.
-int MemoryHeap_DoHeapFree(void* unused, void* address)
+void MemoryHeap_DoHeapFree(void* unused, void* address)
 {
-    return VirtualFree(address, 0, 0x8000);
+    VirtualFree(address, 0, 0x8000);
 }
 
 // @f4 0x141b1a420  bscore/MemoryHeap.cpp:122

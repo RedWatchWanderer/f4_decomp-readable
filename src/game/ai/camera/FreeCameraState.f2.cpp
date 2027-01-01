@@ -1,4 +1,5 @@
 // Functions of game/ai/camera/FreeCameraState in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
@@ -98,21 +99,6 @@ struct CameraVector2 {
     }
     CameraVector2() {}
     CameraVector2(float a, float b) : x(a), y(b) {}
-};
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3 &operator*=(float factor) {
-        x *= factor;
-        y *= factor;
-        z *= factor;
-        return *this;
-    }
-    NiPoint3 &operator+=(const NiPoint3 &delta) {
-        x += delta.x;
-        y += delta.y;
-        z += delta.z;
-        return *this;
-    }
 };
 struct CameraControls {
     unsigned char controlState[0x44];

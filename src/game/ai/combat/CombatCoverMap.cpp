@@ -1,4 +1,7 @@
 // Functions of game/ai/combat/CombatCoverMap in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -39,6 +42,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/CombatCoverLocation.h"
+#include "BSTArray.inl"
 
 // @f4 0x141003950  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatCoverMap_lambda_3917b636_operator_call {
@@ -837,20 +841,6 @@ void CombatCoverMap_dtor(CombatCoverMap* owner)
 
 // @f4 0x141005930  game/ai/combat/CombatCoverMap.cpp:109
 namespace ns_CalculateCoverDirection {
-// A 3D point.  src: modding community (NiPoint3)
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-    NiPoint3 operator+(const NiPoint3& other) const { return NiPoint3(x + other.x, y + other.y, z + other.z); }
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-    float Dot(const NiPoint3& other) const { return x * other.x + y * other.y + z * other.z; }
-};
 
 // A moving body: where it started, two working vectors and the direction it travels in.
 struct CombatCoverSearchData
@@ -1905,68 +1895,10 @@ uint32_t SmallArray::BSTArray_float_BSTSmallArrayHeapAllocator_128_Add(const uin
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_128_Add
 
 // @f4 0x141006f00  bscore/BSTArray.inl:584
-namespace ns_BSTArray_CombatCoverReservation_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_CombatCoverReservation_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_CombatCoverReservation_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<CombatCoverReservation*, BSScrapArrayAllocator>::Add(CombatCoverReservation* const&);
 
 // @f4 0x141006f60  bscore/BSTArray.inl:602
-namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Add {
-// The same machine code as BSTArray<TESObjectARMO::ArmorAddon,BSTArrayHeapAllocator>::Add(TESObjectARMO::ArmorAddon&&) (0x140335240); the declarations below are named after that copy's types.
-
-// TESObjectARMO::ArmorAddon
-struct TESObjectARMO_ArmorAddon {
-    TESObjectARMO_ArmorAddon(const TESObjectARMO_ArmorAddon& other)
-    {
-        value0 = other.value0;
-        value1 = other.value1;
-    }
-
-    uint64_t value0;
-    uint64_t value1;
-};
-
-// BSTArray<TESObjectARMO::ArmorAddon, BSTArrayHeapAllocator>
-struct TESObjectARMO_ArmorAddonArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Add(TESObjectARMO_ArmorAddon&& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t TESObjectARMO_ArmorAddonArray::BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Add(TESObjectARMO_ArmorAddon&& amValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESObjectARMO_ArmorAddon));
-    new (&static_cast<TESObjectARMO_ArmorAddon*>(data)[iindex]) TESObjectARMO_ArmorAddon(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<CombatCoverSegment, BSTArrayHeapAllocator>::Add(CombatCoverSegment&&);
 
 // @f4 0x141006fc0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_128_AddUninitialized {
@@ -1996,41 +1928,10 @@ uint32_t Array::BSTArray_float_BSTSmallArrayHeapAllocator_128_AddUninitialized()
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_128_AddUninitialized
 
 // @f4 0x141007000  bscore/BSTArray.inl:731
-namespace ns_BSTArray_CombatCoverReservation_BSScrapArrayAllocator_AddUninitialized {
-struct CombatCoverReservation;  // CombatCoverReservation
-class ScrapHeap;
-
-// BSTArray<CombatCoverReservation*, BSScrapArrayAllocator>
-struct CombatCoverReservationPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CombatCoverReservationPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(CombatCoverReservation*));
-}
-}   // namespace ns_BSTArray_CombatCoverReservation_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<CombatCoverReservation*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x141007040  bscore/BSTArray.inl:731
-namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_AddUninitialized {
-struct CombatCoverSegment;  // CombatCoverSegment
-
-// BSTArray<CombatCoverSegment, BSTArrayHeapAllocator>
-struct CombatCoverSegmentArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CombatCoverSegmentArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(CombatCoverSegment) */);
-}
-}   // namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<CombatCoverSegment, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141007080  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatCoverReservation {
@@ -2079,51 +1980,10 @@ void BSTArray_float_BSTSmallArrayHeapAllocator_128::BSTArray_float_BSTSmallArray
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_128_Clear
 
 // @f4 0x141007190  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_CombatCoverReservation_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_CombatCoverReservation_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_CombatCoverReservation_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_CombatCoverReservation_BSScrapArrayAllocator_Clear
+template void BSTArray<CombatCoverReservation*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1410071c0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Clear {
-struct CombatCoverSegment;  // CombatCoverSegment
-
-// BSTArray<CombatCoverSegment, BSTArrayHeapAllocator>
-struct CombatCoverSegmentArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CombatCoverSegmentArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Clear
+template void BSTArray<CombatCoverSegment, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141007210  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatCoverReservation {
@@ -2260,71 +2120,13 @@ UintCombatCoverReservationEntry* UintCombatCoverReservationEntryKernel::GetNewEn
 }
 
 // @f4 0x141007570  bscore/BSTArray.inl:763
-namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Insert {
-// BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Insert: inserts a 16-byte element at a given index of an engine array.
-// src: RTTI (?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@)
-
-class CombatCoverLocation;
-
-class ElementArray {
-public:
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor,
-                   void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-bool BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Insert(ElementArray* array, uint32_t aiIndex, const CombatCoverSegment& amValue)
-{
-    void* data = array->allocator.data;
-    uint32_t capacity = array->allocator.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, &functor, data, capacity, aiIndex, sizeof(CombatCoverSegment));
-    if (bres) {
-        CombatCoverSegment* ploc = static_cast<CombatCoverSegment*>(array->allocator.data) + aiIndex;
-        if (ploc)
-            *ploc = amValue;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Insert
+template bool BSTArray<CombatCoverSegment, BSTArrayHeapAllocator>::Insert(unsigned int, CombatCoverSegment&&);
 
 // @f4 0x1410075f0  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_InsertUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 16);
-}
-}   // namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_InsertUninitialized
+template bool BSTArray<CombatCoverSegment, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x141007630  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_MoveItems {
-struct CombatCoverSegment;  // CombatCoverSegment
-
-// BSTArray<CombatCoverSegment, BSTArrayHeapAllocator>
-struct CombatCoverSegmentArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void CombatCoverSegmentArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(CombatCoverSegment) */);
-}
-}   // namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<CombatCoverSegment, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141007660  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatCoverReservation {
@@ -2822,22 +2624,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_CombatCoverReservation() {
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatCoverReservation
 
 // @f4 0x141007910  bscore/BSTArray.inl:1040
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase elements;
-};
-
-void BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Remove(ArrayStorage* array, uint32_t first, uint32_t count)
-{
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 16);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<CombatCoverSegment, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x141007970  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_CombatCoverReservation {
@@ -3092,7 +2879,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverMap() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverMap() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3101,7 +2888,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverMap);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverMap);
 }
 
 // @f4 0x142ab7be0  bsmain/bspointerhandlemanager.h:614

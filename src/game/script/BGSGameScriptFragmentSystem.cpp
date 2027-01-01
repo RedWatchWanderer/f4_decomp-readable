@@ -1,4 +1,5 @@
 // Functions of game/script/BGSGameScriptFragmentSystem in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
@@ -4388,14 +4389,6 @@ struct Fragment;
 struct GameScript_FragmentSystem_Fragment;
 struct Type3_8;
 
-class BSFixedString
-{
-public:
-	~BSFixedString();
-
-	void* pData;
-};
-
 struct PackageFragments
 {
 	char pad00[0x8];
@@ -4484,14 +4477,6 @@ namespace ns_GameScript_FragmentSystem_SceneFragments_dtor {
 struct SceneFragments;
 struct Fragment;
 struct GameScript_FragmentSystem_Fragment;
-
-class BSFixedString
-{
-public:
-	~BSFixedString();
-
-	void* pData;
-};
 
 struct Member20_Object
 {
@@ -9230,10 +9215,10 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ScriptObject" string and schedules its release.  src: STRING "ScriptObject"
-int init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem()
+void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem()
 {
     BSFixedString_ctor_char(&sBaseObjectNameC_BGSGameScriptFragmentSystem, "ScriptObject");
-    return atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem);
+    atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem);
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem
 
@@ -9260,10 +9245,10 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentSystem();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "self" string and schedules its release.  src: STRING "self"
-int init_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentSystem()
+void init_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentSystem()
 {
     BSFixedString_ctor_char(&sSelfVarNameC_BGSGameScriptFragmentSystem, "self");
-    return atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentSystem);
+    atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentSystem);
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentSystem
 

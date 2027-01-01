@@ -1,4 +1,5 @@
 // Functions of game/misc/TextureManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -37,6 +38,9 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "NiPointer.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace BSResource { class CacheEvent; }
@@ -1441,14 +1445,6 @@ struct ArrayElementDeleter {
 
 // An object in the scene graph.  src: RTTI
 
-// A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
-template <class T>
-class NiPointer {
-public:
-    T* get() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // An array of scene-graph pointers.  src: modding community (Buffout 4 PDB, name); layout src: modding community
 // (CommonLibF4 NiTArray)
@@ -1499,7 +1495,7 @@ BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_a5847fce<UpdateChi
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
     for (uint32_t uicurChild = 0; result == BSContainer::Continue && uicurChild < m_kChildren.m_usSize; ++uicurChild) {
-        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].get();
+        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild];
         if (pchild) {
             result = aFunctor(pchild);
         }
@@ -2351,45 +2347,12 @@ ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, 
 }   // namespace ns_ProcessObjectsLocal_scalar_deleting_dtor
 
 // @f4 0x140d6bc50  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_Add
+namespace BSResource { class CacheEvent; }
+template unsigned int BSTArray<BSTEventSink<BSResource::CacheEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSResource::CacheEvent>* const&);
 
 // @f4 0x140d6bcc0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_CacheEvent {
-struct BSTEventSinkBSResource_CacheEvent;  // BSTEventSink<BSResource::CacheEvent>
-
-// BSTArray<BSTEventSink<BSResource::CacheEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_CacheEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBSResource_CacheEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSResource_CacheEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_CacheEvent
+namespace BSResource { class CacheEvent; }
+template unsigned int BSTArray<BSTEventSink<BSResource::CacheEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140d6bd50  game/misc/TextureManager.cpp:309
 extern int64_t TextureUpdateStage_Timer;
@@ -2624,20 +2587,8 @@ void Anonymous_namespace_ArchiveCacheEventSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_ArchiveCacheEvent
 
 // @f4 0x140d6c030  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_CacheEvent {
-struct BSTEventSinkBSResource_CacheEvent;  // BSTEventSink<BSResource::CacheEvent>
-
-// BSTArray<BSTEventSink<BSResource::CacheEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_CacheEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSResource_CacheEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSResource_CacheEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_CacheEvent
+namespace BSResource { class CacheEvent; }
+template void BSTArray<BSTEventSink<BSResource::CacheEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140d6c070  game/misc/TextureManager.cpp:1288
 namespace ns_ArchiveCacheEvent_ProcessEvent {
@@ -2758,101 +2709,12 @@ int CellDetachWatcher::ProcessEvent(const CellAttachDetachEvent& event, void* so
 }   // namespace ns_CellDetachWatcher_ProcessEvent
 
 // @f4 0x140d6c290  bscore/bstevent.h:131
-namespace ns_BSTEventSource_BSResource_CacheEvent_RegisterSink {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource_BSResource_CacheEvent
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-// Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_BSResource_CacheEvent_RegisterSink(BSTEventSource_BSResource_CacheEvent* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pendingRegisters;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    uint32_t index = source->pPendingUnregistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingUnregistersA.RemoveAt(index);
-    source->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_BSResource_CacheEvent_RegisterSink
+namespace BSResource { class CacheEvent; }
+template void BSTEventSource<BSResource::CacheEvent>::RegisterSink(BSTEventSink<BSResource::CacheEvent>*);
 
 // @f4 0x140d6c440  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_CacheEvent {
-void BSTArray_RemoveFast_CacheEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_CacheEvent
+namespace BSResource { class CacheEvent; }
+template void BSTArray<BSTEventSink<BSResource::CacheEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140d6c4a0  game/misc/TextureManager.cpp:268
 namespace ns_TextureUpdateStage_ResetBatch {
@@ -3015,7 +2877,7 @@ public:
     virtual void Set3D();
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
-    virtual void* GetHand(bool left);
+    virtual void* Get3D(bool left);
 };
 
 class NiAVObject;
@@ -3034,8 +2896,8 @@ extern PlayerCharacter* pPlayer;
 void ProcessObjects::ProcessObjects_ResetFrame()
 {
     uiWantState = 0;
-    pPlayer3d = pPlayer->GetHand(false);
-    pPlayer3d1stPerson = pPlayer->GetHand(true);
+    pPlayer3d = pPlayer->Get3D(false);
+    pPlayer3d1stPerson = pPlayer->Get3D(true);
 }
 }   // namespace ns_ProcessObjects_ResetFrame
 
@@ -3541,106 +3403,8 @@ void TextureUpdateStage_TryAddToBatch(NiTexture* apTexture, uint32_t aDegradeLev
 }   // namespace ns_TextureUpdateStage_TryAddToBatch
 
 // @f4 0x140d6d140  bscore/bstevent.h:166
-namespace ns_BSTEventSource_BSResource_CacheEvent_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_CacheEvent(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock              mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t                 cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_CacheEvent(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_BSResource_CacheEvent_UnregisterSink
+namespace BSResource { class CacheEvent; }
+template void BSTEventSource<BSResource::CacheEvent>::UnregisterSink(BSTEventSink<BSResource::CacheEvent>*);
 
 // @f4 0x140d6d2e0  game/misc/TextureManager.cpp:490
 namespace ns_ProcessObjects_Update {
@@ -3903,7 +3667,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Tex
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TextureManager() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TextureManager() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3912,7 +3676,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Textur
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TextureManager);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TextureManager);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TextureManager
 
@@ -3930,9 +3694,9 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Textu
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TextureManager();
 int atexit_atonexit(void (*cleanup)());
 
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TextureManager()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TextureManager()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TextureManager);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TextureManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TextureManager
 
@@ -4046,9 +3810,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object CellWatcher is statically initialised with the `anonymous namespace'::CellDetachWatcher vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::CellDetachWatcher object.
-int RegisterExitDestructor_CellDetachWatcher()
+void RegisterExitDestructor_CellDetachWatcher()
 {
-    return atexit_atonexit(atexit_CellWatcher);
+    atexit_atonexit(atexit_CellWatcher);
 }
 }   // namespace ns_init_CellWatcher
 
@@ -4138,9 +3902,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object UDObjects0 is statically initialised with the ProcessObjectsDetached vtable)
 // Registers the exit-time destructor of that ProcessObjectsDetached object.
-int RegisterExitDestructor_ProcessObjectsDetached()
+void RegisterExitDestructor_ProcessObjectsDetached()
 {
-    return atexit_atonexit(atexit_UDObjects0);
+    atexit_atonexit(atexit_UDObjects0);
 }
 }   // namespace ns_init_UDObjects0
 
@@ -4151,9 +3915,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object UDObjects1 is statically initialised with the ProcessObjects1 vtable)
 // Registers the exit-time destructor of that ProcessObjects1 object.
-int RegisterExitDestructor_ProcessObjects1()
+void RegisterExitDestructor_ProcessObjects1()
 {
-    return atexit_atonexit(atexit_UDObjects1);
+    atexit_atonexit(atexit_UDObjects1);
 }
 }   // namespace ns_init_UDObjects1
 
@@ -4164,9 +3928,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object UDObjects2 is statically initialised with the ProcessObjects2 vtable)
 // Registers the exit-time destructor of that ProcessObjects2 object.
-int RegisterExitDestructor_ProcessObjects2()
+void RegisterExitDestructor_ProcessObjects2()
 {
-    return atexit_atonexit(atexit_UDObjects2);
+    atexit_atonexit(atexit_UDObjects2);
 }
 }   // namespace ns_init_UDObjects2
 
@@ -4177,9 +3941,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object UDObjects3 is statically initialised with the ProcessObjects3 vtable)
 // Registers the exit-time destructor of that ProcessObjects3 object.
-int RegisterExitDestructor_ProcessObjects3()
+void RegisterExitDestructor_ProcessObjects3()
 {
-    return atexit_atonexit(atexit_UDObjects3);
+    atexit_atonexit(atexit_UDObjects3);
 }
 }   // namespace ns_init_UDObjects3
 
@@ -4190,9 +3954,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object UDObjects4 is statically initialised with the ProcessObjects4 vtable)
 // Registers the exit-time destructor of that ProcessObjects4 object.
-int RegisterExitDestructor_ProcessObjects4()
+void RegisterExitDestructor_ProcessObjects4()
 {
-    return atexit_atonexit(atexit_UDObjects4);
+    atexit_atonexit(atexit_UDObjects4);
 }
 }   // namespace ns_init_UDObjects4
 
@@ -4203,9 +3967,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object UDObjectsDecals is statically initialised with the ProcessObjectsDecals vtable)
 // Registers the exit-time destructor of that ProcessObjectsDecals object.
-int RegisterExitDestructor_ProcessObjectsDecals()
+void RegisterExitDestructor_ProcessObjectsDecals()
 {
-    return atexit_atonexit(atexit_UDObjectsDecals);
+    atexit_atonexit(atexit_UDObjectsDecals);
 }
 }   // namespace ns_init_UDObjectsDecals
 
@@ -4216,9 +3980,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object UDObjectsGrass is statically initialised with the ProcessObjectsGrass vtable)
 // Registers the exit-time destructor of that ProcessObjectsGrass object.
-int RegisterExitDestructor_ProcessObjectsGrass()
+void RegisterExitDestructor_ProcessObjectsGrass()
 {
-    return atexit_atonexit(atexit_UDObjectsGrass);
+    atexit_atonexit(atexit_UDObjectsGrass);
 }
 }   // namespace ns_init_UDObjectsGrass
 
@@ -4229,9 +3993,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object UDObjectsLOD is statically initialised with the ProcessObjectsLOD vtable)
 // Registers the exit-time destructor of that ProcessObjectsLOD object.
-int RegisterExitDestructor_ProcessObjectsLOD()
+void RegisterExitDestructor_ProcessObjectsLOD()
 {
-    return atexit_atonexit(atexit_UDObjectsLOD);
+    atexit_atonexit(atexit_UDObjectsLOD);
 }
 }   // namespace ns_init_UDObjectsLOD
 
@@ -4288,10 +4052,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TextureManager {
 extern float fHk2BSScaleSC_TextureManager;
 extern float fBS2HkScaleSC_TextureManager;
 
-float init_bhkConvert_fBS2HkScaleSC_TextureManager()
+void init_bhkConvert_fBS2HkScaleSC_TextureManager()
 {
     fBS2HkScaleSC_TextureManager = 1.0f / fHk2BSScaleSC_TextureManager;
-    return 1.0f / fHk2BSScaleSC_TextureManager;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TextureManager
 
@@ -4636,11 +4399,10 @@ extern unsigned char ProcessObjects_vftable[];
 extern void* UDObjects0;
 extern void* UDObjects0_at_8;
 
-void* atexit_UDObjects0()
+void atexit_UDObjects0()
 {
     UDObjects0 = ProcessObjects_vftable;
     UDObjects0_at_8 = BSShaderProperty_ForEachVisitor_vftable;
-    return BSShaderProperty_ForEachVisitor_vftable;
 }
 }   // namespace ns_atexit_UDObjects0
 
@@ -4653,11 +4415,10 @@ extern unsigned char ProcessObjects_vftable[];
 extern void* UDObjects1;
 extern void* UDObjects1_at_8;
 
-void* atexit_UDObjects1()
+void atexit_UDObjects1()
 {
     UDObjects1 = ProcessObjects_vftable;
     UDObjects1_at_8 = BSShaderProperty_ForEachVisitor_vftable;
-    return BSShaderProperty_ForEachVisitor_vftable;
 }
 }   // namespace ns_atexit_UDObjects1
 
@@ -4670,11 +4431,10 @@ extern unsigned char ProcessObjects_vftable[];
 extern void* UDObjects2;
 extern void* UDObjects2_at_8;
 
-void* atexit_UDObjects2()
+void atexit_UDObjects2()
 {
     UDObjects2 = ProcessObjects_vftable;
     UDObjects2_at_8 = BSShaderProperty_ForEachVisitor_vftable;
-    return BSShaderProperty_ForEachVisitor_vftable;
 }
 }   // namespace ns_atexit_UDObjects2
 
@@ -4687,11 +4447,10 @@ extern unsigned char ProcessObjects_vftable[];
 extern void* UDObjects3;
 extern void* UDObjects3_at_8;
 
-void* atexit_UDObjects3()
+void atexit_UDObjects3()
 {
     UDObjects3 = ProcessObjects_vftable;
     UDObjects3_at_8 = BSShaderProperty_ForEachVisitor_vftable;
-    return BSShaderProperty_ForEachVisitor_vftable;
 }
 }   // namespace ns_atexit_UDObjects3
 
@@ -4704,11 +4463,10 @@ extern unsigned char ProcessObjects_vftable[];
 extern void* UDObjects4;
 extern void* UDObjects4_at_8;
 
-void* atexit_UDObjects4()
+void atexit_UDObjects4()
 {
     UDObjects4 = ProcessObjects_vftable;
     UDObjects4_at_8 = BSShaderProperty_ForEachVisitor_vftable;
-    return BSShaderProperty_ForEachVisitor_vftable;
 }
 }   // namespace ns_atexit_UDObjects4
 
@@ -4721,11 +4479,10 @@ extern unsigned char ProcessObjects_vftable[];
 extern void* UDObjectsDecals;
 extern void* UDObjectsDecals_at_8;
 
-void* atexit_UDObjectsDecals()
+void atexit_UDObjectsDecals()
 {
     UDObjectsDecals = ProcessObjects_vftable;
     UDObjectsDecals_at_8 = BSShaderProperty_ForEachVisitor_vftable;
-    return BSShaderProperty_ForEachVisitor_vftable;
 }
 }   // namespace ns_atexit_UDObjectsDecals
 
@@ -4738,11 +4495,10 @@ extern unsigned char ProcessObjects_vftable[];
 extern void* UDObjectsGrass;
 extern void* UDObjectsGrass_at_8;
 
-void* atexit_UDObjectsGrass()
+void atexit_UDObjectsGrass()
 {
     UDObjectsGrass = ProcessObjects_vftable;
     UDObjectsGrass_at_8 = BSShaderProperty_ForEachVisitor_vftable;
-    return BSShaderProperty_ForEachVisitor_vftable;
 }
 }   // namespace ns_atexit_UDObjectsGrass
 
@@ -4755,11 +4511,10 @@ extern unsigned char ProcessObjects_vftable[];
 extern void* UDObjectsLOD;
 extern void* UDObjectsLOD_at_8;
 
-void* atexit_UDObjectsLOD()
+void atexit_UDObjectsLOD()
 {
     UDObjectsLOD = ProcessObjects_vftable;
     UDObjectsLOD_at_8 = BSShaderProperty_ForEachVisitor_vftable;
-    return BSShaderProperty_ForEachVisitor_vftable;
 }
 }   // namespace ns_atexit_UDObjectsLOD
 

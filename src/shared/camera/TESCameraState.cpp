@@ -11,8 +11,8 @@ struct TransformSourceDispatch
 {
     void (*destroy)(TESCameraState* source, uint32_t flags);
     void (*operations[11])();
-    void (*GetOrientation)(TESCameraState* source, float* orientation);
-    void (*GetPosition)(TESCameraState* source, float* position);
+    void (*GetRotation)(TESCameraState* source, float* orientation);
+    void (*GetTranslation)(TESCameraState* source, float* position);
 };
 
 struct TESCameraState
@@ -62,8 +62,8 @@ void TransformFollower::TransitionState_SetTarget(const TransformSourcePtr& aspT
     spTargetState.Assign(aspTargetState.pPtr);
     if (spTargetState.pPtr)
     {
-        spTargetState.pPtr->dispatch->GetOrientation(spTargetState.pPtr, orientation);
-        spTargetState.pPtr->dispatch->GetPosition(spTargetState.pPtr, EndTranslation);
+        spTargetState.pPtr->dispatch->GetRotation(spTargetState.pPtr, orientation);
+        spTargetState.pPtr->dispatch->GetTranslation(spTargetState.pPtr, EndTranslation);
     }
     fDuration = afDuration;
 }

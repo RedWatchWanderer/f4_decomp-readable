@@ -1,4 +1,8 @@
 // Functions of bsshader/ImageSpaceEffectWaterDisplacement in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint2.h"
 #include <xmmintrin.h>
@@ -8,6 +12,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "types/MemoryManager.h"
+#include "BSTArray.inl"
 
 // @f4 0x14288ee50  bsshader/ImageSpaceEffectWaterDisplacement.cpp:85
 namespace ns_ImageSpaceEffectWaterDisplacement_dtor {
@@ -230,43 +235,7 @@ void ImageSpaceEffectWaterDisplacement_Setup(ImageSpaceEffectWaterDisplacement* 
 }   // namespace ns_ImageSpaceEffectWaterDisplacement_Setup
 
 // @f4 0x14288ff60  bscore/BSTArray.inl:56
-namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_ctor_uint {
-
-// The functor handed to BSTArrayBase::InitialReserve: the allocator functor's vtable pointer and
-// the allocator whose heap block gets reserved.  src: PDB 1.10.155
-struct AllocatorFunctor {
-    const void* vftable;               // 0x00
-    BSTArrayHeapAllocator* allocator;  // 0x08
-};
-
-// BSTArray<NiPoint2, BSTArrayHeapAllocator>: the allocator's block first, the element count at 0x10.
-// src: PDB 1.10.155
-struct BSTArrayNiPoint2 {
-    BSTArrayHeapAllocator allocator;  // 0x00
-    BSTArrayBase base;                // 0x10
-};
-
-extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor,
-                   unsigned int aiReserveSize, unsigned int aiItemSize);
-
-// BSTArray<NiPoint2, BSTArrayHeapAllocator>::BSTArray(unsigned int aiReserveSize)
-// src: PDB 1.10.155
-BSTArrayNiPoint2* BSTArray_NiPoint2_BSTArrayHeapAllocator_ctor_uint(BSTArrayNiPoint2* array, unsigned int aiReserveSize)
-{
-    AllocatorFunctor functor;
-
-    BSTArrayHeapAllocator_ctor(&array->allocator);
-    BSTArrayBase_ctor(&array->base);
-    functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    functor.allocator = &array->allocator;
-    BSTArrayBase_InitialReserve(&array->base, (BSTArrayBase::IAllocatorFunctor*)&functor, aiReserveSize, 8);
-    return array;
-}
-}   // namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_ctor_uint
+template BSTArray<NiPoint2, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 
 // @f4 0x14288ffc0
 extern int MemoryManager_Instance_uiinitFence;
@@ -290,24 +259,7 @@ void* ImageSpaceEffectWaterDisplacement_scalar_deleting_dtor(void* apArg1, int a
 }
 
 // @f4 0x142890030  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_InitialReserve {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_NiPoint2_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_NiPoint2_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<NiPoint2, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x142890070  bsshader/ImageSpaceEffectWaterDisplacement.h:76
 class ImageSpaceEffectWaterDisplacement;
@@ -340,13 +292,12 @@ extern int ImageSpaceEffectWaterDisplacement_TransMatrixRowOne_g;
 extern int ImageSpaceEffectWaterDisplacement_TransMatrixRowOne_b;
 extern int ImageSpaceEffectWaterDisplacement_TransMatrixRowOne_a;
 
-int init_ImageSpaceEffectWaterDisplacement_TransMatrixRowOne()
+void init_ImageSpaceEffectWaterDisplacement_TransMatrixRowOne()
 {
     ImageSpaceEffectWaterDisplacement_TransMatrixRowOne = NiColorA_BLACK;
     ImageSpaceEffectWaterDisplacement_TransMatrixRowOne_g = NiColorA_BLACK_g;
     ImageSpaceEffectWaterDisplacement_TransMatrixRowOne_b = NiColorA_BLACK_b;
     ImageSpaceEffectWaterDisplacement_TransMatrixRowOne_a = NiColorA_BLACK_a;
-    return NiColorA_BLACK_a;
 }
 
 // @f4 0x142b4e440  bsshader/ImageSpaceEffectWaterDisplacement.cpp:49
@@ -359,13 +310,12 @@ extern int ImageSpaceEffectWaterDisplacement_TransMatrixRowTwo_g;
 extern int ImageSpaceEffectWaterDisplacement_TransMatrixRowTwo_b;
 extern int ImageSpaceEffectWaterDisplacement_TransMatrixRowTwo_a;
 
-int init_ImageSpaceEffectWaterDisplacement_TransMatrixRowTwo()
+void init_ImageSpaceEffectWaterDisplacement_TransMatrixRowTwo()
 {
     ImageSpaceEffectWaterDisplacement_TransMatrixRowTwo = NiColorA_BLACK;
     ImageSpaceEffectWaterDisplacement_TransMatrixRowTwo_g = NiColorA_BLACK_g;
     ImageSpaceEffectWaterDisplacement_TransMatrixRowTwo_b = NiColorA_BLACK_b;
     ImageSpaceEffectWaterDisplacement_TransMatrixRowTwo_a = NiColorA_BLACK_a;
-    return NiColorA_BLACK_a;
 }
 
 // @f4 0x142b4e480  bsshader/ImageSpaceEffectWaterDisplacement.cpp:40

@@ -821,13 +821,6 @@ public:
 } // namespace Json
 extern bool ReadJSONFile(const char *, Json::Value &) throw();
 extern int FormatTextBuffer(char *, size_t, const char *, ...) throw();
-class BSFixedString {
-public:
-  const char *pData;
-  BSFixedString(const char *) throw();
-  BSFixedString(const BSFixedString &) throw();
-  ~BSFixedString() throw();
-};
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *) throw();

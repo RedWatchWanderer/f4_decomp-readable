@@ -3348,55 +3348,6 @@ void* bnet_Ugc_CreationClubAuthorData_scalar_deleting_dtor(void* apArg1, int apA
     return apArg1;
 }
 
-// @f4 0x142633e80
-namespace ns_bnet_Ugc_ListPlatformsRequest_scalar_deleting_dtor {
-// HttpRequest vftable installed while the base subobjects are destroyed.  // src: PDB 1.10.155
-extern const unsigned char bnet_HttpRequest_vftable_FixedVector[];
-
-extern "C" {
-// MemoryManager deallocation used by the deleting destructor path.
-void operator_delete_BGSAIWorldLocation(void* block);
-// bnet::BaseHttpRequest::~BaseHttpRequest  // src: PDB 1.10.155
-void bnet_BaseHttpRequest_dtor(void* self);
-// bnet::_impl::JsonBuilder::~JsonBuilder  // src: PDB 1.10.155
-void bnet_impl_JsonBuilder_dtor(void* self);
-}
-
-// bnet::Ugc::ListPlatformsRequest layout.  // src: PDB 1.10.155
-struct ListPlatformsRequest {
-    const unsigned char* vftable;                       // 0x0000
-    char pad0[0x215d8 - 0x08];                          // 0x0008
-    char jsonBuilder[0x22648 - 0x215d8];                // 0x215d8
-    void* callbackArgument;                             // 0x22648
-    void* callbackFunction;                             // 0x22650
-};
-
-// bnet::Ugc::ListPlatformsRequest::`vector_deleting_destructor'  // src: PDB 1.10.155
-ListPlatformsRequest* bnet_Ugc_ListPlatformsRequest_scalar_deleting_dtor(ListPlatformsRequest* self, int flags)
-{
-    try {
-        self->vftable = bnet_HttpRequest_vftable_FixedVector;
-
-        void (*callback)(void*) = (void (*)(void*))self->callbackFunction;
-        if (callback != nullptr)
-            callback(self->callbackArgument);
-        self->callbackArgument = nullptr;
-
-        bnet_impl_JsonBuilder_dtor(&self->jsonBuilder);
-        __nop();
-        bnet_BaseHttpRequest_dtor(self);
-
-        if ((flags & 1) != 0)
-            operator_delete_BGSAIWorldLocation(self);
-
-        return self;
-    } catch (...) {
-        operator_delete_BGSAIWorldLocation(self);
-        throw;
-    }
-}
-}   // namespace ns_bnet_Ugc_ListPlatformsRequest_scalar_deleting_dtor
-
 // @f4 0x142635d90
 namespace ns_bnet_Ugc_ListProductsRequest_scalar_deleting_dtor {
 extern "C" {

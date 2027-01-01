@@ -1076,10 +1076,10 @@ void atexit_BSScript_Constants_sBaseObjectNameC_TESParameters();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ScriptObject" string and schedules its release.  src: STRING "ScriptObject"
-int init_BSScript_Constants_sBaseObjectNameC_TESParameters()
+void init_BSScript_Constants_sBaseObjectNameC_TESParameters()
 {
     BSFixedString_ctor_char(&sBaseObjectNameC_TESParameters, "ScriptObject");
-    return atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_TESParameters);
+    atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_TESParameters);
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_TESParameters
 
@@ -1105,10 +1105,10 @@ void atexit_BSScript_Constants_sSelfVarNameC_TESParameters();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "self" string and schedules its release.  src: STRING "self"
-int init_BSScript_Constants_sSelfVarNameC_TESParameters()
+void init_BSScript_Constants_sSelfVarNameC_TESParameters()
 {
     BSFixedString_ctor_char(&sSelfVarNameC_TESParameters, "self");
-    return atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_TESParameters);
+    atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_TESParameters);
 }
 
 // @f4 0x142a63b10  bsscript/bsscriptconstants.h:44
@@ -1120,10 +1120,10 @@ void atexit_BSScript_Constants_sStateVarNameC_TESParameters();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "::State" string and schedules its release.  src: STRING "::State"
-int init_BSScript_Constants_sStateVarNameC_TESParameters()
+void init_BSScript_Constants_sStateVarNameC_TESParameters()
 {
     BSFixedString_ctor_char(&sStateVarNameC_TESParameters, "::State");
-    return atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_TESParameters);
+    atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_TESParameters);
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_TESParameters
 
@@ -1150,10 +1150,10 @@ void atexit_ScriptShared_sUserFlagConditional_TESParameters();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "conditional" string and schedules its release.  src: STRING "conditional"
-int init_ScriptShared_sUserFlagConditional_TESParameters()
+void init_ScriptShared_sUserFlagConditional_TESParameters()
 {
     BSFixedString_ctor_char(&sUserFlagConditional_TESParameters, "conditional");
-    return atexit_atonexit(atexit_ScriptShared_sUserFlagConditional_TESParameters);
+    atexit_atonexit(atexit_ScriptShared_sUserFlagConditional_TESParameters);
 }
 }   // namespace ns_init_ScriptShared_sUserFlagConditional_TESParameters
 

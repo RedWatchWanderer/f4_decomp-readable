@@ -1,4 +1,5 @@
 // Functions of shared/animation/DynamicIdleDataSingleton in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
@@ -11,20 +12,13 @@
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "BSTSingletonSDM.h"
 #include "BSTEventSink.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400382a0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_DynamicIdleDataSingletonHelper {
 // BSTArray_ConstructItems_DynamicIdleDataSingletonHelper: fills a run of slots of an array of string pairs with copies of one pair, building each copy in
 // place. BSFixedString's copy constructor is bound by name; the pair and the array are private stand-ins in own
 // words.
-
-class BSFixedString  // src: symbol map
-{
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* data;
-};
 
 struct FileInfo
 {

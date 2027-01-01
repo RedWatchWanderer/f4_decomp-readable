@@ -136,10 +136,10 @@ extern "C" void BSMultiIndexTriShapeUtils_ProcessMultiIndexShaderProperty(NiNode
 void* BSVisit_TraverseScenegraphGeometries_DoClearMultiIndexData(void* object, Scratch* scratch);
 
 // Calls BSVisit_TraverseScenegraphGeometries_DoClearMultiIndexData with a scratch output it does not read back.
-void* BSMultiIndexTriShapeUtils_ClearMultiIndexData(void* apNode)
+void BSMultiIndexTriShapeUtils_ClearMultiIndexData(void* apNode)
 {
     Scratch clearDataFunctor;
-    return BSVisit_TraverseScenegraphGeometries_DoClearMultiIndexData(apNode, &clearDataFunctor);
+    BSVisit_TraverseScenegraphGeometries_DoClearMultiIndexData(apNode, &clearDataFunctor);
 }
 
 // @f4 0x142841930  bsshader/BSMultiIndexTriShapeUtils.cpp:35
@@ -710,7 +710,7 @@ int BSVisit_TraverseScenegraphGeometries_DoProcessShaderProperty(NiAVObject* apA
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -731,7 +731,7 @@ RefCell42a* NiPointer_BSMultiIndexTriShape_operator_assign(RefCell42a* self, Ref
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

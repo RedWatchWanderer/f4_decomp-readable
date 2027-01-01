@@ -46,6 +46,18 @@ void* Scaleform_GFx_Stream_ctor_File(Stream* apThis, void* pinput, void* pheap, 
 // @f4 0x1422f9df0  Scaleform/gfx/GFx_Stream.cpp:48
 // src: PC_PDB_2019 0x1422f9df0 (declaration types; members are read and written at byte offsets)
 
+namespace Scaleform
+{
+    namespace GFx
+    {
+        struct ParseControl
+        {
+            char pad0[0x18];
+            uint32_t ParseFlags; // +0x18
+        };
+    }
+}
+
 extern uint8_t Scaleform_GFx_Stream_vftable[];
 void Scaleform_RefCountImpl_Release(uint8_t*);
 void Scaleform_StringDH_ctor_MemoryHeap_SF_String(uint8_t*, uint8_t*);
@@ -75,7 +87,7 @@ uint8_t* Scaleform_GFx_Stream_ctor_uchar(uint8_t* self, uint64_t pbuffer, uint32
     *(uint64_t*)(self + 0x8) = plog;
     *(uint64_t*)(self + 0x10) = pparseControl;
     if ((pparseControl != (uint64_t)0)) {
-        v1 = *(uint32_t*)((uint8_t*)(uint8_t*)pparseControl + 0x18);
+        v1 = ((Scaleform::GFx::ParseControl*)pparseControl)->ParseFlags;
         v2 = pparseControl;
     } else {
         v1 = 0;
@@ -127,7 +139,7 @@ struct MemoryHeap
     virtual void unk50();
     virtual void unk58();
     virtual void unk60();
-    virtual void unk68();
+    virtual void Free();
 };
 
 extern "C" void Scaleform_RefCountImpl_Release(void* owner);
@@ -140,7 +152,7 @@ void Scaleform_GFx_Stream_dtor(Stream* holder)
     if (_InterlockedDecrement(&counted->refCount) == 0)
     {
         MemoryHeap* manager = (MemoryHeap*)Scaleform_Memory_pGlobalHeap;
-        manager->unk68();
+        manager->Free();
     }
 
     if (holder->pInput != 0)
@@ -3151,13 +3163,13 @@ struct Stream
     void* pInput; // +0x20
     uint8_t pad28[0x8];
     unsigned char m30; // +0x30
-    int ShutDown();
+    void ShutDown();
 };
 
 void Scaleform_RefCountImpl_Release(void*);
 void Scaleform_String_Clear(void*);
 
-int Stream::ShutDown()
+void Stream::ShutDown()
 {
     Scaleform_String_Clear(&m30);
     if (pInput != 0)
@@ -3167,7 +3179,6 @@ int Stream::ShutDown()
     pInput = 0;
     pLog = 0;
     pParseControl = 0;
-    return 0;
 }
 }   // namespace ns_Scaleform_GFx_Stream_ShutDown
 

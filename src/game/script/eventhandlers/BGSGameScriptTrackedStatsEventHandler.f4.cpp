@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptTrackedStatsEventHandler in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
@@ -902,13 +903,6 @@ template void BSTArray<TrackedStatTarget>::ConditionalRemove<lambda_1c5c8b85905e
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_StatsEventList {
 extern void BSTSmartPointerIntrusiveRefCount_Release_StatsEventList(void* ptr);
 extern void BSFixedString_dtor(void* str);
-
-struct BSFixedString {
-    uint64_t pData;
-    __forceinline ~BSFixedString() {
-        BSFixedString_dtor(this);
-    }
-};
 
 struct SmartPtr {
     void* ptr;

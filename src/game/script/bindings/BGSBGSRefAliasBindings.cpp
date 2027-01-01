@@ -279,9 +279,9 @@ extern void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(Na
 struct PapyrusVM;
 struct VMDispatch {
   void (*precedingMethods[27])();
-  void (*bindNativeMethod)(PapyrusVM *, NativeFunctionBase *);
+  void (*BindNativeMethod)(PapyrusVM *, NativeFunctionBase *);
   void (*nextMethod)();
-  void (*setCallableFromTasklets)(PapyrusVM *, const char *, const char *,
+  void (*SetCallableFromTasklets)(PapyrusVM *, const char *, const char *,
                                   bool);
 };
 struct PapyrusVM {
@@ -402,33 +402,33 @@ void GameScript_BindBGSRefAliasToScript(PapyrusVM **apVM) {
     NativeFunctionBase *function = memory
         ? BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_ctor(memory, "ApplyToRef", object, GameScript_mem_ReferenceAlias_ApplyToRef, apVM)
         : 0;
-    (*apVM)->methods->bindNativeMethod(*apVM, function);
+    (*apVM)->methods->BindNativeMethod(*apVM, function);
   }
-  (*apVM)->methods->bindNativeMethod(*apVM,
+  (*apVM)->methods->BindNativeMethod(*apVM,
       new NativeFunction0<BGSRefAlias, void>("Clear", object, GameScript_mem_ReferenceAlias_Clear, BSScript_NativeFunction0_BGSRefAlias_void_vftable));
-  (*apVM)->methods->setCallableFromTasklets(*apVM, object, "Clear", true);
+  (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "Clear", true);
   {
     void *memory = NativeFunctionBase::operator new(sizeof(NativeFunction0<BGSRefAlias, void>));
     NativeFunctionBase *function = memory
         ? BSScript_NativeFunction0_BGSRefAlias_TESObjectREFR_ctor(memory, "GetReference", object, GameScript_mem_ReferenceAlias_GetReference, apVM)
         : 0;
-    (*apVM)->methods->bindNativeMethod(*apVM, function);
+    (*apVM)->methods->BindNativeMethod(*apVM, function);
   }
-  (*apVM)->methods->setCallableFromTasklets(*apVM, object, "GetReference", true);
+  (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "GetReference", true);
   {
     void *memory = NativeFunctionBase::operator new(sizeof(NativeFunction0<BGSRefAlias, void>));
     NativeFunctionBase *function = memory
         ? BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_ctor(memory, "ForceRefTo", object, GameScript_mem_ReferenceAlias_ForceRefTo, apVM)
         : 0;
-    (*apVM)->methods->bindNativeMethod(*apVM, function);
+    (*apVM)->methods->BindNativeMethod(*apVM, function);
   }
-  (*apVM)->methods->setCallableFromTasklets(*apVM, object, "ForceRefTo", true);
+  (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "ForceRefTo", true);
   {
     void *memory = NativeFunctionBase::operator new(sizeof(NativeFunction0<BGSRefAlias, void>));
     NativeFunctionBase *function = memory
         ? BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_ctor(memory, "RemoveFromRef", object, GameScript_mem_ReferenceAlias_RemoveFromRef, apVM)
         : 0;
-    (*apVM)->methods->bindNativeMethod(*apVM, function);
+    (*apVM)->methods->BindNativeMethod(*apVM, function);
   }
   registration.restore();
 }
@@ -1096,7 +1096,7 @@ void* BSScript_TypeTraits_BGSRefAlias_ExtractFromVariable(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0xa1u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0xa1u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -1105,7 +1105,7 @@ void* BSScript_TypeTraits_BGSRefAlias_ExtractFromVariable(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0xa1u, handle);
             }
         }
@@ -1408,10 +1408,10 @@ void BSFixedString_ctor_char(void* string, const char* text);   // fixed-string 
 void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSRefAliasBindings();                                 // its exit-time destructor
 int atexit_atonexit(void (*function)());                // atexit
 
-int init_BSScript_Constants_sEmptyStateNameC_BGSBGSRefAliasBindings()
+void init_BSScript_Constants_sEmptyStateNameC_BGSBGSRefAliasBindings()
 {
     BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSRefAliasBindings, "");
-    return atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSRefAliasBindings);
+    atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSRefAliasBindings);
 }
 
 // @f4 0x142ad7a80  bsscript/bsscriptconstants.h:45

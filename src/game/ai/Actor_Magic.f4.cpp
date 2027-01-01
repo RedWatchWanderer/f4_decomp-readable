@@ -1595,7 +1595,7 @@ public:
     virtual void vfunc_261();
     virtual void vfunc_262();
     virtual void vfunc_263();
-    virtual void AddSkillUsage(void* apSkill, float afAmount, MagicItem* apMagicItem);
+    virtual void UseSkill(void* apSkill, float afAmount, MagicItem* apMagicItem);
 
     void InitCommandedActor(Actor* apCommander, ActiveEffect* apActiveEffect);
     bool IsFollowing(Actor* apActor);
@@ -1637,7 +1637,7 @@ void Actor::UpdateCommandedActor(Actor* apCommander, ActiveEffect* apActiveEffec
             data.fMagnitude = 0.0f;
             data.bCustom = false;
             if (apActiveEffect->pSpell->GetSkillUsageData(data) && data.bCustom)
-                spcaster->AddSkillUsage(data.pSkill, data.fMagnitude, apActiveEffect->pSpell);
+                spcaster->UseSkill(data.pSkill, data.fMagnitude, apActiveEffect->pSpell);
         }
 
         apActiveEffect->uiFlags |= ::ActiveEffect::CUSTOM_SKILL_USE_FLAG;

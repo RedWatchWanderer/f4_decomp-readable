@@ -2757,7 +2757,7 @@ struct FilterEffect   // the members used here
     layout::Render_BundleEntry EndEntry;   // 0x60
 };
 
-uint64_t Scaleform_Render_FilterEffect_GetRange(FilterEffect* self, layout::Render_BundleEntryRange* result)
+void Scaleform_Render_FilterEffect_GetRange(FilterEffect* self, layout::Render_BundleEntryRange* result)
 {
     const uint8_t value1 = self->Contributing;
     if (!(value1 == 0)) {
@@ -2765,7 +2765,7 @@ uint64_t Scaleform_Render_FilterEffect_GetRange(FilterEffect* self, layout::Rend
         result->pFirst = &self->StartEntry;
         result->Length = value2;
         result->pLast = &self->EndEntry;
-        return reinterpret_cast<uint64_t>(&self->EndEntry);
+        return;
     }
     const uint64_t value2 = reinterpret_cast<uint64_t>(self->EndEntry.pNextPattern);
     const uint32_t value3 = self->Length;
@@ -2773,7 +2773,6 @@ uint64_t Scaleform_Render_FilterEffect_GetRange(FilterEffect* self, layout::Rend
     result->pFirst = value4;
     result->pLast = reinterpret_cast<layout::Render_BundleEntry*>(value2);
     result->Length = value3;
-    return reinterpret_cast<uint64_t>(value4);
 }
 }   // namespace ns_Scaleform_Render_FilterEffect_GetRange
 
@@ -3561,7 +3560,7 @@ struct VTable
 {
     void* pTraits;
     void (*pNext)(void*, void*);
-    void (*unk10)(void*, void*);
+    void (*Release)(void*, void*);
 };
 
 struct UserDataState
@@ -3594,13 +3593,13 @@ void UserDataEffect::rebuildBundles(UserDataState* state)
     sourceVtable->pNext(pair->first, sourceArg);
 
     VTable* ownerVtable = *(VTable**)StartEntry_Key.first;
-    ownerVtable->unk10(StartEntry_Key.first, StartEntry_Key.second);
+    ownerVtable->Release(StartEntry_Key.first, StartEntry_Key.second);
 
     StartEntry_Key.first = pair->first;
     StartEntry_Key.second = pair->second;
 
     VTable* finalVtable = *(VTable**)buffer[0];
-    finalVtable->unk10(buffer[0], buffer[1]);
+    finalVtable->Release(buffer[0], buffer[1]);
 }
 }   // namespace ns_Scaleform_Render_UserDataEffect_rebuildBundles
 

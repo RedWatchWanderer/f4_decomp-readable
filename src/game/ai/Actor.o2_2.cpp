@@ -1,4 +1,5 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
@@ -246,11 +247,6 @@ struct Object {
     ObjectVTable* vtable;  // 0x00
 };
 
-// The event node: its kind byte sits at 0x1a.  src: reasoned name
-struct TESForm {
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;  // 0x1a
-};
 
 // The event being handled.  src: reasoned name
 struct EquippedItem {
@@ -768,12 +764,6 @@ int UpdateFightReaction(unsigned int selector, void* object, void* data)
 
 // @f4 0x140dcac70  game/ai/Actor.cpp:24576
 namespace ns_GetVATSPickFilter {
-class BSFixedString {
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-    void* pData;
-};
 
 extern uint32_t eFXColliderLayer;
 extern void* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
@@ -2012,11 +2002,6 @@ extern "C" uint32_t Actor_lambda_3c5f421d_operator_call(FindFunctor* self, const
 
 // @f4 0x140dcd220  game/ai/Actor.cpp:34226
 namespace ns_Actor_lambda_3c472706_operator_call {
-struct TESForm
-{
-    char pad00[0x1a];
-    uint8_t cFormType;               // 0x1a
-};
 
 struct Inner;
 
@@ -3092,12 +3077,6 @@ uint32_t Actor_lambda_377511b3_operator_call(char* self, char* arEquippedWeapon)
 
 // @f4 0x140dce350  game/misc/ActorUtils.h:61
 namespace ns_Actor_lambda_ca9b9bcf_operator_call {
-class TESForm
-{
-public:
-    char pad00[0x1A];
-    uint8_t cFormType;           // 0x1A
-};
 
 // The actor's inventory-change listener interface (slot 6 takes the signed count).
 class Actor
@@ -6230,10 +6209,6 @@ void ExtraInteraction::ForEach(void* arFunctor)
 
 // @f4 0x140dd1cc0  bscore/BSTArray.h:712
 namespace ns_BSTArray_TESBoundObject_BSTArrayHeapAllocator_ForEach_lambda_168a5c8f {
-struct TESForm {
-    uint8_t pad0[0x1a];
-    uint8_t cFormType;
-};
 
 struct TBO_InstanceData {
     virtual ~TBO_InstanceData();
@@ -6281,11 +6256,6 @@ int BSTArray_TESBoundObject_BSTArrayHeapAllocator_ForEach_lambda_168a5c8f(const 
 
 // @f4 0x140dd1dc0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_16bf7479 {
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
-};
 
 struct EquippedItem
 {
@@ -7699,7 +7669,6 @@ struct Object;
 struct Object2;
 struct Object3;
 struct Object4;
-struct TESForm;
 struct Object6;
 struct Object7;
 struct EquippedWeapon;
@@ -7712,12 +7681,6 @@ struct Object3
 struct Object4
 {
     unsigned char m0; // +0x0
-};
-
-struct TESForm
-{
-    uint8_t pad0[0x1a];
-    unsigned char cFormType; // +0x1a
 };
 
 struct Object6
@@ -8001,12 +7964,6 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_4512e3f0
 // target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
 // filter are private stand-ins; BSTArray's begin/end are written as the shared header's fields allow.
 
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
-};
-
 struct EquippedWeapon
 {
     TESForm* Item_pObject;
@@ -8150,11 +8107,6 @@ int TrackedItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda
 // @f4 0x140dd2e80  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_5231fff4 {
 
-// A form's type byte.  src: F4SE (GameForms.h, formType at 0x1A)
-struct TESForm {
-    char pad00[0x1A];
-    unsigned char cFormType;  // +0x1A
-};
 
 
 // A form together with its instance data.  src: PDB 1.10.155
@@ -8496,7 +8448,7 @@ struct Actor {
     virtual void s159();
     virtual void s160();
     virtual void s161();
-    virtual __int64 s162(int, __int64);
+    virtual __int64 GetBiped(int, __int64);
 };
 
 __declspec(noalias) void Actor_AdjustArrowsInQuiver(__int64, __int64, int, int);
@@ -8567,7 +8519,7 @@ struct BA_167e { struct E { char b[40]; }; E* data; __int64 pad; unsigned int si
                     v1025 = (__int64)(*(__int64*)((char*)(v1018) + 16));
                     v1026.rz_v = (unsigned int)(*(int*)((char*)(v1010.rz_v) + 24));
                     v1027 = (__int64)(*(__int64*)((char*)(v1025)));
-                    v1032 = (__int64)((Actor*)(v1025))->s162((int)((int)(v1023)), (__int64)(v1017));
+                    v1032 = (__int64)((Actor*)(v1025))->GetBiped((int)((int)(v1023)), (__int64)(v1017));
                     v1041 = (__int64)(*(__int64*)((char*)(v1018) + 16));
 
                     v1043 = (__int64)(v1032);
@@ -8693,11 +8645,6 @@ uint32_t EntryArray::BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lamb
 
 // @f4 0x140dd3220  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_800ab743 {
-struct TESForm
-{
-    char pad00[0x1a];
-    uint8_t cFormType;               // 0x1a
-};
 
 struct EquippedItem
 {
@@ -8793,12 +8740,6 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_8f566b79
 // BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_8f566b79: hands each item of an array whose object has the filter's type to Actor_lambda_a33f43eb_operator_call with the filter's
 // target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
 // filter are private stand-ins; BSTArray's begin/end are written as the shared header's fields allow.
-
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
-};
 
 struct EquippedWeapon
 {
@@ -8925,12 +8866,6 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_98ac00c4
 // target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
 // filter are private stand-ins; BSTArray's begin/end are written as the shared header's fields allow.
 
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
-};
-
 struct EquippedWeapon
 {
     TESForm* Item_pObject;
@@ -9025,11 +8960,6 @@ void ExtraInteraction::ForEach(void* arFunctor)
 
 // @f4 0x140dd3730  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a1711b5a {
-struct TESForm
-{
-    char pad00[0x1a];
-    uint8_t cFormType;               // 0x1a
-};
 
 struct EquippedItem
 {
@@ -9391,12 +9321,6 @@ struct ArrayElementDeleter {
 }
 
 
-// A form.  src: RTTI; layout src: modding community (TESForm, form type at +0x1a)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 // The instance data of a base object (its mods).  src: RTTI
 
@@ -9454,7 +9378,7 @@ public:
 struct ReleaseSoundsBa68b3c5 {
     BSContainer::ForEachResult operator()(EquippedItem& item)
     {
-        if (item.item.object->formType == formType) {
+        if (item.item.object->cFormType == formType) {
             static_cast<EquippedWeaponData*>(item.data.get())->EquippedWeaponData_ReleaseSounds(false);
         }
         return BSContainer::Continue;
@@ -9513,15 +9437,6 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_c535e4f1
 // @f4 0x140dd3be0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_db719a40 {
 
-class TESForm {
-public:
-    uint64_t unk00;
-    uint64_t SourceFiles_pArray;
-    uint64_t unk10;
-    uint16_t sInGameFormFlags;
-    uint8_t formType;
-};
-
 class TESObjectWEAP : public TESForm {};
 
 
@@ -9554,7 +9469,7 @@ struct ReparentWeaponsFunctor {
     ActorOwner* const& owner;
 
     BSContainer::ForEachResult operator()(const EquippedItem& item) const {
-        TESObjectWEAP* weapon = item.object->formType == formType ? static_cast<TESObjectWEAP*>(item.object) : 0;
+        TESObjectWEAP* weapon = item.object->cFormType == formType ? static_cast<TESObjectWEAP*>(item.object) : 0;
         if (weapon) {
             TaskQueueInterface_pInstance->QueueReparentWeapon(owner->actor, weapon, item.equipIndex, false);
         }
@@ -9600,7 +9515,6 @@ BSContainer::ForEachResult EquippedItemArray::BSTArray_EquippedItem_BSTArrayHeap
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_dee7d91d {
 namespace BSContainer{enum ForEachResult{Stop,Continue};}
 class ActorValueInfo;class TESBoundObject:public TESForm{};
-template<class T>class NiPointer{public:T* m_pObject;};
 template<class T>class BSTArrayConstIterator{const T* item;public:BSTArrayConstIterator():item(0){}explicit BSTArrayConstIterator(const T* p):item(p){}const T& operator*()const{return *item;}bool operator!=(const T* end)const{return item!=end;}BSTArrayConstIterator& operator++(){++item;return *this;}};
 template<class T,class A>class BSTArray:public A,public BSTArrayBase{public:BSTArrayConstIterator<T> begin()const{if(size==0)return BSTArrayConstIterator<T>();return BSTArrayConstIterator<T>(static_cast<const T*>(this->data));}const T* end()const{if(size==0)return 0;return static_cast<const T*>(this->data)+size;}template<class F>BSContainer::ForEachResult ForEach(const F& functor)const{BSTArrayConstIterator<T> current=begin();const T* finish=end();BSContainer::ForEachResult result=BSContainer::Continue;for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::Continue)break;}return result;}};
 class BGSObjectInstance{public:TESBoundObject* pObject;TBO_InstanceData* spInstanceData;};class EquippedItem{public:BGSObjectInstance Item;const BGSEquipSlot* pEquipSlot;BGSEquipIndex EquipIndex;NiPointer<EquippedItemData> spData;};
@@ -9612,7 +9526,7 @@ struct WeaponSetupAction{Actor* actor;const bool& playIdle;
  void operator()(const EquippedItem& entry,BGSEquipIndex index)const{
  const BGSObjectInstance& item=entry.Item;
  const BGSObjectInstanceT<TESObjectWEAP>& instance=static_cast<const BGSObjectInstanceT<TESObjectWEAP>&>(item);
- static_cast<EquippedWeaponData*>(entry.spData.m_pObject)->PreloadWeapon(actor,instance);static_cast<EquippedWeaponData*>(entry.spData.m_pObject)->SetupFireSounds(*actor,instance);
+ static_cast<EquippedWeaponData*>(entry.spData.getPtr())->PreloadWeapon(actor,instance);static_cast<EquippedWeaponData*>(entry.spData.getPtr())->SetupFireSounds(*actor,instance);
  if(playIdle){const TESObjectWEAP::InstanceData* data=static_cast<const TESObjectWEAP::InstanceData*>(static_cast<const void*>(item.spInstanceData));BGSSoundDescriptorForm* sound=data?data->pIdleSound:static_cast<const TESObjectWEAP*>(item.pObject)->GetIdleSound();if(sound)ActorSounds::PlayWeaponIdleSound(*actor,index,*sound);}
  }
 };
@@ -9631,12 +9545,6 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_f00d9f8d
 // BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_f00d9f8d: hands each item of an array whose object has the filter's type to Actor_lambda_05b5fd17_operator_call with the filter's
 // target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
 // filter are private stand-ins; BSTArray's begin/end are written as the shared header's fields allow.
-
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
-};
 
 struct EquippedWeapon
 {
@@ -13056,14 +12964,6 @@ enum ForEachResult : __int32 {
 
 struct LocalAIProcess;
 
-struct TESForm {
-	__int64 pad0;
-	__int64 pad8;
-	__int64 pad10;
-	unsigned __int16 pad18;
-	unsigned char cFormType;
-};
-
 struct EquippedItem {
 	TESForm* pObject;
 	__int64 pad8;
@@ -13147,14 +13047,6 @@ enum ForEachResult : __int32 {
 }
 
 struct LocalAIProcess;
-
-struct TESForm {
-	__int64 pad0;
-	__int64 pad8;
-	__int64 pad10;
-	unsigned __int16 pad18;
-	unsigned char cFormType;
-};
 
 struct EquippedItem {
 	TESForm* pObject;
@@ -13240,14 +13132,6 @@ enum ForEachResult : __int32 {
 
 struct LocalAIProcess;
 
-struct TESForm {
-	__int64 pad0;
-	__int64 pad8;
-	__int64 pad10;
-	unsigned __int16 pad18;
-	unsigned char cFormType;
-};
-
 struct EquippedItem {
 	TESForm* pObject;
 	__int64 pad8;
@@ -13317,10 +13201,6 @@ BSContainer::ForEachResult __fastcall AIProcess_ForEachEquippedItem_lambda_55818
 
 // @f4 0x140dd7370  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_5a7c05b1 {
-struct TESForm {
-    char field_00[0x1a];
-    uint8_t cFormType;
-};
 
 struct EquippedItem {
     TESForm* Item_pObject;
@@ -13399,14 +13279,6 @@ public:
     T* end() const { return size ? data + size : 0; }
 };
 
-// src: PC_PDB_2019 (TESForm, reduced)
-class TESForm
-{
-public:
-    void* vtable;                 // 00
-    char pad08[0x12];             // 08
-    unsigned char cFormType;       // 1a
-};
 
 
 struct RemoveTorchFunctor;
@@ -13609,12 +13481,6 @@ extern float appTimer_fDelta;
 struct Target;
 void AimModel_Update(Target* target, float value) throw();
 
-struct TESForm
-{
-	char pad00[0x1a];
-	uint8_t cFormType;           // 0x1a
-};
-
 struct EntryTarget
 {
 	char pad00[0x20];
@@ -13729,11 +13595,6 @@ struct BSAutoLock {
     BSSpinLock* lock;
 };
 
-struct TESForm {
-    uint8_t unknown00[0x1a];
-    uint8_t cFormType;
-};
-
 struct EquippedWeapon {
     TESForm* Item_pObject;
     uint8_t unknown08[0x20];
@@ -13833,14 +13694,6 @@ enum ForEachResult : __int32 {
 }
 
 struct LocalAIProcess;
-
-struct TESForm {
-	__int64 pad0;
-	__int64 pad8;
-	__int64 pad10;
-	unsigned __int16 pad18;
-	unsigned char cFormType;
-};
 
 struct EquippedItem {
 	TESForm* pObject;
@@ -13989,14 +13842,6 @@ enum ForEachResult : __int32 {
 
 struct LocalAIProcess;
 
-struct TESForm {
-	__int64 pad0;
-	__int64 pad8;
-	__int64 pad10;
-	unsigned __int16 pad18;
-	unsigned char cFormType;
-};
-
 struct EquippedItem {
 	TESForm* pObject;
 	__int64 pad8;
@@ -14081,12 +13926,6 @@ struct BSAutoLock
     }
 
     BSSpinLock* lock;
-};
-
-struct TESForm
-{
-    char pad00[0x1a];
-    uint8_t cFormType;                   // 0x1a
 };
 
 struct Handler
@@ -15600,12 +15439,6 @@ struct Context
 {
     Actor* __this;
     uint8_t* btransacts;
-};
-
-struct TESForm
-{
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;
 };
 
 struct BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal
@@ -17617,7 +17450,7 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_Player
 Singleton* BSTGlobalEvent_EventSource_PlayerCommandTypeEvent_ctor(void* source, void* descriptor);
 void* BSTEventSource_PlayerCommandTypeEvent_Notify(void* object, void* context);
 
-void* BSTGlobalEvent_Notify_PlayerCommandTypeEvent(void* context)
+void BSTGlobalEvent_Notify_PlayerCommandTypeEvent(void* context)
 {
     Singleton* singleton = BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent;
     if (singleton == NULL)
@@ -17625,7 +17458,7 @@ void* BSTGlobalEvent_Notify_PlayerCommandTypeEvent(void* context)
         singleton = BSTGlobalEvent_EventSource_PlayerCommandTypeEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCommandTypeEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unknown010);
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent = singleton;
     }
-    return BSTEventSource_PlayerCommandTypeEvent_Notify(&singleton->unknown010, context);
+    BSTEventSource_PlayerCommandTypeEvent_Notify(&singleton->unknown010, context);
 }
 
 // @f4 0x140ddc1f0  game/ai/combat/CombatController.h:297
@@ -20501,9 +20334,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -20525,13 +20358,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_0b9c2137(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = Actor_lambda_0b9c2137_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -20552,9 +20385,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -20576,13 +20409,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_4a732a31(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = Actor_lambda_4a732a31_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {

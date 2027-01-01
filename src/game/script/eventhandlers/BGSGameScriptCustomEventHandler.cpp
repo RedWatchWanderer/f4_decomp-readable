@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptCustomEventHandler in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
@@ -724,7 +725,7 @@ void BSFixedString_ctor_char(void* object, const char* text);
 void atexit_atonexit(void* target);
 bool GameScript_CustomEventHandler_DumpInformationToLogImpl(void* object, bool flag, void* arg2, void* arg3, Object* name, void* arg4);
 
-bool GameScript_CustomEventHandler_DumpPersistenceInformationToLog(void* object, void* apLinePrefix, void* aObject, void* arLogger)
+void GameScript_CustomEventHandler_DumpPersistenceInformationToLog(void* object, void* apLinePrefix, void* aObject, void* arLogger)
 {
     uint32_t flags = BSFixedString_QEmptyString_local_static_guard;
     Object* name = &BSFixedString_QEmptyString_empty;
@@ -736,7 +737,7 @@ bool GameScript_CustomEventHandler_DumpPersistenceInformationToLog(void* object,
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
     }
 
-    return GameScript_CustomEventHandler_DumpInformationToLogImpl(object, true, apLinePrefix, aObject, name, arLogger);
+    GameScript_CustomEventHandler_DumpInformationToLogImpl(object, true, apLinePrefix, aObject, name, arLogger);
 }
 }   // namespace ns_GameScript_CustomEventHandler_DumpPersistenceInformationToLog
 
@@ -942,13 +943,6 @@ void GameScript::CustomEventHandler::DumpInformationToLogImpl(bool aIncludePersi
 
 // @f4 0x141313b80  game/script/eventhandlers/BGSGameScriptCustomEventHandler.cpp:91
 namespace ns_GameScript_Internal_CustomEventRelay_CustomEventToFunctionName {
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string) throw();
-
-    const char* pData;
-};
 
 
 struct BSStaticStringT_1024
@@ -1057,7 +1051,7 @@ struct IVMSaveLoadInterface;
 
 struct SaveLoadInterfaceVtbl {
     uint64_t pad[0xa0 / 8];
-    void* (*getScriptObject)(IVMSaveLoadInterface* self);
+    void* (*GetWritableStringTable)(IVMSaveLoadInterface* self);
 };
 
 struct IVMSaveLoadInterface {
@@ -1075,7 +1069,7 @@ void CustomEventRelay::PreSave(IVMSaveLoadInterface* arSaveLoadInterface) const
     TableIterator last = events.end();
     while (it != last) {
         SaveLoadInterfaceVtbl* vtbl = arSaveLoadInterface->vtbl;
-        void* scriptObject = vtbl->getScriptObject(arSaveLoadInterface);
+        void* scriptObject = vtbl->GetWritableStringTable(arSaveLoadInterface);
         BSScript_Internal_WritableStringTable_AddToStringTable(scriptObject, it.cur);
         ++it;
     }
@@ -1950,12 +1944,6 @@ int BGSGameScriptCustomEventHandler_lambda_6a5e608e_operator_call(const void* sr
 // @f4 0x1413156a0  game/script/eventhandlers/BGSGameScriptCustomEventHandler.cpp:410
 namespace ns_BGSGameScriptCustomEventHandler_lambda_d238acb2_operator_call {
 
-class BSFixedString {
-public:
-    const char* QString() const;
-    BSFixedString& operator=(const char* str);
-};
-
 namespace BSScript {
 class Object {
 public:
@@ -2176,14 +2164,6 @@ int BGSGameScriptCustomEventHandler_lambda_2e810bba_operator_call(Context* conte
 namespace ns_BGSGameScriptCustomEventHandler_lambda_e2db3016_operator_call {
 // Builds the description "%s%s listening for event %s from %s" of an event registration in stack buffers and stores
 // the resulting string in a_result.  src: string in the executable
-
-class BSFixedString  // src: RTTI
-{
-public:
-	BSFixedString& operator=(const char* a_string);
-
-	const char* pData;  // 00
-};
 
 struct BSStaticStringT_1024
 {
@@ -2446,12 +2426,6 @@ int BGSGameScriptCustomEventHandler_lambda_0fad5b1f_operator_call(Lambda* self, 
 namespace ns_BGSGameScriptCustomEventHandler_lambda_56f6ce5b_operator_call {
 struct lambda_56f6ce5b { const char* apLinePrefix; };   // the members used here
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* a_string);
-};
-
 // Fixed 1 KB text buffer filled by a printf-style formatter.
 struct BSStaticStringT_1024
 {
@@ -2646,12 +2620,6 @@ int CustomEventLogFunctor::operator()(
 
 // @f4 0x141315f20  game/script/eventhandlers/BGSGameScriptCustomEventHandler.cpp:776
 namespace ns_BGSGameScriptCustomEventHandler_lambda_68ae5d28_operator_call {
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* text);
-    const char* pData;
-};
 
 struct BSStaticStringT_64
 {
@@ -2850,7 +2818,7 @@ struct BSTSetBase {
 };
 
 extern int BGSGameScriptCustomEventHandler_lambda_28cbda7f_operator_call(void* context, Slot* slot);
-int BSTSetBase_ForEach_lambda_28cbda7f(BSTSetBase* table, void* arFunctor) {
+void BSTSetBase_ForEach_lambda_28cbda7f(BSTSetBase* table, void* arFunctor) {
     Slot* begin = table->pTable;
     Slot* current = nullptr;
     Slot* end = nullptr;
@@ -2871,7 +2839,6 @@ int BSTSetBase_ForEach_lambda_28cbda7f(BSTSetBase* table, void* arFunctor) {
             ++current;
         } while (current < end && current->key == 0);
     }
-    return result;
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_28cbda7f
 
@@ -2895,7 +2862,7 @@ struct BSTSetBase {
 };
 
 extern int BGSGameScriptCustomEventHandler_lambda_2e810bba_operator_call(void* context, Slot* slot);
-int BSTSetBase_ForEach_lambda_2e810bba(BSTSetBase* table, void* arFunctor) {
+void BSTSetBase_ForEach_lambda_2e810bba(BSTSetBase* table, void* arFunctor) {
     Slot* begin = table->pTable;
     Slot* current = nullptr;
     Slot* end = nullptr;
@@ -2916,7 +2883,6 @@ int BSTSetBase_ForEach_lambda_2e810bba(BSTSetBase* table, void* arFunctor) {
             ++current;
         } while (current < end && current->key == 0);
     }
-    return result;
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_2e810bba
 
@@ -2940,7 +2906,7 @@ struct BSTSetBase {
 };
 
 extern int BGSGameScriptCustomEventHandler_lambda_b16fa452_operator_call(void* context, Slot* slot);
-int BSTSetBase_ForEach_lambda_b16fa452(BSTSetBase* table, void* arFunctor) {
+void BSTSetBase_ForEach_lambda_b16fa452(BSTSetBase* table, void* arFunctor) {
     Slot* begin = table->pTable;
     Slot* current = nullptr;
     Slot* end = nullptr;
@@ -2961,7 +2927,6 @@ int BSTSetBase_ForEach_lambda_b16fa452(BSTSetBase* table, void* arFunctor) {
             ++current;
         } while (current < end && current->key == 0);
     }
-    return result;
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_b16fa452
 
@@ -3046,7 +3011,7 @@ public:
 // function.  src: reasoned name
 struct EntrySinkVtbl {
     void* pUnk00[0x14];                    // 0x00
-    void* (*GetTarget)(void* apSink);      // 0xa0
+    void* (*GetWritableStringTable)(void* apSink);      // 0xa0
 };
 
 struct EntrySink {
@@ -3083,7 +3048,7 @@ void EntryArray_Publish(EntryArray* self, EntryVisitor* aFunctor)
         end = self->pTable + self->uiSize;
     while (it != end)
     {
-        BSScript_Internal_WritableStringTable_AddToStringTable(aFunctor->arSaveLoadInterface->vtbl->GetTarget(aFunctor->arSaveLoadInterface), it);
+        BSScript_Internal_WritableStringTable_AddToStringTable(aFunctor->arSaveLoadInterface->vtbl->GetWritableStringTable(aFunctor->arSaveLoadInterface), it);
         ++it;
         while (EntryArray_MoreToSkip(it, skipEnd))
             ++it;
@@ -6348,7 +6313,7 @@ void BGSGameScriptCustomEventHandler_lambda_68ae5d28_operator_call(void* owner, 
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_68ae5d28_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_68ae5d28_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -6358,7 +6323,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_68ae5d28_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptCustomEventHandler_lambda_68ae5d28_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_68ae5d28_GetErrorMsg
 
@@ -6378,7 +6343,7 @@ struct ErrorSource;
 // src: RTTI, virtual function slot 1 (GetErrorMessage).
 class CachedErrorMessageImpl_a57a479d {
 public:
-    BSFixedString& GetErrorMessage(BSFixedString& out);
+    void GetErrorMessage(BSFixedString& out);
 
     void* vtable;           // +0x00
     void*** source;         // +0x08
@@ -6404,7 +6369,7 @@ struct FormatScratch {
     FormatScratch() : text(nullptr), length(0) {}
 };
 
-BSFixedString& CachedErrorMessageImpl_a57a479d::GetErrorMessage(BSFixedString& arMessage)
+void CachedErrorMessageImpl_a57a479d::GetErrorMessage(BSFixedString& arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -6418,16 +6383,12 @@ BSFixedString& CachedErrorMessageImpl_a57a479d::GetErrorMessage(BSFixedString& a
         BSFixedString_operator_shl(&message, scratch.text ? scratch.text : "");
     }
 
-    return BSFixedString_operator_assign(arMessage, message);
+    BSFixedString_operator_assign(arMessage, message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_a57a479d_GetErrorMsg
 
 // @f4 0x14131a410  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ba104fb8_GetErrorMsg {
-// Engine string handle, stored as one pointer-sized field.
-struct BSFixedString {
-    const char* pData;
-};
 
 struct CachedErrorMessageStandIn {
     void* field_00;
@@ -6452,7 +6413,7 @@ void* BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormattedMessag
 void* BSFixedString_operator_assign(void* name, BSFixedString* message);
 
 // Virtual slot 1: formats the message once and binds it when the name is still the default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_ba104fb8_GetErrorMsg(CachedErrorMessageStandIn* self, void* arMessage) {
+void BSScript_Internal_CachedErrorMessageImpl_lambda_ba104fb8_GetErrorMsg(CachedErrorMessageStandIn* self, void* arMessage) {
     const char* text = "";
     uint32_t guard = BSFixedString_QEmptyString_local_static_guard;
     if ((guard & 1) == 0) {
@@ -6471,7 +6432,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_ba104fb8_GetErrorMsg(Cache
         }
         BSFixedString_operator_shl(&self->sCachedValue, text);
     }
-    return BSFixedString_operator_assign(arMessage, &self->sCachedValue);
+    BSFixedString_operator_assign(arMessage, &self->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ba104fb8_GetErrorMsg
 
@@ -6487,7 +6448,7 @@ void BGSGameScriptCustomEventHandler_lambda_d238acb2_operator_call(void* owner, 
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_d238acb2_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_d238acb2_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -6497,7 +6458,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_d238acb2_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptCustomEventHandler_lambda_d238acb2_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d238acb2_GetErrorMsg
 
@@ -6513,7 +6474,7 @@ void BGSGameScriptCustomEventHandler_lambda_e2db3016_operator_call(void* owner, 
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_e2db3016_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_e2db3016_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -6523,7 +6484,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_e2db3016_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptCustomEventHandler_lambda_e2db3016_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e2db3016_GetErrorMsg
 
@@ -8043,10 +8004,10 @@ void BSFixedString_ctor_char(FixedString* string, const char* text);
 void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptCustomEventHandler();
 int atexit_atonexit(void (*cleanup)());
 
-int init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptCustomEventHandler()
+void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptCustomEventHandler()
 {
     BSFixedString_ctor_char(&sUngroupedPropertyGroupNameC_BGSGameScriptCustomEventHandler, "");
-    return atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptCustomEventHandler);
+    atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptCustomEventHandler);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptCustomEventHandler
 

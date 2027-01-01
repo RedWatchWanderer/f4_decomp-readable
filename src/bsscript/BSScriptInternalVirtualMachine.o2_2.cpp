@@ -1369,9 +1369,9 @@ public:
 };
 
 // Forwards to slot 28 with a null second argument.
-void* BSScript_Internal_VirtualMachine_SetCallableFromTasklets(VirtualMachine* object, void* asObjectName, void* asFunctionName, bool abTaskletCallable)
+void BSScript_Internal_VirtualMachine_SetCallableFromTasklets(VirtualMachine* object, void* asObjectName, void* asFunctionName, bool abTaskletCallable)
 {
-    return object->SetCallableFromTasklets(asObjectName, 0, asFunctionName, abTaskletCallable);
+    object->SetCallableFromTasklets(asObjectName, 0, asFunctionName, abTaskletCallable);
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_SetCallableFromTasklets_BSScriptInternalVirtualMachine
 
@@ -11510,7 +11510,7 @@ class EntryTable { public:
     uint32_t flag; uint32_t count; uint64_t reserved08; uint64_t reserved10; uint64_t reserved18; ListEntry* entries; };
 struct Iter { ListEntry* cur; ListEntry* end;
   bool atEmpty() const { return cur < end && cur->owner == 0; } };
-int BSTScatterTableBase_ForEachImpl_WriteStackTableFunctor(EntryTable* table, void* aFunctor)
+void BSTScatterTableBase_ForEachImpl_WriteStackTableFunctor(EntryTable* table, void* aFunctor)
 {
     ListEntry* it = 0; ListEntry* end = 0;
     if (table->entries) {
@@ -11531,7 +11531,6 @@ int BSTScatterTableBase_ForEachImpl_WriteStackTableFunctor(EntryTable* table, vo
             ++it;
         } while (it < end && it->owner == 0);
     }
-    return result;
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_WriteStackTableFunctor
 
@@ -11543,7 +11542,7 @@ class EntryTable { public:
     uint32_t flag; uint32_t count; uint64_t reserved08; uint64_t reserved10; uint64_t reserved18; ListEntry* entries; };
 struct Iter { ListEntry* cur; ListEntry* end;
   bool atEmpty() const { return cur < end && cur->owner == 0; } };
-int BSTScatterTableBase_ForEachImpl_WriteStacksFunctor(EntryTable* table, void* aFunctor)
+void BSTScatterTableBase_ForEachImpl_WriteStacksFunctor(EntryTable* table, void* aFunctor)
 {
     ListEntry* it = 0; ListEntry* end = 0;
     if (table->entries) {
@@ -11564,7 +11563,6 @@ int BSTScatterTableBase_ForEachImpl_WriteStacksFunctor(EntryTable* table, void* 
             ++it;
         } while (it < end && it->owner == 0);
     }
-    return result;
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_WriteStacksFunctor
 

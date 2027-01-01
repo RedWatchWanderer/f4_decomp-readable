@@ -1,4 +1,5 @@
 // Functions of bsshader/BSPSysSimpleColorModifier in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -10,6 +11,7 @@
 #include "types/BSShaderMaterial.h"
 #include "types/BSShaderProperty.h"
 #include "enums/BSVisit.h"
+#include "BSFixedString.h"
 
 // @f4 0x1428c6c10  bsshader/BSPSysSimpleColorModifier.cpp:264
 namespace ns_BSPSysSimpleColorModifier_CopyMembers {
@@ -94,23 +96,6 @@ void BSPSysSimpleColorModifier::CopyMembers(Arg1* pkDest)
 namespace ns_BSPSysSimpleColorModifier_LoadBinary {
 // BSPSysSimpleColorModifier::LoadBinary  // src: RTTI (owner class, virtual slot 27) and the NiObject stream layout
 // Reads six floats and three colours after the base modifier data.
-
-struct NiBinaryStream
-{
-    virtual void v00();
-    virtual void v01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual size_t DoRead(void* buffer, size_t bytes);
-    size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 struct NiStream
 {
@@ -297,15 +282,6 @@ NiObject* BSPSysSimpleColorModifier::CreateObject()
 
 // @f4 0x1428c7080  bsshader/BSPSysSimpleColorModifier.cpp:33
 namespace ns_BSPSysSimpleColorModifier_ctor_char {
-// The engine's pooled string.  src: symbol map (??0BSFixedString@@QEAA@PEBD@Z, ??1BSFixedString@@QEAA@XZ)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* string) throw();
-    ~BSFixedString() throw();
-
-    const char* data;
-};
 
 
 // The particle-system modifier base class (src: RTTI); its constructor is NiPSysModifier_ctor_BSFixedString.

@@ -1,4 +1,5 @@
 // Functions of bsmenu/UI in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -40,6 +41,7 @@
 #include "enums/BSContainer.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "types/UI.h"
+#include "BSTArray.inl"
 
 // @f4 0x1420419c0  bsmenu/UI.cpp:88
 namespace ns_UI_ctor {
@@ -1716,6 +1718,22 @@ struct UI {
     bool RemoveFromMenuStack(Scaleform_Ptr_IMenu* item);
 };
 
+struct IMenu {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void OnRemovedFromMenuStack();
+};
+
 bool UI::RemoveFromMenuStack(Scaleform_Ptr_IMenu* item)
 {
     void* found;
@@ -1727,7 +1745,7 @@ bool UI::RemoveFromMenuStack(Scaleform_Ptr_IMenu* item)
         BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Remove(arr, ((uint8_t*)found - *arr) >> 3, 1);
         MenuStackRWLock.UnlockWrite();
         ItemBase* b = item->pObject;
-        ((void(*)(ItemBase*))b->vtbl[12])(b);
+        reinterpret_cast<IMenu*>(b)->OnRemovedFromMenuStack();
         UI_OnMenuStackChanged(this);
     }
     if (item->pObject)
@@ -2327,12 +2345,22 @@ struct Cls {
     void* arCustomRenderName;
 };
 
+struct IMenu {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual bool PassesRenderConditionText(int, void*);
+};
+
 extern "C" int UI_lambda_cac9fe86_operator_call(Cls* self, void* arMenu)
 {
-    void** vtable = *reinterpret_cast<void***>(arMenu);
     void* r8 = self->arCustomRenderName;
     typedef bool (*Fn38)(void*, int, void*);
-    bool ok = reinterpret_cast<Fn38>(vtable[7])(arMenu, 3, r8);
+    bool ok = reinterpret_cast<IMenu*>(arMenu)->PassesRenderConditionText(3, r8);
     if (ok) {
         *self->bFoundAtLeastOneMovieToRender = 1;
         void** vt2 = *reinterpret_cast<void***>(arMenu);
@@ -3044,7 +3072,7 @@ public:
     virtual void MenuSlot4();
     virtual void MenuSlot5();
     virtual void Render();
-    virtual bool ShouldRender(int stage, const BSFixedString& name);
+    virtual bool PassesRenderConditionText(int stage, const BSFixedString& name);
     void DisplayMenu(bool);
 };
 
@@ -3095,7 +3123,7 @@ void UI_EnumerateMenuStack_lambda_ea11dcdf(UI* ui)
             BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
-        if (item->ShouldRender(5, BSFixedString_QEmptyString_empty)) {
+        if (item->PassesRenderConditionText(5, BSFixedString_QEmptyString_empty)) {
             BSTSingletonSDMBase_pinstanceS_BSScaleformManager->renderer->BeginScene();
             item->DisplayMenu(false);
             BSTSingletonSDMBase_pinstanceS_BSScaleformManager->renderer->EndScene();
@@ -5425,67 +5453,13 @@ void* BSTScatterTableHeapAllocator_Allocate_UIMenuEntry(EntryAllocator*, uint32_
 }
 
 // @f4 0x142048480  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_MenuModeChangeEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkMenuModeChangeEvent;  // BSTEventSink<MenuModeChangeEvent>
-
-// BSTArray<BSTEventSink<MenuModeChangeEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMenuModeChangeEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkMenuModeChangeEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_MenuModeChangeEvent_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<MenuModeChangeEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1420484b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_MenuModeCounterChangedEvent {
-struct BSTEventSinkMenuModeCounterChangedEvent;  // BSTEventSink<MenuModeCounterChangedEvent>
-
-// BSTArray<BSTEventSink<MenuModeCounterChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMenuModeCounterChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkMenuModeCounterChangedEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_MenuModeCounterChangedEvent
+template void BSTArray<BSTEventSink<MenuModeCounterChangedEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1420484e0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_MenuOpenCloseEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkMenuOpenCloseEvent;  // BSTEventSink<MenuOpenCloseEvent>
-
-// BSTArray<BSTEventSink<MenuOpenCloseEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMenuOpenCloseEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkMenuOpenCloseEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_MenuOpenCloseEvent_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<MenuOpenCloseEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x142048510  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_Clear {

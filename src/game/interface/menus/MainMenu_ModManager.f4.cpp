@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/MainMenu_ModManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -26,6 +27,7 @@
 #include "types/ControlMap.h"
 #include "enums/ModManager.h"
 #include "Scaleform_GFx_Value.h"
+#include "BSFixedString.h"
 
 // @f4 0x140b64670  game/interface/menus/MainMenu_ModManager.cpp:113
 namespace ns_ModManagerPluginUtility_GetPluginFilesFromManifest {
@@ -3405,15 +3407,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The engine's ref-counted string handle.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 
 // The plugin files of downloaded mods.  src: PC_PDB_2019 (namespace name)
@@ -3983,15 +3976,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The engine's ref-counted string handle.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 
 // The mod manager's plugin helpers.  src: PC_PDB_2019 (namespace name)

@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "BSExtraData.h"
 #include "BSTArray.h"
 #include "TESObjectREFR.h"
@@ -7,13 +8,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "types/BaseExtraList.h"
 #include "enums/EXTRA_DATA_TYPE.h"
-
-class BSFixedString {
-public:
-    BSFixedString(const char *apString);
-    ~BSFixedString();
-    const char *pData;
-};
+#include "BSFixedString.h"
 
 namespace Scaleform { namespace GFx {
 class Value {

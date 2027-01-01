@@ -1,4 +1,7 @@
 // Functions of shared/events/BGSStoryEventManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -26,6 +29,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
+#include "BSTArray.inl"
 
 // @f4 0x1407ecf10  shared/events/BGSStoryEventManager.cpp:34
 namespace ns_BGSRegisteredStoryEvent_ctor_char {
@@ -985,31 +989,14 @@ uint64_t BSStringT_char_1_DynamicMemoryManagementPol_ctor_BGSStoryEventManager(l
 
 // @f4 0x1407edc80  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
+struct BGSRegisteredStoryEvent {
+    uint64_t f[5];   // size 0x28
+};
 }   // namespace ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_ctor
+template BSTArray<ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_ctor::BGSRegisteredStoryEvent, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1407edca0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_ctor
+template BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1407edcd0
 namespace ns_BGSRegisteredStoryEvent_ctor_BGSStoryEventManager {
@@ -1072,29 +1059,7 @@ void BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_dtor(void* apArg1)
 }
 
 // @f4 0x1407edd60  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_dtor {
-struct BGSStoryEvent;  // BGSStoryEvent
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>
-struct BGSStoryEventArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSStoryEventArray::BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_dtor
+template BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1407eddb0
 namespace ns_BGSRegisteredStoryEvent_dtor {
@@ -1209,25 +1174,7 @@ void BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_Clear(BSTArray_BGSRe
 }   // namespace ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1407ee0d0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Clear {
-struct BGSStoryEvent;  // BGSStoryEvent
-
-// BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>
-struct BGSStoryEventArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSStoryEventArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Clear
+template void BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1407ee100  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_ConstructDefaultItems {
@@ -1354,7 +1301,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStoryEventManager() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStoryEventManager() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1363,7 +1310,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSto
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStoryEventManager);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStoryEventManager);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStoryEventManager
 
@@ -1372,8 +1319,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSt
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEventManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEventManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEventManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEventManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEventManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEventManager
 
@@ -1382,8 +1329,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSto
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryEventManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryEventManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryEventManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryEventManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryEventManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryEventManager
 

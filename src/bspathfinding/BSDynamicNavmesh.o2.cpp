@@ -640,10 +640,10 @@ public:
     void* pThreadScrapHeap;              // +0x18 allocator
     void* pTable;              // +0x20 data
 
-    uint32_t BSTScatterTableBase_KillTable_ushort_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(Cb119 cb, uint8_t flag);
+    void BSTScatterTableBase_KillTable_ushort_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(Cb119 cb, uint8_t flag);
 };
 
-uint32_t BSTScatterTableBase::BSTScatterTableBase_KillTable_ushort_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(Cb119 aFunctor, uint8_t abFreeMemory)
+void BSTScatterTableBase::BSTScatterTableBase_KillTable_ushort_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(Cb119 aFunctor, uint8_t abFreeMemory)
 {
     Elem119* pentry = (Elem119*)pTable;
     if (pentry) {
@@ -667,7 +667,6 @@ uint32_t BSTScatterTableBase::BSTScatterTableBase_KillTable_ushort_BSTScatterTab
     uint32_t r = uiSize;
     uiFree = r;
     uiLastFree = r;
-    return r;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_ushort_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator
 
@@ -1072,7 +1071,7 @@ InitObject* BSTHashMapBase_ctor_ushort(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_ushort_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1178,7 +1177,7 @@ InitObject* BSTScrapHashMap_unsigned_short_unsigned_short_ctor(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_ushort_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

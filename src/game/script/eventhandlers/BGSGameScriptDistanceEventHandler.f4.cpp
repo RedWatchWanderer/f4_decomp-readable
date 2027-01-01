@@ -1658,7 +1658,7 @@ namespace BSScript
         virtual void VirtualSlot42();
         virtual void VirtualSlot43();
         virtual void VirtualSlot44();
-        virtual void SendEvent(const BSTSmartPointer<Object>& arspObject, const BSFixedString& arEventName,
+        virtual void DispatchMethodCall(const BSTSmartPointer<Object>& arspObject, const BSFixedString& arEventName,
             const BSTThreadScrapFunction<bool(BSScrapArray<Variable>&)>& arArgs,
             const BSTSmartPointer<IStackCallbackFunctor>& arspCallback);   // 168
     };
@@ -1707,7 +1707,7 @@ void DistanceEventSender::BGSGameScriptDistanceEventHandler_lambda_80a2a17f_oper
 {
     DistanceArgumentsFunctor functor = { &apObj1, this, &apObj2, &afDistance };
     BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&)> argFunctor(functor);
-    __this->spVM->SendEvent(apObject,
+    __this->spVM->DispatchMethodCall(apObject,
         aeEventType == GameScript::Internal::DistanceEventData::kLessThan ? sOnDistanceLessThanEvent : sOnDistanceGreaterThanEvent, argFunctor,
         BSTSmartPointer<BSScript::IStackCallbackFunctor>());
 }

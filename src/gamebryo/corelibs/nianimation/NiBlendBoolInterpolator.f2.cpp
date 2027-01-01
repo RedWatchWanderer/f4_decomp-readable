@@ -140,7 +140,7 @@ class NiObjectNET;
 class NiInterpolator;
 struct InterpolatorMethods {
     void* objectMethods[45];
-    bool (*UpdateBool)(NiInterpolator*, float, NiObjectNET*, bool&);
+    bool (*Update)(NiInterpolator*, float, NiObjectNET*, bool&);
 };
 class NiInterpolator {
 public:
@@ -195,7 +195,7 @@ bool NiBlendBoolInterpolator::BlendValues(float fTime, NiObjectNET* pkInterpTarg
                 continue;
             }
             bool bvalue2;
-            if (pkInterpolator->methods->UpdateBool(pkInterpolator, fUpdateTime, pkInterpTarget, bvalue2)) {
+            if (pkInterpolator->methods->Update(pkInterpolator, fUpdateTime, pkInterpTarget, bvalue2)) {
                 fBlendValue += (bvalue2 ? 1.0f : 0.0f) * m_pkInterpArray[uc].m_fNormalizedWeight;
                 bModifiedValue = true;
             } else {

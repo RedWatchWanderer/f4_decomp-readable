@@ -1,4 +1,8 @@
 // Functions of shared/ai/BGSProcedureRange in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -85,6 +89,7 @@
 #include "layout/BSAutoLock_BSReadWriteLock.h"
 #include "layout/BSPointerHandle_Actor.h"
 #include "layout/hknpMaterialId.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1004,13 +1009,6 @@ namespace ns_BGSProcedureRangeExecState_RecycleChildren {
 extern unsigned int uRangingCompanionFailsBeforeWarpAttempt_uValue_str;
 extern float fRangingCompanionFailsAtDistanceRatio_uValue_str;
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct BSNavmeshWaypoint
 {
     NiPoint3 Position;
@@ -1182,13 +1180,6 @@ void BGSProcedureRangeExecState_RecycleChildren(BGSProcedureRangeExecState* self
 
 // @f4 0x140018130  shared/ai/BGSProcedureRange.cpp:1652
 namespace ns_BGSProcedureRangeExecState_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject
@@ -1228,14 +1219,6 @@ inline ActorPointer LookupActor(ActorHandle handle)
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, actor.m_pointer);
     return actor;
 }
-
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
-
-    float x, y, z;
-};
 
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -2372,11 +2355,6 @@ extern float fMinDistToWalkFastC_uValue_str;
 
 extern "C" void AIProcess_SetActorsAnimation(void* sink, void* owner, uint32_t flags, uint32_t extra);
 
-struct Actor {
-    char pad[0x300];
-    void* pCurrentProcess;
-};
-
 void SetDesiredMoveModeAndPathingSpeed_BGSProcedureRange(Actor* arActor, float afCurrentDistanceC)
 {
     uint32_t flags = 0x41;
@@ -3175,11 +3153,6 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uin
 
 // @f4 0x14001cb30  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BGSProcedureRangeExecState {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-};
 
 struct BSNavmeshWaypoint {
     NiPoint3 position;
@@ -4453,54 +4426,22 @@ BSPointerHandleSmartPointer* BSPointerHandleSmartPointer_ctor_Actor_BGSProcedure
 
 // @f4 0x14001eac0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ctor_BGSProcedureRangeExecState_WaypointRecord_uint {
-
-
-extern "C" void BSTArrayHeapAllocator_ctor(void*);
-extern "C" void BSTArrayBase_ctor(void*);
-extern "C" void BSTArrayBase_InitialReserve(void*, void*, uint32_t, uint32_t);
-
-struct OuterEac0 {
-    char pad[0x10];
-    char array[0x30];
+struct WaypointRecord {
+    uint32_t f[7];   // size 0x1c
 };
-
-OuterEac0* BSTArray_ctor_BGSProcedureRangeExecState_WaypointRecord_uint(OuterEac0* self, uint32_t aiReserveSize)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(self->array);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)self);
-    BSTArrayBase_InitialReserve(self->array, &functor, aiReserveSize, 0x1c);
-    return self;
-}
 }   // namespace ns_BSTArray_ctor_BGSProcedureRangeExecState_WaypointRecord_uint
+template BSTArray<ns_BSTArray_ctor_BGSProcedureRangeExecState_WaypointRecord_uint::WaypointRecord, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 
 // @f4 0x14001eb20  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BGSProcedureRangeExecState {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_BGSProcedureRangeExecState(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
+struct WaypointRecord {
+    uint32_t f[7];   // size 0x1c
+};
 }   // namespace ns_BSTArray_ctor_BGSProcedureRangeExecState
+template BSTArray<ns_BSTArray_ctor_BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x14001eb40  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_BGSProcedureRange {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_BGSProcedureRange(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_BGSProcedureRange
+template BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x14001ec00  bscore/bstbtree.h:1214
 namespace ns_BSTBTree_ctor_Setting {
@@ -4771,7 +4712,7 @@ namespace ns_SettingT_GameSettingCollection_ctor_float {
 // src: RTTI ??_7?$SettingT@VGameSettingCollection@@@@6B@
 extern char SettingT_GameSettingCollection_vftable[];
 extern __declspec(thread) uint32_t etMemContextS;
-struct VT { void* pad; void (*fn)(void*, void*); };
+struct VT { void* pad; void (*Add)(void*, void*); };
 struct Global { VT* vtable; };
 extern Global* SettingT_GameSettingCollection_pCollection;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
@@ -4787,7 +4728,7 @@ S* SettingT_GameSettingCollection_ctor(S* self, void* apID, float afValue)
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     Global* g = SettingT_GameSettingCollection_pCollection;
-    g->vtable->fn(g, self);
+    g->vtable->Add(g, self);
     etMemContextS = saved;
     return self;
 }
@@ -4798,7 +4739,7 @@ namespace ns_SettingT_INISettingCollection_ctor_float {
 // src: RTTI ??_7?$SettingT@VGameSettingCollection@@@@6B@
 extern char SettingT_INISettingCollection_vftable[];
 extern __declspec(thread) uint32_t etMemContextS;
-struct VT { void* pad; void (*fn)(void*, void*); };
+struct VT { void* pad; void (*Add)(void*, void*); };
 struct Global { VT* vtable; };
 extern Global* SettingT_INISettingCollection_pCollection;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -4814,7 +4755,7 @@ S* SettingT_INISettingCollection_ctor_float(S* self, void* apID, float afValue)
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     Global* g = SettingT_INISettingCollection_pCollection;
-    g->vtable->fn(g, self);
+    g->vtable->Add(g, self);
     etMemContextS = saved;
     return self;
 }
@@ -4825,7 +4766,7 @@ namespace ns_SettingT_INISettingCollection_ctor_bool {
 // src: RTTI ??_7?$SettingT@VINISettingCollection@@@@6B@
 extern char SettingT_INISettingCollection_vftable[];
 extern __declspec(thread) uint32_t etMemContextS;
-struct VT { void* pad; void (*fn)(void*, void*); };
+struct VT { void* pad; void (*Add)(void*, void*); };
 struct Global { VT* vtable; };
 extern Global* SettingT_INISettingCollection_pCollection;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -4842,7 +4783,7 @@ S* SettingT_INISettingCollection_ctor_bool(S* self, void* apID, uint8_t abValue)
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     Global* g = SettingT_INISettingCollection_pCollection;
-    g->vtable->fn(g, self);
+    g->vtable->Add(g, self);
     etMemContextS = saved;
     return self;
 }
@@ -5662,59 +5603,20 @@ void BSSimpleList_Setting_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_Setting_dtor
 
 // @f4 0x14001fc70  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BGSProcedureRangeExecState {
-struct BGSProcedureRangeExecState_WaypointRecord;  // BGSProcedureRangeExecState::WaypointRecord
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>
-struct BGSProcedureRangeExecState_WaypointRecordArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BGSProcedureRangeExecState();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct WaypointRecord {
+    uint32_t f[7];   // size 0x1c
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSProcedureRangeExecState_WaypointRecordArray::BSTArray_dtor_BGSProcedureRangeExecState()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_dtor_BGSProcedureRangeExecState
+template BSTArray<ns_BSTArray_dtor_BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x14001fcb0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_BGSProcedureRange {
-struct BSPointerHandleActorBSUntypedPointerHandle215;  // BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
-struct BSPointerHandleActorBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BGSProcedureRange();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSPointerHandleActorBSUntypedPointerHandle215Array::BSTArray_dtor_BGSProcedureRange()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_BGSProcedureRange
+template BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x14001fcf0  bscore/BSTArray.h:835
 namespace ns_BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_dtor {
@@ -6016,7 +5918,7 @@ void* SettingCollectionMap_Setting_dtor(S* self)
 // @f4 0x1400201e0  bsmain/Setting.h:1033
 namespace ns_SettingT_GameSettingCollection_dtor {
 template<class T> class SettingT { public: virtual void f(); };
-struct VT { void* pad[2]; void (*fn)(void*, void*); };
+struct VT { void* pad[2]; void (*Remove)(void*, void*); };
 struct Global { VT* vtable; };
 extern Global* SettingT_GameSettingCollection_pCollection;
 extern "C" void SettingT_GameSettingCollection_InitCollection(void*);
@@ -6027,7 +5929,7 @@ void* SettingT_GameSettingCollection_dtor(void* self)
     ((SettingT<GameSettingCollection>*)self)->SettingT::SettingT();
     SettingT_GameSettingCollection_InitCollection(self);
     Global* g = SettingT_GameSettingCollection_pCollection;
-    g->vtable->fn(g, self);
+    g->vtable->Remove(g, self);
     return Setting_dtor(self);
 }
 }   // namespace ns_SettingT_GameSettingCollection_dtor
@@ -6035,7 +5937,7 @@ void* SettingT_GameSettingCollection_dtor(void* self)
 // @f4 0x140020220  bsmain/Setting.h:1033
 namespace ns_SettingT_INISettingCollection_dtor {
 template<class T> class SettingT { public: virtual void f(); };
-struct VT { void* pad[2]; void (*fn)(void*, void*); };
+struct VT { void* pad[2]; void (*Remove)(void*, void*); };
 struct Global { VT* vtable; };
 extern Global* SettingT_INISettingCollection_pCollection;
 extern "C" void SettingT_INISettingCollection_InitCollection(void*);
@@ -6046,7 +5948,7 @@ void* SettingT_INISettingCollection_dtor(void* self)
     ((SettingT<INISettingCollection>*)self)->SettingT::SettingT();
     SettingT_INISettingCollection_InitCollection(self);
     Global* g = SettingT_INISettingCollection_pCollection;
-    g->vtable->fn(g, self);
+    g->vtable->Remove(g, self);
     return Setting_dtor(self);
 }
 }   // namespace ns_SettingT_INISettingCollection_dtor
@@ -6469,12 +6371,6 @@ struct NiAVObject
     volatile long m_uiRefCount;
 };
 
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
-
 struct NiPointerArrayCookie
 {
     int count;
@@ -6513,12 +6409,12 @@ void* DestroyNiAVObjectPointers(NiPointer<NiAVObject>* self, unsigned int flags)
         int count = header->count;
         NiPointer<NiAVObject>* p = self + count;
         while (--count >= 0)
-            Release((--p)->m_pObject);
+            Release((--p)->getPtr());
         if (flags & 1)
             MemoryManager::FreeBlock(header);
         return header;
     }
-    Release(self->m_pObject);
+    Release(self->getPtr());
     if (flags & 1)
         MemoryManager::FreeBlock(self);
     return self;
@@ -7007,7 +6903,7 @@ extern char MemoryManager_Instance_cbuffer[];
 
 template<class T> class SettingT { public: virtual void f(); virtual void g(); virtual void h(); };
 
-struct VT { void* pad[2]; void (*fn)(void*, void*); };
+struct VT { void* pad[2]; void (*Remove)(void*, void*); };
 struct Global { VT* vtable; };
 extern Global* SettingT_GameSettingCollection_pCollection;
 
@@ -7016,7 +6912,7 @@ void* SettingT_GameSettingCollection_scalar_deleting_dtor(void* self, int flag)
     ((SettingT<GameSettingCollection>*)self)->SettingT::SettingT();
     SettingT_GameSettingCollection_InitCollection(self);
     Global* g = SettingT_GameSettingCollection_pCollection;
-    g->vtable->fn(g, self);
+    g->vtable->Remove(g, self);
     Setting_dtor(self);
     if (flag & 1)
     {
@@ -7042,7 +6938,7 @@ extern char MemoryManager_Instance_cbuffer[];
 
 template<class T> class SettingT { public: virtual void f(); virtual void g(); virtual void h(); };
 
-struct VT { void* pad[2]; void (*fn)(void*, void*); };
+struct VT { void* pad[2]; void (*Remove)(void*, void*); };
 struct Global { VT* vtable; };
 extern Global* SettingT_INISettingCollection_pCollection;
 
@@ -7051,7 +6947,7 @@ void* SettingT_INISettingCollection_scalar_deleting_dtor(void* self, int flag)
     ((SettingT<INISettingCollection>*)self)->SettingT::SettingT();
     SettingT_INISettingCollection_InitCollection(self);
     Global* g = SettingT_INISettingCollection_pCollection;
-    g->vtable->fn(g, self);
+    g->vtable->Remove(g, self);
     Setting_dtor(self);
     if (flag & 1)
     {
@@ -7606,45 +7502,14 @@ Position BSTObjectArena::BSTObjectArena_Begin_BSNavmesh() const
 
 // @f4 0x1400225e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSProcedureRangeExecState {
-struct BGSProcedureRangeExecState_WaypointRecord;  // BGSProcedureRangeExecState::WaypointRecord
-
-// BSTArray<BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>
-struct BGSProcedureRangeExecState_WaypointRecordArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct WaypointRecord {
+    uint32_t f[7];   // size 0x1c
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSProcedureRangeExecState_WaypointRecordArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_BGSProcedureRangeExecState
+template void BSTArray<ns_BSTArray_Clear_BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140022610  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BGSProcedureRange {
-struct BSPointerHandleActorBSUntypedPointerHandle215;  // BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>
-
-// BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
-struct BSPointerHandleActorBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSPointerHandleActorBSUntypedPointerHandle215Array::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BGSProcedureRange
+template void BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140022640  bscore/BSTObjectArena.h:367
 
@@ -8091,23 +7956,20 @@ void BSTScatterTableKernel_DestructEntry_RangeLeaderInfo(BSTScatterTableEntry* a
 
 // @f4 0x140022cf0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_MovementMessageUpdateRequestImmediate()
-{
-}
+template void BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140022d00  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BGSProcedureRangeExecState {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BGSProcedureRangeExecState()
-{
-}
+struct WaypointRecord {
+    uint32_t f[7];   // size 0x1c
+};
 }   // namespace ns_BSTArray_DestructItems_BGSProcedureRangeExecState
+// Does nothing (an empty override or callback).
+template void BSTArray<ns_BSTArray_DestructItems_BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140022d10  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BGSProcedureRange()
-{
-}
+template void BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140022d20  gamebryo/corelibs/nimain/NiPoint3.h:505
 namespace ns_NiPoint3_Dot {
@@ -8925,11 +8787,6 @@ namespace ns_BSPointerHandleManagerInterface_Actor_HandleManager_GetHandle {
 extern "C" int BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(void* self);
 
-struct Actor {
-    char pad[0x28];
-    int m_uiRefCount;
-};
-
 int* BSPointerHandleManagerInterface_Actor_HandleManager_GetHandle(int* out, Actor* apPtr)
 {
     if (apPtr && (apPtr->m_uiRefCount & 0x3ff) == 0) {
@@ -8974,11 +8831,10 @@ struct IMovementState {
 };
 
 
-void IMovementState_GetMovementSpeed(__int64 self)
+float IMovementState_GetMovementSpeed(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((IMovementState*)((__int64)(self)))->DoGetMovementSpeed();
-    return;
+    return ((IMovementState*)((__int64)(self)))->DoGetMovementSpeed();
 }
 }   // namespace ns_IMovementState_GetMovementSpeed
 
@@ -9086,14 +8942,14 @@ namespace ns_IMovementState_GetPathingLocation {
 struct IMovementState {
     virtual void s0();
     virtual void s1();
-    virtual void s2();
+    virtual void DoGetPathingLocation();
 };
 
 
 void IMovementState_GetPathingLocation(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((IMovementState*)((__int64)(self)))->s2();
+    ((IMovementState*)((__int64)(self)))->DoGetPathingLocation();
     return;
 }
 }   // namespace ns_IMovementState_GetPathingLocation
@@ -9654,26 +9510,7 @@ uint32_t BSPathingSolution_InsertPathingNode(void* self)
 }   // namespace ns_BSPathingSolution_InsertPathingNode
 
 // @f4 0x1400242e0  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_InsertUninitialized {
-extern "C" uint32_t BSTArrayBase_InsertUninitialized(
-    BSTArrayBase* array,
-    BSTArrayBase::IAllocatorFunctor& allocator,
-    void* items,
-    uint32_t capacity,
-    uint32_t index,
-    uint32_t itemSize);
-
-// src: BSTArrayHeapAllocator insertion wrapper
-uint32_t InsertUninitialized72(BSTArrayHeapAllocator* allocator, uint32_t aiIndex)
-{
-    const uint32_t capacity = allocator->capacity;
-    void* const items = allocator->data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(allocator);
-    return BSTArrayBase_InsertUninitialized(
-        reinterpret_cast<BSTArrayBase*>(allocator + 1),
-        functor, items, capacity, aiIndex, 0x48);
-}
-}   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_InsertUninitialized
+template bool BSTArray<BSPathingNode, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x140024370  game/ai/Actor.h:2411
 namespace ns_Actor_IsOnMount {
@@ -9812,36 +9649,10 @@ void BSSpinLock::Lock(const char* formal)
 
 
 // @f4 0x140024550  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_MovementMessageUpdateRequestImmediate {
-struct BSTEventSinkMovementMessageUpdateRequestImmediate;  // BSTEventSink<MovementMessageUpdateRequestImmediate>
-
-// BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkMovementMessageUpdateRequestImmediate*));
-}
-}   // namespace ns_BSTArray_MoveItems_MovementMessageUpdateRequestImmediate
+template void BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140024580  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_Actor {
-struct BSPointerHandleActorBSUntypedPointerHandle215;  // BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>
-
-// BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
-struct BSPointerHandleActorBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSPointerHandleActorBSUntypedPointerHandle215Array::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 4  /* sizeof(BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>) */);
-}
-}   // namespace ns_BSTArray_MoveItems_Actor
+template void BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1400246f0  bscore/bstbtree.h:952
 namespace ns_BSTBTreePolicy_MoveToNode_Setting {
@@ -10403,14 +10214,14 @@ float RandomFloatTwoPi()
 namespace ns_BSPathingStream_Trait_float_Read {
 struct BSPathingStreamRead {
     virtual void s0();
-    virtual void s1();
+    virtual void DoRead();
 };
 
 
 void BSPathingStream_Trait_float_Read(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamRead*)((__int64)(arStream)))->s1();
+    ((BSPathingStreamRead*)((__int64)(arStream)))->DoRead();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_float_Read
@@ -10431,14 +10242,14 @@ struct BSPathingStreamRead {
     virtual void s10();
     virtual void s11();
     virtual void s12();
-    virtual void s13();
+    virtual void DoReadPathingRequest();
 };
 
 
 void BSPathingStream_Trait_Read_BSPathingRequest(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamRead*)((__int64)(arStream)))->s13();
+    ((BSPathingStreamRead*)((__int64)(arStream)))->DoReadPathingRequest();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_Read_BSPathingRequest
@@ -10774,44 +10585,7 @@ void BSSimpleList_Setting_Remove(BSSimpleList_Setting_ptr* list, void* const* it
 }   // namespace ns_BSSimpleList_Setting_Remove
 
 // @f4 0x140025610  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_Remove_Actor {
-void BSTArrayBase_MoveItems(void* base, void* data, uint32_t dstIndex, uint32_t srcIndex, uint32_t moveCount, uint32_t elemSize);
-
-struct BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5 {  // src: reasoned
-    uint32_t* pBuffer;
-    uint32_t iAllocSize;
-};
-
-struct BSTArrayBase {  // src: RTTI
-    uint32_t iSize;
-
-    void ResizeZeroIfAllocated(const uint32_t* buf) {
-        if (buf) {
-            iSize = 0;
-        }
-    }
-};
-
-struct Uint32Array {  // src: reasoned
-    BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5 alloc;
-    BSTArrayBase base;
-
-    void Clear() {
-        base.ResizeZeroIfAllocated(alloc.pBuffer);
-    }
-
-    void BSTArray_Remove_Actor(uint32_t index, uint32_t count);  // src: reasoned
-};
-
-void Uint32Array::BSTArray_Remove_Actor(uint32_t aiIndex, uint32_t aiHowMany) {
-    if (aiHowMany == base.iSize) {
-        Clear();
-    } else {
-        BSTArrayBase_MoveItems(&base, alloc.pBuffer, aiIndex, aiIndex + aiHowMany, base.iSize - aiIndex - aiHowMany, sizeof(uint32_t));
-        base.iSize -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_Remove_Actor
+template void BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140025670  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_RangeFollowerInfo {
@@ -11224,21 +10998,7 @@ void SettingTree::BSTBTreePolicy_RemoveEntryFromNonLeaf_Setting(BSTBTreePolicy_N
 }   // namespace ns_BSTBTreePolicy_RemoveEntryFromNonLeaf_Setting
 
 // @f4 0x140025af0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_MovementMessageUpdateRequestImmediate {
-void BSTArray_RemoveFast_MovementMessageUpdateRequestImmediate(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_MovementMessageUpdateRequestImmediate
+template void BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140025b50  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSTArrayIterator {
@@ -11284,23 +11044,7 @@ ActorHandleIterator ActorHandleArray::RemoveFast(ActorHandleIterator aWhere)
 }   // namespace ns_BSTArray_RemoveFast_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSTArrayIterator
 
 // @f4 0x140025be0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_uint {
-struct BSPointerHandleActorBSUntypedPointerHandle215;  // BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>
-
-// BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
-struct BSPointerHandleActorBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_Actor(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSPointerHandleActorBSUntypedPointerHandle215Array::BSTArray_RemoveFast_Actor(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, 4  /* sizeof(BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>) */);
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_uint
+template void BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140025c40  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_BSNavmesh {
@@ -11314,7 +11058,7 @@ void BSTObjectArena_RemoveHeadPage_BSNavmesh(NodeQueue* queue, bool abFreeMemory
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -11652,41 +11396,11 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_B
 
 // @f4 0x140026520  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_BGSProcedureRangeExecState {
-struct BGSProcedureRangeExecState_WaypointRecord;  // BGSProcedureRangeExecState::WaypointRecord
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>
-struct BGSProcedureRangeExecState_WaypointRecordArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
+struct WaypointRecord {
+    uint32_t f[7];   // size 0x1c
 };
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BGSProcedureRangeExecState_WaypointRecordArray::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 28  /* sizeof(BGSProcedureRangeExecState::WaypointRecord) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 28  /* sizeof(BGSProcedureRangeExecState::WaypointRecord) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_SetSize_BGSProcedureRangeExecState
+template bool BSTArray<ns_BSTArray_SetSize_BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1400265b0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_Actor {
@@ -12051,124 +11765,26 @@ void hkVector4_AdvancedInterface_unrollf_setReciprocal_1_0_apply(__m128* self, c
 }
 
 // @f4 0x140026f60  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_begin {
-struct BSTArray_BSNavmeshWaypoint;
-struct BSTArrayIterator_BSNavmeshWaypoint;
-
-struct BSTArray_BSNavmeshWaypoint
-{
-    void* pBuffer; // +0x0
-    uint8_t pad8[0x8];
-    int iSize; // +0x10
-};
-
-struct BSTArrayIterator_BSNavmeshWaypoint
-{
-    void* pCurrent; // +0x0
-};
-
-
-BSTArrayIterator_BSNavmeshWaypoint* BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_begin(BSTArray_BSNavmeshWaypoint* apArg1, BSTArrayIterator_BSNavmeshWaypoint* apArg2)
-{
-    if (apArg1->iSize == 0)
-    {
-        apArg2->pCurrent = 0;
-        return apArg2;
-    }
-    apArg2->pCurrent = apArg1->pBuffer;
-    return apArg2;
-}
-}   // namespace ns_BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_begin
+template BSTArrayIterator<BSNavmeshWaypoint> BSTArray<BSNavmeshWaypoint, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140026f80  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_BGSProcedureRangeExecState_WaypointRecord_BGSProcedureRange {
-struct BSTArray_BGSProcedureRangeExecState_WaypointRecord;
-struct BSTArrayIterator_BGSProcedureRangeExecState_WaypointRecord;
-
-struct BSTArray_BGSProcedureRangeExecState_WaypointRecord
-{
-    void* pBuffer; // +0x0
-    uint8_t pad8[0x8];
-    int iSize; // +0x10
+struct WaypointRecord {
+    uint32_t f[7];   // size 0x1c
 };
-
-struct BSTArrayIterator_BGSProcedureRangeExecState_WaypointRecord
-{
-    void* pCurrent; // +0x0
-};
-
-
-BSTArrayIterator_BGSProcedureRangeExecState_WaypointRecord* BSTArray_begin_BGSProcedureRangeExecState_WaypointRecord_BGSProcedureRange(BSTArray_BGSProcedureRangeExecState_WaypointRecord* apArg1, BSTArrayIterator_BGSProcedureRangeExecState_WaypointRecord* apArg2)
-{
-    if (apArg1->iSize == 0)
-    {
-        apArg2->pCurrent = 0;
-        return apArg2;
-    }
-    apArg2->pCurrent = apArg1->pBuffer;
-    return apArg2;
-}
 }   // namespace ns_BSTArray_begin_BGSProcedureRangeExecState_WaypointRecord_BGSProcedureRange
+template BSTArrayIterator<ns_BSTArray_begin_BGSProcedureRangeExecState_WaypointRecord_BGSProcedureRange::WaypointRecord> BSTArray<ns_BSTArray_begin_BGSProcedureRangeExecState_WaypointRecord_BGSProcedureRange::WaypointRecord, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140026fa0  bscore/BSTArray.inl:276
 namespace ns_BSTArray_begin_BGSProcedureRangeExecState_WaypointRecord_BGSProcedureRange_2 {
-struct BSTArray_BGSProcedureRangeExecState_WaypointRecord;
-struct BSTArrayConstIterator_BGSProcedureRangeExecState_WaypointRecord;
-
-struct BSTArray_BGSProcedureRangeExecState_WaypointRecord
-{
-    void* pBuffer; // +0x0
-    uint8_t pad8[0x8];
-    int iSize; // +0x10
+struct WaypointRecord {
+    uint32_t f[7];   // size 0x1c
 };
-
-struct BSTArrayConstIterator_BGSProcedureRangeExecState_WaypointRecord
-{
-    void* pCurrent; // +0x0
-};
-
-
-BSTArrayConstIterator_BGSProcedureRangeExecState_WaypointRecord* BSTArray_begin_BGSProcedureRangeExecState_WaypointRecord_BGSProcedureRange_2(BSTArray_BGSProcedureRangeExecState_WaypointRecord* apArg1, BSTArrayConstIterator_BGSProcedureRangeExecState_WaypointRecord* apArg2)
-{
-    if (apArg1->iSize == 0)
-    {
-        apArg2->pCurrent = 0;
-        return apArg2;
-    }
-    apArg2->pCurrent = apArg1->pBuffer;
-    return apArg2;
-}
 }   // namespace ns_BSTArray_begin_BGSProcedureRangeExecState_WaypointRecord_BGSProcedureRange_2
+template BSTArrayConstIterator<ns_BSTArray_begin_BGSProcedureRangeExecState_WaypointRecord_BGSProcedureRange_2::WaypointRecord> BSTArray<ns_BSTArray_begin_BGSProcedureRangeExecState_WaypointRecord_BGSProcedureRange_2::WaypointRecord, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x140026fc0  bscore/BSTArray.inl:286
-namespace ns_BSTArray_begin_Actor {
-struct BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5;
-struct BSTArrayIterator;
-
-struct BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5
-{
-    void* pBuffer; // +0x0
-    uint8_t pad8[0x8];
-    int iSize; // +0x10
-};
-
-struct BSTArrayIterator
-{
-    void* pCurrent; // +0x0
-};
-
-
-BSTArrayIterator* BSTArray_begin_Actor(BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5* apArg1, BSTArrayIterator* apArg2)
-{
-    if (apArg1->iSize == 0)
-    {
-        apArg2->pCurrent = 0;
-        return apArg2;
-    }
-    apArg2->pCurrent = apArg1->pBuffer;
-    return apArg2;
-}
-}   // namespace ns_BSTArray_begin_Actor
+template BSTArrayIterator<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>> BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140026fe0  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_begin_BSNavmesh {

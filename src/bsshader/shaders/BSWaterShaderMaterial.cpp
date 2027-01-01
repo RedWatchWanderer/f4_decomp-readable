@@ -1,4 +1,5 @@
 // Functions of bsshader/shaders/BSWaterShaderMaterial in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <d3d11.h>
@@ -9,6 +10,7 @@
 #include "NiPointer.h"
 #include "types/NiPlane.h"
 #include "types/BSShaderMaterial.h"
+#include "NiPoint3.h"
 
 // @f4 0x142889dc0  bsshader/shaders/BSWaterShaderMaterial.cpp:65
 namespace ns_BSWaterShaderMaterial_ctor {
@@ -188,18 +190,6 @@ void BSWaterShaderMaterial::CopyMembers(const BSShaderMaterial* apSource) {
 // @f4 0x14288a3d0  bsshader/shaders/BSWaterShaderMaterial.cpp:172
 namespace ns_BSWaterShaderMaterial_ComputeCRC32 {
 // Gamebryo math types.
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& kOther)
-    {
-        x = kOther.x;
-        y = kOther.y;
-        z = kOther.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 class NiColorA {
 public:

@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatPathBuilder in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -335,7 +336,7 @@ struct BSPathingGoal {
 struct CombatPathingRequest {
     struct Table {
         void *precedingMethods[12];
-        void (*FinishSearch)(CombatPathingRequest *, CombatNavmeshSearch *);
+        void (*FinishedSearch)(CombatPathingRequest *, CombatNavmeshSearch *);
     } *methods;
     unsigned uiRefCount;
     struct {
@@ -396,7 +397,7 @@ void CombatPathBuilderOpen::ConstructDetailedPath() {
         }
     }
     bool success = ConstructPath(spSearch);
-    spRequest->methods->FinishSearch(spRequest, spSearch);
+    spRequest->methods->FinishedSearch(spRequest, spSearch);
     if (spSearch) {
         CombatNavmeshSearch *search = spSearch;
         spSearch = 0;
@@ -438,12 +439,6 @@ void CombatPathBuilderOpen::ConstructDetailedPath() {
 
 // @f4 0x1411e97a0  bscore/bstarrayalg.h:197
 namespace ns_Find_CombatNavmeshSearchNode_ArrayEqualFunctor {
-struct NiPoint3 {
-    float x, y, z;
-    bool operator==(const NiPoint3 &other) const {
-        return x == other.x && y == other.y && z == other.z;
-    }
-};
 struct PathTriangle {
     const void *pNavMesh;
     unsigned short usTriangle;

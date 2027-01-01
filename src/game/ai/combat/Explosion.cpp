@@ -1,4 +1,7 @@
 // Functions of game/ai/combat/Explosion in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
@@ -78,6 +81,7 @@
 #include "layout/Explosion.h"
 #include "layout/OBJ_REFR.h"
 #include "layout/hknpBodyId.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -815,21 +819,21 @@ public:
 	char pad08[0x8];
 	unsigned int iFormFlags;
 public:
-    unsigned int Kill();
+    void Kill();
 };
 
 extern unsigned __int64 TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueSet3DNull(unsigned __int64, Explosion*);
 
-unsigned int Explosion::Kill()
+void Explosion::Kill()
 {
 	if (!((unsigned char)(iFormFlags >> 5) & 1))
 	{
 	TaskQueueInterface_QueueSet3DNull(TaskQueueInterface_pInstance, this);
-	return V40(1);
+	V40(1);
+	return;
 
 	}
-	return iFormFlags >> 5;
 }
 }   // namespace ns_Explosion_Kill
 
@@ -1290,14 +1294,6 @@ public:
     Handle m_handle;
 };
 
-// src: PC_PDB_2019
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (BSHandleRefObject; vtable slots from the code)
 class BSHandleRefObject
@@ -1586,7 +1582,7 @@ class StepVtable
 {
 public:
     void* m_apSlots[0xc6];                    // 0x000..0x62f
-    void (*m_pfnDispatch)(StepBase* pSelf);   // 0x630
+    void (*Initialize)(StepBase* pSelf);   // 0x630
 };
 
 class StepBase
@@ -1614,7 +1610,7 @@ void Explosion_InitLoadGame(StepBase* pSelf)
             return;
     }
 
-    pSelf->m_pVtable->m_pfnDispatch(pSelf);
+    pSelf->m_pVtable->Initialize(pSelf);
 }
 
 // @f4 0x140facd70  game/ai/combat/Explosion.cpp:2386
@@ -4249,7 +4245,7 @@ struct Node {
 void BSTObjectArenaScrapAlloc_Deallocate(BSTBTreePolicy* pool, Node* node);
 
 // Releases the node held in *slot together with its children.
-int BSTBTreePolicy_ClearNode_hknpBodyId(BSTBTreePolicy* pool, Node** appNode, void* arFunctor, bool abFreeMemory) {
+void BSTBTreePolicy_ClearNode_hknpBodyId(BSTBTreePolicy* pool, Node** appNode, void* arFunctor, bool abFreeMemory) {
   Node* pnode = *appNode;
   if (pnode != nullptr) {
     unsigned int uientry = pnode->uiUsedEntries;
@@ -4265,16 +4261,15 @@ int BSTBTreePolicy_ClearNode_hknpBodyId(BSTBTreePolicy* pool, Node** appNode, vo
       BSTObjectArenaScrapAlloc_Deallocate(pool, pnode);
       pool->uiAllocatedSize -= 8;
       *appNode = nullptr;
-      return 0;
+      return;
     }
     pnode->pNodes[0] = pool->pAvailNodes;
     pnode->uiUsedEntries = 0;
     pool->pAvailNodes = pnode;
     *appNode = nullptr;
-    return 0;
+    return;
   }
   *appNode = nullptr;
-  return 0;
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_hknpBodyId
 
@@ -5142,9 +5137,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    NiAVObject* (*getOwner)(NiAVObject* self);
+    NiAVObject* (*IsNode)(NiAVObject* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(NiAVObject* self);
+    void* (*IsbhkNPCollisionObject)(NiAVObject* self);
 };
 
 struct NiAVObject {
@@ -5166,13 +5161,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_306420c5(NiAVObject* apAVObject
     int econtrol = 0;
     if (apAVObject) {
         NiAVObject* child = apAVObject->m_spCollisionObject;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             econtrol = Explosion_lambda_306420c5_operator_call(visitor, child);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            NiAVObject* owner = apAVObject->vtable->getOwner(apAVObject);
+            NiAVObject* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int icount = owner->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -5335,17 +5330,11 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_Explosion(CollisionDetector* 
 
 // @f4 0x140fb4ca0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
+struct ExplodedLimb {
+    uint64_t f[3];   // size 0x18
+};
 }   // namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_ctor
+template BSTArray<ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_ctor::ExplodedLimb, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140fb4cc0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_ctor {
@@ -5700,34 +5689,17 @@ void BSSimpleList_Explosion_ExplosionTarget_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_Explosion_ExplosionTarget_dtor
 
 // @f4 0x140fb51b0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_dtor {
-struct Explosion_ExplodedLimb;  // Explosion::ExplodedLimb
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<Explosion::ExplodedLimb, BSTArrayHeapAllocator>
-struct Explosion_ExplodedLimbArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct ExplodedLimb {
+    uint64_t f[3];   // size 0x18
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void Explosion_ExplodedLimbArray::BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_dtor
+template BSTArray<ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_dtor::ExplodedLimb, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140fb51f0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_dtor {
@@ -6461,24 +6433,11 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_hknpBodyId(BSTBTreePolicy_EntryAcc
 
 // @f4 0x140fb5b50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Clear {
-struct Explosion_ExplodedLimb;  // Explosion::ExplodedLimb
-
-// BSTArray<Explosion::ExplodedLimb, BSTArrayHeapAllocator>
-struct Explosion_ExplodedLimbArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct ExplodedLimb {
+    uint64_t f[3];   // size 0x18
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void Explosion_ExplodedLimbArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Clear::ExplodedLimb, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140fb5b80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Clear {
@@ -6862,35 +6821,14 @@ extern "C" uint32_t* BSPointerHandleManagerInterface_Explosion_HandleManager_Get
 
 // @f4 0x140fb6240  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_Manager {
-struct Explosion_Manager_TransientRefData;  // Explosion::Manager::TransientRefData
-
-// BSTArray<Explosion::Manager::TransientRefData, BSTArrayHeapAllocator>
-struct Explosion_Manager_TransientRefDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct TransientRefData {
+    uint64_t f[1];   // size 0x8
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void Explosion_Manager_TransientRefDataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(Explosion::Manager::TransientRefData) */);
-}
 }   // namespace ns_BSTArray_MoveItems_Manager
+template void BSTArray<ns_BSTArray_MoveItems_Manager::TransientRefData, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140fb6270  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSPointerHandle_Explosion {
-struct BSPointerHandleExplosionBSUntypedPointerHandle215;  // BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5>>
-
-// BSTArray<BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
-struct BSPointerHandleExplosionBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSPointerHandleExplosionBSUntypedPointerHandle215Array::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 4  /* sizeof(BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5>>) */);
-}
-}   // namespace ns_BSTArray_MoveItems_BSPointerHandle_Explosion
+template void BSTArray<BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140fb62a0  bscore/bstbtree.h:952
 namespace ns_BSTBTreePolicy_MoveToNode_hknpBodyId {
@@ -7070,19 +7008,7 @@ void BSTArray_RemoveFast_Manager(void* storage, uint32_t first, uint32_t count)
 }
 
 // @f4 0x140fb6700  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_BSPointerHandle_Explosion(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 4);
-    array->elements.size -= count;
-}
+template void BSTArray<BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140fb6760  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_Explosion_ExplosionTarget_RemoveHead {
@@ -7374,7 +7300,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Exp
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Explosion() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Explosion() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -7383,7 +7309,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Explos
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Explosion);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Explosion);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Explosion
 

@@ -197,11 +197,11 @@ public:
 };
 uint64_t ReadInCCList();
 
-uint64_t BSGameDataSystemUtility_Initialize(uint64_t self)
+void BSGameDataSystemUtility_Initialize(uint64_t self)
 {
     reinterpret_cast<DispatchInterface_c*>(self)->DoDestroy();
     reinterpret_cast<BSGameDataSystemUtility*>(self)->DoInitialize();
-    return ReadInCCList();
+    ReadInCCList();
 }
 }   // namespace ns_BSGameDataSystemUtility_Initialize
 
@@ -262,7 +262,7 @@ public:
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DoDataInit() = 0;
 };
 
 void BSGameDataSystemUtility_DataInit(uint64_t self)
@@ -272,7 +272,7 @@ void BSGameDataSystemUtility_DataInit(uint64_t self)
         return;
     }
     *reinterpret_cast<uint8_t*>(self + 0x9) = 1;
-    reinterpret_cast<DispatchInterface_16*>(self)->Invoke();
+    reinterpret_cast<DispatchInterface_16*>(self)->DoDataInit();
     *reinterpret_cast<uint8_t*>(self + 0x9) = 0;
     return;
 }

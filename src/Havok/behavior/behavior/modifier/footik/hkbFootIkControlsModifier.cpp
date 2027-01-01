@@ -451,7 +451,7 @@ void hkbFootIkControlsModifier_operator_delete(GameObject* object, uint64_t inde
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141ed80c0
@@ -485,80 +485,18 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141ed8120  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbFootIkControlsModifier_Leg_clearAndDeallocate {
-typedef uint16_t hkUint16;
-typedef uint32_t hkUint32;
-
-
-
-
-
-namespace hkArrayUtil
-{
-    // (Havok declares this HK_FORCE_INLINE.)
-    template<typename T>
-    __forceinline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-}
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    // Destroys the elements and frees the buffer (unless it is not owned).
-    // src: PC_PDB_2019 0x141ed8120
-    void _clearAndDeallocate(hkMemoryAllocator& alloc)
-    {
-        clear();
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        {
-            alloc.bufFree(m_data, getCapacity() * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
-
 class hkbEventPayload : public hkReferencedObject
 {
 };
-
 class hkbEventBase
 {
 public:
     int                       m_id;
     hkRefPtr<hkbEventPayload> m_payload;
 };
-
 class hkbEventProperty : public hkbEventBase
 {
 };
-
 class hkbFootIkControlsModifier
 {
 public:
@@ -571,159 +509,28 @@ public:
         hkBool           m_isPlantedMS;
     };
 };
-
-template void hkArrayBase<hkbFootIkControlsModifier::Leg>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkbFootIkControlsModifier_Leg_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkbFootIkControlsModifier_Leg_clearAndDeallocate::hkbFootIkControlsModifier::Leg>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141ed8200  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbFootIkControlsModifier_Leg_reserve {
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-struct Elem {
+struct Leg {
     uint8_t unk00[48];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    hkResult _reserve(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141ed8200
-template <>
-hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        return hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    return hkResult(0);
-}
 }   // namespace ns_hkArrayBase_hkbFootIkControlsModifier_Leg_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkbFootIkControlsModifier_Leg_reserve::Leg>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141ed8250  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkbFootIkControlsModifier_Leg_setSize {
-typedef uint16_t hkUint16;
-typedef uint32_t hkUint32;
-
-
-
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
-
-
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    // (Havok declares these HK_FORCE_INLINE.)
-    template<typename T>
-    static __forceinline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-
-    template<typename T>
-    static __forceinline void construct(T* t, int n)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            new (t + i) T();
-        }
-    }
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    // Resizes to n elements, destroying removed ones and default-constructing new ones.
-    // src: PC_PDB_2019 0x141ed8250
-    void _setSize(hkMemoryAllocator& alloc, int n)
-    {
-        _reserve(alloc, n);
-        hkArrayUtil::destruct(m_data + n, m_size - n);
-        hkArrayUtil::construct(m_data + m_size, n - m_size);
-        m_size = n;
-    }
-
-    // Destroys the elements and frees the buffer (unless it is not owned).
-    void _clearAndDeallocate(hkMemoryAllocator& alloc)
-    {
-        clear();
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        {
-            alloc.bufFree(m_data, getCapacity() * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
 // An hkVector4f constant in the game's data (the default ground position).
 extern const hkVector4f g_vectorfConstants_2_m128_f32_0;
-
 struct hkBool
 {
     char m_bool;
 };
-
 class hkbEventPayload : public hkReferencedObject
 {
 };
-
 class hkbEventBase
 {
 public:
@@ -732,11 +539,9 @@ public:
     int                       m_id;
     hkRefPtr<hkbEventPayload> m_payload;
 };
-
 class hkbEventProperty : public hkbEventBase
 {
 };
-
 class hkbFootIkControlsModifier
 {
 public:
@@ -757,86 +562,23 @@ public:
         hkBool           m_enabled;
     };
 };
-
-template void hkArrayBase<hkbFootIkControlsModifier::Leg>::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hkbFootIkControlsModifier_Leg_setSize
+template void hkArrayBase<ns_hkArrayBase_hkbFootIkControlsModifier_Leg_setSize::hkbFootIkControlsModifier::Leg>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x141ed8390  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkbFootIkControlsModifier_Leg_clear {
-typedef uint16_t hkUint16;
-typedef uint32_t hkUint32;
-
-
-
-
-
-namespace hkArrayUtil
-{
-    // (Havok declares this HK_FORCE_INLINE.)
-    template<typename T>
-    __forceinline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-}
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // Destroys the elements.
-    // src: PC_PDB_2019 0x141ed8390
-    void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    // Destroys the elements and frees the buffer (unless it is not owned).
-    void _clearAndDeallocate(hkMemoryAllocator& alloc)
-    {
-        clear();
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        {
-            alloc.bufFree(m_data, getCapacity() * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
-
 class hkbEventPayload : public hkReferencedObject
 {
 };
-
 class hkbEventBase
 {
 public:
     int                       m_id;
     hkRefPtr<hkbEventPayload> m_payload;
 };
-
 class hkbEventProperty : public hkbEventBase
 {
 };
-
 class hkbFootIkControlsModifier
 {
 public:
@@ -849,66 +591,23 @@ public:
         hkBool           m_isPlantedMS;
     };
 };
-
-template void hkArrayBase<hkbFootIkControlsModifier::Leg>::clear();
 }   // namespace ns_hkArrayBase_hkbFootIkControlsModifier_Leg_clear
+template void hkArrayBase<ns_hkArrayBase_hkbFootIkControlsModifier_Leg_clear::hkbFootIkControlsModifier::Leg>::clear();
 
 // @f4 0x141ed8440  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbFootIkControlsModifier {
-// src: PC_PDB_2019 0x141ed8440
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-
-struct Elem
+struct Leg
 {
 	char m_head[24];
 	hkReferencedObject* m_ref;
 	char m_tail[16];
 
-	~Elem()
+	~Leg()
 	{
 		if (m_ref != 0)
 			m_ref->removeReference();
 		m_ref = 0;
 	}
 };
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray();
-};
-
-// src: PC_PDB_2019 0x141ed8440
-template <typename T, typename A>
-hkArray<T, A>::~hkArray()
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_clearAndDeallocate_hkbFootIkControlsModifier
+template void hkArray<ns_hkArray_clearAndDeallocate_hkbFootIkControlsModifier::Leg, hkContainerHeapAllocator>::clearAndDeallocate();

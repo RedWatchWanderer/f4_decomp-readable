@@ -277,22 +277,7 @@ struct TransformArgs
     uint8_t pad10[0x30];
     void* viewState; // +0x40
     void* projState; // +0x48
-    int m50; // +0x50
-    int m54; // +0x54
-    int m58; // +0x58
-    int m5c; // +0x5c
-    int m60; // +0x60
-    int m64; // +0x64
-    int m68; // +0x68
-    int m6c; // +0x6c
-    int m70; // +0x70
-    int m74; // +0x74
-    int m78; // +0x78
-    int m7c; // +0x7c
-    int m80; // +0x80
-    int m84; // +0x84
-    int m88; // +0x88
-    int m8c; // +0x8c
+    int ViewProj_M[4][4]; // +0x50
     unsigned char bRecomputeViewProj; // +0x90
     uint8_t pad91[0x2f];
     void* mc0; // +0xc0
@@ -310,32 +295,10 @@ struct Scaleform_Render_TransformArgs
     uint8_t pad10[0x30];
     void* viewState; // +0x40
     void* projState; // +0x48
-    int m50; // +0x50
-    int m54; // +0x54
-    int m58; // +0x58
-    int m5c; // +0x5c
-    int m60; // +0x60
-    int m64; // +0x64
-    int m68; // +0x68
-    int m6c; // +0x6c
-    int m70; // +0x70
-    int m74; // +0x74
-    int m78; // +0x78
-    int m7c; // +0x7c
-    int m80; // +0x80
-    int m84; // +0x84
-    int m88; // +0x88
-    int m8c; // +0x8c
+    int ViewProj_M[4][4]; // +0x50
     unsigned char bRecomputeViewProj; // +0x90
     uint8_t pad91[0xf];
-    int ma0; // +0xa0
-    int ma4; // +0xa4
-    int ma8; // +0xa8
-    int mac; // +0xac
-    int mb0; // +0xb0
-    int mb4; // +0xb4
-    int mb8; // +0xb8
-    int mbc; // +0xbc
+    int Mat_M[2][4]; // +0xA0
     void* mc0; // +0xc0
     void* mc8; // +0xc8
     void* md0; // +0xd0
@@ -344,14 +307,7 @@ struct Scaleform_Render_TransformArgs
 
 struct Object3
 {
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
-    int mc; // +0xc
-    int m10; // +0x10
-    int m14; // +0x14
-    int m18; // +0x18
-    int m1c; // +0x1c
+    int M[2][4]; // +0x0
 };
 
 
@@ -366,14 +322,14 @@ Scaleform_Render_TransformArgs* Scaleform_Render_TransformArgs_ctor(Scaleform_Re
     apArg1->CullRect_y1 = value3;
     apArg1->CullRect_x2 = value4;
     apArg1->CullRect_y2 = value2;
-    apArg1->ma0 = mat->m0;
-    apArg1->ma4 = mat->m4;
-    apArg1->ma8 = mat->m8;
-    apArg1->mac = mat->mc;
-    apArg1->mb0 = mat->m10;
-    apArg1->mb4 = mat->m14;
-    apArg1->mb8 = mat->m18;
-    apArg1->mbc = mat->m1c;
+    apArg1->Mat_M[0][0] = mat->M[0][0];
+    apArg1->Mat_M[0][1] = mat->M[0][1];
+    apArg1->Mat_M[0][2] = mat->M[0][2];
+    apArg1->Mat_M[0][3] = mat->M[0][3];
+    apArg1->Mat_M[1][0] = mat->M[1][0];
+    apArg1->Mat_M[1][1] = mat->M[1][1];
+    apArg1->Mat_M[1][2] = mat->M[1][2];
+    apArg1->Mat_M[1][3] = mat->M[1][3];
     apArg1->mc0 = copy->mc0;
     apArg1->mc8 = copy->mc8;
     apArg1->md0 = copy->md0;
@@ -381,22 +337,22 @@ Scaleform_Render_TransformArgs* Scaleform_Render_TransformArgs_ctor(Scaleform_Re
     apArg1->viewState = copy->viewState;
     apArg1->projState = copy->projState;
     apArg1->bRecomputeViewProj = copy->bRecomputeViewProj;
-    apArg1->m50 = copy->m50;
-    apArg1->m54 = copy->m54;
-    apArg1->m58 = copy->m58;
-    apArg1->m5c = copy->m5c;
-    apArg1->m60 = copy->m60;
-    apArg1->m64 = copy->m64;
-    apArg1->m68 = copy->m68;
-    apArg1->m6c = copy->m6c;
-    apArg1->m70 = copy->m70;
-    apArg1->m74 = copy->m74;
-    apArg1->m78 = copy->m78;
-    apArg1->m7c = (&copy->m7c)[0];
-    apArg1->m80 = copy->m80;
-    apArg1->m84 = copy->m84;
-    apArg1->m88 = copy->m88;
-    apArg1->m8c = copy->m8c;
+    apArg1->ViewProj_M[0][0] = copy->ViewProj_M[0][0];
+    apArg1->ViewProj_M[0][1] = copy->ViewProj_M[0][1];
+    apArg1->ViewProj_M[0][2] = copy->ViewProj_M[0][2];
+    apArg1->ViewProj_M[0][3] = copy->ViewProj_M[0][3];
+    apArg1->ViewProj_M[1][0] = copy->ViewProj_M[1][0];
+    apArg1->ViewProj_M[1][1] = copy->ViewProj_M[1][1];
+    apArg1->ViewProj_M[1][2] = copy->ViewProj_M[1][2];
+    apArg1->ViewProj_M[1][3] = copy->ViewProj_M[1][3];
+    apArg1->ViewProj_M[2][0] = copy->ViewProj_M[2][0];
+    apArg1->ViewProj_M[2][1] = copy->ViewProj_M[2][1];
+    apArg1->ViewProj_M[2][2] = copy->ViewProj_M[2][2];
+    apArg1->ViewProj_M[2][3] = (&copy->ViewProj_M[2][3])[0];
+    apArg1->ViewProj_M[3][0] = copy->ViewProj_M[3][0];
+    apArg1->ViewProj_M[3][1] = copy->ViewProj_M[3][1];
+    apArg1->ViewProj_M[3][2] = copy->ViewProj_M[3][2];
+    apArg1->ViewProj_M[3][3] = copy->ViewProj_M[3][3];
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_TransformArgs_ctor_Matrix2x4
@@ -982,7 +938,7 @@ struct RefCountVImpl
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2(int);
+    virtual void Release(int);
 };
 
 struct MemoryHeap
@@ -1012,7 +968,7 @@ void* Scaleform_Render_TreeCacheShapeLayer_scalar_deleting_dtor(TreeCacheShapeLa
     apArg1->m0 = Scaleform_Render_TreeCacheShapeLayer_vftable;
     if (apArg1->pGradient != 0)
     {
-        apArg1->pGradient->vf2(apArg2);
+        apArg1->pGradient->Release(apArg2);
     }
     if (apArg1->pMeshKey != 0)
     {
@@ -2233,12 +2189,12 @@ struct BundleEntry
     unsigned short IndexHint; // +0x12
     uint8_t pad14[0x14];
     void* pBundle; // +0x28
-    int clearBundlePtr();
+    void clearBundlePtr();
 };
 
 void Scaleform_RefCountNTSImpl_Release(void*);
 
-int BundleEntry::clearBundlePtr()
+void BundleEntry::clearBundlePtr()
 {
     if (pBundle != 0)
     {
@@ -2246,7 +2202,6 @@ int BundleEntry::clearBundlePtr()
     }
     pBundle = 0;
     IndexHint = 0;
-    return 0;
 }
 }   // namespace ns_Scaleform_Render_BundleEntry_clearBundlePtr
 

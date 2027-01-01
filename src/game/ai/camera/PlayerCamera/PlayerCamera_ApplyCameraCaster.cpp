@@ -7,6 +7,7 @@
 #include "Actor.h"
 #include "shared/HandleManager.h"
 #include "shared/TESCameraState.h"
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x14124c210
 
@@ -16,38 +17,6 @@ class TESObjectCELL
 {
 public:
     bhkWorld* GetHavokWorld();
-};
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        T* pTemp = m_pObject;
-        if (pTemp)
-            pTemp->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
 };
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -70,7 +39,7 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
         HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arSmartPointer = static_cast<Actor*>(rEntry.pObject);
         if (!(rEntry.iBits & 0x4000000) || (rEntry.iBits & 0x3E00000) != uiAge
-            || (arSmartPointer.m_pObject->m_uiRefCount >> 11) != uiIndex)
+            || (arSmartPointer->m_uiRefCount >> 11) != uiIndex)
             arSmartPointer = 0;
     } else {
         arSmartPointer = 0;

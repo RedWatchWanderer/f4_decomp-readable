@@ -499,7 +499,7 @@ public:
     virtual void v08();
     virtual void v09();
     virtual void v10();
-    virtual void WriteID(uint32_t value);
+    virtual void DoWriteNumericID(uint32_t value);
 };
 
 // src: reasoned layout from this function: the warp target, its ID at +0x14
@@ -530,7 +530,7 @@ void MovementPlannerAgentWarp_SaveGame(MovementPlannerAgentWarpView* agent, Warp
     BSPathingLocation_Write(agent->unk28, arStream);
     BSPathingLocation_Write(agent->unk58, arStream);
     arStream->WriteFloat(agent->fWarpTimer);
-    arStream->WriteID(agent->pActor ? agent->pActor->iFormID : 0);
+    arStream->DoWriteNumericID(agent->pActor ? agent->pActor->iFormID : 0);
     arStream->WriteUInt32(agent->eState);
     arStream->WriteUInt32(agent->uiPathFailureCount);
 }
@@ -1655,7 +1655,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mov
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementPlannerAgentWarp() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementPlannerAgentWarp() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1664,7 +1664,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Moveme
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementPlannerAgentWarp);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementPlannerAgentWarp);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementPlannerAgentWarp
 
@@ -1772,7 +1772,7 @@ __int64 atexit_atonexit(__int64);       // register an atexit callback
 void atexit_bWarpOnConsecutiveFailuresSC();                 // atexit destructor for the setting
 
 
-__int64 init_bWarpOnConsecutiveFailuresSC()
+void init_bWarpOnConsecutiveFailuresSC()
 {
     int savedGuard = etMemContextS;
     etMemContextS = 99;
@@ -1783,7 +1783,7 @@ __int64 init_bWarpOnConsecutiveFailuresSC()
 
     __int64 destructor = (__int64)&atexit_bWarpOnConsecutiveFailuresSC;
     etMemContextS = savedGuard;
-    return atexit_atonexit(destructor);
+    atexit_atonexit(destructor);
 }
 }   // namespace ns_init_bWarpOnConsecutiveFailuresSC
 

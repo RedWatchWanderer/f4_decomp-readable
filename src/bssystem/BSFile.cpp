@@ -2066,17 +2066,16 @@ struct Object
 
 unsigned __int64 BSBTreeFile_PageInfoTable_ReleaseInfo(Object*, void*, unsigned __int64);
 
-unsigned __int64 BSBTreeFile_PageCache_16_Release(Object* apThis, Arg1* arpPage)
+void BSBTreeFile_PageCache_16_Release(Object* apThis, Arg1* arpPage)
 {
 	Local8 kLocal8;
 	unsigned __int64 v0 = apThis->pInfoA + ((((arpPage->u0 - apThis->pMemory) >> 0x10) * 3) * 8);
 	kLocal8.u0 = v0;
-	unsigned __int64 releaseInfo = BSBTreeFile_PageInfoTable_ReleaseInfo(apThis, &kLocal8, v0);
+	BSBTreeFile_PageInfoTable_ReleaseInfo(apThis, &kLocal8, v0);
 	if (!kLocal8.u0)
 	{
 	arpPage->u0 = 0;
 	}
-	return releaseInfo;
 }
 }   // namespace ns_BSBTreeFile_PageCache_16_Release
 

@@ -249,9 +249,9 @@ typedef void* (NiObject_Clone_NiCloningProcess_Method)(NiObject_Clone_NiCloningP
 
 struct NiObject_Clone_NiCloningProcess_Vtable {
     uint8_t unk00[0xd0];
-    NiObject_Clone_NiCloningProcess_Method* method_d0;
+    NiObject_Clone_NiCloningProcess_Method* CreateClone;
     uint8_t unk_d8[0x100 - 0xd8];
-    NiObject_Clone_NiCloningProcess_Method* method_100;
+    NiObject_Clone_NiCloningProcess_Method* ProcessClone;
 };
 
 struct NiObject_Clone_NiCloningProcess_Object {
@@ -261,9 +261,9 @@ struct NiObject_Clone_NiCloningProcess_Object {
 extern "C" void* NiObject_Clone_NiCloningProcess(NiObject_Clone_NiCloningProcess_Object* self, void* arg)
 {
     NiObject_Clone_NiCloningProcess_Vtable* vtable = self->vtable;
-    void* pClone = vtable->method_d0(self, arg);
+    void* pClone = vtable->CreateClone(self, arg);
     NiObject_Clone_NiCloningProcess_Vtable* vtable2 = self->vtable;
-    vtable2->method_100(self, arg);
+    vtable2->ProcessClone(self, arg);
     return pClone;
 }
 
@@ -922,7 +922,7 @@ OwnedRef** NiPointer_NiObject_operator_assign(OwnedRef** destination, OwnedRef* 
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -1566,14 +1566,13 @@ void BSTScatterTableBase::Grow()
 
 // @f4 0x141b95e10  gamebryo/corelibs/nimain/NiObject.cpp:189
 
-uint64_t DeepCopyStream_SaveHeader(uint64_t self)
+void DeepCopyStream_SaveHeader(uint64_t self)
 {
     uint32_t outputValue1;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x32c);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x3a0);
     outputValue1 = value1;
-    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value2)->Write(&outputValue1, 4);
-    return callResult1;
+    reinterpret_cast<NiBinaryStream*>(value2)->Write(&outputValue1, 4);
 }
 
 // @f4 0x141b95e70  bscore/BSTScatterTable.h:370

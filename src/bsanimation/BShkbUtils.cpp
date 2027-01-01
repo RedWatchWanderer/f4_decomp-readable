@@ -670,9 +670,9 @@ namespace ns_BShkbUtils_LinkBehaviorReferences {
 void* LinkBehaviorReferencesInternal_BSTSmallArrayHeapAllocator_8(void* a, void* b, void* c, void* d, bool e);
 
 // src: reasoned; LinkBehaviorReferencesInternal_BSTSmallArrayHeapAllocator_8 with null third and fourth arguments and false fifth. Name unknown.
-void* BShkbUtils_LinkBehaviorReferences(void* arRoot, void* arLoadedSubBehaviorA)
+void BShkbUtils_LinkBehaviorReferences(void* arRoot, void* arLoadedSubBehaviorA)
 {
-    return LinkBehaviorReferencesInternal_BSTSmallArrayHeapAllocator_8(arRoot, arLoadedSubBehaviorA, 0, 0, false);
+    LinkBehaviorReferencesInternal_BSTSmallArrayHeapAllocator_8(arRoot, arLoadedSubBehaviorA, 0, 0, false);
 }
 }   // namespace ns_BShkbUtils_LinkBehaviorReferences
 
@@ -5836,7 +5836,7 @@ public:
     virtual void Slot11();
     virtual void Slot12();
     virtual void Slot13();
-    virtual void Slot14();
+    virtual void precompute();
     char unk08[0x3b];
     unsigned char m_type;  // 43
 };
@@ -5845,7 +5845,7 @@ public:
 bool CompileExpressionFunctor_operator_call_hkbModifier(void* unused0, void* arContext, Form* arModifier)
 {
     if (arModifier->m_type == 0x49) {
-        arModifier->Slot14();
+        arModifier->precompute();
     }
     return true;
 }
@@ -9213,52 +9213,12 @@ void BSTBTreePolicy_ShiftRight_hkbNode(uint64_t* apNode, uint32_t auiStart, uint
 // @f4 0x14170fa20  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_clearAndDeallocate {
 struct ProspectiveTransitionInfo { void* agent; void* collidable; };
-
-struct hkMemoryAllocator
-{
-    virtual void slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void*, int);
-};
-struct hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo
-{
-    ProspectiveTransitionInfo* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-// src: New Vegas Havok array clear and deallocate reference.
-void hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo::hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(ProspectiveTransitionInfo));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_clearAndDeallocate::ProspectiveTransitionInfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14170fa80  Havok/common/base/container/array/hkarray.inl:274
-namespace ns_hkArrayBase_hkbAnimationBindingWithTriggers_pushBack_BShkbUtils {
-// src: New Vegas reference; FO4 target uses its address-specific name.
-typedef void* Element;
-template<class T> inline void ConstructWithCopy(T* destination, int count, const T& value) {
- for(int i=0; i<count; ++i) destination[i]=value;
-}
-struct Allocator;
-extern void hkArrayUtil_reserveMore(Allocator&, void*, int);
-struct hkArrayBase_hkbAnimationBindingWithTriggers_ptr {
- Element* m_data; int m_size; int m_capacityAndFlags;
- void hkArrayBase_hkbAnimationBindingWithTriggers_pushBack(Allocator& allocator, const Element& value);
-};
-void hkArrayBase_hkbAnimationBindingWithTriggers_ptr::hkArrayBase_hkbAnimationBindingWithTriggers_pushBack(Allocator& alloc, const Element& t) {
- if(m_size==(m_capacityAndFlags&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
- ConstructWithCopy(m_data+m_size,1,t);
- ++m_size;
-}
-}   // namespace ns_hkArrayBase_hkbAnimationBindingWithTriggers_pushBack_BShkbUtils
+class hkbAnimationBindingWithTriggers;
+template void hkArrayBase<hkbAnimationBindingWithTriggers*>::_pushBack(hkMemoryAllocator&, hkbAnimationBindingWithTriggers* const&);
 
 // @f4 0x14170fad0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbAnimationBindingWithTriggers_Trigger_pushBack {
@@ -9299,43 +9259,12 @@ void hkArrayBase_hkbAnimationBindingWithTriggers_Trigger::pushBack(hkMemoryAlloc
 
 // @f4 0x14170fbd0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_ProspectiveTransitionInfo {
-// The Havok container heap allocator; slot 4 frees a buffer.
-struct hkMemoryAllocator {
-    virtual void Slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void* buffer, int32_t bytes);
-};
-// The allocator instance (hkContainerHeapAllocator::s_alloc).
-extern char hkContainerHeapAllocator_s_alloc[];
-
 // A 16-byte element.
 struct ProspectiveTransitionInfo {
     float v[4];
 };
-
-// hkArray<Item>: data, size, capacity (top bit = buffer not owned).
-struct hkArray_hkbStateMachine_ProspectiveTransitionInfo {
-    ProspectiveTransitionInfo* m_data;  // 00
-    int32_t m_size;         // 08
-    int32_t m_capacityAndFlags;     // 0C
-
-    void hkArray_clearAndDeallocate_ProspectiveTransitionInfo();
-};
-
-// hkArray::clearAndDeallocate.
-void hkArray_hkbStateMachine_ProspectiveTransitionInfo::hkArray_clearAndDeallocate_ProspectiveTransitionInfo()
-{
-    m_size = 0;
-    if (m_capacityAndFlags >= 0)
-    {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(ProspectiveTransitionInfo)));
-    }
-    m_data = NULL;
-    m_capacityAndFlags = static_cast<int32_t>(0x80000000);
-}
 }   // namespace ns_hkArray_clearAndDeallocate_ProspectiveTransitionInfo
+template void hkArray<ns_hkArray_clearAndDeallocate_ProspectiveTransitionInfo::ProspectiveTransitionInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14170fca0  Havok/common/base/container/pointermap/hkpointermap.h:191
 namespace ns_hkPointerMap_get {
@@ -9464,68 +9393,8 @@ hkbStateMachine::TransitionInfo *hkbStateMachine::getTransitionInfo(
 }   // namespace ns_hkbStateMachine_getTransitionInfo
 
 // @f4 0x1417100e0  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_pushBack_BShkbUtils {
-// pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
-// when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
-// stand-ins until include/ has them.
-
-// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // the allocator of container buffers
-
-inline hkMemoryAllocator& ContainerAllocator()
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the plain-data overload)
-struct hkArrayUtil
-{
-    template <class T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-            t[i] = tcopy;
-    }
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
-template <class T>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void pushBack(const T& t);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
-
-template <class T>
-void hkArray<T>::pushBack(const T& e)
-{
-    if (m_size == getCapacity())
-        hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
-    m_size++;
-}
-
-template void hkArray<uint64_t>::pushBack(const uint64_t& t);
-}   // namespace ns_hkArray_pushBack_BShkbUtils
+class hkbAnimationBindingWithTriggers;
+template void hkArray<hkbAnimationBindingWithTriggers*, hkContainerHeapAllocator>::pushBack(hkbAnimationBindingWithTriggers* const&);
 
 // @f4 0x141710140  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_Trigger {

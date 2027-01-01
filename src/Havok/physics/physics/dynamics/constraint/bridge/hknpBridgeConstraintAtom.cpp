@@ -233,12 +233,11 @@ struct ConstraintInfo
 };
 
 
-void* hknpMalleableConstraintData_getConstraintInfo(hknpMalleableConstraintData* apArg1, ConstraintInfo* info)
+void hknpMalleableConstraintData_getConstraintInfo(hknpMalleableConstraintData* apArg1, ConstraintInfo* info)
 {
     apArg1->m_constraintData->getConstraintInfo(info);
     info->m_atoms = &apArg1->m20;
     info->m_sizeOfAllAtoms = 0x18;
-    return &apArg1->m20;
 }
 }   // namespace ns_hknpMalleableConstraintData_getConstraintInfo
 
@@ -520,7 +519,7 @@ void hknpMalleableConstraintData_operator_delete(GameObject* object, uint64_t in
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141f937c0

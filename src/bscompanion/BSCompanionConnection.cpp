@@ -246,7 +246,7 @@ struct BSTListNode_Json_Value  // src: PDB 1.10.155
 struct CallbackVtbl  // src: PDB 1.10.155
 {
     void* copied[4];
-    void (*DeleteThis)(void* impl, bool local);
+    void (*_Delete_this)(void* impl, bool local);
 };
 
 struct std_function  // src: PDB 1.10.155
@@ -327,7 +327,7 @@ BSCompanionConnection::~BSCompanionConnection()
     {
         CallbackVtbl* vtbl = *(CallbackVtbl**)impl;
         bool local = (impl != callback);
-        vtbl->DeleteThis(impl, local);
+        vtbl->_Delete_this(impl, local);
         callback->_Impl = nullptr;
     }
     impl = callback->_Impl;
@@ -335,7 +335,7 @@ BSCompanionConnection::~BSCompanionConnection()
     {
         CallbackVtbl* vtbl = *(CallbackVtbl**)impl;
         bool local = (impl != callback);
-        vtbl->DeleteThis(impl, local);
+        vtbl->_Delete_this(impl, local);
         callback->_Impl = nullptr;
     }
 
@@ -410,13 +410,13 @@ extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* semaphore,
 struct BSCompanionConnection {
     char unk00[0x38];
     void* SendSemaphore;  // 38
-    int End() const;
+    void End() const;
 };
 
 // src: Windows import (ReleaseSemaphore); releases the semaphore once. Name unknown.
-int BSCompanionConnection::End() const
+void BSCompanionConnection::End() const
 {
-    return ReleaseSemaphore(SendSemaphore, 1, 0);
+    ReleaseSemaphore(SendSemaphore, 1, 0);
 }
 
 // @f4 0x141b0af00  bscompanion/BSCompanionConnection.cpp:81
@@ -656,12 +656,12 @@ struct BSCompanionConnection
     RequestNode* ReceptionQueueLock;
     void* ReceptionQueue;
     void* SendSemaphore;
-    int QueueMessageNoCopy(Request* request, RequestContext* context, bool highPriority);
+    void QueueMessageNoCopy(Request* request, RequestContext* context, bool highPriority);
 };
 
 bool BSTList_AddBack_BSCompanionConnection(RequestNode** pending, const BSCompanionMessage* request);
 
-int BSCompanionConnection::QueueMessageNoCopy(Request* apMessage, RequestContext* aSize,
+void BSCompanionConnection::QueueMessageNoCopy(Request* apMessage, RequestContext* aSize,
                   bool aType)
 {
     QueueGuard guard;
@@ -671,7 +671,7 @@ int BSCompanionConnection::QueueMessageNoCopy(Request* apMessage, RequestContext
         BSTList_AddBack_BSCompanionConnection(&SendQueue, &entry);
     }
     guard.Leave();
-    return ReleaseSemaphore(SendSemaphore, 1, 0);
+    ReleaseSemaphore(SendSemaphore, 1, 0);
 }
 }   // namespace ns_BSCompanionConnection_QueueMessageNoCopy
 
@@ -886,11 +886,11 @@ struct Tagged {
 };
 
 // src: CRT import (memcpy_s); writes the tag and copies the 32-bit value in front of it. Name unknown.
-int BSCompanionConnection_PrepareHeader(BSCompanionConnection* unused, unsigned char tag, unsigned int aMessageSize, Tagged* apHeaderArray)
+void BSCompanionConnection_PrepareHeader(BSCompanionConnection* unused, unsigned char tag, unsigned int aMessageSize, Tagged* apHeaderArray)
 {
     apHeaderArray->tag = tag;
     unsigned int local = aMessageSize;
-    return memcpy_s(apHeaderArray, 5, &local, 4);
+    memcpy_s(apHeaderArray, 5, &local, 4);
 }
 }   // namespace ns_BSCompanionConnection_PrepareHeader
 
@@ -1990,9 +1990,9 @@ struct Holder {
 };
 
 // src: reasoned; slot 6 of the held target with the two values the arguments point to. Name unknown.
-void* std_Func_impl_Do_call_uchar(const Holder* holder, void* const* _V0, void* const* _V1)
+void std_Func_impl_Do_call_uchar(const Holder* holder, void* const* _V0, void* const* _V1)
 {
-    return holder->target->ReceiveCore(*_V0, *_V1);
+    holder->target->ReceiveCore(*_V0, *_V1);
 }
 }   // namespace ns_std_Func_impl_Do_call_uchar
 

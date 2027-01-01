@@ -1387,7 +1387,7 @@ struct AllocatorVtable {
     void* slot0;
     void* slot1;
     void* slot2;
-    void* (*unk18)(void* self, uint32_t* size);
+    void* (*bufAlloc)(void* self, uint32_t* size);
 };
 
 struct Object {
@@ -1398,7 +1398,7 @@ void hknpStreamContactSolver_createInjectors(uint64_t unused, int numInjectors, 
 {
     uint32_t sizeBytes = (uint32_t)(numInjectors * 9) << 5;
     Object* allocator = (Object*)&hkContainerHeapAllocator_s_alloc;
-    uint8_t* block = (uint8_t*)allocator->vtable->unk18(allocator, &sizeBytes);
+    uint8_t* block = (uint8_t*)allocator->vtable->bufAlloc(allocator, &sizeBytes);
 
     for (int i = 0; i < numInjectors; ++i) {
         injectors[i] = block;
@@ -13061,27 +13061,7 @@ void* Copy(hknpStreamContactJacobian* dst, const hknpStreamContactJacobian* src)
 }   // namespace ns_hknpStreamContactJacobian_operator_assign
 
 // @f4 0x1416d17a0  Havok/common/base/types/hkBaseTypes.h:767
-namespace ns_hkEnum_hknpManifoldBase_ManifoldType_unsigned_char_operator_eq {
-struct hkEnum_hknpManifoldBase_ManifoldType_unsigned_char;
-struct hkBool;
-
-struct hkEnum_hknpManifoldBase_ManifoldType_unsigned_char
-{
-    unsigned char m_storage; // +0x0
-};
-
-struct hkBool
-{
-    unsigned char m_bool; // +0x0
-};
-
-
-hkBool* hkEnum_hknpManifoldBase_ManifoldType_unsigned_char_operator_eq(hkEnum_hknpManifoldBase_ManifoldType_unsigned_char* apArg1, hkBool* apArg2, unsigned char e)
-{
-    apArg2->m_bool = (apArg1->m_storage == e);
-    return apArg2;
-}
-}   // namespace ns_hkEnum_hknpManifoldBase_ManifoldType_unsigned_char_operator_eq
+template hkBool hkEnum<hknpManifoldBase::ManifoldType, unsigned char>::operator==(hknpManifoldBase::ManifoldType) const;
 
 // @f4 0x1416d17b0  Havok/common/base/container/array/hkarray.inl:20
 namespace ns_hkArrayBase_hkBlockStreamBase_Range_operator_index {
@@ -13109,25 +13089,12 @@ void** hkArrayBase_hknpCsContactJacRange_operator_index_hknpStreamContactSolver(
 
 // @f4 0x1416d17d0  Havok/common/base/container/array/hkarray.inl:13
 namespace ns_hkArrayBase_hknpCsContactJacRange_operator_index_hknpStreamContactSolver_2 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
 struct hknpCsContactJacRange
 {
     uint8_t unknown000[0x50];
 };
-
-struct hkArrayBasehknpCsContactJacRange
-{
-    hknpCsContactJacRange* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-hknpCsContactJacRange& hkArrayBase_hknpCsContactJacRange_operator_index_hknpStreamContactSolver_2(hkArrayBasehknpCsContactJacRange* const object, int i)
-{
-    return object->m_data[i];
-}
 }   // namespace ns_hkArrayBase_hknpCsContactJacRange_operator_index_hknpStreamContactSolver_2
+template ns_hkArrayBase_hknpCsContactJacRange_operator_index_hknpStreamContactSolver_2::hknpCsContactJacRange& hkArrayBase<ns_hkArrayBase_hknpCsContactJacRange_operator_index_hknpStreamContactSolver_2::hknpCsContactJacRange>::operator[](int);
 
 // @f4 0x1416d17e0  Havok/common/base/types/hkBaseTypes.h:759
 namespace ns_hkEnum_operator_enum_hknpManifoldBase_ManifoldType {
@@ -13160,19 +13127,7 @@ void* hkPadSpu::getPtr() const
 }   // namespace ns_hkPadSpu_hknpModifierManager_operator_cast_hknpModifierManager
 
 // @f4 0x1416d1800  Havok/common/base/types/hkBaseTypes.h:878
-namespace ns_hkPadSpu_hknpModifierManager_operator_arrow {
-// src: PC_PDB_2019 0x1416d1800  hkPadSpu<hknpModifierManager*>::operator->
-struct hkPadSpu
-{
-    void* m_storage;                // 0x00
-    void* hkPadSpu_hknpModifierManager_operator_arrow() const;
-};
-
-void* hkPadSpu::hkPadSpu_hknpModifierManager_operator_arrow() const
-{
-    return m_storage;
-}
-}   // namespace ns_hkPadSpu_hknpModifierManager_operator_arrow
+template hknpModifierManager*hkPadSpu<hknpModifierManager *>::operator->() const;
 
 // @f4 0x1416d1810  Havok/common/base/container/blockstream/hkblockstream.inl:193
 namespace ns_hkBlockStream_Modifier_access {

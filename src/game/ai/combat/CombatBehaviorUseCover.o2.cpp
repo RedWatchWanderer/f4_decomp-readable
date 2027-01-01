@@ -4104,7 +4104,7 @@ struct CombatBehaviorThread {
     uint32_t uiStackPosition;
 };
 
-uint64_t CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_LoadGame(uint64_t self, CombatBehaviorThread* typed2, uint64_t apLoadGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_LoadGame(uint64_t self, CombatBehaviorThread* typed2, uint64_t apLoadGameBuffer)
 {
     const uint32_t value151 = typed2->Stack_uiSize;
     CombatBehaviorStack_CheckBuffer(reinterpret_cast<uintptr_t>(typed2), (value151 + 0x20));
@@ -4135,16 +4135,16 @@ uint64_t CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_LoadGame
             const uint32_t atomicValue1721 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1451)->value));
             if (!(atomicValue1721 != 0)) {
                 const uint64_t value1781 = *reinterpret_cast<const uint64_t*>(value1451);
-                const uint64_t callResult1811 = reinterpret_cast<NiRefObject*>(value1451)->DeleteThis();
-                return callResult1811;
+                reinterpret_cast<NiRefObject*>(value1451)->DeleteThis();
+                return;
             } else {
-                return callResult1401;
+                return;
             }
         } else {
-            return callResult1401;
+            return;
         }
     } else {
-        return callResult1401;
+        return;
     }
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_LoadGame
@@ -4174,7 +4174,7 @@ struct CombatBehaviorThread {
     uint32_t uiStackPosition;
 };
 
-uint64_t CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorBlindFireFromCover(uint64_t self, CombatBehaviorThread* typed2, uint64_t apLoadGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorBlindFireFromCover(uint64_t self, CombatBehaviorThread* typed2, uint64_t apLoadGameBuffer)
 {
     const uint32_t value151 = typed2->Stack_uiSize;
     CombatBehaviorStack_CheckBuffer(reinterpret_cast<uintptr_t>(typed2), (value151 + 0x20));
@@ -4205,16 +4205,16 @@ uint64_t CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorBlindFireFromCo
             const uint32_t atomicValue1721 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1451)->value));
             if (!(atomicValue1721 != 0)) {
                 const uint64_t value1781 = *reinterpret_cast<const uint64_t*>(value1451);
-                const uint64_t callResult1811 = reinterpret_cast<NiRefObject*>(value1451)->DeleteThis();
-                return callResult1811;
+                reinterpret_cast<NiRefObject*>(value1451)->DeleteThis();
+                return;
             } else {
-                return callResult1401;
+                return;
             }
         } else {
-            return callResult1401;
+            return;
         }
     } else {
-        return callResult1401;
+        return;
     }
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorBlindFireFromCover
@@ -6504,7 +6504,7 @@ struct Handler;
 
 struct HandlerVtable {
     void* slots[12];
-    void (*invoke)(Handler* handler, CombatPathingRequest** reference);
+    void (*DoWritePathingRequest)(Handler* handler, CombatPathingRequest** reference);
 };
 
 struct Handler {
@@ -6527,7 +6527,7 @@ void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindFlankCover(Holder* ho
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
-    stream.vtable->invoke(&stream, &reference);
+    stream.vtable->DoWritePathingRequest(&stream, &reference);
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
@@ -6831,7 +6831,7 @@ struct Entry;
 
 struct EntryVtable {
     void* slots_00[6];
-    void (*write)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
+    void (*SaveObject)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
 };
 
 struct Entry {
@@ -6866,7 +6866,7 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextCover(Owner* owner, BG
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&pmember->field_08), 0);
         uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
         uint32_t iposition1 = apSaveGameBuffer->iBufferPosition;
-        pmember->vtable->write(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
+        pmember->vtable->SaveObject(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
         BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - iposition1, isizePosition);
     }
 }
@@ -6879,7 +6879,7 @@ struct CombatChangePositionPathController { char pad00[0x18]; unsigned int uiDir
 uint64_t CombatPathController_SaveGame();
 uint64_t BGSSaveGameBuffer_ExpandBuffer(layout::BGSSaveGameBuffer*, uint32_t);
 
-uint64_t CombatChangePositionPathController_SaveGame(CombatChangePositionPathController* self, layout::BGSSaveGameBuffer* apSaveGameBuffer)
+void CombatChangePositionPathController_SaveGame(CombatChangePositionPathController* self, layout::BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatPathController_SaveGame();
     const uint32_t value261 = self->uiDirection;
@@ -6892,7 +6892,6 @@ uint64_t CombatChangePositionPathController_SaveGame(CombatChangePositionPathCon
     const uint64_t value531 = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
     *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(value501) + value531) = value261;
     apSaveGameBuffer->iBufferPosition = (value291 + 4);
-    return value531;
 }
 }   // namespace ns_CombatChangePositionPathController_SaveGame
 
@@ -7427,9 +7426,9 @@ namespace ns_CombatPathT_SetupDestination_CombatBehaviorUseCover {
 
 void* CombatPathDestinationNone_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatBehaviorUseCover(char* rcx)
+void CombatPathT_SetupDestination_CombatBehaviorUseCover(char* rcx)
 {
-    return CombatPathDestinationNone_SetupRequest(rcx + 264, rcx);
+    CombatPathDestinationNone_SetupRequest(rcx + 264, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatBehaviorUseCover
 
@@ -7439,9 +7438,9 @@ namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPat
 
 void* CombatPathDestinationNone_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover(char* rcx)
+void CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover(char* rcx)
 {
-    return CombatPathDestinationNone_SetupRequest(rcx + 208, rcx);
+    CombatPathDestinationNone_SetupRequest(rcx + 208, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover
 
@@ -7451,9 +7450,9 @@ namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGen
 
 void* CombatPathDestinationNone_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover(char* rcx)
+void CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover(char* rcx)
 {
-    return CombatPathDestinationNone_SetupRequest(rcx + 176, rcx);
+    CombatPathDestinationNone_SetupRequest(rcx + 176, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover
 
@@ -7463,9 +7462,9 @@ namespace ns_CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_Co
 
 void* CombatPathDestinationNone_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover(char* rcx)
+void CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover(char* rcx)
 {
-    return CombatPathDestinationNone_SetupRequest(rcx + 120, rcx);
+    CombatPathDestinationNone_SetupRequest(rcx + 120, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover
 
@@ -8153,11 +8152,11 @@ uint64_t CombatBehaviorThread_Ascend(uint64_t);
 
 extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
-uint64_t CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_Update()
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_Update()
 {
     const uint64_t value321 = CombatBehaviorController_pCurrentThread;
     CombatBehaviorThread_SetFailed(value321, 0);
-    return CombatBehaviorThread_Ascend(value321);
+    CombatBehaviorThread_Ascend(value321);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_Update
 
@@ -8196,11 +8195,11 @@ uint64_t CombatBehaviorThread_Ascend(uint64_t);
 
 extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
-uint64_t CombatBehaviorIgnoreFailure_Update()
+void CombatBehaviorIgnoreFailure_Update()
 {
     const uint64_t value321 = CombatBehaviorController_pCurrentThread;
     CombatBehaviorThread_SetFailed(value321, 0);
-    return CombatBehaviorThread_Ascend(value321);
+    CombatBehaviorThread_Ascend(value321);
 }
 }   // namespace ns_CombatBehaviorIgnoreFailure_Update
 
@@ -8731,7 +8730,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorUseCover() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorUseCover() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -8740,7 +8739,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorUseCover);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorUseCover);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorUseCover
 
@@ -9026,10 +9025,10 @@ void atexit_autoRegisterCombatChangePositionPathController();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_autoRegisterCombatChangePositionPathController()
+void init_autoRegisterCombatChangePositionPathController()
 {
     AutoRegisterCombatObject_CombatChangePositionPathController_ctor(&autoRegisterCombatChangePositionPathController);
-    return atexit_atonexit(atexit_autoRegisterCombatChangePositionPathController);
+    atexit_atonexit(atexit_autoRegisterCombatChangePositionPathController);
 }
 }   // namespace ns_init_autoRegisterCombatChangePositionPathController
 
@@ -9139,10 +9138,10 @@ void atexit_registerCombatFindCoverPathSpeedController();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatFindCoverPathSpeedController()
+void init_registerCombatFindCoverPathSpeedController()
 {
     AutoRegisterCombatObject_CombatFindCoverPathSpeedController_ctor(&registerCombatFindCoverPathSpeedController);
-    return atexit_atonexit(atexit_registerCombatFindCoverPathSpeedController);
+    atexit_atonexit(atexit_registerCombatFindCoverPathSpeedController);
 }
 }   // namespace ns_init_registerCombatFindCoverPathSpeedController
 
@@ -9299,7 +9298,7 @@ extern void* autoRegisterCombatPathingRequestFindFlankCover_at_18;
 extern void* autoRegisterCombatPathingRequestFindFlankCover_at_20;
 extern void* autoRegisterCombatPathingRequestFindFlankCover_at_28;
 
-void* atexit_autoRegisterCombatPathingRequestFindFlankCover()
+void atexit_autoRegisterCombatPathingRequestFindFlankCover()
 {
     autoRegisterCombatPathingRequestFindFlankCover_at_28 = IBSTCreator_CombatObjectBase_vftable;
     autoRegisterCombatPathingRequestFindFlankCover_at_20 = IBSTCreator_CombatObjectBase_vftable;
@@ -9307,7 +9306,6 @@ void* atexit_autoRegisterCombatPathingRequestFindFlankCover()
     autoRegisterCombatPathingRequestFindFlankCover_at_10 = IBSTCreator_CombatObjectBase_vftable;
     autoRegisterCombatPathingRequestFindFlankCover_at_8 = IPathBuilderFactoryBase_vftable;
     autoRegisterCombatPathingRequestFindFlankCover = IBSTCreator_BSPathingRequest_vftable;
-    return IBSTCreator_BSPathingRequest_vftable;
 }
 }   // namespace ns_atexit_autoRegisterCombatPathingRequestFindFlankCover
 

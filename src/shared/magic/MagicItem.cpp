@@ -1,4 +1,5 @@
 // Functions of shared/magic/MagicItem in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include <stdint.h>
@@ -34,6 +35,7 @@
 #include "enums/IO_TASK_PRIORITY.h"
 #include "enums/MagicSystem.h"
 #include "types/MagicItem.h"
+#include "BSTArray.inl"
 
 // @f4 0x1400775e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MagicItem_lambda_3917b636_operator_call {
@@ -1468,9 +1470,9 @@ struct EffectItem {
 struct MagicItem;
 struct MagicMethods {
   void (*formMethods[0x67])();
-  unsigned (*getSpellType)(MagicItem *);
+  unsigned (*GetSpellType)(MagicItem *);
   void (*castingMethods[3])();
-  unsigned (*getDelivery)(MagicItem *);
+  unsigned (*GetDelivery)(MagicItem *);
 };
 struct MagicItem {
   MagicMethods *methods;
@@ -1489,10 +1491,10 @@ extern unsigned BSFixedString_QLength(const BSFixedString *);
 extern int EffectArchetypes_GetAssociatedFormType(int);
 void MagicItem_ForAllPreloadables(MagicItem *magic, PreloadableVisitor *arVisitor) {
   EffectSetting *pavEffectSetting = MagicItem_GetAVEffect(magic);
-  unsigned type = magic->methods->getSpellType(magic);
+  unsigned type = magic->methods->GetSpellType(magic);
   bool bpermanent = type == 1 || type == 4 || type == 10;
   bool bhasArea = MagicItem_HasAreaEffect(magic);
-  bool baimed = magic->methods->getDelivery(magic) == 2;
+  bool baimed = magic->methods->GetDelivery(magic) == 2;
   if (pavEffectSetting) {
     if (pavEffectSetting->visual() && BSFixedString_QLength(&pavEffectSetting->visual()->path))
       arVisitor->VisitModel(pavEffectSetting->visual());
@@ -2465,7 +2467,7 @@ struct MagicItemDispatch
     void* formMethods[103];
     SpellType (*getSpellType)(const MagicItem* item);
     void* castingTypeMethod;
-    uint32_t (*getDelivery)(const MagicItem* item);
+    uint32_t (*GetCastingType)(const MagicItem* item);
     void* effectMethods[5];
     bool (*hasRestrictedCasting)(const MagicItem* item);
 };
@@ -2489,7 +2491,7 @@ bool MagicItem::ShouldAdjustEffects() const
     case Addiction:
         return false;
     case Enchantment:
-        return dispatch->getDelivery(this) != 0;
+        return dispatch->GetCastingType(this) != 0;
     default:
         return true;
     }
@@ -4101,64 +4103,13 @@ TESModelDB_TESQueuedHandles* TESModelDB_TESQueuedHandles_ScalarDeletingDestructo
 }   // namespace ns_TESModelDB_TESQueuedHandles_scalar_deleting_dtor
 
 // @f4 0x14007aea0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_EffectItem_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = item;
-        }
-    }
-    return iindex;
-}
+template unsigned int BSTArray<EffectItem*, BSTArrayHeapAllocator>::Add(EffectItem* const&);
 
 // @f4 0x14007af00  bscore/BSTArray.inl:731
-namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_AddUninitialized {
-struct EffectItem;  // EffectItem
-
-// BSTArray<EffectItem*, BSTArrayHeapAllocator>
-struct EffectItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t EffectItemPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(EffectItem*));
-}
-}   // namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<EffectItem*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14007af70  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_Clear_MagicItem {
-struct EffectItem;  // EffectItem
-
-// BSTArray<EffectItem*, BSTArrayHeapAllocator>
-struct EffectItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void EffectItemPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_Clear_MagicItem
+template void BSTArray<EffectItem*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14007b170  bsmain/BSQueuedResourceCollection.h:237
 namespace ns_BSQueuedResourceCollection_DoClearHandles_BSModelDB_2 {
@@ -4352,7 +4303,7 @@ struct VirtualObject;
 // Virtual table of the object: slot 128 (+0x400) returns a pointer to a dword value.
 struct VirtualObjectVtbl {
     void* slots[128];
-    uint32_t* (*GetValuePtr)(VirtualObject* self);   // 400
+    uint32_t* (*GetData)(VirtualObject* self);   // 400
 };
 
 struct VirtualObject {
@@ -4362,7 +4313,7 @@ struct VirtualObject {
 // Reads the dword the object's slot-128 virtual returns a pointer to.
 uint32_t MagicItem_GetCostOverride(VirtualObject* object)
 {
-    return *object->vtbl->GetValuePtr(object);
+    return *object->vtbl->GetData(object);
 }
 
 // @f4 0x14007b3e0  shared/magic/EffectSetting.h:246
@@ -4440,20 +4391,7 @@ bool MagicItemFindKeywordFunctor::Matches(const EffectItem* apItem) const
 }   // namespace ns_MagicItemFindKeywordFunctor_MatchCondition
 
 // @f4 0x14007b480  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_MoveItems_MagicItem {
-struct EffectItem;  // EffectItem
-
-// BSTArray<EffectItem*, BSTArrayHeapAllocator>
-struct EffectItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void EffectItemPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(EffectItem*));
-}
-}   // namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_MoveItems_MagicItem
+template void BSTArray<EffectItem*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14007b4b0  bsmain/BSQueuedResourceCollection.h:244
 class QueuedModelResourceCollection
@@ -4676,23 +4614,7 @@ void BSTSmartPointerGamebryoRefCount_Release(B5Obj* self)
 }
 
 // @f4 0x14007b5d0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_RemoveFast {
-struct EffectItem;  // EffectItem
-
-// BSTArray<EffectItem*, BSTArrayHeapAllocator>
-struct EffectItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_EffectItem_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void EffectItemPtrArray::BSTArray_EffectItem_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(EffectItem*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_RemoveFast
+template void BSTArray<EffectItem*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14007b680  shared/magic/MagicItem.cpp:290
 namespace ns_PreloadCountVisitor_VisitModel {
@@ -4804,11 +4726,11 @@ extern uint32_t TESModelDB_TESQueuedHandles_AddRequest(void *loader, void *model
                               const BSModelDB_DBTraits_ArgsType *options);
 
 // src: RTTI PreloadModelsVisitor; reasoned model preload request construction.
-uint32_t PreloadVisitedModel(ModelPreloadVisitor *visitor, void *apWeapon) {
+void PreloadVisitedModel(ModelPreloadVisitor *visitor, void *apWeapon) {
   void *model = apWeapon ? static_cast<uint8_t *>(apWeapon) + 0x78 : 0;
   BSModelDB_DBTraits_ArgsType options(TES_GetLODMult(apWeapon));
   void **loader = BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(visitor->pQueued);
-  return TESModelDB_TESQueuedHandles_AddRequest(*loader, model, &options);
+  TESModelDB_TESQueuedHandles_AddRequest(*loader, model, &options);
 }
 }   // namespace ns_PreloadModelsVisitor_VisitWeapon
 

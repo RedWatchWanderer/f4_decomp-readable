@@ -774,7 +774,7 @@ struct ObjectInterface
     virtual void unknown010();
     virtual void unknown018();
     virtual void unknown020();
-    virtual uint64_t unknown028(void* source, uint32_t expected);
+    virtual uint64_t DoRead(void* source, uint32_t expected);
 };
 
 struct NiBinaryStream : ObjectInterface
@@ -789,12 +789,12 @@ bool BSFaceGenUtils_Read(NiBinaryStream& object, void* source, uint32_t size, ui
     uint64_t compared;
     if (size == 1 || size == 2 || size == 4)
     {
-        added = object.unknown028(source, itoRead);
+        added = object.DoRead(source, itoRead);
         compared = added;
     }
     else
     {
-        added = object.unknown028(source, itoRead);
+        added = object.DoRead(source, itoRead);
         compared = (uint32_t)added;
     }
     object.m_uiAbsoluteCurrentPos += added;
@@ -1108,8 +1108,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFace
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile
 
@@ -1117,8 +1117,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBina
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile);
 }
 
 // @f4 0x142a53240  bsanimation/BSSubGraphDataTypes.h:71

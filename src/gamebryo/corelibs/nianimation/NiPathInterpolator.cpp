@@ -280,7 +280,7 @@ void NiPathInterpolator::CopyMembers(NiPathInterpolator* pkDest, NiCloningProces
 uint64_t NiKeyBasedInterpolator_LoadBinary();
 uint64_t NiStream_ReadLinkID(NiStream*);
 
-uint64_t NiPathInterpolator_LoadBinary(uint64_t self, NiStream* kStream)
+void NiPathInterpolator_LoadBinary(uint64_t self, NiStream* kStream)
 {
     NiKeyBasedInterpolator_LoadBinary();
     kStream->m_pkIstr->Read(reinterpret_cast<void*>(self + 0x18), 2);
@@ -289,7 +289,7 @@ uint64_t NiPathInterpolator_LoadBinary(uint64_t self, NiStream* kStream)
     kStream->m_pkIstr->Read(reinterpret_cast<void*>(self + 0x48), 4);
     kStream->m_pkIstr->Read(reinterpret_cast<void*>(self + 0x4c), 2);
     NiStream_ReadLinkID(kStream);
-    return NiStream_ReadLinkID(kStream);
+    NiStream_ReadLinkID(kStream);
 }
 
 // @f4 0x141c214a0  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:849
@@ -480,10 +480,10 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t SaveLinkID(uint64_t) = 0;
 };
 
-uint64_t NiPathInterpolator_SaveBinary(NiPathInterpolator* self, NiStream* kStream)
+void NiPathInterpolator_SaveBinary(NiPathInterpolator* self, NiStream* kStream)
 {
     NiKeyBasedInterpolator_SaveBinary();
     kStream->m_pkOstr->Write(&self->m_uFlags, 2);
@@ -494,7 +494,7 @@ uint64_t NiPathInterpolator_SaveBinary(NiPathInterpolator* self, NiStream* kStre
     NiPosData* value23 = self->m_spPathData.m_pObject;
     reinterpret_cast<DispatchInterface141c21600_ba*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value23));
     NiFloatData* value26 = self->m_spPctData.m_pObject;
-    return reinterpret_cast<DispatchInterface141c21600_d6*>(kStream)->Invoke(reinterpret_cast<uint64_t>(value26));
+    reinterpret_cast<DispatchInterface141c21600_d6*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value26));
 }
 }   // namespace ns_NiPathInterpolator_SaveBinary
 
@@ -1395,7 +1395,7 @@ void NiPathInterpolator::SetConstantVelocityData()
 
 // @f4 0x141c23490  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:974
 void* NiKeyBasedInterpolator_GetChannelTimeRange(void* a, uint16_t b, float* c, float* d);
-void* NiPathInterpolator_GetActiveTimeRangeImpl(void* a, float* arBegin, float* arEnd) { return NiKeyBasedInterpolator_GetChannelTimeRange(a, 1, arBegin, arEnd); }
+void NiPathInterpolator_GetActiveTimeRangeImpl(void* a, float* arBegin, float* arEnd) { NiKeyBasedInterpolator_GetChannelTimeRange(a, 1, arBegin, arEnd); }
 
 // @f4 0x141c234b0  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:832
 void NiPathInterpolator_CreateObject();
@@ -1695,7 +1695,7 @@ struct NiStream
 void NiStreamSaveBinary_short(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 2);
+    uint64_t value = vo->DoWrite(context, 2);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveBinary_short_NiPathInterpolator
@@ -1711,7 +1711,7 @@ struct NiStream
 void NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathInterpolator(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 2);
+    uint64_t value = vo->DoWrite(context, 2);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathInterpolator
@@ -1727,7 +1727,7 @@ struct NiStream
 void NiStreamSaveEnum_NiPathInterpolator_BankDir(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 4);
+    uint64_t value = vo->DoWrite(context, 4);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveEnum_NiPathInterpolator_BankDir
@@ -1765,7 +1765,7 @@ NiPosData* NiPosData_ctor(NiPosData* apThis)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1786,7 +1786,7 @@ RefCell42a* NiPointer_NiPosData_operator_assign_NiPathInterpolator(RefCell42a* s
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

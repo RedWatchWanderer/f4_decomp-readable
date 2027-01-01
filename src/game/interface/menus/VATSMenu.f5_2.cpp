@@ -14,6 +14,7 @@
 #include "shared/BGSLocalizedString.h"
 #include "types/BGSKeyword.h"
 #include "types/BGSPerk.h"
+#include "NiPointer.h"
 
 // @f4 0x140bdacb0  game/interface/menus/VATSMenu.cpp:2357
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -48,19 +49,6 @@ public:
   virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
 };
 
-// gamebryo/corelibs/nimain/nismartpointer.h
-template <class T>
-class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  T* operator->() const { return m_pObject; }
-  operator T*() const { return m_pObject; }
-  T* m_pObject;
-};
 
 template <class T>
 class BSTArrayIterator : public BSTArrayIteratorBase {
@@ -431,10 +419,10 @@ void VatsMenuObj::SelectTarget(unsigned auiTargetIndex) {
     // Not in the PDB's local list: the keyword test is read twice in the listing from one callee-saved byte.
     const bool bHidden =
         sptarget &&
-        reinterpret_cast<IKeywordFormBaseCalls*>(static_cast<IKeywordFormBase*>(sptarget.m_pObject))
+        reinterpret_cast<IKeywordFormBaseCalls*>(static_cast<IKeywordFormBase*>(sptarget.getPtr()))
             ->HasKeyword(VATSRestrictedTarget_DO_pForm, 0);
     Actor* ptargetActor =
-        sptarget ? (sptarget->cFormType == ACHR_ID ? static_cast<Actor*>(sptarget.m_pObject) : 0) : 0;
+        sptarget ? (sptarget->cFormType == ACHR_ID ? static_cast<Actor*>(sptarget.getPtr()) : 0) : 0;
     if (!bHidden) {
       Scaleform::GFx::Value gfxpartInfosA;
       BSGFxObject_GetMember_Scaleform(this, "PartInfos", &gfxpartInfosA);

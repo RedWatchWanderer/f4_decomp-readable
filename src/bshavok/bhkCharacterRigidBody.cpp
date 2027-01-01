@@ -1527,15 +1527,6 @@ int hkSignal2_MemberSlot_matchMethod_hknpStepInput_hknpBSCharacterRigidBody(void
 
 // @f4 0x141e1ff20  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_hknpCharacterRigidBody {
-class hkMemoryAllocator;
-
-
-// Grows an array's storage to hold at least the given number of elements of the given size.
-hkResult hkArrayUtil_reserve(hkMemoryAllocator& allocator, void* array, int numElements, int elementSize);
-
-// The allocator the array takes its storage from.
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
 // A 64-byte element whose two indices start out as "none".
 struct ContactPointInfo {
     ContactPointInfo() : m_characterShapeKey(-1), m_otherBodyShapeKey(-1) {}
@@ -1550,43 +1541,8 @@ struct ContactPointInfo {
     uint64_t unk30;
     uint64_t unk38;
 };
-
-// Havok's array storage: the elements, their count, and the capacity with its flags.  src: Havok SDK naming
-struct hkArray_hknpCharacterRigidBody_ContactPointInfo {
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & static_cast<int>(CAPACITY_MASK); }
-
-    // Constructs a run of elements in place.
-    static void Construct(ContactPointInfo* elements, int count)
-    {
-        for (int i = 0; i < count; ++i) {
-            new (&elements[i]) ContactPointInfo;
-        }
-    }
-
-    void hkArray_setSize_hknpCharacterRigidBody(int newSize);
-
-    ContactPointInfo* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// Sets the number of elements, growing the storage when needed (to at least double the capacity) and constructing
-// every new element.
-void hkArray_hknpCharacterRigidBody_ContactPointInfo::hkArray_setSize_hknpCharacterRigidBody(int size)
-{
-    int capacity = getCapacity();
-    if (capacity < size) {
-        int doubled = 2 * capacity;
-        int newCapacity = (size < doubled) ? doubled : size;
-        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, this, newCapacity, sizeof(ContactPointInfo));
-    }
-
-    Construct(m_data + m_size, size - m_size);
-    m_size = size;
-}
 }   // namespace ns_hkArray_setSize_hknpCharacterRigidBody
+template void hkArray<ns_hkArray_setSize_hknpCharacterRigidBody::ContactPointInfo, hkContainerHeapAllocator>::setSize(int);
 
 // @f4 0x142b14d50  bshavok/bhkCharacterRigidBody.cpp:22
 struct TypeRegistration;

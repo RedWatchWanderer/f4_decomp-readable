@@ -1037,18 +1037,6 @@ namespace ActorValueEvents { class ActorValueChangedEvent; }
 
 struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFileContainer SourceFiles;     // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
-
 struct OBJ_REFR
 {
     NiPoint3A Angle;                    // +00 guess
@@ -1265,17 +1253,6 @@ void Projectile::UpdateInInventory()
 
 // @f4 0x140fce320  game/ai/combat/Projectile.cpp:5506
 namespace ns_Projectile_GetDistanceDamageMult {
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
-  void DecRefCount() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)) & 0x3ff) == 0)
-      DeleteThis();
-  }
-  unsigned int uiRefCount;
-};
 
 template <class T>
 class NiPointer {
@@ -1337,7 +1314,7 @@ bool BSPointerHandleManagerInterface<T, M>::GetSmartPointer(const BSPointerHandl
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex)
+        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;

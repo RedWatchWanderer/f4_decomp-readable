@@ -303,18 +303,6 @@ public:
 template <class T, unsigned int N>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> > {};
 
-class Actor : public TESObjectREFR, public MagicTarget, public ActorState
-{
-public:
-    bool ShouldBeRagdolled() const;
-
-    unsigned char unk138[0x24c];   // fields not used here
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hMyKiller;   // 0x384
-    unsigned char unk388[0xb4];   // fields not used here
-    unsigned int uiFlags;   // 0x43c
-};
-
-
 class ActionInput
 {
 public:
@@ -552,7 +540,7 @@ class bhkNPCollisionObject {
 public:
   struct Methods {
     void *other[48];
-    void (*setFilter)(bhkNPCollisionObject *, unsigned);
+    void (*SetCollisionFilterInfo)(bhkNPCollisionObject *, unsigned);
   } *methods;
   CFilter GetCollisionFilterInfo() const;
 };
@@ -763,7 +751,7 @@ bool BGSSynchronizedAnimationInstance::AddCharactersToScene() {
           CFilter cfilter = pcon->GetCollisionFilterInfo();
           cfilter.uiFilter = (cfilter.uiFilter & 0xffff) |
                              (pLeadCharacter->uiStoredCollisionGroup << 16);
-          pcon->methods->setFilter(pcon, cfilter.uiFilter);
+          pcon->methods->SetCollisionFilterInfo(pcon, cfilter.uiFilter);
         }
       }
     }

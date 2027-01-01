@@ -2135,8 +2135,6 @@ float Umbra_PortalCuller_getCellFarDeviceZ(PortalCuller* culler, const Quantized
 
 // @f4 0x142915a90
 namespace ns_Umbra_PortalCuller_init {
-void operator_delete_jsoncpp(void* memory);
-
 namespace Umbra
 {
 struct Vec3
@@ -2207,11 +2205,29 @@ struct BoundsHolder
     BoundsSource* source;
 };
 
+class Query
+{
+public:
+    // src: PC_PDB_2019
+    enum ErrorCode
+    {
+        ERROR_OK = 0,
+        ERROR_GENERIC_ERROR = 1,
+        ERROR_OUT_OF_MEMORY = 2,
+        ERROR_INVALID_ARGUMENT = 3,
+        ERROR_SLOTDATA_UNAVAILABLE = 4,
+        ERROR_OUTSIDE_SCENE = 5,
+        ERROR_NO_TOME = 6,
+        ERROR_UNSUPPORTED_OPERATION = 7,
+        ERROR_NO_PATH = 8
+    };
+};
+
 struct CullState
 {
     BoundsHolder* holder;
     StackAlloc stackAlloc;
-    int error;
+    Query::ErrorCode error;
 };
 
 class _Umbra_BufferAllocator_ctor
@@ -2222,24 +2238,6 @@ public:
     uint64_t field8090;
 };
 typedef _Umbra_BufferAllocator_ctor BufferAllocator;
-
-class MemoryGuard
-{
-public:
-    MemoryGuard(void* memory)
-        : memory(memory)
-    {
-    }
-    ~MemoryGuard()
-    {
-        if (memory)
-        {
-            operator_delete_jsoncpp(memory);
-        }
-    }
-
-    void* memory;
-};
 
 struct FrustumPlane
 {
@@ -2423,7 +2421,7 @@ bool Umbra::PortalCuller::init(bool useNearPlane, bool secondFlag, const Umbra::
         bounds.max = source->bounds.max;
         if (!Umbra_IntersectFilter_boundsCheck(&filter.shape, &bounds))
         {
-            state->error = 5;
+            state->error = Umbra::Query::ERROR_OUTSIDE_SCENE;
             return false;
         }
     }
@@ -2436,19 +2434,17 @@ bool Umbra::PortalCuller::init(bool useNearPlane, bool secondFlag, const Umbra::
         finder.filter = &filter;
         finder.value = param;
         if (!Umbra_TileTraverseTree_init_Umbra_StartCellFinder(&this->tile, *this->pTransformer, filter, finder, this->field148) || this->pool.freeHead == 0)
-            this->pState->error = 2;
+            this->pState->error = Umbra::Query::ERROR_OUT_OF_MEMORY;
         else if (this->field2b0 == -1)
-            this->pState->error = 5;
+            this->pState->error = Umbra::Query::ERROR_OUTSIDE_SCENE;
     }
-    if (this->pState->error != 0)
+    if (this->pState->error != Umbra::Query::ERROR_OK)
         return false;
-    Umbra::MemoryGuard guard(this->pState->stackAlloc.allocate(0x80a0, 0));
-    Umbra::BufferAllocator* allocator = new (guard.memory) Umbra::BufferAllocator();
-    guard.memory = 0;
+    Umbra::BufferAllocator* allocator = new (this->pState->stackAlloc.allocate(0x80a0, 0)) Umbra::BufferAllocator();
     this->pBufferAllocator = allocator;
     if (!allocator)
     {
-        this->pState->error = 2;
+        this->pState->error = Umbra::Query::ERROR_OUT_OF_MEMORY;
         return false;
     }
     allocator->field8090 = this->field188;

@@ -1,4 +1,5 @@
 // Functions of bsanimation/BShkbUtils in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -12,6 +13,7 @@
 #include "MemoryManager.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "BSTArray.inl"
 
 // @f4 0x141708f70  bscore/BSTArray.inl:653
 namespace ns_BSTArray_Add_BSBoneLODSetting {
@@ -224,119 +226,43 @@ void LinkBehaviorReferencesInternal_BSTSmallArrayHeapAllocator_8(State* arRoot, 
 
 // @f4 0x14170d330  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSBoneLODSetting_BSTArrayHeapAllocator_AddUninitialized {
-struct BSBoneLODSetting;  // BSBoneLODSetting
-
-// BSTArray<BSBoneLODSetting, BSTArrayHeapAllocator>
-struct BSBoneLODSettingArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BSBoneLODSetting {
+    uint64_t f[1];   // size 0x8
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSBoneLODSettingArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSBoneLODSetting) */);
-}
 }   // namespace ns_BSTArray_BSBoneLODSetting_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSBoneLODSetting_BSTArrayHeapAllocator_AddUninitialized::BSBoneLODSetting, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14170d370  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_StateRecursionData {
-struct BShkbUtils_StateRecursionData;  // BShkbUtils::StateRecursionData
-class ScrapHeap;
-
-// BSTArray<BShkbUtils::StateRecursionData, BSScrapArrayAllocator>
-struct BShkbUtils_StateRecursionDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct StateRecursionData {
+    uint64_t f[3];   // size 0x18
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BShkbUtils_StateRecursionDataArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(BShkbUtils::StateRecursionData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_StateRecursionData
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_StateRecursionData::StateRecursionData, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14170d3b0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_hkRefPtr_hkbBehaviorGraph {
-struct HkRefPtrHkbBehaviorGraph;  // hkRefPtr<hkbBehaviorGraph>
-class ScrapHeap;
-
-// BSTArray<hkRefPtr<hkbBehaviorGraph>, BSScrapArrayAllocator>
-struct HkRefPtrHkbBehaviorGraphArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t HkRefPtrHkbBehaviorGraphArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(hkRefPtr<hkbBehaviorGraph>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_hkRefPtr_hkbBehaviorGraph
+class hkbBehaviorGraph;
+template unsigned int BSTArray<hkRefPtr<hkbBehaviorGraph>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14170e1f0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_hkRefPtr_hkbBehaviorGraph_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_hkRefPtr_hkbBehaviorGraph_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_hkRefPtr_hkbBehaviorGraph_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_hkRefPtr_hkbBehaviorGraph_BSScrapArrayAllocator_InitialReserve
+class hkbBehaviorGraph;
+template bool BSTArray<hkRefPtr<hkbBehaviorGraph>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14170ee40  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSBoneLODSetting_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSBoneLODSetting_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct BSBoneLODSetting {
+    uint64_t f[1];   // size 0x8
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSBoneLODSetting_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
 }   // namespace ns_BSTArray_BSBoneLODSetting_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSBoneLODSetting_BSTArrayHeapAllocator_SetAllocSize::BSBoneLODSetting, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x14170ee80  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_StateRecursionData {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_BShkbUtils(uint32_t count);
+struct StateRecursionData {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BShkbUtils(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 24);
-}
 }   // namespace ns_BSTArray_SetAllocSize_StateRecursionData
+template bool BSTArray<ns_BSTArray_SetAllocSize_StateRecursionData::StateRecursionData, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x14170eec0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSResource {

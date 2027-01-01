@@ -723,22 +723,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiValue, unsigned int auiSeed);
 }
 
-// src: PDB 1.10.155 (class, the member, DecRefCount reached through the base)
-template <class TMember>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator TMember*() const { return m_pObject; }
-    TMember* operator->() const { return m_pObject; }
-
-    TMember* m_pObject;   // 00
-};
 
 // src: PDB 1.10.155 (class template, operator[] and the members this function uses)
 template <class TElement, class TAllocator>
@@ -871,7 +855,7 @@ public:
         if (spBaseObj)
         {
             if (iBone >= 0)
-                pName = &static_cast<BSFlattenedBoneTree*>(spBaseObj.m_pObject)->pBoneA[iBone].Name;
+                pName = &static_cast<BSFlattenedBoneTree*>(spBaseObj.getPtr())->pBoneA[iBone].Name;
             else
                 pName = &spBaseObj->GetName();
         }
@@ -1017,35 +1001,6 @@ namespace BSStringPool
 }
 
 
-// src: PDB 1.10.155 (member, the assignment and its parameter)
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(TObject* apObject) : m_pObject(apObject) { Acquire(apObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    TObject* operator->() const { return m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-    operator TObject*() const { return m_pObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(TObject* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (class, members, the assignment and its parameter)
 class NiPoint4

@@ -1,4 +1,8 @@
 // Functions of shared/misc/BSClonePool in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -30,6 +34,7 @@
 #include "shared/AlwaysMatchFunctor.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1294,28 +1299,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_
 }
 
 // @f4 0x1401cb360  bscore/BSTArray.inl:56
-namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_ctor_uint {
-// BSTArray<PointerEntry, BSTArrayHeapAllocator>
-struct PointerEntryArray : BSTArrayHeapAllocator
-{
-    BSTArrayBase count;
-};
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* count);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFunctor* reserve,
-                   uint32_t capacity, uint32_t elementSize);
-
-// Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t aiReserveSize)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor(&array->count);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
-    return array;
-}
-}   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_ctor_uint
+template BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 
 // @f4 0x1401cb3c0  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_ctor_uint64 {
@@ -1859,27 +1843,10 @@ BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_B
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSClonePools
 
 // @f4 0x1401cbe60  bscore/BSTArray.inl:1486
-extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
-
-void BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_InitialReserve(void* self, uint32_t index)
-{
-    DispatchView view = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, index, 8);
-}
+template bool BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1401cbec0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_MoveItems {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1401cbef0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSClonePools {
@@ -2101,7 +2068,7 @@ bool BSTScatterTableBase_RemoveImpl_BSClonePools(HashTable* table, const uint64_
 struct Element
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -2119,7 +2086,7 @@ void BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveLast(Container* c
     if (element != NULL)
     {
         if (_InterlockedDecrement(&element->m_uiRefCount) == 0)
-            element->unknown008();
+            element->DeleteThis();
     }
     --container->iSize;
 }

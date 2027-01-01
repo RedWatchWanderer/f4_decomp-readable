@@ -1810,7 +1810,7 @@ typedef BSScrapArray<const IKeywordFormBase*> Targets;
 struct KeywordFormVTable {
     void* destroy;
     void* hasKeyword;
-    void (*CollectKeywords)(const IKeywordFormBase*, ActorKeywords&, bool);
+    void (*CollectAllKeywords)(const IKeywordFormBase*, ActorKeywords&, bool);
 };
 
 struct SmallKeywordArray : BSTArray<const BGSKeyword*, BSTSmallArrayHeapAllocator<8>> {
@@ -1877,7 +1877,7 @@ bool RaceSubGraphData::GetBestMatch(const Role& areRole, const IKeywordFormBase&
     const SubGraphDataArray& graphs = SubGraphDataArrayA[graphIndex];
     ActorKeywords actorkeywordA(32);
     const KeywordFormVTable* methods = *reinterpret_cast<const KeywordFormVTable* const*>(&arActor);
-    methods->CollectKeywords(&arActor, actorkeywordA, false);
+    methods->CollectAllKeywords(&arActor, actorkeywordA, false);
     actorkeywordA.ConditionalRemove(FilterKeywords());
 
     const BSTArray<unsigned, BSTArrayHeapAllocator>& starts = graphs.ActorKeywordCountStartIndexA;

@@ -1,4 +1,6 @@
 // Functions of game/script/eventhandlers/BGSGameScriptAnimCallbackMgr in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -54,6 +56,7 @@
 #include "layout/BSTSmartPointer_AnimationEventCallback.h"
 #include "layout/BSTSmartPointer_CallbackList.h"
 #include "layout/BSTSmartPointer_Object.h"
+#include "BSTArray.inl"
 
 // @f4 0x1412c8d80  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:274
 namespace ns_GameScript_Internal_LatentAnimationCallback_Load {
@@ -526,7 +529,7 @@ bool GameScript::Internal::CallbackList::Save(const BSScript::IVMSaveLoadInterfa
 namespace ns_GameScript_Internal_CallbackList_DumpEventInformationToLog {
 uint64_t BSTScatterTableBase_ForEachImpl_lambda_ef3d62ce(uint64_t, uint64_t);
 
-uint64_t GameScript_Internal_CallbackList_DumpEventInformationToLog(uint64_t self, uint64_t apLinePrefix, uint64_t aObject, uint64_t aScriptName, uint64_t arLogger)
+void GameScript_Internal_CallbackList_DumpEventInformationToLog(uint64_t self, uint64_t apLinePrefix, uint64_t aObject, uint64_t aScriptName, uint64_t arLogger)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -539,8 +542,7 @@ uint64_t GameScript_Internal_CallbackList_DumpEventInformationToLog(uint64_t sel
     localState1.value2 = aObject;
     localState1.value3 = aScriptName;
     localState1.value4 = arLogger;
-    const uint64_t callResult1 = BSTScatterTableBase_ForEachImpl_lambda_ef3d62ce((self + 0x30), reinterpret_cast<uintptr_t>(&localState1));
-    return callResult1;
+    BSTScatterTableBase_ForEachImpl_lambda_ef3d62ce((self + 0x30), reinterpret_cast<uintptr_t>(&localState1));
 }
 }   // namespace ns_GameScript_Internal_CallbackList_DumpEventInformationToLog
 
@@ -744,7 +746,7 @@ bool AnimationCallbacks::Save(const BSScript::IVMSaveLoadInterface& akSaveLoadIn
 namespace ns_GameScript_Internal_AnimationCallbacks_DumpEventInformationToLog {
 uint64_t BSTScatterTableBase_ForEachImpl_lambda_29f1d852(uint64_t, uint64_t);
 
-uint64_t GameScript_Internal_AnimationCallbacks_DumpEventInformationToLog(uint64_t self, uint64_t apLinePrefix, uint64_t aObject, uint64_t aScriptName, uint64_t arLogger)
+void GameScript_Internal_AnimationCallbacks_DumpEventInformationToLog(uint64_t self, uint64_t apLinePrefix, uint64_t aObject, uint64_t aScriptName, uint64_t arLogger)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -757,8 +759,7 @@ uint64_t GameScript_Internal_AnimationCallbacks_DumpEventInformationToLog(uint64
     localState1.value2 = aObject;
     localState1.value3 = aScriptName;
     localState1.value4 = arLogger;
-    const uint64_t callResult1 = BSTScatterTableBase_ForEachImpl_lambda_29f1d852((self + 0x18), reinterpret_cast<uintptr_t>(&localState1));
-    return callResult1;
+    BSTScatterTableBase_ForEachImpl_lambda_29f1d852((self + 0x18), reinterpret_cast<uintptr_t>(&localState1));
 }
 }   // namespace ns_GameScript_Internal_AnimationCallbacks_DumpEventInformationToLog
 
@@ -887,15 +888,6 @@ namespace ns_BGSGameScriptAnimCallbackMgr_lambda_3dbd811f_operator_call {
 // <lambda>::operator()(BSFixedString& arMessage) from Game/Script/EventHandlers/BGSGameScriptAnimCallbackMgr.cpp:
 // builds the "is registered for animation event" debug line for one script registration.
 
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* apString);
-    const char* QString() const;
-
-    const char* pData;
-};
 
 namespace BSScript
 {
@@ -1073,12 +1065,6 @@ uint32_t BGSGameScriptAnimCallbackMgr_lambda_ebcbc740_operator_call(lambda_ebcbc
 // @f4 0x1412cc530  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:866
 namespace ns_BGSGameScriptAnimCallbackMgr_lambda_845510b3_operator_call {
 struct lambda_845510b3 { const char* apLinePrefix; };   // the members used here
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* a_string);
-};
 
 // Fixed 1 KB text buffer filled by a printf-style formatter.
 struct BSStaticStringT_1024
@@ -1381,13 +1367,6 @@ Object* std_Callable_base_GameScript_AnimationEventArguments_0_ctor_BGSGameScrip
 
 // @f4 0x1412ccc20  VC/xrefwrap:415
 namespace ns_std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_BGSGameScriptAnimCallbackMgr {
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& aOther);
-	~BSFixedString();
-	void* pData;
-};
 
 struct std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_BGSGameScriptAnimCallbackMgr
 {
@@ -3644,7 +3623,7 @@ typedef void (*EntryCallback)(BSTScatterTableEntry* a_entry, AnimationCallbacks*
 
 struct BSTScatterTableBase
 {
-	uint32_t BSTScatterTableBase_KillTable_AnimationCallbacks(EntryCallback a_callback, bool a_freeMemory);
+	void BSTScatterTableBase_KillTable_AnimationCallbacks(EntryCallback a_callback, bool a_freeMemory);
 
 	uint32_t unk00;              // 00
 	uint32_t uiSize;           // 04
@@ -3655,7 +3634,7 @@ struct BSTScatterTableBase
 	BSTScatterTableEntry* pTable; // 20
 };
 
-uint32_t BSTScatterTableBase::BSTScatterTableBase_KillTable_AnimationCallbacks(EntryCallback aFunctor, bool abFreeMemory)
+void BSTScatterTableBase::BSTScatterTableBase_KillTable_AnimationCallbacks(EntryCallback aFunctor, bool abFreeMemory)
 {
 	BSTScatterTableEntry* pentry = pTable;
 	if (pentry) {
@@ -3683,7 +3662,6 @@ uint32_t BSTScatterTableBase::BSTScatterTableBase_KillTable_AnimationCallbacks(E
 	}
 	uiFree = uiSize;
 	uiLastFree = uiSize;
-	return uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_AnimationCallbacks
 
@@ -3805,7 +3783,7 @@ struct BSTScatterTableEntry {
     int64_t pNext;
 };
 
-int BSTScatterTableBase_KillTable_CallbackList(BSTScatterTableBase* self, EntryReleaseCallback aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_CallbackList(BSTScatterTableBase* self, EntryReleaseCallback aFunctor, bool abFreeMemory)
 {
     BSTScatterTableEntry* pentry = self->pTable;
     if (pentry != nullptr)
@@ -3841,7 +3819,6 @@ int BSTScatterTableBase_KillTable_CallbackList(BSTScatterTableBase* self, EntryR
     }
     self->uiFree = self->uiSize;
     self->uiLastFree = self->uiSize;
-    return self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_CallbackList
 
@@ -4656,13 +4633,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_845510b3_ctor(CachedErrorM
 
 // @f4 0x1412cf830  VC/xrefwrap:409
 namespace ns_std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameScriptAnimCallbackMgr {
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& aOther);
-	~BSFixedString();
-	void* pData;
-};
 
 struct std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameScriptAnimCallbackMgr
 {
@@ -4682,13 +4652,6 @@ std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameS
 
 // @f4 0x1412cf870  VC/xrefwrap:404
 namespace ns_std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameScriptAnimCallbackMgr_2 {
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& aOther);
-	~BSFixedString();
-	void* pData;
-};
 
 struct std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameScriptAnimCallbackMgr_2
 {
@@ -4735,13 +4698,6 @@ AnimEvent* GameScript_AnimCallbackMgr_AnimEvent_ctor_BGSGameScriptAnimCallbackMg
 
 // @f4 0x1412cf930  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:51
 namespace ns_GameScript_AnimationEventArguments_ctor_BGSGameScriptAnimCallbackMgr {
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& aOther);
-	~BSFixedString();
-	void* pData;
-};
 
 struct GameScript_AnimationEventArguments_ctor_BGSGameScriptAnimCallbackMgr
 {
@@ -6739,21 +6695,11 @@ uint32_t BSTObjectArena_Add_GameScript(BSTObjectArena* self, BSTSmartPointer_Gam
 
 // @f4 0x1412d19f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_AnimCallbackMgr {
-struct GameScript_AnimCallbackMgr_AnimEvent;  // GameScript::AnimCallbackMgr::AnimEvent
-
-// BSTArray<GameScript::AnimCallbackMgr::AnimEvent, BSTArrayHeapAllocator>
-struct GameScript_AnimCallbackMgr_AnimEventArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct AnimEvent {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t GameScript_AnimCallbackMgr_AnimEventArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(GameScript::AnimCallbackMgr::AnimEvent) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_AnimCallbackMgr
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_AnimCallbackMgr::AnimEvent, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1412d1a30  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_LatentAnimationCallback {
@@ -7494,7 +7440,7 @@ void BGSGameScriptAnimCallbackMgr_lambda_3dbd811f_operator_call(void* owner, Str
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_3dbd811f_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_3dbd811f_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -7504,7 +7450,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_3dbd811f_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptAnimCallbackMgr_lambda_3dbd811f_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3dbd811f_GetErrorMsg
 
@@ -8743,7 +8689,7 @@ void BSTObjectArena_RemoveHeadPage_GameScript(NodeQueue* queue, bool abFreeMemor
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -9476,10 +9422,10 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptAnimCallbackMgr();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ScriptObject" string and schedules its release.  src: STRING "ScriptObject"
-int init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptAnimCallbackMgr()
+void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptAnimCallbackMgr()
 {
     BSFixedString_ctor_char(&sBaseObjectNameC_BGSGameScriptAnimCallbackMgr, "ScriptObject");
-    return atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptAnimCallbackMgr);
+    atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptAnimCallbackMgr);
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptAnimCallbackMgr
 
@@ -9506,10 +9452,10 @@ void atexit_GameScript_sOnAnimationEventC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "OnAnimationEvent" string and schedules its release.  src: STRING "OnAnimationEvent"
-int init_GameScript_sOnAnimationEventC()
+void init_GameScript_sOnAnimationEventC()
 {
     BSFixedString_ctor_char(&sOnAnimationEventC, "OnAnimationEvent");
-    return atexit_atonexit(atexit_GameScript_sOnAnimationEventC);
+    atexit_atonexit(atexit_GameScript_sOnAnimationEventC);
 }
 }   // namespace ns_init_GameScript_sOnAnimationEventC
 
@@ -9522,10 +9468,10 @@ void atexit_GameScript_sOnAnimationEventUnregisteredC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "OnAnimationEventUnregistered" string and schedules its release.  src: STRING "OnAnimationEventUnregistered"
-int init_GameScript_sOnAnimationEventUnregisteredC()
+void init_GameScript_sOnAnimationEventUnregisteredC()
 {
     BSFixedString_ctor_char(&sOnAnimationEventUnregisteredC, "OnAnimationEventUnregistered");
-    return atexit_atonexit(atexit_GameScript_sOnAnimationEventUnregisteredC);
+    atexit_atonexit(atexit_GameScript_sOnAnimationEventUnregisteredC);
 }
 }   // namespace ns_init_GameScript_sOnAnimationEventUnregisteredC
 
@@ -9538,10 +9484,10 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptAnimCallbackMgr();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "self" string and schedules its release.  src: STRING "self"
-int init_BSScript_Constants_sSelfVarNameC_BGSGameScriptAnimCallbackMgr()
+void init_BSScript_Constants_sSelfVarNameC_BGSGameScriptAnimCallbackMgr()
 {
     BSFixedString_ctor_char(&sSelfVarNameC_BGSGameScriptAnimCallbackMgr, "self");
-    return atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptAnimCallbackMgr);
+    atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptAnimCallbackMgr);
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptAnimCallbackMgr
 
@@ -9554,10 +9500,10 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptAnimCallbackMgr();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "::State" string and schedules its release.  src: STRING "::State"
-int init_BSScript_Constants_sStateVarNameC_BGSGameScriptAnimCallbackMgr()
+void init_BSScript_Constants_sStateVarNameC_BGSGameScriptAnimCallbackMgr()
 {
     BSFixedString_ctor_char(&sStateVarNameC_BGSGameScriptAnimCallbackMgr, "::State");
-    return atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptAnimCallbackMgr);
+    atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptAnimCallbackMgr);
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptAnimCallbackMgr
 
@@ -9584,10 +9530,10 @@ void atexit_ScriptShared_sUserFlagConditional_BGSGameScriptAnimCallbackMgr();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "conditional" string and schedules its release.  src: STRING "conditional"
-int init_ScriptShared_sUserFlagConditional_BGSGameScriptAnimCallbackMgr()
+void init_ScriptShared_sUserFlagConditional_BGSGameScriptAnimCallbackMgr()
 {
     BSFixedString_ctor_char(&sUserFlagConditional_BGSGameScriptAnimCallbackMgr, "conditional");
-    return atexit_atonexit(atexit_ScriptShared_sUserFlagConditional_BGSGameScriptAnimCallbackMgr);
+    atexit_atonexit(atexit_ScriptShared_sUserFlagConditional_BGSGameScriptAnimCallbackMgr);
 }
 }   // namespace ns_init_ScriptShared_sUserFlagConditional_BGSGameScriptAnimCallbackMgr
 

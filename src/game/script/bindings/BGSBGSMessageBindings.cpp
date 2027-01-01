@@ -174,14 +174,14 @@ public:
 
 struct NamedEntrySourceRef
 {
-    void* GameScript_BindBGSMessageTypeToScript();
+    void GameScript_BindBGSMessageTypeToScript();
 
     NamedEntrySource* source;
 };
 
-void* NamedEntrySourceRef::GameScript_BindBGSMessageTypeToScript()
+void NamedEntrySourceRef::GameScript_BindBGSMessageTypeToScript()
 {
-    return source->GetEntry(0x6c, "Message");
+    source->GetEntry(0x6c, "Message");
 }
 
 // @f4 0x1413af660  game/script/bindings/BGSBGSMessageBindings.cpp:157
@@ -196,7 +196,7 @@ extern void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(Na
 struct PapyrusVM;
 struct VMDispatch {
     void (*precedingMethods[27])();
-    void (*bindNativeMethod)(PapyrusVM*, NativeFunctionBase*);
+    void (*BindNativeMethod)(PapyrusVM*, NativeFunctionBase*);
 };
 struct PapyrusVM {
     const VMDispatch* methods;
@@ -332,17 +332,17 @@ void GameScript_BindBGSMessageToScript(PapyrusVM** apVM)
     using namespace BSScript;
     MemoryContext registration(NativeRegistration);
     const char* object = "Message";
-    (*apVM)->methods->bindNativeMethod(*apVM, new ShowMessageFunction(apVM));
+    (*apVM)->methods->BindNativeMethod(*apVM, new ShowMessageFunction(apVM));
     {
         void* storage = NativeFunctionBase::operator new(sizeof(ShowMessageFunction));
         NativeFunctionBase* method = storage ? BSScript_NativeFunction6_ctor_BGSMessage(storage, "ShowAsHelpMessage", object, GameScript_mem_Message_ShowAsHelpMessage, apVM) : 0;
-        (*apVM)->methods->bindNativeMethod(*apVM, method);
+        (*apVM)->methods->BindNativeMethod(*apVM, method);
     }
-    (*apVM)->methods->bindNativeMethod(*apVM,
+    (*apVM)->methods->BindNativeMethod(*apVM,
         new NativeFunction0<BGSMessage, void>("UnshowAsHelpMessage", object, GameScript_mem_Message_UnshowAsHelpMessage, false, BSScript_NativeFunction0_BGSMessage_void_vftable));
-    (*apVM)->methods->bindNativeMethod(*apVM,
+    (*apVM)->methods->BindNativeMethod(*apVM,
         new NativeFunction0<StaticFunctionTag, void>("ClearHelpMessages", object, GameScript_BindBGSMessageToScript_st_Message_ClearHelpMessages_Message_ClearHelpMessages, true, BSScript_NativeFunction0_BSScript_StaticFunctionTag_void_vftable));
-    (*apVM)->methods->bindNativeMethod(*apVM,
+    (*apVM)->methods->BindNativeMethod(*apVM,
         new NativeFunction1<StaticFunctionTag, void, const BSFixedString&>("ResetHelpMessage", object, GameScript_BindBGSMessageToScript_st_Message_ResetHelpMessage_Message_ResetHelpMessage, true, BSScript_NativeFunction1_vftable_StaticFunctionTag_BSFixedString));
     registration.restore();
 }
@@ -1445,7 +1445,7 @@ void* BSScript_TypeTraits_BGSMessage_ExtractFromVariable(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x6cu, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x6cu, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -1454,7 +1454,7 @@ void* BSScript_TypeTraits_BGSMessage_ExtractFromVariable(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x6cu, handle);
             }
         }

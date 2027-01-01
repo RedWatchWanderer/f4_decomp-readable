@@ -1,4 +1,5 @@
 // Functions of bsaudio/BSGameSound in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
@@ -14,6 +15,7 @@
 #include "shared/BSIAudioEffectChain.h"
 #include "shared/BSISoundCategory.h"
 #include "types/BSGameSound.h"
+#include "BSTArray.inl"
 
 // @f4 0x141aeeaf0  bsaudio/BSGameSound.cpp:257
 namespace ns_BSGameSound_OpenResult {
@@ -1691,20 +1693,7 @@ unsigned short BSISoundOutputModel::GetStaticAttenuation() const
 }   // namespace ns_BSISoundOutputModel_GetHasSpeakerBias
 
 // @f4 0x141aefd10  bscore/BSTArray.inl:537
-// Reasoned: a BSTArray of 32-bit values; its last entry.
-struct BSTArray_unsigned_int_BSTArrayHeapAllocator_GetLast_Array
-{
-    uint32_t* BSTArray_unsigned_int_BSTArrayHeapAllocator_GetLast();
-
-    uint32_t* pBuffer;     // 0x00
-    uint64_t  capacity; // 0x08
-    uint32_t  size;     // 0x10
-};
-
-uint32_t* BSTArray_unsigned_int_BSTArrayHeapAllocator_GetLast_Array::BSTArray_unsigned_int_BSTArrayHeapAllocator_GetLast()
-{
-    return &pBuffer[size - 1];
-}
+template const unsigned int& BSTArray<unsigned int, BSTArrayHeapAllocator>::GetLast() const;
 
 // @f4 0x141aefd20  bsaudio/BSISoundOutputModel.h:72
 namespace ns_BSISoundOutputModel_GetStaticAttenuation {

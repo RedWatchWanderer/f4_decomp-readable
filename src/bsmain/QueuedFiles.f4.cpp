@@ -3,6 +3,7 @@
 #include "BSTEventSource.h"
 #include <intrin.h>
 #include "types/QueuedChildren.h"
+#include "NiPointer.h"
 
 // @f4 0x141ca7bd0  bsmain/QueuedFiles.cpp:64
 namespace ns_QueuedFile_ctor {
@@ -79,29 +80,6 @@ public:
     const bool bPausable;
 };
 
-// src: PDB 1.10.155
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(nullptr) {}
-
-    NiPointer& operator=(T* pObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != pObject)
-        {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155
 class QueuedFile : public IOTask
@@ -128,8 +106,8 @@ QueuedFile::QueuedFile(IO_TASK_PRIORITY aePriority, QueuedFile* apParent, bool a
 {
     spParent = apParent;
 
-    if (spParent.m_pObject)
-        spParent.m_pObject->AddChild(this);
+    if (spParent)
+        spParent->AddChild(this);
 
     eContext = etMemContextS;
 }

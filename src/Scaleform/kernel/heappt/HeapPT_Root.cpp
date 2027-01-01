@@ -181,14 +181,14 @@ struct Listener
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20();
+    virtual void Alloc();
 };
 
 void Scaleform_HeapPT_SysAllocWrapper_Alloc(Counter* self, uint64_t amount)
 {
     self->counter += amount;
     Listener* listener = (Listener*)self->listener;
-    listener->unk20();
+    listener->Alloc();
 }
 
 // @f4 0x1422f3a40  Scaleform/kernel/heappt/HeapPT_Root.cpp:127
@@ -694,7 +694,7 @@ struct SysAllocGranulator
 };
 
 
-void* Scaleform_HeapPT_SysAllocGranulator_GetInfo(SysAllocGranulator* apArg1, Info* i)
+void Scaleform_HeapPT_SysAllocGranulator_GetInfo(SysAllocGranulator* apArg1, Info* i)
 {
     i->MinAlign = 0;
     i->MaxAlign = 0;
@@ -703,7 +703,6 @@ void* Scaleform_HeapPT_SysAllocGranulator_GetInfo(SysAllocGranulator* apArg1, In
     void* value = apArg1->MaxHeapGranularity;
     i->HasRealloc = 1;
     i->MaxHeapGranularity = value;
-    return value;
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetInfo
 

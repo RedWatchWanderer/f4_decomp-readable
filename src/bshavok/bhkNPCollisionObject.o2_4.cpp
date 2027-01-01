@@ -88,7 +88,7 @@ struct ChunkWriter;
 struct ChunkWriterVtable
 {
     void* m_pUnused[0x28 / 8];
-    unsigned long long (*m_pWrite)(ChunkWriter* aSelf, const void* aData, unsigned int aSize);
+    unsigned long long (*DoRead)(ChunkWriter* aSelf, const void* aData, unsigned int aSize);
 };
 
 // The writer the chunks are handed to.  src: reasoned name
@@ -126,7 +126,7 @@ void bhkNPCollisionObject_LoadBinary(Chunk* aChunk, ChunkRecord* arStream)
     NiCollisionObject_LoadBinary(aChunk, arStream);
 
     ChunkWriter* writer = arStream->m_pkIstr;
-    writer->m_uiAbsoluteCurrentPos += writer->m_pVtable->m_pWrite(writer, (char*)aChunk + 0x18, 2);
+    writer->m_uiAbsoluteCurrentPos += writer->m_pVtable->DoRead(writer, (char*)aChunk + 0x18, 2);
 
     if (arStream->m_BSStreamHeader_uiVersion < 0x78)
         NiStream_ReadLinkID(arStream);
@@ -134,7 +134,7 @@ void bhkNPCollisionObject_LoadBinary(Chunk* aChunk, ChunkRecord* arStream)
     NiStream_ReadLinkID(arStream);
 
     writer = arStream->m_pkIstr;
-    writer->m_uiAbsoluteCurrentPos += writer->m_pVtable->m_pWrite(writer, (char*)aChunk + 0x28, 4);
+    writer->m_uiAbsoluteCurrentPos += writer->m_pVtable->DoRead(writer, (char*)aChunk + 0x28, 4);
 }
 
 // @f4 0x141d7e9d0  bshavok/bhkNPCollisionObject.cpp:191
@@ -206,7 +206,7 @@ struct EventTarget;
 
 struct EventDispatch {
     void (*otherMethods[29])();
-    void (*onEvent)(EventTarget*, const Event*);
+    void (*RegisterStreamables)(EventTarget*, const Event*);
 };
 
 struct EventTarget {
@@ -229,7 +229,7 @@ void EventForwarder::bhkNPCollisionObject_RegisterStreamables(const Event* arStr
     if (NiCollisionObject_RegisterStreamables(arStream)) {
         EventTarget* target = spSystem;
         if (target) {
-            target->dispatch->onEvent(target, arStream);
+            target->dispatch->RegisterStreamables(target, arStream);
         }
     }
 }
@@ -252,14 +252,13 @@ public:
     virtual void SaveLinkID(uint64_t) = 0;
 };
 
-uint64_t bhkNPCollisionObject_SaveBinary(layout::bhkNPCollisionObject* self, NiStream* arStream)
+void bhkNPCollisionObject_SaveBinary(layout::bhkNPCollisionObject* self, NiStream* arStream)
 {
     NiCollisionObject_SaveBinary();
     arStream->m_pkOstr->Write(&self->m_uFlags, 2);
     bhkPhysicsSystem* value7 = self->spSystem.m_pObject;
     reinterpret_cast<DispatchInterface_42*>(arStream)->SaveLinkID(reinterpret_cast<uint64_t>(value7));
-    const uint64_t callResult4 = arStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x28, 4);
-    return callResult4;
+    arStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x28, 4);
 }
 
 // @f4 0x141d7eb20  bshavok/bhkNPCollisionObject.cpp:137

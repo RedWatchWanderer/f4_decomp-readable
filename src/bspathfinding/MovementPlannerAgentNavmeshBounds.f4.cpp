@@ -1,4 +1,6 @@
 // Functions of bspathfinding/MovementPlannerAgentNavmeshBounds in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <type_traits>
@@ -16,31 +18,10 @@
 #include "types/MovementPathManagerUpdateData.h"
 #include "shared/IMovementPlannerAgent.h"
 #include "types/MovementPlannerAgentNavmeshBounds.h"
+#include "NiPoint3.h"
 
 // @f4 0x142549480  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:224
 namespace ns_MovementPlannerAgentNavmeshBounds_PathManagerUpdate {
-// src: RTTI and reasoned field names from the point operations
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3 operator-(const NiPoint3& rhs) const
-    {
-        NiPoint3 result = {x - rhs.x, y - rhs.y, z - rhs.z};
-        return result;
-    }
-
-    float SqrLength() const { return y * y + x * x + z * z; }
-
-    void operator*=(float scale)
-    {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-    }
-};
 
 
 // src: PC_PDB_2019 0x142488da0, with reasoned names for the location data
@@ -276,11 +257,6 @@ void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(
 
 // @f4 0x142b3e880  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:45
 namespace ns_init_autoRegisterMovementPlannerAgentNavmeshBounds {
-class BSFixedString {
-public:
-    const char* pData;
-    BSFixedString(const char* str);
-};
 
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
@@ -322,7 +298,7 @@ static inline void InsertEntry(BSTScatterTable* table, const BSFixedString& key,
 
 // Dynamic initializer for AutoRegisterMovementAgentCreator<MovementPlannerAgentNavmeshBounds>.
 // src: PC_PDB_2019 0x142b3e880
-int InitMovementPlannerAgentNavmeshBoundsCreator() {
+void InitMovementPlannerAgentNavmeshBoundsCreator() {
     {
         if ((S4_MovementPlannerAgentNavmeshBounds & 1) == 0) {
             S4_MovementPlannerAgentNavmeshBounds |= 1;
@@ -336,7 +312,7 @@ int InitMovementPlannerAgentNavmeshBoundsCreator() {
         autoRegisterMovementPlannerAgentNavmeshBounds = const_cast<void*>(static_cast<const void*>(&AutoRegisterMovementAgentCreator_vftable_MovementPlannerAgentNavmeshBounds));
         MovementAgent::RegisterSaveType(15, typeString_MovementPlannerAgentNavmeshBounds);
     }
-    return atexit(atexit_autoRegisterMovementPlannerAgentNavmeshBounds);
+    atexit(atexit_autoRegisterMovementPlannerAgentNavmeshBounds);
 }
 }   // namespace ns_init_autoRegisterMovementPlannerAgentNavmeshBounds
 

@@ -1255,11 +1255,11 @@ struct DrawArguments;
 struct DrawDispatch
 {
     void* destructor;
-    void (*begin)(DrawContext*, DrawArguments*);
-    void (*render)(DrawContext*, DrawArguments*, uint32_t);
+    void (*Initialize)(DrawContext*, DrawArguments*);
+    void (*CacheScanline)(DrawContext*, DrawArguments*, uint32_t);
     void* end;
     void* reset;
-    void (*query)(DrawContext*, uint32_t*, DrawArguments*, uint32_t);
+    void (*GetPixelInScanline)(DrawContext*, uint32_t*, DrawArguments*, uint32_t);
 };
 
 struct DrawContext
@@ -1325,12 +1325,12 @@ void Scaleform_Render_DICommand_GetPixel32_ExecuteSW(DrawOperation* operation, c
     args.callback = 0;
     args.context = context;
 
-    context->dispatch->begin(context, &args);
-    args.context->dispatch->render(args.context, &args, operation->drawMode);
+    context->dispatch->Initialize(context, &args);
+    args.context->dispatch->CacheScanline(args.context, &args, operation->drawMode);
     if (operation->result)
     {
         uint32_t result;
-        args.context->dispatch->query(args.context, &result, &args, operation->queryKind);
+        args.context->dispatch->GetPixelInScanline(args.context, &result, &args, operation->queryKind);
         *operation->result = result;
     }
 }

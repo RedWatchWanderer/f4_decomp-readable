@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorRangedMovement in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include "NiRefObject.h"
@@ -44,6 +45,7 @@
 #include "types/CombatObjectSharedSaveLoadManager.h"
 #include "shared/CombatBehaviorStack.h"
 #include "enums/COMBAT_STANCE.h"
+#include "BSFixedString.h"
 
 // @f4 0x14118b1d0  game/ai/combat/CombatBehaviorRangedMovement.cpp:169
 namespace ns_CombatBehaviorContextRangedMovement_Enter {
@@ -1722,11 +1724,6 @@ void CombatBehaviorTreeRangedMovement_Initialize(CombatBehaviorTree* tree) {
 
 // @f4 0x141190810  game/ai/combat/CombatBehaviorTree.inl:41
 namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextRangedMovement {
-struct BSFixedString {
-    const char* data;
-    BSFixedString(const char* text);
-    ~BSFixedString();
-};
 
 struct Node {
     char header[8];

@@ -358,23 +358,23 @@ void BSScript_Struct_DestructVariables(Struct* self)
 // @f4 0x14271c670  bsscript/BSScriptStruct.cpp:361
 uint64_t BSScript_Variable_ClearIfRefTo(uint64_t, uint64_t);
 
-uint64_t BSScript_Struct_ClearCircularRefsToSelf(uint64_t self)
+void BSScript_Struct_ClearCircularRefsToSelf(uint64_t self)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint32_t value131 = *reinterpret_cast<const uint32_t*>(value61 + 0x30);
     if (value131 == 0) {
-        return value61;
+        return;
     } else {
         uint64_t loopValue1 = self + 0x20;
         uint64_t loopValue2 = static_cast<uint64_t>(value131);
         for (;;) {
-            const uint64_t callResult421 = BSScript_Variable_ClearIfRefTo(loopValue1, self);
+            BSScript_Variable_ClearIfRefTo(loopValue1, self);
             loopValue1 = (loopValue1 + 16);
             loopValue2 = (loopValue2 - 1);
             if (loopValue2 != 0) {
                 continue;
             } else {
-                return callResult421;
+                return;
             }
         }
     }

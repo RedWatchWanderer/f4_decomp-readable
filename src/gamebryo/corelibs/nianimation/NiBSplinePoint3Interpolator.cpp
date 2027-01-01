@@ -76,23 +76,6 @@ namespace ns_NiBSplinePoint3Interpolator_LoadBinary {
 void NiBSplineInterpolator_LoadBinary(void* a1, void* a2);
 void NiPoint3_LoadBinary(void* a1, void* a2);
 
-// The spline basis object stored on a data source at +0x398.  src: RTTI + executable offsets
-struct NiBinaryStream {
-    virtual void slot0() = 0;
-    virtual void slot1() = 0;
-    virtual void Seek() = 0;
-    virtual void GetPosition() = 0;
-    virtual void GetBufferInfo() = 0;
-    virtual size_t DoRead(float* out, int count) = 0; // vtable +0x28
-    size_t m_uiAbsoluteCurrentPos; // +8
-    size_t Read(float* apBuffer, int auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // The data object handed to the interpolator.  src: executable offsets
 struct NiStream {
     char _pad[0x398];

@@ -3587,7 +3587,7 @@ struct BSFixedString {
 struct StreamVtbl {
     void (*dtor)(void* self, uint32_t flags);
     uint64_t f08[14];
-    bool (*GetName)(void* self, BSFixedString* out);
+    bool (*DoGetName)(void* self, BSFixedString* out);
 };
 
 struct Stream {
@@ -3656,7 +3656,7 @@ extern "C" uint32_t BSResource_EntryDBBase_DemandEntry_LipSynchAnimDB(void* self
     if (eaction == 1) {
         BSFixedString streamName;
         if (!apNameText || !apNameText[0]) {
-            if (pcurr->vtbl->GetName(pcurr, &streamName)) {
+            if (pcurr->vtbl->DoGetName(pcurr, &streamName)) {
                 apNameText = streamName.c_str();
             }
         }
@@ -5388,9 +5388,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object LipSynchAnimDB_AudioInterface is statically initialised with the LipSynchAnimDB::LipAudioInterface vtable)
 // Registers the exit-time destructor of that LipSynchAnimDB::LipAudioInterface object.
-int RegisterExitDestructor_LipSynchAnimDB_LipAudioInterface()
+void RegisterExitDestructor_LipSynchAnimDB_LipAudioInterface()
 {
-    return atexit_atonexit(atexit_LipSynchAnimDB_AudioInterface);
+    atexit_atonexit(atexit_LipSynchAnimDB_AudioInterface);
 }
 }   // namespace ns_init_LipSynchAnimDB_AudioInterface
 

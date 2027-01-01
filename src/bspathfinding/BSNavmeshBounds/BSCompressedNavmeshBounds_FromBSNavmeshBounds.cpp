@@ -1,5 +1,9 @@
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NiPoint3.h"
 
 // src: PC_PDB_2019 0x142510f30 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and constant names, the constant's value, layouts)
@@ -14,40 +18,6 @@ inline void* operator new[](unsigned __int64 aSize)
 {
     return MemoryManager::Instance().Allocate(aSize, 0, false);
 }
-
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& kPoint) : x(kPoint.x), y(kPoint.y), z(kPoint.z) {}
-
-    NiPoint3 operator-(const NiPoint3& kPoint) const
-    {
-        NiPoint3 kDifference(*this);
-        kDifference -= kPoint;
-        return kDifference;
-    }
-
-    NiPoint3& operator-=(const NiPoint3& kPoint)
-    {
-        x -= kPoint.x;
-        y -= kPoint.y;
-        z -= kPoint.z;
-        return *this;
-    }
-
-    NiPoint3& operator=(const NiPoint3& kPoint)
-    {
-        x = kPoint.x;
-        y = kPoint.y;
-        z = kPoint.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 class BSNavmeshBounds
 {

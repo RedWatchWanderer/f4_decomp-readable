@@ -479,13 +479,13 @@ void* CombatState_Disarmed(ForwardTarget* target);  // the forwarded call
 struct CombatController {
     char unk00[0x48];
     ForwardTarget* pCombatState;  // 48
-    void* Disarmed();
+    void Disarmed();
 };
 
 // src: reasoned name (one instance of a forwarding template). Forwards to the held target.
-void* CombatController::Disarmed()
+void CombatController::Disarmed()
 {
-    return CombatState_Disarmed(pCombatState);
+    CombatState_Disarmed(pCombatState);
 }
 }   // namespace ns_CombatController_Disarmed
 
@@ -844,13 +844,13 @@ void* CombatState_DamagedByAttacker(ForwardTarget* target);  // the forwarded ca
 struct CombatController {
     char unk00[0x48];
     ForwardTarget* pCombatState;  // 48
-    void* DamagedByAttacker();
+    void DamagedByAttacker();
 };
 
 // src: reasoned name (one instance of a forwarding template). Forwards to the held target.
-void* CombatController::DamagedByAttacker()
+void CombatController::DamagedByAttacker()
 {
-    return CombatState_DamagedByAttacker(pCombatState);
+    CombatState_DamagedByAttacker(pCombatState);
 }
 }   // namespace ns_CombatController_DamagedByAttacker
 
@@ -2516,9 +2516,6 @@ void CombatController::StopHoldPosition(TESPackage* object2)
 
 // @f4 0x1408a0da0  game/ai/combat/CombatController.cpp:1471
 namespace ns_CombatController_AddDebugCombatArea {
-struct NiPoint3 {
-    float x, y, z;
-};
 class TESForm;
 class BGSWorldLocation {
   public:
@@ -2708,7 +2705,7 @@ public:
     virtual void Unk04();
     virtual void Unk05();
     virtual void Unk06();
-    virtual bool Ask();  // 07 (reasoned name)
+    virtual bool CheckLocation();  // 07 (reasoned name)
 };
 
 // src: reasoned name. An object with an optional helper at +0xf8.
@@ -2721,7 +2718,7 @@ struct HelperAtf8_7 {
 bool CombatController_CheckMovement_NiPoint3(HelperAtf8_7* object)
 {
     AskedHelperSlot7* helper = object->helper;
-    if (helper && !helper->Ask()) {
+    if (helper && !helper->CheckLocation()) {
         return false;
     }
     return true;
@@ -2737,7 +2734,7 @@ public:
     virtual void Unk03();
     virtual void Unk04();
     virtual void Unk05();
-    virtual bool Ask();  // 06 (reasoned name)
+    virtual bool CheckLocation();  // 06 (reasoned name)
 };
 
 // src: reasoned name. An object with an optional helper at +0xf8.
@@ -2750,7 +2747,7 @@ struct HelperAtf8_6 {
 bool CombatController_CheckMovement_BGSWorldLocation(HelperAtf8_6* object)
 {
     AskedHelperSlot6* helper = object->helper;
-    if (helper && !helper->Ask()) {
+    if (helper && !helper->CheckLocation()) {
         return false;
     }
     return true;
@@ -3901,7 +3898,7 @@ public:
     virtual void v0a();
     virtual void CheckExactAim();
     virtual void GetTargetLocation();
-    virtual void Expire();
+    virtual void Update();
 
     uint8_t unk08[0x2c];
     uint32_t Flags;
@@ -3928,7 +3925,7 @@ void CombatController::CombatController_UpdateAimControllers() {
     for (uint32_t i = 0; i < AimControllerArray_iSize; ++i) {
         CombatAimController* effect = AimControllerArray_pBuffer[i];
         if (AITimer_fTimer - effect->UpdateTimer_fStartTime >= effect->UpdateTimer_fTargetTime && IsBitClear(effect->Flags, 1)) {
-            effect->Expire();
+            effect->Update();
         }
     }
     CombatController_UpdateAimLocation();
@@ -9280,7 +9277,7 @@ namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_Clear {
 struct CombatArea
 {
     virtual void FirstVirtual() {}
-    virtual void ReleaseRef() {}
+    virtual void DeleteThis() {}
     long uiRefCount;
 };
 
@@ -9312,7 +9309,7 @@ void BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_Clear(BSTArray_NiPointe
                 {
                     long oldCount = _InterlockedDecrement(&pObject->uiRefCount);
                     if (oldCount == 0)
-                        pObject->ReleaseRef();
+                        pObject->DeleteThis();
                 }
                 ++pBuffer;
             } while (--i != 0);
@@ -9614,7 +9611,7 @@ void BSTScatterTableKernel_ConstructEntry_CombatController(ChainTarget* apEntry,
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_CombatController
 
@@ -9631,9 +9628,9 @@ struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_384 {
 };
 
 // src: reasoned name (one instance of a forwarding template). Forwards to the held target.
-void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_384_Deallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_384* owner)
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_384_Deallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_384* owner)
 {
-    return BSTSmallArrayHeapAllocatorCore_Deallocate(owner->pAllocator);
+    BSTSmallArrayHeapAllocatorCore_Deallocate(owner->pAllocator);
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_384_Deallocate
 
@@ -11379,7 +11376,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatController() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatController() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -11388,7 +11385,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatController);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatController);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatController
 
@@ -11602,10 +11599,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatController {
 extern float fHk2BSScaleSC_CombatController;
 extern float fBS2HkScaleSC_CombatController;
 
-float init_bhkConvert_fBS2HkScaleSC_CombatController()
+void init_bhkConvert_fBS2HkScaleSC_CombatController()
 {
     fBS2HkScaleSC_CombatController = 1.0f / fHk2BSScaleSC_CombatController;
-    return 1.0f / fHk2BSScaleSC_CombatController;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatController
 

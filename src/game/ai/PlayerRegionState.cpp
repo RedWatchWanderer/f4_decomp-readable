@@ -1,4 +1,5 @@
 // Functions of game/ai/PlayerRegionState in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -14,6 +15,7 @@
 #include "BSReadWriteLock.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 // @f4 0x140f01870  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayerRegionState_lambda_3917b636_operator_call {
@@ -496,98 +498,16 @@ void* ScalarDeletingDestructor(PlayerRegionState* object, unsigned int flags)
 }   // namespace ns_PlayerRegionState_scalar_deleting_dtor
 
 // @f4 0x140f02aa0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TESRegion_BSTArrayHeapAllocator_Add {
-// vftable of BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>  // src: PDB 1.10.155
-extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-
-struct TESRegion;  // src: PDB 1.10.155
-
-// BSTArray<TESRegion*, BSTArrayHeapAllocator>  // src: PDB 1.10.155
-struct RegionArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A manually built allocator functor: vftable pointer followed by the owning array.  // src: PDB 1.10.155
-struct AllocatorFunctorStorage {
-    const unsigned char* vftable;
-    RegionArray* allocator;
-};
-
-// BSTArray<TESRegion*, BSTArrayHeapAllocator>::Add  // src: PDB 1.10.155
-uint32_t BSTArray_TESRegion_BSTArrayHeapAllocator_Add(RegionArray* pArray, TESRegion* const* aValue)
-{
-    AllocatorFunctorStorage functor;
-    functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    functor.allocator = pArray;
-
-    uint32_t iindex = pArray->base.AddUninitialized(
-        reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor),
-        pArray->allocator.capacity, sizeof(TESRegion*));
-
-    if (iindex != 0xFFFFFFFFu) {
-        TESRegion** dest = reinterpret_cast<TESRegion**>(
-            reinterpret_cast<char*>(pArray->allocator.data) + iindex * sizeof(TESRegion*));
-        if (dest != nullptr) {
-            *dest = *aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_TESRegion_BSTArrayHeapAllocator_Add
+class TESRegion;
+template unsigned int BSTArray<TESRegion*, BSTArrayHeapAllocator>::Add(TESRegion* const&);
 
 // @f4 0x140f02b00  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESRegion_BSTArrayHeapAllocator_AddUninitialized {
-struct TESRegion;  // TESRegion
-
-// BSTArray<TESRegion*, BSTArrayHeapAllocator>
-struct TESRegionPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESRegionPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESRegion*));
-}
-}   // namespace ns_BSTArray_TESRegion_BSTArrayHeapAllocator_AddUninitialized
+class TESRegion;
+template unsigned int BSTArray<TESRegion*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140f02ba0  bscore/BSTArray.inl:380
-namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_SetSize {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_TESRegionSound_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_SetSize
+struct TESRegionSound;
+template bool BSTArray<TESRegionSound*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x142aacf60  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
@@ -595,7 +515,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pla
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerRegionState() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerRegionState() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -604,7 +524,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Player
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerRegionState);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerRegionState);
 }
 
 // @f4 0x142aacf90  bsmain/bspointerhandlemanager.h:614
@@ -705,10 +625,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_PlayerRegionState {
 extern float fHk2BSScaleSC_PlayerRegionState;
 extern float fBS2HkScaleSC_PlayerRegionState;
 
-float init_bhkConvert_fBS2HkScaleSC_PlayerRegionState()
+void init_bhkConvert_fBS2HkScaleSC_PlayerRegionState()
 {
     fBS2HkScaleSC_PlayerRegionState = 1.0f / fHk2BSScaleSC_PlayerRegionState;
-    return 1.0f / fHk2BSScaleSC_PlayerRegionState;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PlayerRegionState
 

@@ -1,9 +1,10 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdlib.h>
 #include <new>
 #include "shared/BSEventFlag.h"
+#include "BSFixedString.h"
 // src: PC_PDB_2019 0x142a9cfd0
-class BSFixedString { public: BSFixedString(const char*) throw(); ~BSFixedString() throw(); };
 namespace BSJobs { class JobList { public:
   JobList(const BSFixedString&, unsigned char, unsigned int, unsigned int, unsigned int, bool, ::BSEventFlag*, bool) throw();
   ~JobList() throw(); }; }

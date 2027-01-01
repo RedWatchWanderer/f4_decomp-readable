@@ -252,7 +252,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Set
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SetCustomMapMarkerCommand() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SetCustomMapMarkerCommand() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -261,7 +261,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SetCus
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SetCustomMapMarkerCommand);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SetCustomMapMarkerCommand);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SetCustomMapMarkerCommand
 
@@ -363,10 +363,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_SetCustomMapMarkerCommand {
 extern float fHk2BSScaleSC_SetCustomMapMarkerCommand;
 extern float fBS2HkScaleSC_SetCustomMapMarkerCommand;
 
-float init_bhkConvert_fBS2HkScaleSC_SetCustomMapMarkerCommand()
+void init_bhkConvert_fBS2HkScaleSC_SetCustomMapMarkerCommand()
 {
     fBS2HkScaleSC_SetCustomMapMarkerCommand = 1.0f / fHk2BSScaleSC_SetCustomMapMarkerCommand;
-    return 1.0f / fHk2BSScaleSC_SetCustomMapMarkerCommand;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_SetCustomMapMarkerCommand
 

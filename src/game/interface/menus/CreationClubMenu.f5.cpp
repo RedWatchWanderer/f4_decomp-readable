@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/CreationClubMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <functional>
 #include <new>
@@ -256,7 +257,7 @@ class BSSystemUtility {
 public:
     static BSSystemUtility& QInstance();
     virtual ~BSSystemUtility();
-    virtual void GetAuthID(const char** appAuthID, const char** appSize);
+    virtual void GetAuthenticationInfo(const char** appAuthID, const char** appSize);
 };
 
 class BSGameDataSystemUtility {
@@ -867,7 +868,7 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
             if (allAccepted) {
                 const char* strAuthID;
                 const char* AuthIDSize;
-                BSSystemUtility::QInstance().GetAuthID(&strAuthID, &AuthIDSize);
+                BSSystemUtility::QInstance().GetAuthenticationInfo(&strAuthID, &AuthIDSize);
                 if (!strAuthID || !*strAuthID) {
                     onLoginSuccess();
                 } else if (!CreationClub_bDoUnamePassLoginAfterEula) {
@@ -1107,14 +1108,6 @@ public:
 namespace BSStringPool {
 class Entry;
 }
-
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    BSStringPool::Entry* pData;
-};
 
 class BSString {
 public:

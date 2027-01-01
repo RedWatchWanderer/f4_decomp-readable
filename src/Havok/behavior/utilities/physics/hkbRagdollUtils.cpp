@@ -605,7 +605,7 @@ public:
     virtual void getGravity();
     virtual void step();
     virtual void endFrame();
-    virtual void getRigidBodyCenterOfMassLocal(hkbRigidBodyHandle body, hkVector4f& centerOfMassOut);    // 60
+    virtual void getRigidBodyCenterOfMassImpl(hkbRigidBodyHandle body, hkVector4f& centerOfMassOut);    // 60
     virtual void setRigidBodyTransformImpl();
     virtual void getRigidBodyTransformImpl();
     virtual void getRigidBodyFutureTransformImpl();
@@ -637,7 +637,7 @@ void hkbRagdollUtils::accumulateRagdollBoneCenterOfMassFromModelPose(int boneInd
         hkSimplePropertyValue thisMass = physicsInterface.getRigidBodyProperty(body, hkbPhysicsInterface::MASS_PROPERTY);
 
         hkVector4f localCom;
-        physicsInterface.getRigidBodyCenterOfMassLocal(body, localCom);
+        physicsInterface.getRigidBodyCenterOfMassImpl(body, localCom);
 
         hkVector4f modelCom;
         modelCom.setTransformedPos(modelPose[boneIndex], localCom);

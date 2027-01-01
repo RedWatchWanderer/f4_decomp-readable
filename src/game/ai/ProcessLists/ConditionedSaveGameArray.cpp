@@ -58,7 +58,7 @@ public:
     virtual void Detach();
     virtual void Update(bool abCallback, float afTimeElapsed) {}
     virtual void Get3D();
-    virtual bool GetShouldSave();
+    virtual bool GetManagerHandlesSaveLoad();
     virtual void GetClearWhenCellIsUnloaded();
     virtual TEMP_EFFECT_TYPE GetType();
     virtual void SaveGame(BGSSaveGameBuffer* apBuffer);
@@ -97,14 +97,14 @@ void ConditionedSaveGameArray(BGSSaveGameBuffer* apSaveGameBuffer, TempEffectArr
     BGSSaveGameBuffer* pBuffer = apSaveGameBuffer;
     unsigned int uiCount = 0;
     for (NiPointer<BSTempEffect>& spEffect : arArray) {
-        if (spEffect->GetShouldSave())
+        if (spEffect->GetManagerHandlesSaveLoad())
             ++uiCount;
     }
 
     pBuffer->SaveVariableSizedValue(uiCount);
 
     for (NiPointer<BSTempEffect>& spEffect : arArray) {
-        if (spEffect->GetShouldSave()) {
+        if (spEffect->GetManagerHandlesSaveLoad()) {
             const TEMP_EFFECT_TYPE eType = spEffect->GetType();
             pBuffer->SaveDataEndian(&eType, sizeof(eType), 4, 0);
             spEffect->SaveGame(pBuffer);

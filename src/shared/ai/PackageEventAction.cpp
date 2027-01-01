@@ -125,7 +125,7 @@ uint64_t BGSTopicSubtypeUnion_InitItem(uint64_t, uint64_t);
 extern unsigned char TESIdleForm_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-uint64_t PackageEventAction_InitItem(uint64_t self, uint64_t apOwner)
+void PackageEventAction_InitItem(uint64_t self, uint64_t apOwner)
 {
     uint32_t tempint;
     const uint32_t value101 = *reinterpret_cast<const uint32_t*>(self);
@@ -144,8 +144,7 @@ uint64_t PackageEventAction_InitItem(uint64_t self, uint64_t apOwner)
             *reinterpret_cast<uint64_t*>(self) = 0;
         }
     }
-    const uint64_t callResult1301 = BGSTopicSubtypeUnion_InitItem(self + 0xc, apOwner);
-    return callResult1301;
+    BGSTopicSubtypeUnion_InitItem(self + 0xc, apOwner);
 }
 }   // namespace ns_PackageEventAction_InitItem
 

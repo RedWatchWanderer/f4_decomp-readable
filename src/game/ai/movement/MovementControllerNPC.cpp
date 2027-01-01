@@ -1,4 +1,6 @@
 // Functions of game/ai/movement/MovementControllerNPC in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include "BSTArray.h"
@@ -58,6 +60,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_MovementMessage.h"
 #include "layout/MovementControllerNPC.h"
+#include "BSTArray.inl"
 
 // @f4 0x140f27460  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementControllerNPC_lambda_3917b636_operator_call {
@@ -873,11 +876,6 @@ void MovementControllerNPC::SetCrippled(bool abCrippled)
 
 // @f4 0x140f28710  game/ai/movement/MovementControllerNPC.cpp:397
 namespace ns_MovementControllerNPC_OnMoveToHigh {
-// A shared configuration object.  src: reasoned name
-struct Actor {
-    char pad00[0x418];  // +0x000
-    void* pRace;     // +0x418
-};
 
 // The shared data block passed to the virtual calls.  src: reasoned name
 extern "C" char IMovementPlayerControls_TypeString[];
@@ -901,7 +899,7 @@ struct MovementControllerNPC;
 // The exec state's virtual interface.  src: reasoned name
 struct ProcedureExecStateVtable {
     void* slot0;                                                  // +0x00
-    void (*slot1)(MovementControllerNPC*, void*, void*);             // +0x08
+    void (*RegisterInterface)(MovementControllerNPC*, void*, void*);             // +0x08
     void (*slot2)();                                              // +0x10
     void* (*slot3)(MovementControllerNPC*, void*);                   // +0x18
 };
@@ -944,7 +942,7 @@ void StartProcedure(MovementControllerNPC* self)
     void* context =
         BSTSingletonSDMBase_pinstanceS_PlayerControls != NULL ? (void*)(BSTSingletonSDMBase_pinstanceS_PlayerControls + 0x30) : NULL;
 
-    self->vtable->slot1(self, IMovementPlayerControls_TypeString, context);
+    self->vtable->RegisterInterface(self, IMovementPlayerControls_TypeString, context);
 }
 }   // namespace ns_MovementControllerNPC_OnMoveToHigh
 
@@ -2148,15 +2146,14 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenActorDescription;
 
-uint64_t MovementControllerNPC_DoSetMotionDrivenLand(layout::MovementControllerNPC* self)
+void MovementControllerNPC_DoSetMotionDrivenLand(layout::MovementControllerNPC* self)
 {
     const uint64_t value1 = BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenActorDescription;
     const uint64_t callResult1 = MovementControllerAI_ActivateSet(reinterpret_cast<uint64_t>(self), value1);
     if (static_cast<uint8_t>(callResult1) == 0) {
-        return callResult1;
+        return;
     }
     self->eMovementType = 2;
-    return callResult1;
 }
 }   // namespace ns_MovementControllerNPC_DoSetMotionDrivenLand
 
@@ -2166,15 +2163,14 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenFlightActorDescription;
 
-uint64_t MovementControllerNPC_DoSetMotionDrivenFlight(layout::MovementControllerNPC* self)
+void MovementControllerNPC_DoSetMotionDrivenFlight(layout::MovementControllerNPC* self)
 {
     const uint64_t value1 = BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenFlightActorDescription;
     const uint64_t callResult1 = MovementControllerAI_ActivateSet(reinterpret_cast<uint64_t>(self), value1);
     if (static_cast<uint8_t>(callResult1) == 0) {
-        return callResult1;
+        return;
     }
     self->eMovementType = 3;
-    return callResult1;
 }
 }   // namespace ns_MovementControllerNPC_DoSetMotionDrivenFlight
 
@@ -2421,25 +2417,24 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription;
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription;
 
-uint64_t MovementControllerNPC_DoSetAnimationDrivenAllowPlannerRotation(uint64_t self)
+void MovementControllerNPC_DoSetAnimationDrivenAllowPlannerRotation(uint64_t self)
 {
     const uint64_t callResult1 = reinterpret_cast<MovementControllerNPC*>((self + 0x128))->GetGraphDriven();
     const uint64_t value3 = BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription;
     if (static_cast<uint8_t>(callResult1) != 0) {
         const uint64_t callResult2 = MovementControllerAI_ActivateSet(self, value3);
         if (static_cast<uint8_t>(callResult2) == 0) {
-            return callResult2;
+            return;
         }
         *reinterpret_cast<uint32_t*>(self + 0x198) = 4;
-        return callResult2;
+        return;
     }
     const uint64_t value4 = BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription;
     const uint64_t callResult2 = MovementControllerAI_ActivateSet(self, value4);
     if (static_cast<uint8_t>(callResult2) == 0) {
-        return callResult2;
+        return;
     }
     *reinterpret_cast<uint32_t*>(self + 0x198) = 4;
-    return callResult2;
 }
 }   // namespace ns_MovementControllerNPC_DoSetAnimationDrivenAllowPlannerRotation
 
@@ -2461,25 +2456,24 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowControlsRotationActorDescription;
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowControlsRotationActorDescription;
 
-uint64_t MovementControllerNPC_DoSetAnimationDrivenAllowControlsRotation(uint64_t self)
+void MovementControllerNPC_DoSetAnimationDrivenAllowControlsRotation(uint64_t self)
 {
     const uint64_t callResult1 = reinterpret_cast<MovementControllerNPC*>((self + 0x128))->GetGraphDriven();
     const uint64_t value3 = BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowControlsRotationActorDescription;
     if (static_cast<uint8_t>(callResult1) != 0) {
         const uint64_t callResult2 = MovementControllerAI_ActivateSet(self, value3);
         if (static_cast<uint8_t>(callResult2) == 0) {
-            return callResult2;
+            return;
         }
         *reinterpret_cast<uint32_t*>(self + 0x198) = 5;
-        return callResult2;
+        return;
     }
     const uint64_t value4 = BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowControlsRotationActorDescription;
     const uint64_t callResult2 = MovementControllerAI_ActivateSet(self, value4);
     if (static_cast<uint8_t>(callResult2) == 0) {
-        return callResult2;
+        return;
     }
     *reinterpret_cast<uint32_t*>(self + 0x198) = 5;
-    return callResult2;
 }
 }   // namespace ns_MovementControllerNPC_DoSetAnimationDrivenAllowControlsRotation
 
@@ -2514,15 +2508,14 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForDirectControlActorDescription;
 
-uint64_t MovementControllerNPC_DoSetDirectControl(layout::MovementControllerNPC* self)
+void MovementControllerNPC_DoSetDirectControl(layout::MovementControllerNPC* self)
 {
     const uint64_t value1 = BSTSingletonExplicit_pInstanceS_ActiveSetForDirectControlActorDescription;
     const uint64_t callResult1 = MovementControllerAI_ActivateSet(reinterpret_cast<uint64_t>(self), value1);
     if (static_cast<uint8_t>(callResult1) == 0) {
-        return callResult1;
+        return;
     }
     self->eMovementType = 7;
-    return callResult1;
 }
 }   // namespace ns_MovementControllerNPC_DoSetDirectControl
 
@@ -2532,15 +2525,14 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForPlannerDirectControlActorDescription;
 
-uint64_t MovementControllerNPC_DoSetPlannerDirectControl(layout::MovementControllerNPC* self)
+void MovementControllerNPC_DoSetPlannerDirectControl(layout::MovementControllerNPC* self)
 {
     const uint64_t value1 = BSTSingletonExplicit_pInstanceS_ActiveSetForPlannerDirectControlActorDescription;
     const uint64_t callResult1 = MovementControllerAI_ActivateSet(reinterpret_cast<uint64_t>(self), value1);
     if (static_cast<uint8_t>(callResult1) == 0) {
-        return callResult1;
+        return;
     }
     self->eMovementType = 8;
-    return callResult1;
 }
 }   // namespace ns_MovementControllerNPC_DoSetPlannerDirectControl
 
@@ -2562,15 +2554,16 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowDirectControlRotationActorDescription;
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowDirectControlRotationActorDescription;
 
-uint64_t MovementControllerNPC_DoSetAnimationDrivenAllowDirectControlRotation(uint64_t self)
+void MovementControllerNPC_DoSetAnimationDrivenAllowDirectControlRotation(uint64_t self)
 {
     const uint64_t callResult1 = reinterpret_cast<MovementControllerNPC*>((self + 0x128))->GetGraphDriven();
     const uint64_t value3 = BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowDirectControlRotationActorDescription;
     if (static_cast<uint8_t>(callResult1) != 0) {
-        return MovementControllerAI_ActivateSet(self, value3);
+        MovementControllerAI_ActivateSet(self, value3);
+        return;
     }
     const uint64_t value4 = BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowDirectControlRotationActorDescription;
-    return MovementControllerAI_ActivateSet(self, value4);
+    MovementControllerAI_ActivateSet(self, value4);
 }
 }   // namespace ns_MovementControllerNPC_DoSetAnimationDrivenAllowDirectControlRotation
 
@@ -2579,15 +2572,14 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenLandLowActorDescription;
 
-uint64_t MovementControllerNPC_DoSetMotionDrivenLandLow(layout::MovementControllerNPC* self)
+void MovementControllerNPC_DoSetMotionDrivenLandLow(layout::MovementControllerNPC* self)
 {
     const uint64_t value1 = BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenLandLowActorDescription;
     const uint64_t callResult1 = MovementControllerAI_ActivateSet(reinterpret_cast<uint64_t>(self), value1);
     if (static_cast<uint8_t>(callResult1) == 0) {
-        return callResult1;
+        return;
     }
     self->eMovementType = 10;
-    return callResult1;
 }
 
 // @f4 0x140f2a9d0  game/ai/movement/MovementControllerNPC.cpp:625
@@ -2596,15 +2588,14 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenFlightLowActorDescription;
 
-uint64_t MovementControllerNPC_DoSetMotionDrivenFlightLow(layout::MovementControllerNPC* self)
+void MovementControllerNPC_DoSetMotionDrivenFlightLow(layout::MovementControllerNPC* self)
 {
     const uint64_t value1 = BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenFlightLowActorDescription;
     const uint64_t callResult1 = MovementControllerAI_ActivateSet(reinterpret_cast<uint64_t>(self), value1);
     if (static_cast<uint8_t>(callResult1) == 0) {
-        return callResult1;
+        return;
     }
     self->eMovementType = 11;
-    return callResult1;
 }
 }   // namespace ns_MovementControllerNPC_DoSetMotionDrivenFlightLow
 
@@ -3266,8 +3257,8 @@ class MovementControllerStopPart {
 public:
     virtual void Slot00();
     virtual void RegisterInterface();  // slot 1
-    virtual void Slot02();  // slot 2
-    virtual void Slot03();  // slot 3
+    virtual void SetMotionDriven();  // slot 2
+    virtual void SetAnimationDrivenAllowRotation();  // slot 3
 };
 
 // src: RTTI (.?AVMovementControllerNPC@@); fields from this function
@@ -3290,7 +3281,7 @@ void MovementControllerNPC_PostUpdateSmallDelta(MovementControllerNPC* controlle
         controller->eQueuedChange = ::MovementControllerNPC::QMTC_NONE;
         break;
     case ::MovementControllerNPC::QMTC_MOTION_DRIVEN:
-        controller->part.Slot02();
+        controller->part.SetMotionDriven();
         controller->eQueuedChange = ::MovementControllerNPC::QMTC_NONE;
         break;
     case ::MovementControllerNPC::QMTC_ANIMATION_DRIVEN:
@@ -3298,7 +3289,7 @@ void MovementControllerNPC_PostUpdateSmallDelta(MovementControllerNPC* controlle
         controller->eQueuedChange = ::MovementControllerNPC::QMTC_NONE;
         break;
     case ::MovementControllerNPC::QMTC_ANIMATION_DRIVEN_ALLOW_ROTATION:
-        controller->part.Slot03();
+        controller->part.SetAnimationDrivenAllowRotation();
         controller->eQueuedChange = ::MovementControllerNPC::QMTC_NONE;
         break;
     default:
@@ -6182,7 +6173,7 @@ struct VTable {
     void* pTraits;
     void* VTMethods_Data_Data;
     void* VTMethods_Data_Size;
-    uint8_t (*func18)(void*);
+    uint8_t (*GetArbiterSaveType)(void*);
     void* unk20;
     void* unk28;
     void* unk30;
@@ -6192,7 +6183,7 @@ struct VTable {
     void* unk50;
     void* unk58;
     void* unk60;
-    void (*func68)(void*, void*);
+    void (*SaveGame)(void*, void*);
 };
 
 struct Obj {
@@ -6205,10 +6196,10 @@ struct Holder {
 
 extern "C" uint32_t SaveArbiter_operator_call(Holder* self, Obj* apArbiter)
 {
-    uint8_t result = apArbiter->vtable->func18(apArbiter);
+    uint8_t result = apArbiter->vtable->GetArbiterSaveType(apArbiter);
     Obj* obj = self->rWriteBuffer;
     obj->vtable->func40(obj, result);
-    apArbiter->vtable->func68(apArbiter, self->rWriteBuffer);
+    apArbiter->vtable->SaveGame(apArbiter, self->rWriteBuffer);
     return BSContainer::Continue;
 }
 }   // namespace ns_SaveArbiter_operator_call
@@ -6698,40 +6689,19 @@ uint32_t BSTObjectArena_Add_IdleResultMovementData(BSTObjectArena* self, IdleRes
 
 // @f4 0x140f2e730  bscore/BSTArray.inl:731
 namespace ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_AddUninitialized {
-struct OptWarpToMessage;  // OptWarpToMessage
-class ScrapHeap;
-
-// BSTArray<OptWarpToMessage, BSScrapArrayAllocator>
-struct OptWarpToMessageArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct OptWarpToMessage {
+    uint64_t f[8];   // size 0x40
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t OptWarpToMessageArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 64  /* sizeof(OptWarpToMessage) */);
-}
 }   // namespace ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_AddUninitialized::OptWarpToMessage, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140f2e770  bscore/BSTArray.inl:731
 namespace ns_BSTArray_OptWarpToMessage_BSTArrayHeapAllocator_AddUninitialized {
-struct OptWarpToMessage;  // OptWarpToMessage
-
-// BSTArray<OptWarpToMessage, BSTArrayHeapAllocator>
-struct OptWarpToMessageArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct OptWarpToMessage {
+    uint64_t f[8];   // size 0x40
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t OptWarpToMessageArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 64  /* sizeof(OptWarpToMessage) */);
-}
 }   // namespace ns_BSTArray_OptWarpToMessage_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_OptWarpToMessage_BSTArrayHeapAllocator_AddUninitialized::OptWarpToMessage, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140f2e7b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
@@ -6941,13 +6911,6 @@ struct BSTObjectArenaScrapAlignAlloc {
     ScrapHeap* heap;  // src: reasoned (the pointer the free call is made on)
 };
 
-// The engine's ref-counted string handle.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // BSFixedString::~BSFixedString  // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
-    void* data;
-};
 
 // Movement data of an idle result (0xe0 bytes).  src: PC_PDB_2019 (class name); layout src: reasoned
 struct IdleResultMovementData {
@@ -7732,37 +7695,11 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& arName)
 
 // @f4 0x140f2f4e0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_InitialReserve {
-// BSScrapArrayAllocator  // src: PDB 1.10.155
-class ScrapHeap;
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator>  // src: PDB 1.10.155
-struct OptWarpToMessageArrayFunctor
-{
-    const void* __vftable;
-    BSScrapArrayAllocator* pAllocator;
+struct OptWarpToMessage {
+    uint64_t f[8];   // size 0x40
 };
-
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::`vftable`  // src: PDB 1.10.155
-extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-// BSTArrayBase::InitialReserve  // src: PDB 1.10.155
-bool BSTArrayBase_InitialReserve(BSTArrayBase* apBase, OptWarpToMessageArrayFunctor* arFunctor, unsigned int auiReserveSize, unsigned int auiElemSize);
-
-// BSTArray<OptWarpToMessage, BSScrapArrayAllocator>  // src: PDB 1.10.155
-struct OptWarpToMessageArray
-{
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// BSTArray<OptWarpToMessage, BSScrapArrayAllocator>::InitialReserve  // src: PDB 1.10.155
-bool BSTArray_OptWarpToMessage_BSScrapArrayAllocator_InitialReserve(OptWarpToMessageArray* this_, unsigned int aiReserveSize)
-{
-    OptWarpToMessageArrayFunctor functor;
-    functor.__vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    functor.pAllocator = &this_->allocator;
-    return BSTArrayBase_InitialReserve(&this_->base, &functor, aiReserveSize, 0x40u);
-}
 }   // namespace ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_InitialReserve::OptWarpToMessage, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140f2f520  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_MovementMessage {
@@ -8359,7 +8296,7 @@ public:
 
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual bool ReadFloat(float& arVal);
     virtual void vfn_10();
     virtual void vfn_18();
@@ -8445,7 +8382,7 @@ namespace ns_OptWarpToMessage_Read {
 class BSPathingStreamRead
 {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual void ReadFloat(float& arValue);          // 0x08
     virtual void ReadInt8(int8_t& arValue);          // 0x10
     virtual void ReadInt16(int16_t& arValue);        // 0x18
@@ -8712,23 +8649,11 @@ template class BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAl
 
 // @f4 0x140f30160  bscore/BSTArray.inl:451
 namespace ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_OptWarpToMessage_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
+struct OptWarpToMessage {
+    uint64_t f[8];   // size 0x40
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_OptWarpToMessage_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 64);
-}
 }   // namespace ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_SetAllocSize::OptWarpToMessage, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140f301a0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_MovementMessage {
@@ -9204,7 +9129,7 @@ struct BSPathingStreamWrite
     virtual void unk08(float value);
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(uint32_t value);
+    virtual void DoWrite(uint32_t value);
 };
 
 void BSPathingLocation_Write(Object* entry, BSPathingStreamWrite* writer);
@@ -9212,7 +9137,7 @@ void BSPathingLocation_Write(Object* entry, BSPathingStreamWrite* writer);
 bool BSPathingStream_Trait_Write_OptWarpToMessage_BSScrapArrayAllocator(BSPathingStreamWrite* arStream, BSTArray_OptWarpToMessage_BSScrapArrayAllocator* arVal)
 {
     uint32_t isize = arVal->iSize;
-    arStream->unk20(isize);
+    arStream->DoWrite(isize);
 
     for (uint32_t i = 0; i < isize; i++)
     {
@@ -9221,7 +9146,7 @@ bool BSPathingStream_Trait_Write_OptWarpToMessage_BSScrapArrayAllocator(BSPathin
         arStream->unk08(entry->x);
         arStream->unk08(entry->y);
         arStream->unk08(entry->z);
-        arStream->unk20(entry->w);
+        arStream->DoWrite(entry->w);
     }
 
     return true;
@@ -9309,7 +9234,7 @@ struct SaveEntries
 
 struct BSPathingStreamWrite
 {
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
     virtual void Begin();
     virtual void End();
     virtual void WriteByte(uint8_t value);
@@ -9472,7 +9397,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mov
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementControllerNPC() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementControllerNPC() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -9481,7 +9406,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Moveme
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementControllerNPC);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementControllerNPC);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementControllerNPC
 
@@ -9608,10 +9533,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementControllerNPC {
 extern float fHk2BSScaleSC_MovementControllerNPC;
 extern float fBS2HkScaleSC_MovementControllerNPC;
 
-float init_bhkConvert_fBS2HkScaleSC_MovementControllerNPC()
+void init_bhkConvert_fBS2HkScaleSC_MovementControllerNPC()
 {
     fBS2HkScaleSC_MovementControllerNPC = 1.0f / fHk2BSScaleSC_MovementControllerNPC;
-    return 1.0f / fHk2BSScaleSC_MovementControllerNPC;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementControllerNPC
 

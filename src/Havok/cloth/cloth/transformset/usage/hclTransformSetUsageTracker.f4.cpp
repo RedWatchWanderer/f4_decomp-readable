@@ -33,7 +33,7 @@ public:
     virtual void spuElfsSupported();
     virtual void notifyPreExecution();
     virtual void getBufferUsage();
-    virtual void fillUsage(hclTransformSetUsageTracker& tracker) const;
+    virtual void getTransformSetUsage(hclTransformSetUsageTracker& tracker) const;
 };
 
 struct hclTransformSetUsage
@@ -137,7 +137,7 @@ void hclTransformSetUsageTracker::trackClothDataTransformSetUsage(hclClothData* 
         hclTransformSetUsageTracker tracker(clothData);
         for (int i = 0; i < state->m_operators.getSize(); ++i)
         {
-            clothData->m_operators[state->m_operators[i]]->fillUsage(tracker);
+            clothData->m_operators[state->m_operators[i]]->getTransformSetUsage(tracker);
         }
         for (int i = 0; i < state->m_usedTransformSets.getSize(); ++i)
         {
@@ -230,68 +230,6 @@ void hclTransformSetUsageTracker::hclTransformSetUsageTracker_dtor()
 
 // @f4 0x141fb2010  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hclTransformSetUsageTracker {
-typedef uint16_t hkUint16;
-typedef uint32_t hkUint32;
-
-
-
-
-
-namespace hkArrayUtil
-{
-    // (Havok declares this HK_FORCE_INLINE.)
-    template<typename T>
-    __forceinline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-}
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    // Destroys the elements and frees the buffer (unless it is not owned).
-    // src: PC_PDB_2019 0x141fb2010
-    void _clearAndDeallocate(hkMemoryAllocator& alloc)
-    {
-        clear();
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        {
-            alloc.bufFree(m_data, getCapacity() * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
-
-
-
-
 class hkBitField
 {
 public:
@@ -300,7 +238,6 @@ public:
     int           m_capacityAndFlags;
     int           m_numBits;
 };
-
 class hclTransformSetUsage
 {
 public:
@@ -313,7 +250,6 @@ public:
         hkBitField m_written;
     };
 };
-
 class hclTransformSetUsageTracker
 {
 public:
@@ -322,74 +258,11 @@ public:
         hclTransformSetUsage::TransformTracker m_trackers[2];
     };
 };
-
-template void hkArrayBase<hclTransformSetUsageTracker::ComponentTransformTrackers>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hclTransformSetUsageTracker
+template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_hclTransformSetUsageTracker::hclTransformSetUsageTracker::ComponentTransformTrackers>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141fb2270  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hclTransformSetUsageTracker_ComponentTransformTrackers_clear {
-typedef uint16_t hkUint16;
-typedef uint32_t hkUint32;
-
-
-
-
-
-namespace hkArrayUtil
-{
-    // (Havok declares this HK_FORCE_INLINE.)
-    template<typename T>
-    __forceinline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-}
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // Destroys the elements.
-    // src: PC_PDB_2019 0x141fb2270
-    void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    // Destroys the elements and frees the buffer (unless it is not owned).
-    void _clearAndDeallocate(hkMemoryAllocator& alloc)
-    {
-        clear();
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        {
-            alloc.bufFree(m_data, getCapacity() * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
-
-
-
-
 class hkBitField
 {
 public:
@@ -398,7 +271,6 @@ public:
     int           m_capacityAndFlags;
     int           m_numBits;
 };
-
 class hclTransformSetUsage
 {
 public:
@@ -411,7 +283,6 @@ public:
         hkBitField m_written;
     };
 };
-
 class hclTransformSetUsageTracker
 {
 public:
@@ -420,25 +291,11 @@ public:
         hclTransformSetUsage::TransformTracker m_trackers[2];
     };
 };
-
-template void hkArrayBase<hclTransformSetUsageTracker::ComponentTransformTrackers>::clear();
 }   // namespace ns_hkArrayBase_hclTransformSetUsageTracker_ComponentTransformTrackers_clear
+template void hkArrayBase<ns_hkArrayBase_hclTransformSetUsageTracker_ComponentTransformTrackers_clear::hclTransformSetUsageTracker::ComponentTransformTrackers>::clear();
 
 // @f4 0x141fb2300  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclTransformSetUsageTracker {
-// src: PC_PDB_2019 0x141fb2300
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
 class hclTransformSetUsage
 {
 public:
@@ -450,38 +307,9 @@ public:
 		char m_pad[0x48];
 	};
 };
-
-struct Elem
+struct ComponentTransformTrackers
 {
 	hclTransformSetUsage::TransformTracker m_trackers[2];
 };
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void clearAndDeallocate();
-};
-
-// src: PC_PDB_2019 0x141fb2300
-template <typename T, typename A>
-void hkArray<T, A>::clearAndDeallocate()
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-template void hkArray<Elem, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_clearAndDeallocate_hclTransformSetUsageTracker
+template void hkArray<ns_hkArray_clearAndDeallocate_hclTransformSetUsageTracker::ComponentTransformTrackers, hkContainerHeapAllocator>::clearAndDeallocate();

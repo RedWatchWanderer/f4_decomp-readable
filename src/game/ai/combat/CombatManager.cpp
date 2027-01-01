@@ -647,13 +647,12 @@ uint64_t CombatManager_ForEachCombatant_lambda_0170166f(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_CombatManager;
 
-uint64_t CombatManager_QueueCombatJobs(uint64_t self, uint64_t arJobList)
+void CombatManager_QueueCombatJobs(uint64_t self, uint64_t arJobList)
 {
     uint64_t outputValue1;
     const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_CombatManager;
     outputValue1 = arJobList;
-    const uint64_t callResult1 = CombatManager_ForEachCombatant_lambda_0170166f(value1, reinterpret_cast<uintptr_t>(&outputValue1));
-    return callResult1;
+    CombatManager_ForEachCombatant_lambda_0170166f(value1, reinterpret_cast<uintptr_t>(&outputValue1));
 }
 }   // namespace ns_CombatManager_QueueCombatJobs
 
@@ -4652,7 +4651,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatManager() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatManager() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4661,7 +4660,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatManager);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatManager);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatManager
 

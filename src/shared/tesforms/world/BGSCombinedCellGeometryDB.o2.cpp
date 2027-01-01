@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/world/BGSCombinedCellGeometryDB in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <intrin.h>
@@ -29,6 +31,7 @@
 #include "layout/BGSCombinedCellGeometryDB_CDXInfoKey.h"
 #include "layout/NiPointer_BSFadeNode.h"
 #include "layout/NiPointer_NiNode.h"
+#include "BSTArray.inl"
 
 // @f4 0x140370730  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_NiPointer_NiNode_BSTScatterTableHeapAllocator {
@@ -1253,7 +1256,7 @@ extern "C" void BGSCombinedCellGeometryDB_LoadTask_ProcessTriShape(void* self, v
 
 struct VTable {
     uint64_t unk_field_1[10];
-    void* (__fastcall* func50)(void* self);
+    void* (__fastcall* IsTriShape)(void* self);
 };
 
 struct Obj {
@@ -1267,7 +1270,7 @@ extern "C" int BGSCombinedCellGeometryDB_LoadTask_UnpackVisit(Obj* self, void* a
     BSVisit::BSVisitControl eresult = BSVisit::Continue;
     if (self->eState != 6) {
         VTable* vtbl = *reinterpret_cast<VTable**>(apGeom);
-        void* ptri = vtbl->func50(apGeom);
+        void* ptri = vtbl->IsTriShape(apGeom);
         if (ptri != nullptr) {
             BGSCombinedCellGeometryDB_LoadTask_ProcessTriShape(self, ptri);
         }
@@ -1317,23 +1320,7 @@ int BSResource_EntryDB_BGSCombinedCellGeometryDB_ModelDB_DBTraits_UserFlush()
 }
 
 // @f4 0x1403724f0  bscore/BSTArray.inl:276
-// Copies a value or zero into the output slot depending on a flag. // src: PDB 1.10.155 name BSTArray::begin.
-
-struct Source {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_unsigned_int_BSTArrayHeapAllocator_begin(Source* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
+template BSTArrayConstIterator<unsigned int> BSTArray<unsigned int, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x140372510  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_BSQueuedResourceCollection {
@@ -1389,32 +1376,7 @@ uint64_t* BSTObjectArena_BSTTuple_CDXInfoKey_BSTObjectArenaScrapAlloc_begin(cons
 }
 
 // @f4 0x1403725b0  bscore/BSTArray.inl:297
-// BSTArray_unsigned_int_BSTArrayHeapAllocator_end: end iterator of an array of 32-bit values; null for an empty array.
-
-struct UIntIterator
-{
-    explicit UIntIterator(unsigned int* a_position) : position(a_position) {}
-
-    unsigned int* position;
-};
-
-struct UIntArray
-{
-    UIntIterator BSTArray_unsigned_int_BSTArrayHeapAllocator_end() const;
-
-    unsigned int* pBuffer;
-    unsigned int iAllocSize;
-    unsigned int pad0c;
-    unsigned int iSize;
-};
-
-UIntIterator UIntArray::BSTArray_unsigned_int_BSTArrayHeapAllocator_end() const
-{
-    if (iSize == 0) {
-        return UIntIterator(0);
-    }
-    return UIntIterator(pBuffer + iSize);
-}
+template BSTArrayConstIterator<unsigned int> BSTArray<unsigned int, BSTArrayHeapAllocator>::end() const;
 
 // @f4 0x1403725e0  bscore/BSTArray.inl:308
 struct BSTArray_end_BSQueuedResourceCollection_Array {

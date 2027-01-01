@@ -379,7 +379,7 @@ void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t arFunctor)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -400,7 +400,7 @@ RefCell42a* NiPointer_BSMultiBoundSphere_operator_assign(RefCell42a* self, RefCo
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -441,7 +441,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hig
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HighActorCuller() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HighActorCuller() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -450,7 +450,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HighAc
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HighActorCuller);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HighActorCuller);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HighActorCuller
 
@@ -557,10 +557,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_HighActorCuller {
 extern float fHk2BSScaleSC_HighActorCuller;
 extern float fBS2HkScaleSC_HighActorCuller;
 
-float init_bhkConvert_fBS2HkScaleSC_HighActorCuller()
+void init_bhkConvert_fBS2HkScaleSC_HighActorCuller()
 {
     fBS2HkScaleSC_HighActorCuller = 1.0f / fHk2BSScaleSC_HighActorCuller;
-    return 1.0f / fHk2BSScaleSC_HighActorCuller;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HighActorCuller
 

@@ -1,4 +1,12 @@
 // Functions of game/ai/PlayerCharacter in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSSPINLOCK_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTEVENTSOURCE_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <cstdint>
@@ -48,6 +56,11 @@
 #include "layout/NiPointer_NiLight.h"
 #include "layout/hkRefPtr_hkbFootIkDriver.h"
 #include "layout/hkbCharacter.h"
+#include "BSTArray.inl"
+#include "shared/BSTTuple.h"
+#include "AITimeStamp.h"
+#include "BSScrapArray.inl"
+#include "BSTEventSource.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace SpeechChallengeSucceeded { struct Event; }
@@ -2271,94 +2284,13 @@ void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_VisitActiveGraph
 }   // namespace ns_IAnimationGraphManagerHolder_VisitActiveGraph
 
 // @f4 0x140ed53b0  bscore/BSScrapArray.inl:35
-namespace ns_BSScrapArray_BSTEventSource_BSMovementDataChangedEvent_ctor {
-class BSTEventSourceBSMovementDataChangedEvent;  // BSTEventSource<BSMovementDataChangedEvent>
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSScrapArray<BSTEventSource<BSMovementDataChangedEvent>*>: a BSTArray<BSTEventSource<BSMovementDataChangedEvent>*, BSScrapArrayAllocator>.
-class BSTEventSourceBSMovementDataChangedEventPtrScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSScrapArray::BSScrapArray(uint)  // src: modding community (Buffout 4 PDB)
-    BSTEventSourceBSMovementDataChangedEventPtrScrapArray* BSScrapArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-BSTEventSourceBSMovementDataChangedEventPtrScrapArray* BSTEventSourceBSMovementDataChangedEventPtrScrapArray::BSScrapArray(uint32_t auiReserveSize)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, sizeof(BSTEventSourceBSMovementDataChangedEvent*));
-    return this;
-}
-}   // namespace ns_BSScrapArray_BSTEventSource_BSMovementDataChangedEvent_ctor
+template BSScrapArray<BSTEventSource<BSMovementDataChangedEvent>*>::BSScrapArray(unsigned int);
 
 // @f4 0x140ed5420  bscore/BSScrapArray.inl:35
-namespace ns_BSScrapArray_BSTEventSource_BSTransformDeltaEvent_ctor {
-class BSTEventSourceBSTransformDeltaEvent;  // BSTEventSource<BSTransformDeltaEvent>
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSScrapArray<BSTEventSource<BSTransformDeltaEvent>*>: a BSTArray<BSTEventSource<BSTransformDeltaEvent>*, BSScrapArrayAllocator>.
-class BSTEventSourceBSTransformDeltaEventPtrScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSScrapArray::BSScrapArray(uint)  // src: modding community (Buffout 4 PDB)
-    BSTEventSourceBSTransformDeltaEventPtrScrapArray* BSScrapArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-BSTEventSourceBSTransformDeltaEventPtrScrapArray* BSTEventSourceBSTransformDeltaEventPtrScrapArray::BSScrapArray(uint32_t auiReserveSize)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, sizeof(BSTEventSourceBSTransformDeltaEvent*));
-    return this;
-}
-}   // namespace ns_BSScrapArray_BSTEventSource_BSTransformDeltaEvent_ctor
+template BSScrapArray<BSTEventSource<BSTransformDeltaEvent>*>::BSScrapArray(unsigned int);
 
 // @f4 0x140ed5490  bscore/BSScrapArray.inl:35
-namespace ns_BSScrapArray_TESQuestTarget_ctor {
-class TESQuestTarget;
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSScrapArray<TESQuestTarget*>: a BSTArray<TESQuestTarget*, BSScrapArrayAllocator>.
-class TESQuestTargetPtrScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSScrapArray::BSScrapArray(uint)  // src: modding community (Buffout 4 PDB)
-    TESQuestTargetPtrScrapArray* BSScrapArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-TESQuestTargetPtrScrapArray* TESQuestTargetPtrScrapArray::BSScrapArray(uint32_t auiReserveSize)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, sizeof(TESQuestTarget*));
-    return this;
-}
-}   // namespace ns_BSScrapArray_TESQuestTarget_ctor
+template BSScrapArray<TESQuestTarget*>::BSScrapArray(unsigned int);
 
 // @f4 0x140ed5500  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BGSBehaviorRootData_ctor_PlayerCharacter {
@@ -2376,13 +2308,6 @@ InitializedOwner* BSScrapArray_BGSBehaviorRootData_ctor_PlayerCharacter(Initiali
 
 // @f4 0x140ed5530  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_ctor_PlayerControllerXRawChannel {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class PlayerControllerXRawChannel;
@@ -2471,13 +2396,6 @@ void* BSTAnimationGraphDataChannel_ctor_PlayerControllerXSmoothedChannel(Object*
 
 // @f4 0x140ed5680  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_ctor_PlayerControllerYRawChannel {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class PlayerControllerYRawChannel;
@@ -2572,15 +2490,6 @@ namespace ns_BSTAnimationGraphDataChannel_ctor_PlayerFirstSpeedSmoothedChannel {
 // src: PC_PDB_2019 0x140ed5840
 // src: public symbol name, PC_PDB_2019 0x140ed5840
 
-
-class BSFixedString // size 0x8
-{
-public:
-    BSFixedString(const BSFixedString& arOther) throw();
-    ~BSFixedString() throw();
-
-    void* pData;
-};
 
 // BSIntrusiveRefCounted
 struct LocalBSIntrusiveRefCounted
@@ -2699,668 +2608,178 @@ template class BSTAnimationGraphDataChannel<Actor, float, PlayerPitchDeltaSmooth
 }   // namespace ns_BSTAnimationGraphDataChannel_ctor_PlayerPitchDeltaSmoothedChannel
 
 // @f4 0x140ed5940  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_ctor
+struct BGSActorCellEvent;
+template BSTArray<BSTEventSink<BGSActorCellEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5960  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAllocator_ctor
+struct BGSActorDeathEvent;
+template BSTArray<BSTEventSink<BGSActorDeathEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5980  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_BobbleheadCollected {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_BobbleheadCollected(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_BobbleheadCollected
+namespace BobbleheadCollected { struct Event; }
+template BSTArray<BSTEventSink<BobbleheadCollected::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed59a0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_ctor
+namespace Bounty { struct Event; }
+template BSTArray<BSTEventSink<Bounty::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed59c0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_ctor
+namespace ChestLooted { struct Event; }
+template BSTArray<BSTEventSink<ChestLooted::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed59e0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_ctor
+namespace CorpseEaten { struct Event; }
+template BSTArray<BSTEventSink<CorpseEaten::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5a00  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_CriticalHitEvent_Event_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_CriticalHitEvent_Event_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_CriticalHitEvent_Event_BSTArrayHeapAllocator_ctor
+namespace CriticalHitEvent { struct Event; }
+template BSTArray<BSTEventSink<CriticalHitEvent::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5a20  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_CustomMarkerUpdate {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_CustomMarkerUpdate(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_CustomMarkerUpdate
+namespace CustomMarkerUpdate { struct Event; }
+template BSTArray<BSTEventSink<CustomMarkerUpdate::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5a40  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_ctor
+namespace DaysJailed { struct Event; }
+template BSTArray<BSTEventSink<DaysJailed::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5a60  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_FatmanDeaths_Event_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_FatmanDeaths_Event_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_FatmanDeaths_Event_BSTArrayHeapAllocator_ctor
+namespace FatmanDeaths { struct Event; }
+template BSTArray<BSTEventSink<FatmanDeaths::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5a80  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_ctor
+namespace FinePaid { struct Event; }
+template BSTArray<BSTEventSink<FinePaid::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5aa0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_FirstThirdPersonSwitch {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_FirstThirdPersonSwitch(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_FirstThirdPersonSwitch
+namespace FirstThirdPersonSwitch { struct Event; }
+template BSTArray<BSTEventSink<FirstThirdPersonSwitch::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5ac0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_FusionCoreConsumed {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_FusionCoreConsumed(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_FusionCoreConsumed
+namespace FusionCoreConsumed { struct Event; }
+template BSTArray<BSTEventSink<FusionCoreConsumed::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5ae0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_FusionCoreEjected_Event_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_FusionCoreEjected_Event_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_FusionCoreEjected_Event_BSTArrayHeapAllocator_ctor
+namespace FusionCoreEjected { struct Event; }
+template BSTArray<BSTEventSink<FusionCoreEjected::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5b00  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_HolotapeStateChanged {
-struct ArrayStorage
-{
-    void* entries;
-    uint32_t capacity;
-    uint32_t allocationFlags;
-};
-
-
-ArrayStorage* BSTArrayHeapAllocator_ctor(ArrayStorage* storage);
-ArrayCount* BSTArrayBase_ctor(ArrayCount* count);
-
-struct Array
-{
-    ArrayStorage storage;
-    ArrayCount count;
-
-    Array* BSTArray_ctor_HolotapeStateChanged();
-};
-
-Array* Array::BSTArray_ctor_HolotapeStateChanged()
-{
-    BSTArrayHeapAllocator_ctor(&storage);
-    BSTArrayBase_ctor(&count);
-    return this;
-}
-}   // namespace ns_BSTArray_ctor_HolotapeStateChanged
+namespace HolotapeStateChanged { struct Event; }
+template BSTArray<BSTEventSink<HolotapeStateChanged::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5b20  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_InvestmentMade_Event_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_InvestmentMade_Event_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_InvestmentMade_Event_BSTArrayHeapAllocator_ctor
+namespace InvestmentMade { struct Event; }
+template BSTArray<BSTEventSink<InvestmentMade::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5b40  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocator_ctor
+namespace ItemCrafted { struct Event; }
+template BSTArray<BSTEventSink<ItemCrafted::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5b60  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_ItemPickpocketed_Event_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_ItemPickpocketed_Event_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ItemPickpocketed_Event_BSTArrayHeapAllocator_ctor
+namespace ItemPickpocketed { struct Event; }
+template BSTArray<BSTEventSink<ItemPickpocketed::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5b80  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_ctor
+namespace ItemSteal { struct Event; }
+template BSTArray<BSTEventSink<ItemSteal::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5ba0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_ctor
+namespace JailEscape { struct Event; }
+template BSTArray<BSTEventSink<JailEscape::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5bc0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_ctor
+namespace Jailing { struct Event; }
+template BSTArray<BSTEventSink<Jailing::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5be0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_JunkItemFound_Event_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_JunkItemFound_Event_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_JunkItemFound_Event_BSTArrayHeapAllocator_ctor
+namespace JunkItemFound { struct Event; }
+template BSTArray<BSTEventSink<JunkItemFound::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5c00  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_LevelIncrease_Event_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_LevelIncrease_Event_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_LevelIncrease_Event_BSTArrayHeapAllocator_ctor
+namespace LevelIncrease { struct Event; }
+template BSTArray<BSTEventSink<LevelIncrease::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5c20  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_LocationMarkerArrayUpdate {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_LocationMarkerArrayUpdate(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_LocationMarkerArrayUpdate
+namespace LocationMarkerArrayUpdate { struct Event; }
+template BSTArray<BSTEventSink<LocationMarkerArrayUpdate::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5c40  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_MineDisarmed_Event_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_MineDisarmed_Event_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_MineDisarmed_Event_BSTArrayHeapAllocator_ctor
+namespace MineDisarmed { struct Event; }
+template BSTArray<BSTEventSink<MineDisarmed::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5c60  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_MysteriousStrangerVisits {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_MysteriousStrangerVisits(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_MysteriousStrangerVisits
+namespace MysteriousStrangerVisits { struct Event; }
+template BSTArray<BSTEventSink<MysteriousStrangerVisits::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5c80  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_PlayerActiveEffectChanged {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_PlayerActiveEffectChanged(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_PlayerActiveEffectChanged
+namespace PlayerActiveEffectChanged { struct Event; }
+template BSTArray<BSTEventSink<PlayerActiveEffectChanged::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5ca0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_PlayerAddicted_Event_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_PlayerAddicted_Event_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_PlayerAddicted_Event_BSTArrayHeapAllocator_ctor
+namespace PlayerAddicted { struct Event; }
+template BSTArray<BSTEventSink<PlayerAddicted::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5cc0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_PlayerCharacterQuestEvent {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_PlayerCharacterQuestEvent(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_PlayerCharacterQuestEvent
+namespace PlayerCharacterQuestEvent { struct Event; }
+template BSTArray<BSTEventSink<PlayerCharacterQuestEvent::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5ce0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_PlayerDifficultySettingChanged {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_PlayerDifficultySettingChanged(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_PlayerDifficultySettingChanged
+namespace PlayerDifficultySettingChanged { struct Event; }
+template BSTArray<BSTEventSink<PlayerDifficultySettingChanged::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5d00  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_PlayerInDialogueChanged {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_PlayerInDialogueChanged(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_PlayerInDialogueChanged
+namespace PlayerInDialogueChanged { struct Event; }
+template BSTArray<BSTEventSink<PlayerInDialogueChanged::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5d20  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_PlayerLifeStateChanged {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_PlayerLifeStateChanged(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_PlayerLifeStateChanged
+namespace PlayerLifeStateChanged { struct Event; }
+template BSTArray<BSTEventSink<PlayerLifeStateChanged::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5d40  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_PoisonedWeapon_Event_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_PoisonedWeapon_Event_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_PoisonedWeapon_Event_BSTArrayHeapAllocator_ctor
+namespace PoisonedWeapon { struct Event; }
+template BSTArray<BSTEventSink<PoisonedWeapon::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5d60  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_RelationshipChange {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_RelationshipChange(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_RelationshipChange
+namespace RelationshipChange { struct Event; }
+template BSTArray<BSTEventSink<RelationshipChange::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5d80  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_ctor
+namespace RicochetHit { struct Event; }
+template BSTArray<BSTEventSink<RicochetHit::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5da0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_ctor
+namespace SandmanKill { struct Event; }
+template BSTArray<BSTEventSink<SandmanKill::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5dc0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_SpeechChallengeSucceeded {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_SpeechChallengeSucceeded(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_SpeechChallengeSucceeded
+namespace SpeechChallengeSucceeded { struct Event; }
+template BSTArray<BSTEventSink<SpeechChallengeSucceeded::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5de0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_TerminalHacked_Event_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_TerminalHacked_Event_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_TerminalHacked_Event_BSTArrayHeapAllocator_ctor
+namespace TerminalHacked { struct Event; }
+template BSTArray<BSTEventSink<TerminalHacked::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5e00  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_TravelMarkerStateChange {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TravelMarkerStateChange(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_TravelMarkerStateChange
+namespace TravelMarkerStateChange { struct Event; }
+template BSTArray<BSTEventSink<TravelMarkerStateChange::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5e20  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_WeaponAttack_Event_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_WeaponAttack_Event_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_WeaponAttack_Event_BSTArrayHeapAllocator_ctor
+namespace WeaponAttack { struct Event; }
+template BSTArray<BSTEventSink<WeaponAttack::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5e40  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_ctor
+struct PositionPlayerEvent;
+template BSTArray<BSTEventSink<PositionPlayerEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5e60  bscore/BSTArray.inl:56
-namespace ns_BSTArray_ctor_BSTEventSource {
-// A scratch-memory allocator: a block pointer, a second pointer and a capacity.
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-};
-
-struct ScrapArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-void BSTArrayBase_ctor(BSTArrayBase* base);
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t itemSize);
-
-// Constructs an empty scratch array and reserves room for the requested number of eight byte items.
-ScrapArray* BSTArray_ctor_BSTEventSource(ScrapArray* array, uint32_t aiReserveSize)
-{
-    array->allocator.pScrapHeap = 0;
-    array->allocator.pBuffer = 0;
-    array->allocator.uiAllocSize = 0;
-    BSTArrayBase_ctor(&array->base);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    BSTArrayBase_InitialReserve(&array->base, functor, aiReserveSize, 8);
-    return array;
-}
-}   // namespace ns_BSTArray_ctor_BSTEventSource
+template BSTArray<BSTEventSource<BSMovementDataChangedEvent>*, BSScrapArrayAllocator>::BSTArray(unsigned int);
 
 // @f4 0x140ed5ed0  bscore/BSTArray.inl:56
-namespace ns_BSTArray_BSTEventSource_BSTransformDeltaEvent_BSScrapArrayAllocator_ctor {
-class BSTEventSourceBSTransformDeltaEvent;  // BSTEventSource<BSTransformDeltaEvent>
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSTArray<BSTEventSource<BSTransformDeltaEvent>*, BSScrapArrayAllocator>
-class BSTEventSourceBSTransformDeltaEventPtrScrapBSTArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSTArray::BSTArray(uint)  // src: modding community (Buffout 4 PDB)
-    BSTEventSourceBSTransformDeltaEventPtrScrapBSTArray* BSTArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-BSTEventSourceBSTransformDeltaEventPtrScrapBSTArray* BSTEventSourceBSTransformDeltaEventPtrScrapBSTArray::BSTArray(uint32_t aiReserveSize)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, sizeof(BSTEventSourceBSTransformDeltaEvent*));
-    return this;
-}
-}   // namespace ns_BSTArray_BSTEventSource_BSTransformDeltaEvent_BSScrapArrayAllocator_ctor
+template BSTArray<BSTEventSource<BSTransformDeltaEvent>*, BSScrapArrayAllocator>::BSTArray(unsigned int);
 
 // @f4 0x140ed5f40  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ImageSpaceModifierInstanceForm_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ImageSpaceModifierInstanceForm_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ImageSpaceModifierInstanceForm_BSTArrayHeapAllocator_ctor
+class ImageSpaceModifierInstanceForm;
+template BSTArray<ImageSpaceModifierInstanceForm*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5f60  bscore/BSTArray.inl:43
 namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_ctor {
@@ -3375,77 +2794,17 @@ void* BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_ctor(void* apArg1)
 }   // namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_ctor
 
 // @f4 0x140ed5f90  bscore/BSTArray.inl:43
-namespace ns_BSTArray_TESImageSpaceModifier_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_TESImageSpaceModifier_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_TESImageSpaceModifier_BSTArrayHeapAllocator_ctor
+class TESImageSpaceModifier;
+template BSTArray<TESImageSpaceModifier*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed5fb0  bscore/BSTArray.inl:56
-namespace ns_BSTArray_TESQuestTarget_BSScrapArrayAllocator_ctor {
-// A scratch-memory allocator: a block pointer, a second pointer and a capacity.
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-};
-
-struct ScrapArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-void BSTArrayBase_ctor(BSTArrayBase* base);
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t itemSize);
-
-// Constructs an empty scratch array and reserves room for the requested number of eight byte items.
-ScrapArray* BSTArray_TESQuestTarget_BSScrapArrayAllocator_ctor(ScrapArray* array, uint32_t aiReserveSize)
-{
-    array->allocator.pScrapHeap = 0;
-    array->allocator.pBuffer = 0;
-    array->allocator.uiAllocSize = 0;
-    BSTArrayBase_ctor(&array->base);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    BSTArrayBase_InitialReserve(&array->base, functor, aiReserveSize, 8);
-    return array;
-}
-}   // namespace ns_BSTArray_TESQuestTarget_BSScrapArrayAllocator_ctor
+template BSTArray<TESQuestTarget*, BSScrapArrayAllocator>::BSTArray(unsigned int);
 
 // @f4 0x140ed6020  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTTuple_int_int_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTTuple_int_int_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTTuple_int_int_BSTArrayHeapAllocator_ctor
+template BSTArray<BSTTuple<int,int>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed6040  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_PlayerCharacter {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_PlayerCharacter(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_PlayerCharacter
+template BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed6060  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_ctor {
@@ -3462,55 +2821,18 @@ Obj* BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_ctor(Obj* se
 }   // namespace ns_BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140ed6080  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTTuple_NiPoint3_AITimeStamp_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTTuple_NiPoint3_AITimeStamp_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTTuple_NiPoint3_AITimeStamp_BSTArrayHeapAllocator_ctor
+template BSTArray<BSTTuple<NiPoint3,AITimeStamp>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed60a0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_ctor_PlayerCharacter {
-// Zeroes the three plain fields and constructs the embedded array.
-// src: reasoned name (list constructor)
-
-struct BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator {
-    void* pScrapHeap;                      // 0x00
-    BSTArrayHeapAllocator allocator;  // 0x08 data, 0x10 capacity
-    BSTArrayBase base;                // 0x18 size
+struct BGSBehaviorRootData {
+    uint64_t f[4];   // size 0x20
 };
-
-void* BSTArrayBase_ctor(BSTArrayBase* base);
-
-BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator* BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_ctor_PlayerCharacter(BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator* self)
-{
-    self->pScrapHeap = 0;
-    self->allocator.data = 0;
-    self->allocator.capacity = 0;
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
 }   // namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_ctor_PlayerCharacter
+template BSTArray<ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_ctor_PlayerCharacter::BGSBehaviorRootData, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x140ed60d0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_BSPointerHandle_Projectile {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_BSPointerHandle_Projectile(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_BSPointerHandle_Projectile
+template BSTArray<BSPointerHandle<Projectile,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ed60f0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_hkRefPtr_hknpBSMouseSpringAction_BSTArrayHeapAllocator_ctor {
@@ -3538,1815 +2860,168 @@ void* BSTDefaultScrapScatterTable_ctor_VatsEffectTarget(void* apThis)
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_VatsEffectTarget
 
 // @f4 0x140ed68b0  bscore/bstevent.h:126
-namespace ns_BSTEventSource_BGSActorCellEvent_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_BGSActorCellEvent {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_BGSActorCellEvent();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_BGSActorCellEvent::BSTEventSource_BGSActorCellEvent() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_BGSActorCellEvent_ctor
+struct BGSActorCellEvent;
+template BSTEventSource<BGSActorCellEvent>::BSTEventSource();
 
 // @f4 0x140ed6920  bscore/bstevent.h:126
-namespace ns_BSTEventSource_BGSActorDeathEvent_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_BGSActorDeathEvent {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_BGSActorDeathEvent();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_BGSActorDeathEvent::BSTEventSource_BGSActorDeathEvent() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_BGSActorDeathEvent_ctor
+struct BGSActorDeathEvent;
+template BSTEventSource<BGSActorDeathEvent>::BSTEventSource();
 
 // @f4 0x140ed6990  bscore/bstevent.h:126
-namespace ns_BSTEventSource_BobbleheadCollected_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_BobbleheadCollected_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_BobbleheadCollected_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_BobbleheadCollected_Event::BSTEventSource_BobbleheadCollected_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_BobbleheadCollected_Event_ctor
+namespace BobbleheadCollected { struct Event; }
+template BSTEventSource<BobbleheadCollected::Event>::BSTEventSource();
 
 // @f4 0x140ed6a00  bscore/bstevent.h:126
-namespace ns_BSTEventSource_Bounty_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_Bounty_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_Bounty_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_Bounty_Event::BSTEventSource_Bounty_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_Bounty_Event_ctor
+namespace Bounty { struct Event; }
+template BSTEventSource<Bounty::Event>::BSTEventSource();
 
 // @f4 0x140ed6a70  bscore/bstevent.h:126
-namespace ns_BSTEventSource_ChestLooted_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_ChestLooted_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_ChestLooted_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_ChestLooted_Event::BSTEventSource_ChestLooted_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_ChestLooted_Event_ctor
+namespace ChestLooted { struct Event; }
+template BSTEventSource<ChestLooted::Event>::BSTEventSource();
 
 // @f4 0x140ed6ae0  bscore/bstevent.h:126
-namespace ns_BSTEventSource_CorpseEaten_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_CorpseEaten_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_CorpseEaten_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_CorpseEaten_Event::BSTEventSource_CorpseEaten_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_CorpseEaten_Event_ctor
+namespace CorpseEaten { struct Event; }
+template BSTEventSource<CorpseEaten::Event>::BSTEventSource();
 
 // @f4 0x140ed6b50  bscore/bstevent.h:126
-namespace ns_BSTEventSource_CriticalHitEvent_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_CriticalHitEvent_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_CriticalHitEvent_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_CriticalHitEvent_Event::BSTEventSource_CriticalHitEvent_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_CriticalHitEvent_Event_ctor
+namespace CriticalHitEvent { struct Event; }
+template BSTEventSource<CriticalHitEvent::Event>::BSTEventSource();
 
 // @f4 0x140ed6bc0  bscore/bstevent.h:126
-namespace ns_BSTEventSource_CustomMarkerUpdate_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_CustomMarkerUpdate_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_CustomMarkerUpdate_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_CustomMarkerUpdate_Event::BSTEventSource_CustomMarkerUpdate_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_CustomMarkerUpdate_Event_ctor
+namespace CustomMarkerUpdate { struct Event; }
+template BSTEventSource<CustomMarkerUpdate::Event>::BSTEventSource();
 
 // @f4 0x140ed6c30  bscore/bstevent.h:126
-namespace ns_BSTEventSource_DaysJailed_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_DaysJailed_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_DaysJailed_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_DaysJailed_Event::BSTEventSource_DaysJailed_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_DaysJailed_Event_ctor
+namespace DaysJailed { struct Event; }
+template BSTEventSource<DaysJailed::Event>::BSTEventSource();
 
 // @f4 0x140ed6ca0  bscore/bstevent.h:126
-namespace ns_BSTEventSource_FatmanDeaths_Event_ctor {
-// BSTEventSource_FatmanDeaths_Event_ctor: a constructor: a free spin lock, three empty arrays and a cleared flag; returns the object.
-// src: reasoned (name unknown; BSTArray and BSSpinLock from the shared headers)
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);  // BSTArrayHeapAllocator's constructor
-void BSTArrayBase_ctor(BSTArrayBase* a_base);                 // BSTArrayBase's constructor
-
-// One BSTArray: its heap block, then its count.
-struct Array {
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-    ~Array();
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase          base;       // 10
-};
-
-// The engine's spin lock as this code sees it: both fields are written one at a time.
-struct BSSpinLock {
-    union {
-        struct {
-            volatile uint32_t owningThread;  // 00
-            volatile uint32_t lockCount;     // 04
-        };
-        volatile uint64_t state;  // 00, both fields at once
-    };
-};
-
-struct BSTEventSource_FatmanDeaths_Event {
-    BSTEventSource_FatmanDeaths_Event* BSTEventSource_FatmanDeaths_Event_ctor();
-
-    BSSpinLock  mLock;    // 00
-    Array pSinksA;   // 08
-    Array pPendingRegistersA;  // 20
-    Array pPendingUnregistersA;   // 38
-    bool            cNotifying;    // 50
-};
-
-BSTEventSource_FatmanDeaths_Event* BSTEventSource_FatmanDeaths_Event::BSTEventSource_FatmanDeaths_Event_ctor()
-{
-    mLock.owningThread = 0;
-    mLock.lockCount = 0;
-    mLock.state;  // read back once
-    pSinksA.Array::Array();
-    pPendingRegistersA.Array::Array();
-    pPendingUnregistersA.Array::Array();
-    cNotifying = false;
-    return this;
-}
-}   // namespace ns_BSTEventSource_FatmanDeaths_Event_ctor
+namespace FatmanDeaths { struct Event; }
+template BSTEventSource<FatmanDeaths::Event>::BSTEventSource();
 
 // @f4 0x140ed6d10  bscore/bstevent.h:126
-namespace ns_BSTEventSource_FinePaid_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_FinePaid_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_FinePaid_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_FinePaid_Event::BSTEventSource_FinePaid_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_FinePaid_Event_ctor
+namespace FinePaid { struct Event; }
+template BSTEventSource<FinePaid::Event>::BSTEventSource();
 
 // @f4 0x140ed6d80  bscore/bstevent.h:126
-namespace ns_BSTEventSource_FirstThirdPersonSwitch_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_FirstThirdPersonSwitch_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_FirstThirdPersonSwitch_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_FirstThirdPersonSwitch_Event::BSTEventSource_FirstThirdPersonSwitch_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_FirstThirdPersonSwitch_Event_ctor
+namespace FirstThirdPersonSwitch { struct Event; }
+template BSTEventSource<FirstThirdPersonSwitch::Event>::BSTEventSource();
 
 // @f4 0x140ed6df0  bscore/bstevent.h:126
-namespace ns_BSTEventSource_FusionCoreConsumed_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_FusionCoreConsumed_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_FusionCoreConsumed_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_FusionCoreConsumed_Event::BSTEventSource_FusionCoreConsumed_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_FusionCoreConsumed_Event_ctor
+namespace FusionCoreConsumed { struct Event; }
+template BSTEventSource<FusionCoreConsumed::Event>::BSTEventSource();
 
 // @f4 0x140ed6e60  bscore/bstevent.h:126
-namespace ns_BSTEventSource_FusionCoreEjected_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_FusionCoreEjected_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_FusionCoreEjected_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_FusionCoreEjected_Event::BSTEventSource_FusionCoreEjected_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_FusionCoreEjected_Event_ctor
+namespace FusionCoreEjected { struct Event; }
+template BSTEventSource<FusionCoreEjected::Event>::BSTEventSource();
 
 // @f4 0x140ed6ed0  bscore/bstevent.h:126
-namespace ns_BSTEventSource_HolotapeStateChanged_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_HolotapeStateChanged_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_HolotapeStateChanged_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_HolotapeStateChanged_Event::BSTEventSource_HolotapeStateChanged_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_HolotapeStateChanged_Event_ctor
+namespace HolotapeStateChanged { struct Event; }
+template BSTEventSource<HolotapeStateChanged::Event>::BSTEventSource();
 
 // @f4 0x140ed6f40  bscore/bstevent.h:126
-namespace ns_BSTEventSource_InvestmentMade_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_InvestmentMade_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_InvestmentMade_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_InvestmentMade_Event::BSTEventSource_InvestmentMade_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_InvestmentMade_Event_ctor
+namespace InvestmentMade { struct Event; }
+template BSTEventSource<InvestmentMade::Event>::BSTEventSource();
 
 // @f4 0x140ed6fb0  bscore/bstevent.h:126
-namespace ns_BSTEventSource_ItemCrafted_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_ItemCrafted_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_ItemCrafted_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_ItemCrafted_Event::BSTEventSource_ItemCrafted_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_ItemCrafted_Event_ctor
+namespace ItemCrafted { struct Event; }
+template BSTEventSource<ItemCrafted::Event>::BSTEventSource();
 
 // @f4 0x140ed7020  bscore/bstevent.h:126
-namespace ns_BSTEventSource_ItemPickpocketed_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_ItemPickpocketed_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_ItemPickpocketed_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_ItemPickpocketed_Event::BSTEventSource_ItemPickpocketed_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_ItemPickpocketed_Event_ctor
+namespace ItemPickpocketed { struct Event; }
+template BSTEventSource<ItemPickpocketed::Event>::BSTEventSource();
 
 // @f4 0x140ed7090  bscore/bstevent.h:126
-namespace ns_BSTEventSource_ItemSteal_Event_ctor {
-// BSTEventSource_ItemSteal_Event_ctor: a constructor: a free spin lock, three empty arrays and a cleared flag; returns the object.
-// src: reasoned (name unknown; BSTArray and BSSpinLock from the shared headers)
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);  // BSTArrayHeapAllocator's constructor
-void BSTArrayBase_ctor(BSTArrayBase* a_base);                 // BSTArrayBase's constructor
-
-// One BSTArray: its heap block, then its count.
-struct Array {
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-    ~Array();
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase          base;       // 10
-};
-
-// The engine's spin lock as this code sees it: both fields are written one at a time.
-struct BSSpinLock {
-    union {
-        struct {
-            volatile uint32_t owningThread;  // 00
-            volatile uint32_t lockCount;     // 04
-        };
-        volatile uint64_t state;  // 00, both fields at once
-    };
-};
-
-struct BSTEventSource_ItemSteal_Event {
-    BSTEventSource_ItemSteal_Event* BSTEventSource_ItemSteal_Event_ctor();
-
-    BSSpinLock  mLock;    // 00
-    Array pSinksA;   // 08
-    Array pPendingRegistersA;  // 20
-    Array pPendingUnregistersA;   // 38
-    bool            cNotifying;    // 50
-};
-
-BSTEventSource_ItemSteal_Event* BSTEventSource_ItemSteal_Event::BSTEventSource_ItemSteal_Event_ctor()
-{
-    mLock.owningThread = 0;
-    mLock.lockCount = 0;
-    mLock.state;  // read back once
-    pSinksA.Array::Array();
-    pPendingRegistersA.Array::Array();
-    pPendingUnregistersA.Array::Array();
-    cNotifying = false;
-    return this;
-}
-}   // namespace ns_BSTEventSource_ItemSteal_Event_ctor
+namespace ItemSteal { struct Event; }
+template BSTEventSource<ItemSteal::Event>::BSTEventSource();
 
 // @f4 0x140ed7100  bscore/bstevent.h:126
-namespace ns_BSTEventSource_JailEscape_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_JailEscape_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_JailEscape_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_JailEscape_Event::BSTEventSource_JailEscape_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_JailEscape_Event_ctor
+namespace JailEscape { struct Event; }
+template BSTEventSource<JailEscape::Event>::BSTEventSource();
 
 // @f4 0x140ed7170  bscore/bstevent.h:126
-namespace ns_BSTEventSource_Jailing_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_Jailing_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_Jailing_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_Jailing_Event::BSTEventSource_Jailing_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_Jailing_Event_ctor
+namespace Jailing { struct Event; }
+template BSTEventSource<Jailing::Event>::BSTEventSource();
 
 // @f4 0x140ed71e0  bscore/bstevent.h:126
-namespace ns_BSTEventSource_JunkItemFound_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_JunkItemFound_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_JunkItemFound_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_JunkItemFound_Event::BSTEventSource_JunkItemFound_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_JunkItemFound_Event_ctor
+namespace JunkItemFound { struct Event; }
+template BSTEventSource<JunkItemFound::Event>::BSTEventSource();
 
 // @f4 0x140ed7250  bscore/bstevent.h:126
-namespace ns_BSTEventSource_LevelIncrease_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_LevelIncrease_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_LevelIncrease_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_LevelIncrease_Event::BSTEventSource_LevelIncrease_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_LevelIncrease_Event_ctor
+namespace LevelIncrease { struct Event; }
+template BSTEventSource<LevelIncrease::Event>::BSTEventSource();
 
 // @f4 0x140ed72c0  bscore/bstevent.h:126
-namespace ns_BSTEventSource_LocationMarkerArrayUpdate_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_LocationMarkerArrayUpdate_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_LocationMarkerArrayUpdate_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_LocationMarkerArrayUpdate_Event::BSTEventSource_LocationMarkerArrayUpdate_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_LocationMarkerArrayUpdate_Event_ctor
+namespace LocationMarkerArrayUpdate { struct Event; }
+template BSTEventSource<LocationMarkerArrayUpdate::Event>::BSTEventSource();
 
 // @f4 0x140ed7330  bscore/bstevent.h:126
-namespace ns_BSTEventSource_MineDisarmed_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_MineDisarmed_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_MineDisarmed_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_MineDisarmed_Event::BSTEventSource_MineDisarmed_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_MineDisarmed_Event_ctor
+namespace MineDisarmed { struct Event; }
+template BSTEventSource<MineDisarmed::Event>::BSTEventSource();
 
 // @f4 0x140ed73a0  bscore/bstevent.h:126
-namespace ns_BSTEventSource_MysteriousStrangerVisits_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_MysteriousStrangerVisits_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_MysteriousStrangerVisits_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_MysteriousStrangerVisits_Event::BSTEventSource_MysteriousStrangerVisits_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_MysteriousStrangerVisits_Event_ctor
+namespace MysteriousStrangerVisits { struct Event; }
+template BSTEventSource<MysteriousStrangerVisits::Event>::BSTEventSource();
 
 // @f4 0x140ed7410  bscore/bstevent.h:126
-namespace ns_BSTEventSource_PlayerActiveEffectChanged_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_PlayerActiveEffectChanged_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_PlayerActiveEffectChanged_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_PlayerActiveEffectChanged_Event::BSTEventSource_PlayerActiveEffectChanged_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_PlayerActiveEffectChanged_Event_ctor
+namespace PlayerActiveEffectChanged { struct Event; }
+template BSTEventSource<PlayerActiveEffectChanged::Event>::BSTEventSource();
 
 // @f4 0x140ed7480  bscore/bstevent.h:126
-namespace ns_BSTEventSource_PlayerAddicted_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_PlayerAddicted_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_PlayerAddicted_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_PlayerAddicted_Event::BSTEventSource_PlayerAddicted_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_PlayerAddicted_Event_ctor
+namespace PlayerAddicted { struct Event; }
+template BSTEventSource<PlayerAddicted::Event>::BSTEventSource();
 
 // @f4 0x140ed74f0  bscore/bstevent.h:126
-namespace ns_BSTEventSource_PlayerCharacterQuestEvent_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_PlayerCharacterQuestEvent_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_PlayerCharacterQuestEvent_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_PlayerCharacterQuestEvent_Event::BSTEventSource_PlayerCharacterQuestEvent_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_PlayerCharacterQuestEvent_Event_ctor
+namespace PlayerCharacterQuestEvent { struct Event; }
+template BSTEventSource<PlayerCharacterQuestEvent::Event>::BSTEventSource();
 
 // @f4 0x140ed7560  bscore/bstevent.h:126
-namespace ns_BSTEventSource_PlayerDifficultySettingChanged_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_PlayerDifficultySettingChanged_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_PlayerDifficultySettingChanged_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_PlayerDifficultySettingChanged_Event::BSTEventSource_PlayerDifficultySettingChanged_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_PlayerDifficultySettingChanged_Event_ctor
+namespace PlayerDifficultySettingChanged { struct Event; }
+template BSTEventSource<PlayerDifficultySettingChanged::Event>::BSTEventSource();
 
 // @f4 0x140ed75d0  bscore/bstevent.h:126
-namespace ns_BSTEventSource_PlayerInDialogueChanged_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_PlayerInDialogueChanged_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_PlayerInDialogueChanged_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_PlayerInDialogueChanged_Event::BSTEventSource_PlayerInDialogueChanged_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_PlayerInDialogueChanged_Event_ctor
+namespace PlayerInDialogueChanged { struct Event; }
+template BSTEventSource<PlayerInDialogueChanged::Event>::BSTEventSource();
 
 // @f4 0x140ed7640  bscore/bstevent.h:126
-namespace ns_BSTEventSource_PlayerLifeStateChanged_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_PlayerLifeStateChanged_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_PlayerLifeStateChanged_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_PlayerLifeStateChanged_Event::BSTEventSource_PlayerLifeStateChanged_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_PlayerLifeStateChanged_Event_ctor
+namespace PlayerLifeStateChanged { struct Event; }
+template BSTEventSource<PlayerLifeStateChanged::Event>::BSTEventSource();
 
 // @f4 0x140ed76b0  bscore/bstevent.h:126
-namespace ns_BSTEventSource_PoisonedWeapon_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_PoisonedWeapon_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_PoisonedWeapon_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_PoisonedWeapon_Event::BSTEventSource_PoisonedWeapon_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_PoisonedWeapon_Event_ctor
+namespace PoisonedWeapon { struct Event; }
+template BSTEventSource<PoisonedWeapon::Event>::BSTEventSource();
 
 // @f4 0x140ed7720  bscore/bstevent.h:126
-namespace ns_BSTEventSource_RelationshipChange_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_RelationshipChange_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_RelationshipChange_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_RelationshipChange_Event::BSTEventSource_RelationshipChange_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_RelationshipChange_Event_ctor
+namespace RelationshipChange { struct Event; }
+template BSTEventSource<RelationshipChange::Event>::BSTEventSource();
 
 // @f4 0x140ed7790  bscore/bstevent.h:126
-namespace ns_BSTEventSource_RicochetHit_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_RicochetHit_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_RicochetHit_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_RicochetHit_Event::BSTEventSource_RicochetHit_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_RicochetHit_Event_ctor
+namespace RicochetHit { struct Event; }
+template BSTEventSource<RicochetHit::Event>::BSTEventSource();
 
 // @f4 0x140ed7800  bscore/bstevent.h:126
-namespace ns_BSTEventSource_SandmanKill_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_SandmanKill_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_SandmanKill_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_SandmanKill_Event::BSTEventSource_SandmanKill_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_SandmanKill_Event_ctor
+namespace SandmanKill { struct Event; }
+template BSTEventSource<SandmanKill::Event>::BSTEventSource();
 
 // @f4 0x140ed7870  bscore/bstevent.h:126
-namespace ns_BSTEventSource_SpeechChallengeSucceeded_Event_ctor {
-// BSTEventSource_SpeechChallengeSucceeded_Event_ctor: a constructor: a free spin lock, three empty arrays and a cleared flag; returns the object.
-// src: reasoned (name unknown; BSTArray and BSSpinLock from the shared headers)
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);  // BSTArrayHeapAllocator's constructor
-void BSTArrayBase_ctor(BSTArrayBase* a_base);                 // BSTArrayBase's constructor
-
-// One BSTArray: its heap block, then its count.
-struct Array {
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-    ~Array();
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase          base;       // 10
-};
-
-// The engine's spin lock as this code sees it: both fields are written one at a time.
-struct BSSpinLock {
-    union {
-        struct {
-            volatile uint32_t owningThread;  // 00
-            volatile uint32_t lockCount;     // 04
-        };
-        volatile uint64_t state;  // 00, both fields at once
-    };
-};
-
-struct BSTEventSource_SpeechChallengeSucceeded_Event {
-    BSTEventSource_SpeechChallengeSucceeded_Event* BSTEventSource_SpeechChallengeSucceeded_Event_ctor();
-
-    BSSpinLock  mLock;    // 00
-    Array pSinksA;   // 08
-    Array pPendingRegistersA;  // 20
-    Array pPendingUnregistersA;   // 38
-    bool            cNotifying;    // 50
-};
-
-BSTEventSource_SpeechChallengeSucceeded_Event* BSTEventSource_SpeechChallengeSucceeded_Event::BSTEventSource_SpeechChallengeSucceeded_Event_ctor()
-{
-    mLock.owningThread = 0;
-    mLock.lockCount = 0;
-    mLock.state;  // read back once
-    pSinksA.Array::Array();
-    pPendingRegistersA.Array::Array();
-    pPendingUnregistersA.Array::Array();
-    cNotifying = false;
-    return this;
-}
-}   // namespace ns_BSTEventSource_SpeechChallengeSucceeded_Event_ctor
+namespace SpeechChallengeSucceeded { struct Event; }
+template BSTEventSource<SpeechChallengeSucceeded::Event>::BSTEventSource();
 
 // @f4 0x140ed78e0  bscore/bstevent.h:126
-namespace ns_BSTEventSource_TerminalHacked_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_TerminalHacked_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_TerminalHacked_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_TerminalHacked_Event::BSTEventSource_TerminalHacked_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_TerminalHacked_Event_ctor
+namespace TerminalHacked { struct Event; }
+template BSTEventSource<TerminalHacked::Event>::BSTEventSource();
 
 // @f4 0x140ed7950  bscore/bstevent.h:126
-namespace ns_BSTEventSource_TravelMarkerStateChange_Event_ctor {
-// BSTEventSource_TravelMarkerStateChange_Event_ctor: a constructor: a free spin lock, three empty arrays and a cleared flag; returns the object.
-// src: reasoned (name unknown; BSTArray and BSSpinLock from the shared headers)
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);  // BSTArrayHeapAllocator's constructor
-void BSTArrayBase_ctor(BSTArrayBase* a_base);                 // BSTArrayBase's constructor
-
-// One BSTArray: its heap block, then its count.
-struct Array {
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-    ~Array();
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase          base;       // 10
-};
-
-// The engine's spin lock as this code sees it: both fields are written one at a time.
-struct BSSpinLock {
-    union {
-        struct {
-            volatile uint32_t owningThread;  // 00
-            volatile uint32_t lockCount;     // 04
-        };
-        volatile uint64_t state;  // 00, both fields at once
-    };
-};
-
-struct BSTEventSource_TravelMarkerStateChange_Event {
-    BSTEventSource_TravelMarkerStateChange_Event* BSTEventSource_TravelMarkerStateChange_Event_ctor();
-
-    BSSpinLock  mLock;    // 00
-    Array pSinksA;   // 08
-    Array pPendingRegistersA;  // 20
-    Array pPendingUnregistersA;   // 38
-    bool            cNotifying;    // 50
-};
-
-BSTEventSource_TravelMarkerStateChange_Event* BSTEventSource_TravelMarkerStateChange_Event::BSTEventSource_TravelMarkerStateChange_Event_ctor()
-{
-    mLock.owningThread = 0;
-    mLock.lockCount = 0;
-    mLock.state;  // read back once
-    pSinksA.Array::Array();
-    pPendingRegistersA.Array::Array();
-    pPendingUnregistersA.Array::Array();
-    cNotifying = false;
-    return this;
-}
-}   // namespace ns_BSTEventSource_TravelMarkerStateChange_Event_ctor
+namespace TravelMarkerStateChange { struct Event; }
+template BSTEventSource<TravelMarkerStateChange::Event>::BSTEventSource();
 
 // @f4 0x140ed79c0  bscore/bstevent.h:126
-namespace ns_BSTEventSource_WeaponAttack_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_WeaponAttack_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_WeaponAttack_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_WeaponAttack_Event::BSTEventSource_WeaponAttack_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_WeaponAttack_Event_ctor
+namespace WeaponAttack { struct Event; }
+template BSTEventSource<WeaponAttack::Event>::BSTEventSource();
 
 // @f4 0x140ed7a30  bscore/bstevent.h:126
-namespace ns_BSTEventSource_PositionPlayerEvent_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_PositionPlayerEvent {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_PositionPlayerEvent();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_PositionPlayerEvent::BSTEventSource_PositionPlayerEvent() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_PositionPlayerEvent_ctor
+struct PositionPlayerEvent;
+template BSTEventSource<PositionPlayerEvent>::BSTEventSource();
 
 // @f4 0x140ed7c20  bscore/bsthashmap.h:153
 void BSTScatterTableBase_ctor_VatsEffectTarget(void*);
@@ -5711,82 +3386,13 @@ void HandleDetail_AsKeyStorage_dtor_VatsEffectTarget(HandleDetail_AsKeyStorage* 
 }   // namespace ns_HandleDetail_AsKeyStorage_dtor_VatsEffectTarget
 
 // @f4 0x140ed8d60
-namespace ns_BSScrapArray_BSTEventSource_BSMovementDataChangedEvent_dtor {
-struct BSScrapArray_BSTEventSource_BSMovementDataChangedEvent__ptr {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_BSTEventSource_BSMovementDataChangedEvent_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_BSTEventSource_BSMovementDataChangedEvent__ptr* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_BSTEventSource_BSMovementDataChangedEvent__ptr::BSScrapArray_BSTEventSource_BSMovementDataChangedEvent_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_BSTEventSource_BSMovementDataChangedEvent_dtor
+template BSScrapArray<BSTEventSource<BSMovementDataChangedEvent>*>::~BSScrapArray();
 
 // @f4 0x140ed8d90
-namespace ns_BSScrapArray_BSTEventSource_BSTransformDeltaEvent_dtor {
-struct BSScrapArray_BSTEventSource_BSTransformDeltaEvent__ptr {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_BSTEventSource_BSTransformDeltaEvent_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_BSTEventSource_BSTransformDeltaEvent__ptr* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_BSTEventSource_BSTransformDeltaEvent__ptr::BSScrapArray_BSTEventSource_BSTransformDeltaEvent_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_BSTEventSource_BSTransformDeltaEvent_dtor
+template BSScrapArray<BSTEventSource<BSTransformDeltaEvent>*>::~BSScrapArray();
 
 // @f4 0x140ed8dc0
-namespace ns_BSScrapArray_TESQuestTarget_dtor {
-struct BSScrapArray_TESQuestTarget_ptr {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_TESQuestTarget_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_TESQuestTarget_ptr* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_TESQuestTarget_ptr::BSScrapArray_TESQuestTarget_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_TESQuestTarget_dtor
+template BSScrapArray<TESQuestTarget*>::~BSScrapArray();
 
 // @f4 0x140ed8e10
 namespace ns_BSTAnimationGraphDataChannel_dtor_PlayerControllerXSmoothedChannel {
@@ -5872,1106 +3478,178 @@ void BSTAnimationGraphDataChannel_dtor_PlayerPitchDeltaSmoothedChannel(BSTAnimat
 }   // namespace ns_BSTAnimationGraphDataChannel_dtor_PlayerPitchDeltaSmoothedChannel
 
 // @f4 0x140ed8f50  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkBGSActorCellEvent;  // BSTEventSink<BGSActorCellEvent>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<BGSActorCellEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBGSActorCellEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBGSActorCellEventPtrArray::BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_dtor
+struct BGSActorCellEvent;
+template BSTArray<BSTEventSink<BGSActorCellEvent>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed8f90  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkBGSActorDeathEvent;  // BSTEventSink<BGSActorDeathEvent>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<BGSActorDeathEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBGSActorDeathEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBGSActorDeathEventPtrArray::BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAllocator_dtor
+struct BGSActorDeathEvent;
+template BSTArray<BSTEventSink<BGSActorDeathEvent>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed8fd0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_BobbleheadCollected {
-struct BSTEventSinkBobbleheadCollected_Event;  // BSTEventSink<BobbleheadCollected::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<BobbleheadCollected::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBobbleheadCollected_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BobbleheadCollected();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBobbleheadCollected_EventPtrArray::BSTArray_dtor_BobbleheadCollected()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_BobbleheadCollected
+namespace BobbleheadCollected { struct Event; }
+template BSTArray<BSTEventSink<BobbleheadCollected::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9010  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkBounty_Event;  // BSTEventSink<Bounty::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<Bounty::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBounty_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBounty_EventPtrArray::BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_dtor
+namespace Bounty { struct Event; }
+template BSTArray<BSTEventSink<Bounty::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9050  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkChestLooted_Event;  // BSTEventSink<ChestLooted::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<ChestLooted::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkChestLooted_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkChestLooted_EventPtrArray::BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_dtor
+namespace ChestLooted { struct Event; }
+template BSTArray<BSTEventSink<ChestLooted::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9090  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkCorpseEaten_Event;  // BSTEventSink<CorpseEaten::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<CorpseEaten::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkCorpseEaten_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkCorpseEaten_EventPtrArray::BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_dtor
+namespace CorpseEaten { struct Event; }
+template BSTArray<BSTEventSink<CorpseEaten::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed90d0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_CriticalHitEvent_Event_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkCriticalHitEvent_Event;  // BSTEventSink<CriticalHitEvent::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<CriticalHitEvent::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkCriticalHitEvent_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_CriticalHitEvent_Event_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkCriticalHitEvent_EventPtrArray::BSTArray_BSTEventSink_CriticalHitEvent_Event_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_CriticalHitEvent_Event_BSTArrayHeapAllocator_dtor
+namespace CriticalHitEvent { struct Event; }
+template BSTArray<BSTEventSink<CriticalHitEvent::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9110  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_CustomMarkerUpdate {
-struct BSTEventSinkCustomMarkerUpdate_Event;  // BSTEventSink<CustomMarkerUpdate::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<CustomMarkerUpdate::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkCustomMarkerUpdate_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_CustomMarkerUpdate();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkCustomMarkerUpdate_EventPtrArray::BSTArray_dtor_CustomMarkerUpdate()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_CustomMarkerUpdate
+namespace CustomMarkerUpdate { struct Event; }
+template BSTArray<BSTEventSink<CustomMarkerUpdate::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9150  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkDaysJailed_Event;  // BSTEventSink<DaysJailed::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<DaysJailed::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDaysJailed_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkDaysJailed_EventPtrArray::BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_dtor
+namespace DaysJailed { struct Event; }
+template BSTArray<BSTEventSink<DaysJailed::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9190  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_FatmanDeaths_Event_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkFatmanDeaths_Event;  // BSTEventSink<FatmanDeaths::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<FatmanDeaths::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkFatmanDeaths_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_FatmanDeaths_Event_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkFatmanDeaths_EventPtrArray::BSTArray_BSTEventSink_FatmanDeaths_Event_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_FatmanDeaths_Event_BSTArrayHeapAllocator_dtor
+namespace FatmanDeaths { struct Event; }
+template BSTArray<BSTEventSink<FatmanDeaths::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed91d0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkFinePaid_Event;  // BSTEventSink<FinePaid::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<FinePaid::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkFinePaid_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkFinePaid_EventPtrArray::BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_dtor
+namespace FinePaid { struct Event; }
+template BSTArray<BSTEventSink<FinePaid::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9210  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_FirstThirdPersonSwitch {
-struct BSTEventSinkFirstThirdPersonSwitch_Event;  // BSTEventSink<FirstThirdPersonSwitch::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<FirstThirdPersonSwitch::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkFirstThirdPersonSwitch_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_FirstThirdPersonSwitch();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkFirstThirdPersonSwitch_EventPtrArray::BSTArray_dtor_FirstThirdPersonSwitch()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_FirstThirdPersonSwitch
+namespace FirstThirdPersonSwitch { struct Event; }
+template BSTArray<BSTEventSink<FirstThirdPersonSwitch::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9250  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_FusionCoreConsumed {
-struct BSTEventSinkFusionCoreConsumed_Event;  // BSTEventSink<FusionCoreConsumed::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<FusionCoreConsumed::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkFusionCoreConsumed_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_FusionCoreConsumed();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkFusionCoreConsumed_EventPtrArray::BSTArray_dtor_FusionCoreConsumed()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_FusionCoreConsumed
+namespace FusionCoreConsumed { struct Event; }
+template BSTArray<BSTEventSink<FusionCoreConsumed::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9290  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_FusionCoreEjected_Event_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkFusionCoreEjected_Event;  // BSTEventSink<FusionCoreEjected::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<FusionCoreEjected::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkFusionCoreEjected_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_FusionCoreEjected_Event_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkFusionCoreEjected_EventPtrArray::BSTArray_BSTEventSink_FusionCoreEjected_Event_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_FusionCoreEjected_Event_BSTArrayHeapAllocator_dtor
+namespace FusionCoreEjected { struct Event; }
+template BSTArray<BSTEventSink<FusionCoreEjected::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed92d0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_HolotapeStateChanged {
-struct BSTEventSinkHolotapeStateChanged_Event;  // BSTEventSink<HolotapeStateChanged::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<HolotapeStateChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkHolotapeStateChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_HolotapeStateChanged();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkHolotapeStateChanged_EventPtrArray::BSTArray_dtor_HolotapeStateChanged()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_HolotapeStateChanged
+namespace HolotapeStateChanged { struct Event; }
+template BSTArray<BSTEventSink<HolotapeStateChanged::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9310  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_InvestmentMade_Event_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkInvestmentMade_Event;  // BSTEventSink<InvestmentMade::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<InvestmentMade::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkInvestmentMade_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_InvestmentMade_Event_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkInvestmentMade_EventPtrArray::BSTArray_BSTEventSink_InvestmentMade_Event_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_InvestmentMade_Event_BSTArrayHeapAllocator_dtor
+namespace InvestmentMade { struct Event; }
+template BSTArray<BSTEventSink<InvestmentMade::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9350  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkItemCrafted_Event;  // BSTEventSink<ItemCrafted::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<ItemCrafted::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkItemCrafted_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkItemCrafted_EventPtrArray::BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocator_dtor
+namespace ItemCrafted { struct Event; }
+template BSTArray<BSTEventSink<ItemCrafted::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9390  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_ItemPickpocketed_Event_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkItemPickpocketed_Event;  // BSTEventSink<ItemPickpocketed::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<ItemPickpocketed::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkItemPickpocketed_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_ItemPickpocketed_Event_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkItemPickpocketed_EventPtrArray::BSTArray_BSTEventSink_ItemPickpocketed_Event_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_ItemPickpocketed_Event_BSTArrayHeapAllocator_dtor
+namespace ItemPickpocketed { struct Event; }
+template BSTArray<BSTEventSink<ItemPickpocketed::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed93d0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkItemSteal_Event;  // BSTEventSink<ItemSteal::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<ItemSteal::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkItemSteal_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkItemSteal_EventPtrArray::BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_dtor
+namespace ItemSteal { struct Event; }
+template BSTArray<BSTEventSink<ItemSteal::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9410  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkJailEscape_Event;  // BSTEventSink<JailEscape::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<JailEscape::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkJailEscape_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkJailEscape_EventPtrArray::BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_dtor
+namespace JailEscape { struct Event; }
+template BSTArray<BSTEventSink<JailEscape::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9450  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkJailing_Event;  // BSTEventSink<Jailing::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<Jailing::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkJailing_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkJailing_EventPtrArray::BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_dtor
+namespace Jailing { struct Event; }
+template BSTArray<BSTEventSink<Jailing::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9490  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_JunkItemFound_Event_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkJunkItemFound_Event;  // BSTEventSink<JunkItemFound::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<JunkItemFound::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkJunkItemFound_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_JunkItemFound_Event_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkJunkItemFound_EventPtrArray::BSTArray_BSTEventSink_JunkItemFound_Event_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_JunkItemFound_Event_BSTArrayHeapAllocator_dtor
+namespace JunkItemFound { struct Event; }
+template BSTArray<BSTEventSink<JunkItemFound::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed94d0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_LevelIncrease_Event_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkLevelIncrease_Event;  // BSTEventSink<LevelIncrease::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<LevelIncrease::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLevelIncrease_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_LevelIncrease_Event_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkLevelIncrease_EventPtrArray::BSTArray_BSTEventSink_LevelIncrease_Event_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_LevelIncrease_Event_BSTArrayHeapAllocator_dtor
+namespace LevelIncrease { struct Event; }
+template BSTArray<BSTEventSink<LevelIncrease::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9510  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_LocationMarkerArrayUpdate {
-struct BSTEventSinkLocationMarkerArrayUpdate_Event;  // BSTEventSink<LocationMarkerArrayUpdate::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<LocationMarkerArrayUpdate::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLocationMarkerArrayUpdate_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_LocationMarkerArrayUpdate();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkLocationMarkerArrayUpdate_EventPtrArray::BSTArray_dtor_LocationMarkerArrayUpdate()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_LocationMarkerArrayUpdate
+namespace LocationMarkerArrayUpdate { struct Event; }
+template BSTArray<BSTEventSink<LocationMarkerArrayUpdate::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9550  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_MineDisarmed_Event_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkMineDisarmed_Event;  // BSTEventSink<MineDisarmed::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<MineDisarmed::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMineDisarmed_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_MineDisarmed_Event_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkMineDisarmed_EventPtrArray::BSTArray_BSTEventSink_MineDisarmed_Event_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_MineDisarmed_Event_BSTArrayHeapAllocator_dtor
+namespace MineDisarmed { struct Event; }
+template BSTArray<BSTEventSink<MineDisarmed::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9590  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_MysteriousStrangerVisits {
-struct BSTEventSinkMysteriousStrangerVisits_Event;  // BSTEventSink<MysteriousStrangerVisits::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<MysteriousStrangerVisits::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMysteriousStrangerVisits_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_MysteriousStrangerVisits();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkMysteriousStrangerVisits_EventPtrArray::BSTArray_dtor_MysteriousStrangerVisits()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_MysteriousStrangerVisits
+namespace MysteriousStrangerVisits { struct Event; }
+template BSTArray<BSTEventSink<MysteriousStrangerVisits::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed95d0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_PlayerActiveEffectChanged {
-struct BSTEventSinkPlayerActiveEffectChanged_Event;  // BSTEventSink<PlayerActiveEffectChanged::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<PlayerActiveEffectChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerActiveEffectChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_PlayerActiveEffectChanged();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkPlayerActiveEffectChanged_EventPtrArray::BSTArray_dtor_PlayerActiveEffectChanged()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_PlayerActiveEffectChanged
+namespace PlayerActiveEffectChanged { struct Event; }
+template BSTArray<BSTEventSink<PlayerActiveEffectChanged::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9610  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_PlayerAddicted_Event_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkPlayerAddicted_Event;  // BSTEventSink<PlayerAddicted::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<PlayerAddicted::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerAddicted_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_PlayerAddicted_Event_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkPlayerAddicted_EventPtrArray::BSTArray_BSTEventSink_PlayerAddicted_Event_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_PlayerAddicted_Event_BSTArrayHeapAllocator_dtor
+namespace PlayerAddicted { struct Event; }
+template BSTArray<BSTEventSink<PlayerAddicted::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9650  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_PlayerCharacterQuestEvent {
-struct BSTEventSinkPlayerCharacterQuestEvent_Event;  // BSTEventSink<PlayerCharacterQuestEvent::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<PlayerCharacterQuestEvent::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerCharacterQuestEvent_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_PlayerCharacterQuestEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkPlayerCharacterQuestEvent_EventPtrArray::BSTArray_dtor_PlayerCharacterQuestEvent()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_PlayerCharacterQuestEvent
+namespace PlayerCharacterQuestEvent { struct Event; }
+template BSTArray<BSTEventSink<PlayerCharacterQuestEvent::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9690  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_PlayerDifficultySettingChanged {
-struct BSTEventSinkPlayerDifficultySettingChanged_Event;  // BSTEventSink<PlayerDifficultySettingChanged::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<PlayerDifficultySettingChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerDifficultySettingChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_PlayerDifficultySettingChanged();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkPlayerDifficultySettingChanged_EventPtrArray::BSTArray_dtor_PlayerDifficultySettingChanged()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_PlayerDifficultySettingChanged
+namespace PlayerDifficultySettingChanged { struct Event; }
+template BSTArray<BSTEventSink<PlayerDifficultySettingChanged::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed96d0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_PlayerInDialogueChanged {
-struct BSTEventSinkPlayerInDialogueChanged_Event;  // BSTEventSink<PlayerInDialogueChanged::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<PlayerInDialogueChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerInDialogueChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_PlayerInDialogueChanged();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkPlayerInDialogueChanged_EventPtrArray::BSTArray_dtor_PlayerInDialogueChanged()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_PlayerInDialogueChanged
+namespace PlayerInDialogueChanged { struct Event; }
+template BSTArray<BSTEventSink<PlayerInDialogueChanged::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9710  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_PlayerLifeStateChanged {
-struct BSTEventSinkPlayerLifeStateChanged_Event;  // BSTEventSink<PlayerLifeStateChanged::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<PlayerLifeStateChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerLifeStateChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_PlayerLifeStateChanged();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkPlayerLifeStateChanged_EventPtrArray::BSTArray_dtor_PlayerLifeStateChanged()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_PlayerLifeStateChanged
+namespace PlayerLifeStateChanged { struct Event; }
+template BSTArray<BSTEventSink<PlayerLifeStateChanged::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9750  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_PoisonedWeapon_Event_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkPoisonedWeapon_Event;  // BSTEventSink<PoisonedWeapon::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<PoisonedWeapon::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPoisonedWeapon_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_PoisonedWeapon_Event_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkPoisonedWeapon_EventPtrArray::BSTArray_BSTEventSink_PoisonedWeapon_Event_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_PoisonedWeapon_Event_BSTArrayHeapAllocator_dtor
+namespace PoisonedWeapon { struct Event; }
+template BSTArray<BSTEventSink<PoisonedWeapon::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9790  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_RelationshipChange {
-struct BSTEventSinkRelationshipChange_Event;  // BSTEventSink<RelationshipChange::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<RelationshipChange::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkRelationshipChange_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_RelationshipChange();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkRelationshipChange_EventPtrArray::BSTArray_dtor_RelationshipChange()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_RelationshipChange
+namespace RelationshipChange { struct Event; }
+template BSTArray<BSTEventSink<RelationshipChange::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed97d0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkRicochetHit_Event;  // BSTEventSink<RicochetHit::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<RicochetHit::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkRicochetHit_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkRicochetHit_EventPtrArray::BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_dtor
+namespace RicochetHit { struct Event; }
+template BSTArray<BSTEventSink<RicochetHit::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9810  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkSandmanKill_Event;  // BSTEventSink<SandmanKill::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<SandmanKill::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkSandmanKill_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkSandmanKill_EventPtrArray::BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_dtor
+namespace SandmanKill { struct Event; }
+template BSTArray<BSTEventSink<SandmanKill::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9850  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_SpeechChallengeSucceeded {
-struct BSTEventSinkSpeechChallengeSucceeded_Event;  // BSTEventSink<SpeechChallengeSucceeded::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<SpeechChallengeSucceeded::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkSpeechChallengeSucceeded_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_SpeechChallengeSucceeded();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkSpeechChallengeSucceeded_EventPtrArray::BSTArray_dtor_SpeechChallengeSucceeded()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_SpeechChallengeSucceeded
+namespace SpeechChallengeSucceeded { struct Event; }
+template BSTArray<BSTEventSink<SpeechChallengeSucceeded::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9890  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_TerminalHacked_Event_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkTerminalHacked_Event;  // BSTEventSink<TerminalHacked::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<TerminalHacked::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkTerminalHacked_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_TerminalHacked_Event_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkTerminalHacked_EventPtrArray::BSTArray_BSTEventSink_TerminalHacked_Event_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_TerminalHacked_Event_BSTArrayHeapAllocator_dtor
+namespace TerminalHacked { struct Event; }
+template BSTArray<BSTEventSink<TerminalHacked::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed98d0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_TravelMarkerStateChange {
-struct BSTEventSinkTravelMarkerStateChange_Event;  // BSTEventSink<TravelMarkerStateChange::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<TravelMarkerStateChange::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkTravelMarkerStateChange_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TravelMarkerStateChange();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkTravelMarkerStateChange_EventPtrArray::BSTArray_dtor_TravelMarkerStateChange()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_TravelMarkerStateChange
+namespace TravelMarkerStateChange { struct Event; }
+template BSTArray<BSTEventSink<TravelMarkerStateChange::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9910  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_WeaponAttack_Event_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkWeaponAttack_Event;  // BSTEventSink<WeaponAttack::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<WeaponAttack::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkWeaponAttack_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_WeaponAttack_Event_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkWeaponAttack_EventPtrArray::BSTArray_BSTEventSink_WeaponAttack_Event_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_WeaponAttack_Event_BSTArrayHeapAllocator_dtor
+namespace WeaponAttack { struct Event; }
+template BSTArray<BSTEventSink<WeaponAttack::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9950  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkPositionPlayerEvent;  // BSTEventSink<PositionPlayerEvent>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<PositionPlayerEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPositionPlayerEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkPositionPlayerEventPtrArray::BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_dtor
+struct PositionPlayerEvent;
+template BSTArray<BSTEventSink<PositionPlayerEvent>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9990  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_BSTEventSource {
-struct BSTArray {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_dtor_BSTEventSource();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray::BSTArray_dtor_BSTEventSource()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_dtor_BSTEventSource
+template BSTArray<BSTEventSource<BSMovementDataChangedEvent>*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x140ed99c0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSource_BSTransformDeltaEvent_BSScrapArrayAllocator_dtor {
-struct BSTArray {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_BSTEventSource_BSTransformDeltaEvent_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray::BSTArray_BSTEventSource_BSTransformDeltaEvent_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_BSTEventSource_BSTransformDeltaEvent_BSScrapArrayAllocator_dtor
+template BSTArray<BSTEventSource<BSTransformDeltaEvent>*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x140ed99f0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_ImageSpaceModifierInstanceForm_BSTArrayHeapAllocator_dtor {
-struct ImageSpaceModifierInstanceForm;  // ImageSpaceModifierInstanceForm
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<ImageSpaceModifierInstanceForm*, BSTArrayHeapAllocator>
-struct ImageSpaceModifierInstanceFormPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_ImageSpaceModifierInstanceForm_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void ImageSpaceModifierInstanceFormPtrArray::BSTArray_ImageSpaceModifierInstanceForm_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_ImageSpaceModifierInstanceForm_BSTArrayHeapAllocator_dtor
+class ImageSpaceModifierInstanceForm;
+template BSTArray<ImageSpaceModifierInstanceForm*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9a30  bscore/BSTArray.inl:155
 namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_dtor {
@@ -7014,105 +3692,17 @@ void BSTArray_MagicItem_ptr_BSTSmallArrayHeapAllocator_32::BSTArray_MagicItem_BS
 }   // namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_dtor
 
 // @f4 0x140ed9a70  bscore/BSTArray.inl:155
-namespace ns_BSTArray_TESImageSpaceModifier_BSTArrayHeapAllocator_dtor {
-struct TESImageSpaceModifier;  // TESImageSpaceModifier
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<TESImageSpaceModifier*, BSTArrayHeapAllocator>
-struct TESImageSpaceModifierPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_TESImageSpaceModifier_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void TESImageSpaceModifierPtrArray::BSTArray_TESImageSpaceModifier_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_TESImageSpaceModifier_BSTArrayHeapAllocator_dtor
+class TESImageSpaceModifier;
+template BSTArray<TESImageSpaceModifier*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9ab0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_TESQuestTarget_BSScrapArrayAllocator_dtor {
-struct BSTArray_TESQuestTarget_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_TESQuestTarget_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_TESQuestTarget_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_TESQuestTarget_ptr_BSScrapArrayAllocator::BSTArray_TESQuestTarget_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_TESQuestTarget_BSScrapArrayAllocator_dtor
+template BSTArray<TESQuestTarget*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x140ed9ae0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTTuple_int_int_BSTArrayHeapAllocator_dtor {
-struct BSTTupleIntInt;  // BSTTuple<int,int>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTTuple<int,int>, BSTArrayHeapAllocator>
-struct BSTTupleIntIntArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTTuple_int_int_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTTupleIntIntArray::BSTArray_BSTTuple_int_int_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTTuple_int_int_BSTArrayHeapAllocator_dtor
+template BSTArray<BSTTuple<int,int>, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9b20  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_PlayerCharacter {
-struct BSTTupleBSPointerHandleTESObjectREFRBSUntypedPointerHandle215Float;  // BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>, BSTArrayHeapAllocator>
-struct BSTTupleBSPointerHandleTESObjectREFRBSUntypedPointerHandle215FloatArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_PlayerCharacter();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTTupleBSPointerHandleTESObjectREFRBSUntypedPointerHandle215FloatArray::BSTArray_dtor_PlayerCharacter()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_PlayerCharacter
+template BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9b60  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_dtor {
@@ -7153,54 +3743,10 @@ void BSTArray_BSTTuple_NiPointer_NiLight_bool::BSTArray_BSTTuple_NiPointer_NiLig
 }   // namespace ns_BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140ed9bd0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTTuple_NiPoint3_AITimeStamp_BSTArrayHeapAllocator_dtor {
-struct BSTTupleNiPoint3AITimeStamp;  // BSTTuple<NiPoint3,AITimeStamp>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTTuple<NiPoint3,AITimeStamp>, BSTArrayHeapAllocator>
-struct BSTTupleNiPoint3AITimeStampArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTTuple_NiPoint3_AITimeStamp_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTTupleNiPoint3AITimeStampArray::BSTArray_BSTTuple_NiPoint3_AITimeStamp_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTTuple_NiPoint3_AITimeStamp_BSTArrayHeapAllocator_dtor
+template BSTArray<BSTTuple<NiPoint3,AITimeStamp>, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9c10  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_BSPointerHandle_Projectile {
-struct BSPointerHandleProjectileBSUntypedPointerHandle215;  // BSPointerHandle<Projectile,BSUntypedPointerHandle<21,5>>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSPointerHandle<Projectile,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
-struct BSPointerHandleProjectileBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BSPointerHandle_Projectile();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSPointerHandleProjectileBSUntypedPointerHandle215Array::BSTArray_dtor_BSPointerHandle_Projectile()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_BSPointerHandle_Projectile
+template BSTArray<BSPointerHandle<Projectile,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ed9c50  bscore/BSTArray.inl:155
 namespace ns_BSTArray_hkRefPtr_hknpBSMouseSpringAction_BSTArrayHeapAllocator_dtor {
@@ -7218,2127 +3764,175 @@ void BSTArray_hkRefPtr_hknpBSMouseSpringAction_BSTArrayHeapAllocator_dtor(void* 
 
 // @f4 0x140ed9c80  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSBezierCurve_Sample_BSTArrayHeapAllocator_dtor {
-struct BSBezierCurve_Sample;  // BSBezierCurve::Sample
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSBezierCurve::Sample, BSTArrayHeapAllocator>
-struct BSBezierCurve_SampleArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSBezierCurve_Sample_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct Sample {
+    uint64_t f[2];   // size 0x10
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSBezierCurve_SampleArray::BSTArray_BSBezierCurve_Sample_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_BSBezierCurve_Sample_BSTArrayHeapAllocator_dtor
+template BSTArray<ns_BSTArray_BSBezierCurve_Sample_BSTArrayHeapAllocator_dtor::Sample, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140eda3a0
-namespace ns_BSTEventSource_BGSActorCellEvent_dtor {
-void BSTArrayBase_dtor(BSTArrayBase* base);               // destructor
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator); // destructor
-
-// A heap array whose elements need no destruction.
-struct Array
-{
-    // Destructor body: frees the storage.
-    void Destroy()
-    {
-        if (allocator.data)
-        {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-        BSTArrayHeapAllocator_dtor(&allocator);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase          base;
-};
-
-struct BSTEventSource_BGSActorCellEvent
-{
-    void BSTEventSource_BGSActorCellEvent_dtor();
-
-    uint64_t        mLock;
-    Array pSinksA;  // 0x08
-    Array pPendingRegistersA; // 0x20
-    Array pPendingUnregistersA;  // 0x38
-};
-
-// Destructor: frees the three arrays.
-void BSTEventSource_BGSActorCellEvent::BSTEventSource_BGSActorCellEvent_dtor()
-{
-    pPendingUnregistersA.Destroy();
-    pPendingRegistersA.Destroy();
-    pSinksA.Destroy();
-}
-}   // namespace ns_BSTEventSource_BGSActorCellEvent_dtor
+struct BGSActorCellEvent;
+template BSTEventSource<BGSActorCellEvent>::~BSTEventSource();
 
 // @f4 0x140eda440
-namespace ns_BSTEventSource_BGSActorDeathEvent_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_BGSActorDeathEvent {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_BGSActorDeathEvent_dtor(BSTEventSource_BGSActorDeathEvent* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_BGSActorDeathEvent_dtor
+struct BGSActorDeathEvent;
+template BSTEventSource<BGSActorDeathEvent>::~BSTEventSource();
 
 // @f4 0x140eda4e0
-namespace ns_BSTEventSource_BobbleheadCollected_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_BobbleheadCollected_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_BobbleheadCollected_Event_dtor(BSTEventSource_BobbleheadCollected_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_BobbleheadCollected_Event_dtor
+namespace BobbleheadCollected { struct Event; }
+template BSTEventSource<BobbleheadCollected::Event>::~BSTEventSource();
 
 // @f4 0x140eda580
-namespace ns_BSTEventSource_Bounty_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_Bounty_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_Bounty_Event_dtor(BSTEventSource_Bounty_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_Bounty_Event_dtor
+namespace Bounty { struct Event; }
+template BSTEventSource<Bounty::Event>::~BSTEventSource();
 
 // @f4 0x140eda620
-namespace ns_BSTEventSource_ChestLooted_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_ChestLooted_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_ChestLooted_Event_dtor(BSTEventSource_ChestLooted_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_ChestLooted_Event_dtor
+namespace ChestLooted { struct Event; }
+template BSTEventSource<ChestLooted::Event>::~BSTEventSource();
 
 // @f4 0x140eda6c0
-namespace ns_BSTEventSource_CorpseEaten_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_CorpseEaten_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_CorpseEaten_Event_dtor(BSTEventSource_CorpseEaten_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_CorpseEaten_Event_dtor
+namespace CorpseEaten { struct Event; }
+template BSTEventSource<CorpseEaten::Event>::~BSTEventSource();
 
 // @f4 0x140eda760
-namespace ns_BSTEventSource_CriticalHitEvent_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_CriticalHitEvent_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_CriticalHitEvent_Event_dtor(BSTEventSource_CriticalHitEvent_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_CriticalHitEvent_Event_dtor
+namespace CriticalHitEvent { struct Event; }
+template BSTEventSource<CriticalHitEvent::Event>::~BSTEventSource();
 
 // @f4 0x140eda800
-namespace ns_BSTEventSource_CustomMarkerUpdate_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_CustomMarkerUpdate_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_CustomMarkerUpdate_Event_dtor(BSTEventSource_CustomMarkerUpdate_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_CustomMarkerUpdate_Event_dtor
+namespace CustomMarkerUpdate { struct Event; }
+template BSTEventSource<CustomMarkerUpdate::Event>::~BSTEventSource();
 
 // @f4 0x140eda8a0
-namespace ns_BSTEventSource_DaysJailed_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_DaysJailed_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_DaysJailed_Event_dtor(BSTEventSource_DaysJailed_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_DaysJailed_Event_dtor
+namespace DaysJailed { struct Event; }
+template BSTEventSource<DaysJailed::Event>::~BSTEventSource();
 
 // @f4 0x140eda940
-namespace ns_BSTEventSource_FatmanDeaths_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_FatmanDeaths_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_FatmanDeaths_Event_dtor(BSTEventSource_FatmanDeaths_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_FatmanDeaths_Event_dtor
+namespace FatmanDeaths { struct Event; }
+template BSTEventSource<FatmanDeaths::Event>::~BSTEventSource();
 
 // @f4 0x140eda9e0
-namespace ns_BSTEventSource_FinePaid_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_FinePaid_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_FinePaid_Event_dtor(BSTEventSource_FinePaid_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_FinePaid_Event_dtor
+namespace FinePaid { struct Event; }
+template BSTEventSource<FinePaid::Event>::~BSTEventSource();
 
 // @f4 0x140edaa80
-namespace ns_BSTEventSource_FirstThirdPersonSwitch_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_FirstThirdPersonSwitch_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_FirstThirdPersonSwitch_Event_dtor(BSTEventSource_FirstThirdPersonSwitch_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_FirstThirdPersonSwitch_Event_dtor
+namespace FirstThirdPersonSwitch { struct Event; }
+template BSTEventSource<FirstThirdPersonSwitch::Event>::~BSTEventSource();
 
 // @f4 0x140edab20
-namespace ns_BSTEventSource_FusionCoreConsumed_Event_dtor {
-
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_FusionCoreConsumed_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_FusionCoreConsumed_Event_dtor(BSTEventSource_FusionCoreConsumed_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-
-}   // namespace ns_BSTEventSource_FusionCoreConsumed_Event_dtor
+namespace FusionCoreConsumed { struct Event; }
+template BSTEventSource<FusionCoreConsumed::Event>::~BSTEventSource();
 
 // @f4 0x140edabc0
-namespace ns_BSTEventSource_FusionCoreEjected_Event_dtor {
-
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_FusionCoreEjected_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_FusionCoreEjected_Event_dtor(BSTEventSource_FusionCoreEjected_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-
-}   // namespace ns_BSTEventSource_FusionCoreEjected_Event_dtor
+namespace FusionCoreEjected { struct Event; }
+template BSTEventSource<FusionCoreEjected::Event>::~BSTEventSource();
 
 // @f4 0x140edac60
-namespace ns_BSTEventSource_HolotapeStateChanged_Event_dtor {
-
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_HolotapeStateChanged_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_HolotapeStateChanged_Event_dtor(BSTEventSource_HolotapeStateChanged_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-
-}   // namespace ns_BSTEventSource_HolotapeStateChanged_Event_dtor
+namespace HolotapeStateChanged { struct Event; }
+template BSTEventSource<HolotapeStateChanged::Event>::~BSTEventSource();
 
 // @f4 0x140edad00
-namespace ns_BSTEventSource_InvestmentMade_Event_dtor {
-
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_InvestmentMade_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_InvestmentMade_Event_dtor(BSTEventSource_InvestmentMade_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-
-}   // namespace ns_BSTEventSource_InvestmentMade_Event_dtor
+namespace InvestmentMade { struct Event; }
+template BSTEventSource<InvestmentMade::Event>::~BSTEventSource();
 
 // @f4 0x140edada0
-namespace ns_BSTEventSource_ItemCrafted_Event_dtor {
-
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_ItemCrafted_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_ItemCrafted_Event_dtor(BSTEventSource_ItemCrafted_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-
-}   // namespace ns_BSTEventSource_ItemCrafted_Event_dtor
+namespace ItemCrafted { struct Event; }
+template BSTEventSource<ItemCrafted::Event>::~BSTEventSource();
 
 // @f4 0x140edae40
-namespace ns_BSTEventSource_ItemPickpocketed_Event_dtor {
-
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_ItemPickpocketed_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_ItemPickpocketed_Event_dtor(BSTEventSource_ItemPickpocketed_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-
-}   // namespace ns_BSTEventSource_ItemPickpocketed_Event_dtor
+namespace ItemPickpocketed { struct Event; }
+template BSTEventSource<ItemPickpocketed::Event>::~BSTEventSource();
 
 // @f4 0x140edaee0
-namespace ns_BSTEventSource_ItemSteal_Event_dtor {
-
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_ItemSteal_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_ItemSteal_Event_dtor(BSTEventSource_ItemSteal_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-
-}   // namespace ns_BSTEventSource_ItemSteal_Event_dtor
+namespace ItemSteal { struct Event; }
+template BSTEventSource<ItemSteal::Event>::~BSTEventSource();
 
 // @f4 0x140edaf80
-namespace ns_BSTEventSource_JailEscape_Event_dtor {
-
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_JailEscape_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_JailEscape_Event_dtor(BSTEventSource_JailEscape_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-
-}   // namespace ns_BSTEventSource_JailEscape_Event_dtor
+namespace JailEscape { struct Event; }
+template BSTEventSource<JailEscape::Event>::~BSTEventSource();
 
 // @f4 0x140edb020
-namespace ns_BSTEventSource_Jailing_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_Jailing_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_Jailing_Event_dtor(BSTEventSource_Jailing_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_Jailing_Event_dtor
+namespace Jailing { struct Event; }
+template BSTEventSource<Jailing::Event>::~BSTEventSource();
 
 // @f4 0x140edb0c0
-namespace ns_BSTEventSource_JunkItemFound_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_JunkItemFound_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_JunkItemFound_Event_dtor(BSTEventSource_JunkItemFound_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_JunkItemFound_Event_dtor
+namespace JunkItemFound { struct Event; }
+template BSTEventSource<JunkItemFound::Event>::~BSTEventSource();
 
 // @f4 0x140edb160
-namespace ns_BSTEventSource_LevelIncrease_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_LevelIncrease_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_LevelIncrease_Event_dtor(BSTEventSource_LevelIncrease_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_LevelIncrease_Event_dtor
+namespace LevelIncrease { struct Event; }
+template BSTEventSource<LevelIncrease::Event>::~BSTEventSource();
 
 // @f4 0x140edb200
-namespace ns_BSTEventSource_LocationMarkerArrayUpdate_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_LocationMarkerArrayUpdate_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_LocationMarkerArrayUpdate_Event_dtor(BSTEventSource_LocationMarkerArrayUpdate_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_LocationMarkerArrayUpdate_Event_dtor
+namespace LocationMarkerArrayUpdate { struct Event; }
+template BSTEventSource<LocationMarkerArrayUpdate::Event>::~BSTEventSource();
 
 // @f4 0x140edb2a0
-namespace ns_BSTEventSource_MineDisarmed_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_MineDisarmed_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_MineDisarmed_Event_dtor(BSTEventSource_MineDisarmed_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_MineDisarmed_Event_dtor
+namespace MineDisarmed { struct Event; }
+template BSTEventSource<MineDisarmed::Event>::~BSTEventSource();
 
 // @f4 0x140edb340
-namespace ns_BSTEventSource_MysteriousStrangerVisits_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_MysteriousStrangerVisits_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_MysteriousStrangerVisits_Event_dtor(BSTEventSource_MysteriousStrangerVisits_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_MysteriousStrangerVisits_Event_dtor
+namespace MysteriousStrangerVisits { struct Event; }
+template BSTEventSource<MysteriousStrangerVisits::Event>::~BSTEventSource();
 
 // @f4 0x140edb3e0
-namespace ns_BSTEventSource_PlayerActiveEffectChanged_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_PlayerActiveEffectChanged_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_PlayerActiveEffectChanged_Event_dtor(BSTEventSource_PlayerActiveEffectChanged_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_PlayerActiveEffectChanged_Event_dtor
+namespace PlayerActiveEffectChanged { struct Event; }
+template BSTEventSource<PlayerActiveEffectChanged::Event>::~BSTEventSource();
 
 // @f4 0x140edb480
-namespace ns_BSTEventSource_PlayerAddicted_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_PlayerAddicted_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_PlayerAddicted_Event_dtor(BSTEventSource_PlayerAddicted_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_PlayerAddicted_Event_dtor
+namespace PlayerAddicted { struct Event; }
+template BSTEventSource<PlayerAddicted::Event>::~BSTEventSource();
 
 // @f4 0x140edb520
-namespace ns_BSTEventSource_PlayerCharacterQuestEvent_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_PlayerCharacterQuestEvent_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_PlayerCharacterQuestEvent_Event_dtor(BSTEventSource_PlayerCharacterQuestEvent_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_PlayerCharacterQuestEvent_Event_dtor
+namespace PlayerCharacterQuestEvent { struct Event; }
+template BSTEventSource<PlayerCharacterQuestEvent::Event>::~BSTEventSource();
 
 // @f4 0x140edb5c0
-namespace ns_BSTEventSource_PlayerDifficultySettingChanged_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_PlayerDifficultySettingChanged_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_PlayerDifficultySettingChanged_Event_dtor(BSTEventSource_PlayerDifficultySettingChanged_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_PlayerDifficultySettingChanged_Event_dtor
+namespace PlayerDifficultySettingChanged { struct Event; }
+template BSTEventSource<PlayerDifficultySettingChanged::Event>::~BSTEventSource();
 
 // @f4 0x140edb660
-namespace ns_BSTEventSource_PlayerInDialogueChanged_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_PlayerInDialogueChanged_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_PlayerInDialogueChanged_Event_dtor(BSTEventSource_PlayerInDialogueChanged_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_PlayerInDialogueChanged_Event_dtor
+namespace PlayerInDialogueChanged { struct Event; }
+template BSTEventSource<PlayerInDialogueChanged::Event>::~BSTEventSource();
 
 // @f4 0x140edb700
-namespace ns_BSTEventSource_PlayerLifeStateChanged_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_PlayerLifeStateChanged_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_PlayerLifeStateChanged_Event_dtor(BSTEventSource_PlayerLifeStateChanged_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_PlayerLifeStateChanged_Event_dtor
+namespace PlayerLifeStateChanged { struct Event; }
+template BSTEventSource<PlayerLifeStateChanged::Event>::~BSTEventSource();
 
 // @f4 0x140edb7a0
-namespace ns_BSTEventSource_PoisonedWeapon_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_PoisonedWeapon_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_PoisonedWeapon_Event_dtor(BSTEventSource_PoisonedWeapon_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_PoisonedWeapon_Event_dtor
+namespace PoisonedWeapon { struct Event; }
+template BSTEventSource<PoisonedWeapon::Event>::~BSTEventSource();
 
 // @f4 0x140edb840
-namespace ns_BSTEventSource_RelationshipChange_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_RelationshipChange_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_RelationshipChange_Event_dtor(BSTEventSource_RelationshipChange_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_RelationshipChange_Event_dtor
+namespace RelationshipChange { struct Event; }
+template BSTEventSource<RelationshipChange::Event>::~BSTEventSource();
 
 // @f4 0x140edb8e0
-namespace ns_BSTEventSource_RicochetHit_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_RicochetHit_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_RicochetHit_Event_dtor(BSTEventSource_RicochetHit_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_RicochetHit_Event_dtor
+namespace RicochetHit { struct Event; }
+template BSTEventSource<RicochetHit::Event>::~BSTEventSource();
 
 // @f4 0x140edb980
-namespace ns_BSTEventSource_SandmanKill_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_SandmanKill_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_SandmanKill_Event_dtor(BSTEventSource_SandmanKill_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_SandmanKill_Event_dtor
+namespace SandmanKill { struct Event; }
+template BSTEventSource<SandmanKill::Event>::~BSTEventSource();
 
 // @f4 0x140edba20
-namespace ns_BSTEventSource_SpeechChallengeSucceeded_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_SpeechChallengeSucceeded_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_SpeechChallengeSucceeded_Event_dtor(BSTEventSource_SpeechChallengeSucceeded_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_SpeechChallengeSucceeded_Event_dtor
+namespace SpeechChallengeSucceeded { struct Event; }
+template BSTEventSource<SpeechChallengeSucceeded::Event>::~BSTEventSource();
 
 // @f4 0x140edbac0
-namespace ns_BSTEventSource_TerminalHacked_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_TerminalHacked_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_TerminalHacked_Event_dtor(BSTEventSource_TerminalHacked_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_TerminalHacked_Event_dtor
+namespace TerminalHacked { struct Event; }
+template BSTEventSource<TerminalHacked::Event>::~BSTEventSource();
 
 // @f4 0x140edbb60
-namespace ns_BSTEventSource_TravelMarkerStateChange_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_TravelMarkerStateChange_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_TravelMarkerStateChange_Event_dtor(BSTEventSource_TravelMarkerStateChange_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_TravelMarkerStateChange_Event_dtor
+namespace TravelMarkerStateChange { struct Event; }
+template BSTEventSource<TravelMarkerStateChange::Event>::~BSTEventSource();
 
 // @f4 0x140edbc00
-namespace ns_BSTEventSource_WeaponAttack_Event_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_WeaponAttack_Event {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_WeaponAttack_Event_dtor(BSTEventSource_WeaponAttack_Event* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_WeaponAttack_Event_dtor
+namespace WeaponAttack { struct Event; }
+template BSTEventSource<WeaponAttack::Event>::~BSTEventSource();
 
 // @f4 0x140edbca0
-namespace ns_BSTEventSource_PositionPlayerEvent_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_PositionPlayerEvent {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_PositionPlayerEvent_dtor(BSTEventSource_PositionPlayerEvent* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_PositionPlayerEvent_dtor
+struct PositionPlayerEvent;
+template BSTEventSource<PositionPlayerEvent>::~BSTEventSource();
 
 // @f4 0x140edbea0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_SayOnceTimeStampStruct {
@@ -10009,6 +4603,9 @@ void BGSFormStreamer::BSStreamer_BGSFormStreamer_dtor()
 
 // @f4 0x140edc770
 namespace ns_BSBezierCurve_dtor {
+// plain data here: this function runs the constructors or destructors itself
+struct BSTArrayBase { uint32_t size; };
+class BSTArrayHeapAllocator { public: void* data; uint32_t capacity; void Deallocate(); };
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -10111,7 +4708,7 @@ void PlayerCharacter_operator_delete(void* ptr)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -10132,7 +4729,7 @@ RefCell42a* NiPointer_ShaderReferenceEffect_operator_assign(RefCell42a* self, Re
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -11793,808 +6390,156 @@ void* ViewCaster_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 
 // @f4 0x140edf130  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BobbleheadCollected {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BobbleheadCollected(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BobbleheadCollected
+namespace BobbleheadCollected { struct Event; }
+template unsigned int BSTArray<BSTEventSink<BobbleheadCollected::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BobbleheadCollected::Event>* const&);
 
 // @f4 0x140edf190  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_Add
+namespace Bounty { struct Event; }
+template unsigned int BSTArray<BSTEventSink<Bounty::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<Bounty::Event>* const&);
 
 // @f4 0x140edf1f0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_Add
+namespace ChestLooted { struct Event; }
+template unsigned int BSTArray<BSTEventSink<ChestLooted::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ChestLooted::Event>* const&);
 
 // @f4 0x140edf250  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkCorpseEaten_Event;  // BSTEventSink<CorpseEaten::Event>
-
-// BSTArray<BSTEventSink<CorpseEaten::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkCorpseEaten_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkCorpseEaten_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkCorpseEaten_EventPtrArray::Add(BSTEventSinkCorpseEaten_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkCorpseEaten_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkCorpseEaten_Event**>(data)[iindex]) BSTEventSinkCorpseEaten_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_Add
+namespace CorpseEaten { struct Event; }
+template unsigned int BSTArray<BSTEventSink<CorpseEaten::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<CorpseEaten::Event>* const&);
 
 // @f4 0x140edf2b0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_CriticalHitEvent_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkCriticalHitEvent_Event;  // BSTEventSink<CriticalHitEvent::Event>
-
-// BSTArray<BSTEventSink<CriticalHitEvent::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkCriticalHitEvent_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkCriticalHitEvent_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkCriticalHitEvent_EventPtrArray::Add(BSTEventSinkCriticalHitEvent_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkCriticalHitEvent_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkCriticalHitEvent_Event**>(data)[iindex]) BSTEventSinkCriticalHitEvent_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_CriticalHitEvent_Event_BSTArrayHeapAllocator_Add
+namespace CriticalHitEvent { struct Event; }
+template unsigned int BSTArray<BSTEventSink<CriticalHitEvent::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<CriticalHitEvent::Event>* const&);
 
 // @f4 0x140edf310  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_CustomMarkerUpdate_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkCustomMarkerUpdate_Event;  // BSTEventSink<CustomMarkerUpdate::Event>
-
-// BSTArray<BSTEventSink<CustomMarkerUpdate::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkCustomMarkerUpdate_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkCustomMarkerUpdate_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkCustomMarkerUpdate_EventPtrArray::Add(BSTEventSinkCustomMarkerUpdate_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkCustomMarkerUpdate_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkCustomMarkerUpdate_Event**>(data)[iindex]) BSTEventSinkCustomMarkerUpdate_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_CustomMarkerUpdate_Event_BSTArrayHeapAllocator_Add
+namespace CustomMarkerUpdate { struct Event; }
+template unsigned int BSTArray<BSTEventSink<CustomMarkerUpdate::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<CustomMarkerUpdate::Event>* const&);
 
 // @f4 0x140edf370  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkDaysJailed_Event;  // BSTEventSink<DaysJailed::Event>
-
-// BSTArray<BSTEventSink<DaysJailed::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDaysJailed_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkDaysJailed_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkDaysJailed_EventPtrArray::Add(BSTEventSinkDaysJailed_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkDaysJailed_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkDaysJailed_Event**>(data)[iindex]) BSTEventSinkDaysJailed_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_Add
+namespace DaysJailed { struct Event; }
+template unsigned int BSTArray<BSTEventSink<DaysJailed::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<DaysJailed::Event>* const&);
 
 // @f4 0x140edf3d0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_FatmanDeaths_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkFatmanDeaths_Event;  // BSTEventSink<FatmanDeaths::Event>
-
-// BSTArray<BSTEventSink<FatmanDeaths::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkFatmanDeaths_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkFatmanDeaths_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkFatmanDeaths_EventPtrArray::Add(BSTEventSinkFatmanDeaths_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkFatmanDeaths_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkFatmanDeaths_Event**>(data)[iindex]) BSTEventSinkFatmanDeaths_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_FatmanDeaths_Event_BSTArrayHeapAllocator_Add
+namespace FatmanDeaths { struct Event; }
+template unsigned int BSTArray<BSTEventSink<FatmanDeaths::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<FatmanDeaths::Event>* const&);
 
 // @f4 0x140edf430  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkFinePaid_Event;  // BSTEventSink<FinePaid::Event>
-
-// BSTArray<BSTEventSink<FinePaid::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkFinePaid_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkFinePaid_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkFinePaid_EventPtrArray::Add(BSTEventSinkFinePaid_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkFinePaid_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkFinePaid_Event**>(data)[iindex]) BSTEventSinkFinePaid_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_Add
+namespace FinePaid { struct Event; }
+template unsigned int BSTArray<BSTEventSink<FinePaid::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<FinePaid::Event>* const&);
 
 // @f4 0x140edf490  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_FirstThirdPersonSwitch {
-struct BSTEventSinkFirstThirdPersonSwitch_Event;  // BSTEventSink<FirstThirdPersonSwitch::Event>
-
-// BSTArray<BSTEventSink<FirstThirdPersonSwitch::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkFirstThirdPersonSwitch_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkFirstThirdPersonSwitch_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkFirstThirdPersonSwitch_EventPtrArray::Add(BSTEventSinkFirstThirdPersonSwitch_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkFirstThirdPersonSwitch_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkFirstThirdPersonSwitch_Event**>(data)[iindex]) BSTEventSinkFirstThirdPersonSwitch_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_FirstThirdPersonSwitch
+namespace FirstThirdPersonSwitch { struct Event; }
+template unsigned int BSTArray<BSTEventSink<FirstThirdPersonSwitch::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<FirstThirdPersonSwitch::Event>* const&);
 
 // @f4 0x140edf4f0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_FusionCoreConsumed_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkFusionCoreConsumed_Event;  // BSTEventSink<FusionCoreConsumed::Event>
-
-// BSTArray<BSTEventSink<FusionCoreConsumed::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkFusionCoreConsumed_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkFusionCoreConsumed_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkFusionCoreConsumed_EventPtrArray::Add(BSTEventSinkFusionCoreConsumed_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkFusionCoreConsumed_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkFusionCoreConsumed_Event**>(data)[iindex]) BSTEventSinkFusionCoreConsumed_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_FusionCoreConsumed_Event_BSTArrayHeapAllocator_Add
+namespace FusionCoreConsumed { struct Event; }
+template unsigned int BSTArray<BSTEventSink<FusionCoreConsumed::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<FusionCoreConsumed::Event>* const&);
 
 // @f4 0x140edf550  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_FusionCoreEjected_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkFusionCoreEjected_Event;  // BSTEventSink<FusionCoreEjected::Event>
-
-// BSTArray<BSTEventSink<FusionCoreEjected::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkFusionCoreEjected_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkFusionCoreEjected_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkFusionCoreEjected_EventPtrArray::Add(BSTEventSinkFusionCoreEjected_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkFusionCoreEjected_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkFusionCoreEjected_Event**>(data)[iindex]) BSTEventSinkFusionCoreEjected_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_FusionCoreEjected_Event_BSTArrayHeapAllocator_Add
+namespace FusionCoreEjected { struct Event; }
+template unsigned int BSTArray<BSTEventSink<FusionCoreEjected::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<FusionCoreEjected::Event>* const&);
 
 // @f4 0x140edf5b0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_HolotapeStateChanged {
-struct BSTEventSinkHolotapeStateChanged_Event;  // BSTEventSink<HolotapeStateChanged::Event>
-
-// BSTArray<BSTEventSink<HolotapeStateChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkHolotapeStateChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkHolotapeStateChanged_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkHolotapeStateChanged_EventPtrArray::Add(BSTEventSinkHolotapeStateChanged_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkHolotapeStateChanged_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkHolotapeStateChanged_Event**>(data)[iindex]) BSTEventSinkHolotapeStateChanged_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_HolotapeStateChanged
+namespace HolotapeStateChanged { struct Event; }
+template unsigned int BSTArray<BSTEventSink<HolotapeStateChanged::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<HolotapeStateChanged::Event>* const&);
 
 // @f4 0x140edf610  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_InvestmentMade_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkInvestmentMade_Event;  // BSTEventSink<InvestmentMade::Event>
-
-// BSTArray<BSTEventSink<InvestmentMade::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkInvestmentMade_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkInvestmentMade_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkInvestmentMade_EventPtrArray::Add(BSTEventSinkInvestmentMade_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkInvestmentMade_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkInvestmentMade_Event**>(data)[iindex]) BSTEventSinkInvestmentMade_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_InvestmentMade_Event_BSTArrayHeapAllocator_Add
+namespace InvestmentMade { struct Event; }
+template unsigned int BSTArray<BSTEventSink<InvestmentMade::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<InvestmentMade::Event>* const&);
 
 // @f4 0x140edf670  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkItemCrafted_Event;  // BSTEventSink<ItemCrafted::Event>
-
-// BSTArray<BSTEventSink<ItemCrafted::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkItemCrafted_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkItemCrafted_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkItemCrafted_EventPtrArray::Add(BSTEventSinkItemCrafted_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkItemCrafted_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkItemCrafted_Event**>(data)[iindex]) BSTEventSinkItemCrafted_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocator_Add
+namespace ItemCrafted { struct Event; }
+template unsigned int BSTArray<BSTEventSink<ItemCrafted::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ItemCrafted::Event>* const&);
 
 // @f4 0x140edf6d0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_ItemPickpocketed_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkItemPickpocketed_Event;  // BSTEventSink<ItemPickpocketed::Event>
-
-// BSTArray<BSTEventSink<ItemPickpocketed::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkItemPickpocketed_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkItemPickpocketed_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkItemPickpocketed_EventPtrArray::Add(BSTEventSinkItemPickpocketed_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkItemPickpocketed_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkItemPickpocketed_Event**>(data)[iindex]) BSTEventSinkItemPickpocketed_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ItemPickpocketed_Event_BSTArrayHeapAllocator_Add
+namespace ItemPickpocketed { struct Event; }
+template unsigned int BSTArray<BSTEventSink<ItemPickpocketed::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ItemPickpocketed::Event>* const&);
 
 // @f4 0x140edf730  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkItemSteal_Event;  // BSTEventSink<ItemSteal::Event>
-
-// BSTArray<BSTEventSink<ItemSteal::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkItemSteal_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkItemSteal_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkItemSteal_EventPtrArray::Add(BSTEventSinkItemSteal_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkItemSteal_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkItemSteal_Event**>(data)[iindex]) BSTEventSinkItemSteal_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_Add
+namespace ItemSteal { struct Event; }
+template unsigned int BSTArray<BSTEventSink<ItemSteal::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ItemSteal::Event>* const&);
 
 // @f4 0x140edf790  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkJailEscape_Event;  // BSTEventSink<JailEscape::Event>
-
-// BSTArray<BSTEventSink<JailEscape::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkJailEscape_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkJailEscape_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkJailEscape_EventPtrArray::Add(BSTEventSinkJailEscape_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkJailEscape_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkJailEscape_Event**>(data)[iindex]) BSTEventSinkJailEscape_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_Add
+namespace JailEscape { struct Event; }
+template unsigned int BSTArray<BSTEventSink<JailEscape::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<JailEscape::Event>* const&);
 
 // @f4 0x140edf7f0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkJailing_Event;  // BSTEventSink<Jailing::Event>
-
-// BSTArray<BSTEventSink<Jailing::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkJailing_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkJailing_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkJailing_EventPtrArray::Add(BSTEventSinkJailing_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkJailing_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkJailing_Event**>(data)[iindex]) BSTEventSinkJailing_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_Add
+namespace Jailing { struct Event; }
+template unsigned int BSTArray<BSTEventSink<Jailing::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<Jailing::Event>* const&);
 
 // @f4 0x140edf850  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_JunkItemFound_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkJunkItemFound_Event;  // BSTEventSink<JunkItemFound::Event>
-
-// BSTArray<BSTEventSink<JunkItemFound::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkJunkItemFound_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkJunkItemFound_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkJunkItemFound_EventPtrArray::Add(BSTEventSinkJunkItemFound_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkJunkItemFound_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkJunkItemFound_Event**>(data)[iindex]) BSTEventSinkJunkItemFound_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_JunkItemFound_Event_BSTArrayHeapAllocator_Add
+namespace JunkItemFound { struct Event; }
+template unsigned int BSTArray<BSTEventSink<JunkItemFound::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<JunkItemFound::Event>* const&);
 
 // @f4 0x140edf8b0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_LevelIncrease_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkLevelIncrease_Event;  // BSTEventSink<LevelIncrease::Event>
-
-// BSTArray<BSTEventSink<LevelIncrease::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLevelIncrease_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkLevelIncrease_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkLevelIncrease_EventPtrArray::Add(BSTEventSinkLevelIncrease_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkLevelIncrease_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkLevelIncrease_Event**>(data)[iindex]) BSTEventSinkLevelIncrease_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_LevelIncrease_Event_BSTArrayHeapAllocator_Add
+namespace LevelIncrease { struct Event; }
+template unsigned int BSTArray<BSTEventSink<LevelIncrease::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<LevelIncrease::Event>* const&);
 
 // @f4 0x140edf910  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_LocationMarkerArrayUpdate {
-struct BSTEventSinkLocationMarkerArrayUpdate_Event;  // BSTEventSink<LocationMarkerArrayUpdate::Event>
-
-// BSTArray<BSTEventSink<LocationMarkerArrayUpdate::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLocationMarkerArrayUpdate_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkLocationMarkerArrayUpdate_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkLocationMarkerArrayUpdate_EventPtrArray::Add(BSTEventSinkLocationMarkerArrayUpdate_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkLocationMarkerArrayUpdate_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkLocationMarkerArrayUpdate_Event**>(data)[iindex]) BSTEventSinkLocationMarkerArrayUpdate_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_LocationMarkerArrayUpdate
+namespace LocationMarkerArrayUpdate { struct Event; }
+template unsigned int BSTArray<BSTEventSink<LocationMarkerArrayUpdate::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<LocationMarkerArrayUpdate::Event>* const&);
 
 // @f4 0x140edf970  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_MineDisarmed_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkMineDisarmed_Event;  // BSTEventSink<MineDisarmed::Event>
-
-// BSTArray<BSTEventSink<MineDisarmed::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMineDisarmed_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkMineDisarmed_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkMineDisarmed_EventPtrArray::Add(BSTEventSinkMineDisarmed_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkMineDisarmed_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkMineDisarmed_Event**>(data)[iindex]) BSTEventSinkMineDisarmed_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_MineDisarmed_Event_BSTArrayHeapAllocator_Add
+namespace MineDisarmed { struct Event; }
+template unsigned int BSTArray<BSTEventSink<MineDisarmed::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<MineDisarmed::Event>* const&);
 
 // @f4 0x140edf9d0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_MysteriousStrangerVisits {
-struct BSTEventSinkMysteriousStrangerVisits_Event;  // BSTEventSink<MysteriousStrangerVisits::Event>
-
-// BSTArray<BSTEventSink<MysteriousStrangerVisits::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMysteriousStrangerVisits_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkMysteriousStrangerVisits_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkMysteriousStrangerVisits_EventPtrArray::Add(BSTEventSinkMysteriousStrangerVisits_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkMysteriousStrangerVisits_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkMysteriousStrangerVisits_Event**>(data)[iindex]) BSTEventSinkMysteriousStrangerVisits_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_MysteriousStrangerVisits
+namespace MysteriousStrangerVisits { struct Event; }
+template unsigned int BSTArray<BSTEventSink<MysteriousStrangerVisits::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<MysteriousStrangerVisits::Event>* const&);
 
 // @f4 0x140edfa30  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_PlayerActiveEffectChanged {
-struct BSTEventSinkPlayerActiveEffectChanged_Event;  // BSTEventSink<PlayerActiveEffectChanged::Event>
-
-// BSTArray<BSTEventSink<PlayerActiveEffectChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerActiveEffectChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkPlayerActiveEffectChanged_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkPlayerActiveEffectChanged_EventPtrArray::Add(BSTEventSinkPlayerActiveEffectChanged_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkPlayerActiveEffectChanged_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkPlayerActiveEffectChanged_Event**>(data)[iindex]) BSTEventSinkPlayerActiveEffectChanged_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_PlayerActiveEffectChanged
+namespace PlayerActiveEffectChanged { struct Event; }
+template unsigned int BSTArray<BSTEventSink<PlayerActiveEffectChanged::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PlayerActiveEffectChanged::Event>* const&);
 
 // @f4 0x140edfa90  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_PlayerAddicted_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkPlayerAddicted_Event;  // BSTEventSink<PlayerAddicted::Event>
-
-// BSTArray<BSTEventSink<PlayerAddicted::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerAddicted_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkPlayerAddicted_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkPlayerAddicted_EventPtrArray::Add(BSTEventSinkPlayerAddicted_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkPlayerAddicted_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkPlayerAddicted_Event**>(data)[iindex]) BSTEventSinkPlayerAddicted_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_PlayerAddicted_Event_BSTArrayHeapAllocator_Add
+namespace PlayerAddicted { struct Event; }
+template unsigned int BSTArray<BSTEventSink<PlayerAddicted::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PlayerAddicted::Event>* const&);
 
 // @f4 0x140edfaf0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_PlayerCharacterQuestEvent {
-struct BSTEventSinkPlayerCharacterQuestEvent_Event;  // BSTEventSink<PlayerCharacterQuestEvent::Event>
-
-// BSTArray<BSTEventSink<PlayerCharacterQuestEvent::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerCharacterQuestEvent_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkPlayerCharacterQuestEvent_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkPlayerCharacterQuestEvent_EventPtrArray::Add(BSTEventSinkPlayerCharacterQuestEvent_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkPlayerCharacterQuestEvent_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkPlayerCharacterQuestEvent_Event**>(data)[iindex]) BSTEventSinkPlayerCharacterQuestEvent_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_PlayerCharacterQuestEvent
+namespace PlayerCharacterQuestEvent { struct Event; }
+template unsigned int BSTArray<BSTEventSink<PlayerCharacterQuestEvent::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PlayerCharacterQuestEvent::Event>* const&);
 
 // @f4 0x140edfb50  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_PlayerDifficultySettingChanged {
-struct BSTEventSinkPlayerDifficultySettingChanged_Event;  // BSTEventSink<PlayerDifficultySettingChanged::Event>
-
-// BSTArray<BSTEventSink<PlayerDifficultySettingChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerDifficultySettingChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkPlayerDifficultySettingChanged_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkPlayerDifficultySettingChanged_EventPtrArray::Add(BSTEventSinkPlayerDifficultySettingChanged_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkPlayerDifficultySettingChanged_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkPlayerDifficultySettingChanged_Event**>(data)[iindex]) BSTEventSinkPlayerDifficultySettingChanged_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_PlayerDifficultySettingChanged
+namespace PlayerDifficultySettingChanged { struct Event; }
+template unsigned int BSTArray<BSTEventSink<PlayerDifficultySettingChanged::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PlayerDifficultySettingChanged::Event>* const&);
 
 // @f4 0x140edfbb0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_PlayerInDialogueChanged {
-struct BSTEventSinkPlayerInDialogueChanged_Event;  // BSTEventSink<PlayerInDialogueChanged::Event>
-
-// BSTArray<BSTEventSink<PlayerInDialogueChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerInDialogueChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkPlayerInDialogueChanged_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkPlayerInDialogueChanged_EventPtrArray::Add(BSTEventSinkPlayerInDialogueChanged_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkPlayerInDialogueChanged_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkPlayerInDialogueChanged_Event**>(data)[iindex]) BSTEventSinkPlayerInDialogueChanged_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_PlayerInDialogueChanged
+namespace PlayerInDialogueChanged { struct Event; }
+template unsigned int BSTArray<BSTEventSink<PlayerInDialogueChanged::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PlayerInDialogueChanged::Event>* const&);
 
 // @f4 0x140edfc10  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_PlayerLifeStateChanged {
-struct BSTEventSinkPlayerLifeStateChanged_Event;  // BSTEventSink<PlayerLifeStateChanged::Event>
-
-// BSTArray<BSTEventSink<PlayerLifeStateChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerLifeStateChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkPlayerLifeStateChanged_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkPlayerLifeStateChanged_EventPtrArray::Add(BSTEventSinkPlayerLifeStateChanged_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkPlayerLifeStateChanged_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkPlayerLifeStateChanged_Event**>(data)[iindex]) BSTEventSinkPlayerLifeStateChanged_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_PlayerLifeStateChanged
+namespace PlayerLifeStateChanged { struct Event; }
+template unsigned int BSTArray<BSTEventSink<PlayerLifeStateChanged::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PlayerLifeStateChanged::Event>* const&);
 
 // @f4 0x140edfc70  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_PoisonedWeapon_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkPoisonedWeapon_Event;  // BSTEventSink<PoisonedWeapon::Event>
-
-// BSTArray<BSTEventSink<PoisonedWeapon::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPoisonedWeapon_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkPoisonedWeapon_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkPoisonedWeapon_EventPtrArray::Add(BSTEventSinkPoisonedWeapon_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkPoisonedWeapon_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkPoisonedWeapon_Event**>(data)[iindex]) BSTEventSinkPoisonedWeapon_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_PoisonedWeapon_Event_BSTArrayHeapAllocator_Add
+namespace PoisonedWeapon { struct Event; }
+template unsigned int BSTArray<BSTEventSink<PoisonedWeapon::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PoisonedWeapon::Event>* const&);
 
 // @f4 0x140edfcd0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_RelationshipChange_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkRelationshipChange_Event;  // BSTEventSink<RelationshipChange::Event>
-
-// BSTArray<BSTEventSink<RelationshipChange::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkRelationshipChange_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkRelationshipChange_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkRelationshipChange_EventPtrArray::Add(BSTEventSinkRelationshipChange_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkRelationshipChange_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkRelationshipChange_Event**>(data)[iindex]) BSTEventSinkRelationshipChange_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_RelationshipChange_Event_BSTArrayHeapAllocator_Add
+namespace RelationshipChange { struct Event; }
+template unsigned int BSTArray<BSTEventSink<RelationshipChange::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<RelationshipChange::Event>* const&);
 
 // @f4 0x140edfd30  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkRicochetHit_Event;  // BSTEventSink<RicochetHit::Event>
-
-// BSTArray<BSTEventSink<RicochetHit::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkRicochetHit_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkRicochetHit_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkRicochetHit_EventPtrArray::Add(BSTEventSinkRicochetHit_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkRicochetHit_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkRicochetHit_Event**>(data)[iindex]) BSTEventSinkRicochetHit_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_Add
+namespace RicochetHit { struct Event; }
+template unsigned int BSTArray<BSTEventSink<RicochetHit::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<RicochetHit::Event>* const&);
 
 // @f4 0x140edfd90  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkSandmanKill_Event;  // BSTEventSink<SandmanKill::Event>
-
-// BSTArray<BSTEventSink<SandmanKill::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkSandmanKill_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkSandmanKill_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkSandmanKill_EventPtrArray::Add(BSTEventSinkSandmanKill_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkSandmanKill_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkSandmanKill_Event**>(data)[iindex]) BSTEventSinkSandmanKill_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_Add
+namespace SandmanKill { struct Event; }
+template unsigned int BSTArray<BSTEventSink<SandmanKill::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<SandmanKill::Event>* const&);
 
 // @f4 0x140edfdf0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_SpeechChallengeSucceeded {
-struct BSTEventSinkSpeechChallengeSucceeded_Event;  // BSTEventSink<SpeechChallengeSucceeded::Event>
-
-// BSTArray<BSTEventSink<SpeechChallengeSucceeded::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkSpeechChallengeSucceeded_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkSpeechChallengeSucceeded_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkSpeechChallengeSucceeded_EventPtrArray::Add(BSTEventSinkSpeechChallengeSucceeded_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkSpeechChallengeSucceeded_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkSpeechChallengeSucceeded_Event**>(data)[iindex]) BSTEventSinkSpeechChallengeSucceeded_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_SpeechChallengeSucceeded
+namespace SpeechChallengeSucceeded { struct Event; }
+template unsigned int BSTArray<BSTEventSink<SpeechChallengeSucceeded::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<SpeechChallengeSucceeded::Event>* const&);
 
 // @f4 0x140edfe50  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_TerminalHacked_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkTerminalHacked_Event;  // BSTEventSink<TerminalHacked::Event>
-
-// BSTArray<BSTEventSink<TerminalHacked::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkTerminalHacked_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkTerminalHacked_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTerminalHacked_EventPtrArray::Add(BSTEventSinkTerminalHacked_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTerminalHacked_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTerminalHacked_Event**>(data)[iindex]) BSTEventSinkTerminalHacked_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_TerminalHacked_Event_BSTArrayHeapAllocator_Add
+namespace TerminalHacked { struct Event; }
+template unsigned int BSTArray<BSTEventSink<TerminalHacked::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<TerminalHacked::Event>* const&);
 
 // @f4 0x140edfeb0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_TravelMarkerStateChange {
-struct BSTEventSinkTravelMarkerStateChange_Event;  // BSTEventSink<TravelMarkerStateChange::Event>
-
-// BSTArray<BSTEventSink<TravelMarkerStateChange::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkTravelMarkerStateChange_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkTravelMarkerStateChange_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTravelMarkerStateChange_EventPtrArray::Add(BSTEventSinkTravelMarkerStateChange_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTravelMarkerStateChange_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTravelMarkerStateChange_Event**>(data)[iindex]) BSTEventSinkTravelMarkerStateChange_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_TravelMarkerStateChange
+namespace TravelMarkerStateChange { struct Event; }
+template unsigned int BSTArray<BSTEventSink<TravelMarkerStateChange::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<TravelMarkerStateChange::Event>* const&);
 
 // @f4 0x140edff10  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_WeaponAttack_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkWeaponAttack_Event;  // BSTEventSink<WeaponAttack::Event>
-
-// BSTArray<BSTEventSink<WeaponAttack::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkWeaponAttack_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkWeaponAttack_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkWeaponAttack_EventPtrArray::Add(BSTEventSinkWeaponAttack_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWeaponAttack_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkWeaponAttack_Event**>(data)[iindex]) BSTEventSinkWeaponAttack_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_WeaponAttack_Event_BSTArrayHeapAllocator_Add
+namespace WeaponAttack { struct Event; }
+template unsigned int BSTArray<BSTEventSink<WeaponAttack::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<WeaponAttack::Event>* const&);
 
 // @f4 0x140edff70  bscore/BSTArray.inl:584
 namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_Add {
@@ -12639,34 +6584,7 @@ uint32_t BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_Add(SmallPointerArray*
 }   // namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_Add
 
 // @f4 0x140edfff0  bscore/BSTArray.inl:602
-namespace ns_BSTArray_BSTTuple_int_int_BSTArrayHeapAllocator_Add {
-// BSTTuple<int,int>
-struct BSTTupleIntInt {
-    BSTTupleIntInt(const BSTTupleIntInt& other)
-    {
-        value0 = other.value0;
-        value1 = other.value1;
-    }
-
-    uint32_t value0;
-    uint32_t value1;
-};
-
-// BSTArray<BSTTuple<int,int>, BSTArrayHeapAllocator>
-struct BSTTupleIntIntArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTTupleIntInt&& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t BSTTupleIntIntArray::Add(BSTTupleIntInt&& amValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleIntInt));
-    new (&static_cast<BSTTupleIntInt*>(data)[iindex]) BSTTupleIntInt(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTTuple_int_int_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTTuple<int,int>, BSTArrayHeapAllocator>::Add(BSTTuple<int,int>&&);
 
 // @f4 0x140ee0050  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Add {
@@ -12726,151 +6644,32 @@ unsigned int BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Add(
 }   // namespace ns_BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Add
 
 // @f4 0x140ee00d0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BSPointerHandle_Projectile {
-struct UInt32Array
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t PushBack(const uint32_t& item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(uint32_t));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<uint32_t*>(allocator.data)[index]) uint32_t(item);
-		return index;
-	}
-};
-
-// Appends one value to the array, growing it through the heap allocator when needed; returns the new index.
-uint32_t BSTArray_Add_BSPointerHandle_Projectile(UInt32Array* array, const layout::BSPointerHandle_Projectile* aValue)
-{
-	return array->PushBack(aValue->iBits);
-}
-}   // namespace ns_BSTArray_Add_BSPointerHandle_Projectile
+template unsigned int BSTArray<BSPointerHandle<Projectile,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::Add(const BSPointerHandle<Projectile,BSUntypedPointerHandle<21,5>>&);
 
 // @f4 0x140ee0130  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BobbleheadCollected {
-struct BSTEventSinkBobbleheadCollected_Event;  // BSTEventSink<BobbleheadCollected::Event>
-
-// BSTArray<BSTEventSink<BobbleheadCollected::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBobbleheadCollected_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBobbleheadCollected_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBobbleheadCollected_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BobbleheadCollected
+namespace BobbleheadCollected { struct Event; }
+template unsigned int BSTArray<BSTEventSink<BobbleheadCollected::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140ee0170  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_Bounty {
-struct BSTEventSinkBounty_Event;  // BSTEventSink<Bounty::Event>
-
-// BSTArray<BSTEventSink<Bounty::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBounty_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBounty_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBounty_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_Bounty
+namespace Bounty { struct Event; }
+template unsigned int BSTArray<BSTEventSink<Bounty::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140ee01b0  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
-struct ArrayEntry;
-
-// A BSTArray of element pointers: the heap block followed by the element count.
-struct ArrayEntryPtrArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_ChestLooted(ArrayEntryPtrArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(ArrayEntry*));
-}
+namespace ChestLooted { struct Event; }
+template unsigned int BSTArray<BSTEventSink<ChestLooted::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140ee01f0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_CorpseEaten {
-struct BSTEventSinkCorpseEaten_Event;  // BSTEventSink<CorpseEaten::Event>
-
-// BSTArray<BSTEventSink<CorpseEaten::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkCorpseEaten_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkCorpseEaten_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkCorpseEaten_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_CorpseEaten
+namespace CorpseEaten { struct Event; }
+template unsigned int BSTArray<BSTEventSink<CorpseEaten::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140ee0230  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_CriticalHitEvent {
-struct BSTEventSinkCriticalHitEvent_Event;  // BSTEventSink<CriticalHitEvent::Event>
-
-// BSTArray<BSTEventSink<CriticalHitEvent::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkCriticalHitEvent_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkCriticalHitEvent_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkCriticalHitEvent_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_CriticalHitEvent
+namespace CriticalHitEvent { struct Event; }
+template unsigned int BSTArray<BSTEventSink<CriticalHitEvent::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140ee0270  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_CustomMarkerUpdate {
-struct BSTEventSinkCustomMarkerUpdate_Event;  // BSTEventSink<CustomMarkerUpdate::Event>
-
-// BSTArray<BSTEventSink<CustomMarkerUpdate::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkCustomMarkerUpdate_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkCustomMarkerUpdate_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkCustomMarkerUpdate_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_CustomMarkerUpdate
+namespace CustomMarkerUpdate { struct Event; }
+template unsigned int BSTArray<BSTEventSink<CustomMarkerUpdate::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140ee02b0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_DaysJailed {
-struct BSTEventSinkDaysJailed_Event;  // BSTEventSink<DaysJailed::Event>
-
-// BSTArray<BSTEventSink<DaysJailed::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDaysJailed_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkDaysJailed_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkDaysJailed_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_DaysJailed
+namespace DaysJailed { struct Event; }
+template unsigned int BSTArray<BSTEventSink<DaysJailed::Event>*, BSTArrayHeapAllocator>::AddUninitialized();

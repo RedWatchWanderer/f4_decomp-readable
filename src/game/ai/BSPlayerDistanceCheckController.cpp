@@ -458,7 +458,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSP
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSPlayerDistanceCheckController() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSPlayerDistanceCheckController() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -467,7 +467,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSPlay
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSPlayerDistanceCheckController);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSPlayerDistanceCheckController);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSPlayerDistanceCheckController
 
@@ -564,10 +564,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSPlayerDistanceCheckController()
 extern float fHk2BSScaleSC_BSPlayerDistanceCheckController;
 extern float fBS2HkScaleSC_BSPlayerDistanceCheckController;
 
-float init_bhkConvert_fBS2HkScaleSC_BSPlayerDistanceCheckController()
+void init_bhkConvert_fBS2HkScaleSC_BSPlayerDistanceCheckController()
 {
     fBS2HkScaleSC_BSPlayerDistanceCheckController = 1.0f / fHk2BSScaleSC_BSPlayerDistanceCheckController;
-    return 1.0f / fHk2BSScaleSC_BSPlayerDistanceCheckController;
 }
 
 // @f4 0x142aa9590  bspathfinding/MovementDefines.h:247

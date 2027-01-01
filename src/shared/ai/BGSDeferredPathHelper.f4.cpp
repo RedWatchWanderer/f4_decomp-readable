@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSDeferredPathHelper in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -10,6 +11,7 @@
 #include "NiPointer.h"
 #include "types/NiNode.h"
 #include "enums/BSResource_EntryDBBaseUtil_LoadFromQueueAction.h"
+#include "BSFixedString.h"
 
 // @f4 0x14000c5a0  shared/ai/BGSDeferredPathHelper.cpp:27
 namespace ns_BGSDeferredPathHelper_BuildDeferredPath {
@@ -425,13 +427,6 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(uint8_t* self, Entry* apEnt
 
 // @f4 0x14000e330  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount {

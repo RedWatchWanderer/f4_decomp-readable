@@ -455,10 +455,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_VATSCameraState {
 extern float fHk2BSScaleSC_VATSCameraState;
 extern float fBS2HkScaleSC_VATSCameraState;
 
-float init_bhkConvert_fBS2HkScaleSC_VATSCameraState()
+void init_bhkConvert_fBS2HkScaleSC_VATSCameraState()
 {
     fBS2HkScaleSC_VATSCameraState = 1.0f / fHk2BSScaleSC_VATSCameraState;
-    return 1.0f / fHk2BSScaleSC_VATSCameraState;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_VATSCameraState
 

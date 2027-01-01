@@ -127,7 +127,7 @@ public:
     virtual void GetBlockBashData();
     virtual void DeleteBlockBashData();
     virtual void CreateBlockBashData();
-    virtual void* GetEnchantmentsStandIn();   // +0x38
+    virtual void* GetEnchantmentArray();   // +0x38
 };
 typedef TBO_InstanceData InstanceData;
 
@@ -280,7 +280,7 @@ struct Actor : public TESForm {
 class TESBoundObject : public TESForm {
 public:
     virtual void IsBoundAnimObject();
-    virtual void* GetMagicItemStandIn();   // +0x258
+    virtual void* GetWaterType();   // +0x258
     virtual void IsAutoCalc();
     virtual void SetAutoCalc();
     virtual void vfunc_270();
@@ -454,7 +454,7 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
             if (ench) {
                 if (!current && extra) current=ExtraDataList_GetInstanceData(extra);
                 if (current) {
-                    void* set=static_cast<TBO_InstanceData*>(current)->GetEnchantmentsStandIn();
+                    void* set=static_cast<TBO_InstanceData*>(current)->GetEnchantmentArray();
                     if (set) BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_e5574e48(set,&enchantVisit);
                 }
                 void* enchantment=ench->enchantment;
@@ -630,7 +630,7 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
         }
         }
         if (form->IsWater()) { // Q14: the listing calls slot +0x188 here (the magic-item test); the shared header names that slot IsWater
-            void* magic=static_cast<TESBoundObject*>(form)->GetMagicItemStandIn();
+            void* magic=static_cast<TESBoundObject*>(form)->GetWaterType();
             TESForm* effects=Field<TESForm*>(magic,0x1c0);
             BSTArray<EffectItem*> copy;
             BSTArray<EffectItem*>& list=Field<BSTArray<EffectItem*> >(effects,0x98);

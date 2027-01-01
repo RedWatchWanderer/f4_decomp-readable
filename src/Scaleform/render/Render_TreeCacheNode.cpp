@@ -528,7 +528,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Free(uint64_t) = 0;
 };
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
@@ -541,7 +541,7 @@ uint64_t Scaleform_Render_FixedSizeArray_Scaleform_Render_Rect2F_dtor(uint64_t s
         return (self + 0xf & 0xfffffffffffffff0ULL);
     }
     const uint64_t value3 = Scaleform_Memory_pGlobalHeap;
-    return reinterpret_cast<MemoryHeap*>(value3)->Invoke(value1);
+    return reinterpret_cast<MemoryHeap*>(value3)->Free(value1);
 }
 }   // namespace ns_Scaleform_Render_FixedSizeArray_Scaleform_Render_Rect2F_dtor
 
@@ -558,7 +558,7 @@ struct StorageOwner;
 struct StorageDispatch
 {
     void (*operations[2])();
-    void (*release)(StorageOwner* owner, void* storage);
+    void (*Release)(StorageOwner* owner, void* storage);
 };
 
 struct StorageOwner
@@ -606,7 +606,7 @@ void Scaleform_Render_BundleEntry_dtor(ResourceEntry* entry)
         retained.Release();
     }
     entry->pBundle.Release();
-    entry->Key_pImpl->dispatch->release(entry->Key_pImpl, entry->Key_Data);
+    entry->Key_pImpl->dispatch->Release(entry->Key_pImpl, entry->Key_Data);
 }
 
 // @f4 0x14235f7c0  Scaleform/render/Render_TreeCacheNode.cpp:53
@@ -1457,6 +1457,18 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_TreeCacheContainer_GetPatternChain
 
 // @f4 0x142361150  Scaleform/render/Render_TreeCacheNode.cpp:2076
+namespace Scaleform
+{
+    namespace Render
+    {
+        struct Bundle
+        {
+            char pad0[0x30];
+            bool NeedUpdate; // +0x30
+        };
+    }
+}
+
 struct StreamResult
 {
     void* begin;
@@ -1529,7 +1541,7 @@ bool Scaleform_Render_TreeCacheMeshBase_GetPatternChain(Stream* stream, StreamRe
     {
         void* unk98 = stream->SorterShapeNode_pBundle;
         if (unk98 != 0)
-            *(uint8_t*)((uint8_t*)unk98 + 0x30) = 1;
+            ((Scaleform::Render::Bundle*)unk98)->NeedUpdate = 1;
         stream->SorterShapeNode_pChain = 0;
         stream->SorterShapeNode_ChainHeight = 0;
         return true;
@@ -2021,7 +2033,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetRange() = 0;
 };
 
 uint8_t Scaleform_Render_CacheEffectChain_GetRange(uint64_t self)
@@ -2029,7 +2041,7 @@ uint8_t Scaleform_Render_CacheEffectChain_GetRange(uint64_t self)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     if (!(value1 == 0)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-        reinterpret_cast<DispatchInterface_f*>(value1)->Invoke();
+        reinterpret_cast<DispatchInterface_f*>(value1)->GetRange();
         return 1;
     }
     return 0;
@@ -2492,7 +2504,7 @@ bool NiObject::Scaleform_Render_BundleEntry_HasNextPattern()
 }
 
 // @f4 0x142361b80  Scaleform/kernel/sf_list.h:69
-uint64_t Scaleform_ListNode_Scaleform_Render_TreeCacheNode_InsertNodeAfter(uint64_t self, uint64_t p)
+void Scaleform_ListNode_Scaleform_Render_TreeCacheNode_InsertNodeAfter(uint64_t self, uint64_t p)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
@@ -2502,7 +2514,6 @@ uint64_t Scaleform_ListNode_Scaleform_Render_TreeCacheNode_InsertNodeAfter(uint6
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = p;
     *reinterpret_cast<uint64_t*>(self + 0x8) = p;
-    return value6;
 }
 
 // @f4 0x142361bb0  Scaleform/render/render_types2d.h:754
@@ -4997,7 +5008,7 @@ public:
     virtual void v07();
     virtual void v08();
     virtual void v09();
-    virtual void updateMaskPattern(BundleEntryRange* range, void* unused);   // 0x50
+    virtual void GetPatternChain(BundleEntryRange* range, void* unused);   // 0x50
 
     void updateEffectChain(BundleEntryRange* contentChain);
 
@@ -5012,7 +5023,7 @@ void TreeCacheNode::updateEffectChain(BundleEntryRange* contentChain)
     if (pMask)
     {
         BundleEntryRange maskPattern;
-        pMask->updateMaskPattern(&maskPattern, 0);
+        pMask->GetPatternChain(&maskPattern, 0);
         if (Effects.pEffect)
             Effects.updateBundleChain(Effects.pEffect, contentChain, &maskPattern);
     }

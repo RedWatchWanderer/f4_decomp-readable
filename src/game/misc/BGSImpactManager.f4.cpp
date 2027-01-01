@@ -1,4 +1,5 @@
 // Functions of game/misc/BGSImpactManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -30,6 +31,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BGSCollisionSoundEvent.h"
+#include "BSFixedString.h"
 
 // @f4 0x140d19120  game/misc/BGSImpactManager.cpp:1082
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -628,20 +630,6 @@ void BGSImpactManager::CleanCollisionSoundHistory(unsigned __int64 auiCurrentTim
 // @f4 0x140d1a130  game/misc/BGSImpactManager.cpp:718
 namespace ns_BGSImpactManager_PlayImpactEffect_char {
 class BSStringPool { public: struct Entry; };
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
-
-
-
-
 
 struct ImpactDataSetArray
 {

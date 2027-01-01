@@ -35,7 +35,7 @@ extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Vtable {
     void* pad0[12];
-    void (*unk60)(void* self, void* arg);
+    void (*Free)(void* self, void* arg);
 };
 
 struct WStringBuffer {
@@ -52,7 +52,7 @@ void Scaleform_WStringBuffer_dtor(WStringBuffer* self)
 
     void* global = Scaleform_Memory_pGlobalHeap;
     Vtable* vtable = *(Vtable**)global;
-    vtable->unk60(global, value);
+    vtable->Free(global, value);
 }
 }   // namespace ns_Scaleform_WStringBuffer_dtor
 

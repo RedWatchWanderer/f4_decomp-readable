@@ -13,10 +13,10 @@
 namespace ns_BGSTerrainUtils_BuildMeshTemporaryFileName {
 extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 
-int BGSTerrainUtils_BuildMeshTemporaryFileName(char* apBuf, uint32_t auiBufLen, const char* apWorldName,
+void BGSTerrainUtils_BuildMeshTemporaryFileName(char* apBuf, uint32_t auiBufLen, const char* apWorldName,
                   int16_t asCellOriginX, int16_t asCellOriginY, unsigned int auiDimension)
 {
-    return BSsprintf_char_uint64(apBuf, auiBufLen,
+    BSsprintf_char_uint64(apBuf, auiBufLen,
         "Data\\Meshes\\Terrain\\Scratch\\%s.TMP.%u.%i,%i.HEM",
         apWorldName, auiDimension, asCellOriginX, asCellOriginY);
 }
@@ -26,22 +26,22 @@ int BGSTerrainUtils_BuildMeshTemporaryFileName(char* apBuf, uint32_t auiBufLen, 
 namespace ns_BGSTerrainUtils_BuildMeshFileName {
 int BSsprintf_char_uint64(char* buffer, uint64_t bufferSize, const char* format, ...);
 
-int BGSTerrainUtils_BuildMeshFileName(char* apBuf, uint32_t auiBufLen, const char* apWorldName, int16_t asCellOriginX, int16_t asCellOriginY, uint32_t auiDimension)
+void BGSTerrainUtils_BuildMeshFileName(char* apBuf, uint32_t auiBufLen, const char* apWorldName, int16_t asCellOriginX, int16_t asCellOriginY, uint32_t auiDimension)
 {
-    return BSsprintf_char_uint64(apBuf, auiBufLen, "Data\\Meshes\\Terrain\\%s\\%s.%u.%i.%i.BTR", apWorldName, apWorldName, auiDimension, asCellOriginX, asCellOriginY);
+    BSsprintf_char_uint64(apBuf, auiBufLen, "Data\\Meshes\\Terrain\\%s\\%s.%u.%i.%i.BTR", apWorldName, apWorldName, auiDimension, asCellOriginX, asCellOriginY);
 }
 }   // namespace ns_BGSTerrainUtils_BuildMeshFileName
 
 // @f4 0x1407cab20  shared/distantterrain/BGSTerrainUtils.cpp:186
 namespace ns_BGSTerrainUtils_BuildDiffuseTextureFileName {
 int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
-int FormatTerrainTexturePath(char* apBuf, uint32_t auiBufLen, const char* apWorldName, int16_t asCellOriginX, int16_t asCellOriginY, uint32_t auiDimension) { return FormatTextBuffer(apBuf, auiBufLen, "Data\\Textures\\Terrain\\%s\\%s.%u.%i.%i.DDS", apWorldName, apWorldName, auiDimension, asCellOriginX, asCellOriginY); }
+void FormatTerrainTexturePath(char* apBuf, uint32_t auiBufLen, const char* apWorldName, int16_t asCellOriginX, int16_t asCellOriginY, uint32_t auiDimension) { FormatTextBuffer(apBuf, auiBufLen, "Data\\Textures\\Terrain\\%s\\%s.%u.%i.%i.DDS", apWorldName, apWorldName, auiDimension, asCellOriginX, asCellOriginY); }
 }   // namespace ns_BGSTerrainUtils_BuildDiffuseTextureFileName
 
 // @f4 0x1407cab60  shared/distantterrain/BGSTerrainUtils.cpp:192
 namespace ns_BGSTerrainUtils_BuildNormalTextureFileName {
 int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
-int FormatTerrainNormalMapPath(char* apBuf, uint32_t auiBufLen, const char* apWorldName, int16_t asCellOriginX, int16_t asCellOriginY, uint32_t auiDimension) { return FormatTextBuffer(apBuf, auiBufLen, "Data\\Textures\\Terrain\\%s\\%s.%u.%i.%i_msn.DDS", apWorldName, apWorldName, auiDimension, asCellOriginX, asCellOriginY); }
+void FormatTerrainNormalMapPath(char* apBuf, uint32_t auiBufLen, const char* apWorldName, int16_t asCellOriginX, int16_t asCellOriginY, uint32_t auiDimension) { FormatTextBuffer(apBuf, auiBufLen, "Data\\Textures\\Terrain\\%s\\%s.%u.%i.%i_msn.DDS", apWorldName, apWorldName, auiDimension, asCellOriginX, asCellOriginY); }
 }   // namespace ns_BGSTerrainUtils_BuildNormalTextureFileName
 
 // @f4 0x1407caba0  shared/distantterrain/BGSTerrainUtils.cpp:162
@@ -92,9 +92,9 @@ void BGSTerrainUtils::BuildLocalTerrainMeshFileName(char* apBuf, uint32_t auiBuf
 // @f4 0x1407cac40  shared/distantterrain/BGSTerrainUtils.cpp:198
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
-int BGSTerrainUtils_BuildObjectMeshFileName(char* apBuf, uint32_t auiBufLen, const char* apWorldName, int16_t asCellOriginX, int16_t asCellOriginY, uint32_t auiDimension)
+void BGSTerrainUtils_BuildObjectMeshFileName(char* apBuf, uint32_t auiBufLen, const char* apWorldName, int16_t asCellOriginX, int16_t asCellOriginY, uint32_t auiDimension)
 {
-    return FormatTextBuffer(apBuf, auiBufLen, "Data\\Meshes\\Terrain\\%s\\Objects\\%s.%u.%i.%i.BTO", apWorldName, apWorldName, auiDimension, asCellOriginX, asCellOriginY);
+    FormatTextBuffer(apBuf, auiBufLen, "Data\\Meshes\\Terrain\\%s\\Objects\\%s.%u.%i.%i.BTO", apWorldName, apWorldName, auiDimension, asCellOriginX, asCellOriginY);
 }
 
 // @f4 0x1407cac80  shared/distantterrain/BGSTerrainUtils.cpp:210
@@ -102,9 +102,9 @@ namespace ns_BGSTerrainUtils_BuildObjectDiffuseTextureAtlasFileName {
 int FormatTextBuffer(char* buffer, unsigned __int64 bufferSize, const char* format, ...);
 
 // Builds the object LOD texture path of a worldspace.  src: STRING "Data\Textures\Terrain\%s\Objects\%s.Objects.DDS"
-int BGSTerrainUtils_BuildObjectDiffuseTextureAtlasFileName(char* apBuf, unsigned int auiBufLen, const char* apWorldName)
+void BGSTerrainUtils_BuildObjectDiffuseTextureAtlasFileName(char* apBuf, unsigned int auiBufLen, const char* apWorldName)
 {
-    return FormatTextBuffer(apBuf, auiBufLen, "Data\\Textures\\Terrain\\%s\\Objects\\%s.Objects.DDS", apWorldName, apWorldName);
+    FormatTextBuffer(apBuf, auiBufLen, "Data\\Textures\\Terrain\\%s\\Objects\\%s.Objects.DDS", apWorldName, apWorldName);
 }
 }   // namespace ns_BGSTerrainUtils_BuildObjectDiffuseTextureAtlasFileName
 
@@ -113,9 +113,9 @@ namespace ns_BGSTerrainUtils_BuildObjectNormalTextureAtlasFileName {
 int FormatTextBuffer(char* buffer, unsigned __int64 bufferSize, const char* format, ...);
 
 // Builds the object LOD normal map path of a worldspace.  src: STRING "Data\Textures\Terrain\%s\Objects\%s.Objects_n.DDS"
-int BGSTerrainUtils_BuildObjectNormalTextureAtlasFileName(char* apBuf, unsigned int auiBufLen, const char* apWorldName)
+void BGSTerrainUtils_BuildObjectNormalTextureAtlasFileName(char* apBuf, unsigned int auiBufLen, const char* apWorldName)
 {
-    return FormatTextBuffer(apBuf, auiBufLen, "Data\\Textures\\Terrain\\%s\\Objects\\%s.Objects_n.DDS", apWorldName, apWorldName);
+    FormatTextBuffer(apBuf, auiBufLen, "Data\\Textures\\Terrain\\%s\\Objects\\%s.Objects_n.DDS", apWorldName, apWorldName);
 }
 }   // namespace ns_BGSTerrainUtils_BuildObjectNormalTextureAtlasFileName
 
@@ -124,25 +124,25 @@ namespace ns_BGSTerrainUtils_BuildObjectSpecTextureAtlasFileName {
 int FormatTextBuffer(char* buffer, unsigned __int64 bufferSize, const char* format, ...);
 
 // Builds the object LOD specular map path of a worldspace.  src: STRING "Data\Textures\Terrain\%s\Objects\%s.Objects_s.DDS"
-int BGSTerrainUtils_BuildObjectSpecTextureAtlasFileName(char* apBuf, unsigned int auiBufLen, const char* apWorldName)
+void BGSTerrainUtils_BuildObjectSpecTextureAtlasFileName(char* apBuf, unsigned int auiBufLen, const char* apWorldName)
 {
-    return FormatTextBuffer(apBuf, auiBufLen, "Data\\Textures\\Terrain\\%s\\Objects\\%s.Objects_s.DDS", apWorldName, apWorldName);
+    FormatTextBuffer(apBuf, auiBufLen, "Data\\Textures\\Terrain\\%s\\Objects\\%s.Objects_s.DDS", apWorldName, apWorldName);
 }
 }   // namespace ns_BGSTerrainUtils_BuildObjectSpecTextureAtlasFileName
 
 // @f4 0x1407cad10  shared/distantterrain/BGSTerrainUtils.cpp:258
 // src: PDB 1.10.155 name BGSTerrainUtils::BuildTreeMeshFileName.
 int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
-int BGSTerrainUtils_BuildTreeMeshFileName(char* apBuf, uint32_t auiBufLen, const char* apWorldName, int16_t asCellOriginX, int16_t asCellOriginY, uint32_t auiDimension) { return FormatTextBuffer(apBuf, auiBufLen, "Data\\Meshes\\Terrain\\%s\\Trees\\%s.%u.%i.%i.BTT", apWorldName, apWorldName, auiDimension, asCellOriginX, asCellOriginY); }
+void BGSTerrainUtils_BuildTreeMeshFileName(char* apBuf, uint32_t auiBufLen, const char* apWorldName, int16_t asCellOriginX, int16_t asCellOriginY, uint32_t auiDimension) { return FormatTextBuffer(apBuf, auiBufLen, "Data\\Meshes\\Terrain\\%s\\Trees\\%s.%u.%i.%i.BTT", apWorldName, apWorldName, auiDimension, asCellOriginX, asCellOriginY); }
 
 // @f4 0x1407cad50  shared/distantterrain/BGSTerrainUtils.cpp:270
 namespace ns_BGSTerrainUtils_BuildTreeTextureFileName {
 int FormatTextBuffer(char* buffer, unsigned __int64 bufferSize, const char* format, ...);
 
 // Builds the tree LOD texture path of a worldspace.  src: STRING "Data\Textures\Terrain\%s\Trees\%sTreeLOD.DDS"
-int BGSTerrainUtils_BuildTreeTextureFileName(char* apBuf, unsigned int auiBufLen, const char* apWorldName)
+void BGSTerrainUtils_BuildTreeTextureFileName(char* apBuf, unsigned int auiBufLen, const char* apWorldName)
 {
-    return FormatTextBuffer(apBuf, auiBufLen, "Data\\Textures\\Terrain\\%s\\Trees\\%sTreeLOD.DDS", apWorldName, apWorldName);
+    FormatTextBuffer(apBuf, auiBufLen, "Data\\Textures\\Terrain\\%s\\Trees\\%sTreeLOD.DDS", apWorldName, apWorldName);
 }
 }   // namespace ns_BGSTerrainUtils_BuildTreeTextureFileName
 
@@ -151,31 +151,31 @@ namespace ns_BGSTerrainUtils_BuildTreeTypeListFileName {
 int FormatTextBuffer(char* buffer, unsigned __int64 bufferSize, const char* format, ...);
 
 // Builds the tree list path of a worldspace.  src: STRING "Data\Meshes\Terrain\%s\Trees\%s.LST"
-int BGSTerrainUtils_BuildTreeTypeListFileName(char* apBuf, unsigned int auiBufLen, const char* apWorldName)
+void BGSTerrainUtils_BuildTreeTypeListFileName(char* apBuf, unsigned int auiBufLen, const char* apWorldName)
 {
-    return FormatTextBuffer(apBuf, auiBufLen, "Data\\Meshes\\Terrain\\%s\\Trees\\%s.LST", apWorldName, apWorldName);
+    FormatTextBuffer(apBuf, auiBufLen, "Data\\Meshes\\Terrain\\%s\\Trees\\%s.LST", apWorldName, apWorldName);
 }
 }   // namespace ns_BGSTerrainUtils_BuildTreeTypeListFileName
 
 // @f4 0x1407cadb0  shared/distantterrain/BGSTerrainUtils.cpp:228
 namespace ns_BGSTerrainUtils_BuildDiffuseSourceTextureFileName {
 int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
-int FormatTerrainSourceTexturePath(char* apBuf, uint32_t auiBufLen, const char* apWorldName, int16_t asCellOriginX, int16_t asCellOriginY, uint32_t auiDimension) { return FormatTextBuffer(apBuf, auiBufLen, "..\\Source\\TGATextures\\Terrain\\%s\\%s.%u.%i.%i.tga", apWorldName, apWorldName, auiDimension, asCellOriginX, asCellOriginY); }
+void FormatTerrainSourceTexturePath(char* apBuf, uint32_t auiBufLen, const char* apWorldName, int16_t asCellOriginX, int16_t asCellOriginY, uint32_t auiDimension) { FormatTextBuffer(apBuf, auiBufLen, "..\\Source\\TGATextures\\Terrain\\%s\\%s.%u.%i.%i.tga", apWorldName, apWorldName, auiDimension, asCellOriginX, asCellOriginY); }
 }   // namespace ns_BGSTerrainUtils_BuildDiffuseSourceTextureFileName
 
 // @f4 0x1407cadf0  shared/distantterrain/BGSTerrainUtils.cpp:234
 // src: PDB 1.10.155 name BGSTerrainUtils::BuildNormalSourceTextureFileName.
 int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
-int BGSTerrainUtils_BuildNormalSourceTextureFileName(char* apBuf, uint32_t auiBufLen, const char* apWorldName, int16_t asCellOriginX, int16_t asCellOriginY, uint32_t auiDimension) { return FormatTextBuffer(apBuf, auiBufLen, "..\\Source\\TGATextures\\Terrain\\%s\\%s.%u.%i.%i_msn.tga", apWorldName, apWorldName, auiDimension, asCellOriginX, asCellOriginY); }
+void BGSTerrainUtils_BuildNormalSourceTextureFileName(char* apBuf, uint32_t auiBufLen, const char* apWorldName, int16_t asCellOriginX, int16_t asCellOriginY, uint32_t auiDimension) { return FormatTextBuffer(apBuf, auiBufLen, "..\\Source\\TGATextures\\Terrain\\%s\\%s.%u.%i.%i_msn.tga", apWorldName, apWorldName, auiDimension, asCellOriginX, asCellOriginY); }
 
 // @f4 0x1407cae30  shared/distantterrain/BGSTerrainUtils.cpp:240
 namespace ns_BGSTerrainUtils_BuildObjectDiffuseSourceTextureAtlasFileName {
 int FormatTextBuffer(char* buffer, unsigned __int64 bufferSize, const char* format, ...);
 
 // Builds the object LOD source texture path of a worldspace.  src: STRING "..\Source\TGATextures\Terrain\%s\Objects\%s.Objects.tga"
-int BGSTerrainUtils_BuildObjectDiffuseSourceTextureAtlasFileName(char* apBuf, unsigned int auiBufLen, const char* apWorldName)
+void BGSTerrainUtils_BuildObjectDiffuseSourceTextureAtlasFileName(char* apBuf, unsigned int auiBufLen, const char* apWorldName)
 {
-    return FormatTextBuffer(apBuf, auiBufLen, "..\\Source\\TGATextures\\Terrain\\%s\\Objects\\%s.Objects.tga", apWorldName, apWorldName);
+    FormatTextBuffer(apBuf, auiBufLen, "..\\Source\\TGATextures\\Terrain\\%s\\Objects\\%s.Objects.tga", apWorldName, apWorldName);
 }
 }   // namespace ns_BGSTerrainUtils_BuildObjectDiffuseSourceTextureAtlasFileName
 
@@ -184,9 +184,9 @@ namespace ns_BGSTerrainUtils_BuildObjectNormalSourceTextureAtlasFileName {
 int FormatTextBuffer(char* buffer, unsigned __int64 bufferSize, const char* format, ...);
 
 // Builds the object LOD source normal map path of a worldspace.  src: STRING "..\Source\TGATextures\Terrain\%s\Objects\%s.Objects_n.tga"
-int BGSTerrainUtils_BuildObjectNormalSourceTextureAtlasFileName(char* apBuf, unsigned int auiBufLen, const char* apWorldName)
+void BGSTerrainUtils_BuildObjectNormalSourceTextureAtlasFileName(char* apBuf, unsigned int auiBufLen, const char* apWorldName)
 {
-    return FormatTextBuffer(apBuf, auiBufLen, "..\\Source\\TGATextures\\Terrain\\%s\\Objects\\%s.Objects_n.tga", apWorldName, apWorldName);
+    FormatTextBuffer(apBuf, auiBufLen, "..\\Source\\TGATextures\\Terrain\\%s\\Objects\\%s.Objects_n.tga", apWorldName, apWorldName);
 }
 }   // namespace ns_BGSTerrainUtils_BuildObjectNormalSourceTextureAtlasFileName
 
@@ -195,9 +195,9 @@ namespace ns_BGSTerrainUtils_BuildObjectSpecSourceTextureAtlasFileName {
 int FormatTextBuffer(char* buffer, unsigned __int64 bufferSize, const char* format, ...);
 
 // Builds the object LOD source specular map path of a worldspace.  src: STRING "..\Source\TGATextures\Terrain\%s\Objects\%s.Objects_s.tga"
-int BGSTerrainUtils_BuildObjectSpecSourceTextureAtlasFileName(char* apBuf, unsigned int auiBufLen, const char* apWorldName)
+void BGSTerrainUtils_BuildObjectSpecSourceTextureAtlasFileName(char* apBuf, unsigned int auiBufLen, const char* apWorldName)
 {
-    return FormatTextBuffer(apBuf, auiBufLen, "..\\Source\\TGATextures\\Terrain\\%s\\Objects\\%s.Objects_s.tga", apWorldName, apWorldName);
+    FormatTextBuffer(apBuf, auiBufLen, "..\\Source\\TGATextures\\Terrain\\%s\\Objects\\%s.Objects_s.tga", apWorldName, apWorldName);
 }
 }   // namespace ns_BGSTerrainUtils_BuildObjectSpecSourceTextureAtlasFileName
 
@@ -284,10 +284,10 @@ void atexit_ToggleRefExtraName();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ToggleRefID" string and schedules its release.  src: STRING "ToggleRefID"
-int init_ToggleRefExtraName()
+void init_ToggleRefExtraName()
 {
     BSFixedString_ctor_char(&ToggleRefExtraName, "ToggleRefID");
-    return atexit_atonexit(atexit_ToggleRefExtraName);
+    atexit_atonexit(atexit_ToggleRefExtraName);
 }
 }   // namespace ns_init_ToggleRefExtraName
 

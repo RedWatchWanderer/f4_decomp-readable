@@ -1385,7 +1385,7 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-int init_BSGraphics_iMaxAnisotropy()
+void init_BSGraphics_iMaxAnisotropy()
 {
     struct SettingInit : SettingLifetime
     {
@@ -1396,7 +1396,7 @@ int init_BSGraphics_iMaxAnisotropy()
         }
     };
     reinterpret_cast<SettingInit &>(BSGraphics_iMaxAnisotropy).SettingInit::SettingInit();
-    return atexit(atexit_BSGraphics_iMaxAnisotropy);
+    atexit(atexit_BSGraphics_iMaxAnisotropy);
 }
 }   // namespace ns_init_BSGraphics_iMaxAnisotropy
 

@@ -488,7 +488,7 @@ void hkReferencedObjectLock_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkReferencedObjectLock_operator_delete
 
@@ -671,9 +671,8 @@ extern unsigned char hkSingletonRegisterhkReferencedObjectLock[];
 extern void* hkSingletonRegisterhkReferencedObjectLock_m_next;
 extern void* hkSingletonInitList;
 
-void* init_hkSingletonRegisterhkReferencedObjectLock()
+void init_hkSingletonRegisterhkReferencedObjectLock()
 {
     hkSingletonRegisterhkReferencedObjectLock_m_next = hkSingletonInitList;
     hkSingletonInitList = hkSingletonRegisterhkReferencedObjectLock;
-    return hkSingletonRegisterhkReferencedObjectLock;
 }

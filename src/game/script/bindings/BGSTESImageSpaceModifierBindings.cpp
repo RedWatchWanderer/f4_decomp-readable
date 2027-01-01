@@ -42,10 +42,10 @@ namespace ns_GameScript_mem_ImageSpaceModifier_PopTo {
 uint64_t ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(uint64_t);
 uint64_t ImageSpaceModifierInstanceForm_Trigger(uint64_t, float, uint32_t);
 
-uint64_t GameScript_mem_ImageSpaceModifier_PopTo(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg1, float arg2)
+void GameScript_mem_ImageSpaceModifier_PopTo(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg1, float arg2)
 {
     ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(apSelf);
-    return ImageSpaceModifierInstanceForm_Trigger(arg1, arg2, 0);
+    ImageSpaceModifierInstanceForm_Trigger(arg1, arg2, 0);
 }
 }   // namespace ns_GameScript_mem_ImageSpaceModifier_PopTo
 
@@ -68,7 +68,7 @@ struct BSTSmartPointer_BSScript_IVirtualMachine {
 // Reports entry 93 as "ImageSpaceModifier".  src: STRING "ImageSpaceModifier"
 void GameScript_BindTESImageSpaceModifierTypeToScript(BSTSmartPointer_BSScript_IVirtualMachine* apVM)
 {
-    apVM->pPtr->Report(93, "ImageSpaceModifier");
+    apVM->pPtr->RegisterObjectType(93, "ImageSpaceModifier");
 }
 }   // namespace ns_GameScript_BindTESImageSpaceModifierTypeToScript
 
@@ -83,7 +83,7 @@ extern void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(Na
 struct PapyrusVM;
 struct VMDispatch {
   void (*precedingMethods[27])();
-  void (*bindNativeMethod)(PapyrusVM *, NativeFunctionBase *);
+  void (*BindNativeMethod)(PapyrusVM *, NativeFunctionBase *);
 };
 struct PapyrusVM {
   const VMDispatch *methods;
@@ -229,19 +229,19 @@ void GameScript_BindTESImageSpaceModifierToScript(PapyrusVM **apVM) {
   typedef NativeFunction0<TESImageSpaceModifier, void> Remove;
   typedef NativeFunction1<StaticFunctionTag, void, float> StaticFade;
   MemoryContext registration(NativeRegistration);
-  (*apVM)->methods->bindNativeMethod(
+  (*apVM)->methods->BindNativeMethod(
       *apVM, new Apply("Apply", object, GameScript_mem_ImageSpaceModifier_Apply, BSScript_NativeFunction1_TESImageSpaceModifier_void_float_vftable));
-  (*apVM)->methods->bindNativeMethod(
+  (*apVM)->methods->BindNativeMethod(
       *apVM,
       new Apply("ApplyCrossFade", object, GameScript_mem_ImageSpaceModifier_ApplyCrossFade, BSScript_NativeFunction1_TESImageSpaceModifier_void_float_vftable));
   void *memory = NativeFunctionBase::operator new(sizeof(PopToNative));
   NativeFunctionBase *pop =
       memory ? BSScript_NativeFunction2_ctor_TESImageSpaceModifier(memory, "PopTo", object, GameScript_mem_ImageSpaceModifier_PopTo, apVM)
              : 0;
-  (*apVM)->methods->bindNativeMethod(*apVM, pop);
-  (*apVM)->methods->bindNativeMethod(
+  (*apVM)->methods->BindNativeMethod(*apVM, pop);
+  (*apVM)->methods->BindNativeMethod(
       *apVM, new Remove("Remove", object, GameScript_mem_ImageSpaceModifier_Remove, BSScript_NativeFunction0_TESImageSpaceModifier_void_vftable));
-  (*apVM)->methods->bindNativeMethod(
+  (*apVM)->methods->BindNativeMethod(
       *apVM, new StaticFade("RemoveCrossFade", object, GameScript_BindTESImageSpaceModifierToScript_st_ImageSpaceModifier_RemoveCrossFade_ImageSpaceModifie,
                                BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_float_vftable, true));
   registration.restore();
@@ -706,7 +706,7 @@ void* BSScript_TypeTraits_TESImageSpaceModifier_ptr_ExtractFromVariable(const vo
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(var)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x5du, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x5du, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -715,7 +715,7 @@ void* BSScript_TypeTraits_TESImageSpaceModifier_ptr_ExtractFromVariable(const vo
         void* obj2 = BSScript_Variable_AsObjectReference(var)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x5du, handle);
             }
         }

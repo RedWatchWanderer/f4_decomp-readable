@@ -1,4 +1,7 @@
 // Functions of shared/pathfinding/pathing/TeleportDoorSearch in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <windows.h>
 #include <string.h>
@@ -28,6 +31,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTBTreePolicy_unsigned_int64_AStarNode_ParentSpaceNode.h"
+#include "BSTArray.inl"
 
 // @f4 0x14077c8a0  shared/pathfinding/pathing/TeleportDoorSearch.cpp:32
 namespace ns_TeleportDoorSearch_ctor {
@@ -679,15 +683,6 @@ bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, Unknown_Functor& functor, uin
 
 class TESWorldSpace;
 
-// A point in space.  src: PC_PDB_2019 NiPoint3
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 
 // The door that leads from one parent space to the next.  src: PC_PDB_2019 TeleportLink
@@ -2496,46 +2491,10 @@ void BSTArray::BSTArray_Clear_ParentSpaceNode(bool abFreeMemory)
 }   // namespace ns_BSTArray_Clear_ParentSpaceNode
 
 // @f4 0x14077f340  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_Clear {
-struct ParentSpaceNode;  // ParentSpaceNode
-
-// BSTArray<ParentSpaceNode, BSTArrayHeapAllocator>
-struct ParentSpaceNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void ParentSpaceNodeArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_Clear
+template void BSTArray<ParentSpaceNode, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14077f370  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_Clear {
-struct TeleportLink;  // TeleportLink
-
-// BSTArray<TeleportLink, BSTArrayHeapAllocator>
-struct TeleportLinkArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TeleportLinkArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_Clear
+template void BSTArray<TeleportLink, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14077f3a0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_ParentSpaceNode {

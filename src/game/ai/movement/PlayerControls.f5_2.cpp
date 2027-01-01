@@ -1,4 +1,5 @@
 // Functions of game/ai/movement/PlayerControls in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include <stdlib.h>
@@ -289,15 +290,6 @@ void AttackBlockHandler::HandleEvent(const ButtonEvent* apEvent)
 
 // @f4 0x140f4a130  game/ai/movement/PlayerControls.cpp:2218
 namespace ns_SneakHandler_HandleEvent {
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    BSFixedString(const BSFixedString& arOther);
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 class IDEvent
 {

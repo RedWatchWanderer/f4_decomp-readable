@@ -107,18 +107,6 @@ unsigned long long PathingCoverLocation::GetDynamicCoverObstacleTimeStamp()
 // @f4 0x1407916c0  shared/pathfinding/searches/PathingRequestCover.cpp:221
 namespace ns_PathingCoverLocation_CheckDynamicCoverValid {
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* m_pObject;
-};
-
 class BSNavmeshObstacleData : public NiRefObject {
 public:
     // Fields +0x10..+0x108: meaning unknown.
@@ -186,7 +174,7 @@ bool PathingCoverLocation::CheckDynamicCoverValid(unsigned int aiLastMovedTime)
     if (GetNavMesh(spnavMesh)) {
         NiPointer<BSNavmeshObstacleData> spObstacle;
         if (spnavMesh.pPtr->GetObstacleForTriangle(sTriangle, spObstacle)
-            && spObstacle.m_pObject->iLastUpdateTime == aiLastMovedTime)
+            && spObstacle->iLastUpdateTime == aiLastMovedTime)
             return true;
     }
     return false;

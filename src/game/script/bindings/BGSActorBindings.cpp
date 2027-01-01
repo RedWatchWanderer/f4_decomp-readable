@@ -1,4 +1,9 @@
 // Functions of game/script/bindings/BGSActorBindings in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
@@ -100,6 +105,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "layout/NiTFlags_unsigned_int.h"
+#include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x141386200  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSActorBindings_lambda_3917b636_operator_call {
@@ -610,6 +617,84 @@ struct ErrorReporter {
     void** vtable;
 };
 
+struct TESFullName {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual const char* GetFullName();
+};
+
+namespace BSScript {
+struct IVirtualMachine {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual void Unk3A();
+    virtual void Unk3B();
+    virtual void PostCachedErrorToLogger(ErrorImpl*, int, int);
+};
+}
+
 void GameScript_mem_Actor_AddPerk(ErrorReporter* apVM, int auiStackID, void* apSelf, Perk* arg1, bool arg2)
 {
     if (arg1) {
@@ -618,7 +703,7 @@ void GameScript_mem_Actor_AddPerk(ErrorReporter* apVM, int auiStackID, void* apS
             void** vtable = arg1->name.vtable;
             const char* format = sPerkAdded_uValue_str;
             char buffer[0x400];
-            const char* value = ((const char* (*)(PerkName*))vtable[8])(&arg1->name);
+            const char* value = reinterpret_cast<TESFullName*>(&arg1->name)->GetFullName();
             BSsprintf_char_uint64(buffer, sizeof(buffer), format, value);
             bool enabled = true;
             SendHUDMessage_ShowHUDMessage(buffer, 0, enabled, enabled);
@@ -631,7 +716,7 @@ void GameScript_mem_Actor_AddPerk(ErrorReporter* apVM, int auiStackID, void* apS
         ErrorStorage storage;
         BSFixedString_ctor(&storage);
         void** vtable = apVM->vtable;
-        ((void (*)(ErrorReporter*, ErrorImpl*, int, int))vtable[0x1e0 / 8])(apVM, &error, auiStackID, 2);
+        reinterpret_cast<BSScript::IVirtualMachine*>(apVM)->PostCachedErrorToLogger(&error, auiStackID, 2);
         BSFixedString_dtor(&storage);
         BSScript_ICachedErrorMessage_dtor(&error);
     }
@@ -640,11 +725,6 @@ void GameScript_mem_Actor_AddPerk(ErrorReporter* apVM, int auiStackID, void* apS
 
 // @f4 0x1413874a0  game/script/bindings/BGSActorBindings.cpp:517
 namespace ns_GameScript_mem_Actor_RemoveSpell {
-struct Actor
-{
-    uint8_t unknown000[0x28];
-    uint32_t m_uiRefCount;
-};
 
 struct BSPointerHandle_Actor
 {
@@ -673,11 +753,6 @@ bool GameScript_mem_Actor_RemoveSpell(void* apVM, void* auiStackID, const Actor*
 
 // @f4 0x141387500  game/script/bindings/BGSActorBindings.cpp:530
 namespace ns_GameScript_mem_Actor_DispelSpell {
-struct Actor
-{
-    uint8_t unknown000[0x28];
-    uint32_t m_uiRefCount;
-};
 
 struct BSPointerHandle_Actor
 {
@@ -1254,7 +1329,7 @@ typedef void (*ReportError)(ScriptLog*, CachedErrorMessage*, uint32_t, uint32_t)
 struct ScriptLogDispatch
 {
     void* inheritedSlots[60];
-    ReportError reportError;
+    ReportError PostCachedErrorToLogger;
 };
 
 struct ScriptLog
@@ -1292,7 +1367,7 @@ void GameScript_mem_Actor_UnequipSpell(ScriptLog* apVM, uint32_t auiStackID, Act
         message.dispatchTable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message.text = "Cannot unequip a None spell";
         BSFixedString_ctor(&message.cachedText);
-        apVM->dispatchTable->reportError(apVM, &message, auiStackID, errorSeverity);
+        apVM->dispatchTable->PostCachedErrorToLogger(apVM, &message, auiStackID, errorSeverity);
         BSFixedString_dtor(&message.cachedText);
         BSScript_ICachedErrorMessage_dtor(&message);
     }
@@ -2152,10 +2227,6 @@ public:
     virtual bool IsDead(bool) const;
 };
 
-class Actor : public TESObjectREFR
-{
-};
-
 namespace GameScript {
 
 // src: STRING "IsDead" (native function of the script class Actor)
@@ -2700,7 +2771,7 @@ struct SitStateVtable {
     void* slot108;
     void* slot110;
     void* slot118;
-    unsigned int(__fastcall* GetSitState)(void*);
+    unsigned int(__fastcall* DoGetSitSleepState)(void*);
 };
 
 struct ActorStateView {
@@ -2710,7 +2781,7 @@ struct ActorStateView {
 unsigned int mem_Actor_GetSitState(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf) // src: PC_PDB_2019 0x141389840
 {
     ActorStateView* stateView = reinterpret_cast<ActorStateView*>(reinterpret_cast<char*>(apSelf) + 0x128);
-    int sitState = static_cast<int>(stateView->vtable->GetSitState(stateView));
+    int sitState = static_cast<int>(stateView->vtable->DoGetSitSleepState(stateView));
 
     unsigned int result = 0;
     switch (sitState) {
@@ -2742,7 +2813,7 @@ namespace ns_GameScript_mem_Actor_GetSleepState {
 struct VT
 {
     char pad000[0x120];
-    int (*m_pVf120)(void* aObj);   // 0x120
+    int (*DoGetSitSleepState)(void* aObj);   // 0x120
 };
 
 // The queried object.  src: reasoned name
@@ -2756,7 +2827,7 @@ struct Obj
 int GameScript_mem_Actor_GetSleepState(void* apVM, void* auiStackID, char* apSelf, void* a4)
 {
     Obj* o = (Obj*)(apSelf + 0x128);
-    int r = o->m_pVtable->m_pVf120(o);
+    int r = o->m_pVtable->DoGetSitSleepState(o);
 
     switch (r)
     {
@@ -3559,11 +3630,10 @@ struct Object
 };
 
 
-int GameScript_mem_Actor_SetHeadTracking(void* apVM, void* auiStackID, Object* apSelf, unsigned char arg1)
+void GameScript_mem_Actor_SetHeadTracking(void* apVM, void* auiStackID, Object* apSelf, unsigned char arg1)
 {
     apSelf->m130 &= 0x7fffffff;
     apSelf->m130 |= arg1 << 0x1f;
-    return arg1 << 0x1f;
 }
 }   // namespace ns_GameScript_mem_Actor_SetHeadTracking
 
@@ -3872,7 +3942,7 @@ char* MovementControllerNPC_SetAIDriven(char*);
 char* MovementControllerNPC_SetControlsDriven(char*);
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-char* GameScript_mem_Actor_SetPlayerControls(char* apVM, char* auiStackID, char* apSelf, uint8_t arg1)
+void GameScript_mem_Actor_SetPlayerControls(char* apVM, char* auiStackID, char* apSelf, uint8_t arg1)
 {
     char* result1 = Actor_QMovementControllerNPC(apSelf);
     char* value2 = *reinterpret_cast<char**>(result1);
@@ -3882,12 +3952,12 @@ char* GameScript_mem_Actor_SetPlayerControls(char* apVM, char* auiStackID, char*
         char* result5 = Actor_QMovementControllerNPC(apSelf);
         char* value6 = *reinterpret_cast<char**>(result5);
         if (arg1 != 0) {
-            return MovementControllerNPC_SetControlsDriven(value6);
+            MovementControllerNPC_SetControlsDriven(value6);
+            return;
         }
-        char* result7 = MovementControllerNPC_SetAIDriven(value6);
-        return result7;
+        MovementControllerNPC_SetAIDriven(value6);
+        return;
     }
-    return result1;
 }
 }   // namespace ns_GameScript_mem_Actor_SetPlayerControls
 
@@ -3927,27 +3997,27 @@ extern uint64_t TESObjectREFR_pPlayerRefr;
 extern uint64_t tes;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
-uint64_t GameScript_mem_Actor_SetRace(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg1)
+void GameScript_mem_Actor_SetRace(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg1)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apSelf + 0x418);
     if (arg1 == value1) {
-        return arg1;
+        return;
     }
     const uint64_t value2 = TESObjectREFR_pPlayerRefr;
-    const uint64_t callResult1 = Actor_SwitchRace(apSelf, arg1, apSelf == value2, 1);
+    Actor_SwitchRace(apSelf, arg1, apSelf == value2, 1);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(apSelf + 0xb8);
     if (value4 == 0) {
-        return callResult1;
+        return;
     }
     const uint64_t value5 = tes;
     const uint64_t callResult2 = TES_IsCellLoaded(value5, value4, 0);
     if (static_cast<uint8_t>(callResult2) == 0) {
-        return callResult2;
+        return;
     }
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(apSelf + 0x300);
     AIProcess_Set3DUpdateFlag(value7, RESET_MODEL | RESET_SKIN | RESET_HEAD | RESET_SCALE);
     const uint64_t value9 = BSTSingletonSDMBase_pinstanceS_ModelLoader;
-    return ModelLoader_QueueReference(value9, apSelf, IO_TASK_PRIORITY_CRITICAL, 0);
+    ModelLoader_QueueReference(value9, apSelf, IO_TASK_PRIORITY_CRITICAL, 0);
 }
 }   // namespace ns_GameScript_mem_Actor_SetRace
 
@@ -3956,11 +4026,206 @@ namespace ns_GameScript_mem_Actor_SetRestrained {
 extern void Actor_SetRestrained(void* self, bool flag);
 extern void Actor_ClearPath(void* self);
 
+struct Actor {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual void Unk3A();
+    virtual void Unk3B();
+    virtual void Unk3C();
+    virtual void Unk3D();
+    virtual void Unk3E();
+    virtual void Unk3F();
+    virtual void Unk40();
+    virtual void Unk41();
+    virtual void Unk42();
+    virtual void Unk43();
+    virtual void Unk44();
+    virtual void Unk45();
+    virtual void Unk46();
+    virtual void Unk47();
+    virtual void Unk48();
+    virtual void Unk49();
+    virtual void Unk4A();
+    virtual void Unk4B();
+    virtual void Unk4C();
+    virtual void Unk4D();
+    virtual void Unk4E();
+    virtual void Unk4F();
+    virtual void Unk50();
+    virtual void Unk51();
+    virtual void Unk52();
+    virtual void Unk53();
+    virtual void Unk54();
+    virtual void Unk55();
+    virtual void Unk56();
+    virtual void Unk57();
+    virtual void Unk58();
+    virtual void Unk59();
+    virtual void Unk5A();
+    virtual void Unk5B();
+    virtual void Unk5C();
+    virtual void Unk5D();
+    virtual void Unk5E();
+    virtual void Unk5F();
+    virtual void Unk60();
+    virtual void Unk61();
+    virtual void Unk62();
+    virtual void Unk63();
+    virtual void Unk64();
+    virtual void Unk65();
+    virtual void Unk66();
+    virtual void Unk67();
+    virtual void Unk68();
+    virtual void Unk69();
+    virtual void Unk6A();
+    virtual void Unk6B();
+    virtual void Unk6C();
+    virtual void Unk6D();
+    virtual void Unk6E();
+    virtual void Unk6F();
+    virtual void Unk70();
+    virtual void Unk71();
+    virtual void Unk72();
+    virtual void Unk73();
+    virtual void Unk74();
+    virtual void Unk75();
+    virtual void Unk76();
+    virtual void Unk77();
+    virtual void Unk78();
+    virtual void Unk79();
+    virtual void Unk7A();
+    virtual void Unk7B();
+    virtual void Unk7C();
+    virtual void Unk7D();
+    virtual void Unk7E();
+    virtual void Unk7F();
+    virtual void Unk80();
+    virtual void Unk81();
+    virtual void Unk82();
+    virtual void Unk83();
+    virtual void Unk84();
+    virtual void Unk85();
+    virtual void Unk86();
+    virtual void Unk87();
+    virtual void Unk88();
+    virtual void Unk89();
+    virtual void Unk8A();
+    virtual void Unk8B();
+    virtual void Unk8C();
+    virtual void Unk8D();
+    virtual void Unk8E();
+    virtual void Unk8F();
+    virtual void Unk90();
+    virtual void Unk91();
+    virtual void Unk92();
+    virtual void Unk93();
+    virtual void Unk94();
+    virtual void Unk95();
+    virtual void Unk96();
+    virtual void Unk97();
+    virtual void Unk98();
+    virtual void Unk99();
+    virtual void Unk9A();
+    virtual void Unk9B();
+    virtual void Unk9C();
+    virtual void Unk9D();
+    virtual void Unk9E();
+    virtual void Unk9F();
+    virtual void UnkA0();
+    virtual void UnkA1();
+    virtual void UnkA2();
+    virtual void UnkA3();
+    virtual void UnkA4();
+    virtual void UnkA5();
+    virtual void UnkA6();
+    virtual void UnkA7();
+    virtual void UnkA8();
+    virtual void UnkA9();
+    virtual void UnkAA();
+    virtual void UnkAB();
+    virtual void UnkAC();
+    virtual void UnkAD();
+    virtual void UnkAE();
+    virtual void UnkAF();
+    virtual void UnkB0();
+    virtual void UnkB1();
+    virtual void UnkB2();
+    virtual void UnkB3();
+    virtual void UnkB4();
+    virtual void UnkB5();
+    virtual void UnkB6();
+    virtual void UnkB7();
+    virtual void UnkB8();
+    virtual void UnkB9();
+    virtual void UnkBA();
+    virtual void UnkBB();
+    virtual void UnkBC();
+    virtual void UnkBD();
+    virtual void UnkBE();
+    virtual void UnkBF();
+    virtual bool IsDead(uint32_t);
+};
+
 bool GameScript_mem_Actor_SetRestrained(void*, uint32_t, void* apSelf, bool arg1)
 {
     typedef bool (*SlotFn)(void*, uint32_t);
-    void* const* vtable = *reinterpret_cast<void* const* const*>(apSelf);
-    bool retVal = !reinterpret_cast<SlotFn>(vtable[192])(apSelf, 0);
+    bool retVal = !reinterpret_cast<Actor*>(apSelf)->IsDead(0);
     if (retVal) {
         Actor_SetRestrained(apSelf, arg1);
         if (arg1) {
@@ -3977,14 +4242,15 @@ uint64_t GameScript_LogFormError_TESForm(uint64_t, uint64_t, uint64_t, uint32_t,
 uint64_t AIProcess_SetAvoidPlayer(AIProcess*, uint8_t);
 
 
-uint64_t GameScript_mem_Actor_SetAvoidPlayer(uint64_t apVM, uint64_t auiStackID, Actor* apSelf, uint64_t arg1)
+void GameScript_mem_Actor_SetAvoidPlayer(uint64_t apVM, uint64_t auiStackID, Actor* apSelf, uint64_t arg1)
 {
     AIProcess* pproc = apSelf->pCurrentProcess;
     if (!(pproc == 0)) {
-        return AIProcess_SetAvoidPlayer(pproc, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg1))));
+        AIProcess_SetAvoidPlayer(pproc, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg1))));
+        return;
     } else {
-        const uint64_t callResult561 = GameScript_LogFormError_TESForm(reinterpret_cast<uint64_t>(apSelf), reinterpret_cast<uintptr_t>("has no AI process, so cannot SetAvoidPlayer on it."), apVM, static_cast<uint32_t>(auiStackID), BSScript::ErrorLogger::ERR_ERROR);
-        return callResult561;
+        GameScript_LogFormError_TESForm(reinterpret_cast<uint64_t>(apSelf), reinterpret_cast<uintptr_t>("has no AI process, so cannot SetAvoidPlayer on it."), apVM, static_cast<uint32_t>(auiStackID), BSScript::ErrorLogger::ERR_ERROR);
+        return;
     }
 }
 }   // namespace ns_GameScript_mem_Actor_SetAvoidPlayer
@@ -4475,126 +4741,6 @@ struct IVirtualMachine {
     virtual void PostCachedErrorToLogger(void* errorMessage, unsigned int stackId, int severity) {}
 };
 
-// Stand-in for the actor class: only the virtual slots up to the one this function calls.
-struct Actor {
-    virtual void Slot000() {}
-    virtual void GetFormComponentType() {}
-    virtual void InitializeDataComponent() {}
-    virtual void ClearDataComponent() {}
-    virtual void InitComponent() {}
-    virtual void Slot005() {}
-    virtual void Slot006() {}
-    virtual void InitializeData() {}
-    virtual void ClearData() {}
-    virtual void Load() {}
-    virtual void LoadPartial() {}
-    virtual void LoadEdit() {}
-    virtual void CreateDuplicateForm() {}
-    virtual void AddChange() {}
-    virtual void RemoveChange() {}
-    virtual void FindInFileFast() {}
-    virtual void CheckSaveGame() {}
-    virtual void SaveGame() {}
-    virtual void LoadGame() {}
-    virtual void InitLoadGame() {}
-    virtual void FinishLoadGame() {}
-    virtual void Revert() {}
-    virtual void InitItemImpl() {}
-    virtual void GetRevertFile() {}
-    virtual void GetDescriptionOwnerFile() {}
-    virtual void GetSavedFormType() {}
-    virtual void GetFormDetailedString() {}
-    virtual void GetKnown() {}
-    virtual void GetRandomAnim() {}
-    virtual void GetPlayable() {}
-    virtual void IsHeadingMarker() {}
-    virtual void IsHeadtrackMarker() {}
-    virtual void GetDangerous() {}
-    virtual void QHasCurrents() {}
-    virtual void GetObstacle() {}
-    virtual void QIsLODLandObject() {}
-    virtual void GetOnLocalMap() {}
-    virtual void GetMustUpdate() {}
-    virtual void SetOnLocalMap() {}
-    virtual void GetIgnoredBySandbox() {}
-    virtual void SetDelete() {}
-    virtual void SetAltered() {}
-    virtual void SaveObjectBound() {}
-    virtual void LoadObjectBound() {}
-    virtual void SavePreviewTransform() {}
-    virtual void LoadPreviewTransform() {}
-    virtual void IsBoundObject() {}
-    virtual void IsObject() {}
-    virtual void IsMagicItem() {}
-    virtual void IsWater() {}
-    virtual void Slot050() {}
-    virtual void Slot051() {}
-    virtual void GetRefCount() {}
-    virtual void GetTextForParsedSubTag() {}
-    virtual void Copy() {}
-    virtual void BelongsInGroup() {}
-    virtual void CreateGroupData() {}
-    virtual void GetFormEditorIDLength() {}
-    virtual void GetFormEditorID() {}
-    virtual void SetFormEditorID() {}
-    virtual void IsParentForm() {}
-    virtual void IsParentFormTree() {}
-    virtual void IsFormTypeChild() {}
-    virtual void LoopingActivate() {}
-    virtual void Activate() {}
-    virtual void SetFormID() {}
-    virtual void GetObjectTypeName() {}
-    virtual void QAvailableInGame() {}
-    virtual void GetObjectTemplate() {}
-    virtual void GetPreviewTransform() {}
-    virtual void GetSoundTagComponent() {}
-    virtual void GetFilledSlots() {}
-    virtual void GetFilledSlotsImpl() {}
-    virtual void GetDesirability() {}
-    virtual void Predestroy() {}
-    virtual void PreModelLoaderQueueing() {}
-    virtual void Slot076() {}
-    virtual void Slot077() {}
-    virtual void IsTalking() {}
-    virtual void ForceEditorLocation() {}
-    virtual void Update3DPosition() {}
-    virtual void UpdateSoundCallBack() {}
-    virtual void SetDialoguewithPlayer() {}
-    virtual void AddDynamicIdleCRC() {}
-    virtual void GetPreviousDynamicIdleCRCS() {}
-    virtual void GetFullLODRef() {}
-    virtual void SetFullLODRef() {}
-    virtual void GetSequencer() {}
-    virtual void QCanUpdateSync() {}
-    virtual void GetAllowPromoteToPersistent() {}
-    virtual void DoesFloat() {}
-    virtual void CheckForCurrentAliasPackage() {}
-    virtual void GetCurrentScene() {}
-    virtual void SetCurrentScene() {}
-    virtual void UpdateInDialogue() {}
-    virtual void GetExclusiveBranch() {}
-    virtual void SetExclusiveBranch() {}
-    virtual void StopCurrentDialogue() {}
-    virtual void FadeCurrentDialogue() {}
-    virtual void PauseCurrentDialogue() {}
-    virtual void ResumeCurrentDialogue() {}
-    virtual void SetActorCause() {}
-    virtual void GetActorCause() {}
-    virtual void GetActorWidthOrRefDiameter() {}
-    virtual void GetActorHeightOrRefBound() {}
-    virtual void GetStartingAngle() {}
-    virtual void GetStartingLocation() {}
-    virtual void SetStartingPosition() {}
-    virtual void UpdateRefLight() {}
-    virtual void RemoveItem() {}
-    virtual void AddWornOutfitImpl() {}
-    virtual void AddWornItem() {}
-    virtual void Slot112() {}
-    virtual void Slot113() {}
-    virtual void SetEquipStateLocked() {}
-    virtual void SendContainerChangedEvent() {}
-    virtual void UnequipSlotVirtual(unsigned int slot, void* extra) {}
-};
 
 struct CachedErrorMessageBase {
     void* vtable;
@@ -4617,7 +4763,7 @@ void BSFixedString_dtor(BSFixedString* name);
 void GameScript_mem_Actor_UnequipItemSlot(IVirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, int arg1)
 {
     if ((unsigned int)arg1 < 44) {
-        apSelf->UnequipSlotVirtual((unsigned int)arg1, nullptr);
+        apSelf->UnequipArmorFromSlot((unsigned int)arg1, nullptr);
     } else {
         char sbuffer[0x400];
         FormatTextBuffer(sbuffer, 0x400, "Slot of %u is out of range", arg1);
@@ -5034,14 +5180,6 @@ public:
 };
 
 // The virtual functions an actor adds, in the order of its table
-class Actor : public TESObjectREFR
-{
-public:
-    virtual void PlayPickUpSound(TESBoundObject* apBoundObj, bool abPickUp, bool abUse);
-    virtual float GetHeading() const;
-    virtual void SetAvoidanceDisabled(bool abTF);
-    virtual void DrawWeaponMagicHands(bool abDraw);
-};
 
 namespace GameScript {
 
@@ -6504,11 +6642,6 @@ void GameScript_BindActorToScript_mem_Actor_GetLightLevel_Actor_GetLightLevel(vo
 
 // @f4 0x141391000  game/script/bindings/BGSActorBindings.cpp:3297
 namespace ns_GameScript_BindActorToScript_mem_Actor_GetNoBleedoutRecovery_Actor_GetNoBleedoutRecovery {
-struct Actor
-{
-    unsigned char unknown[0x43c];
-    unsigned uiFlags;
-};
 
 unsigned char GameScript_BindActorToScript_mem_Actor_GetNoBleedoutRecovery_Actor_GetNoBleedoutRecovery(void*, void*, const Actor* apSelf)
 {
@@ -6704,10 +6837,6 @@ public:
     virtual bool IsChild() const;
 };
 
-class Actor : public TESObjectREFR
-{
-};
-
 namespace GameScript {
 
 // src: STRING "IsChild" (native function of the script class Actor)
@@ -6748,11 +6877,6 @@ void GameScript_BindActorToScript_mem_Actor_IsDoingFavor_Actor_IsDoingFavor(void
 
 // @f4 0x141391100  game/script/bindings/BGSActorBindings.cpp:3328
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsEssential_Actor_IsEssential {
-struct Actor
-{
-    unsigned char unknown[0x43c];
-    unsigned uiFlags;
-};
 
 unsigned char GameScript_BindActorToScript_mem_Actor_IsEssential_Actor_IsEssential(void*, void*, const Actor* apSelf)
 {
@@ -6834,13 +6958,13 @@ struct Object;
 struct Operations
 {
     void* preceding[254];
-    void (*invoke)(Object*);
+    void (*IsInCombat)(Object*);
 };
 struct Object { Operations* operations; };
 
 void GameScript_BindActorToScript_mem_Actor_IsInCombat_Actor_IsInCombat(void*, void*, Object* apSelf)
 {
-    apSelf->operations->invoke(apSelf);
+    apSelf->operations->IsInCombat(apSelf);
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsInCombat_Actor_IsInCombat
 
@@ -7314,9 +7438,6 @@ public:
     unsigned int uiMovementFlags;
     unsigned int uiWeaponFlags;
 };
-class Actor : public TESObjectREFR, public MagicTarget, public ActorState
-{
-};
 
 namespace GameScript {
 
@@ -7335,23 +7456,18 @@ struct Object;
 struct Operations
 {
     void* preceding[78];
-    void (*invoke)(Object*);
+    void (*IsTalking)(Object*);
 };
 struct Object { Operations* operations; };
 
 void GameScript_BindActorToScript_mem_Actor_IsTalking_Actor_IsTalking(void*, void*, Object* apSelf)
 {
-    apSelf->operations->invoke(apSelf);
+    apSelf->operations->IsTalking(apSelf);
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsTalking_Actor_IsTalking
 
 // @f4 0x141391340  game/script/bindings/BGSActorBindings.cpp:3348
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsTrespassing_Actor_IsTrespassing {
-struct Actor
-{
-    unsigned char unknown[0x43c];
-    unsigned uiFlags;
-};
 
 unsigned char GameScript_BindActorToScript_mem_Actor_IsTrespassing_Actor_IsTrespassing(void*, void*, const Actor* apSelf)
 {
@@ -8599,7 +8715,7 @@ struct SinkVTable {
     void* slot_20;
     void* slot_28;
     void* (*current)(IObjectHandlePolicy* self);
-    void* (*open)(IObjectHandlePolicy* self, uint32_t kind, void* context);
+    void* (*GetHandleForObject)(IObjectHandlePolicy* self, uint32_t kind, void* context);
 };
 struct IObjectHandlePolicy {
     SinkVTable* vtable;
@@ -8619,7 +8735,7 @@ struct SourceVTable {
     void* slot_48;
     void* slot_50;
     void* slot_58;
-    bool (*probe)(IVirtualMachine* self, void* payload, uint32_t* result);
+    bool (*GetTypeIDForScriptObject)(IVirtualMachine* self, void* payload, uint32_t* result);
     void* slot_0x68;
     void* slot_70;
     void* slot_78;
@@ -8660,7 +8776,7 @@ struct SourceVTable {
     void* slot_190;
     void* slot_198;
     void* slot_1a0;
-    void* (*target)(IVirtualMachine* self);
+    void* (*GetObjectBindPolicy)(IVirtualMachine* self);
 };
 struct IVirtualMachine {
     SourceVTable* vtable;
@@ -8677,10 +8793,10 @@ void BSScript_Internal_BindCObject_Actor_BGSActorBindings(BSTSmartPointer_BSScri
         held = holder->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
-    if (arVM->vtable->probe(arVM, &held->sName, &value)) {
-        void* item = akHandlePolicy->vtable->open(akHandlePolicy, 0x41, akCObj);
+    if (arVM->vtable->GetTypeIDForScriptObject(arVM, &held->sName, &value)) {
+        void* item = akHandlePolicy->vtable->GetHandleForObject(akHandlePolicy, 0x41, akCObj);
         if (akHandlePolicy->vtable->accept(akHandlePolicy, value, item) || item == akHandlePolicy->vtable->current(akHandlePolicy)) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->target(arVM), holder, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->GetObjectBindPolicy(arVM), holder, item);
         }
     }
     if (held) {
@@ -9498,7 +9614,7 @@ public:
     virtual void LoadObjectBound();
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform();
-    virtual bool Check170();
+    virtual bool IsBoundObject();
 };
 
 extern "C" bool TESObjectREFR_WearingObject(void* a, Actor* b, int c);
@@ -9526,7 +9642,7 @@ public:
 void BGSListForm::Visit(Ctx* arFunc)
 {
     for (Actor* actor : ArrayOfForms) {
-        if (actor->Check170()) {
+        if (actor->IsBoundObject()) {
             if (TESObjectREFR_WearingObject(*arFunc->apSelf, actor, 0)) {
                 *arFunc->bretVal = 1;
                 break;
@@ -9744,7 +9860,7 @@ typedef void (*ReportError)(IVirtualMachine*, CachedErrorMessage*, uint32_t, uin
 struct ScriptLogDispatch
 {
     void* inheritedSlots[60];
-    ReportError reportError;
+    ReportError PostCachedErrorToLogger;
 };
 
 struct IVirtualMachine
@@ -9766,7 +9882,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
     message.dispatchTable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     message.text = aFunctorOrString;
     BSFixedString_ctor(&message.cachedText);
-    dispatchTable->reportError(this, &message, aStackID, aSeverity);
+    dispatchTable->PostCachedErrorToLogger(this, &message, aStackID, aSeverity);
     BSFixedString_dtor(&message.cachedText);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -10140,51 +10256,10 @@ void* BSScript_ArrayWrapper_Actor_ctor_BGSActorBindings(void* apArg1)
 }   // namespace ns_BSScript_ArrayWrapper_Actor_ctor_BGSActorBindings
 
 // @f4 0x141395170  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_BGSEquipSlot_ctor {
-struct ScriptEntry;
-struct ScriptStorage;
-
-uint32_t* BSTArrayBase_ctor(uint32_t* count);
-
-struct BSScrapArray_BGSEquipSlot_ptr
-{
-    struct Storage
-    {
-        ScriptStorage* pScrapHeap;
-        ScriptEntry* pBuffer;
-        uint32_t uiAllocSize;
-    } storage;
-
-    uint32_t count;
-
-    BSScrapArray_BGSEquipSlot_ptr* BSScrapArray_BGSEquipSlot_ctor();
-};
-
-BSScrapArray_BGSEquipSlot_ptr* BSScrapArray_BGSEquipSlot_ptr::BSScrapArray_BGSEquipSlot_ctor()
-{
-    storage.pScrapHeap = 0;
-    storage.pBuffer = 0;
-    storage.uiAllocSize = 0;
-    BSTArrayBase_ctor(&count);
-    return this;
-}
-}   // namespace ns_BSScrapArray_BGSEquipSlot_ctor
+template BSScrapArray<BGSEquipSlot const*>::BSScrapArray();
 
 // @f4 0x1413951a0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_ctor {
-struct BSTArray_BGSEquipSlot_ptr_BSScrapArrayAllocator { ScrapHeap* pScrapHeap; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
-
-void BSTArrayBase_ctor(void* apThis);
-
-void** BSTArray_BGSEquipSlot_BSScrapArrayAllocator_ctor(BSTArray_BGSEquipSlot_ptr_BSScrapArrayAllocator* apThis)
-{
-	apThis->pScrapHeap = nullptr;
-	apThis->pBuffer = nullptr;
-	apThis->uiAllocSize = 0;
-	BSTArrayBase_ctor(reinterpret_cast<void**>(apThis) + 3);
-	return reinterpret_cast<void**>(apThis);
-}
-}   // namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_ctor
+template BSTArray<BGSEquipSlot const*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x1413951f0  game/script/BGSGameScriptDelayFunctor.h:131
 namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_AttachAshPileFunctor {
@@ -11287,44 +11362,10 @@ uint64_t GameScript_A0x930aebc0_SetSubGraphFloatVariableFunctor_ctor(uint64_t se
 }   // namespace ns_GameScript_A0x930aebc0_SetSubGraphFloatVariableFunctor_ctor
 
 // @f4 0x141399330
-namespace ns_BSScrapArray_BGSEquipSlot_dtor {
-struct BGSEquipSlot;  // BGSEquipSlot
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<BGSEquipSlot*, BSScrapArrayAllocator>
-struct BGSEquipSlotPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_BGSEquipSlot_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void BGSEquipSlotPtrArrayScrap::BSScrapArray_BGSEquipSlot_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_BGSEquipSlot_dtor
+template BSScrapArray<BGSEquipSlot const*>::~BSScrapArray();
 
 // @f4 0x141399360  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_dtor {
-void BSScrapArrayAllocator_Deallocate(void* array);
-void BSTArrayBase_dtor(void* base);
-
-// src: REASONED; Releases the small array storage and base.
-void BSTArray_BGSEquipSlot_BSScrapArrayAllocator_dtor(void* array) {
-    auto bytes = static_cast<unsigned char*>(array);
-    if (*reinterpret_cast<void**>(bytes + 8)) {
-        BSScrapArrayAllocator_Deallocate(array);
-        reinterpret_cast<BSTArrayBase*>(bytes + 0x18)->size = 0;
-    }
-    BSTArrayBase_dtor(bytes + 0x18);
-}
-}   // namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_dtor
+template BSTArray<BGSEquipSlot const*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x1413993b0  game/script/BGSGameScriptDelayFunctor.h:132
 namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_AttachAshPileFunctor {
@@ -16552,30 +16593,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_TESObjectREFR(BSSc
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_TESObjectREFR
 
 // @f4 0x14139ee00  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BGSEquipSlot_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BGSEquipSlot_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_Clear
+template void BSTArray<BGSEquipSlot const*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14139ee30  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_AttachAshPileFunctor {
@@ -17109,7 +17127,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x6u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x6u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17118,7 +17136,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x6u, handle);
             }
         }
@@ -17145,7 +17163,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x7fu, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x7fu, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17154,7 +17172,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x7fu, handle);
             }
         }
@@ -17181,7 +17199,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0xfu, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0xfu, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17190,7 +17208,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0xfu, handle);
             }
         }
@@ -17217,7 +17235,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x4u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x4u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17226,7 +17244,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x4u, handle);
             }
         }
@@ -17253,7 +17271,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x80u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x80u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17262,7 +17280,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x80u, handle);
             }
         }
@@ -17289,7 +17307,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x5fu, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x5fu, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17298,7 +17316,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x5fu, handle);
             }
         }
@@ -17325,7 +17343,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x9u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x9u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17334,7 +17352,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x9u, handle);
             }
         }
@@ -17418,7 +17436,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x15u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x15u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17427,7 +17445,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x15u, handle);
             }
         }
@@ -17454,7 +17472,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x19u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x19u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17463,7 +17481,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x19u, handle);
             }
         }
@@ -17490,7 +17508,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x53u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x53u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17499,7 +17517,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x53u, handle);
             }
         }
@@ -17526,7 +17544,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0xeu, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0xeu, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17535,7 +17553,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0xeu, handle);
             }
         }
@@ -17772,7 +17790,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x11u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x11u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17781,7 +17799,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x11u, handle);
             }
         }

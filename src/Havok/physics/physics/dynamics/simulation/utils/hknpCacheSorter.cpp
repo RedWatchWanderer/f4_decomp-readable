@@ -1479,34 +1479,11 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 
 // @f4 0x1418eeb70  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_CacheInfo_hkContainerHeapAllocator_clearAndDeallocate {
-// src: PC_PDB_2019 0x1400653a0 (twin 0x1418eeb70)
-
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct CacheInfo {
     uint64_t f[3];
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_CacheInfo_hkContainerHeapAllocator_clearAndDeallocate
+template void hkArray<ns_hkArray_CacheInfo_hkContainerHeapAllocator_clearAndDeallocate::CacheInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1418eec40  Havok/common/base/container/blockstream/hkBlockStreamBaseRange.inl:70
 namespace ns_hkBlockStreamBase_Range_setEndPointExclusive {

@@ -35,7 +35,7 @@ class IFunction : public BSIntrusiveRefCounted
     virtual void Slot6() = 0;
     virtual void Slot7() = 0;
     virtual bool IsNative() const = 0;
-    virtual bool IsStatic() const = 0;
+    virtual bool GetIsStatic() const = 0;
 };
 struct IFunctionPtr
 {
@@ -160,7 +160,7 @@ bool ObjectTypeInfo::BindNativeFunction(IFunction* apFunction, ErrorLogger& arEr
         const BSFixedString& sstateName = apFunction->GetStateName();
         const BSFixedString& sfuncName = apFunction->GetName();
         bool bisEmptyState = sstateName.pData == sEmptyStateNameC_BSScriptObjectTypeInfo.pData;
-        bool bStatic = apFunction->IsStatic();
+        bool bStatic = apFunction->GetIsStatic();
         if (!(sobjName.pData == sName.pData))
         {
             FormatTextBuffer(serrorText, sizeof(serrorText),
@@ -294,9 +294,9 @@ bool ObjectTypeInfo::BindNativeFunction(IFunction* apFunction, ErrorLogger& arEr
                 if (pfunc->spFunction.pPtr->GetName().pData != sfuncName.pData)
                     continue;
                 IFunction* existing = pfunc->spFunction.pPtr;
-                bool isStatic = apFunction->IsStatic();
-                if (existing->IsStatic() == isStatic &&
-                    (apFunction->IsStatic() ||
+                bool isStatic = apFunction->GetIsStatic();
+                if (existing->GetIsStatic() == isStatic &&
+                    (apFunction->GetIsStatic() ||
                      pfunc->spFunction.pPtr->GetStateName().pData == sstateName.pData))
                 {
                     if (BSScript_SignaturesMatch(pfunc->spFunction.pPtr, apFunction))

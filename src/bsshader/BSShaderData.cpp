@@ -349,9 +349,9 @@ struct NiTriShape;
 struct BSTriShape;
 struct ShapeDispatch {
   void (*baseMethods[10])();
-  BSTriShape *(*asTriShape)(void *);
+  BSTriShape *(*IsTriShape)(void *);
   void (*geometryMethods[5])();
-  NiTriShape *(*asNiTriShape)(void *);
+  NiTriShape *(*IsNiTriShape)(void *);
 };
 struct NiAVObject {
   ShapeDispatch *dispatch;
@@ -382,12 +382,12 @@ void BSShaderData_SetupShaderFlags(BSShaderData &options, BSShaderProperty *apSh
                    NiAVObject *apObject, bool abCheckVertexColors, bool abSwap) {
   bool bskinned = false;
   if (apObject) {
-    if (apObject->dispatch->asNiTriShape(apObject)) {
+    if (apObject->dispatch->IsNiTriShape(apObject)) {
       NiTriShape *geometry = static_cast<NiTriShape *>(apObject);
       bskinned = geometry->skin != 0;
       if (abCheckVertexColors)
         options.bVertexColors = geometry->data->colors != 0;
-    } else if (apObject->dispatch->asTriShape(apObject)) {
+    } else if (apObject->dispatch->IsTriShape(apObject)) {
       BSTriShape *geometry = static_cast<BSTriShape *>(apObject);
       bskinned = geometry->skin != 0;
       if (abCheckVertexColors)
@@ -485,7 +485,7 @@ public:
     virtual uint64_t DeleteThis(uint64_t, uint64_t) = 0;
 };
 
-uint32_t SetupTexturesLightingShader(BSShaderData* self, uint64_t apShaderProp)
+void SetupTexturesLightingShader(BSShaderData* self, uint64_t apShaderProp)
 {
     const uint64_t value101 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<char*>(self) + 0x1d0);
     const uint64_t value171 = *reinterpret_cast<const uint64_t*>(apShaderProp + 0x58);
@@ -506,7 +506,6 @@ uint32_t SetupTexturesLightingShader(BSShaderData* self, uint64_t apShaderProp)
     const uint64_t value661 = *reinterpret_cast<const uint64_t*>(apShaderProp + 0x58);
     const uint32_t value701 = self->eClampMode;
     *reinterpret_cast<uint32_t*>(value661 + 0x70) = value701;
-    return value701;
 }
 }   // namespace ns_BSShaderData_SetupTexturesLightingShader
 
@@ -4771,7 +4770,7 @@ void BSLightingShaderProperty::BSLightingShaderProperty_SetBackLightPower(float 
 
 // @f4 0x1427ca010  bsshader/shaders/BSEffectShaderProperty.h:201
 namespace ns_BSEffectShaderProperty_SetBaseColor_NiColorA {
-uint32_t BSEffectShaderProperty_SetBaseColor_NiColorA(BSEffectShaderProperty* self, uint64_t aBaseColor)
+void BSEffectShaderProperty_SetBaseColor_NiColorA(BSEffectShaderProperty* self, uint64_t aBaseColor)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aBaseColor);
     const uint64_t value2 = reinterpret_cast<uint64_t>(self->pMaterial);
@@ -4782,7 +4781,6 @@ uint32_t BSEffectShaderProperty_SetBaseColor_NiColorA(BSEffectShaderProperty* se
     *reinterpret_cast<uint32_t*>(value2 + 0x50) = value6;
     const uint32_t value8 = *reinterpret_cast<const uint32_t*>(aBaseColor + 0xc);
     *reinterpret_cast<uint32_t*>(value2 + 0x54) = value8;
-    return value8;
 }
 }   // namespace ns_BSEffectShaderProperty_SetBaseColor_NiColorA
 
@@ -4974,7 +4972,7 @@ void BSEffectShaderProperty::SetEnvmapTextureFilename() { BSFixedString_operator
 }   // namespace ns_BSEffectShaderProperty_SetEnvmapTextureFilename
 
 // @f4 0x1427ca0c0  bsshader/shaders/BSEffectShaderProperty.h:159
-uint32_t BSEffectShaderProperty_SetFalloffData(uint64_t self, uint64_t aFalloffData)
+void BSEffectShaderProperty_SetFalloffData(uint64_t self, uint64_t aFalloffData)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aFalloffData);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x58);
@@ -4985,7 +4983,6 @@ uint32_t BSEffectShaderProperty_SetFalloffData(uint64_t self, uint64_t aFalloffD
     *reinterpret_cast<uint32_t*>(value2 + 0x40) = value6;
     const uint32_t value8 = *reinterpret_cast<const uint32_t*>(aFalloffData + 0xc);
     *reinterpret_cast<uint32_t*>(value2 + 0x44) = value8;
-    return value8;
 }
 
 // @f4 0x1427ca0e0  bsshader/shaders/BSLightingShaderProperty.h:437
@@ -5526,13 +5523,12 @@ extern void* ALPHA_MODE_BLEND_NAMES_1;
 extern void* ALPHA_MODE_BLEND_NAMES_2;
 extern void* ALPHA_MODE_BLEND_NAMES_3;
 
-void* init_ALPHA_MODE_BLEND_NAMES()
+void init_ALPHA_MODE_BLEND_NAMES()
 {
     ALPHA_MODE_BLEND_NAMES = BLEND_MODE_NONE;
     ALPHA_MODE_BLEND_NAMES_1 = BLEND_MODE_STANDARD;
     ALPHA_MODE_BLEND_NAMES_2 = BLEND_MODE_ADDITIVE;
     ALPHA_MODE_BLEND_NAMES_3 = BLEND_MODE_MULTIPLICATIVE;
-    return BLEND_MODE_MULTIPLICATIVE;
 }
 }   // namespace ns_init_ALPHA_MODE_BLEND_NAMES
 

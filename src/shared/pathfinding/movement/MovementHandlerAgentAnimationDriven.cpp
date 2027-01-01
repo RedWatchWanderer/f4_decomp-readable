@@ -582,7 +582,7 @@ void BSTScatterTableBase_KillTable_MovementAgent(BSTScatterTableBase* self, void
 namespace ns_BSPathingStreamRead_Read_NiPoint3 {
 struct VTable {
     void* pTraits;
-    void (*func08)(void* self, void* out);
+    void (*DoRead)(void* self, void* out);
 };
 
 struct BSPathingStreamRead {
@@ -591,9 +591,9 @@ struct BSPathingStreamRead {
 
 extern "C" bool BSPathingStreamRead_Read_NiPoint3(BSPathingStreamRead* self, uint8_t* arRetVal)
 {
-    self->vtable->func08(self, arRetVal);
-    self->vtable->func08(self, arRetVal + 4);
-    self->vtable->func08(self, arRetVal + 8);
+    self->vtable->DoRead(self, arRetVal);
+    self->vtable->DoRead(self, arRetVal + 4);
+    self->vtable->DoRead(self, arRetVal + 8);
     return true;
 }
 }   // namespace ns_BSPathingStreamRead_Read_NiPoint3
@@ -1417,7 +1417,7 @@ void BSTScatterTableKernel_ConstructEntry_MovementAgent(ChainTarget* apEntry, vo
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_MovementAgent
 

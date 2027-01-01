@@ -66,6 +66,7 @@
 #include "layout/BSTBTreePolicy_unsigned_short.h"
 #include "layout/BSTScatterTableBase_unsigned_short_unsigned_short.h"
 #include "layout/BSTScatterTableKernel_unsigned_short_unsigned_int.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -79,17 +80,22 @@ struct BSNavmeshWaypoint {
     uint32_t uiFlags;
 };
 
+struct BSPathingStreamWrite {
+    virtual void Unk00();
+    virtual void DoWrite(float);
+};
+
 extern "C" void BSNavmeshWaypoint_Write(const BSNavmeshWaypoint* self, void* arStream)
 {
     void** vtbl = *reinterpret_cast<void***>(arStream);
     typedef void (*SetFloatFn)(void*, float);
     typedef void (*SetWordFn)(void*, uint16_t);
     typedef void (*SetDwordFn)(void*, uint32_t);
-    reinterpret_cast<SetFloatFn>(vtbl[1])(arStream, self->Position_x);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(self->Position_x);
     vtbl = *reinterpret_cast<void***>(arStream);
-    reinterpret_cast<SetFloatFn>(vtbl[1])(arStream, self->Position_y);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(self->Position_y);
     vtbl = *reinterpret_cast<void***>(arStream);
-    reinterpret_cast<SetFloatFn>(vtbl[1])(arStream, self->Position_z);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(self->Position_z);
     vtbl = *reinterpret_cast<void***>(arStream);
     reinterpret_cast<SetWordFn>(vtbl[6])(arStream, self->usTriangleIndex);
     vtbl = *reinterpret_cast<void***>(arStream);
@@ -107,17 +113,22 @@ struct BSNavmeshWaypoint {
     uint32_t uiFlags;
 };
 
+struct BSPathingStreamRead {
+    virtual void Unk00();
+    virtual void DoRead(void*);
+};
+
 extern "C" void BSNavmeshWaypoint_Read(BSNavmeshWaypoint* self, void* arStream)
 {
     void** vtbl = *reinterpret_cast<void***>(arStream);
     typedef void (*Fn8)(void*, void*);
     typedef void (*Fn30)(void*, void*);
     typedef void (*Fn20)(void*, void*);
-    reinterpret_cast<Fn8>(vtbl[1])(arStream, &self->Position_x);
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(&self->Position_x);
     vtbl = *reinterpret_cast<void***>(arStream);
-    reinterpret_cast<Fn8>(vtbl[1])(arStream, &self->Position_y);
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(&self->Position_y);
     vtbl = *reinterpret_cast<void***>(arStream);
-    reinterpret_cast<Fn8>(vtbl[1])(arStream, &self->Position_z);
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(&self->Position_z);
     vtbl = *reinterpret_cast<void***>(arStream);
     reinterpret_cast<Fn30>(vtbl[6])(arStream, &self->unk0c);
     vtbl = *reinterpret_cast<void***>(arStream);
@@ -1910,12 +1921,12 @@ int32_t BSNavmesh::GetDoorPortalArrayIndex(uint16_t aiTriangleIndex)
 namespace ns_BSNavmesh_Write {
 class BSPathingStreamWrite {
 public:
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
     virtual bool WriteBytes(const void*, uint32_t) = 0;
     virtual bool WriteByte(uint8_t) = 0;
     virtual bool WriteShort(uint16_t) = 0;
     virtual bool WriteInt(uint32_t) = 0;
-    virtual bool WriteVersion(uint32_t) = 0;
+    virtual bool DoWrite(uint32_t) = 0;
 };
 
 class BSPathingCell {
@@ -2006,7 +2017,7 @@ static void WriteArray(BSPathingStreamWrite& stream, const BSTArray<T>& array)
 // src: PC_PDB_2019 0x1424af810
 void BSNavmesh::Write(BSPathingStreamWrite& aStream)
 {
-    aStream.WriteVersion(15);
+    aStream.DoWrite(15);
     if (spParentCell) {
         const uint32_t extensionType = spParentCell->GetType();
         aStream.WriteInt(extensionType);
@@ -6896,7 +6907,7 @@ struct BSTScatterTableEntry_unsigned_short_unsigned_short { uint16_t Key; uint16
 struct BSTScatterTableBase { uint32_t field_0; uint32_t uiSize; uint64_t field_8; uint64_t pTerminator; uint64_t field_18; BSTScatterTableEntry_unsigned_short_unsigned_short* pTable; };
 extern "C" { int BSNavmesh_lambda_aaba3fac_operator_call(void* context, uint16_t keyA, uint16_t keyB); }
 // src: reasoned name (iterates occupied slots and calls back).
-int VisitOccupiedSlots(BSTScatterTableBase* owner, void* aFunctor)
+void VisitOccupiedSlots(BSTScatterTableBase* owner, void* aFunctor)
 {
     BSTScatterTableEntry_unsigned_short_unsigned_short* slots = owner->pTable;
     BSTScatterTableEntry_unsigned_short_unsigned_short* end2 = nullptr;
@@ -6924,7 +6935,6 @@ int VisitOccupiedSlots(BSTScatterTableBase* owner, void* aFunctor)
             do { ++it; } while (it < end1 && it->pNext == nullptr);
         } while (it != end2);
     }
-    return result;
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_aaba3fac
 
@@ -10204,22 +10214,7 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_ushort(void* apArg1, unsigned char 
 }
 
 // @f4 0x1424beee0  bscore/BSTArray.inl:602
-namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_Add_BSNavmesh {
-// BSTArray<ushort, BSTArrayHeapAllocator>
-struct UshortArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(uint16_t&& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t UshortArray::Add(uint16_t&& amValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(uint16_t));
-    new (&static_cast<uint16_t*>(data)[iindex]) uint16_t(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_Add_BSNavmesh
+template unsigned int BSTArray<unsigned short, BSTArrayHeapAllocator>::Add(unsigned short&&);
 
 // @f4 0x1424bef40  bscore/BSTArray.inl:584
 struct IndexArray
@@ -10246,20 +10241,11 @@ uint32_t IndexArray::BSTArray_BSNavmeshEdge_BSTArrayHeapAllocator_Add(const uint
 
 // @f4 0x1424befa0  bscore/BSTArray.inl:616
 namespace ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_Add_2 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_Add();
+struct DisabledLink {
+    uint32_t f[3];   // size 0xc
 };
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_Add()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 12);
-}
 }   // namespace ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_Add_2
+template unsigned int BSTArray<ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_Add_2::DisabledLink, BSTArrayHeapAllocator>::Add();
 
 // @f4 0x1424befe0  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_BSNavmeshObstacleData {
@@ -10306,21 +10292,11 @@ uint32_t BSTObjectArena_Add_BSNavmeshObstacleData(BSTObjectArena* object, NiPoin
 
 // @f4 0x1424bf040  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSNavmeshEdge_BSTArrayHeapAllocator_AddUninitialized {
-struct BSNavmeshEdge;  // BSNavmeshEdge
-
-// BSTArray<BSNavmeshEdge, BSTArrayHeapAllocator>
-struct BSNavmeshEdgeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshEdge {
+    uint32_t f[1];   // size 0x4
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSNavmeshEdgeArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 4  /* sizeof(BSNavmeshEdge) */);
-}
 }   // namespace ns_BSTArray_BSNavmeshEdge_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSNavmeshEdge_BSTArrayHeapAllocator_AddUninitialized::BSNavmeshEdge, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1424bf080  bscore/bstbtree.h:151
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_ushort_BSTScrapSet {
@@ -11323,51 +11299,22 @@ void BSNavmeshGrid_IsTriangleInGridCell(const BSNavmeshGrid* grid, void* aiTrian
 
 // @f4 0x1424c0070  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_MoveItems {
-struct BSNavmeshClosedDoorInfo;  // BSNavmeshClosedDoorInfo
-
-// BSTArray<BSNavmeshClosedDoorInfo, BSTArrayHeapAllocator>
-struct BSNavmeshClosedDoorInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshClosedDoorInfo {
+    uint64_t f[2];   // size 0x10
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSNavmeshClosedDoorInfoArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(BSNavmeshClosedDoorInfo) */);
-}
 }   // namespace ns_BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_MoveItems::BSNavmeshClosedDoorInfo, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1424c00a0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_MoveItems {
-struct BSNavmeshVertex;  // BSNavmeshVertex
-
-// BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator>
-struct BSNavmeshVertexArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshVertex {
+    uint32_t f[3];   // size 0xc
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSNavmeshVertexArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 12  /* sizeof(BSNavmeshVertex) */);
-}
 }   // namespace ns_BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_MoveItems::BSNavmeshVertex, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1424c00d0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSNavmeshObstacleUndoData {
-struct NiPointerBSNavmeshObstacleUndoData;  // NiPointer<BSNavmeshObstacleUndoData>
-
-// BSTArray<NiPointer<BSNavmeshObstacleUndoData>, BSTArrayHeapAllocator>
-struct NiPointerBSNavmeshObstacleUndoDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void NiPointerBSNavmeshObstacleUndoDataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(NiPointer<BSNavmeshObstacleUndoData>) */);
-}
-}   // namespace ns_BSTArray_MoveItems_BSNavmeshObstacleUndoData
+template void BSTArray<NiPointer<BSNavmeshObstacleUndoData>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1424c0100  bscore/bstbtree.h:952
 void BSTBTreePolicy_MoveToNode_ushort_BSTScrapSet(int64_t apDestNode,uint32_t auiDestIndex,int64_t apSourceNode,uint64_t auiSourceIndex,uint32_t auiCount)
@@ -11609,7 +11556,7 @@ namespace ns_BSPathingStream_Trait_BSNavmeshWaypoint_Read {
 class BSPathingStreamRead {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DoRead() = 0;
 };
 class DispatchInterface_20 {
 public:
@@ -11642,7 +11589,7 @@ public:
 
 uint8_t BSPathingStream_Trait_BSNavmeshWaypoint_Read(uint64_t arStream, uint64_t arVal)
 {
-    reinterpret_cast<BSPathingStreamRead*>(arStream)->Invoke();
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead();
     reinterpret_cast<DispatchInterface_20*>(arStream)->DoRead(arVal + 0x4);
     reinterpret_cast<DispatchInterface_2d*>(arStream)->DoRead(arVal + 0x8);
     reinterpret_cast<DispatchInterface_3a*>(arStream)->DoRead(arVal + 0xc);
@@ -12423,19 +12370,7 @@ void BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_RemoveFast(ResourceA
 }
 
 // @f4 0x1424c0ea0  bscore/BSTArray.inl:1146
-void BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 12);
-    array->elements.size -= count;
-}
+template void BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1424c0f00  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSNavmeshObstacleUndoData {
@@ -12648,24 +12583,7 @@ void** BSTObjectArena_Reserve_BSNavmeshObstacleData(BSTObjectArena* queue)
 }   // namespace ns_BSTObjectArena_Reserve_BSNavmeshObstacleData
 
 // @f4 0x1424c1230  bscore/BSTArray.inl:451
-namespace ns_BSTArray_int_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_int_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_int_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 4);
-}
-}   // namespace ns_BSTArray_int_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<int, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1424c1290  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_ushort_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
@@ -12988,43 +12906,7 @@ void IndexTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_ushort(cons
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_ushort
 
 // @f4 0x1424c18b0  bscore/BSTArray.inl:380
-namespace ns_BSTArray_int_BSScrapArrayAllocator_SetSize {
-class ScrapHeap;
-
-// BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Reallocate(BSScrapArrayAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<int, BSScrapArrayAllocator>
-struct IntArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool IntArrayScrap::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, 4  /* sizeof(int) */);
-        } else {
-            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(int) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_int_BSScrapArrayAllocator_SetSize
+template bool BSTArray<int, BSScrapArrayAllocator>::SetSize(unsigned int);
 
 // @f4 0x1424c1970  bspathfinding/BSNavmeshGrid.h:184
 namespace ns_BSNavmeshGrid_SetTriangleData {
@@ -13157,7 +13039,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t DoWrite(uint32_t) = 0;
 };
 class DispatchInterface_4c {
 public:
@@ -13177,7 +13059,7 @@ uint8_t BSPathingStream_Trait_BSNavmeshWaypoint_Write(uint64_t arStream, BSNavme
     const float value8 = arVal->Position.z;
     reinterpret_cast<DispatchInterface_33*>(arStream)->DoWrite(value8);
     const uint16_t value11 = arVal->usTriangleIndex;
-    reinterpret_cast<DispatchInterface_40*>(arStream)->Invoke(static_cast<uint32_t>(value11));
+    reinterpret_cast<DispatchInterface_40*>(arStream)->DoWrite(static_cast<uint32_t>(value11));
     const uint32_t value14 = arVal->uiFlags;
     reinterpret_cast<DispatchInterface_4c*>(arStream)->DoWrite(value14);
     return 1;
@@ -13552,7 +13434,7 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 class BSPathingStreamWrite
 {
 public:
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
     virtual void FUN_vslot01();
     virtual void FUN_vslot02();
     virtual void FUN_vslot03();

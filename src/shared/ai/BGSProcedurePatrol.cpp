@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSProcedurePatrol in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
 #include <intrin.h>
@@ -47,6 +48,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
 #include "shared/IBSTCreator.h"
 class IProcedureTreeExecState;
 
@@ -1657,8 +1659,8 @@ struct SavedPath {
 struct PathingStreamSaveGame {
   struct Methods {
     void *baseMethods[12];
-    void (*writePath)(PathingStreamSaveGame *, SavedPath **);
-    void (*writeLocation)(PathingStreamSaveGame *, const void *);
+    void (*DoWritePathingRequest)(PathingStreamSaveGame *, SavedPath **);
+    void (*DoWritePathingSolution)(PathingStreamSaveGame *, const void *);
   } *methods;
   BGSSaveFormBuffer *apSaveGameBuffer;
 };
@@ -1668,7 +1670,7 @@ extern void PathingStreamSaveGame_dtor(PathingStreamSaveGame *);
 struct ProcedurePart {
   struct Methods {
     void *baseMethods[5];
-    void (*saveValue)(ProcedurePart *, BGSSaveFormBuffer *);
+    void (*SaveGame)(ProcedurePart *, BGSSaveFormBuffer *);
     void (*saveState)(ProcedurePart *, BGSSaveFormBuffer *, void *);
   } *methods;
 };
@@ -1689,7 +1691,7 @@ void BGSProcedurePatrolExecState_SaveGame(const ProcedureState *state, BGSSaveFo
   bool hasTarget = state->pUseIdleMarkerExecState != 0;
   bool hasDestination = state->pSitSleepExecState != 0;
   out->SaveData(&state->fStandardPatrolPointRadius, sizeof(state->fStandardPatrolPointRadius));
-  state->pPatrolData->methods->saveValue(state->pPatrolData, out);
+  state->pPatrolData->methods->SaveGame(state->pPatrolData, out);
   out->SaveData(&hasTarget, sizeof(hasTarget));
   if (state->pUseIdleMarkerExecState)
     state->pUseIdleMarkerExecState->methods->saveState(state->pUseIdleMarkerExecState, out, context);
@@ -1701,7 +1703,7 @@ void BGSProcedurePatrolExecState_SaveGame(const ProcedureState *state, BGSSaveFo
   SavedPath *path = state->spPathRequest;
   if (path)
     _InterlockedIncrement(&path->uiRefCount);
-  stream.methods->writePath(&stream, &path);
+  stream.methods->DoWritePathingRequest(&stream, &path);
   out->SaveData(&state->flags[0], sizeof(bool));
   out->SaveData(&state->flags[1], sizeof(bool));
   out->SaveData(&state->flags[2], sizeof(bool));
@@ -1712,9 +1714,9 @@ void BGSProcedurePatrolExecState_SaveGame(const ProcedureState *state, BGSSaveFo
       _InterlockedIncrement(&next->uiRefCount);
     path = next;
     SavedPath::release(old);
-    stream.methods->writePath(&stream, &path);
+    stream.methods->DoWritePathingRequest(&stream, &path);
   }
-  stream.methods->writeLocation(&stream, &state->spNextPath);
+  stream.methods->DoWritePathingSolution(&stream, &state->spNextPath);
   {
     SavedPath *next = state->spToOneAheadMarkerPathRequest;
     SavedPath *old = path;
@@ -1722,7 +1724,7 @@ void BGSProcedurePatrolExecState_SaveGame(const ProcedureState *state, BGSSaveFo
       _InterlockedIncrement(&next->uiRefCount);
     path = next;
     SavedPath::release(old);
-    stream.methods->writePath(&stream, &path);
+    stream.methods->DoWritePathingRequest(&stream, &path);
   }
   {
     SavedPath *next = state->spOneToTwoAheadMarkerPathRequest;
@@ -1731,7 +1733,7 @@ void BGSProcedurePatrolExecState_SaveGame(const ProcedureState *state, BGSSaveFo
       _InterlockedIncrement(&next->uiRefCount);
     path = next;
     SavedPath::release(old);
-    stream.methods->writePath(&stream, &path);
+    stream.methods->DoWritePathingRequest(&stream, &path);
   }
   SavedPath::release(path);
   PathingStreamSaveGame_dtor(&stream);
@@ -2763,22 +2765,11 @@ uint32_t BSTArray_BSPathingLocation_BSScrapArrayAllocator_Add_BGSProcedurePatrol
 
 // @f4 0x1406f1da0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPathingLocation_BSScrapArrayAllocator_AddUninitialized {
-struct BSPathingLocation;  // BSPathingLocation
-class ScrapHeap;
-
-// BSTArray<BSPathingLocation, BSScrapArrayAllocator>
-struct BSPathingLocationArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BSPathingLocation {
+    uint64_t f[6];   // size 0x30
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPathingLocationArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 48  /* sizeof(BSPathingLocation) */);
-}
 }   // namespace ns_BSTArray_BSPathingLocation_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSPathingLocation_BSScrapArrayAllocator_AddUninitialized::BSPathingLocation, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1406f1de0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSPathingLocation_BSScrapArrayAllocator_Clear {
@@ -2893,24 +2884,11 @@ float PatrolRefData::GetTimeAtRef() {
 
 // @f4 0x1406f1ff0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSPathingLocation_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_BSPathingLocation_BSScrapArrayAllocator_InitialReserve(uint32_t count);
+struct BSPathingLocation {
+    uint64_t f[6];   // size 0x30
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSPathingLocation_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 48);
-}
 }   // namespace ns_BSTArray_BSPathingLocation_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_BSPathingLocation_BSScrapArrayAllocator_InitialReserve::BSPathingLocation, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1406f2030  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedurePatrolParamTypes {
@@ -3128,7 +3106,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePatrol() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePatrol() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3137,7 +3115,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePatrol);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePatrol);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePatrol
 
@@ -3512,10 +3490,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedurePatrol {
 extern float fHk2BSScaleSC_BGSProcedurePatrol;
 extern float fBS2HkScaleSC_BGSProcedurePatrol;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSProcedurePatrol()
+void init_bhkConvert_fBS2HkScaleSC_BGSProcedurePatrol()
 {
     fBS2HkScaleSC_BGSProcedurePatrol = 1.0f / fHk2BSScaleSC_BGSProcedurePatrol;
-    return 1.0f / fHk2BSScaleSC_BGSProcedurePatrol;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedurePatrol
 

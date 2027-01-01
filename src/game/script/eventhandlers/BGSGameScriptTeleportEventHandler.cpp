@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptTeleportEventHandler in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <atomic>
@@ -10,6 +11,7 @@
 #include "shared/Member18_Object.h"
 #include "shared/RefCountedObject.h"
 #include "BSScript_ErrorLogger.h"
+#include "BSFixedString.h"
 
 // @f4 0x14146c010  game/script/eventhandlers/BGSGameScriptTeleportEventHandler.cpp:33
 namespace ns_GameScript_TeleportEventHandler_ctor {
@@ -367,12 +369,6 @@ void GameScript_TeleportEventHandler_DumpEventInformationToLog(uint8_t* self, ui
 // @f4 0x14146c330  game/script/eventhandlers/BGSGameScriptTeleportEventHandler.cpp:100
 namespace ns_BGSGameScriptTeleportEventHandler_lambda_4a19ab8e_operator_call {
 struct lambda_4a19ab8e { const char* apLinePrefix; };   // the members used here
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* a_string);
-};
 
 // Fixed 1 KB text buffer filled by a printf-style formatter.
 struct BSStaticStringT_1024

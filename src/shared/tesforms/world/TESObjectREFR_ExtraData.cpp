@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESObjectREFR_ExtraData in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSSoundHandle.h"
@@ -2311,7 +2312,7 @@ namespace ns_TESObjectREFR_SetOwner {
 struct RefCounted;
 struct RefCountedVtbl {
     void* f00;
-    void (*Release)(__int64 self); // +0x08 (takes the object address as an integer)
+    void (*DeleteThis)(__int64 self); // +0x08 (takes the object address as an integer)
 };
 struct RefCounted {
     RefCountedVtbl* vtbl; // +0x00
@@ -2320,7 +2321,7 @@ struct RefCounted {
 struct TESObjectREFR;
 struct NodeVtbl {
     void* f00[13];
-    int (*SetFlag)(TESObjectREFR* self, int flag); // +0x68
+    int (*AddChange)(TESObjectREFR* self, int flag); // +0x68
 };
 struct TESObjectREFR {
     NodeVtbl* vtbl;    // +0x00
@@ -2340,7 +2341,7 @@ void GetLinkedDoorFromTeleportData_DoorTeleportData_BSPointerHandleSmartPointer(
 void TESObjectREFR::SetOwner(__int64 apOwner)
 {
     ExtraDataList_SetOwnership(spExtraList, apOwner, 0);
-    vtbl->SetFlag(this, 64);
+    vtbl->AddChange(this, 64);
     __int64 source = ExtraDataList_GetTeleport(spExtraList);
 
     TESObjectREFR* linked;
@@ -2353,10 +2354,10 @@ void TESObjectREFR::SetOwner(__int64 apOwner)
     }
     if (linked) {
         ExtraDataList_SetOwnership(linked->spExtraList, 0, 0);
-        linked->vtbl->SetFlag(linked, 64);
+        linked->vtbl->AddChange(linked, 64);
         RefCounted* handle = &linked->handle;
         if ((_InterlockedDecrement(&handle->refCount) & 1023) == 0)
-            handle->vtbl->Release((__int64)handle); // Q14: tail call through a vtable function pointer; a pointer argument would cost the tail call
+            handle->vtbl->DeleteThis((__int64)handle); // Q14: tail call through a vtable function pointer; a pointer argument would cost the tail call
     }
 }
 }   // namespace ns_TESObjectREFR_SetOwner
@@ -2366,7 +2367,7 @@ namespace ns_TESObjectREFR_SetGlobal {
 struct RefCounted;
 struct RefCountedVtbl {
     void* f00;
-    void (*Release)(__int64 self); // +0x08 (takes the object address as an integer)
+    void (*DeleteThis)(__int64 self); // +0x08 (takes the object address as an integer)
 };
 struct RefCounted {
     RefCountedVtbl* vtbl; // +0x00
@@ -2375,7 +2376,7 @@ struct RefCounted {
 struct TESObjectREFR;
 struct NodeVtbl {
     void* f00[13];
-    int (*SetFlag)(TESObjectREFR* self, int flag); // +0x68
+    int (*AddChange)(TESObjectREFR* self, int flag); // +0x68
 };
 struct TESObjectREFR {
     NodeVtbl* vtbl;    // +0x00
@@ -2395,7 +2396,7 @@ void GetLinkedDoorFromTeleportData_DoorTeleportData_BSPointerHandleSmartPointer(
 void TESObjectREFR::SetGlobal(__int64 apGlobal)
 {
     ExtraDataList_SetGlobal(spExtraList, apGlobal);
-    vtbl->SetFlag(this, 64);
+    vtbl->AddChange(this, 64);
     __int64 source = ExtraDataList_GetTeleport(spExtraList);
 
     TESObjectREFR* linked;
@@ -2408,10 +2409,10 @@ void TESObjectREFR::SetGlobal(__int64 apGlobal)
     }
     if (linked) {
         ExtraDataList_SetGlobal(linked->spExtraList, 0);
-        linked->vtbl->SetFlag(linked, 64);
+        linked->vtbl->AddChange(linked, 64);
         RefCounted* handle = &linked->handle;
         if ((_InterlockedDecrement(&handle->refCount) & 1023) == 0)
-            handle->vtbl->Release((__int64)handle); // Q14: tail call through a vtable function pointer; a pointer argument would cost the tail call
+            handle->vtbl->DeleteThis((__int64)handle); // Q14: tail call through a vtable function pointer; a pointer argument would cost the tail call
     }
 }
 }   // namespace ns_TESObjectREFR_SetGlobal
@@ -3735,7 +3736,7 @@ extern "C" void TESObjectREFR_QCenterInsideMultibound(const TESObjectREFR* self,
 extern "C" {
     struct TESObjectREFR_QVerticesInsideMultibound_VTable {
         uint8_t unk00[0x460];
-        void (*func_460)(void* self);
+        void (*Get3D)(void* self);
     };
 
     struct TESObjectREFR_QVerticesInsideMultibound_Base {
@@ -3745,7 +3746,7 @@ extern "C" {
 
 uint8_t TESObjectREFR_QVerticesInsideMultibound(TESObjectREFR_QVerticesInsideMultibound_Base* self)
 {
-    self->vtable->func_460(self);
+    self->vtable->Get3D(self);
     return 0;
 }
 
@@ -6403,14 +6404,6 @@ class NiNode;
 class BSGeometry;
 
 template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
-
-template <class T>
 class NiTArray
 {
 public:
@@ -6481,7 +6474,7 @@ bool FindEmittanceProperty(NiAVObject* apObj)
         BSGeometry* pgeom = apObj->IsGeometry();
         if (pgeom)
         {
-            BSShaderProperty* pprop = pgeom->spShaderProperty.m_pObject;
+            BSShaderProperty* pprop = pgeom->spShaderProperty;
             if (pprop && (pprop->ulFlags & 0x20000000) > 0)
                 bResult = true;
         }
@@ -8064,7 +8057,7 @@ InitObject* BSTHashMapBase_ctor_bool_BSTDefaultScrapScatterTable(InitObject* sel
     self->vtable = &BSTScatterTableKernel_deadbeef_uint_bool_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -8090,7 +8083,7 @@ InitObject* BSTHashMapBase_ctor_TESObjectREFR_bool(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_TESObjectREFR_bool_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -8212,7 +8205,7 @@ InitObject* BSTScrapHashMap_unsigned_int_bool_ctor(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_uint_bool_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -8270,11 +8263,6 @@ BSTScrapHashMap_TESObjectREFR_ptr_bool* BSTScrapHashMap_TESObjectREFR_ptr_bool::
 
 // @f4 0x140485f80  shared/extradata/ExtraDataObjects.h:3847
 namespace ns_ExtraAnimSounds_SoundData_ctor_BSFixedString {
-class BSFixedString {
-public:
-  BSFixedString(const BSFixedString &source);
-  const char *pData;
-};
 // src: reasoned — constructs a tagged name/value record with a copied fixed
 // string.
 struct ExtraAnimSounds_SoundData {
@@ -8394,7 +8382,7 @@ void BSTScatterTableBase_dtor_TESObjectREFR_bool_BSTScatterTableScrapAllocator(B
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -8415,7 +8403,7 @@ RefCell42a* NiPointer_BSXFlags_operator_assign(RefCell42a* self, RefCounted42a* 
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

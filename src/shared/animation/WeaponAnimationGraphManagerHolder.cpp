@@ -326,13 +326,20 @@ struct RefCounted {
     volatile long refCount;
 };
 
+struct WeaponAnimationGraphManagerHolder {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual bool GetAnimationGraphManagerImpl(void**);
+};
+
 extern "C" void WeaponAnimationGraphManagerHolder_DetachWeaponManagerImpl(Cls* self, Cls* other)
 {
     void* spparentManager = nullptr;
     void* local38 = nullptr;
     if (reinterpret_cast<IAnimationGraphManagerHolder*>(other)->GetAnimationGraphManagerImpl(*reinterpret_cast<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>*>(&spparentManager))) {
-        void** vtbl2 = self->vtbl;
-        if (reinterpret_cast<bool(*)(void*, void**)>(vtbl2[4])(self, &local38)) {
+        if (reinterpret_cast<WeaponAnimationGraphManagerHolder*>(self)->GetAnimationGraphManagerImpl(&local38)) {
             BSAnimationGraphManager_RemoveDependentManager(spparentManager, &local38);
         }
     }
@@ -474,7 +481,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Wea
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WeaponAnimationGraphManagerHolder() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WeaponAnimationGraphManagerHolder() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -483,7 +490,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Weapon
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WeaponAnimationGraphManagerHolder);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WeaponAnimationGraphManagerHolder);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WeaponAnimationGraphManagerHolder
 
@@ -492,8 +499,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Weapo
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WeaponAnimationGraphManagerHolder;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WeaponAnimationGraphManagerHolder(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WeaponAnimationGraphManagerHolder);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WeaponAnimationGraphManagerHolder(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WeaponAnimationGraphManagerHolder);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WeaponAnimationGraphManagerHolder
 
@@ -502,8 +509,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Weapon
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WeaponAnimationGraphManagerHolder;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WeaponAnimationGraphManagerHolder(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WeaponAnimationGraphManagerHolder);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WeaponAnimationGraphManagerHolder(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WeaponAnimationGraphManagerHolder);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WeaponAnimationGraphManagerHolder
 
@@ -525,10 +532,10 @@ void atexit_UncullBoneTagC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "UncullBone" string and schedules its release.  src: STRING "UncullBone"
-int init_UncullBoneTagC()
+void init_UncullBoneTagC()
 {
     BSFixedString_ctor_char(&UncullBoneTagC, "UncullBone");
-    return atexit_atonexit(atexit_UncullBoneTagC);
+    atexit_atonexit(atexit_UncullBoneTagC);
 }
 }   // namespace ns_init_UncullBoneTagC
 

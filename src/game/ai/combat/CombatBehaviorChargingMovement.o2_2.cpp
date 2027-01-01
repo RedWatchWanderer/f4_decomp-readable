@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorChargingMovement in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSPathingLocation.h"
@@ -89,6 +90,8 @@
 #include "layout/CombatBehaviorThread.h"
 #include "layout/CombatFlagsT_int.h"
 #include "layout/CombatNavmeshSearch.h"
+#include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x14086ead0  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyCharge {
@@ -155,27 +158,20 @@ void BSTArray_DestructItems_AStarNode()
 
 // @f4 0x14086eb70  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_CombatBehaviorTreeNode_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<CombatBehaviorTreeNode*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14086eb80  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_CombatStaticBlackboardMemberBase()
-{
-}
+class CombatStaticBlackboardMemberBase;
+template void BSTArray<CombatStaticBlackboardMemberBase const*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14086eb90  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_float_bool()
-{
-}
+template void BSTArray<BSTTuple<float,BSTTuple<unsigned int,bool>>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14086eba0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle()
-{
-}
+template void BSTArray<BSTTuple<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14086ebb0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
@@ -185,9 +181,7 @@ void BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_DestructItems()
 
 // @f4 0x14086ebc0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<CombatNavmeshSearchNode, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14086ebd0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
@@ -770,19 +764,18 @@ struct CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float { char pad00[0x28]
 uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
 uint64_t CombatBehaviorIdle_ctor(uint64_t, float);
 
-uint64_t CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float_Enter(CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float* self, layout::CombatBehaviorThread* apThread)
+void CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float_Enter(CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float* self, layout::CombatBehaviorThread* apThread)
 {
     const uint32_t value1 = apThread->Stack.uiSize;
-    const uint64_t callResult1 = CombatBehaviorStack_CheckBuffer(reinterpret_cast<uint64_t>(apThread), (value1 + 8));
+    CombatBehaviorStack_CheckBuffer(reinterpret_cast<uint64_t>(apThread), (value1 + 8));
     const uint32_t value3 = apThread->Stack.uiSize;
     apThread->Stack.uiSize = (value1 + 8);
     const uint64_t value5 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
     if ((static_cast<uint64_t>(value3) + value5) == 0) {
-        return callResult1;
+        return;
     }
     const float value6 = self->Data1;
-    const uint64_t callResult2 = CombatBehaviorIdle_ctor((static_cast<uint64_t>(value3) + value5), value6);
-    return callResult2;
+    CombatBehaviorIdle_ctor((static_cast<uint64_t>(value3) + value5), value6);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float_Enter
 
@@ -798,20 +791,19 @@ struct CombatBehaviorTreeNodeObject2   // the members used here
 uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
 uint64_t CombatBehaviorSetBlackboardFlag_ctor(uint64_t, CombatBlackboardFlag*, uint32_t);
 
-uint64_t CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorSetBlackboardFlag(CombatBehaviorTreeNodeObject2* self, layout::CombatBehaviorThread* apThread)
+void CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorSetBlackboardFlag(CombatBehaviorTreeNodeObject2* self, layout::CombatBehaviorThread* apThread)
 {
     const uint32_t value1 = apThread->Stack.uiSize;
-    const uint64_t callResult1 = CombatBehaviorStack_CheckBuffer(reinterpret_cast<uint64_t>(apThread), (value1 + 4));
+    CombatBehaviorStack_CheckBuffer(reinterpret_cast<uint64_t>(apThread), (value1 + 4));
     const uint32_t value3 = apThread->Stack.uiSize;
     apThread->Stack.uiSize = (value1 + 4);
     const uint64_t value5 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
     if ((static_cast<uint64_t>(value3) + value5) == 0) {
-        return callResult1;
+        return;
     }
     const uint8_t value6 = self->Data2;
     CombatBlackboardFlag* value7 = self->Data1;
-    const uint64_t callResult2 = CombatBehaviorSetBlackboardFlag_ctor((static_cast<uint64_t>(value3) + value5), value7, static_cast<uint32_t>(value6));
-    return callResult2;
+    CombatBehaviorSetBlackboardFlag_ctor((static_cast<uint64_t>(value3) + value5), value7, static_cast<uint32_t>(value6));
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorSetBlackboardFlag
 
@@ -1474,17 +1466,17 @@ void* CombatBehaviorReposition_Enter(void* header);
 
 class Node_14086f7e0 {
 public:
-    void* CombatBehaviorTreeNodeObject_CombatBehaviorReposition_Enter(CombatBehaviorThread* buffer);
+    void CombatBehaviorTreeNodeObject_CombatBehaviorReposition_Enter(CombatBehaviorThread* buffer);
 };
 
-void* Node_14086f7e0::CombatBehaviorTreeNodeObject_CombatBehaviorReposition_Enter(CombatBehaviorThread* apThread)
+void Node_14086f7e0::CombatBehaviorTreeNodeObject_CombatBehaviorReposition_Enter(CombatBehaviorThread* apThread)
 {
     uint32_t newSize = apThread->Stack_uiSize + 0x20;
     CombatBehaviorStack_CheckBuffer(apThread, newSize);
     uint32_t offset = apThread->Stack_uiSize;
     apThread->Stack_uiSize = newSize;
     new (apThread->Stack_pBuffer + offset) Record_14086f7e0();
-    return CombatBehaviorReposition_Enter(apThread->Stack_pBuffer + apThread->uiStackPosition);
+    CombatBehaviorReposition_Enter(apThread->Stack_pBuffer + apThread->uiStackPosition);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorReposition_Enter
 
@@ -4573,32 +4565,15 @@ bool CombatBehaviorAccessors::GetFailed()
 
 
 // @f4 0x140872610  bscore/BSTArray.inl:510
-namespace ns_BSTArray_GetFirst_BSPointerHandle {
-// src: reasoned name. An object with a void* field at +0x0.
-struct BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5 {
-    void* pBuffer;  // 0
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-void* BSTArray_GetFirst_BSPointerHandle(const BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5* holder)
-{
-    return holder->pBuffer;
-}
-}   // namespace ns_BSTArray_GetFirst_BSPointerHandle
+template const BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>& BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::GetFirst() const;
 
 // @f4 0x140872620  bscore/BSTArray.inl:519
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_GetFirst {
-// src: reasoned name. An object with a void* field at +0x0.
-struct BSTArray_CombatNavmeshSearchNode {
-    void* pBuffer;  // 0
+struct CombatNavmeshSearchNode {
+    uint64_t f[5];   // size 0x28
 };
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-void* BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_GetFirst(const BSTArray_CombatNavmeshSearchNode* holder)
-{
-    return holder->pBuffer;
-}
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_GetFirst
+template ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_GetFirst::CombatNavmeshSearchNode& BSTArray<ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_GetFirst::CombatNavmeshSearchNode, BSTArrayHeapAllocator>::GetFirst();
 
 // @f4 0x140872630  game/ai/combat/CombatPathingPolicy.h:38
 
@@ -4786,24 +4761,7 @@ int64_t BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_GetIndex(
 }
 
 // @f4 0x140872900  bscore/BSTArray.inl:546
-// src: reasoned name. A 0x28-byte item.
-struct Item28 {
-    char bytes[0x28];
-};
-
-// src: reasoned name. An array of 0x28-byte items (block at +0, count at +0x10).
-struct Item28Array {
-    Item28* pBuffer;       // 00
-    uint32_t iAllocSize;  // 08
-    uint32_t pad0C;     // 0C
-    uint32_t iSize;      // 10
-};
-
-// src: reasoned name (BSTArray<T>::back, one instance of the template). Returns the last item.
-Item28* BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_GetLast(Item28Array* array)
-{
-    return &array->pBuffer[array->iSize - 1];
-}
+template CombatNavmeshSearchNode& BSTArray<CombatNavmeshSearchNode, BSTArrayHeapAllocator>::GetLast();
 
 // @f4 0x140872920  game/ai/combat/CombatDefs.h:41
 // Returns the bits of *value that are also set in mask.
@@ -7300,97 +7258,13 @@ void CombatBehaviorTreeValueNodeT_GetValue_float_CombatBehaviorFunc1(DeferredCal
 }
 
 // @f4 0x1408767a0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_bool {
-// A BSTArray on a scrap heap, seen as its allocator and base parts.
-struct ScrapArrayParts {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count,
-                   uint32_t itemSize);  // reserves room for count items
-
-// src: reasoned name (BSScrapArray<T>::reserve, one instance of the template). Makes room for count items of
-// 0xc bytes through a temporary scrap-allocator functor.
-void BSTArray_InitialReserve_bool(ScrapArrayParts* array, uint32_t aiReserveSize)
-{
-    BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&array->allocator), aiReserveSize, 0xc);
-}
-}   // namespace ns_BSTArray_InitialReserve_bool
+template bool BSTArray<BSTTuple<float,BSTTuple<unsigned int,bool>>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1408767e0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_CombatNavmeshSearchNode {
-// A BSTArray on a scrap heap, seen as its allocator and base parts.
-struct ScrapArrayParts {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count,
-                   uint32_t itemSize);  // reserves room for count items
-
-// src: reasoned name (BSScrapArray<T>::reserve, one instance of the template). Makes room for count items of
-// 0x40 bytes through a temporary scrap-allocator functor.
-void BSTArray_InitialReserve_CombatNavmeshSearchNode(ScrapArrayParts* array, uint32_t aiReserveSize)
-{
-    BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&array->allocator), aiReserveSize, 0x40);
-}
-}   // namespace ns_BSTArray_InitialReserve_CombatNavmeshSearchNode
+template bool BSTArray<BSTTuple<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140876880  bscore/BSTArray.inl:745
-namespace ns_BSTArray_Insert_bool {
-// addr: 0x140876880
-// src: PC_PDB_2019 0x140876880
-// src: reasoned layouts from the disassembly
-// BSTArray<BSTTuple<float,BSTTuple<unsigned int,bool> >,BSScrapArrayAllocator>::Insert
-
-extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-struct AllocatorFunctor {
-    void* vtbl;
-    void* allocator;
-};
-
-bool BSTArrayBase_InsertUninitialized(void* base, AllocatorFunctor& allocator, void* items,
-                   uint32_t capacity, uint32_t position, uint32_t itemSize);
-
-struct BSTTuple_unsigned_int_bool {
-    BSTTuple_unsigned_int_bool(const BSTTuple_unsigned_int_bool& rhs) : First(rhs.First), Second(rhs.Second)  // memberwise
-    {
-    }
-    uint32_t First;
-    bool Second;
-};
-
-struct BSTTuple_float_BSTTuple_unsigned_int_bool {
-    BSTTuple_float_BSTTuple_unsigned_int_bool(const BSTTuple_float_BSTTuple_unsigned_int_bool& rhs) : First(rhs.First), Second(rhs.Second)  // memberwise
-    {
-    }
-    float First;
-    BSTTuple_unsigned_int_bool Second;
-};
-
-struct BSTArray {
-    void* pScrapHeap;
-    BSTTuple_float_BSTTuple_unsigned_int_bool* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t pad;
-    uint32_t size;
-};
-
-bool BSTArray_Insert_bool(BSTArray* self, uint32_t aiIndex, const BSTTuple_float_BSTTuple_unsigned_int_bool& aValue) {
-    AllocatorFunctor functor;
-    functor.vtbl = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    functor.allocator = self;
-    BSTTuple_float_BSTTuple_unsigned_int_bool* p = self->pBuffer;
-    bool bres = BSTArrayBase_InsertUninitialized(&self->size, functor, p, self->uiAllocSize, aiIndex, sizeof(BSTTuple_float_BSTTuple_unsigned_int_bool));
-    if (bres) {
-        p = &self->pBuffer[aiIndex];
-        new (p) BSTTuple_float_BSTTuple_unsigned_int_bool(aValue);
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_Insert_bool
+template bool BSTArray<BSTTuple<float,BSTTuple<unsigned int,bool>>, BSScrapArrayAllocator>::Insert(unsigned int, const BSTTuple<float,BSTTuple<unsigned int,bool>>&);
 
 // @f4 0x140876910  bscore/BSTArray.inl:763
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert {
@@ -7511,64 +7385,23 @@ int BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Insert(BSTArray_Comba
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Insert
 
 // @f4 0x140876a60  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_InsertUninitialized_float_bool {
-// A BSTArray on the scrap heap (allocator first, then the count).
-struct ScrapArrayForResize : public BSScrapArrayAllocator, public BSTArrayBase {
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, void* data,
-                   uint32_t capacity, uint32_t count, uint32_t itemSize);  // sets the item count, growing the block
-
-// src: reasoned name (BSScrapArray<T>::resize, one instance of the template). Sets the count to the given number of
-// 0xc-byte items, passing the current block and capacity with a scrap-allocator functor.
-void BSTArray_InsertUninitialized_float_bool(ScrapArrayForResize* array, uint32_t aiIndex)
-{
-    uint32_t capacity = array->capacity;
-    void* data = array->data;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    BSTArrayBase_InsertUninitialized(&(*array), allocator, data, capacity, aiIndex, 0xc);
-}
-}   // namespace ns_BSTArray_InsertUninitialized_float_bool
+template bool BSTArray<BSTTuple<float,BSTTuple<unsigned int,bool>>, BSScrapArrayAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x140876aa0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_BSFastNavmeshEdgeHandle {
-// A BSTArray on the engine heap (allocator first, then the count).
-struct HeapArrayForResize : public BSTArrayHeapAllocator, public BSTArrayBase {
+struct BSFastNavmeshEdgeHandle {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, void* data,
-                   uint32_t capacity, uint32_t count, uint32_t itemSize);  // sets the item count, growing the block
-
-// src: reasoned name (BSTArray<T>::resize, one instance of the template). Sets the count to the given number of
-// 0x18-byte items, passing the current block and capacity with a heap-allocator functor.
-void BSTArray_InsertUninitialized_BSFastNavmeshEdgeHandle(HeapArrayForResize* array, uint32_t aiIndex)
-{
-    uint32_t capacity = array->capacity;
-    void* data = array->data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    BSTArrayBase_InsertUninitialized(&(*array), allocator, data, capacity, aiIndex, 0x18);
-}
 }   // namespace ns_BSTArray_InsertUninitialized_BSFastNavmeshEdgeHandle
+template bool BSTArray<ns_BSTArray_InsertUninitialized_BSFastNavmeshEdgeHandle::BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x140876ae0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_CombatNavmeshSearchNode {
-// A BSTArray on the engine heap (allocator first, then the count).
-struct HeapArrayForResize : public BSTArrayHeapAllocator, public BSTArrayBase {
+struct CombatNavmeshSearchNode {
+    uint64_t f[5];   // size 0x28
 };
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, void* data,
-                   uint32_t capacity, uint32_t count, uint32_t itemSize);  // sets the item count, growing the block
-
-// src: reasoned name (BSTArray<T>::resize, one instance of the template). Sets the count to the given number of
-// 0x28-byte items, passing the current block and capacity with a heap-allocator functor.
-void BSTArray_InsertUninitialized_CombatNavmeshSearchNode(HeapArrayForResize* array, uint32_t aiIndex)
-{
-    uint32_t capacity = array->capacity;
-    void* data = array->data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    BSTArrayBase_InsertUninitialized(&(*array), allocator, data, capacity, aiIndex, 0x28);
-}
 }   // namespace ns_BSTArray_InsertUninitialized_CombatNavmeshSearchNode
+template bool BSTArray<ns_BSTArray_InsertUninitialized_CombatNavmeshSearchNode::CombatNavmeshSearchNode, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x140876b20  game/ai/combat/CombatBehaviorChargingMovement.cpp:1154
 namespace ns_CombatPathingGoalPolicyCharge_IsGoal {
@@ -8987,14 +8820,14 @@ uint64_t CombatPathRequest_LoadGame_CombatPathingGoalPolicyWithdraw();
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t CombatPathingSearchPolicyStandard_LoadGame(uint64_t, uint64_t);
 
-uint64_t CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyWithdraw(uint64_t self, uint64_t apLoadGameBuffer)
+void CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyWithdraw(uint64_t self, uint64_t apLoadGameBuffer)
 {
     CombatPathRequest_LoadGame_CombatPathingGoalPolicyWithdraw();
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x10, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x1c, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x28, 4, 4);
     CombatPathingSearchPolicyStandard_LoadGame(self + 0x30, apLoadGameBuffer);
-    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x48, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x48, 4, 4);
 }
 }   // namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyWithdraw
 
@@ -9008,7 +8841,7 @@ struct BSPathingRequest {
 struct PathingStreamLoadGame {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(PathingStreamLoadGame*, long**);
+        void (*DoReadPathingSolution)(PathingStreamLoadGame*, long**);
     };
     Vtbl* vtbl;
     uint64_t apLoadGameBuffer;
@@ -9096,7 +8929,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         PathingStreamLoadGame stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = fn90();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -9139,7 +8972,7 @@ struct BSPathingRequest {
 struct PathingStreamLoadGame {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(PathingStreamLoadGame*, long**);
+        void (*DoReadPathingSolution)(PathingStreamLoadGame*, long**);
     };
     Vtbl* vtbl;
     uint64_t apLoadGameBuffer;
@@ -9229,7 +9062,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         PathingStreamLoadGame stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = fn90();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -9272,7 +9105,7 @@ struct BSPathingRequest {
 struct PathingStreamLoadGame {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(PathingStreamLoadGame*, long**);
+        void (*DoReadPathingSolution)(PathingStreamLoadGame*, long**);
     };
     Vtbl* vtbl;
     uint64_t apLoadGameBuffer;
@@ -9353,7 +9186,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         PathingStreamLoadGame stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = fn90();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -9396,7 +9229,7 @@ struct BSPathingRequest {
 struct PathingStreamLoadGame {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(PathingStreamLoadGame*, long**);
+        void (*DoReadPathingSolution)(PathingStreamLoadGame*, long**);
     };
     Vtbl* vtbl;
     uint64_t apLoadGameBuffer;
@@ -9479,7 +9312,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         PathingStreamLoadGame stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = fn90();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -9522,7 +9355,7 @@ struct BSPathingRequest {
 struct PathingStreamLoadGame {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(PathingStreamLoadGame*, long**);
+        void (*DoReadPathingSolution)(PathingStreamLoadGame*, long**);
     };
     Vtbl* vtbl;
     uint64_t apLoadGameBuffer;
@@ -9599,7 +9432,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         PathingStreamLoadGame stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = fn90();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -9642,7 +9475,7 @@ struct BSPathingRequest {
 struct PathingStreamLoadGame {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(PathingStreamLoadGame*, long**);
+        void (*DoReadPathingSolution)(PathingStreamLoadGame*, long**);
     };
     Vtbl* vtbl;
     uint64_t apLoadGameBuffer;
@@ -9721,7 +9554,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         PathingStreamLoadGame stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = fn90();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -9764,7 +9597,7 @@ struct BSPathingRequest {
 struct PathingStreamLoadGame {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(PathingStreamLoadGame*, long**);
+        void (*DoReadPathingSolution)(PathingStreamLoadGame*, long**);
     };
     Vtbl* vtbl;
     uint64_t apLoadGameBuffer;
@@ -9834,7 +9667,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         PathingStreamLoadGame stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = fn90();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -9877,7 +9710,7 @@ struct BSPathingRequest {
 struct PathingStreamLoadGame {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(PathingStreamLoadGame*, long**);
+        void (*DoReadPathingSolution)(PathingStreamLoadGame*, long**);
     };
     Vtbl* vtbl;
     uint64_t apLoadGameBuffer;
@@ -9949,7 +9782,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         PathingStreamLoadGame stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = fn90();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -10150,14 +9983,14 @@ uint64_t CombatPathingRequest_LoadGame();
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t CombatPathingSearchPolicyStandard_LoadGame(uint64_t, uint64_t);
 
-uint64_t CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyWithdraw(uint64_t self, uint64_t apLoadGameBuffer)
+void CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyWithdraw(uint64_t self, uint64_t apLoadGameBuffer)
 {
     CombatPathingRequest_LoadGame();
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x170, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x17c, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x188, 4, 4);
     CombatPathingSearchPolicyStandard_LoadGame(self + 0x190, apLoadGameBuffer);
-    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x1a8, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x1a8, 4, 4);
 }
 }   // namespace ns_CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyWithdraw
 
@@ -10273,17 +10106,11 @@ void BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_MoveItems(SmallAr
 
 // @f4 0x140878d20  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_MoveItems {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+struct Target {
+    uint64_t f[1];   // size 0x8
 };
-
-// src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
-// destIndex inside the block.
-void BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_MoveItems(PointerArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(void*));
-}
 }   // namespace ns_BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_MoveItems::Target, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140878d50  bscore/bstbtree.h:952
 // BSTBTreePolicy_MoveToNode_CombatNavmeshSearchNode: copies a run of slots from one store to another: count entries of the first array (16 bytes each)
@@ -12174,26 +12001,7 @@ void BSTArray_RemoveFast_CombatProblematicTargets_Target_uint(void* storage, uin
 }
 
 // @f4 0x14087ada0  bscore/BSTArray.h:588
-// Removes the first element of an array of 32-bit values (clearing it when that was the only one).
-
-struct UInt32Array
-{
-	void BSTArray_RemoveFirst_BSPointerHandle();
-
-	BSTArrayHeapAllocator allocator;  // 00
-	BSTArrayBase base;                // 10
-};
-
-void UInt32Array::BSTArray_RemoveFirst_BSPointerHandle()
-{
-	if (base.size == 1) {
-		if (allocator.data)
-			base.size = 0;
-	} else {
-		base.MoveItems(allocator.data, 0, 1, base.size - 1, sizeof(uint32_t));
-		--base.size;
-	}
-}
+template void BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::RemoveFirst();
 
 // @f4 0x14087adf0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_CombatNavmeshSearchNode {

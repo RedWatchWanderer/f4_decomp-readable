@@ -1,4 +1,5 @@
 // Functions of bsshader/shaders/BSLightingShaderMaterial in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -671,9 +672,9 @@ extern char BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures[];
 void* BSTextureSet_AttemptPrefetch(void* a, void* b, void* table, uint32_t count, uint32_t flags);
 
 // Calls BSTextureSet_AttemptPrefetch for the third argument with the 5-entry table at 0x1430967d8.
-void* BSLightingShaderMaterialBase_OnPrefetchTextures(void* unused1, void* apOutHandles, void* apTextureSet)
+void BSLightingShaderMaterialBase_OnPrefetchTextures(void* unused1, void* apOutHandles, void* apTextureSet)
 {
-    return BSTextureSet_AttemptPrefetch(apTextureSet, apOutHandles, BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures, 5, 0);
+    BSTextureSet_AttemptPrefetch(apTextureSet, apOutHandles, BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures, 5, 0);
 }
 }   // namespace ns_BSLightingShaderMaterialBase_OnPrefetchTextures
 
@@ -1342,24 +1343,6 @@ int BSLightingShaderMaterialEnvmap_GetFeature(void* self) { return 1; }
 
 // @f4 0x142827810  bsshader/shaders/BSLightingShaderMaterial.cpp:1203
 namespace ns_BSLightingShaderMaterialEnvmap_SaveBinary {
-struct NiBinaryStream {
-    virtual ~NiBinaryStream();
-    virtual void Unk08();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(const void* data, uint32_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream {
     uint8_t unk000[0x3a0];
     NiBinaryStream* m_pkOstr;
@@ -1384,21 +1367,6 @@ void BSLightingShaderMaterialEnvmap_SaveBinary(BSLightingShaderMaterialEnvmap* o
 
 // @f4 0x1428278b0  bsshader/shaders/BSLightingShaderMaterial.cpp:1219
 namespace ns_BSLightingShaderMaterialEnvmap_LoadBinary {
-// src: modding community (NiBinaryStream: DoRead is slot 5, the count so far at +8)
-class NiBinaryStream {
-public:
-    virtual void Slot00(); virtual void Slot01(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo();
-    virtual size_t DoRead(void* buffer, size_t bytes);   // slot 5
-
-    uint64_t m_uiAbsoluteCurrentPos;  // 08
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // src: modding community (NiStream: the file version at +8, its input stream at +0x398)
 struct NiStream {
     uint8_t unk000[8];
@@ -2043,22 +2011,6 @@ public:
     T* m_pObject;
 };
 
-// The point's own copy members, member-wise (src: PDB 1.10.155).
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& point)
-    {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: RTTI (BSLightingShaderMaterialBase); spTextureSet as F4SE 0.6.23 NiMaterials.h names it
 class BSLightingShaderMaterialBase
@@ -2315,26 +2267,6 @@ int BSLightingShaderMaterialEye_GetFeature(void* self) { return 16; }
 
 // @f4 0x142828020  bsshader/shaders/BSLightingShaderMaterial.cpp:1519
 namespace ns_BSLightingShaderMaterialEye_SaveBinary {
-// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
-class NiBinaryStream {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
-    virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
-
-    uint64_t m_uiAbsoluteCurrentPos;  // 08
-    size_t Write(const void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct NiStream {
     uint8_t unk000[0x398];
@@ -2347,7 +2279,7 @@ template <class T>
 inline void PairLoadBinary(NiStream& stream, T& value)
 {
     NiBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
+    input->Read(&value, sizeof(T));
 }
 
 template <class T>
@@ -2410,26 +2342,6 @@ void SaveBinary(BSLightingShaderMaterialEye* material, NiStream& kStream)
 
 // @f4 0x142828090  bsshader/shaders/BSLightingShaderMaterial.cpp:1532
 namespace ns_BSLightingShaderMaterialEye_LoadBinary {
-// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
-class NiBinaryStream {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
-    virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
-
-    uint64_t m_uiAbsoluteCurrentPos;  // 08
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct NiStream {
     uint8_t unk000[0x398];
@@ -2449,7 +2361,7 @@ template <class T>
 inline void PairSaveBinary(NiStream& stream, const T& value)
 {
     NiBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    output->Write(&value, sizeof(T));
 }
 
 
@@ -5224,26 +5136,6 @@ int BSLightingShaderMaterialParallaxOcc_GetFeature(void* self) { return 7; }
 
 // @f4 0x142828cc0  bsshader/shaders/BSLightingShaderMaterial.cpp:2230
 namespace ns_BSLightingShaderMaterialParallaxOcc_SaveBinary {
-// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
-class NiBinaryStream {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
-    virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
-
-    uint64_t m_uiAbsoluteCurrentPos;  // 08
-    size_t Write(const void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct NiStream {
     uint8_t unk000[0x398];
@@ -5256,7 +5148,7 @@ template <class T>
 inline void PairLoadBinary(NiStream& stream, T& value)
 {
     NiBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
+    input->Read(&value, sizeof(T));
 }
 
 template <class T>
@@ -5284,26 +5176,6 @@ void SaveBinary(BSLightingShaderMaterialParallaxOcc* object, NiStream& kStream)
 
 // @f4 0x142828d40  bsshader/shaders/BSLightingShaderMaterial.cpp:2242
 namespace ns_BSLightingShaderMaterialParallaxOcc_LoadBinary {
-// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
-class NiBinaryStream {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
-    virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
-
-    uint64_t m_uiAbsoluteCurrentPos;  // 08
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct NiStream {
     uint8_t unk000[0x398];
@@ -5323,7 +5195,7 @@ template <class T>
 inline void PairSaveBinary(NiStream& stream, const T& value)
 {
     NiBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    output->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSLightingShaderMaterialParallaxOcc@@); the fields this function streams
@@ -7212,9 +7084,9 @@ extern char ctextures_BSLightingShaderMaterial_6[];
 void* BSTextureSet_AttemptPrefetch(void* a, void* b, void* table, uint32_t count, uint32_t flags);
 
 // Calls BSTextureSet_AttemptPrefetch for the third argument with the 6-entry table at 0x143096828.
-void* BSLightingShaderMaterialFace_OnPrefetchTextures(void* unused1, void* apOutHandles, void* apTextureSet)
+void BSLightingShaderMaterialFace_OnPrefetchTextures(void* unused1, void* apOutHandles, void* apTextureSet)
 {
-    return BSTextureSet_AttemptPrefetch(apTextureSet, apOutHandles, ctextures_BSLightingShaderMaterial_6, 6, 0);
+    BSTextureSet_AttemptPrefetch(apTextureSet, apOutHandles, ctextures_BSLightingShaderMaterial_6, 6, 0);
 }
 
 // @f4 0x1428295f0  bsshader/shaders/BSLightingShaderMaterial.cpp:2668
@@ -8269,7 +8141,7 @@ extern float fDefaultLandscape_WetnessControl_FresnelPower_uValue_str;
 extern float fDefaultLandscape_WetnessControl_Metalness_uValue_str;
 extern uint8_t BSLightingShaderMaterialLandscape_bCachedDefaultLandscape_WetnessControl_UseScreenSpaceReflections;
 
-uint32_t BSLightingShaderMaterialLandscape_InitINISettings()
+void BSLightingShaderMaterialLandscape_InitINISettings()
 {
     BSLightingShaderMaterialLandscape_bCachedDefaultLandscape_WetnessControl_UseScreenSpaceReflections = bDefaultLandscape_WetnessControl_UseScreenSpaceReflections_uValue_str;
     BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_SpecScale = fDefaultLandscape_WetnessControl_SpecScale_uValue_str;
@@ -8278,7 +8150,6 @@ uint32_t BSLightingShaderMaterialLandscape_InitINISettings()
     BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_EnvMapScale = fDefaultLandscape_WetnessControl_EnvMapScale_uValue_str;
     BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_FresnelPower = fDefaultLandscape_WetnessControl_FresnelPower_uValue_str;
     BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_Metalness = fDefaultLandscape_WetnessControl_Metalness_uValue_str;
-    return bDefaultLandscape_WetnessControl_UseScreenSpaceReflections_uValue_str;
 }
 }   // namespace ns_BSLightingShaderMaterialLandscape_InitINISettings
 
@@ -9669,7 +9540,7 @@ public:
     virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 
-uint64_t BSLightingShaderMaterialMultiLayerParallax_LoadBinary(uint64_t self, NiStream* kStream)
+void BSLightingShaderMaterialMultiLayerParallax_LoadBinary(uint64_t self, NiStream* kStream)
 {
     BSLightingShaderMaterialBase_LoadBinary();
     const uint64_t value2 = reinterpret_cast<uint64_t>(kStream->m_pkIstr);
@@ -9690,10 +9561,9 @@ uint64_t BSLightingShaderMaterialMultiLayerParallax_LoadBinary(uint64_t self, Ni
         const uint64_t value20 = *reinterpret_cast<const uint64_t*>(value19);
         const uint64_t callResult6 = reinterpret_cast<DispatchInterface_be*>(value19)->DoRead(self + 0xe8, 4);
         *reinterpret_cast<uint64_t*>(value19 + 0x8) = (*reinterpret_cast<const uint64_t*>(value19 + 0x8) + callResult6);
-        return callResult6;
+        return;
     }
     *reinterpret_cast<uint32_t*>(self + 0xe8) = 0;
-    return callResult5;
 }
 }   // namespace ns_BSLightingShaderMaterialMultiLayerParallax_LoadBinary
 
@@ -10241,7 +10111,7 @@ struct NiStream
 void NiStreamSaveBinary_BSGraphics_TextureAddressMode(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 4);
+    uint64_t value = vo->DoWrite(context, 4);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveBinary_BSGraphics_TextureAddressMode
@@ -10257,7 +10127,7 @@ OwnedRef** NiPointer_BSTextureSet_operator_assign_BSLightingShaderMaterial(Owned
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -10973,9 +10843,9 @@ extern char BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures[];
 void* BSTextureSet_AttemptPrefetch(void* a, void* b, void* table, uint32_t count, uint32_t flags);
 
 // Calls BSTextureSet_AttemptPrefetch for the third argument with the 5-entry table at 0x1430967d8.
-void* BSLightingShaderMaterialBase_PrefetchBaseTextures(void* unused1, void* apOutHandles, void* apTextureSet)
+void BSLightingShaderMaterialBase_PrefetchBaseTextures(void* unused1, void* apOutHandles, void* apTextureSet)
 {
-    return BSTextureSet_AttemptPrefetch(apTextureSet, apOutHandles, BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures, 5, 0);
+    BSTextureSet_AttemptPrefetch(apTextureSet, apOutHandles, BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures, 5, 0);
 }
 
 // @f4 0x142b4b880  bsresource/bsresourcestreamer.h:162

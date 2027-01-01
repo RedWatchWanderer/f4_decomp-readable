@@ -1596,15 +1596,6 @@ struct Event {
     uint64_t unk78;
 };
 
-struct Actor {
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    long m_uiRefCount;
-};
-
 struct BSPackedTaskQueue {
     virtual bool unk00(Event* event);
     virtual bool Push(Event* event);
@@ -2519,11 +2510,6 @@ void TaskQueueInterface::QueueAttachEnchantmentVisuals(TESObjectREFR* apRef) {
 
 // @f4 0x140d5af30  game/misc/TaskQueueInterface.cpp:953
 namespace ns_TaskQueueInterface_QueueAttachWeapon {
-// An object with an atomic reference count at +0x28.  src: reasoned (lock inc at +0x28)
-struct Actor {
-    char unk00[0x28];
-    volatile long m_uiRefCount;
-};
 
 // An object with an atomic reference count at +8.  src: reasoned (NiRefObject layout)
 struct TBO_InstanceData {
@@ -3016,7 +3002,7 @@ struct DispatchEvent
 struct DispatchVtbl
 {
     void* m_pSlot0;
-    bool (*m_pfnDispatch)(void* self, DispatchEvent* event);
+    bool (*Push)(void* self, DispatchEvent* event);
 };
 
 struct BSPackedTaskQueue
@@ -3053,7 +3039,7 @@ void TaskQueueInterface::QueueUpdate3D(TESObjectREFR* apRef, uint32_t aiFlags)
         {
             BSSpinLock_Lock(&ActiveQueueLock, 0);
 
-            bool handled = pActiveQueue->m_pVtable->m_pfnDispatch(pActiveQueue, &task);
+            bool handled = pActiveQueue->m_pVtable->Push(pActiveQueue, &task);
 
             uint32_t count = ActiveQueueLock.uiLockCount;
             uint32_t next = count - 1;
@@ -3080,13 +3066,6 @@ void TaskQueueInterface::QueueUpdate3D(TESObjectREFR* apRef, uint32_t aiFlags)
 // @f4 0x140d5b7b0  game/misc/TaskQueueInterface.cpp:1185
 namespace ns_TaskQueueInterface_QueueCharacterReset3D {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-
-class Actor
-{
-public:
-    char pad000[0x28];
-    volatile long m_uiRefCount;             // 0x28
-};
 
 struct BSPackedTask
 {
@@ -3160,11 +3139,6 @@ extern bool TaskQueueInterface_bActive;
 extern unsigned long TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
-struct Actor {
-    unsigned char unk0[0x28];
-    long m_uiRefCount;
-};
-
 struct BSPackedTask {
     int type;
     unsigned int unk04;
@@ -3237,12 +3211,6 @@ extern char TaskQueueInterface_bActive;
 extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
-struct Actor
-{
-    char pad00[0x28];
-    volatile long m_uiRefCount;
-};
-
 struct Request
 {
     uint32_t type;
@@ -3303,11 +3271,6 @@ namespace ns_TaskQueueInterface_QueueActorTriggerPain {
 // TaskQueueInterface_QueueActorTriggerPain: stage a state-change message and hand it to the sink on the
 // owning thread; otherwise take the global lock and let the sink decide whether
 // the slow path is still required.  // src: reasoned name
-
-struct Actor {
-    uint8_t pad[0x28];
-    volatile long m_uiRefCount;             // 0x28
-};
 
 struct BSPackedTaskQueue {
     virtual void unusedVirtual() = 0;
@@ -4225,15 +4188,6 @@ extern BSSpinLock ActiveQueueLock;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 void TaskQueueInterface_TaskUnpackFunc(LocalMessage*);
-
-struct Actor {
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    long m_uiRefCount;
-};
 
 struct Message {
     uint32_t type;
@@ -5610,6 +5564,11 @@ extern "C" __declspec(dllimport) uint32_t GetCurrentThreadId();
 
 typedef bool (*ReceiveFn)(void* receiver, void* message);
 
+struct BSPackedTaskQueue {
+    virtual void Unk00();
+    virtual bool Push(void*);
+};
+
 // Hands a reference to the receiver on the owning thread, or processes it here
 // when the queue is off or the caller already is the owning thread.
 // src: reasoned name
@@ -5627,7 +5586,7 @@ void SendReference(void* holder, TESObjectREFR* arRef)
             BSSpinLock_Lock(&ActiveQueueLock, 0);
 
             void* receiver = ((MessageTarget*)holder)->receiver;
-            bool handled = ((ReceiveFn)(*(void***)receiver)[1])(receiver, &task);
+            bool handled = reinterpret_cast<BSPackedTaskQueue*>(receiver)->Push(&task);
 
             uint32_t count = ActiveQueueLock.lockCount;
             uint32_t remaining = count - 1;
@@ -6381,7 +6340,7 @@ struct ObjectVTable {
     void* pad000[0xa0 / 8];
     void* (*acquire)(NiAVObject*);          // +0xa0
     void* pad0a8[(0x168 - 0xa8) / 8];
-    void (*setActive)(NiAVObject*, bool);   // +0x168
+    void (*SetAppCulled)(NiAVObject*, bool);   // +0x168
 };
 
 struct NiAVObject {
@@ -6393,7 +6352,7 @@ struct NiAVObject {
 int TaskQueueInterface_lambda_49578dbc_helper_func_cdecl(NiAVObject* apObj)
 {
     if (apObj->vtable->acquire(apObj) != NULL)
-        apObj->vtable->setActive(apObj, true);
+        apObj->vtable->SetAppCulled(apObj, true);
 
     return BSVisit::Continue;
 }
@@ -7566,7 +7525,7 @@ public:
     virtual void AttachProperty();
     virtual void SetMaterialNeedsUpdate();
     virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetCollisionActive(bool active);  // 0x168
+    virtual void SetAppCulled(bool active);  // 0x168
 };
 
 // Array of child objects: data, capacity, count.
@@ -7631,7 +7590,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_93b8699e(NiAVObject* apAVObject, 
     int result = 0;
     if (apAVObject) {
         if (apAVObject->GetCollisionObject())
-            apAVObject->SetCollisionActive(false);
+            apAVObject->SetAppCulled(false);
         NiNode* node = apAVObject->IsNode();
         if (node) {
             uint32_t count = node->children.GetSize();
@@ -7897,7 +7856,7 @@ void BSTScatterTableBase_ConstIterator_dtor_NiPointer()
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -7918,7 +7877,7 @@ RefCell42a* NiPointer_BSTextureSet_operator_assign_TaskQueueInterface(RefCell42a
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -8324,7 +8283,7 @@ namespace ns_BSPackedTaskQueue_Process {
 // The object's virtual table; slot 4 is the buffer predicate.  src: reasoned name
 struct ObjectVTable {
     void* m_pad000[4];
-    bool (*m_pMethod4)(void* self, void* buf);   // +0x20
+    bool (*TryPop)(void* self, void* buf);   // +0x20
 };
 
 // The object.  src: reasoned name
@@ -8344,7 +8303,7 @@ bool BSPackedTaskQueue::Process()
     bool more = true;
     while (more)
     {
-        more = m_pVTable->m_pMethod4(this, task);
+        more = m_pVTable->TryPop(this, task);
         if (more)
             pUnpackFunc(task);
     }
@@ -8542,7 +8501,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Tas
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQueueInterface() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQueueInterface() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -8551,7 +8510,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQu
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQueueInterface);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQueueInterface);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQueueInterface
 
@@ -8801,10 +8760,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TaskQueueInterface {
 extern float fHk2BSScaleSC_TaskQueueInterface;
 extern float fBS2HkScaleSC_TaskQueueInterface;
 
-float init_bhkConvert_fBS2HkScaleSC_TaskQueueInterface()
+void init_bhkConvert_fBS2HkScaleSC_TaskQueueInterface()
 {
     fBS2HkScaleSC_TaskQueueInterface = 1.0f / fHk2BSScaleSC_TaskQueueInterface;
-    return 1.0f / fHk2BSScaleSC_TaskQueueInterface;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TaskQueueInterface
 

@@ -27,7 +27,7 @@ extern void* BSShadowDirectionalLight_Compute_pSDSMCS;
 void BSGraphics_Renderer_DecRef_StructuredBuffer(void*, void*);
 void BSComputeShader_FreeComputeShaders(void*);
 
-int BSShadowDirectionalLight_Compute_Free()
+void BSShadowDirectionalLight_Compute_Free()
 {
     BSComputeShader_FreeComputeShaders(BSShadowDirectionalLight_Compute_pSDSMCS);
     BSGraphics_Renderer_DecRef_StructuredBuffer(BSGraphics_gRenderer, BSShadowDirectionalLight_Compute_pSBPartition);
@@ -35,7 +35,6 @@ int BSShadowDirectionalLight_Compute_Free()
     BSShadowDirectionalLight_Compute_pSBPartition = 0;
     BSShadowDirectionalLight_Compute_pSBBound = 0;
     BSShadowDirectionalLight_Compute_pSDSMCS = 0;
-    return 0;
 }
 }   // namespace ns_BSShadowDirectionalLight_Compute_Free
 

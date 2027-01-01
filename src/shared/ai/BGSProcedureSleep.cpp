@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSProcedureSleep in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
@@ -190,15 +191,6 @@ void BGSLoadGameBuffer_LoadDataEndian(LocalBGSLoadGameBuffer* apBuffer, void* ap
 void BGSLoadGameBuffer_LoadStringA_BSFixedString(LocalBGSLoadGameBuffer* apBuffer, void* apString) throw();
 // BSCRC32::GenerateCRC
 void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
-
-class BSFixedString
-{
-public:
-    BSFixedString() { BSFixedString_ctor(this); }
-    ~BSFixedString() { BSFixedString_dtor(this); }
-
-    const char* pData;
-};
 
 class IProcedureTreeExecState
 {
@@ -646,15 +638,6 @@ void BGSLoadGameBuffer_LoadDataEndian(LocalBGSLoadGameBuffer* apBuffer, void* ap
 void BGSLoadGameBuffer_LoadStringA_BSFixedString(LocalBGSLoadGameBuffer* apBuffer, void* apString) throw();
 // BSCRC32::GenerateCRC
 void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
-
-class BSFixedString
-{
-public:
-    BSFixedString() { BSFixedString_ctor(this); }
-    ~BSFixedString() { BSFixedString_dtor(this); }
-
-    const char* pData;
-};
 
 class IProcedureTreeExecState
 {
@@ -1299,7 +1282,7 @@ namespace ns_BGSProcedureSitSleepExecState_RecycleChildren {
 struct BGSProcedureActivateExecState;
 struct KeyOwnerVtbl {
     char pad00[0x28];
-    void* (*getKey)(BGSProcedureActivateExecState* self);   // +0x28
+    void* (*QType)(BGSProcedureActivateExecState* self);   // +0x28
 };
 struct BGSProcedureActivateExecState {
     KeyOwnerVtbl* vtbl;   // +0x00
@@ -1309,7 +1292,7 @@ struct BGSProcedureActivateExecState {
 struct Entry;
 struct EntryVtbl {
     char pad00[0x10];
-    void (*finish)(Entry* self, BGSProcedureActivateExecState* owner);   // +0x10
+    void (*Destroy)(Entry* self, BGSProcedureActivateExecState* owner);   // +0x10
 };
 struct Entry {
     EntryVtbl* vtbl;   // +0x00
@@ -1336,10 +1319,10 @@ void BGSProcedureSitSleepExecState_RecycleChildren(BGSProcedureSitSleepExecState
     self->bSleep = 1;
 
     if (owner) {
-        void* key = owner->vtbl->getKey(owner);
+        void* key = owner->vtbl->QType(owner);
         Entry* entry = BSTFactoryManager_GetFactory_IProcedureTreeExecState(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), key);
         if (entry)
-            entry->vtbl->finish(entry, owner);
+            entry->vtbl->Destroy(entry, owner);
     }
 
     self->pActivateExecState = NULL;
@@ -3168,7 +3151,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureSleep() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureSleep() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3177,7 +3160,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureSleep);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureSleep);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureSleep
 
@@ -3532,10 +3515,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureSleep {
 extern float fHk2BSScaleSC_BGSProcedureSleep;
 extern float fBS2HkScaleSC_BGSProcedureSleep;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSProcedureSleep()
+void init_bhkConvert_fBS2HkScaleSC_BGSProcedureSleep()
 {
     fBS2HkScaleSC_BGSProcedureSleep = 1.0f / fHk2BSScaleSC_BGSProcedureSleep;
-    return 1.0f / fHk2BSScaleSC_BGSProcedureSleep;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureSleep
 
@@ -3593,7 +3575,7 @@ extern void* BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Inst
 void* atexit_atonexit(void (*)());
 void atexit_BGSPackageDataTypeCheck_Instance_IAITarget_BGSPackageDataRef();
 
-void* init_kProcedureSitParamTypes()
+void init_kProcedureSitParamTypes()
 {
     if ((BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataRef & 1) == 0)
     {
@@ -3603,7 +3585,6 @@ void* init_kProcedureSitParamTypes()
     }
     kProcedureSitParamTypes_0_bRequired = 1;
     kProcedureSitParamTypes_0_pTypeCheck = &BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Instance;
-    return &BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Instance;
 }
 }   // namespace ns_init_kProcedureSitParamTypes
 
@@ -3617,7 +3598,7 @@ extern void* BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Inst
 void* atexit_atonexit(void (*)());
 void atexit_BGSPackageDataTypeCheck_Instance_IAITarget_BGSPackageDataRef();
 
-void* init_kProcedureSleepParamTypes()
+void init_kProcedureSleepParamTypes()
 {
     if ((BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataRef & 1) == 0)
     {
@@ -3627,7 +3608,6 @@ void* init_kProcedureSleepParamTypes()
     }
     kProcedureSleepParamTypes_0_bRequired = 1;
     kProcedureSleepParamTypes_0_pTypeCheck = &BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Instance;
-    return &BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Instance;
 }
 }   // namespace ns_init_kProcedureSleepParamTypes
 

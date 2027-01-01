@@ -1,4 +1,5 @@
 // Functions of game/script/BGSGameScriptUtils in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -31,6 +32,7 @@
 #include "types/BGSStoryEventManager.h"
 #include "types/BGSKeyword.h"
 #include "enums/BSStorageDefs.h"
+#include "NiPointer.h"
 
 // @f4 0x141358f50  game/script/BGSGameScriptUtils.cpp:402
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1109,14 +1111,6 @@ bool GameScript::DirectLOSToTarget(const TESObjectREFR* apViewerRefr, const BSFi
 
 // @f4 0x14135b850  game/script/BGSGameScriptUtils.cpp:936
 namespace ns_GameScript_CheckDetectionLOSValid {
-class BSFixedString
-{
-public:
-    BSFixedString();    // src: PC_PDB_2019 0x141b41ca0
-    ~BSFixedString();   // src: PC_PDB_2019 0x141b41e60
-
-    const char* data;
-};
 
 class PlayerCharacter : public Actor
 {
@@ -1733,14 +1727,6 @@ private:
     uint32_t uiPreviousContext;
 };
 
-// The engine's interned string handle (BSFixedString.h does not declare its members yet).
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const BSFixedString& arOther);
-
-    void* pData;
-};
 
 // sNoneObjNameC (src: PC_PDB_2019): the name a script gives an object that is not there.
 extern BSFixedString sNoneObjNameC;
@@ -1883,14 +1869,6 @@ public:
     MEM_CONTEXT eOldContext;
 };
 
-// src: PC_PDB_2019 (class BSFixedString, 8 bytes)
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const BSFixedString& arRHS);  // 0x141b41ed0
-
-    void* pData;
-};
 
 // sNoneObjNameC (pack data_names)
 extern const BSFixedString sNoneObjNameC;
@@ -2303,19 +2281,6 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 namespace ns_BGSGameScriptUtils_lambda_4ae70dc3_operator_call {
 namespace BSStringPool { class Entry; }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& other);
-    BSFixedString& operator=(const char* text);
-    const char* QString() const;
-
-private:
-    BSStringPool::Entry* pData;
-};
-
 template <class T, unsigned int N, class Policy>
 class BSStringT
 {
@@ -2342,7 +2307,7 @@ struct IObjectHandlePolicy
     virtual uint64_t GetHandleForObject(unsigned int type, const void* object) const;
     virtual bool HasParent(uint64_t handle) const;
     virtual uint64_t GetParentHandle(uint64_t handle) const;
-    virtual uint64_t GetSaveRemappedHandle(uint64_t handle) const;
+    virtual uint64_t GetHandleScriptsMovedFrom(uint64_t handle) const;
     virtual void Unk58();
     virtual void* GetObjectForHandle(unsigned int type, uint64_t handle) const;
     virtual void PersistHandle(uint64_t handle);
@@ -2478,18 +2443,6 @@ void lambda_6a687ddff64d23766f697065ce3dd808::operator()(BSFixedString& arMessag
 // @f4 0x14135d310  game/script/BGSGameScriptUtils.cpp:324
 namespace ns_BGSGameScriptUtils_lambda_d889a3e5_operator_call {
 // src: PC_PDB_2019 0x14135d310
-
-class BSFixedString {
-public:
-    const char* pData;
-
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& rhs);
-    BSFixedString& operator=(const char* rhs);
-    const char* QString() const;
-};
-
 
 template <typename CharT, uint32_t Size, typename MemPol>
 class BSStringT {
@@ -5545,44 +5498,6 @@ namespace ns_GameScript_RefStoryEventArgConverter_ConvertVariable {
 // Reconstructed using Library L0582 (measured, proposed), probe 0x140c7dc40.
 // Current target 0x14136bf10 has its own packet and ownership semantics.
 
-// A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    NiPointer(const NiPointer& aRhs) : m_pObject(aRhs.m_pObject)
-    {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
-                apObject->IncRefCount();
-            }
-            m_pObject = apObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int I, int J>
@@ -5628,16 +5543,16 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = rEntry.spPointer.m_pObject;
+        spSmartPointerOut = rEntry.spPointer;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = nullptr;
         }
     } else {
         spSmartPointerOut = nullptr;
     }
-    return spSmartPointerOut.m_pObject != nullptr;
+    return spSmartPointerOut != nullptr;
 }
 
 // Points the smart pointer at the handle's object, or at nothing when the handle is null or stale.
@@ -5650,15 +5565,15 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
         }
     } else {
         spSmartPointerOut = nullptr;
     }
-    return spSmartPointerOut.m_pObject != nullptr;
+    return spSmartPointerOut != nullptr;
 }
 
 
@@ -5703,7 +5618,7 @@ public: void ConvertVariable(const BGSStoryEvent&, BSScript::IVirtualMachine&, B
 // src: PC_PDB_2019 0x14136bf10
 void RefStoryEventArgConverter::ConvertVariable(const BGSStoryEvent& aEvent, BSScript::IVirtualMachine& arVM, BSScript::Variable& arVariable) const {
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > pobj(aEvent.QRef(uiIndex));
-    BSScript::Variable converted = BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptUtils(pobj.m_pObject, arVM);
+    BSScript::Variable converted = BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptUtils(pobj, arVM);
     arVariable = std::move(converted);
 }
 } }

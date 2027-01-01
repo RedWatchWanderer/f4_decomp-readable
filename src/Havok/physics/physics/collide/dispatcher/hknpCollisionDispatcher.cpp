@@ -361,40 +361,8 @@ void hknpCollisionDispatcher_createCollisionCache(int64_t self,int typeA,int typ
 
 // @f4 0x14176a670  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_reserveExactly {
-// src: PDB 1.10.155
-struct hkResult {
-    int32_t m_enum;
+struct hknpCollisionCacheRange {
+    uint64_t f[2];   // size 0x10
 };
-
-// src: PDB 1.10.155
-struct hknpCollisionCacheRange;
-
-// src: PDB 1.10.155
-
-// src: PDB 1.10.155
-template <typename T, typename Alloc> class hkArray;
-
-template <> class hkArray<hknpCollisionCacheRange, hkContainerHeapAllocator> {
-public:
-    hknpCollisionCacheRange* m_data;           // offset 0
-    int32_t m_size;                            // offset 8
-    int32_t m_capacityAndFlags;                // offset 0xC
-
-    hkResult* reserveExactly(hkResult* result, int size);
-};
-
-extern "C" void hkArrayUtil_reserve(hkResult* result, void* allocator, void* array, int reqElem, int sizeElem);
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-// hkArray<hknpCollisionCacheRange,hkContainerHeapAllocator>::reserveExactly  // src: PC_PDB_2019 0x14176a670
-hkResult* hkArray<hknpCollisionCacheRange, hkContainerHeapAllocator>::reserveExactly(hkResult* result, int size)
-{
-    if ((this->m_capacityAndFlags & 0x3FFFFFFF) < size) {
-        hkArrayUtil_reserve(result, &hkContainerHeapAllocator_s_alloc, this, size, 16);
-        return result;
-    }
-    result->m_enum = HK_SUCCESS;
-    return result;
-}
 }   // namespace ns_hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_reserveExactly
+template hkResult hkArray<ns_hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_reserveExactly::hknpCollisionCacheRange, hkContainerHeapAllocator>::reserveExactly(int);

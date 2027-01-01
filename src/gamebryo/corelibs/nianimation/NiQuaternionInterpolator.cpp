@@ -75,29 +75,29 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t NiQuaternionInterpolator_LoadBinary(uint64_t self, uint64_t kStream)
+void NiQuaternionInterpolator_LoadBinary(uint64_t self, uint64_t kStream)
 {
     NiKeyBasedInterpolator_LoadBinary();
     NiQuaternion_LoadBinary(self + 0x18, kStream);
     const uint64_t callResult361 = NiStream_ResolveLinkID(kStream);
     const uint64_t value411 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (value411 == callResult361) {
-        return callResult361;
+        return;
     } else {
         if (!(callResult361 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult361)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x28) = callResult361;
         if (value411 == 0) {
-            return callResult361;
+            return;
         } else {
             const uint32_t atomicValue681 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value411)->value));
             if (atomicValue681 != 0) {
-                return callResult361;
+                return;
             } else {
                 const uint64_t value741 = *reinterpret_cast<const uint64_t*>(value411);
-                const uint64_t callResult771 = reinterpret_cast<NiRefObject*>(value411)->DeleteThis();
-                return callResult771;
+                reinterpret_cast<NiRefObject*>(value411)->DeleteThis();
+                return;
             }
         }
     }
@@ -425,7 +425,7 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint32_t NiQuaternionInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
+void NiQuaternionInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (!(value131 == 0)) {
@@ -444,7 +444,6 @@ uint32_t NiQuaternionInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValu
     *reinterpret_cast<uint32_t*>(self + 0x20) = value561;
     const uint32_t value621 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0xc);
     *reinterpret_cast<uint32_t*>(self + 0x24) = value621;
-    return value621;
 }
 }   // namespace ns_NiQuaternionInterpolator_SetPoseValue
 
@@ -572,7 +571,7 @@ OwnedRef** NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator(OwnedRef
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -584,7 +583,7 @@ OwnedRef** NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator(OwnedRef
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -605,7 +604,7 @@ RefCell42a* NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator_2(RefCe
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

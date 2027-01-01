@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptObjectBindPolicy in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
@@ -22,7 +23,6 @@ public:
  void Deallocate(void*,bool);
 protected:static void UpdateInitState(char*,unsigned*);
 };
-class BSFixedString {public:const char* pData;~BSFixedString();};
 namespace BSScript {
 // src: PC_PDB_2019 bsscript/bsscriptboundscript.h:31
 class BoundScript : public BSIntrusiveRefCounted {

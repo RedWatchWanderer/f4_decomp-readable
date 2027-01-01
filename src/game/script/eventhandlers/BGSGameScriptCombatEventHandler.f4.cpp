@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptCombatEventHandler in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -28,6 +29,7 @@
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
 #include "layout/BSTSmartPointer_Object.h"
+#include "BSFixedString.h"
 
 // @f4 0x1412ea6e0  game/script/eventhandlers/BGSGameScriptCombatEventHandler.cpp:1500
 namespace ns_GameScript_CombatEventHandler_DropAllRunningData {
@@ -1410,8 +1412,8 @@ namespace BSScript
         virtual ~IObjectHandlePolicy();
         virtual bool HandleIsType(uint32_t auiType, uint64_t ahHandle) const;
         virtual bool GetHandleType(uint64_t ahHandle, uint32_t& aeType) const;           // 02
+        virtual bool IsHandleLoaded(uint64_t ahHandle) const;
         virtual bool IsHandleObjectAvailable(uint64_t ahHandle) const;
-        virtual bool ShouldAttemptToCleanHandle(uint64_t ahHandle) const;
         virtual void Virtual05() const;
         virtual uint64_t EmptyHandle() const;                                           // 06
         virtual void InitializeData() const; virtual void ClearData() const; virtual void Load() const;
@@ -2422,18 +2424,6 @@ public:
     uint16_t sMaxLen;  // 40A
 };
 
-// src: modding community (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSFixedString& operator=(const char* apString);
-    const char* QString() const;
-
-    void* pData;
-};
 
 namespace BSScript
 {

@@ -1,4 +1,9 @@
 // Functions of bsshader/BSShaderUtil in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
@@ -54,6 +59,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSStaticArray_unsigned_int.h"
+#include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x14281a880  bsshader/BSShaderUtil.cpp:114
 namespace ns_BSShaderUtil_SetMaterialAlpha {
@@ -90,10 +97,9 @@ void BSShaderUtil_SetMaterialAlpha(NiAVObject* apAVObj, float afAlpha, bool abOn
 // @f4 0x14281a8c0  bsshader/BSShaderUtil.cpp:144
 uint64_t BSShaderProperty_SetFlagRecurse(uint64_t, uint32_t, uint32_t, uint32_t, uint32_t);
 
-uint64_t BSShaderUtil_RecursiveSetPropertyWireframe(uint64_t apObject, uint64_t abWireframe)
+void BSShaderUtil_RecursiveSetPropertyWireframe(uint64_t apObject, uint64_t abWireframe)
 {
-    const uint64_t callResult1 = BSShaderProperty_SetFlagRecurse(apObject, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x30), static_cast<uint32_t>(static_cast<uint8_t>(abWireframe)), 0, BSShaderProperty::BSSP_FLAG_COUNT);
-    return callResult1;
+    BSShaderProperty_SetFlagRecurse(apObject, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x30), static_cast<uint32_t>(static_cast<uint8_t>(abWireframe)), 0, BSShaderProperty::BSSP_FLAG_COUNT);
 }
 
 // @f4 0x14281a9f0  bsshader/BSShaderUtil.cpp:2255
@@ -662,9 +668,9 @@ struct BSShaderAccumulator;
 
 struct PreviewDispatch {
     void (*otherMethods[40])();
-    void (*setObject)(BSShaderAccumulator*, PreviewObject*);
+    void (*StartAccumulating)(BSShaderAccumulator*, PreviewObject*);
     void (*windowMethods[5])();
-    void (*refresh)(BSShaderAccumulator*);
+    void (*FinishAccumulatingPreResolveDepth)(BSShaderAccumulator*);
 };
 
 struct BSShaderAccumulator {
@@ -683,8 +689,8 @@ void BSShaderUtil_RenderScenePreResolveDepth(PreviewObject* apCamera, BSShaderAc
         BSGraphics_State_SetCameraData(&BSGraphics_gState, apCamera, abAddTemporalAAJitter, 0.0f, 1.0f);
         BSShaderManager_spCamera = apCamera;
         BSShaderManager_SetCurrentAccumulator(apAccumulator);
-        apAccumulator->dispatch->setObject(apAccumulator, apCamera);
-        apAccumulator->dispatch->refresh(apAccumulator);
+        apAccumulator->dispatch->StartAccumulating(apAccumulator, apCamera);
+        apAccumulator->dispatch->FinishAccumulatingPreResolveDepth(apAccumulator);
     }
 }
 }   // namespace ns_BSShaderUtil_RenderScenePreResolveDepth
@@ -698,12 +704,12 @@ struct Message {
 void* BSVisit_TraverseScenegraphAVObjects_DoEnableWeaponBlood(void* object, Message* message);
 
 // Sends message 26 with the flag.
-void* BSShaderUtil_EnableBloodDecalGeometry(NiAVObject* apRoot, bool abEnable)
+void BSShaderUtil_EnableBloodDecalGeometry(NiAVObject* apRoot, bool abEnable)
 {
     Message enableFunctor;
     enableFunctor.id = 26;
     enableFunctor.flag = abEnable;
-    return BSVisit_TraverseScenegraphAVObjects_DoEnableWeaponBlood(apRoot, &enableFunctor);
+    BSVisit_TraverseScenegraphAVObjects_DoEnableWeaponBlood(apRoot, &enableFunctor);
 }
 }   // namespace ns_BSShaderUtil_EnableBloodDecalGeometry
 
@@ -1119,7 +1125,7 @@ struct BSTriShape;
 struct NiProperty;
 struct NiPropertyMethods {
     void* destructor;
-    void (*deleteThis)(NiProperty*);
+    void (*DeleteThis)(NiProperty*);
     void* inherited[40];
     void (*attach)(NiProperty*, BSTriShape*);
 };
@@ -1151,7 +1157,7 @@ extern void BSShaderProperty_SetFlag(BSEffectShaderProperty*, unsigned, bool);
 
 struct BSTriShapeMethods {
     void* inherited[42];
-    void (*attach)(BSTriShape*, NiProperty*);
+    void (*AttachProperty)(BSTriShape*, NiProperty*);
 };
 struct BSTriShape {
     const BSTriShapeMethods* methods;
@@ -1276,7 +1282,7 @@ BSTriShape* BSShaderUtil_GenerateHemisphere(float afRadius, const NiColorA& akSp
     alpha->flags.flags |= 1;
     alpha->flags.flags = (alpha->flags.flags & ~0x1e) | 12;
     alpha->flags.flags = (alpha->flags.flags & ~0x1e0) | 0xe0;
-    ptrishape->methods->attach(ptrishape, alpha);
+    ptrishape->methods->AttachProperty(ptrishape, alpha);
     void* storage = MemoryManager_Allocate(meshHeap(), 0x88, 0, false);
     BSEffectShaderProperty* property = storage ? BSEffectShaderProperty_ctor(storage) : 0;
     BSShaderProperty_SetFlag(property, 3, true);
@@ -1287,7 +1293,7 @@ BSTriShape* BSShaderUtil_GenerateHemisphere(float afRadius, const NiColorA& akSp
     if (old != property) {
         if (property) _InterlockedIncrement(&property->refCount);
         ptrishape->spProperties[1] = property;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) old->methods->deleteThis(old);
+        if (old && _InterlockedDecrement(&old->refCount) == 0) old->methods->DeleteThis(old);
     }
     return ptrishape;
 }
@@ -1312,7 +1318,7 @@ struct BSTriShape;
 struct NiProperty;
 struct NiPropertyMethods {
     void* destructor;
-    void (*deleteThis)(NiProperty*);
+    void (*DeleteThis)(NiProperty*);
     void* inherited[40];
     void (*attach)(NiProperty*, BSTriShape*);
 };
@@ -1344,7 +1350,7 @@ extern void BSShaderProperty_SetFlag(BSEffectShaderProperty*, unsigned, bool);
 
 struct BSTriShapeMethods {
     void* inherited[42];
-    void (*attach)(BSTriShape*, NiProperty*);
+    void (*AttachProperty)(BSTriShape*, NiProperty*);
 };
 struct BSTriShape {
     const BSTriShapeMethods* methods;
@@ -1391,7 +1397,7 @@ BSTriShape* BSShaderUtil_GenerateBox(float afLength, float afWidth, float afHeig
     palph->flags.flags |= 1;
     palph->flags.flags = (palph->flags.flags & ~0x1e) | 12;
     palph->flags.flags = (palph->flags.flags & ~0x1e0) | 0xe0;
-    ptrishape->methods->attach(ptrishape, palph);
+    ptrishape->methods->AttachProperty(ptrishape, palph);
     void* storage = MemoryManager_Allocate(meshHeap(), 0x88, 0, false);
     BSEffectShaderProperty* property = storage ? BSEffectShaderProperty_ctor(storage) : 0;
     BSShaderProperty_SetFlag(property, 3, true);
@@ -1403,7 +1409,7 @@ BSTriShape* BSShaderUtil_GenerateBox(float afLength, float afWidth, float afHeig
     if (old != property) {
         if (property) _InterlockedIncrement(&property->refCount);
         ptrishape->spProperties[1] = property;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) old->methods->deleteThis(old);
+        if (old && _InterlockedDecrement(&old->refCount) == 0) old->methods->DeleteThis(old);
     }
     return ptrishape;
 }
@@ -1428,7 +1434,7 @@ struct BSTriShape;
 struct NiProperty;
 struct NiPropertyMethods {
   void *destructor;
-  void (*deleteThis)(NiProperty *);
+  void (*DeleteThis)(NiProperty *);
   void *inherited[40];
   void (*attach)(NiProperty *, BSTriShape *);
 };
@@ -1460,7 +1466,7 @@ extern void BSShaderProperty_SetFlag(BSEffectShaderProperty *, unsigned, bool);
 
 struct BSTriShapeMethods {
   void *inherited[42];
-  void (*attach)(BSTriShape *, NiProperty *);
+  void (*AttachProperty)(BSTriShape *, NiProperty *);
 };
 class BSGeometry {};
 struct BSTriShape : BSGeometry {
@@ -1503,7 +1509,7 @@ BSGeometry *BSShaderUtil::GenerateUnscaledBox() {
   palph->flags.flags |= 1;
   palph->flags.flags = (palph->flags.flags & ~0x1e) | 12;
   palph->flags.flags = (palph->flags.flags & ~0x1e0) | 0xe0;
-  ptrishape->methods->attach(ptrishape, palph);
+  ptrishape->methods->AttachProperty(ptrishape, palph);
   void *storage = MemoryManager_Allocate(meshHeap(), 0x88, 0, false);
   BSEffectShaderProperty *property = storage ? BSEffectShaderProperty_ctor(storage) : 0;
   BSShaderProperty_SetFlag(property, 3, true);
@@ -1519,7 +1525,7 @@ BSGeometry *BSShaderUtil::GenerateUnscaledBox() {
     if (old) {
       long remaining = _InterlockedDecrement(&old->refCount);
       if (!remaining)
-        old->methods->deleteThis(old);
+        old->methods->DeleteThis(old);
     }
   }
   return ptrishape;
@@ -1658,9 +1664,9 @@ struct DoSetProjectedUVData {
 void* BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVData(void* object, const DoSetProjectedUVData& pair);
 
 // src: reasoned; BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVData with the two values packed into a pair. Name unknown.
-void* BSShaderUtil_RecursiveSetProjectedData(NiAVObject* apObject, void* arParams, void* arColor)
+void BSShaderUtil_RecursiveSetProjectedData(NiAVObject* apObject, void* arParams, void* arColor)
 {
-    return BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVData(apObject, DoSetProjectedUVData(arParams, arColor));
+    BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVData(apObject, DoSetProjectedUVData(arParams, arColor));
 }
 }   // namespace ns_BSShaderUtil_RecursiveSetProjectedData
 
@@ -2004,9 +2010,9 @@ struct NiTransform {
 void* BSShaderUtil_GetD3DTransposeFromNi_NiMatrix3(void* a, NiTransform* source, void* point, float radius);
 
 // Calls BSShaderUtil_GetD3DTransposeFromNi_NiMatrix3 with the source's point (+0x30) and radius (+0x3c).
-void* BSShaderUtil_GetD3DTransposeFromNi_NiTransform(void* kD3D, NiTransform* kNi)
+void BSShaderUtil_GetD3DTransposeFromNi_NiTransform(void* kD3D, NiTransform* kNi)
 {
-    return BSShaderUtil_GetD3DTransposeFromNi_NiMatrix3(kD3D, kNi, kNi->m_Translate, kNi->m_fScale);
+    BSShaderUtil_GetD3DTransposeFromNi_NiMatrix3(kD3D, kNi, kNi->m_Translate, kNi->m_fScale);
 }
 }   // namespace ns_BSShaderUtil_GetD3DTransposeFromNi_NiTransform
 
@@ -3928,12 +3934,6 @@ public:
 };
 
 template <class T>
-class NiPointer { // src: RTTI
-public:
-    T* m_pObject;
-};
-
-template <class T>
 class NiTObjectArray { // src: RTTI
 public:
     virtual ~NiTObjectArray();
@@ -3998,7 +3998,7 @@ VisitResult FindGeometryByShaderFlags(NiAVObject* apAVObject, NiAVObject*& visit
                     if (econtrol == kStop) {
                         break;
                     }
-                    NiAVObject* child = pnode->m_kChildren.m_pBase[childIndex].m_pObject;
+                    NiAVObject* child = pnode->m_kChildren.m_pBase[childIndex];
                     econtrol = FindGeometryByShaderFlags(child, visitor);
                 }
             }
@@ -4637,43 +4637,12 @@ int BSVisit_TraverseScenegraphGeometries_RetrieveShadowFlagFunctor(NiAVObject* a
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_RetrieveShadowFlagFunctor
 
 // @f4 0x142823e60  bscore/BSScrapArray.inl:48
-namespace ns_BSScrapArray_BSGraphics_TriShape_ctor {
-void BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_ctor(void* apThis);
-
-void* BSScrapArray_BSGraphics_TriShape_ctor(void* apThis)
-{
-	BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_ctor(apThis);
-	return apThis;
-}
-}   // namespace ns_BSScrapArray_BSGraphics_TriShape_ctor
+namespace BSGraphics { class TriShape; }
+template BSScrapArray<BSGraphics::TriShape*>::BSScrapArray(unsigned int, unsigned int);
 
 // @f4 0x142823e90  bscore/BSTArray.inl:72
-namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_ctor {
-void BSTArrayBase_ctor(BSTArrayBase* base);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSTArray of 8-byte items on the scrap heap.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    ScrapPointerArray* BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_ctor(uint32_t capacity, uint32_t count);
-};
-
-ScrapPointerArray* ScrapPointerArray::BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_ctor(uint32_t aiReserveSize, uint32_t aiInitialSize)
-{
-    allocator.heap = 0;
-    allocator.data = 0;
-    allocator.capacity = 0;
-    BSTArrayBase_ctor(&base);
-    base.size = 0;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    if (BSTArrayBase_InitialReserve(&base, functor, aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize, 8) && aiInitialSize != 0) {
-        base.size = aiInitialSize;
-    }
-    return this;
-}
-}   // namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_ctor
+namespace BSGraphics { class TriShape; }
+template BSTArray<BSGraphics::TriShape*, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
 
 // @f4 0x142823f20  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_ctor_BSShaderUtil {
@@ -4707,28 +4676,8 @@ void* BSTObjectArena_ctor_BSShaderUtil(void* apArg1)
 }   // namespace ns_BSTObjectArena_ctor_BSShaderUtil
 
 // @f4 0x142824090
-namespace ns_BSScrapArray_BSGraphics_TriShape_dtor {
-struct BSGraphics_TriShape;  // BSGraphics::TriShape
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<BSGraphics::TriShape*, BSScrapArrayAllocator>
-struct BSGraphics_TriShapePtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_BSGraphics_TriShape_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void BSGraphics_TriShapePtrArrayScrap::BSScrapArray_BSGraphics_TriShape_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_BSGraphics_TriShape_dtor
+namespace BSGraphics { class TriShape; }
+template BSScrapArray<BSGraphics::TriShape*>::~BSScrapArray();
 
 // @f4 0x1428240c0  bscore/bsstaticarray.h:136
 namespace ns_BSStaticArray_unsigned_int_dtor {
@@ -4753,20 +4702,8 @@ void BSStaticArray_unsigned_int_dtor(layout::BSStaticArray_unsigned_int* apArg1)
 }   // namespace ns_BSStaticArray_unsigned_int_dtor
 
 // @f4 0x142824120  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_dtor {
-void BSScrapArrayAllocator_Deallocate(void* array);
-void BSTArrayBase_dtor(void* base);
-
-// src: REASONED; Releases the small array storage and base.
-void BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_dtor(void* array) {
-    auto bytes = static_cast<unsigned char*>(array);
-    if (*reinterpret_cast<void**>(bytes + 8)) {
-        BSScrapArrayAllocator_Deallocate(array);
-        reinterpret_cast<BSTArrayBase*>(bytes + 0x18)->size = 0;
-    }
-    BSTArrayBase_dtor(bytes + 0x18);
-}
-}   // namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_dtor
+namespace BSGraphics { class TriShape; }
+template BSTArray<BSGraphics::TriShape*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x142824150  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_BSShaderUtil {
@@ -5058,7 +4995,7 @@ struct NiAVObject;
 
 struct NiAVObjectVtbl {
     uint8_t pad00[0x40];
-    NiAVObject* (*GetParent)(NiAVObject* object);
+    NiAVObject* (*IsGeometry)(NiAVObject* object);
 };
 
 struct NiAVObject {
@@ -5080,7 +5017,7 @@ public:
 // src: PC_PDB_2019 0x142824490
 BSVisit::BSVisitControl DoSetAlphaTestRef::operator()(NiAVObject* apAVObject)
 {
-    NiAVObject* pgeom = apAVObject->vtable->GetParent(apAVObject);
+    NiAVObject* pgeom = apAVObject->vtable->IsGeometry(apAVObject);
     if (pgeom) {
         NiAVObject* pprop = *(NiAVObject**)((uint8_t*)pgeom + 0x130);
         if (pprop && fpGeometryTest(pgeom) && (!BlendedGeomOnly || (*(uint16_t*)((uint8_t*)pprop + 0x28) & 1))) {
@@ -5431,30 +5368,8 @@ QueuePosition ChunkedQueue200Reader::BSTObjectArena_Begin_BSShaderUtil()
 }
 
 // @f4 0x142824850  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_Clear
+namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_Clear { class TriShape; }   // BSGraphics::TriShape
+template void BSTArray<ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_Clear::TriShape*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x142824880  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_BSShaderUtil {
@@ -5618,9 +5533,8 @@ void Renderer::DepthStencilStateSetExMode(DepthStencilExtraMode aeMode)
 
 // @f4 0x142824ac0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_DestructItems()
-{
-}
+namespace BSGraphics { class TriShape; }
+template void BSTArray<BSGraphics::TriShape*, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x142824ad0  bscore/BSTObjectArena.h:535
 struct ResultPair
@@ -5757,55 +5671,12 @@ int BSShaderAccumulator::GetRenderMode() { return eRenderMode; }
 }   // namespace ns_BSShaderAccumulator_GetRenderMode
 
 // @f4 0x142824bb0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialReserve
+namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialReserve { class TriShape; }   // BSGraphics::TriShape
+template bool BSTArray<ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialReserve::TriShape*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x142824bf0  bscore/BSTArray.inl:1495
-namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialSetup {
-struct BSTArray_BSGraphics_TriShape_ptr_BSScrapArrayAllocator { char pad00[0x18]; unsigned int iSize; };   // the members used here
-
-uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
-
-extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-void BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialSetup(BSTArray_BSGraphics_TriShape_ptr_BSScrapArrayAllocator* self, uint32_t aiReserveSize, uint32_t aiInitialSize)
-{
-    struct LocalHelperState1 {
-        uint64_t value1;
-        uint64_t value2;
-    };
-    LocalHelperState1 localState1;
-    localState1.value2 = reinterpret_cast<uint64_t>(self);
-    self->iSize = 0;
-    localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InitialReserve(reinterpret_cast<uint64_t>(self) + 0x18, reinterpret_cast<uintptr_t>(&localState1), (aiReserveSize > aiInitialSize) ? aiReserveSize : aiInitialSize, 8);
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        if (!(aiInitialSize == 0)) {
-            self->iSize = aiInitialSize;
-            return;
-        }
-        return;
-    }
-    return;
-}
-}   // namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialSetup
+namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialSetup { class TriShape; }   // BSGraphics::TriShape
+template bool BSTArray<ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialSetup::TriShape*, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 
 // @f4 0x142824cc0  gamebryo/corelibs/nimain/NiCullingProcess.h:140
     struct NiCullingProcess { char m_pad[1];

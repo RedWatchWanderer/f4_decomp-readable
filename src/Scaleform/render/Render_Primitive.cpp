@@ -36,13 +36,13 @@ namespace ns_Scaleform_HashSet_Add_Render {
 uint64_t Scaleform_Render_GradientData_GetHashValue(uint64_t, float);
 uint64_t Scaleform_HashSetBase_add_GradientImage(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t Scaleform_HashSet_Add_Render(uint64_t self, uint64_t key)
+void Scaleform_HashSet_Add_Render(uint64_t self, uint64_t key)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(key);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x30);
     const float value3 = *reinterpret_cast<const float*>(value1 + 0x40);
     const uint64_t callResult1 = Scaleform_Render_GradientData_GetHashValue(value2, value3);
-    return Scaleform_HashSetBase_add_GradientImage(self, self, key, callResult1);
+    Scaleform_HashSetBase_add_GradientImage(self, self, key, callResult1);
 }
 }   // namespace ns_Scaleform_HashSet_Add_Render
 
@@ -50,13 +50,13 @@ uint64_t Scaleform_HashSet_Add_Render(uint64_t self, uint64_t key)
 uint64_t Scaleform_Render_GradientData_GetHashValue(uint64_t, float);
 uint64_t Scaleform_HashSetBase_add_GradientImage(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t Scaleform_HashSetBase_Add_GradientImage(uint64_t self, uint64_t pmemAddr, uint64_t key)
+void Scaleform_HashSetBase_Add_GradientImage(uint64_t self, uint64_t pmemAddr, uint64_t key)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(key);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x30);
     const float value3 = *reinterpret_cast<const float*>(value1 + 0x40);
     const uint64_t callResult1 = Scaleform_Render_GradientData_GetHashValue(value2, value3);
-    return Scaleform_HashSetBase_add_GradientImage(self, pmemAddr, key, callResult1);
+    Scaleform_HashSetBase_add_GradientImage(self, pmemAddr, key, callResult1);
 }
 
 // @f4 0x142329650  Scaleform/kernel/sf_hash.h:392
@@ -5633,7 +5633,7 @@ struct MemoryHeap {
     virtual void s11();
     virtual void s12();
     virtual void s13();
-    virtual __int64 s14(__int64, int, int);
+    virtual __int64 AllocAutoHeap(__int64, int, int);
 };
 
 extern unsigned char Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle[];
@@ -5723,7 +5723,7 @@ unsigned char Scaleform_Render_Primitive_Insert(__int64 self, unsigned int index
             v1053 = (__int64)(v1009);
             v1054 = (__int64)(*(__int64*)((char*)(v1051)));
             v1055 = (unsigned int)(v1052 + (unsigned int)80);
-            v1060 = (__int64)((MemoryHeap*)(v1051))->s14((__int64)(v1053), (int)((int)(v1055)), (int)((int)(v1052)));
+            v1060 = (__int64)((MemoryHeap*)(v1051))->AllocAutoHeap((__int64)(v1053), (int)((int)(v1055)), (int)((int)(v1052)));
             *(__int64*)((char*)(v1060) + 32) = (__int64)((__int64)0);
             *(int*)((char*)(v1060) + 40) = (int)((int)3);
             *(__int64*)((char*)(v1060) + 48) = (__int64)((__int64)0);

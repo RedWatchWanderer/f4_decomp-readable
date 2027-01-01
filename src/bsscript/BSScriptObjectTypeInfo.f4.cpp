@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptObjectTypeInfo in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
@@ -497,12 +498,6 @@ namespace BSStringPool {
 class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    BSStringPool::Entry* pData;
-};
-
 struct BSTSmartPointerIntrusiveRefCount {};
 
 template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
@@ -616,15 +611,6 @@ public:
 
 protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
-class BSFixedString
-{
-public:
-    unsigned int QLength() const;
-    BSFixedString& operator=(const BSFixedString& arOther);
-
-    const char* pData;
 };
 
 extern BSFixedString sUngroupedPropertyGroupNameC_BSScriptObjectTypeInfo;   // sUngroupedPropertyGroupNameC
@@ -768,13 +754,6 @@ namespace ns_BSTArray_AppendTo_BSScriptObjectTypeInfo {
 // src: PC_PDB_2019 0x1426f7e90
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& arSource);
-
-    void* pData;
-};
-
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -843,17 +822,6 @@ public:
     volatile long refCount;  // 0x08
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& other);
-
-    const char* data;
-};
-
 class ScriptFunctionPtr
 {
 public:
@@ -912,13 +880,6 @@ template void BSSwap<BSScript::ObjectTypeInfo::PropertyInfo>(
 
 // @f4 0x1426f9290  bsscript/BSScriptObjectTypeInfo.cpp:1498
 namespace ns_BSScript_ObjectTypeInfo_QuickSortRecursive_NamedStateInfo {
-class BSFixedString {
-    const char* pData;
-public:
-    BSFixedString(const BSFixedString&);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString&);
-};
 extern char const* BSFixedString_QString(BSFixedString const* self);
 extern void BSSwap_BSScript_ObjectTypeInfo_NamedStateInfo(void* at1, void* at2);
 
@@ -974,13 +935,6 @@ void ObjectTypeInfo::QuickSortRecursive< ObjectTypeInfo::NamedStateInfo >(NamedS
 
 // @f4 0x1426f95e0  bsscript/BSScriptObjectTypeInfo.cpp:1498
 namespace ns_BSScript_ObjectTypeInfo_QuickSortRecursive_VariableInfo {
-class BSFixedString {
-    const char* pData;
-public:
-    BSFixedString(const BSFixedString&);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString&);
-};
 extern char const* BSFixedString_QString(BSFixedString const* self);
 extern void BSSwap_BSScript_ObjectTypeInfo_VariableInfo(void* at1, void* at2);
 
@@ -1036,11 +990,6 @@ void ObjectTypeInfo::QuickSortRecursive< ObjectTypeInfo::VariableInfo >(Variable
 
 // @f4 0x1426fa200
 namespace ns_BSScript_ObjectTypeInfo_PropertyInfo_dtor {
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* data;
-};
 
 namespace BSScript {
 

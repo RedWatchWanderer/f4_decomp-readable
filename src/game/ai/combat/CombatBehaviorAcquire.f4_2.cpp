@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorAcquire in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -21,6 +23,7 @@
 #include "types/OpEquals.h"
 #include "types/CombatObjectSaveLoadManager.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "NiPoint3.h"
 
 // @f4 0x1410d0fe0  game/ai/combat/CombatBehaviorAcquire.cpp:99
 namespace ns_CombatBehaviorTreeAcquireObject_Initialize {
@@ -369,11 +372,6 @@ public:
     }
 };
 
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-};
 extern const NiPoint3 NiPoint3_ZERO;
 extern const CombatRange CombatRange_ZERO;
 

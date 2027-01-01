@@ -228,7 +228,7 @@ uint64_t PackageTarget_InitItem(uint64_t);
 extern unsigned char TESObjectWEAP_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-uint64_t TESUseWeaponPackageData_InitItem(uint64_t self)
+void TESUseWeaponPackageData_InitItem(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (value1 == 0) {
@@ -236,14 +236,13 @@ uint64_t TESUseWeaponPackageData_InitItem(uint64_t self)
         const uint64_t callResult1 = TESForm_GetFormByNumericID(value2);
         const uint64_t callResult2 = RTDynamicCast(callResult1, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESObjectWEAP_RTTI_Type_Descriptor), 0);
         *reinterpret_cast<uint64_t*>(self + 0x30) = callResult2;
-        return callResult2;
+        return;
     }
     const uint64_t callResult1 = PackageTarget_InitItem(value1);
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x30);
     const uint64_t callResult2 = TESForm_GetFormByNumericID(value3);
     const uint64_t callResult3 = RTDynamicCast(callResult2, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESObjectWEAP_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(self + 0x30) = callResult3;
-    return callResult3;
 }
 }   // namespace ns_TESUseWeaponPackageData_InitItem
 
@@ -948,7 +947,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pac
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageDataUseWeapon() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageDataUseWeapon() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -957,7 +956,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Packag
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageDataUseWeapon);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageDataUseWeapon);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageDataUseWeapon
 

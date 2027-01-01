@@ -667,10 +667,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_AppResourceLoaders {
 extern float fHk2BSScaleSC_AppResourceLoaders;
 extern float fBS2HkScaleSC_AppResourceLoaders;
 
-float init_bhkConvert_fBS2HkScaleSC_AppResourceLoaders()
+void init_bhkConvert_fBS2HkScaleSC_AppResourceLoaders()
 {
     fBS2HkScaleSC_AppResourceLoaders = 1.0f / fHk2BSScaleSC_AppResourceLoaders;
-    return 1.0f / fHk2BSScaleSC_AppResourceLoaders;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_AppResourceLoaders
 

@@ -551,15 +551,14 @@ public:
     virtual uint64_t GetSandbox() = 0;
 };
 
-uint64_t BGSVisitProceduresGetSandboxExecState_Visit(uint64_t self, uint64_t apProcedure, uint64_t arContext)
+void BGSVisitProceduresGetSandboxExecState_Visit(uint64_t self, uint64_t apProcedure, uint64_t arContext)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(apProcedure)->GetSandbox();
     if (static_cast<uint8_t>(callResult1) == 0) {
-        return callResult1;
+        return;
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
     *reinterpret_cast<uint64_t*>(self + 0x8) = value3;
-    return value3;
 }
 
 // @f4 0x140717160  bsmain/BSQueuedResourceCollection.h:216
@@ -719,7 +718,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcessContext() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcessContext() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -728,7 +727,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcessContext);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcessContext);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcessContext
 

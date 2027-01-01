@@ -20,14 +20,14 @@ void DestroyINISetting_fLodDistance_LOD();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_BSFaceGenManager_fLodDistance()
+void init_BSFaceGenManager_fLodDistance()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&BSFaceGenManager_fLodDistance);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fLodDistance_LOD);
+	atexit_atonexit(DestroyINISetting_fLodDistance_LOD);
 }
 }   // namespace ns_init_BSFaceGenManager_fLodDistance
 

@@ -1,4 +1,5 @@
 // Functions of bspathfinding/MovementTweenerAgentFixedDelta in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -163,21 +164,6 @@ void MovementTweenerAgentFixedDelta_Activate(MovementTweenerAgentFixedDelta* obj
 
 // @f4 0x1424f8150  bspathfinding/MovementTweenerAgentFixedDelta.cpp:102
 namespace ns_MovementTweenerAgentFixedDelta_Init {
-// A point or vector of three floats.
-struct NiPoint3
-{
-	float x;  // 00
-	float y;  // 04
-	float z;  // 08
-
-	NiPoint3& operator=(const NiPoint3& a_other)
-	{
-		x = a_other.x;
-		y = a_other.y;
-		z = a_other.z;
-		return *this;
-	}
-};
 
 // A global point every vector here is reset to (zero-initialised storage, set elsewhere).
 extern NiPoint3 NiPoint3_ZERO;
@@ -229,7 +215,7 @@ extern "C" void* IMovementQueryTweenerState_TypeString;
 
 struct VTable {
     void* pTraits;
-    void (*func08)(void*, void*, void*);
+    void (*RegisterInterface)(void*, void*, void*);
 };
 
 class IMovementControllerRegisterInterface;
@@ -244,10 +230,10 @@ extern "C" void MovementTweenerAgentFixedDelta_RegisterWithController(MovementTw
 {
     self->pRegisterInterface = arRegisterInterface;
     VTable* vt = *reinterpret_cast<VTable**>(arRegisterInterface);
-    vt->func08(arRegisterInterface, &IMovementSetCorrectionData_TypeString, self->unk20);
+    vt->RegisterInterface(arRegisterInterface, &IMovementSetCorrectionData_TypeString, self->unk20);
     void* p = self->pRegisterInterface;
     VTable* vt2 = *reinterpret_cast<VTable**>(p);
-    vt2->func08(p, &IMovementQueryTweenerState_TypeString, self->unk28);
+    vt2->RegisterInterface(p, &IMovementQueryTweenerState_TypeString, self->unk28);
 }
 }   // namespace ns_MovementTweenerAgentFixedDelta_RegisterWithController
 
@@ -404,7 +390,7 @@ namespace ns_MovementTweenerAgentFixedDelta_LoadGame {
 // The reading side of a pathing stream.
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual bool DoRead(float& arValue);  // slot 1
 };
 

@@ -20,14 +20,14 @@ void SettingDestructor_fASFadeOutTime_Audio();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fASFadeOutTime()
+void init_fASFadeOutTime()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fASFadeOutTime);
 	etMemContextS = saved;
-	return atexit_atonexit(SettingDestructor_fASFadeOutTime_Audio);
+	atexit_atonexit(SettingDestructor_fASFadeOutTime_Audio);
 }
 }   // namespace ns_init_fASFadeOutTime
 
@@ -92,14 +92,14 @@ void SettingDestructor_fAudioMasterVolume_AudioMenu();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_TESAudio_fAudioMasterVolume()
+void init_TESAudio_fAudioMasterVolume()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INIPrefSettingCollection_InitCollection();
 	SettingT_INIPrefSettingCollection_pCollection->Add(&TESAudio_fAudioMasterVolume);
 	etMemContextS = saved;
-	return atexit_atonexit(SettingDestructor_fAudioMasterVolume_AudioMenu);
+	atexit_atonexit(SettingDestructor_fAudioMasterVolume_AudioMenu);
 }
 }   // namespace ns_init_TESAudio_fAudioMasterVolume
 
@@ -122,14 +122,14 @@ void SettingDestructor_fDialogueDuckingCooldownSecs_Audio();  // src: symbol nam
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_TESAudio_VoiceCategoryMgmt_fDialogueDuckingCooldownSecs()
+void init_TESAudio_VoiceCategoryMgmt_fDialogueDuckingCooldownSecs()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&TESAudio_VoiceCategoryMgmt_fDialogueDuckingCooldownSecs);
 	etMemContextS = saved;
-	return atexit_atonexit(SettingDestructor_fDialogueDuckingCooldownSecs_Audio);
+	atexit_atonexit(SettingDestructor_fDialogueDuckingCooldownSecs_Audio);
 }
 }   // namespace ns_init_TESAudio_VoiceCategoryMgmt_fDialogueDuckingCooldownSecs
 
@@ -470,13 +470,13 @@ void SettingDestructor_fSnapshotTransitionSecsDefault_Audio();  // src: symbol n
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_TESAudio_fSnapshotTransitionSecsDefault()
+void init_TESAudio_fSnapshotTransitionSecsDefault()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&TESAudio_fSnapshotTransitionSecsDefault);
 	etMemContextS = saved;
-	return atexit_atonexit(SettingDestructor_fSnapshotTransitionSecsDefault_Audio);
+	atexit_atonexit(SettingDestructor_fSnapshotTransitionSecsDefault_Audio);
 }
 }   // namespace ns_init_TESAudio_fSnapshotTransitionSecsDefault

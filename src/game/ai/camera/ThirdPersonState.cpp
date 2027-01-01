@@ -826,7 +826,7 @@ public:
     virtual void s196() throw();
     virtual void s197() throw();
     virtual void s198() throw();
-    virtual float GetYaw199() throw();
+    virtual float GetHeading() throw();
     virtual void s200() throw();
     virtual void s201() throw();
     virtual void s202() throw();
@@ -904,7 +904,7 @@ public:
     virtual void s274() throw();
     virtual void s275() throw();
     virtual void s276() throw();
-    virtual bool Check277() throw();
+    virtual bool ShouldPivotToFaceCamera() throw();
     char pad8[0x18];
     NiRefObject ref;            // +0x20
     char pad30[0x100];
@@ -969,7 +969,7 @@ void ThirdPersonState::SetFreeRotationMode(bool abCameraEnable, bool abModifyRot
     if (rCamera->PlayerCamera_GetCameraTarget(sptarget)) {
         bool busingScreenSpaceMovement = Actor_UseScreenSpaceMovement(sptarget) && rCamera->InVanity();
         bool btargetMoving = Actor_GetDesiredSpeed(sptarget) > 0.0f || (sptarget->flags130 & 0x1e0000) == 0x100000;
-        bool bEnable = (abCameraEnable && (!btargetMoving || busingScreenSpaceMovement)) || sptarget->Check277();
+        bool bEnable = (abCameraEnable && (!btargetMoving || busingScreenSpaceMovement)) || sptarget->ShouldPivotToFaceCamera();
         bEnable = PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12) ? true : bEnable;
         if (bFreeRotationEnabled != bEnable && !BSTSingletonSDMBase_pinstanceS_PlayerControls->b8a && !bAnimatorMode) {
             if (abModifyRotation && !bWasUsingScreenSpaceLastFrame && (btargetMoving || !abCameraEnable) && sptarget == TESObjectREFR_pPlayerRefr) {
@@ -977,7 +977,7 @@ void ThirdPersonState::SetFreeRotationMode(bool abCameraEnable, bool abModifyRot
                 Actor_ModLooking(sptarget, -FreeRotation.y);
             }
             if (busingScreenSpaceMovement) {
-                FreeRotation.x = sptarget->GetYaw199();
+                FreeRotation.x = sptarget->GetHeading();
             } else {
                 FreeRotation = NiPoint2_ZERO;
             }
@@ -1281,7 +1281,7 @@ void ThirdPersonState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t BGSLoadGameBuffer_LoadStringA_BSFixedString(uint64_t, uint64_t);
 
-uint64_t ThirdPersonState_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void ThirdPersonState_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x60, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x60);
@@ -1297,7 +1297,7 @@ uint64_t ThirdPersonState_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x128, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0xfc, 4, 4);
     BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, self + 0xc8);
-    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x12f, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x12f, 1, 1);
 }
 
 // @f4 0x141252a90  game/ai/camera/ThirdPersonState.cpp:1273
@@ -1688,14 +1688,14 @@ struct Vtbl {
     uint8_t unk00[0x638];
     void* unk638;
     uint8_t unk640[0x268];
-    bool (*unk8a8)(void* self);
+    bool (*ShouldPivotToFaceCamera)(void* self);
 };
 
 extern "C" float ThirdPersonState_GetTargetYawHelper(ThirdPersonState* self, layout::NiPointer_Actor* arspTarget)
 {
     void* obj = arspTarget->m_pObject;
     Vtbl* vtbl = *reinterpret_cast<Vtbl**>(obj);
-    if (vtbl->unk8a8(obj)) {
+    if (vtbl->ShouldPivotToFaceCamera(obj)) {
         return self->fCurrentYaw;
     }
     if (Actor_UseScreenSpaceMovement(arspTarget->m_pObject) && self->uiID != 5) {
@@ -2051,10 +2051,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ThirdPersonState()
 extern float fHk2BSScaleSC_ThirdPersonState;
 extern float fBS2HkScaleSC_ThirdPersonState;
 
-float init_bhkConvert_fBS2HkScaleSC_ThirdPersonState()
+void init_bhkConvert_fBS2HkScaleSC_ThirdPersonState()
 {
     fBS2HkScaleSC_ThirdPersonState = 1.0f / fHk2BSScaleSC_ThirdPersonState;
-    return 1.0f / fHk2BSScaleSC_ThirdPersonState;
 }
 
 // @f4 0x142ac55c0  bspathfinding/MovementDefines.h:247

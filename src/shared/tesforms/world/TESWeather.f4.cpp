@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESWeather in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
@@ -831,12 +832,6 @@ template void ConcreteFormFactory<TESWeather, 57>::ConcreteObjectFormFactory_TES
 
 // @f4 0x14048eb00
 namespace ns_ImageSpaceLUTData_dtor {
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    const char* data;
-};
 
 namespace BSGraphics
 {

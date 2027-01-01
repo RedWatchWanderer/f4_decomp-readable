@@ -91,13 +91,12 @@ struct NiSwitchNode { char pad00[0x140]; NiTFlags_unsigned_short_NiSwitchNode m_
 
 uint64_t NiNode_LoadBinary();
 
-uint64_t NiSwitchNode_LoadBinary(NiSwitchNode* self, NiStream* kStream)
+void NiSwitchNode_LoadBinary(NiSwitchNode* self, NiStream* kStream)
 {
     NiNode_LoadBinary();
     kStream->m_pkIstr->Read(&self->m_uFlags, 2);
-    const uint64_t callResult3 = kStream->m_pkIstr->Read(reinterpret_cast<char*>(self) + 0x144, 4);
+    kStream->m_pkIstr->Read(reinterpret_cast<char*>(self) + 0x144, 4);
     self->m_uFlags.Flags = (self->m_uFlags.Flags | 2);
-    return callResult3;
 }
 }   // namespace ns_NiSwitchNode_LoadBinary
 
@@ -1389,7 +1388,7 @@ struct NiAVObject;
 struct AnimationDispatch
 {
     void (*baseMethods[48])();
-    void (*update)(NiAVObject*, const NiUpdateData*, bool);
+    void (*UpdateDownwardPass)(NiAVObject*, const NiUpdateData*, bool);
 };
 
 struct NiAVObject
@@ -1438,7 +1437,7 @@ void NiSwitchNode_OnVisible(NiSwitchNode* controller, UpdateTarget* kCuller)
         UpdateData.Flags = (controller->m_uFlags & 2) ? true : false;
         UpdateData.RenderObjects = 0;
         UpdateData.FadeNodeDepth = 0;
-        pkChild->dispatch->update(pkChild, &UpdateData, false);
+        pkChild->dispatch->UpdateDownwardPass(pkChild, &UpdateData, false);
     }
     NiAVObject_Cull(pkChild, kCuller);
 }
@@ -1571,23 +1570,6 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiSwitchNode>>(NiBinaryStream& os, Ni
 
 // @f4 0x141ba80f0  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_int_NiStream {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // The reader's stream sits at +0x398.  src: reasoned name
 struct NiStream {
     char unknown000[0x398];
@@ -1606,23 +1588,6 @@ void NiStream::NiStreamLoadBinary_int_NiStream(void* value)
 
 // @f4 0x141ba8120  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiSwitchNode {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // The reader's stream sits at +0x398.  src: reasoned name
 struct NiStream {
     char unknown000[0x398];
@@ -1641,24 +1606,6 @@ void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_short_NiSwitchNode(void* val
 
 // @f4 0x141ba8150  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_int_NiSwitchNode {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // The reader's stream sits at +0x3a0.  src: reasoned name
 struct NiStream {
     char unknown000[0x3a0];
@@ -1677,24 +1624,6 @@ void NiStream::NiStreamSaveBinary_int(void* value)
 
 // @f4 0x141ba8180  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiSwitchNode {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // The reader's stream sits at +0x3a0.  src: reasoned name
 struct NiStream {
     char unknown000[0x3a0];

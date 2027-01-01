@@ -1,4 +1,5 @@
 // Functions of game/ai/camera/FreeCameraState in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include <stdint.h>
@@ -210,7 +211,7 @@ struct ObjectVtable
 {
     void* unk00;
     void* unk08;
-    ResultObject* (*unk10)(InputEvent* self);
+    ResultObject* (*QUserEvent)(InputEvent* self);
 };
 
 struct InputEvent
@@ -225,7 +226,7 @@ bool FreeCameraState_ShouldHandleEvent(FreeCameraState* unused, InputEvent* apEv
     if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->flag != 0 && bUseDebugGamepad_uValue_str != 0 && apEvent->_DeviceID == 1)
         return true;
 
-    ResultObject* result = apEvent->vtable->unk10(apEvent);
+    ResultObject* result = apEvent->vtable->QUserEvent(apEvent);
 
     uint32_t flags = UserEvents_QRun_local_static_guard;
     if ((flags & 1) == 0)
@@ -463,22 +464,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
 {
 };
 
-// src: PDB 1.10.155 (members, the copy assignment it declares, with its parameter)
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (members, the copy assignment it declares, with its parameter)
 template <class T>

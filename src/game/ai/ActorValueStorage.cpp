@@ -1,4 +1,5 @@
 // Functions of game/ai/ActorValueStorage in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
@@ -14,6 +15,8 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "shared/BSTTuple.h"
+#include "BSTArray.inl"
 
 // @f4 0x140e257e0  game/ai/ActorValueStorage.cpp:31
 void** Modifiers_ctor_ActorValueStorage(void** apThis)
@@ -1188,43 +1191,10 @@ uint32_t BSTTupleUintModifiersArray::Add(const BSTTuple_unsigned_int_Modifiers& 
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_Add
 
 // @f4 0x140e27650  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_Modifiers {
-struct BSTTupleUintModifiers;  // BSTTuple<uint,Modifiers>
-
-// BSTArray<BSTTuple<uint,Modifiers>, BSTArrayHeapAllocator>
-struct BSTTupleUintModifiersArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleUintModifiersArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<uint,Modifiers>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_Modifiers
+template unsigned int BSTArray<BSTTuple<unsigned int,Modifiers>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140e27690  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_Clear {
-struct BSTTupleUintModifiers;  // BSTTuple<uint,Modifiers>
-
-// BSTArray<BSTTuple<uint,Modifiers>, BSTArrayHeapAllocator>
-struct BSTTupleUintModifiersArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleUintModifiersArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTTuple<unsigned int,Modifiers>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140e27740  game/ai/ActorValueStorage.cpp:273
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* src, uint32_t a, uint32_t b);
@@ -1238,59 +1208,13 @@ extern "C" void LoadValueData(void* apLoadGameBuffer, uint8_t* arIntoData)
 }
 
 // @f4 0x140e27790  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_MoveItems {
-struct BSTTupleUintModifiers;  // BSTTuple<uint,Modifiers>
-
-// BSTArray<BSTTuple<uint,Modifiers>, BSTArrayHeapAllocator>
-struct BSTTupleUintModifiersArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTTupleUintModifiersArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(BSTTuple<uint,Modifiers>) */);
-}
-}   // namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BSTTuple<unsigned int,Modifiers>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140e277e0  bscore/BSTArray.inl:1040
-void BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<BSTTuple<unsigned int,float>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140e27840  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_Remove {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase elements;
-};
-
-void BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_Remove(ArrayStorage* array, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    if (aiHowMany == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
-                                  array->elements.size - aiIndex - aiHowMany, 16);
-        array->elements.size -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_Remove
+template void BSTArray<BSTTuple<unsigned int,Modifiers>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140e278a0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_RemoveAt {
@@ -1464,92 +1388,16 @@ ModifierEntryIterator ModifierEntryArray::RemoveFast(ModifierEntryIterator aWher
 }   // namespace ns_BSTArray_RemoveFast_BSTTuple_Modifiers_BSTArrayIterator
 
 // @f4 0x140e27b00  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_Modifiers(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 16);
-    array->elements.size -= count;
-}
+template void BSTArray<BSTTuple<unsigned int,Modifiers>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140e27b80  bscore/BSTArray.inl:451
-namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<BSTTuple<unsigned int,float>, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140e27bc0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_SetAllocSize_Modifiers {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_Modifiers(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_Modifiers(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
-}
-}   // namespace ns_BSTArray_SetAllocSize_Modifiers
+template bool BSTArray<BSTTuple<unsigned int,Modifiers>, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140e27c00  bscore/BSTArray.inl:380
-namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_SetSize {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<BSTTuple<unsigned int,float>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x140e27c90  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_SetSize {

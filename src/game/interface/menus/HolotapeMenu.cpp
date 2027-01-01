@@ -1,4 +1,6 @@
 // Functions of game/interface/menus/HolotapeMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSIntrusiveRefCounted.h"
@@ -45,6 +47,7 @@
 #include "layout/BSTSmartPointer_Stack.h"
 #include "layout/NiPointer_TESObjectREFR.h"
 #include "layout/Ptr_Movie.h"
+#include "BSTArray.inl"
 
 // @f4 0x140b81d00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HolotapeMenu_lambda_3917b636_operator_call {
@@ -205,13 +208,6 @@ bool HolotapeDataManager::QueryHolotapeData(BSFixedString* astrKey, void* val, T
 namespace ns_HolotapeDataManager_SaveGame {
 // addr: 0x140b81fb0
 
-class BSFixedString
-{
-public:
-    const char* BSFixedString_QString() const;   // QString
-    void* pData;
-};
-
 struct HolotapeSaveData
 {
     BSFixedString strKey;
@@ -264,8 +260,8 @@ void HolotapeDataManager::HolotapeDataManager_SaveGame(BGSSaveGameBuffer* apSave
     apSaveGameBuffer->SaveData(&uiNum, 4, 1, 0);
     for (uint32_t i = 0; i < uiNum; ++i)
     {
-        apSaveGameBuffer->BGSSaveGameBuffer_SaveString(HolotapesDataA_pBuffer[i].strKey.BSFixedString_QString(), 0);
-        apSaveGameBuffer->BGSSaveGameBuffer_SaveString(HolotapesDataA_pBuffer[i].strValue.BSFixedString_QString(), 0);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveString(HolotapesDataA_pBuffer[i].strKey.QString(), 0);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveString(HolotapesDataA_pBuffer[i].strValue.QString(), 0);
     }
 }
 }   // namespace ns_HolotapeDataManager_SaveGame
@@ -429,14 +425,6 @@ void HolotapeMenu::HolotapeMenu_dtor()
 
 // @f4 0x140b825c0  game/interface/menus/HolotapeMenu.cpp:473
 namespace ns_HolotapeMenu_OnButtonEventRelease {
-class BSFixedString {
-public:
-    explicit BSFixedString(const char* apStr) throw();
-    BSFixedString(const BSFixedString& arRhs);
-    ~BSFixedString();
-
-    void* pData;
-};
 
 
 namespace Scaleform {
@@ -2160,21 +2148,11 @@ uint32_t Unknown_Array::Push(const Unknown_Item& aValue)
 
 // @f4 0x140b84820  bscore/BSTArray.inl:731
 namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_AddUninitialized {
-struct HolotapeSaveData;  // HolotapeSaveData
-
-// BSTArray<HolotapeSaveData, BSTArrayHeapAllocator>
-struct HolotapeSaveDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct HolotapeSaveData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t HolotapeSaveDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(HolotapeSaveData) */);
-}
 }   // namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_AddUninitialized::HolotapeSaveData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140b84860  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_Clear {
@@ -2218,7 +2196,7 @@ struct Allocator;
 struct AllocatorDispatch
 {
     void (*otherOperations[10])();
-    Object* (*allocate)(Allocator* allocator, size_t bytes, uint32_t alignment);
+    Object* (*Alloc)(Allocator* allocator, size_t bytes, uint32_t alignment);
 };
 
 struct Allocator
@@ -2250,7 +2228,7 @@ Object* TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_CreateMenu(co
     scope.Enter(0x42);
 
     Allocator* allocator = Scaleform_Memory_pGlobalHeap;
-    Object* object = allocator->dispatch->allocate(allocator, 0x110, 0);
+    Object* object = allocator->dispatch->Alloc(allocator, 0x110, 0);
     if (object)
     {
         Object* initialized = PipboyHolotapeMenu_ctor(object, arMessage);
@@ -2326,7 +2304,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hol
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HolotapeMenu() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HolotapeMenu() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2335,7 +2313,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Holota
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HolotapeMenu);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HolotapeMenu);
 }
 
 // @f4 0x142a86c40  bsmain/bspointerhandlemanager.h:614
@@ -2436,10 +2414,10 @@ void atexit_HolotapeMenu_QuitMinigameMenuTitleKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "$LeaveMinigame" string and schedules its release.  src: STRING "$LeaveMinigame"
-int init_HolotapeMenu_QuitMinigameMenuTitleKeySC()
+void init_HolotapeMenu_QuitMinigameMenuTitleKeySC()
 {
     BSFixedStringCS_ctor_char(&HolotapeMenu_QuitMinigameMenuTitleKeySC, "$LeaveMinigame");
-    return atexit_atonexit(atexit_HolotapeMenu_QuitMinigameMenuTitleKeySC);
+    atexit_atonexit(atexit_HolotapeMenu_QuitMinigameMenuTitleKeySC);
 }
 }   // namespace ns_init_HolotapeMenu_QuitMinigameMenuTitleKeySC
 
@@ -2452,10 +2430,10 @@ void atexit_HolotapeMenu_strHolotapePath();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_HolotapeMenu_strHolotapePath()
+void init_HolotapeMenu_strHolotapePath()
 {
     BSFixedString_ctor(&HolotapeMenu_strHolotapePath);
-    return atexit_atonexit(atexit_HolotapeMenu_strHolotapePath);
+    atexit_atonexit(atexit_HolotapeMenu_strHolotapePath);
 }
 }   // namespace ns_init_HolotapeMenu_strHolotapePath
 

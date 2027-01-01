@@ -1,4 +1,6 @@
 // Functions of shared/pathfinding/searches/PathingRequestFlyHover in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSPathingLocation.h"
 #include "BSIntrusiveRefCounted.h"
@@ -22,12 +24,6 @@
 
 // @f4 0x140793ca0  shared/pathfinding/searches/PathingRequestFlyHover.cpp:25
 namespace ns_PathingRequestFlyHover_ctor {
-class NiPoint3 {
-public:
-    float x,y,z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-};
 template<class T> struct RequestPointer { T* pObject; };
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 void BSTArrayBase_ctor(BSTArrayBase*);
@@ -94,15 +90,6 @@ struct Unknown_Functor {
 };
 
 
-// A point.  src: PC_PDB_2019 (layout)
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // A place on the navmeshes.  src: PC_PDB_2019 BSPathingLocation (layout), f4decomp_symbols.json (copy constructor)
 class BSPathingLocation {
@@ -153,11 +140,6 @@ uint32_t Unknown_Array::BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Add(const B
 
 // @f4 0x140794ac0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ConstructDefaultItems {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-};
 extern const NiPoint3 NiPoint3_ZERO;
 
 extern void BSPathingLocation_ctor(BSPathingLocation*);

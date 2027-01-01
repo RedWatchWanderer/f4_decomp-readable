@@ -774,7 +774,7 @@ struct Obj_StackArg {
 
 struct Obj_BVtbl {
     char pad_0[0x108];
-    void (*fn108)(Obj_B *, Obj_StackArg *);
+    void (*Draw)(Obj_B *, Obj_StackArg *);
 };
 
 struct Obj_B {
@@ -795,7 +795,7 @@ void Scaleform_Render_SKI_TextPrimitive_DrawBundleEntry(void *self, void *a2, Ob
         arg.p0 = &v->field_38;
         Obj_BVtbl *vtbl = obj->vtbl;
         arg.p8 = 0;
-        vtbl->fn108(obj, &arg);
+        vtbl->Draw(obj, &arg);
     }
 }
 

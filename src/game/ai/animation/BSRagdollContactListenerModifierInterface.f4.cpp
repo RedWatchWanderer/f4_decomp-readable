@@ -12,6 +12,7 @@
 #include "hkbContext.h"
 #include "types/bhkPhysicsSystem.h"
 #include "enums/BSContainer.h"
+#include "NiPointer.h"
 
 // @f4 0x140f9d3a0  bscore/BSTArray.h:614
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -561,39 +562,12 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 
 
 template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& ptr)
-    {
-        if (m_pObject != ptr.m_pObject)
-        {
-            if (m_pObject)
-                m_pObject->DecRefCount();
-            m_pObject = ptr.m_pObject;
-            if (m_pObject)
-                m_pObject->IncRefCount();
-        }
-        return *this;
-    }
-    bool operator==(const NiPointer& ptr) const { return m_pObject == ptr.m_pObject; }
-
-    T* m_pObject;
-};
-
-template <class T>
 struct BSTScatterTableDefaultHashPolicy<NiPointer<T> >
 {
     unsigned int operator()(const NiPointer<T>& kKey) const
     {
         unsigned int uiHash;
-        BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey.m_pObject, 0);
+        BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey.getPtr(), 0);
         return uiHash;
     }
 };

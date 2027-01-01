@@ -129,7 +129,7 @@ struct MemoryHeap {
     virtual void s7();
     virtual void s8();
     virtual void s9();
-    virtual __int64 s10(int, int);
+    virtual __int64 Alloc(int, int);
 };
 
 void Scaleform_RefCountImpl_AddRef(__int64);
@@ -195,7 +195,7 @@ void Scaleform_GFx_GFx_JpegTablesLoader(__int64 p, __int64 tagInfo)
             v1017 = (unsigned int)((unsigned int)0);
             v1018 = (__int64)(*(__int64*)((char*)(v1016) + 56));
             v1020 = (unsigned int)(v1017 + (unsigned int)32);
-            v1021 = (__int64)((MemoryHeap*)(v1018))->s10((int)((int)(v1020)), (int)((int)(v1017)));
+            v1021 = (__int64)((MemoryHeap*)(v1018))->Alloc((int)((int)(v1020)), (int)((int)(v1017)));
             if (v1021 != (__int64)0) {
                 v1022 = (__int64)(*(__int64*)((char*)(v1010) + 56));
                 v1024 = (__int64)(*(int*)((char*)(v1014) + 8));
@@ -1468,7 +1468,7 @@ __int64 Scaleform_GFx_PlaceObject3Tag_ComputeDataSize(__int64);
 unsigned char Scaleform_GFx_PlaceObject2Tag_HasEventHandlers(__int64);
 void Scaleform_GFx_PlaceObject2Tag_RestructureForEventHandlers(__int64);
 
-__int64 Scaleform_GFx_GFx_PlaceObject3Loader(__int64 p, const Scaleform::GFx::TagInfo& tagInfo)
+void Scaleform_GFx_GFx_PlaceObject3Loader(__int64 p, const Scaleform::GFx::TagInfo& tagInfo)
 {
     __int64 v1006;
     __int64 v1007;
@@ -1575,7 +1575,6 @@ __int64 Scaleform_GFx_GFx_PlaceObject3Loader(__int64 p, const Scaleform::GFx::Ta
         v1062 = (__int64)Scaleform_GFx_LoadProcess_AddExecuteTag((__int64)(v1151), (__int64)(v1150));
     }
     LCopy:;
-    return (__int64)(v1062);
 }
 }   // namespace ns_Scaleform_GFx_GFx_PlaceObject3Loader
 
@@ -2224,9 +2223,9 @@ public:
 
 struct GlobalAllocVTable {
     void* pad00[10];
-    void* (*allocate)(void*, __int64, unsigned int);
+    void* (*Alloc)(void*, __int64, unsigned int);
     void* pad58;
-    void (*deallocate)(void*, void*);
+    void (*Free)(void*, void*);
 };
 struct GlobalAlloc {
     GlobalAllocVTable* vtbl;
@@ -2249,7 +2248,7 @@ void GFx_MetadataLoader(LoadProcess* p, TagInfo const& tagInfo) {
     length -= stream->Pos;
     length += tagEnd;
 
-    unsigned char* data = (unsigned char*)Scaleform_Memory_pGlobalHeap->vtbl->allocate(Scaleform_Memory_pGlobalHeap, length + 1, 0);
+    unsigned char* data = (unsigned char*)Scaleform_Memory_pGlobalHeap->vtbl->Alloc(Scaleform_Memory_pGlobalHeap, length + 1, 0);
     if (data) {
         for (int i = 0; i < length; ++i) {
             Stream* current = p->pAltStream ? p->pAltStream : &p->ProcessInfo;
@@ -2260,7 +2259,7 @@ void GFx_MetadataLoader(LoadProcess* p, TagInfo const& tagInfo) {
         int zeroAt = length < 0xff ? length : 0xff;
         data[zeroAt] = 0;
         p->LogParse("  metadata: %s\n", data);
-        Scaleform_Memory_pGlobalHeap->vtbl->deallocate(Scaleform_Memory_pGlobalHeap, data);
+        Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, data);
     }
 }
 
@@ -3205,7 +3204,7 @@ struct MemoryHeap
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void* vf10(void*, int);
+    virtual void* Alloc(void*, int);
 };
 
 extern unsigned char Scaleform_RefCountImplCore_vftable[];
@@ -3219,7 +3218,7 @@ TablesHeader* Scaleform_Render_JPEG_TablesHeader_ctor(TablesHeader* apArg1, Memo
     apArg1->RefCount = 1;
     (&apArg1->m0)[0] = Scaleform_Render_JPEG_ExtraData_vftable;
     int zero = 0;
-    apArg1->Data = (heap->vf10(sz, zero));
+    apArg1->Data = (heap->Alloc(sz, zero));
     (&apArg1->m0)[0] = Scaleform_Render_JPEG_TablesHeader_vftable;
     return apArg1;
 }
@@ -3330,7 +3329,7 @@ struct SF_RefObject {
 
 struct SF_AllocVtbl {
     uint8_t reserved[0x60];
-    void (*Deallocate)(void* alloc, void* ptr);
+    void (*Free)(void* alloc, void* ptr);
 };
 
 struct SF_Allocator {
@@ -3374,13 +3373,13 @@ void Scaleform_ArrayDataBase_dtor_ImportData(Scaleform_ArrayDataBase* self) {
             SF_RefObject* obj = reinterpret_cast<SF_RefObject*>(reinterpret_cast<uintptr_t>(elem->pRef) & ~static_cast<uintptr_t>(3));
             if (_InterlockedDecrement(&obj->refCount) == 0) {
                 SF_Allocator* alloc = Scaleform_Memory_pGlobalHeap;
-                alloc->vtbl->Deallocate(alloc, obj);
+                alloc->vtbl->Free(alloc, obj);
             }
             --elem;
         } while (--count);
     }
     SF_Allocator* alloc = Scaleform_Memory_pGlobalHeap;
-    alloc->vtbl->Deallocate(alloc, self->Data);
+    alloc->vtbl->Free(alloc, self->Data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_ImportData
 
@@ -4839,7 +4838,7 @@ struct RefCountVImpl
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2(int);
+    virtual void Release(int);
 };
 
 struct MemoryHeap
@@ -4866,7 +4865,7 @@ void* Scaleform_Render_TextureGlyph_scalar_deleting_dtor(TextureGlyph* apArg1, i
 {
     if (apArg1->pImage != 0)
     {
-        apArg1->pImage->vf2(apArg2);
+        apArg1->pImage->Release(apArg2);
     }
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
@@ -5726,14 +5725,14 @@ void Scaleform_GFx_PlaceObject2Taga_Execute(void* apArg1, void* apArg2)
 namespace ns_Scaleform_GFx_ExecuteTag_ExecuteWithPriority {
 struct ExecuteTag {
     virtual void s0();
-    virtual void s1();
+    virtual void Execute();
 };
 
 
 void Scaleform_GFx_ExecuteTag_ExecuteWithPriority(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((ExecuteTag*)((__int64)(self)))->s1();
+    ((ExecuteTag*)((__int64)(self)))->Execute();
     return;
 }
 }   // namespace ns_Scaleform_GFx_ExecuteTag_ExecuteWithPriority
@@ -8816,7 +8815,7 @@ struct LoadProcess
 {
     uint8_t pad0[0x38];
     LoadTaskData* pLoadData; // +0x38
-    void* SetFileAttributesA(unsigned int apArg2);
+    void SetFileAttributesA(unsigned int apArg2);
 };
 
 struct LoadTaskData
@@ -8826,11 +8825,9 @@ struct LoadTaskData
 };
 
 
-void* LoadProcess::SetFileAttributesA(unsigned int attrs)
+void LoadProcess::SetFileAttributesA(unsigned int attrs)
 {
-    void* value = pLoadData;
     pLoadData->FileAttributes = attrs;
-    return value;
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_SetFileAttributesA
 

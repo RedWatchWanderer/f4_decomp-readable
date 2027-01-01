@@ -1,4 +1,11 @@
 // Functions of bssystemmonitor/BSSystemMonitor in the original source (src: PDB 1.10.155).
+#define BSSPINLOCK_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTEVENTSOURCE_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <algorithm>
 #include <string.h>
@@ -22,6 +29,8 @@
 #include "enums/BSSystemMonitor_TIMER.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 // @f4 0x142924b50
 struct Bounds {
@@ -110,13 +119,13 @@ namespace ns_BSSystemMonitor_Destroy {
 uint64_t BSThread_Close(uint64_t);
 uint64_t BSSocket_Disconnect(uint64_t);
 
-uint64_t BSSystemMonitor_Destroy(uint64_t self)
+void BSSystemMonitor_Destroy(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     static_cast<uint32_t>(SetEvent(reinterpret_cast<void*>(value1)));
     BSThread_Close(self + 0x98);
     BSThread_Close(self + 0x18);
-    return BSSocket_Disconnect(self + 0x70);
+    BSSocket_Disconnect(self + 0x70);
 }
 }   // namespace ns_BSSystemMonitor_Destroy
 
@@ -1217,66 +1226,12 @@ BSVisit::BSVisitControl BSVisit_TraverseScenegraphGeometries_lambda_1e10ab1c(NiA
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_1e10ab1c
 
 // @f4 0x142928470  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_BSSysMonFrameCaptured_BSTArrayHeapAllocator_ctor {
-struct HeapArray
-{
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-HeapArray* BSTArray_BSTEventSink_BSSysMonFrameCaptured_BSTArrayHeapAllocator_ctor(HeapArray* array)
-{
-    BSTArrayHeapAllocator_ctor(&array->allocator);
-    BSTArrayBase_ctor(&array->base);
-    return array;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSSysMonFrameCaptured_BSTArrayHeapAllocator_ctor
+struct BSSysMonFrameCaptured;
+template BSTArray<BSTEventSink<BSSysMonFrameCaptured>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1429284b0  bscore/bstevent.h:126
-namespace ns_BSTEventSource_BSSysMonFrameCaptured_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_BSSysMonFrameCaptured {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_BSSysMonFrameCaptured();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_BSSysMonFrameCaptured::BSTEventSource_BSSysMonFrameCaptured() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_BSSysMonFrameCaptured_ctor
+struct BSSysMonFrameCaptured;
+template BSTEventSource<BSSysMonFrameCaptured>::BSTEventSource();
 
 // @f4 0x142928550
 void BSTLocklessQueue_ObjQueueBase_ctor_BSSystemMonitorMessageMemOps(void* apThis);
@@ -1676,80 +1631,12 @@ ShaderState* ShaderState::BSSystemMonitorMessageTextureInfoSendPacket_TextureInf
 }
 
 // @f4 0x142928c30  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_BSSysMonFrameCaptured_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkBSSysMonFrameCaptured;  // BSTEventSink<BSSysMonFrameCaptured>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<BSSysMonFrameCaptured>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSSysMonFrameCapturedPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_BSSysMonFrameCaptured_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBSSysMonFrameCapturedPtrArray::BSTArray_BSTEventSink_BSSysMonFrameCaptured_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSSysMonFrameCaptured_BSTArrayHeapAllocator_dtor
+struct BSSysMonFrameCaptured;
+template BSTArray<BSTEventSink<BSSysMonFrameCaptured>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x142928c90
-namespace ns_BSTEventSource_BSSysMonFrameCaptured_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_BSSysMonFrameCaptured {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSSysMonFrameCaptured_dtor(BSTEventSource_BSSysMonFrameCaptured* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_BSSysMonFrameCaptured_dtor
+struct BSSysMonFrameCaptured;
+template BSTEventSource<BSSysMonFrameCaptured>::~BSTEventSource();
 
 // @f4 0x142928d90  bssystemmonitor/BSSystemMonitorMessage.h:1588
 namespace ns_BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_operator_assign {
@@ -2039,25 +1926,8 @@ void* BSSystemMonitor_SocketThread_scalar_deleting_dtor(void* apArg1, int apArg2
 }   // namespace ns_BSSystemMonitor_SocketThread_scalar_deleting_dtor
 
 // @f4 0x1429291c0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_BSSysMonFrameCaptured_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkBSSysMonFrameCaptured;  // BSTEventSink<BSSysMonFrameCaptured>
-
-// BSTArray<BSTEventSink<BSSysMonFrameCaptured>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSSysMonFrameCapturedPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkBSSysMonFrameCaptured* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBSSysMonFrameCapturedPtrArray::Add(BSTEventSinkBSSysMonFrameCaptured* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSSysMonFrameCaptured*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSSysMonFrameCaptured**>(data)[iindex]) BSTEventSinkBSSysMonFrameCaptured*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSSysMonFrameCaptured_BSTArrayHeapAllocator_Add
+struct BSSysMonFrameCaptured;
+template unsigned int BSTArray<BSTEventSink<BSSysMonFrameCaptured>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSSysMonFrameCaptured>* const&);
 
 // @f4 0x142929220  bscore/bstlocklessqueue.h:218
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemMonitorMessageMemOps {
@@ -2236,22 +2106,8 @@ void AppendRecord(BSSystemMonitorMessageMemOps* array, const Record& arMemOpC)
 }   // namespace ns_BSSystemMonitorMessageMemOps_AddMemOp
 
 // @f4 0x142929400  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSSysMonFrameCaptured {
-struct BSTEventSinkBSSysMonFrameCaptured;  // BSTEventSink<BSSysMonFrameCaptured>
-
-// BSTArray<BSTEventSink<BSSysMonFrameCaptured>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSSysMonFrameCapturedPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBSSysMonFrameCapturedPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSSysMonFrameCaptured*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSSysMonFrameCaptured
+struct BSSysMonFrameCaptured;
+template unsigned int BSTArray<BSTEventSink<BSSysMonFrameCaptured>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x142929450  bscore/win32/bscoreutils_win32.inl:122
 namespace ns_BSCaptureStackBackTrace {
@@ -2270,25 +2126,8 @@ void BSCaptureStackBackTrace(StackTrace* arStackTrace, uint32_t auiFramesToSkip,
 }   // namespace ns_BSCaptureStackBackTrace
 
 // @f4 0x142929480  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_BSSysMonFrameCaptured_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkBSSysMonFrameCaptured;  // BSTEventSink<BSSysMonFrameCaptured>
-
-// BSTArray<BSTEventSink<BSSysMonFrameCaptured>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSSysMonFrameCapturedPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSSysMonFrameCapturedPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSSysMonFrameCaptured_BSTArrayHeapAllocator_Clear
+struct BSSysMonFrameCaptured;
+template void BSTArray<BSTEventSink<BSSysMonFrameCaptured>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1429294b0  bscore/bstlocklessqueue.h:202
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemMonitorMessageMemOps {
@@ -2313,17 +2152,8 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Clear_
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemMonitorMessageMemOps
 
 // @f4 0x1429295b0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSSysMonFrameCaptured {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_MoveItems_BSSysMonFrameCaptured(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSSysMonFrameCaptured
+struct BSSysMonFrameCaptured;
+template void BSTArray<BSTEventSink<BSSysMonFrameCaptured>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1429295e0  bscore/bstlocklessqueue.h:289
 // src: PDB 1.10.155 name BSTLocklessQueue::PtrMultiProdCons::Next.
@@ -2372,307 +2202,20 @@ void* BSTLocklessQueue_PtrMultiProdCons_MemOp_2048_Next(PointerRingQueue* queue)
 }
 
 // @f4 0x1429296a0  bscore/bstevent.h:207
-namespace ns_BSTEventSource_BSSysMonFrameCaptured_Notify {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-template <class T>
-inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        T* first = nullptr;
-        if (size) {
-            first = static_cast<T*>(data);
-        }
-        return BSTArrayIterator<T>(first);
-    }
-    BSTArrayIterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(data) + size;
-        }
-        return BSTArrayIterator<T>(last);
-    }
-
-    uint32_t GetItemIndex(const T& item) const
-    {
-        uint32_t index = (uint32_t)-1;
-        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
-            if (static_cast<T*>(data)[i] == item) {
-                index = i;
-            }
-        }
-        return index;
-    }
-
-    void Add(const T& item)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != (uint32_t)-1) {
-            T* slot = static_cast<T*>(data) + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    void Clear()
-    {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    void RemoveFast(uint32_t index)
-    {
-        uint32_t moved = 1;
-        uint32_t count = size - index - 1;
-        if (count < moved) {
-            moved = count;
-        }
-        MoveItems(data, index, size - moved, moved, sizeof(T));
-        --size;
-    }
-};
-
-class UnknownEvent;
-class BSTEventSource_BSSysMonFrameCaptured;
-
-// A receiver of events.  src: RTTI (BSTEventSink)
-class UnknownSink {
-public:
-    virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSSysMonFrameCaptured* source) = 0;
-};
-
-// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
-// src: RTTI (BSTEventSource)
-class BSTEventSource_BSSysMonFrameCaptured {
-public:
-    BSSpinLock mLock;
-    BSTArray<UnknownSink*> pSinksA;
-    BSTArray<UnknownSink*> pPendingRegistersA;
-    BSTArray<UnknownSink*> pPendingUnregistersA;
-    int8_t cNotifying;
-
-    void BSTEventSource_BSSysMonFrameCaptured_Notify(const UnknownEvent* event);
-};
-
-// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
-// unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BSSysMonFrameCaptured::BSTEventSource_BSSysMonFrameCaptured_Notify(const UnknownEvent* arEvent)
-{
-    BSSpinLock_Lock(&mLock, nullptr);
-    if (!cNotifying && pPendingRegistersA.size) {
-        for (auto& sink : pPendingRegistersA) {
-            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
-                pSinksA.Add(sink);
-            }
-        }
-        pPendingRegistersA.Clear();
-    }
-    ++cNotifying;
-    for (auto& sink : pSinksA) {
-        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(arEvent, this)) {
-                break;
-            }
-        }
-    }
-    if (!--cNotifying && pPendingUnregistersA.size) {
-        for (auto& sink : pPendingUnregistersA) {
-            uint32_t index = pSinksA.GetItemIndex(sink);
-            if (index != (uint32_t)-1) {
-                pSinksA.RemoveFast(index);
-            }
-        }
-        pPendingUnregistersA.Clear();
-    }
-    mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_BSSysMonFrameCaptured_Notify
+struct BSSysMonFrameCaptured;
+template void BSTEventSource<BSSysMonFrameCaptured>::Notify(const BSSysMonFrameCaptured&);
 
 // @f4 0x142929a30  bscore/bstevent.h:131
-namespace ns_BSTEventSource_BSSysMonFrameCaptured_RegisterSink {
-struct PointerArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t Find(void* item) const
-	{
-		uint32_t index = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
-		{
-			if (static_cast<void**>(allocator.data)[i] == item)
-				index = i;
-		}
-		return index;
-	}
-
-	__forceinline void PushBack(void* item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<void**>(allocator.data)[index]) void*(item);
-	}
-
-	__forceinline void AddUnique(void* item)
-	{
-		if (Find(item) == 0xFFFFFFFF)
-			PushBack(item);
-	}
-
-	__forceinline void RemoveAt(uint32_t index)
-	{
-		uint32_t size = base.size;
-		uint32_t after = size - index - 1;
-		uint32_t count = after < 1 ? after : 1;
-		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
-		--base.size;
-	}
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-
-struct BSTEventSource_BSSysMonFrameCaptured
-{
-	BSSpinLock mLock;
-	PointerArray pSinksA;
-	PointerArray pPendingRegistersA;
-	PointerArray pPendingUnregistersA;
-	uint8_t cNotifying;
-};
-
-// Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BSSysMonFrameCaptured_RegisterSink(BSTEventSource_BSSysMonFrameCaptured* lists, void* pSink)
-{
-	if (!pSink)
-		return;
-	BSSpinLock_Lock(&lists->mLock, 0);
-	if (lists->cNotifying > 0)
-		lists->pPendingRegistersA.AddUnique(pSink);
-	else
-		lists->pSinksA.AddUnique(pSink);
-	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
-	if (index != 0xFFFFFFFF)
-		lists->pPendingUnregistersA.RemoveAt(index);
-	lists->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_BSSysMonFrameCaptured_RegisterSink
+struct BSSysMonFrameCaptured;
+template void BSTEventSource<BSSysMonFrameCaptured>::RegisterSink(BSTEventSink<BSSysMonFrameCaptured>*);
 
 // @f4 0x142929be0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSSysMonFrameCaptured {
-void BSTArray_RemoveFast_BSSysMonFrameCaptured(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSSysMonFrameCaptured
+struct BSSysMonFrameCaptured;
+template void BSTArray<BSTEventSink<BSSysMonFrameCaptured>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x142929c60  bscore/bstevent.h:166
-namespace ns_BSTEventSource_BSSysMonFrameCaptured_UnregisterSink {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource_BSSysMonFrameCaptured
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pPendingRegistersA;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSTArray_RemoveFast_BSSysMonFrameCaptured(SinkArray* list, uint32_t index, uint32_t count);
-
-// Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_BSSysMonFrameCaptured_UnregisterSink(BSTEventSource_BSSysMonFrameCaptured* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pPendingUnregistersA;
-        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        uint32_t found = list->Find(pSink);
-        if (found != 0xFFFFFFFF)
-            BSTArray_RemoveFast_BSSysMonFrameCaptured(list, found, 1);
-    }
-    uint32_t index = source->pPendingRegistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingRegistersA.RemoveAt(index);
-    source->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_BSSysMonFrameCaptured_UnregisterSink
+struct BSSysMonFrameCaptured;
+template void BSTEventSource<BSSysMonFrameCaptured>::UnregisterSink(BSTEventSink<BSSysMonFrameCaptured>*);
 
 // @f4 0x142b503b0
 extern __m128i xmm_0000000000000000ffffffffffffffff;

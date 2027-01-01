@@ -629,8 +629,8 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(v
 
 // src: RTTI (slot 7 of bhkThreadPool's vtable). Waits without a time limit on the
 // pool's event (the handle its +0x28 record holds).
-unsigned long bhkThreadPool_waitForCompletion(bhkThreadPool* object)
+void bhkThreadPool_waitForCompletion(bhkThreadPool* object)
 {
     void** event = *reinterpret_cast<void***>(reinterpret_cast<char*>(object) + 0x28);
-    return WaitForSingleObjectEx(*event, 0xFFFFFFFF, 0);
+    WaitForSingleObjectEx(*event, 0xFFFFFFFF, 0);
 }

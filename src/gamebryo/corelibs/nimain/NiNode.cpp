@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nimain/NiNode in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include <string.h>
@@ -1336,14 +1337,6 @@ namespace ns_NiNode_UpdateDownwardPass {
 class NiNode;
 class NiTimeController;
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
-
 class NiRTTI;
 class NiSwitchNode;
 
@@ -1384,15 +1377,6 @@ public:
     NiExtraDataContainer* pExtra;
 };
 
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& rhs) {
-        x = rhs.x;
-        y = rhs.y;
-        z = rhs.z;
-        return *this;
-    }
-};
 struct NiTransform
 {
     NiMatrix3 m_Rotate;
@@ -1769,7 +1753,7 @@ void NiNode::UpdateSelectedDownwardPass(NiUpdateData& arData, unsigned int uFlag
 // @f4 0x141b99660  gamebryo/corelibs/nimain/NiNode.cpp:654
 struct Vtbl {
     uint8_t unk00[0x198];
-    void (*func198)(void* self, void* arg);
+    void (*UpdateWorldBound)(void* self, void* arg);
 };
 
 struct Obj {
@@ -1780,17 +1764,17 @@ struct Obj {
 
 struct Vtbl2 {
     uint8_t unk00[0x210];
-    void (*func210)(void* self, void* arg);
+    void (*UpdateUpwardPass)(void* self, void* arg);
 };
 
 extern "C" void NiNode_UpdateUpwardPass(Obj* self, void* arg)
 {
     Vtbl* vt = self->vtable;
     void* pParent = self->m_pkParent;
-    vt->func198(self, arg);
+    vt->UpdateWorldBound(self, arg);
     if (pParent != nullptr) {
         Vtbl2* vt2 = *reinterpret_cast<Vtbl2**>(pParent);
-        vt2->func210(pParent, arg);
+        vt2->UpdateUpwardPass(pParent, arg);
     }
 }
 
@@ -2309,9 +2293,9 @@ struct SceneDispatch
 {
     void* destroy;
     void* release;
-    const SceneType* (*getType)(const SceneNode*);
+    const SceneType* (*GetRTTI)(const SceneNode*);
     void* castToObject;
-    const SceneNode* (*asNode)(const SceneNode*);
+    const SceneNode* (*IsNode)(const SceneNode*);
 };
 
 struct SceneNode
@@ -2330,11 +2314,11 @@ bool SceneNode::NiNode_SameTopology(const SceneNode* pkObj1) const
     if (this == pkObj1)
         return true;
 
-    const SceneType* otherType = pkObj1->dispatch->getType(pkObj1);
-    if (dispatch->getType(this) != otherType)
+    const SceneType* otherType = pkObj1->dispatch->GetRTTI(pkObj1);
+    if (dispatch->GetRTTI(this) != otherType)
         return false;
 
-    const SceneNode* pkNode0 = dispatch->asNode(this);
+    const SceneNode* pkNode0 = dispatch->IsNode(this);
     if (pkNode0)
     {
         const uint32_t uiCount0 = pkNode0->childCount;
@@ -2553,6 +2537,42 @@ struct NiNode
 void NiAVObject_ProcessClone(NiNode* parent, NiCloningProcess* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t*,const void*,uint32_t);
 
+struct NiAVObject {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void ProcessClone(NiCloningProcess*);
+};
+
 void NiNode_ProcessClone(NiNode* parent, NiCloningProcess* kCloning)
 {
     NiAVObject_ProcessClone(parent, kCloning);
@@ -2582,7 +2602,7 @@ void NiNode_ProcessClone(NiNode* parent, NiCloningProcess* kCloning)
     {
         Child* pkChild = parent->m_kChildren_m_pBase[i];
         if (pkChild)
-            ((void (*)(Child*, NiCloningProcess*))(*(void***)pkChild)[0x100 / 8])(pkChild, kCloning);
+            reinterpret_cast<NiAVObject*>(pkChild)->ProcessClone(kCloning);
     }
 }
 }   // namespace ns_NiNode_ProcessClone
@@ -2926,18 +2946,6 @@ uint32_t NiAVObject::NiAVObject_GetSelectiveUpdateTransformsOverride() const
 // @f4 0x141b9a220  gamebryo/corelibs/nimain/NiTArray.inl:274
 namespace ns_NiTArray_InsertAt {
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    bool operator==(const NiPointer& arPtr) const { return m_pObject == arPtr.m_pObject; }
-
-    T* m_pObject;
-};
-
-
 template <class T, class TAlloc>
 class NiTArray {
 public:
@@ -2966,7 +2974,7 @@ unsigned int NiAVObjectArray::InsertAt(unsigned int uiIndex, const NiPointer<NiA
     unsigned int uiSize = m_usSize;
     for (unsigned int i = uiSize; i > uiIndex; i--) {
         // Q14: the moved element is held through a raw pointer and an uncounted holder, so the release does not reload it.
-        NiAVObject* pObject = m_pBase[i - 1].m_pObject;
+        NiAVObject* pObject = m_pBase[i - 1];
         if (pObject)
             pObject->IncRefCount();
         NiAVObject* pHeld = pObject;

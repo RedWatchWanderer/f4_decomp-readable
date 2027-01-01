@@ -1,4 +1,9 @@
 // Functions of game/ai/AIProcess in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
@@ -64,6 +69,7 @@
 #include "enums/PTYPE.h"
 #include "layout/AIProcess.h"
 #include "layout/BGSInventoryItem.h"
+#include "BSTArray.inl"
 
 // @f4 0x140e27ec0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AIProcess_lambda_3917b636_operator_call {
@@ -3377,20 +3383,6 @@ public:
     static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     EquippedWeaponData(Actor*, const BGSObjectInstanceT<TESObjectWEAP>&, BGSEquipIndex);
 };
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer(T* object = 0) : m_pObject(object) { if (object) object->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(T* object) {
-        if (object != m_pObject) {
-            if (object) object->IncRefCount();
-            if (m_pObject) m_pObject->DecRefCount();
-            m_pObject = object;
-        }
-        return *this;
-    }
-};
 class EquippedItem {
 public:
     EquippedItem(const BGSObjectInstance& item, const BGSEquipSlot* slot, BGSEquipIndex index, EquippedItemData* data)
@@ -3461,7 +3453,7 @@ void AIProcess::SetEquippedItem(Actor* apActor, const BGSObjectInstance& arItem,
         NiPointer<EquippedItemData> spdata;
         if (arItem.pObject->cFormType == 0x2b)
             spdata = new EquippedWeaponData(apActor, static_cast<const BGSObjectInstanceT<TESObjectWEAP>&>(arItem), equipIndex);
-        EquippedItem insertedItem(arItem, apSlot, equipIndex, spdata.m_pObject);
+        EquippedItem insertedItem(arItem, apSlot, equipIndex, spdata.getPtr());
         {
             BSAutoLock<BSSpinLock> lock(AIProcess_GetEquippedItemArrayLock(this));
             SortedInsert(pMiddleHigh->EquippedItems, insertedItem);
@@ -4807,13 +4799,6 @@ bool AIProcess::ProcessUseItem_Low_Generic(Actor* apActor)
 // @f4 0x140e30080  game/ai/AIProcess.cpp:4197
 namespace ns_AIProcess_ProcessAcquire_Low {
 extern const unsigned BSUntypedPointerHandle_21_5_hNull;
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() throw() {
-        unsigned remaining = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (!(remaining & 0x3ff)) DeleteThis();
-    }
-};
 class TESBoundObject : public TESForm {};
 class TESObjectLIGH : public TESBoundObject {
 public:
@@ -6222,10 +6207,6 @@ template unsigned int FindFirstGreaterEqualSorted<SearchKey, CompareKeys, BSTArr
 
 // @f4 0x140e32970  bscore/BSTArray.h:700
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_0eda5ac6 {
-struct TESForm {
-    char pad[0x1a];
-    uint8_t cFormType;
-};
 
 struct EquippedItem {
     TESForm* Item_pObject;   // 0x00
@@ -6975,26 +6956,11 @@ InitializedOwner* BSScrapArray_ObjectstoAcquire_ctor(InitializedOwner* self)
 
 // @f4 0x140e334b0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_ctor {
-// Zeroes the three plain fields and constructs the embedded array.
-// src: reasoned name (list constructor)
-
-struct BSTArray_ObjectstoAcquire_BSScrapArrayAllocator {
-    void* pScrapHeap;                      // 0x00
-    BSTArrayHeapAllocator allocator;  // 0x08 data, 0x10 capacity
-    BSTArrayBase base;                // 0x18 size
+struct ObjectstoAcquire {
+    uint64_t f[5];   // size 0x28
 };
-
-void* BSTArrayBase_ctor(BSTArrayBase* base);
-
-BSTArray_ObjectstoAcquire_BSScrapArrayAllocator* BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_ctor(BSTArray_ObjectstoAcquire_BSScrapArrayAllocator* self)
-{
-    self->pScrapHeap = 0;
-    self->allocator.data = 0;
-    self->allocator.capacity = 0;
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
 }   // namespace ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_ctor
+template BSTArray<ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_ctor::ObjectstoAcquire, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x140e335a0  game/ai/AIProcess.h:289
 namespace ns_EquippedItem_ctor_BGSObjectInstance {
@@ -7139,7 +7105,7 @@ void BSSimpleList_ObjectstoAcquire_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_ObjectstoAcquire_dtor
 
@@ -7241,7 +7207,7 @@ void ObjectstoAcquire_dtor(char* self)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -7262,7 +7228,7 @@ RefCell42a* NiPointer_EquippedItemData_operator_assign_AIProcess(RefCell42a* sel
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -7662,22 +7628,11 @@ void BSSimpleList_ObjectstoAcquire_AddHead(ValueChainNode* head, void** item, Va
 
 // @f4 0x140e34070  bscore/BSTArray.inl:731
 namespace ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_AddUninitialized {
-struct ObjectstoAcquire;  // ObjectstoAcquire
-class ScrapHeap;
-
-// BSTArray<ObjectstoAcquire, BSScrapArrayAllocator>
-struct ObjectstoAcquireArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct ObjectstoAcquire {
+    uint64_t f[5];   // size 0x28
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t ObjectstoAcquireArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(ObjectstoAcquire) */);
-}
 }   // namespace ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_AddUninitialized::ObjectstoAcquire, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140e340b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_Clear {
@@ -7997,39 +7952,19 @@ bool BSTArray_EquippedItem_BSTArrayHeapAllocator_Insert(Object* array, uint32_t 
 
 // @f4 0x140e344c0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_InsertUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_EquippedItem_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count);
+struct EquippedItem {
+    uint64_t f[5];   // size 0x28
 };
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_EquippedItem_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 40);
-}
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_InsertUninitialized
+template bool BSTArray<ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_InsertUninitialized::EquippedItem, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x140e34540  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_MoveItems {
-struct EquippedItem;  // EquippedItem
-
-// BSTArray<EquippedItem, BSTArrayHeapAllocator>
-struct EquippedItemArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct EquippedItem {
+    uint64_t f[5];   // size 0x28
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void EquippedItemArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 40  /* sizeof(EquippedItem) */);
-}
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_MoveItems::EquippedItem, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140e34610  bscore/BSSimpleList.inl:125
 namespace ns_BSSimpleList_ObjectstoAcquire_Remove {
@@ -8232,7 +8167,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIP
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -8241,7 +8176,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProc
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess
 
@@ -8376,10 +8311,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_AIProcess {
 extern float fHk2BSScaleSC_AIProcess;
 extern float fBS2HkScaleSC_AIProcess;
 
-float init_bhkConvert_fBS2HkScaleSC_AIProcess()
+void init_bhkConvert_fBS2HkScaleSC_AIProcess()
 {
     fBS2HkScaleSC_AIProcess = 1.0f / fHk2BSScaleSC_AIProcess;
-    return 1.0f / fHk2BSScaleSC_AIProcess;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_AIProcess
 

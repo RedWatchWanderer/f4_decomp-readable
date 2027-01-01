@@ -1,4 +1,6 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysDragModifier in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -117,23 +119,6 @@ namespace ns_NiPSysDragModifier_LoadBinary {
 // NiPSysDragModifier::LoadBinary (vtable slot 27): loads the base modifier
 // data, the drag object link, the drag axis, percentage, range and falloff.
 
-struct NiBinaryStream
-{
-	virtual void v00();
-	virtual void v01();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream
 {
 	char pad000[0x200];
@@ -223,7 +208,7 @@ public:
 };
 uint64_t NiPoint3_SaveBinary(uint64_t, NiStream*);
 
-uint64_t NiPSysDragModifier_SaveBinary(NiPSysDragModifier* self, NiStream* kStream)
+void NiPSysDragModifier_SaveBinary(NiPSysDragModifier* self, NiStream* kStream)
 {
     NiPSysModifier_SaveBinary();
     NiAVObject* value3 = self->m_pkDragObj;
@@ -231,19 +216,12 @@ uint64_t NiPSysDragModifier_SaveBinary(NiPSysDragModifier* self, NiStream* kStre
     NiPoint3_SaveBinary(reinterpret_cast<uint64_t>(&self->m_kDragAxis), kStream);
     kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x44, 4);
     kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x48, 4);
-    const uint64_t callResult6 = kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x4c, 4);
-    return callResult6;
+    kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x4c, 4);
 }
 
 // @f4 0x141c6f380  gamebryo/corelibs/niparticle/NiPSysDragModifier.cpp:30
 namespace ns_NiPSysDragModifier_ctor_char {
 extern char NiPSysDragModifier_vftable[];
-
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 struct NiPSysDragModifier {
     void* vtbl;
@@ -350,16 +328,6 @@ void NiPSysDragModifier_ProcessClone(NiPSysDragModifier* self, NiCloningProcess&
 
 // @f4 0x141c6f9c0  gamebryo/corelibs/niparticle/NiPSysDragModifier.cpp:36
 namespace ns_NiPSysDragModifier_ctor {
-// src: RTTI
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 extern const NiPoint3 NiPoint3_UNIT_X; // the default drag axis
 

@@ -1,4 +1,8 @@
 // Functions of bsshader/shaders/BSLightingShaderProperty in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include <stdint.h>
@@ -40,6 +44,7 @@
 #include "types/BSLightingShaderProperty.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSShaderAccumulator.h"
+#include "BSTArray.inl"
 
 // @f4 0x1427cc240  bsshader/shaders/BSLightingShaderProperty.cpp:708
 namespace ns_BSLightingShaderProperty_CopyMembers {
@@ -457,7 +462,7 @@ struct Cls {
 
 struct Vtbl {
     uint8_t unk00[0x38];
-    void* (__fastcall* fn38)(void* self, void* arg);
+    void* (__fastcall* RegisterFixedString)(void* self, void* arg);
 };
 
 struct Vtbl2 {
@@ -479,7 +484,7 @@ extern "C" bool BSLightingShaderProperty_RegisterStreamables(Cls* self, void* ar
         }
     }
     Vtbl* vtbl = *reinterpret_cast<Vtbl**>(arg);
-    vtbl->fn38(arg, &self->rootName);
+    vtbl->RegisterFixedString(arg, &self->rootName);
     return true;
 }
 
@@ -846,7 +851,7 @@ extern uint32_t NiColor_WHITE;
 extern uint32_t NiColor_WHITE_g;
 extern uint32_t NiColor_WHITE_b;
 
-uint64_t BSLightingShaderProperty_ClearUnusedMaterialValues(uint64_t self)
+void BSLightingShaderProperty_ClearUnusedMaterialValues(uint64_t self)
 {
     const uint64_t plightMat = *reinterpret_cast<const uint64_t*>(self + 0x58);
     const uint8_t value211 = *reinterpret_cast<const uint8_t*>(self + 0x30);
@@ -879,7 +884,6 @@ uint64_t BSLightingShaderProperty_ClearUnusedMaterialValues(uint64_t self)
     if (!((value1161 & 16) > 0)) {
         *reinterpret_cast<uint32_t*>(plightMat + 0xb8) = 0;
     }
-    return value941;
 }
 
 // @f4 0x1427cd200  bsshader/shaders/BSLightingShaderProperty.cpp:2748
@@ -925,15 +929,6 @@ class NiCollisionObject;
 class NiTimeController;
 class NiExtraDataContainer;
 class NiProperty;
-
-template <class T>
-class NiPointer
-{
-public:
-	T* m_pObject;
-};
-
-
 
 class NiObject : public NiRefObject
 {
@@ -1014,7 +1009,7 @@ BSLightingShaderProperty* BSLightingShaderProperty::FindPerPixelLighting(NiNode*
 	unsigned int n = childCount - 1;
 	for (;;)
 	{
-		NiAVObject* child = apNode->m_kChildren.m_pBase[n].m_pObject;
+		NiAVObject* child = apNode->m_kChildren.m_pBase[n];
 		if (child != 0)
 		{
 			NiNode* pnode = child->IsNode_2();
@@ -1023,14 +1018,14 @@ BSLightingShaderProperty* BSLightingShaderProperty::FindPerPixelLighting(NiNode*
 			{
 				if (pnode->m_kChildren.m_usSize > 0)
 				{
-					NiAVObject* firstChild = pnode->m_kChildren.m_pBase[0].m_pObject;
+					NiAVObject* firstChild = pnode->m_kChildren.m_pBase[0];
 					if (firstChild != 0)
 						pgeom = firstChild->IsGeometry();
 				}
 			}
 			if (pgeom != 0)
 			{
-				NiProperty* property = pgeom->spProperties[1].m_pObject;
+				NiProperty* property = pgeom->spProperties[1];
 				if (property != 0 && property->GetRTTI() == (const NiRTTI*)BSLightingShaderProperty_ms_RTTI)
 					return static_cast<BSLightingShaderProperty*>(property);
 			}
@@ -1612,12 +1607,12 @@ uint64_t BSShaderProperty_RenderPassArray_Clear(uint64_t);
 uint64_t BSRenderPass_dtor(uint64_t);
 uint64_t BSRenderPass_operator_delete(uint64_t, uint32_t);
 
-uint64_t BSLightingShaderProperty_DoClearRenderPasses(BSLightingShaderProperty* self)
+void BSLightingShaderProperty_DoClearRenderPasses(BSLightingShaderProperty* self)
 {
     uint64_t loopValue1 = reinterpret_cast<uint64_t>(&self->kDepthMapRenderPassListA);
     uint64_t loopValue2 = static_cast<uint64_t>(2);
     for (;;) {
-        const uint64_t callResult351 = BSShaderProperty_RenderPassArray_Clear(loopValue1);
+        BSShaderProperty_RenderPassArray_Clear(loopValue1);
         loopValue1 = (loopValue1 + 8);
         loopValue2 = (loopValue2 - 1);
         if (loopValue2 != 0) {
@@ -1626,12 +1621,12 @@ uint64_t BSLightingShaderProperty_DoClearRenderPasses(BSLightingShaderProperty* 
             BSRenderPass* value491 = self->pDepthRenderPass;
             loopValue1 = reinterpret_cast<uint64_t>(value491);
             if (loopValue1 == 0) {
-                return callResult351;
+                return;
             } else {
                 BSRenderPass_dtor(loopValue1);
-                const uint64_t callResult751 = BSRenderPass_operator_delete(loopValue1, static_cast<uint32_t>(loopValue2 + 0x58));
+                BSRenderPass_operator_delete(loopValue1, static_cast<uint32_t>(loopValue2 + 0x58));
                 self->pDepthRenderPass = reinterpret_cast<BSRenderPass*>(loopValue2);
-                return callResult751;
+                return;
             }
         }
     }
@@ -1705,43 +1700,10 @@ uint32_t BSCRC32_CRC_BSLightingShaderProperty(const void* aData, uint32_t aIniti
 }
 
 // @f4 0x1427cfed0  bscore/BSTArray.inl:43
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_NiColor_BSTArrayHeapAllocator_ctor: construct the array allocator and base, then return it.
-void* BSTArray_NiColor_BSTArrayHeapAllocator_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
+template BSTArray<NiColor, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1427cff10  bscore/BSTArray.inl:155
-namespace ns_BSTArray_NiColor_BSTArrayHeapAllocator_dtor {
-struct NiColor;  // NiColor
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<NiColor, BSTArrayHeapAllocator>
-struct NiColorArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_NiColor_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void NiColorArray::BSTArray_NiColor_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_NiColor_BSTArrayHeapAllocator_dtor
+template BSTArray<NiColor, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1427cffa0
 extern int MemoryManager_Instance_uiinitFence;
@@ -1765,72 +1727,17 @@ void* BSLightingShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 
 // @f4 0x1427d0000  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiColor_BSTArrayHeapAllocator_Add {
-
-// BSTArray<NiColor, BSTArrayHeapAllocator>
-struct NiColorArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const NiColor& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t NiColorArray::Add(const NiColor& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiColor));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<NiColor*>(data)[iindex]) NiColor(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiColor_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<NiColor, BSTArrayHeapAllocator>::Add(const NiColor&);
 
 // @f4 0x1427d0080  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiColor_BSTArrayHeapAllocator_AddUninitialized {
-struct NiColor;  // NiColor
-
-// BSTArray<NiColor, BSTArrayHeapAllocator>
-struct NiColorArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiColorArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 12  /* sizeof(NiColor) */);
-}
-}   // namespace ns_BSTArray_NiColor_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<NiColor, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1427d00c0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiColor_BSTArrayHeapAllocator_Clear {
-struct NiColor;  // NiColor
-
-// BSTArray<NiColor, BSTArrayHeapAllocator>
-struct NiColorArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NiColorArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiColor_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiColor, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1427d00f0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_NiColor_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
-void BSTArray_NiColor_BSTArrayHeapAllocator_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_NiColor_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<NiColor, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1427d0100  bsshader/shaders/BSLightingShaderProperty.h:83
 namespace ns_BSLightingShaderProperty_GetBaseTexture {

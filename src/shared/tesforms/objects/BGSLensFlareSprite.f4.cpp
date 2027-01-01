@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/objects/BGSLensFlareSprite in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
@@ -8,6 +9,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "types/BSLensFlareSpriteData.h"
+#include "BSFixedString.h"
 
 // @f4 0x1402f06b0
 namespace ns_BSLensFlareSpriteRenderData_ctor {
@@ -90,13 +92,6 @@ namespace ns_BSLensFlareSpriteRenderData_dtor {
 namespace BSStringPool {
     class Entry;
 }
-
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 class NiTexture : public NiRefObject {};
 

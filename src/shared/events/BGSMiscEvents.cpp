@@ -4659,7 +4659,7 @@ extern "C" __declspec(thread) int etMemContextS;
 extern "C" int BGSIncreaseLevelEvent_uiIndex;
 extern "C" char BGSIncreaseLevelEvent_MemberArray;
 
-int init_RegisterBGSIncreaseLevelEvent()
+void init_RegisterBGSIncreaseLevelEvent()
 {
     int old = etMemContextS;
     etMemContextS = 0x6c;
@@ -4668,7 +4668,6 @@ int init_RegisterBGSIncreaseLevelEvent()
     int result = BGSStoryEventManager_RegisterEvent(ctx, "Increase Level", "LEVL", &BGSIncreaseLevelEvent_MemberArray, false);
     etMemContextS = old;
     BGSIncreaseLevelEvent_uiIndex = result;
-    return result;
 }
 }   // namespace ns_init_RegisterBGSIncreaseLevelEvent
 

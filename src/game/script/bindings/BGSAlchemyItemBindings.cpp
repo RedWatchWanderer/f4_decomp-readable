@@ -28,7 +28,7 @@ struct Holder {
 // Reports entry 48 as "Potion".  src: STRING "Potion"
 void GameScript_BindAlchemyItemTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(48, "Potion");
+    holder->pPtr->RegisterObjectType(48, "Potion");
 }
 
 // @f4 0x1413a5060  game/script/bindings/BGSAlchemyItemBindings.cpp:29
@@ -358,7 +358,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x30u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x30u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -367,7 +367,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x30u, handle);
             }
         }

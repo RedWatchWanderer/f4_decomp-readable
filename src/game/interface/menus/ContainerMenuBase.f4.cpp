@@ -358,27 +358,6 @@ public:
     NiObject* Clone();
 };
 
-template <class TPtrObject>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(TPtrObject* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    TPtrObject* operator->() const { return m_pObject; }
-    operator TPtrObject*() const { return m_pObject; }
-
-private:
-    TPtrObject* m_pObject;
-};
-
 class NiCamera;
 class NiUpdateData {
 public:

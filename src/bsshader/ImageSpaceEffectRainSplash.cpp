@@ -1,4 +1,5 @@
 // Functions of bsshader/ImageSpaceEffectRainSplash in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -9,6 +10,7 @@
 #include "types/BSTriShape.h"
 #include "types/ImageSpaceEffectRainSplash.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "BSTArray.inl"
 
 // @f4 0x14287c900  bsshader/ImageSpaceEffectRainSplash.cpp:81
 namespace ns_ImageSpaceEffectRainSplash_Setup {
@@ -370,24 +372,11 @@ ImageSpaceEffectRainSplash_scalar_deleting_dtor_Object* ImageSpaceEffectRainSpla
 
 // @f4 0x14287cf70  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash {
-struct ImageSpaceEffectRainSplash_SplashSize;  // ImageSpaceEffectRainSplash::SplashSize
-
-// BSTArray<ImageSpaceEffectRainSplash::SplashSize, BSTArrayHeapAllocator>
-struct ImageSpaceEffectRainSplash_SplashSizeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct SplashSize {
+    uint64_t f[1];   // size 0x8
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void ImageSpaceEffectRainSplash_SplashSizeArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash
+template void BSTArray<ns_BSTArray_Clear_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash::SplashSize, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14287cfa0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash_2 {
@@ -480,38 +469,11 @@ void BSTArray<SplashSizes, BSTArrayHeapAllocator>::DestructItems(unsigned aiStar
 
 // @f4 0x14287d110  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
+struct SplashSize {
+    uint64_t f[1];   // size 0x8
 };
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_SetSize_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_SetSize_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash
+template bool BSTArray<ns_BSTArray_SetSize_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash::SplashSize, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x14287d1a0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash_2 {

@@ -76,7 +76,7 @@ class EnchantmentItem : public TESForm
 struct FormOperations
 {
     void* baseOperations[57];
-    void (*ResolveMissingEnchantment)(TESForm* form);
+    void (*GetFormEditorIDLength)(TESForm* form);
 };
 struct PluginFile;
 struct TESEnchantableForm
@@ -108,7 +108,7 @@ void TESEnchantableForm_InitComponent(TESEnchantableForm* slot, TESForm* apOwner
         if (!slot->pFormEnchanting && apOwner)
         {
             const FormOperations* operations = *reinterpret_cast<const FormOperations* const*>(apOwner);
-            operations->ResolveMissingEnchantment(apOwner);
+            operations->GetFormEditorIDLength(apOwner);
         }
         if (slot->pFormEnchanting && apOwner && !EnchantmentItem_IsValidEnchantForObject(slot->pFormEnchanting, apOwner))
             slot->pFormEnchanting = 0;
@@ -423,8 +423,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESEn
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESEnchantableForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESEnchantableForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESEnchantableForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESEnchantableForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESEnchantableForm);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESEnchantableForm
 
@@ -433,8 +433,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESEnchantable
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESEnchantableForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESEnchantableForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESEnchantableForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESEnchantableForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESEnchantableForm);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESEnchantableForm
 

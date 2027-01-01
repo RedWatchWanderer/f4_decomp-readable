@@ -610,13 +610,6 @@ public:
                                      bool abUseActorBounds) const;
 };
 
-class Actor : public TESObjectREFR
-{
-public:
-    bool IsFleeing();
-    const NiPoint3& GetLocationOnActor() const;
-};
-
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 class HandleManager;
@@ -1132,13 +1125,6 @@ class BGSWorldLocation
 public:
     NiPoint3 Point;   // +00
     TESForm* pSpace;  // +10
-};
-
-class Actor : public TESObjectREFR
-{
-public:
-    bool IsFleeing();
-    const NiPoint3& GetLocationOnActor() const;
 };
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -2021,8 +2007,6 @@ typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 __declspec(noalias) bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const ActorHandle& arHandle, NiPointer<Actor>& arspOut);
 
 
-// src: PC_PDB_2019 BGSWorldLocation  (shared/tesforms/world/bgsworldlocation.h)
-class TESForm;
 
 class BGSWorldLocation
 {
@@ -2035,17 +2019,6 @@ public:
 
 // src: modding community form layout
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFileArray* pSourceFiles;
-    unsigned int uiFormFlags;
-    unsigned int uiFormID;
-    unsigned short usInGameFormFlags;
-    unsigned char ucFormType;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -2131,7 +2104,7 @@ public:
     virtual void Unk_014();
     virtual void SetAccelerationDecelerationMult();
     virtual void GetPathRequest();
-    virtual const BSPathingRequest* QPathingRequest() const;
+    virtual const BSPathingRequest* GetRequest() const;
 
     unsigned int hActor;                                // +0x010
     unsigned int eState;                                     // +0x014
@@ -2429,7 +2402,7 @@ void CombatBehaviorSideswipe::Update()
         }
 
         spSearchData = 0;
-        const BGSWorldLocation kDestination(spPath->QPathingRequest()->kDestination);
+        const BGSWorldLocation kDestination(spPath->GetRequest()->kDestination);
         CombatBehaviorAccessors::GetCombatState()->ModifyUnreachableTargetDistance(
             0, kDestination, spTargetLocationSearch->fMaxDistance, true);
         CombatBehaviorThread* const pThread = CombatBehaviorController_pCurrentThread;

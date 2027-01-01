@@ -1,4 +1,7 @@
 // Functions of shared/formcomponents/BGSDestructibleObjectForm in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
@@ -38,6 +41,8 @@
 #include "shared/IOTask.h"
 #include "types/DestructibleObjectData.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x140139240  shared/formcomponents/BGSDestructibleObjectForm.cpp:161
 namespace ns_DestructibleObjectStage_dtor {
@@ -1103,9 +1108,9 @@ struct NiAVObject;
 struct NiNode;
 struct ObjectMethods {
   void *lifetime[2];
-  const NiType *(*type)(NiAVObject *);
+  const NiType *(*GetRTTI)(NiAVObject *);
   void *asObject;
-  NiNode *(*asNode)(NiAVObject *);
+  NiNode *(*IsNode)(NiAVObject *);
 };
 struct NiTransform {
   float row[3][4];
@@ -1133,7 +1138,7 @@ struct NiNode : NiAVObject {
 struct TESObjectREFR;
 struct ReferenceMethods {
   void *baseMethods[182];
-  void *(*getWorldSpace)(TESObjectREFR *);
+  void *(*IsProjectile)(TESObjectREFR *);
 };
 class TESObjectCELL;
 struct TESObjectREFR {
@@ -1160,7 +1165,7 @@ unsigned BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes(BGSDestructibleOb
   if (!apRoot)
     return 0;
   unsigned uinumExplosions = 0;
-  const NiType *type = apRoot->methods->type(apRoot);
+  const NiType *type = apRoot->methods->GetRTTI(apRoot);
   bool matched = false;
   for (; type; type = type->base)
     if (type == &BSBlastNode_ms_RTTI) {
@@ -1170,7 +1175,7 @@ unsigned BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes(BGSDestructibleOb
   if (matched && apRoot->BSRangeNode_SetCurrent(static_cast<unsigned char>(aiStageIndex))) {
     ExplosionPlacement data(apExplosion, apRef);
     data.source = apRef;
-    data.world = apRef->methods->getWorldSpace(apRef);
+    data.world = apRef->methods->IsProjectile(apRef);
     data.cell = apRef->pParentCell;
     data.owner = apRef;
     data.position = apRoot->m_kWorld_m_Translate;
@@ -1178,7 +1183,7 @@ unsigned BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes(BGSDestructibleOb
     Explosion_SpawnExplosion(&data);
     uinumExplosions = 1;
   }
-  NiNode *pnode = apRoot->methods->asNode(apRoot);
+  NiNode *pnode = apRoot->methods->IsNode(apRoot);
   if (pnode && pnode->m_kName != FixedStrings_strRefAttachNode) {
     for (unsigned i = 0; i < pnode->m_kChildren_m_usSize; ++i)
       uinumExplosions += BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes(visitor, pnode->child(i), apExplosion, aiStageIndex, apRef);
@@ -2237,9 +2242,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -2261,13 +2266,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_f9d1a160(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = BGSDestructibleObjectForm_lambda_f9d1a160_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -2287,18 +2292,7 @@ struct BSAutoLock_BSCriticalSection_BSAutoLockDefaultPolicy{CRITICAL_SECTION* pL
 }   // namespace ns_BSAutoLock_BSCriticalSection_BSAutoLockDefaultPolicy_ctor
 
 // @f4 0x14013e070  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_NiNode_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_ctor
+template BSTArray<NiNode*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x14013e0c0  gamebryo/corelibs/nimain/nitmap.h:66
 namespace ns_NiTMap_ctor_BGSDestructibleObjectForm {
@@ -2432,29 +2426,7 @@ void BSAutoLockDefaultPolicy_BSCriticalSection_dtor()
 }   // namespace ns_BSAutoLockDefaultPolicy_BSCriticalSection_dtor
 
 // @f4 0x14013e250  bscore/BSTArray.inl:155
-namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_dtor {
-struct NiNode;  // NiNode
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<NiNode*, BSTArrayHeapAllocator>
-struct NiNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_NiNode_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void NiNodePtrArray::BSTArray_NiNode_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_dtor
+template BSTArray<NiNode*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x14013e2a0  gamebryo/corelibs/nimain/nitmap.inl:17
 namespace ns_NiTMap_dtor_uint {
@@ -2752,62 +2724,13 @@ void* DestructibleObjectStage_scalar_deleting_dtor(DestructibleObjectStage* apAr
 }   // namespace ns_DestructibleObjectStage_scalar_deleting_dtor
 
 // @f4 0x14013e6a0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Add {
-struct NiNode;  // NiNode
-
-// BSTArray<NiNode*, BSTArrayHeapAllocator>
-struct NiNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_NiNode_BSTArrayHeapAllocator_Add(NiNode* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t NiNodePtrArray::BSTArray_NiNode_BSTArrayHeapAllocator_Add(NiNode* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(NiNode*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<NiNode**>(data)[iindex]) NiNode*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<NiNode*, BSTArrayHeapAllocator>::Add(NiNode* const&);
 
 // @f4 0x14013e700  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_AddUninitialized {
-struct NiNode;  // NiNode
-
-// BSTArray<NiNode*, BSTArrayHeapAllocator>
-struct NiNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiNodePtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiNode*));
-}
-}   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<NiNode*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14013e740  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BGSExplosion {
-struct BSTTupleBGSExplosionFloat;  // BSTTuple<BGSExplosion*,float>
-class ScrapHeap;
-
-// BSTArray<BSTTuple<BGSExplosion*,float>, BSScrapArrayAllocator>
-struct BSTTupleBGSExplosionFloatArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleBGSExplosionFloatArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<BGSExplosion*,float>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BGSExplosion
+template unsigned int BSTArray<BSTTuple<BGSExplosion*,float>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14013e780  gamebryo/corelibs/nimain/nitdefaultallocator.h:30
 namespace ns_DFALL_Allocate_uint {
@@ -2836,25 +2759,7 @@ extern "C" void* DFALL_Allocate(void* self)
 }   // namespace ns_DFALL_Allocate_uint
 
 // @f4 0x14013e7d0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Clear {
-struct NiNode;  // NiNode
-
-// BSTArray<NiNode*, BSTArrayHeapAllocator>
-struct NiNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NiNodePtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiNode*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14013e800  gamebryo/corelibs/nimain/nitmapbase.inl:197
 // Does nothing (an empty override or callback).
@@ -2953,20 +2858,7 @@ void NiTMap_DeleteItem_uint(AllocationOwner*, NiTMapItem* pkItem)
 }   // namespace ns_NiTMap_DeleteItem_uint
 
 // @f4 0x14013e960  bscore/BSTArray.inl:481
-namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_GetAt {
-// BSTArray_NiNode_BSTArrayHeapAllocator_GetAt: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
-// src: reasoned (name unknown)
-struct BSTArray_NiNode_ptr {
-    uint64_t* pBuffer;  // 00
-
-    uint64_t* BSTArray_NiNode_BSTArrayHeapAllocator_GetAt(uint32_t a_index);
-};
-
-uint64_t* BSTArray_NiNode_ptr::BSTArray_NiNode_BSTArrayHeapAllocator_GetAt(uint32_t aiIndex)
-{
-    return &pBuffer[aiIndex];
-}
-}   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_GetAt
+template NiNode* const& BSTArray<NiNode*, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 
 // @f4 0x14013e970  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_BSFixedString_NiControllerSequence {
@@ -3549,7 +3441,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDestructibleObjectForm() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDestructibleObjectForm() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3558,7 +3450,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDes
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDestructibleObjectForm);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDestructibleObjectForm);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDestructibleObjectForm
 
@@ -3567,8 +3459,8 @@ namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManag
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSDestructibleObjectForm(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSDestructibleObjectForm(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSDestructibleObjectForm
 
@@ -3577,8 +3469,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDe
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDestructibleObjectForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDestructibleObjectForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDestructibleObjectForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDestructibleObjectForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDestructibleObjectForm);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDestructibleObjectForm
 
@@ -3586,8 +3478,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDestructi
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDestructibleObjectForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDestructibleObjectForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDestructibleObjectForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDestructibleObjectForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDestructibleObjectForm);
 }
 
 // @f4 0x1429aa9c0  bsresource/bsresourcestreamer.h:162
@@ -3595,8 +3487,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDes
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDestructibleObjectForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDestructibleObjectForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDestructibleObjectForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDestructibleObjectForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDestructibleObjectForm);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDestructibleObjectForm
 
@@ -3605,8 +3497,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDestr
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDestructibleObjectForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDestructibleObjectForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDestructibleObjectForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDestructibleObjectForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDestructibleObjectForm);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDestructibleObjectForm
 
@@ -3615,8 +3507,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDestructibl
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDestructibleObjectForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDestructibleObjectForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDestructibleObjectForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDestructibleObjectForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDestructibleObjectForm);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDestructibleObjectForm
 

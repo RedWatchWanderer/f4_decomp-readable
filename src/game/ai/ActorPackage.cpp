@@ -595,7 +595,7 @@ void ActorPackage_Revert(void)
 // @f4 0x140e223c0  game/ai/ActorPackage.cpp:194
 uint64_t TESPackage_QMaxSpeed(TESPackage*);
 
-uint64_t ActorPackage_ResetFlagsFromBasePackage(ActorPackage* self)
+void ActorPackage_ResetFlagsFromBasePackage(ActorPackage* self)
 {
     TESPackage* value1 = self->pPackage;
     const uint32_t value2 = value1->PackData.iPackFlags;
@@ -604,7 +604,6 @@ uint64_t ActorPackage_ResetFlagsFromBasePackage(ActorPackage* self)
     self->iModifiedInterruptFlag = static_cast<uint16_t>(static_cast<uint32_t>(value4));
     const uint64_t callResult1 = TESPackage_QMaxSpeed(value1);
     self->ucPreferredSpeed = static_cast<uint8_t>(callResult1);
-    return callResult1;
 }
 
 // @f4 0x140e223f0  game/ai/ActorPackage.cpp:204
@@ -847,7 +846,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackage() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackage() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -856,7 +855,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorP
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackage);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackage);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackage
 
@@ -967,10 +966,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorPackage {
 extern float fHk2BSScaleSC_ActorPackage;
 extern float fBS2HkScaleSC_ActorPackage;
 
-float init_bhkConvert_fBS2HkScaleSC_ActorPackage()
+void init_bhkConvert_fBS2HkScaleSC_ActorPackage()
 {
     fBS2HkScaleSC_ActorPackage = 1.0f / fHk2BSScaleSC_ActorPackage;
-    return 1.0f / fHk2BSScaleSC_ActorPackage;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorPackage
 

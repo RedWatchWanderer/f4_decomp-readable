@@ -423,13 +423,6 @@ enum ForEachResult
 };
 }
 
-template <class T>
-class NiPointer  // src: PC_PDB_2019 0x141e1be40
-{
-public:
-    T* m_pObject;  // src: reasoned intrusive pointer storage
-};
-
 struct __declspec(align(16)) hknpCollisionResult  // src: PC_PDB_2019 0x141e1be40
 {
     std::aligned_storage<0x60, 16>::type resultData;
@@ -505,7 +498,7 @@ inline bool HasAddress(T* pointer)
 // src: PC_PDB_2019 0x141e1be40
 BSContainer::ForEachResult bhkCharacterPointCollector::CollisionHandlerFunc::operator()(CollisionData& arData)
 {
-    hknpBSWorld* pworld = bhkNPCollisionObject_GetWorld(arData.spColObj.m_pObject);
+    hknpBSWorld* pworld = bhkNPCollisionObject_GetWorld(arData.spColObj);
     bhkWorld* missingWorld;
     // Q14: Share the null representation between the world and listener lookups.
     memset(&missingWorld, 0, sizeof(missingWorld));
@@ -513,7 +506,7 @@ BSContainer::ForEachResult bhkCharacterPointCollector::CollisionHandlerFunc::ope
     bhkWorld* pbhkWorld = pworld ? pworld->m_userData : missingWorld;
 
     if (HasAddress(pbhkWorld)) {
-        const CFilter filter = arData.spColObj.m_pObject->GetCollisionFilterInfo();
+        const CFilter filter = arData.spColObj->GetCollisionFilterInfo();
         const unsigned int elayer = filter.uiFilter & 0x7f;
         // src: modding community collision layer names
         const unsigned int trapLayer = 14;

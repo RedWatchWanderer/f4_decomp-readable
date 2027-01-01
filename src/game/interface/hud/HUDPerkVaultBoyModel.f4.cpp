@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDPerkVaultBoyModel in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <type_traits>
@@ -16,6 +17,7 @@
 #include "types/BGSPerk.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/HUDPerkVaultBoySwfDisplayEvent.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a7ad60  game/interface/hud/HUDPerkVaultBoyModel.cpp:32
 namespace ns_HUDPerkVaultBoyModel_dtor {
@@ -587,19 +589,6 @@ void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueEventValue;
-// A shared, reference-counted string.  src: modding community (Buffout 4 PDB)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
-
-    // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
-
-    void* data;
-};
 
 // The value of HUDPerkVaultBoySwfDisplayEvent: a string and 16 bytes of plain data.  src: modding community (Buffout
 // 4 PDB, name); layout src: reasoned (one BSFixedString destroyed, 24 bytes before the flag)
@@ -704,14 +693,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
         UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     return MemoryManager_Instance_cbuffer;
 }
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pString;
-};
 
 template <class Event>
 class BSTEventSink
@@ -851,14 +832,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const T& arEvent, BSTEventSource<T>* source) = 0;
 };
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor, destructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // src: PC_PDB_2019 BGSSoundDescriptorForm
 

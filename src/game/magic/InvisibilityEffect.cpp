@@ -213,7 +213,7 @@ extern "C" void ActiveEffect_Revert(void* self, void* a2);
 // The context's virtual table; slot 232 is the apply.  src: reasoned name
 struct VTable {
     void* m_pad000[0xe8];
-    void (*m_pMethod232)(void* self, bool a2, float a3);   // +0x740
+    void (*SetRefraction)(void* self, bool a2, float a3);   // +0x740
 };
 
 // The context.  src: reasoned name
@@ -226,7 +226,7 @@ void InvisibilityEffect_Revert(void* self, void* apLoadGameBuffer)
 {
     Result* pactor = (Result*)BGSLoadFormData_GetActor((char*)apLoadGameBuffer + 0x28);
     ActiveEffect_Revert(self, apLoadGameBuffer);
-    pactor->m_pVTable->m_pMethod232(pactor, true, 0.0f);
+    pactor->m_pVTable->SetRefraction(pactor, true, 0.0f);
 }
 
 // @f4 0x140c60110  game/magic/InvisibilityEffect.cpp:71
@@ -465,7 +465,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Inv
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InvisibilityEffect() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InvisibilityEffect() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -474,7 +474,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Invisi
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InvisibilityEffect);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InvisibilityEffect);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InvisibilityEffect
 
@@ -568,10 +568,9 @@ void init_chameleonRegistrar()
 extern float fHk2BSScaleSC_InvisibilityEffect;
 extern float fBS2HkScaleSC_InvisibilityEffect;
 
-float init_bhkConvert_fBS2HkScaleSC_InvisibilityEffect()
+void init_bhkConvert_fBS2HkScaleSC_InvisibilityEffect()
 {
     fBS2HkScaleSC_InvisibilityEffect = 1.0f / fHk2BSScaleSC_InvisibilityEffect;
-    return 1.0f / fHk2BSScaleSC_InvisibilityEffect;
 }
 
 // @f4 0x142a96420  bspathfinding/MovementDefines.h:247

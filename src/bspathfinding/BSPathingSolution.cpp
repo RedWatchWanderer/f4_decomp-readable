@@ -35,6 +35,7 @@
 #include "enums/BSCRC32.h"
 #include "layout/BSTArray_BSPathingNode_BSTArrayHeapAllocator.h"
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingSolution.h"
+#include "BSTArray.inl"
 
 // @f4 0x14249c410  bspathfinding/BSPathingSolution.cpp:65
 namespace ns_BSPathingSolution_ctor {
@@ -226,7 +227,7 @@ struct BSPathingStreamWrite
     virtual void Unk10();
     virtual void Unk18();
     virtual void WriteCount(uint32_t value);
-    virtual void WriteUInt(uint32_t value);
+    virtual void DoWrite(uint32_t value);
     virtual void Unk30();
     virtual void Unk38();
     virtual void Unk40();
@@ -286,8 +287,8 @@ struct BSPathingSolution
 void BSPathingSolution::BSPathingSolution_Write(BSPathingStreamWrite& arStream)
 {
     BSPathingStream_Trait_Write_BSVirtualPathingNode(&arStream, &header);
-    arStream.WriteUInt(iFirstLoadedVirtualNodeIndex);
-    arStream.WriteUInt(iLastLoadedVirtualNodeIndex);
+    arStream.DoWrite(iFirstLoadedVirtualNodeIndex);
+    arStream.DoWrite(iLastLoadedVirtualNodeIndex);
     uint32_t count = CurrentPathingNodes.iSize;
     arStream.WriteCount(count);
     for (uint32_t i = 0; i < count; ++i)
@@ -2421,30 +2422,7 @@ void* BSVirtualPathingNode_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BSVirtualPathingNode_scalar_deleting_dtor
 
 // @f4 0x1424a3410  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_Clear_BSPathingSolution {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSPathingNode_BSScrapArrayAllocator_Clear_BSPathingSolution(bool enable);
-};
-
-void NiCamera::BSTArray_BSPathingNode_BSScrapArrayAllocator_Clear_BSPathingSolution(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_Clear_BSPathingSolution
+template void BSTArray<BSPathingNode*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1424a3440  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_SmoothHeights {
@@ -2704,25 +2682,7 @@ extern "C" uint64_t BSPathingSolution_GetFirstNode(const BSPathingSolution* self
 }   // namespace ns_BSPathingSolution_GetFirstNode
 
 // @f4 0x1424a3720  bscore/BSTArray.inl:537
-struct BSTArray_BSPathingNode_BSTArrayHeapAllocator_GetLast_BSPathingSolution_Entry
-{
-    uint8_t data[0x48];
-};
-
-// Reasoned: a BSTArray (data at 0x00, size at 0x10); its last entry.
-struct BSTArray_BSPathingNode_BSTArrayHeapAllocator_GetLast_BSPathingSolution_Array
-{
-    BSTArray_BSPathingNode_BSTArrayHeapAllocator_GetLast_BSPathingSolution_Entry* BSTArray_BSPathingNode_BSTArrayHeapAllocator_GetLast_BSPathingSolution();
-
-    BSTArray_BSPathingNode_BSTArrayHeapAllocator_GetLast_BSPathingSolution_Entry* pBuffer;     // 0x00
-    uint64_t             capacity; // 0x08
-    uint32_t             iSize;     // 0x10
-};
-
-BSTArray_BSPathingNode_BSTArrayHeapAllocator_GetLast_BSPathingSolution_Entry* BSTArray_BSPathingNode_BSTArrayHeapAllocator_GetLast_BSPathingSolution_Array::BSTArray_BSPathingNode_BSTArrayHeapAllocator_GetLast_BSPathingSolution()
-{
-    return &pBuffer[iSize - 1];
-}
+template const BSPathingNode& BSTArray<BSPathingNode, BSTArrayHeapAllocator>::GetLast() const;
 
 // @f4 0x1424a3740  bspathfinding/BSPathingSolution.h:609
 namespace ns_BSPathingSolution_GetLastNode {
@@ -2793,10 +2753,8 @@ BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* a
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSPathingSolution
 
 // @f4 0x1424a3860  bscore/BSTArray.inl:1478
-// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): moves the requested elements in the array’s allocated storage.
-void BSTArray_BSPathingNode_BSTArrayHeapAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
-    reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, aiDestIndex, aiSrcIndex, aiCount, 0x48);
-}
+// src: REASONED moves the requested elements in the array’s allocated storage.
+template void BSTArray<BSPathingNode, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1424a38b0  bspathfinding/bspathingstreamhelper.h:239
 namespace ns_BSPathingStream_Trait_BSTArray_BSPathingNode_BSScrapArrayAllocator_Read {

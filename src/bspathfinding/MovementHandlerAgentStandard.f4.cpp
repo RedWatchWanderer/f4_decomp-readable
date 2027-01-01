@@ -49,7 +49,7 @@ static inline void InsertEntry(BSTScatterTable* table, const BSFixedString& key,
 
 // Dynamic initializer for AutoRegisterMovementAgentCreator<MovementHandlerAgentStandard>.
 // src: PC_PDB_2019 0x142b3f6c0
-int InitMovementHandlerAgentStandardCreator() {
+void InitMovementHandlerAgentStandardCreator() {
     {
         if ((S7_MovementHandlerAgentStandard & 1) == 0) {
             S7_MovementHandlerAgentStandard |= 1;
@@ -63,5 +63,5 @@ int InitMovementHandlerAgentStandardCreator() {
         autoRegisterMovementHandlerAgentStandard = const_cast<void*>(static_cast<const void*>(&AutoRegisterMovementAgentCreator_MovementHandlerAgentStandard_vftable));
         MovementAgent::RegisterSaveType(22, typeString_MovementHandlerAgentStandard);
     }
-    return atexit(atexit_autoRegisterMovementHandlerAgentStandard);
+    atexit(atexit_autoRegisterMovementHandlerAgentStandard);
 }

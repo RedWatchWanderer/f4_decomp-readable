@@ -255,7 +255,7 @@ uint64_t AITimer_SaveGame(uint64_t, uint64_t);
 uint64_t AITimeStamp_SaveGame(uint64_t, uint64_t);
 uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
-uint64_t CombatBehaviorContextSearch_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
+void CombatBehaviorContextSearch_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
     CombatStaticBlackboard_SaveGame_CombatBehaviorContextSearch();
     const uint64_t value261 = *reinterpret_cast<const uint64_t*>(self);
@@ -273,7 +273,6 @@ uint64_t CombatBehaviorContextSearch_SaveGame(uint64_t self, uint64_t apSaveGame
     const uint64_t value1001 = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
     *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(value971) + value1001) = value731;
     *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (value761 + 4);
-    return value1001;
 }
 }   // namespace ns_CombatBehaviorContextSearch_SaveGame
 
@@ -678,6 +677,11 @@ struct CombatBehaviorSearchInvestigateDoor {
     uint8_t unk0c[0x14];
 };
 
+struct NiRefObject {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" void CombatBehaviorSearchInvestigateDoor_SaveGame(CombatBehaviorSearchInvestigateDoor* self, void* apSaveGameBuffer)
 {
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, self->spPath);
@@ -695,8 +699,7 @@ extern "C" void CombatBehaviorSearchInvestigateDoor_SaveGame(CombatBehaviorSearc
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long v = old - 1;
         if ((v & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
+            reinterpret_cast<NiRefObject*>(rc)->DeleteThis();
         }
     }
 }
@@ -790,29 +793,6 @@ struct BSHandleRefObject {
   long uiRefCount;
 };
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() throw() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) throw() {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
-
 template <int I, int J> class BSUntypedPointerHandle {
 public:
   BSUntypedPointerHandle() : iBits(0) {}
@@ -847,12 +827,12 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex)
+        ((unsigned)spSmartPointerOut->uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.m_pObject != 0;
+  return spSmartPointerOut.getPtr() != 0;
 }
 
 struct ActorMovementState {
@@ -2222,10 +2202,10 @@ namespace ns_CombatPathingGoalPolicySearchWander_LoadGame {
 uint64_t BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(uint64_t, uint64_t);
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 
-uint64_t CombatPathingGoalPolicySearchWander_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void CombatPathingGoalPolicySearchWander_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, self + 0x8);
-    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x18, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x18, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
 }
 }   // namespace ns_CombatPathingGoalPolicySearchWander_LoadGame
 
@@ -12356,12 +12336,6 @@ namespace ns_CombatBehaviorContextSearch_ctor {
 // CombatBehaviorContextSearch::CombatBehaviorContextSearch(): the static blackboard base, then no cover location,
 // the investigate location at the default point, and the interrupt timer / search timestamp cleared to -FLT_MAX.
 
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-    float x, y, z;
-};
-
 extern const NiPoint3 NiPoint3_ZERO;   // default point
 
 class TESWorldSpace;
@@ -13406,7 +13380,7 @@ void CombatBehaviorContext_CombatBehaviorContextSearch_dtor(void* object) {
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
             ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            child->DestroyObject(static_cast<char*>(object) + child->offset);
         }
     }
 }

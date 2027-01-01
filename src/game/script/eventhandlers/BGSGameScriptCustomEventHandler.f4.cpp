@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptCustomEventHandler in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -262,16 +263,6 @@ bool GameScript::CustomEventHandler::SaveGame(const BSScript::IVMSaveLoadInterfa
 
 // @f4 0x1413131a0  game/script/eventhandlers/BGSGameScriptCustomEventHandler.cpp:634
 namespace ns_GameScript_CustomEventHandler_CanReceiveCustomEvent {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const char* apString);
-    const char* QString() const;
-
-    void* pData;   // BSStringPool::Entry*
-};
 
 // Keeps the string in a buffer inside the object.
 template <class T, int N>

@@ -381,7 +381,7 @@ extern "C" void AutoVanityState_GetTranslation_NiMatrix3(void* self, void* arg, 
 
 struct VTable {
     uint64_t unk_field_1[12];
-    void (*func60)(void* self, void* out);
+    void (*GetRotation)(void* self, void* out);
 };
 
 struct Object {
@@ -392,7 +392,7 @@ extern "C" void AutoVanityState_GetTranslation(Object* self, void* arTranslation
 {
     uint8_t rotation[0x10];
     uint8_t rotMatrix[0x30];
-    self->vtable->func60(self, rotation);
+    self->vtable->GetRotation(self, rotation);
     NiQuaternion_ToRotation(rotation, rotMatrix);
     AutoVanityState_GetTranslation_NiMatrix3(self, arTranslation, rotMatrix);
 }
@@ -446,7 +446,7 @@ struct CameraNode {
 struct Actor;
 struct ActorMethods {
   void *formMethods[139];
-  CameraNode *(*getNode)(Actor *, bool);
+  CameraNode *(*Get3D)(Actor *, bool);
 };
 struct Actor {
   ActorMethods *methods;
@@ -486,7 +486,7 @@ void AutoVanityState::GetTranslation(NiPoint3 &arTranslation,
                                      const NiMatrix3 &arRotation) const {
   NiPointer_Actor spTarget;
   if (rCamera->PlayerCamera_GetCameraTarget(spTarget)) {
-    CameraNode *node = spTarget->methods->getNode(spTarget, false);
+    CameraNode *node = spTarget->methods->Get3D(spTarget, false);
     if (node) {
       _InterlockedIncrement(&node->references);
       arTranslation = node->translation;
@@ -612,7 +612,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Aut
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AutoVanityState() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AutoVanityState() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -621,7 +621,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AutoVa
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AutoVanityState);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AutoVanityState);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AutoVanityState
 
@@ -704,10 +704,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_AutoVanityState {
 extern float fHk2BSScaleSC_AutoVanityState;
 extern float fBS2HkScaleSC_AutoVanityState;
 
-float init_bhkConvert_fBS2HkScaleSC_AutoVanityState()
+void init_bhkConvert_fBS2HkScaleSC_AutoVanityState()
 {
     fBS2HkScaleSC_AutoVanityState = 1.0f / fHk2BSScaleSC_AutoVanityState;
-    return 1.0f / fHk2BSScaleSC_AutoVanityState;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_AutoVanityState
 

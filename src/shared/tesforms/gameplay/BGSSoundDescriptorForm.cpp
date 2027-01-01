@@ -1394,11 +1394,10 @@ struct BGSSoundDescriptor {
 };
 
 
-void BGSSoundDescriptor_GetIsLoop(__int64 self)
+bool BGSSoundDescriptor_GetIsLoop(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BGSSoundDescriptor*)((__int64)(self)))->DoGetIsLoop();
-    return;
+    return ((BGSSoundDescriptor*)((__int64)(self)))->DoGetIsLoop();
 }
 }   // namespace ns_BGSSoundDescriptor_GetIsLoop
 
@@ -1417,11 +1416,10 @@ struct BGSSoundDescriptor {
 };
 
 
-void BGSSoundDescriptor_GetMaxAudibleDistance(__int64 self)
+float BGSSoundDescriptor_GetMaxAudibleDistance(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BGSSoundDescriptor*)((__int64)(self)))->DoGetMaxAudibleDistance();
-    return;
+    return ((BGSSoundDescriptor*)((__int64)(self)))->DoGetMaxAudibleDistance();
 }
 }   // namespace ns_BGSSoundDescriptor_GetMaxAudibleDistance
 
@@ -1436,11 +1434,10 @@ struct BSISoundDescriptor {
 };
 
 
-void BSISoundDescriptor_GetMultiResolves(__int64 self)
+bool BSISoundDescriptor_GetMultiResolves(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundDescriptor*)((__int64)(self)))->DoGetMultiResolves();
-    return;
+    return ((BSISoundDescriptor*)((__int64)(self)))->DoGetMultiResolves();
 }
 }   // namespace ns_BSISoundDescriptor_GetMultiResolves
 
@@ -1500,11 +1497,10 @@ struct BGSSoundDescriptor {
 };
 
 
-void BGSSoundDescriptor_GetType(__int64 self)
+const unsigned int BGSSoundDescriptor_GetType(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BGSSoundDescriptor*)((__int64)(self)))->DoGetType();
-    return;
+    return ((BGSSoundDescriptor*)((__int64)(self)))->DoGetType();
 }
 }   // namespace ns_BGSSoundDescriptor_GetType
 
@@ -1521,14 +1517,14 @@ struct BGSSoundDescriptor {
     virtual void s7();
     virtual void s8();
     virtual void s9();
-    virtual void s10();
+    virtual void DoHasChildForm();
 };
 
 
 void BGSSoundDescriptor_HasChildForm(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BGSSoundDescriptor*)((__int64)(self)))->s10();
+    ((BGSSoundDescriptor*)((__int64)(self)))->DoHasChildForm();
     return;
 }
 }   // namespace ns_BGSSoundDescriptor_HasChildForm

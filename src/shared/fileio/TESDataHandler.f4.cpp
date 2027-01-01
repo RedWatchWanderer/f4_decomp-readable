@@ -6626,21 +6626,6 @@ struct ReleaseState {
 
 extern ReleaseState* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer& operator=(T* apRhs) {
-        T* pOld = m_pObject;
-        if (pOld != apRhs) {
-            m_pObject = apRhs;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-};
-
 class NiTexture : public NiRefObject {};
 
 class BSLensFlareSpriteRenderData {
@@ -6702,7 +6687,7 @@ void BSLensFlareRenderData::ClearTextures() {
     BSAutoLock<BSSpinLock> lock(Lock);
     if (uiRefCount && --uiRefCount == 0) {
         for (NiPointer<BSLensFlareSpriteRenderData>& spSprite : Sprites) {
-            BSLensFlareSpriteRenderData* psprite = spSprite.m_pObject;
+            BSLensFlareSpriteRenderData* psprite = spSprite;
             psprite->spTexture = 0;
             BSResource::EntryBase* pentry = psprite->pTextureEntry;
             if (pentry) {

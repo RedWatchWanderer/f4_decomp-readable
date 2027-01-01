@@ -46,7 +46,7 @@ public:
     virtual void Realloc();
     virtual void Free();
     virtual void unknown068();
-    virtual void* unknown070(void* object, uint32_t size, uint32_t* flags);
+    virtual void* AllocAutoHeap(void* object, uint32_t size, uint32_t* flags);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -54,7 +54,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 Scaleform::File* Scaleform_GFx_ZlibSupport_CreateZlibFile(Scaleform::GFx::ZlibSupport* object, Scaleform::File* in)
 {
     uint32_t flags = 2;
-    void* memory = Scaleform_Memory_pGlobalHeap->unknown070(object, 0x18, &flags);
+    void* memory = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(object, 0x18, &flags);
     if (memory != nullptr)
         return new (memory) Scaleform::GFx::ZLibFile(in);
     return nullptr;

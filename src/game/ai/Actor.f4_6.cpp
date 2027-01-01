@@ -1,4 +1,5 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -423,13 +424,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 };
 
 
-// src: PC_PDB_2019 (TESForm: the form type at 0x1a)
-class TESForm
-{
-public:
-    char pad00[0x1a];
-    uint8_t ucFormType;     // 0x1a
-};
 
 // src: PC_PDB_2019 (TBO_InstanceData: virtual destructor, then the intrusive count)
 class TBO_InstanceData
@@ -777,7 +771,7 @@ bool Actor::Disarm(Actor* apAttacker)
             for (BSScrapArray<EquippedItem>::iterator it = equippedItemArray.begin(), itEnd = equippedItemArray.end(); it != itEnd; ++it)
             {
                 TESForm* pObject = (*it).item.pObject;
-                if (pObject->ucFormType == 0x22 || pObject->ucFormType == 0x1d)
+                if (pObject->cFormType == 0x22 || pObject->cFormType == 0x1d)
                 {
                     BGSObjectInstance instance(pObject, 0);
                     BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipObject(this, instance, 1, (*it).pEquipSlot, 0xffffffff, false, false, true, false, 0);
@@ -1006,16 +1000,6 @@ namespace ns_Actor_SetupTweenerForNextIdleTargetLocAndOrient_TESIdleForm {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (BSFixedString: the interned string with its out-of-line constructors and destructor)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    void* pData;
-};
 
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;      // guard of the shared empty string
 extern BSFixedString BSFixedString_QEmptyString_empty;     // the shared empty string

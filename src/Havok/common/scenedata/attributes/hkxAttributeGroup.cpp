@@ -335,65 +335,19 @@ Result* hkxAttribute_ctor_hkxAttributeGroup(Result* result, Source* source)
 
 // @f4 0x141a9a040  Havok/common/base/container/array/hkarray.inl:400
 namespace ns_hkArrayBase_hkxAttribute_insertAt {
-// src: PC_PDB_2019 0x141a9a040
-// hkArrayBase<hkxAttribute>::_insertAt
-// Inserts count elements at the given index through the splice path.
-
-
 struct hkxAttribute
 {
 };
-
-template <class T>
-class hkArrayBase
-{
-public:
-	void _insertAt(hkMemoryAllocator& alloc, int i, T const* t, int count);
-	void _spliceInto(hkMemoryAllocator& alloc, int i, int front, T const* t, int count);
-};
-
-template <class T>
-void hkArrayBase<T>::_insertAt(hkMemoryAllocator& alloc, int index, T const* p, int numtoinsert)
-{
-	_spliceInto(alloc, index, 0, p, numtoinsert);
-}
-
-template void hkArrayBase<hkxAttribute>::_insertAt(hkMemoryAllocator& alloc, int i, hkxAttribute const* t, int count);
 }   // namespace ns_hkArrayBase_hkxAttribute_insertAt
+template void hkArrayBase<ns_hkArrayBase_hkxAttribute_insertAt::hkxAttribute>::_insertAt(hkMemoryAllocator&, int, const ns_hkArrayBase_hkxAttribute_insertAt::hkxAttribute*, int);
 
 // @f4 0x141a9a060  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkxAttribute_reserve {
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-struct Elem {
+struct hkxAttribute {
     uint8_t unk00[16];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    hkResult _reserve(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141a9a060
-template <>
-hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        return hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    return hkResult(0);
-}
 }   // namespace ns_hkArrayBase_hkxAttribute_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkxAttribute_reserve::hkxAttribute>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141a9a390  Havok/common/base/container/array/hkarray.h:355
 namespace ns_hkArray_hkxAttribute_hkContainerHeapAllocator_insertAt {

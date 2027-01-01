@@ -1,4 +1,5 @@
 // Functions of game/misc/RadioManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -67,6 +68,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace RadioManager { struct PipboyFrequencyDetectionEvent; }
@@ -233,7 +236,7 @@ void MemoryManager_UpdateInitState(__int64, __int64);
 void BSReadWriteLock_LockForRead(__int64);
 __int64 BSReadWriteLock_UnlockRead(__int64);
 
-__int64 RadioManager_EnumeratePlayerDiscoveredStations(__int64 arStationsA)
+void RadioManager_EnumeratePlayerDiscoveredStations(__int64 arStationsA)
 {
     __int64 value;
     __int64 cursor = *(__int64*)(arStationsA + 0x28);
@@ -259,7 +262,7 @@ __int64 RadioManager_EnumeratePlayerDiscoveredStations(__int64 arStationsA)
     *(int*)(arStationsA + 0x14) = 0;
     BSReadWriteLock_LockForRead((__int64)RadioStateLock);
     BSTSetBase_CopyTo_float((__int64)DiscoveredFreqs, arStationsA);
-    return BSReadWriteLock_UnlockRead((__int64)RadioStateLock);
+    BSReadWriteLock_UnlockRead((__int64)RadioStateLock);
 }
 }   // namespace ns_RadioManager_EnumeratePlayerDiscoveredStations
 
@@ -1117,9 +1120,9 @@ namespace ns_RadioManager_RegisterPipboyFrequencyDetectionSink {
 extern unsigned char PipboyFrequencyDetectionEventSource[];
 void* BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_RegisterSink(void*, void*);
 
-void* RadioManager_RegisterPipboyFrequencyDetectionSink(char* aSink)
+void RadioManager_RegisterPipboyFrequencyDetectionSink(char* aSink)
 {
-    return BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_RegisterSink(PipboyFrequencyDetectionEventSource, aSink);
+    BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_RegisterSink(PipboyFrequencyDetectionEventSource, aSink);
 }
 }   // namespace ns_RadioManager_RegisterPipboyFrequencyDetectionSink
 
@@ -1130,9 +1133,9 @@ namespace ns_RadioManager_UnregisterPipboyFrequencyDetectionSink {
 extern unsigned char PipboyFrequencyDetectionEventSource[];
 void* BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_UnregisterSink(void*, void*);
 
-void* RadioManager_UnregisterPipboyFrequencyDetectionSink(char* aSink)
+void RadioManager_UnregisterPipboyFrequencyDetectionSink(char* aSink)
 {
-    return BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_UnregisterSink(PipboyFrequencyDetectionEventSource, aSink);
+    BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_UnregisterSink(PipboyFrequencyDetectionEventSource, aSink);
 }
 }   // namespace ns_RadioManager_UnregisterPipboyFrequencyDetectionSink
 
@@ -1143,9 +1146,9 @@ namespace ns_RadioManager_RegisterPipboyTransmitterDetectionSink {
 extern unsigned char PipboyTransmitterDetectionEventSource[];
 void* BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_RegisterSink(void*, void*);
 
-void* RadioManager_RegisterPipboyTransmitterDetectionSink(char* apSink)
+void RadioManager_RegisterPipboyTransmitterDetectionSink(char* apSink)
 {
-    return BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_RegisterSink(PipboyTransmitterDetectionEventSource, apSink);
+    BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_RegisterSink(PipboyTransmitterDetectionEventSource, apSink);
 }
 }   // namespace ns_RadioManager_RegisterPipboyTransmitterDetectionSink
 
@@ -1164,9 +1167,9 @@ namespace ns_RadioManager_RegisterPipboyRadioTuningSink {
 extern unsigned char PipboyRadioTuningEventSource[];
 void* BSTEventSource_RadioManager_PipboyRadioTuningEvent_RegisterSink(void*, void*);
 
-void* RadioManager_RegisterPipboyRadioTuningSink(char* aSink)
+void RadioManager_RegisterPipboyRadioTuningSink(char* aSink)
 {
-    return BSTEventSource_RadioManager_PipboyRadioTuningEvent_RegisterSink(PipboyRadioTuningEventSource, aSink);
+    BSTEventSource_RadioManager_PipboyRadioTuningEvent_RegisterSink(PipboyRadioTuningEventSource, aSink);
 }
 }   // namespace ns_RadioManager_RegisterPipboyRadioTuningSink
 
@@ -1177,9 +1180,9 @@ namespace ns_RadioManager_UnregisterPipboyRadioTuningSink {
 extern unsigned char PipboyRadioTuningEventSource[];
 void* BSTEventSource_RadioManager_PipboyRadioTuningEvent_UnregisterSink(void*, void*);
 
-void* RadioManager_UnregisterPipboyRadioTuningSink(char* aSink)
+void RadioManager_UnregisterPipboyRadioTuningSink(char* aSink)
 {
-    return BSTEventSource_RadioManager_PipboyRadioTuningEvent_UnregisterSink(PipboyRadioTuningEventSource, aSink);
+    BSTEventSource_RadioManager_PipboyRadioTuningEvent_UnregisterSink(PipboyRadioTuningEventSource, aSink);
 }
 }   // namespace ns_RadioManager_UnregisterPipboyRadioTuningSink
 
@@ -1577,7 +1580,7 @@ struct Payload;
 // src: reasoned name
 struct PayloadVtable {
     uint8_t pad00[0x460];
-    void* (*getValue)(Payload* self);  // 0x460
+    void* (*Get3D)(Payload* self);  // 0x460
 };
 
 // The payload reached through the looked-up object.  src: reasoned name
@@ -1604,7 +1607,7 @@ void SetSoundPositionFromReceiver(void* arHandle, void* ahReceiverRef)
     if (object == NULL)
         return;
 
-    void* p3d = object->vtable->getValue(object);
+    void* p3d = object->vtable->Get3D(object);
     if (p3d != NULL)
         BSSoundHandle_SetObjectToFollow(arHandle, p3d);
     else
@@ -3722,6 +3725,11 @@ namespace ns_RadioManager_lambda_11b8970e_helper_func_cdecl {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* a, void* b);
 extern "C" void RadioManager_UnregisterRadioTransmitter(void* self, int flag);
 
+struct NiRefObject {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" int RadioManager_lambda_11b8970e_helper_func_cdecl(layout::BSPointerHandle_TESObjectREFR* self)
 {
     uint32_t value = self->iBits;
@@ -3735,8 +3743,7 @@ extern "C" int RadioManager_lambda_11b8970e_helper_func_cdecl(layout::BSPointerH
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
         if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
+            reinterpret_cast<NiRefObject*>(rc)->DeleteThis();
         }
     }
     return BSContainer::Continue;
@@ -5908,7 +5915,7 @@ static bool IsEmpty(const VisitEntry* cur, const VisitEntry* end)
     return cur < end && cur->pNext == 0;
 }
 
-int BSTScatterTableBase_ForEachImpl_lambda_5df70e84(VisitArray* list, void* aFunctor)
+void BSTScatterTableBase_ForEachImpl_lambda_5df70e84(VisitArray* list, void* aFunctor)
 {
     VisitEntry* it = 0;
     VisitEntry* last = 0;
@@ -5935,8 +5942,6 @@ int BSTScatterTableBase_ForEachImpl_lambda_5df70e84(VisitArray* list, void* aFun
             ++it;
         } while (it < last && it->pNext == 0);
     }
-
-    return result;
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5df70e84
 
@@ -6036,7 +6041,7 @@ static bool IsEmpty(const VisitEntry* cur, const VisitEntry* end)
     return cur < end && cur->pNext == 0;
 }
 
-int BSTScatterTableBase_ForEachImpl_lambda_cfe156ac(VisitArray* list, void* aFunctor)
+void BSTScatterTableBase_ForEachImpl_lambda_cfe156ac(VisitArray* list, void* aFunctor)
 {
     VisitEntry* it = 0;
     VisitEntry* last = 0;
@@ -6063,8 +6068,6 @@ int BSTScatterTableBase_ForEachImpl_lambda_cfe156ac(VisitArray* list, void* aFun
             ++it;
         } while (it < last && it->pNext == 0);
     }
-
-    return result;
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_cfe156ac
 
@@ -6526,7 +6529,7 @@ static bool IsEmpty(const VisitEntry* cur, const VisitEntry* end)
     return cur < end && cur->pNext == 0;
 }
 
-int BSTScatterTableBase_ForEachImpl_lambda_d5b93287(VisitArray* list, void* aFunctor)
+void BSTScatterTableBase_ForEachImpl_lambda_d5b93287(VisitArray* list, void* aFunctor)
 {
     VisitEntry* it = 0;
     VisitEntry* last = 0;
@@ -6553,8 +6556,6 @@ int BSTScatterTableBase_ForEachImpl_lambda_d5b93287(VisitArray* list, void* aFun
             ++it;
         } while (it < last && it->pNext == 0);
     }
-
-    return result;
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_d5b93287
 
@@ -8063,7 +8064,7 @@ extern "C" void BSSoundHandle_Release(void*, unsigned char);
 extern "C" void MemoryManager_UpdateInitState(void*, void*);
 extern "C" void MemoryManager_Deallocate(void*, void*, int);
 
-int BSTScatterTableBase_KillTable_lambda_90003d2a(__int64 self, __int64 aFunctor, unsigned char abFreeMemory)
+void BSTScatterTableBase_KillTable_lambda_90003d2a(__int64 self, __int64 aFunctor, unsigned char abFreeMemory)
 {
     __m128 lframe;
     __int64 v1007;
@@ -8140,7 +8141,6 @@ int BSTScatterTableBase_KillTable_lambda_90003d2a(__int64 self, __int64 aFunctor
     v1105 = (unsigned int)(*(int*)((char*)(v1010) + 4));
     *(int*)((char*)(v1010) + 8) = (int)(v1105);
     *(int*)((char*)(v1010) + 12) = (int)(v1105);
-    return (int)((int)(v1105));
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_90003d2a
 
@@ -8304,7 +8304,7 @@ void StaticObjectCache_ReceiverData_64_Release(void* global, ReceiverData* objec
 void MemoryManager_UpdateInitState(uint64_t* allocator, int* lockState);
 void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
-int BSTScatterTableBase_KillTable_lambda_7cda01f4(PoolTable* self, void* aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_lambda_7cda01f4(PoolTable* self, void* aFunctor, bool abFreeMemory)
 {
     PoolEntry* entry = self->pTable;
     if (entry != nullptr)
@@ -8338,7 +8338,6 @@ int BSTScatterTableBase_KillTable_lambda_7cda01f4(PoolTable* self, void* aFuncto
     }
     self->uiFree = self->uiSize;
     self->uiLastFree = self->uiSize;
-    return self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_7cda01f4
 
@@ -11271,6 +11270,11 @@ struct Cls {
     void* unk00;
 };
 
+struct NiRefObject {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" int BSTSetBase_SetForEachConstShimFunctor_lambda_5013f851_operator_call(Cls* self, uint32_t* key)
 {
     void* rdi = self->unk00;
@@ -11286,8 +11290,7 @@ extern "C" int BSTSetBase_SetForEachConstShimFunctor_lambda_5013f851_operator_ca
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
         if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
+            reinterpret_cast<NiRefObject*>(rc)->DeleteThis();
         }
     }
     return BSContainer::Continue;
@@ -11862,7 +11865,7 @@ struct SceneChannel
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* BSTScatterTableBase_KillTable_lambda_90003d2a(void*, void*, unsigned char);
+void BSTScatterTableBase_KillTable_lambda_90003d2a(void*, void*, unsigned char);
 void* BSTScatterTableBase_dtor_Handles(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
@@ -12755,73 +12758,16 @@ uint32_t BSTArray_ReceiverData_BSScrapArrayAllocator_Add(ScrapArray* array, void
 }
 
 // @f4 0x140cd0850  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_PipboyFrequencyDetectionEvent {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_PipboyFrequencyDetectionEvent(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_PipboyFrequencyDetectionEvent
+namespace RadioManager { struct PipboyFrequencyDetectionEvent; }
+template unsigned int BSTArray<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>* const&);
 
 // @f4 0x140cd08b0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_PipboyRadioTuningEvent {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_PipboyRadioTuningEvent(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_PipboyRadioTuningEvent
+namespace RadioManager { struct PipboyRadioTuningEvent; }
+template unsigned int BSTArray<BSTEventSink<RadioManager::PipboyRadioTuningEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<RadioManager::PipboyRadioTuningEvent>* const&);
 
 // @f4 0x140cd0910  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_PipboyTransmitterDetectionEvent {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_PipboyTransmitterDetectionEvent(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_PipboyTransmitterDetectionEvent
+namespace RadioManager { struct PipboyTransmitterDetectionEvent; }
+template unsigned int BSTArray<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent>* const&);
 
 // @f4 0x140cd0990  bscore/BSTArray.inl:731
 namespace ns_BSTArray_RangeInfo_BSScrapArrayAllocator_AddUninitialized {
@@ -12862,58 +12808,16 @@ uint32_t Anonymous_namespace_ReceiverDataPtrArrayScrap::AddUninitialized()
 }   // namespace ns_BSTArray_ReceiverData_BSScrapArrayAllocator_AddUninitialized
 
 // @f4 0x140cd0a10  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_PipboyFrequencyDetectionEvent {
-struct BSTEventSinkRadioManager_PipboyFrequencyDetectionEvent;  // BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>
-
-// BSTArray<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkRadioManager_PipboyFrequencyDetectionEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkRadioManager_PipboyFrequencyDetectionEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkRadioManager_PipboyFrequencyDetectionEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_PipboyFrequencyDetectionEvent
+namespace RadioManager { struct PipboyFrequencyDetectionEvent; }
+template unsigned int BSTArray<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140cd0a50  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_PipboyRadioTuningEvent {
-struct BSTEventSinkRadioManager_PipboyRadioTuningEvent;  // BSTEventSink<RadioManager::PipboyRadioTuningEvent>
-
-// BSTArray<BSTEventSink<RadioManager::PipboyRadioTuningEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkRadioManager_PipboyRadioTuningEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkRadioManager_PipboyRadioTuningEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkRadioManager_PipboyRadioTuningEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_PipboyRadioTuningEvent
+namespace RadioManager { struct PipboyRadioTuningEvent; }
+template unsigned int BSTArray<BSTEventSink<RadioManager::PipboyRadioTuningEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140cd0a90  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_PipboyTransmitterDetectionEvent {
-struct BSTEventSinkRadioManager_PipboyTransmitterDetectionEvent;  // BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent>
-
-// BSTArray<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkRadioManager_PipboyTransmitterDetectionEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkRadioManager_PipboyTransmitterDetectionEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkRadioManager_PipboyTransmitterDetectionEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_PipboyTransmitterDetectionEvent
+namespace RadioManager { struct PipboyTransmitterDetectionEvent; }
+template unsigned int BSTArray<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140cd0ad0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_SceneChannel_BSTScatterTableDefaultKVStorage {
@@ -13134,67 +13038,16 @@ void NiCamera::BSTArray_ReceiverData_BSScrapArrayAllocator_Clear(bool abFreeMemo
 }   // namespace ns_BSTArray_ReceiverData_BSScrapArrayAllocator_Clear
 
 // @f4 0x140cd0fb0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_PipboyFrequencyDetectionEvent {
-struct BSTEventSinkRadioManager_PipboyFrequencyDetectionEvent;  // BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>
-
-// BSTArray<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkRadioManager_PipboyFrequencyDetectionEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkRadioManager_PipboyFrequencyDetectionEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_PipboyFrequencyDetectionEvent
+namespace RadioManager { struct PipboyFrequencyDetectionEvent; }
+template void BSTArray<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140cd0fe0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_PipboyRadioTuningEvent {
-struct BSTEventSinkRadioManager_PipboyRadioTuningEvent;  // BSTEventSink<RadioManager::PipboyRadioTuningEvent>
-
-// BSTArray<BSTEventSink<RadioManager::PipboyRadioTuningEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkRadioManager_PipboyRadioTuningEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkRadioManager_PipboyRadioTuningEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_PipboyRadioTuningEvent
+namespace RadioManager { struct PipboyRadioTuningEvent; }
+template void BSTArray<BSTEventSink<RadioManager::PipboyRadioTuningEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140cd1010  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_PipboyTransmitterDetectionEvent {
-struct BSTEventSinkRadioManager_PipboyTransmitterDetectionEvent;  // BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent>
-
-// BSTArray<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkRadioManager_PipboyTransmitterDetectionEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkRadioManager_PipboyTransmitterDetectionEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_PipboyTransmitterDetectionEvent
+namespace RadioManager { struct PipboyTransmitterDetectionEvent; }
+template void BSTArray<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140cd11a0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_SceneChannel {
@@ -14631,52 +14484,16 @@ bool IsPlayingOrPaused(void* arHandle)
 }   // namespace ns_IsPlayingOrPaused
 
 // @f4 0x140cd2730  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_PipboyFrequencyDetectionEvent {
-struct BSTEventSinkRadioManager_PipboyFrequencyDetectionEvent;  // BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>
-
-// BSTArray<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkRadioManager_PipboyFrequencyDetectionEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkRadioManager_PipboyFrequencyDetectionEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkRadioManager_PipboyFrequencyDetectionEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_PipboyFrequencyDetectionEvent
+namespace RadioManager { struct PipboyFrequencyDetectionEvent; }
+template void BSTArray<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140cd2760  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_PipboyRadioTuningEvent {
-struct BSTEventSinkRadioManager_PipboyRadioTuningEvent;  // BSTEventSink<RadioManager::PipboyRadioTuningEvent>
-
-// BSTArray<BSTEventSink<RadioManager::PipboyRadioTuningEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkRadioManager_PipboyRadioTuningEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkRadioManager_PipboyRadioTuningEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkRadioManager_PipboyRadioTuningEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_PipboyRadioTuningEvent
+namespace RadioManager { struct PipboyRadioTuningEvent; }
+template void BSTArray<BSTEventSink<RadioManager::PipboyRadioTuningEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140cd2790  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_PipboyTransmitterDetectionEvent {
-struct BSTEventSinkRadioManager_PipboyTransmitterDetectionEvent;  // BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent>
-
-// BSTArray<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkRadioManager_PipboyTransmitterDetectionEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkRadioManager_PipboyTransmitterDetectionEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkRadioManager_PipboyTransmitterDetectionEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_PipboyTransmitterDetectionEvent
+namespace RadioManager { struct PipboyTransmitterDetectionEvent; }
+template void BSTArray<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140cd27c0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_SceneChannel {
@@ -15416,244 +15233,16 @@ bool BSTScatterTableBase_QContainsKeyImpl_TransmitterData(HashTable* table, cons
 }   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_TransmitterData
 
 // @f4 0x140cd3620  bscore/bstevent.h:131
-namespace ns_BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_RegisterSink {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-// Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_RegisterSink(BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pendingRegisters;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    uint32_t index = source->pPendingUnregistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingUnregistersA.RemoveAt(index);
-    source->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_RegisterSink
+namespace RadioManager { struct PipboyFrequencyDetectionEvent; }
+template void BSTEventSource<RadioManager::PipboyFrequencyDetectionEvent>::RegisterSink(BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>*);
 
 // @f4 0x140cd37d0  bscore/bstevent.h:131
-namespace ns_BSTEventSource_RadioManager_PipboyRadioTuningEvent_RegisterSink {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource_RadioManager_PipboyRadioTuningEvent
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-// Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_RadioManager_PipboyRadioTuningEvent_RegisterSink(BSTEventSource_RadioManager_PipboyRadioTuningEvent* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pendingRegisters;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    uint32_t index = source->pPendingUnregistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingUnregistersA.RemoveAt(index);
-    source->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_RadioManager_PipboyRadioTuningEvent_RegisterSink
+namespace RadioManager { struct PipboyRadioTuningEvent; }
+template void BSTEventSource<RadioManager::PipboyRadioTuningEvent>::RegisterSink(BSTEventSink<RadioManager::PipboyRadioTuningEvent>*);
 
 // @f4 0x140cd3980  bscore/bstevent.h:131
-namespace ns_BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_RegisterSink {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-// Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_RegisterSink(BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pendingRegisters;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    uint32_t index = source->pPendingUnregistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingUnregistersA.RemoveAt(index);
-    source->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_RegisterSink
+namespace RadioManager { struct PipboyTransmitterDetectionEvent; }
+template void BSTEventSource<RadioManager::PipboyTransmitterDetectionEvent>::RegisterSink(BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent>*);
 
 // @f4 0x140cd3b30  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_uint_SceneChannel {
@@ -17106,51 +16695,16 @@ void Table::BSTScatterTableBase_RemoveAtImpl_Handles(const uint32_t& aKey, void*
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_RadioManager_2
 
 // @f4 0x140cd4d90  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_PipboyFrequencyDetectionEvent(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+namespace RadioManager { struct PipboyFrequencyDetectionEvent; }
+template void BSTArray<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140cd4df0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_PipboyRadioTuningEvent {
-void BSTArray_RemoveFast_PipboyRadioTuningEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_PipboyRadioTuningEvent
+namespace RadioManager { struct PipboyRadioTuningEvent; }
+template void BSTArray<BSTEventSink<RadioManager::PipboyRadioTuningEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140cd4e50  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_PipboyTransmitterDetectionEvent(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+namespace RadioManager { struct PipboyTransmitterDetectionEvent; }
+template void BSTArray<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140cd4eb0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_float_int {

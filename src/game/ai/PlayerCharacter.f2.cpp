@@ -43,6 +43,8 @@
 #include "types/BGSEntryPoint.h"
 #include "ActorValueOwner.h"
 #include "layout/PlayerCharacter.h"
+#include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e9ea70  game/ai/PlayerCharacter.cpp:14029
 namespace ns_PlayerCharacter_UpdateISM {
@@ -116,7 +118,7 @@ void PlayerCharacter::UpdateISM(unsigned short aIndex, float afValue)
 struct ActorValue
 {
     char pad0[0xD0];
-    void* pEXPERIENCE; // +0xD0
+    ActorValueInfo* pEXPERIENCE; // +0xD0
 };
 
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
@@ -450,17 +452,17 @@ void PlayerCharacter_ModStealWarning(layout::PlayerCharacter* object) {
 // @f4 0x140eb1d00  game/ai/PlayerCharacter.cpp:10898
 extern float fWarningTimer_uValue_str;
 
-float PlayerCharacter_ModPickPocketWarning(layout::PlayerCharacter* self)
+void PlayerCharacter_ModPickPocketWarning(layout::PlayerCharacter* self)
 {
     const float value1 = -1.0f;
     self->iNumberofPickpocketWarnings = (self->iNumberofPickpocketWarnings + 1);
     const float value141 = self->fPickPocketWarningTimer;
     if (value1 != value141) {
-        return value1;
+        return;
     } else {
         const float value231 = fWarningTimer_uValue_str;
         self->fPickPocketWarningTimer = value231;
-        return value231;
+        return;
     }
 }
 
@@ -738,7 +740,7 @@ extern float fPlayerHealthHeartbeatSlow_uValue_str;
 extern bool bshouldPlayLowHealthIMod;
 extern float fLowHealthIModTimer;
 
-bool PlayerCharacter_UpdateLowHealthIMod(PlayerCharacter* object, float afHealthPct)
+void PlayerCharacter_UpdateLowHealthIMod(PlayerCharacter* object, float afHealthPct)
 {
     bool btemp = bLowHealthIModEnabled_uValue_str != 0 && afHealthPct <= fPlayerHealthHeartbeatSlow_uValue_str;
     if (btemp != bshouldPlayLowHealthIMod)
@@ -747,7 +749,6 @@ bool PlayerCharacter_UpdateLowHealthIMod(PlayerCharacter* object, float afHealth
         if (btemp)
             fLowHealthIModTimer = -1.0f;
     }
-    return btemp;
 }
 }   // namespace ns_PlayerCharacter_UpdateLowHealthIMod
 
@@ -1261,39 +1262,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : public H {};
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long uiRefCount;
-  void IncRefCount() throw() { _InterlockedIncrement(&uiRefCount); }
-  void DecRefCount() throw() {
-    if (!(_InterlockedDecrement(&uiRefCount) & 0x3ff))
-      DeleteThis();
-  }
-};
-template <class T> class NiPointer {
-public:
-  T *pObject;
-  NiPointer() throw() : pObject(0) {}
-  ~NiPointer() throw() {
-    if (pObject)
-      pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) throw() {
-    T *pold = pObject;
-    if (pold != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      pObject = apObject;
-      if (pold)
-        pold->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const throw() { return pObject; }
-};
-
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {
   float w;
   __m128 Packed() const { return _mm_load_ps(&x); }
@@ -1345,10 +1313,10 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     const unsigned int iAge = iBits & 0x3e00000;
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry &rEntry =
         BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.pObject);
+    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.getPtr());
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned int>(spSmartPointerOut.pObject->uiRefCount) >>
+        (static_cast<unsigned int>(spSmartPointerOut->m_uiRefCount) >>
          11) != iIndex) {
       aHandle.uiHandle = 0;
       spSmartPointerOut = 0;
@@ -1356,7 +1324,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.pObject != 0;
+  return spSmartPointerOut != 0;
 }
 
 template <class Event> class BSTEventSource {
@@ -1455,19 +1423,19 @@ void PlayerCharacter::UpdateNearbyMapMarkers() throw() {
       NiPointer<TESObjectREFR> spref;
       BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::
           GetSmartPointer(CurrentMapMarkers[index], spref);
-      if (spref && !spref.pObject->TestFlag(11) &&
-          spref.pObject->GetWorldspace() == world) {
-        MapMarkerData *marker = spref.pObject->GetMapMarkerData();
+      if (spref && !spref->TestFlag(11) &&
+          spref->GetWorldspace() == world) {
+        MapMarkerData *marker = spref->GetMapMarkerData();
         if (marker) {
-          float distanceSq = (spref.pObject->data_Location - data_Location).SqrLength();
-          float radius = spref.pObject->GetRadius();
+          float distanceSq = (spref->data_Location - data_Location).SqrLength();
+          float radius = spref->GetRadius();
           if (distanceSq < radius * radius) {
             if (marker->GetVisible() && marker->GetTravelLoc()) {
               SendHUDMessage::ShowLocationName(marker->GetLocationName());
             } else {
               marker->SetVisible(true);
               marker->SetTravelLoc(true);
-              spref.pObject->AddChange(0x80000000);
+              spref->AddChange(0x80000000);
               float fvalue = static_cast<float>(iXPRewardDiscoverMapMarker_uValue_str);
               BGSEntryPoint::HandleEntryPoint(
                   BGSEntryPoint::ModifyDiscoveryExperience, this, &fvalue);

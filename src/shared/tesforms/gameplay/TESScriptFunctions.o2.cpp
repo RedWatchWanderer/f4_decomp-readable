@@ -90,6 +90,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/OBJ_REFR.h"
 #include "layout/TESObjectREFR.h"
+#include "NiPointer.h"
 #include "ACTOR_CRITICAL_STAGE.h"
 class BGSAssociationType;
 
@@ -591,7 +592,7 @@ bool Cmd_TriggerHitShader_Execute(const SCRIPT_PARAMETER* apParameters, const ch
 namespace ns_Script_Reset3DStateFunction {
 extern "C" void TESObjectREFR_ResetAnimation(void* self);
 extern "C" bool ExtraDataList_RemoveSavedAnimation(void* extraDataList);
-extern "C" bool ExtraDataList_RemoveSavedHavokData(void* extraDataList);
+extern "C" void ExtraDataList_RemoveSavedHavokData(void* extraDataList);
 
 struct TESObjectREFR {
     uint8_t unk00[0x100];
@@ -946,6 +947,23 @@ typedef void (*StoredCallback1)(uint64_t, uint64_t);
 uint64_t Script_ParseParameters(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 void TESForm_SetIgnoreFriendlyHits(uint64_t, uint8_t);
 
+struct TESObjectREFR {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void AddChange(uint64_t);
+};
+
 uint8_t
 Script_SetIgnoreFriendlyHitsFunction(uint64_t apParameters,uint64_t apCompiledParams,int64_t *apRefObject,uint64_t apContainer,
              uint64_t apScript,uint64_t apScriptLocals,uint64_t afReturnValue,uint64_t auiOffset)
@@ -961,7 +979,7 @@ Script_SetIgnoreFriendlyHitsFunction(uint64_t apParameters,uint64_t apCompiledPa
   }
   if (iindex[0] != 0xffffffff) {
     TESForm_SetIgnoreFriendlyHits((uint64_t)(apRefObject),(uint8_t)(iindex[0] != 0));
-    (*reinterpret_cast<const StoredCallback1*>((*apRefObject + 0x68)))((uint64_t)(apRefObject), (uint64_t)(1));
+    reinterpret_cast<TESObjectREFR*>(apRefObject)->AddChange((uint64_t)(1));
   }
   return 1;
 }
@@ -5138,7 +5156,7 @@ struct TargetObject {
 
 struct TargetVTable {
     char pad[0x68];
-    void (*method)(void*, int);
+    void (*AddChange)(void*, int);
 };
 
 } // namespace
@@ -5161,7 +5179,7 @@ bool Script_SetZoneRespawnsFunction(void* apParameters, void* apCompiledParams, 
             obj->flags &= 0xfe;
 
         TargetVTable* vtable = *reinterpret_cast<TargetVTable**>(pzone);
-        vtable->method(pzone, 2);
+        vtable->AddChange(pzone, 2);
     }
     return true;
 }
@@ -5412,7 +5430,7 @@ struct TargetVTable {
     void* slot174;
     void* slot175;
     void* slot176;
-    void (*invoke)(void* self, int arg);
+    void (*ResetInventory)(void* self, int arg);
 };
 
 class TESObjectCELL;
@@ -5600,7 +5618,7 @@ struct TESObjectREFR {
 bool Script_ResetInventoryFunction(void* apParameters, void* apCompiledParams, TESObjectREFR* apRefObject, void* apContainer, Script* apScript,
     ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset) {
     if (!apRefObject) return true;
-    apRefObject->vtbl->invoke(apRefObject, 0);
+    apRefObject->vtbl->ResetInventory(apRefObject, 0);
     void* matched = (apRefObject->cFormType == ACHR_ID) ? apRefObject : nullptr;
     if (!matched) return true;
     if (!TES_IsCellLoaded(tes, apRefObject->pParentCell, 0)) return true;
@@ -6858,12 +6876,6 @@ bool Script_SetMinimalUseFunction(void* apParameters,void* apCompiledParams,TESO
 namespace ns_Script_ShowQuestStagesFunction {
 class Script;
 
-// src: PDB 1.10.155
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
 
 extern void MemoryManager_Deallocate(void* apCbuffer, void* apBlock, bool abAligned);  // MemoryManager::Deallocate
 extern void MemoryManager_UpdateInitState(void* apCbuffer, unsigned int* apuiInitFence);    // MemoryManager::UpdateInitState
@@ -6976,7 +6988,7 @@ bool Script::ShowQuestStagesFunction(const SCRIPT_PARAMETER* apParameters, const
     if (Script_m_bSystemOutput != 0 && pquest != nullptr)
     {
         if (((unsigned char)pquest->data.usFlags & 1) == 0 || ((unsigned char)(pquest->data.usFlags >> 7) & 1) != 0
-            || pquest->spPromoteTask.m_pObject != nullptr)
+            || pquest->spPromoteTask != nullptr)
         {
             BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&line, "Quest: %s - Stopped", pquest->GetFormEditorID());
         }
@@ -9217,7 +9229,7 @@ public:
     virtual void UpdateNoAI(); virtual void UpdateMotionDrivenState(); virtual void UpdateCharacterControllerSimulationSettings(); virtual void PotentiallyFixRagdollState();
     virtual void UpdateNonRenderSafe(); virtual void ShouldHandleEquipNow(); virtual void SetCrimeGoldValue(); virtual void ModCrimeGoldValue();
     virtual void RemoveCrimeGoldValue(); virtual void GetCrimeGoldValue();
-    virtual void GoToJail(TESFaction* faction, bool removeInventory, bool realJail);
+    virtual void GoToPrison(TESFaction* faction, bool removeInventory, bool realJail);
 };
 
 extern PlayerCharacter* pPlayer;  // the player
@@ -9239,7 +9251,7 @@ bool Cmd_GoToJail_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
                 &pfaction, &iremove, &irealjail);
             if (!pfaction)
                 pfaction = pactor->GetCrimeTrackingFaction();
-            pPlayer->GoToJail(pfaction, iremove <= 0, irealjail <= 0);
+            pPlayer->GoToPrison(pfaction, iremove <= 0, irealjail <= 0);
             return true;
         }
         return true;
@@ -9309,7 +9321,7 @@ struct Object;
 struct ObjectVtbl
 {
     void* m_pad000[0x6d8 / 8];      // +0x000
-    void (*m_pfn6d8)(Object*);      // +0x6d8
+    void (*ServePrisonTime)(Object*);      // +0x6d8
 };
 
 // The engine's global object.  src: reasoned name
@@ -9324,7 +9336,7 @@ extern "C" Object* pPlayer;
 bool Script_ServeTimeFunction()
 {
     Object* object = pPlayer;
-    object->m_pVtbl->m_pfn6d8(object);
+    object->m_pVtbl->ServePrisonTime(object);
     return true;
 }
 }   // namespace ns_Script_ServeTimeFunction

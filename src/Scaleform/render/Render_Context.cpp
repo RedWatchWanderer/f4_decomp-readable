@@ -4677,13 +4677,12 @@ struct Object3
 };
 
 
-int Scaleform_Render_ContextImpl_Snapshot_RemoveFromPropagate(void* apArg1, Entry* e)
+void Scaleform_Render_ContextImpl_Snapshot_RemoveFromPropagate(void* apArg1, Entry* e)
 {
     e->PNode_pPrev->pNext = e->m30;
     e->m30->m0 = e->PNode_pPrev;
     e->m30 = 0;
     e->PNode_pPrev = 0;
-    return 0;
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Snapshot_RemoveFromPropagate
 
@@ -5893,7 +5892,7 @@ struct MemoryHeap
     virtual void unknown058();
     virtual void unknown060();
     virtual void unknown068();
-    virtual Page* unknown070(void* object, uint32_t size, uint32_t flags);
+    virtual Page* AllocAutoHeap(void* object, uint32_t size, uint32_t flags);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -5903,7 +5902,7 @@ void PagedItemBuffer::ensureCountAvailable(uint32_t count)
     Page* page = pLast;
     if (page == NULL)
     {
-        page = Scaleform_Memory_pGlobalHeap->unknown070(this, 0x400, 0);
+        page = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, 0x400, 0);
         pPages = page;
         pLast = page;
     }
@@ -5912,7 +5911,7 @@ void PagedItemBuffer::ensureCountAvailable(uint32_t count)
         uint32_t needed = page->Count + count;
         if (needed <= 0x3f)
             return;
-        Page* memory = Scaleform_Memory_pGlobalHeap->unknown070(this, 0x400, 0);
+        Page* memory = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, 0x400, 0);
         pLast = memory;
         page->pNext = memory;
         page = pLast;

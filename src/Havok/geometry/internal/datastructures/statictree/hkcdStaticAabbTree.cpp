@@ -2728,7 +2728,7 @@ struct hkcdTreeQueries_RayCastWrapper {
     __m128 m_ray_m_direction;
 };
 
-uint32_t hkcdStaticTree_Tree_processLeaf_RayCastWrapper(void* unused, hkcdTreeQueries_RayCastWrapper* q, Context* leaf)
+void hkcdStaticTree_Tree_processLeaf_RayCastWrapper(void* unused, hkcdTreeQueries_RayCastWrapper* q, Context* leaf)
 {
     __m128 vec = q->m_ray_m_direction;
     WrappedRaycastQuery_hkcdStaticTree_DefaultTreeStorage6* inner = q->m_query;
@@ -2742,7 +2742,6 @@ uint32_t hkcdStaticTree_Tree_processLeaf_RayCastWrapper(void* unused, hkcdTreeQu
     __m128 current = q->m_ray_m_direction;
     __m128 combined = _mm_unpackhi_ps(current, _mm_load_ps(savedPtr));
     q->m_ray_m_direction = _mm_shuffle_ps(current, combined, 0xc4);
-    return result;
 }
 }   // namespace ns_hkcdStaticTree_Tree_processLeaf_RayCastWrapper
 
@@ -2775,7 +2774,7 @@ struct Codec3Axis6 {
 
 struct RaycastCollector {
     virtual uint32_t castA(uint32_t key, const void* data, hkSimdReal& radius) = 0;
-    virtual uint32_t castB(uint32_t key, const void* data, hkSimdReal& radius) = 0;
+    virtual uint32_t processLeaf(uint32_t key, const void* data, hkSimdReal& radius) = 0;
 };
 
 struct WrappedRaycastQuery_hkcdStaticTree_DefaultTreeStorage6 {
@@ -2800,17 +2799,16 @@ struct hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_NodeContext {
     Codec3Axis6*    m_node;
 };
 
-uint32_t hkcdStaticTree_Tree_processLeaf_SphereCastWrapper(void* tree, hkcdSphereCastWrapper* q, hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_NodeContext* leaf)
+void hkcdStaticTree_Tree_processLeaf_SphereCastWrapper(void* tree, hkcdSphereCastWrapper* q, hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_NodeContext* leaf)
 {
     (void)tree;
     WrappedRaycastQuery_hkcdStaticTree_DefaultTreeStorage6* state = q->m_state;
     RaycastCollector* query = state->m_collector;
     hkSimdReal radius = q->m_sphere.getW();
     uint32_t key = leaf->m_node->getData();
-    uint32_t result = query->castB(key, leaf, radius);
+    uint32_t result = query->processLeaf(key, leaf, radius);
     state->m_hasHit |= result;
     q->m_sphere.setW(radius);
-    return result;
 }
 }   // namespace ns_hkcdStaticTree_Tree_processLeaf_SphereCastWrapper
 
@@ -3413,7 +3411,7 @@ struct VTable {
     void* VTMethods_Data_Data;
     void* VTMethods_Data_Size;
     void* VTMethods_Data_Policy_Capacity;
-    void (*unk20)(void* self, void* buffer, int32_t byteCount);
+    void (*bufFree)(void* self, void* buffer, int32_t byteCount);
 };
 
 struct HitProcessor {
@@ -3473,7 +3471,7 @@ SimdFloat* hkcdTreeQueries_rayCast(SimdFloat* output, void* tree,
     stack.m_stack_m_size = 0;
     if (flags >= 0) {
         int32_t index = flags & 0x3fffffff;
-        (*reinterpret_cast<HitProcessor*>(&hkContainerHeapAllocator_s_alloc)).vtable->unk20(&hkContainerHeapAllocator_s_alloc, stack.m_stack_m_data, index * 48);
+        (*reinterpret_cast<HitProcessor*>(&hkContainerHeapAllocator_s_alloc)).vtable->bufFree(&hkContainerHeapAllocator_s_alloc, stack.m_stack_m_data, index * 48);
     }
 
     __m128 d = _mm_load_ps(masterQuery.m_ray.m_direction.v);
@@ -7481,7 +7479,7 @@ void hkcdStaticAabbTree_operator_delete(GameObject* object, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)nbytes);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141f425a0

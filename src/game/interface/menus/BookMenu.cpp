@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/BookMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
@@ -38,6 +39,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "BSTArray.inl"
+#include "BSScaleformExternalTexture.h"
 
 // @f4 0x141257680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BookMenu_lambda_3917b636_operator_call {
@@ -1373,17 +1376,7 @@ void BSResource_RemapTable_dtor()
 }   // namespace ns_BSResource_RemapTable_dtor
 
 // @f4 0x141259e40  bscore/BSTArray.inl:462
-struct Entry18
-{
-	void* spGamebryoTexture;
-	void* pB;
-	void* TexturePath;
-};
-
-Entry18* BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_operator_index(Entry18** apThis, unsigned int auiIndex)
-{
-	return &(*apThis)[auiIndex];
-}
+template BSScaleformExternalTexture& BSTArray<BSScaleformExternalTexture, BSTArrayHeapAllocator>::operator[](unsigned int);
 
 // @f4 0x141259e80
 extern "C" void BookMenu_dtor(void *obj);
@@ -1407,53 +1400,10 @@ void *ObjectStub::BookMenu_scalar_deleting_dtor(unsigned int flag)
 }
 
 // @f4 0x141259f30  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSScaleformExternalTexture {
-struct BSScaleformExternalTexture;  // BSScaleformExternalTexture
-
-// BSTArray<BSScaleformExternalTexture, BSTArrayHeapAllocator>
-struct BSScaleformExternalTextureArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSScaleformExternalTextureArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(BSScaleformExternalTexture) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSScaleformExternalTexture
+template unsigned int BSTArray<BSScaleformExternalTexture, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141259f70  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_Clear {
-struct Element
-{
-    void BSScaleformExternalTexture_dtor() throw();
-    char pad[0x18];
-};
-
-class Array : public BSTArrayHeapAllocator
-{
-public:
-    void BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_Clear(bool freeMemory);
-
-    BSTArrayBase base;      // 0x10
-};
-
-void Array::BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_Clear(bool abFreeMemory)
-{
-    Element* element = (Element*)data;
-    if (element)
-    {
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count; ++i)
-            element[i].BSScaleformExternalTexture_dtor();
-        if (abFreeMemory)
-            Deallocate();
-        base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSScaleformExternalTexture, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141259fe0  bscore/BSTArray.inl:1313
 void BSScaleformExternalTexture_ctor(void* item);
@@ -1482,31 +1432,7 @@ void BSTArray_ConstructDefaultItems_BSScaleformExternalTexture(ItemArray* array,
 }
 
 // @f4 0x14125a0b0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_DestructItems {
-void BSScaleformExternalTexture_dtor(void* element);
-
-struct Element24
-{
-    uint64_t spGamebryoTexture;
-    uint64_t unk08;
-    uint64_t TexturePath;
-};
-
-struct BSTArray_BSScaleformExternalTexture
-{
-    Element24* pBuffer;
-};
-
-void BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_DestructItems(BSTArray_BSScaleformExternalTexture* table, uint32_t aiStartIndex, uint32_t aiCount)
-{
-    Element24* ploc = &table->pBuffer[aiStartIndex];
-    for (uint32_t i = 0; i < aiCount; ++i)
-    {
-        BSScaleformExternalTexture_dtor(ploc);
-        ++ploc;
-    }
-}
-}   // namespace ns_BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<BSScaleformExternalTexture, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14125a100  game/interface/menus/BookMenu.cpp:167
 namespace ns_LocationRotationInterpolator_GetLocation {
@@ -1830,7 +1756,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Boo
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BookMenu() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BookMenu() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1839,7 +1765,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BookMe
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BookMenu);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BookMenu);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BookMenu
 
@@ -2007,10 +1933,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BookMenu {
 extern float fHk2BSScaleSC_BookMenu;
 extern float fBS2HkScaleSC_BookMenu;
 
-float init_bhkConvert_fBS2HkScaleSC_BookMenu()
+void init_bhkConvert_fBS2HkScaleSC_BookMenu()
 {
     fBS2HkScaleSC_BookMenu = 1.0f / fHk2BSScaleSC_BookMenu;
-    return 1.0f / fHk2BSScaleSC_BookMenu;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BookMenu
 
@@ -2055,14 +1980,14 @@ void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
 void TMenuFactory_BookMenu_g_pBookMenuNameA_CreateMenu();
 
-uint64_t init_g_BookMenuFactory()
+void init_g_BookMenuFactory()
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "BookMenu", (void*)&TMenuFactory_BookMenu_g_pBookMenuNameA_CreateMenu, 0);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "BookMenu", (void*)&TMenuFactory_BookMenu_g_pBookMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_BookMenuFactory
 

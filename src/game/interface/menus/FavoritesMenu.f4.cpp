@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/FavoritesMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
@@ -70,16 +71,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PDB 1.10.155 (class BSFixedString and its member)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 // The symbol information lists no equality operator for this class; the comparison the game
 // makes is on the interned entry pointers, written here as a free inline operator.

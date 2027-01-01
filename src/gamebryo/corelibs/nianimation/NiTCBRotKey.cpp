@@ -11,6 +11,7 @@
 #include "types/NiRotKey.h"
 #include "types/NiTCBRotKey.h"
 #include "types/NiStream.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c53fc0  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:20
 namespace ns_NiTCBRotKey_RegisterLoader {
@@ -135,25 +136,6 @@ void NiTCBRotKey_LoadBinary(const SaveRecord* record, SaveWriter* stream)
 
 // @f4 0x141c542f0  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:219
 namespace ns_NiTCBRotKey_SaveToStream {
-class NiBinaryStream {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(void* destination, uint32_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream {
     uint8_t unk00[0x3a0];
     NiBinaryStream* m_pkOstr;
@@ -219,7 +201,7 @@ public:
     virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiTCBRotKey_SaveBinary(NiStream* stream, uint64_t pkKey)
+void NiTCBRotKey_SaveBinary(NiStream* stream, uint64_t pkKey)
 {
     NiRotKey_SaveBinary();
     const uint64_t value2 = reinterpret_cast<uint64_t>(stream->m_pkOstr);
@@ -231,7 +213,6 @@ uint64_t NiTCBRotKey_SaveBinary(NiStream* stream, uint64_t pkKey)
     const uint64_t value10 = reinterpret_cast<uint64_t>(stream->m_pkOstr);
     const uint64_t callResult4 = reinterpret_cast<DispatchInterface_6d*>(value10)->DoWrite(pkKey + 0x1c, 4);
     *reinterpret_cast<uint64_t*>(value10 + 0x8) = (*reinterpret_cast<const uint64_t*>(value10 + 0x8) + callResult4);
-    return callResult4;
 }
 }   // namespace ns_NiTCBRotKey_SaveBinary
 

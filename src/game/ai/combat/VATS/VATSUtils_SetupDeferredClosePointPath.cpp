@@ -11,12 +11,7 @@
 #include <float.h>
 #include <intrin.h>
 #include "types/BGSDeferredPathHelper.h"
-
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  T *get() const { return m_pObject; }
-};
+#include "NiPointer.h"
 
 // The returned location requires destruction at scope exit.
 struct PathingLocation : BSPathingLocation {
@@ -198,12 +193,12 @@ bool SetupDeferredClosePointPath(const NiPointer<Actor> &aspVATSAttacker,
                                  float afMinDist, float afMaxDist) {
   bool bResult = false;
   float fnavmeshZ;
-  if (VATS_IsValidGoalLocation(aspVATSTarget.get(), fnavmeshZ)) {
-    NiPoint3 targetPos = aspVATSTarget.get()->data.Location;
+  if (VATS_IsValidGoalLocation(aspVATSTarget, fnavmeshZ)) {
+    NiPoint3 targetPos = aspVATSTarget->data.Location;
     targetPos.z = fnavmeshZ;
     PathingLocation goalLocation =
-        BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(targetPos, aspVATSTarget.get());
-    Actor *ptargetActor = AsActor(aspVATSTarget.get());
+        BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(targetPos, aspVATSTarget);
+    Actor *ptargetActor = AsActor(aspVATSTarget);
     if (ptargetActor) {
       FindTriangleForLocationTraversableFilter filter(
           Actor_GetTraversalFlags(ptargetActor), 180.0f, 64.0f);
@@ -214,26 +209,26 @@ bool SetupDeferredClosePointPath(const NiPointer<Actor> &aspVATSAttacker,
     BSTSmartPointer<PathingRequestClosePoint> bsspRequest(
         new PathingRequestClosePoint());
     bsspRequest->ActorAttributes.ucTraversalFlags =
-        Actor_GetTraversalFlags(aspVATSAttacker.get());
+        Actor_GetTraversalFlags(aspVATSAttacker);
     bsspRequest->Start.SetLocation(goalLocation);
     bsspRequest->fMinDistance = afMinDist;
     BSPathingLocation_operator_assign(&bsspRequest->MinDistLoc, goalLocation);
     bsspRequest->fMaxDistance = afMaxDist;
     bsspRequest->bPreferredTrisOnly = false;
     bsspRequest->bStochastic = true;
-    bsspRequest->ActorAttributes.fRadius = Actor_GetRadius(aspVATSAttacker.get());
+    bsspRequest->ActorAttributes.fRadius = Actor_GetRadius(aspVATSAttacker);
     {
       ActorHandle attackerHandle;
       TargetHandle targetHandle;
       BSTSmartPointer<IValidateGoalFunctor> spFilter(
           new VATSUtils::ValidateStrangerLineOfSightGoalToOriginFunctor(
-              Actor_GetActorHandle(aspVATSAttacker.get(), attackerHandle),
-              TESObjectREFR_GetHandle(aspVATSTarget.get(), targetHandle)));
+              Actor_GetActorHandle(aspVATSAttacker, attackerHandle),
+              TESObjectREFR_GetHandle(aspVATSTarget, targetHandle)));
       bsspRequest->spValidGoalFunc = spFilter.ptr;
     }
     BSPathingRequest_SetActorAvoidanceParametersAllActors(bsspRequest.ptr);
     BSTSmartPointer<BSPathingRequest> spRequest(bsspRequest.ptr);
-    if (BGSDeferredPathHelper_BuildDeferredPath(&VATSUtils_DeferredPathHelper, *aspVATSAttacker.get(), spRequest, 1.0f,
+    if (BGSDeferredPathHelper_BuildDeferredPath(&VATSUtils_DeferredPathHelper, *aspVATSAttacker, spRequest, 1.0f,
                       true)) {
       bResult = true;
       VATSUtils_bWaitingForPath = bResult;

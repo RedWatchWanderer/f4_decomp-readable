@@ -420,7 +420,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t FinishLoadGameImpl() = 0;
 };
 class DispatchInterface_20 {
 public:
@@ -436,14 +436,14 @@ public:
     virtual uint64_t SyncImpl() = 0;
 };
 
-uint64_t RefrInteraction_FinishLoadGame(uint64_t self)
+void RefrInteraction_FinishLoadGame(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
+    reinterpret_cast<DispatchInterface_c*>(self)->FinishLoadGameImpl();
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(self + 0x18);
     if (value3 == 0) {
-        return callResult1;
+        return;
     }
-    return reinterpret_cast<DispatchInterface_20*>(self)->SyncImpl();
+    reinterpret_cast<DispatchInterface_20*>(self)->SyncImpl();
 }
 
 // @f4 0x140f1c950  game/ai/RefrInteraction.cpp:510
@@ -2515,7 +2515,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Ref
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RefrInteraction() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RefrInteraction() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2524,7 +2524,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RefrIn
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RefrInteraction);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RefrInteraction);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RefrInteraction
 
@@ -2638,10 +2638,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_RefrInteraction()
 extern float fHk2BSScaleSC_RefrInteraction;
 extern float fBS2HkScaleSC_RefrInteraction;
 
-float init_bhkConvert_fBS2HkScaleSC_RefrInteraction()
+void init_bhkConvert_fBS2HkScaleSC_RefrInteraction()
 {
     fBS2HkScaleSC_RefrInteraction = 1.0f / fHk2BSScaleSC_RefrInteraction;
-    return 1.0f / fHk2BSScaleSC_RefrInteraction;
 }
 
 // @f4 0x142aadd70  bspathfinding/MovementDefines.h:247

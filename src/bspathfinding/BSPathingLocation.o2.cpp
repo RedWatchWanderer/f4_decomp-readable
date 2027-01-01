@@ -1,10 +1,12 @@
 // Functions of bspathfinding/BSPathingLocation in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
+#include "BSTArray.inl"
 
 // @f4 0x142489790  bspathfinding/BSPathingLocation.cpp:469
 namespace ns_BSPathingLocation_GetNavMeshInfos {
@@ -47,21 +49,5 @@ bool BSPathingLocation::Fill(ScrapArray* arRetInfos)
 }   // namespace ns_BSPathingLocation_GetNavMeshInfos
 
 // @f4 0x14248c1b0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_SetAllocSize
+class BSNavmeshInfo;
+template bool BSTArray<BSNavmeshInfo const*, BSScrapArrayAllocator>::SetAllocSize(unsigned int);

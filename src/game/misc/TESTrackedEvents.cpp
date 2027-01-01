@@ -1,4 +1,5 @@
 // Functions of game/misc/TESTrackedEvents in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "MemoryManager.h"
@@ -31,6 +32,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTEventSource.inl"
 #include "IKeywordFormBase.h"
 
 // @f4 0x140d65af0  bsmain/BSQueuedResourceCollection.h:216
@@ -4756,186 +4758,12 @@ extern "C" int32_t TrespassToMiscStatHandler_ProcessEvent(void* self, void* arEv
 }   // namespace ns_TrespassToMiscStatHandler_ProcessEvent
 
 // @f4 0x140d69360  bscore/bstevent.h:131
-namespace ns_BSTEventSource_InventoryInterface_CountChangedEvent_RegisterSink {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource_InventoryInterface_CountChangedEvent
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-// Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_InventoryInterface_CountChangedEvent_RegisterSink(BSTEventSource_InventoryInterface_CountChangedEvent* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pendingRegisters;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    uint32_t index = source->pPendingUnregistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingUnregistersA.RemoveAt(index);
-    source->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_InventoryInterface_CountChangedEvent_RegisterSink
+namespace InventoryInterface { struct CountChangedEvent; }
+template void BSTEventSource<InventoryInterface::CountChangedEvent>::RegisterSink(BSTEventSink<InventoryInterface::CountChangedEvent>*);
 
 // @f4 0x140d69510  bscore/bstevent.h:166
-namespace ns_BSTEventSource_InventoryInterface_CountChangedEvent_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_CountChangedEvent(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock              mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t                 cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_CountChangedEvent(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_InventoryInterface_CountChangedEvent_UnregisterSink
+namespace InventoryInterface { struct CountChangedEvent; }
+template void BSTEventSource<InventoryInterface::CountChangedEvent>::UnregisterSink(BSTEventSink<InventoryInterface::CountChangedEvent>*);
 
 // @f4 0x140d696b0  game/misc/TESTrackedEvents.cpp:421
 namespace ns_InventoryToMiscStatHandler_UpdateMaxGold {
@@ -4965,7 +4793,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrackedEvents() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrackedEvents() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4974,7 +4802,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTra
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrackedEvents);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrackedEvents);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrackedEvents
 
@@ -5079,9 +4907,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object ActorItemEquippedHandler is statically initialised with the `anonymous namespace'::ActorItemEquippedToMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::ActorItemEquippedToMiscStatHandler object.
-int RegisterExitDestructor_ActorItemEquippedToMiscStatHandler()
+void RegisterExitDestructor_ActorItemEquippedToMiscStatHandler()
 {
-    return atexit_atonexit(atexit_ActorItemEquippedHandler);
+    atexit_atonexit(atexit_ActorItemEquippedHandler);
 }
 
 // @f4 0x142aa4190  game/misc/TESTrackedEvents.cpp:282
@@ -5091,9 +4919,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object ActorKillHandler is statically initialised with the `anonymous namespace'::ActorKillToMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::ActorKillToMiscStatHandler object.
-int RegisterExitDestructor_ActorKillToMiscStatHandler()
+void RegisterExitDestructor_ActorKillToMiscStatHandler()
 {
-    return atexit_atonexit(atexit_ActorKillHandler);
+    atexit_atonexit(atexit_ActorKillHandler);
 }
 }   // namespace ns_init_ActorKillHandler
 
@@ -5104,9 +4932,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object AssaultsMiscHandler is statically initialised with the MiscStatIncrementer<AssaultCrime::Event> vtable)
 // Registers the exit-time destructor of that MiscStatIncrementer<AssaultCrime::Event> object.
-int RegisterExitDestructor_MiscStatIncrementer_AssaultCrimeEvent()
+void RegisterExitDestructor_MiscStatIncrementer_AssaultCrimeEvent()
 {
-    return atexit_atonexit(atexit_AssaultsMiscHandler);
+    atexit_atonexit(atexit_AssaultsMiscHandler);
 }
 }   // namespace ns_init_AssaultsMiscHandler
 
@@ -5117,9 +4945,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object BobbleheadCollectedMiscHandler is statically initialised with the MiscStatIncrementer<BobbleheadCollected::Event> vtable)
 // Registers the exit-time destructor of that MiscStatIncrementer<BobbleheadCollected::Event> object.
-int RegisterExitDestructor_MiscStatIncrementer_BobbleheadCollectedEvent()
+void RegisterExitDestructor_MiscStatIncrementer_BobbleheadCollectedEvent()
 {
-    return atexit_atonexit(atexit_BobbleheadCollectedMiscHandler);
+    atexit_atonexit(atexit_BobbleheadCollectedMiscHandler);
 }
 }   // namespace ns_init_BobbleheadCollectedMiscHandler
 
@@ -5130,9 +4958,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object BookReadHandler is statically initialised with the `anonymous namespace'::BookReadToMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::BookReadToMiscStatHandler object.
-int RegisterExitDestructor_BookReadToMiscStatHandler()
+void RegisterExitDestructor_BookReadToMiscStatHandler()
 {
-    return atexit_atonexit(atexit_BookReadHandler);
+    atexit_atonexit(atexit_BookReadHandler);
 }
 }   // namespace ns_init_BookReadHandler
 
@@ -5143,9 +4971,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object ChestLootedHandler is statically initialised with the `anonymous namespace'::ChestLootedToMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::ChestLootedToMiscStatHandler object.
-int RegisterExitDestructor_ChestLootedToMiscStatHandler()
+void RegisterExitDestructor_ChestLootedToMiscStatHandler()
 {
-    return atexit_atonexit(atexit_ChestLootedHandler);
+    atexit_atonexit(atexit_ChestLootedHandler);
 }
 }   // namespace ns_init_ChestLootedHandler
 
@@ -5156,9 +4984,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object CorpseEatenMiscHandler is statically initialised with the MiscStatIncrementer<CorpseEaten::Event> vtable)
 // Registers the exit-time destructor of that MiscStatIncrementer<CorpseEaten::Event> object.
-int RegisterExitDestructor_MiscStatIncrementer_CorpseEatenEvent()
+void RegisterExitDestructor_MiscStatIncrementer_CorpseEatenEvent()
 {
-    return atexit_atonexit(atexit_CorpseEatenMiscHandler);
+    atexit_atonexit(atexit_CorpseEatenMiscHandler);
 }
 }   // namespace ns_init_CorpseEatenMiscHandler
 
@@ -5169,9 +4997,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object CriticalHitMiscHandler is statically initialised with the `anonymous namespace'::CriticalHitToMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::CriticalHitToMiscStatHandler object.
-int RegisterExitDestructor_CriticalHitToMiscStatHandler()
+void RegisterExitDestructor_CriticalHitToMiscStatHandler()
 {
-    return atexit_atonexit(atexit_CriticalHitMiscHandler);
+    atexit_atonexit(atexit_CriticalHitMiscHandler);
 }
 }   // namespace ns_init_CriticalHitMiscHandler
 
@@ -5202,9 +5030,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object DaysPassedMiscHandler is statically initialised with the `anonymous namespace'::DaysPassedToMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::DaysPassedToMiscStatHandler object.
-int RegisterExitDestructor_DaysPassedToMiscStatHandler()
+void RegisterExitDestructor_DaysPassedToMiscStatHandler()
 {
-    return atexit_atonexit(atexit_DaysPassedMiscHandler);
+    atexit_atonexit(atexit_DaysPassedMiscHandler);
 }
 }   // namespace ns_init_DaysPassedMiscHandler
 
@@ -5215,9 +5043,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object DisarmedMiscHandler is statically initialised with the `anonymous namespace'::DisarmedToMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::DisarmedToMiscStatHandler object.
-int RegisterExitDestructor_DisarmedToMiscStatHandler()
+void RegisterExitDestructor_DisarmedToMiscStatHandler()
 {
-    return atexit_atonexit(atexit_DisarmedMiscHandler);
+    atexit_atonexit(atexit_DisarmedMiscHandler);
 }
 }   // namespace ns_init_DisarmedMiscHandler
 
@@ -5228,9 +5056,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object DungeonClearedHandler is statically initialised with the MiscStatIncrementer<LocationCleared::Event> vtable)
 // Registers the exit-time destructor of that MiscStatIncrementer<LocationCleared::Event> object.
-int RegisterExitDestructor_MiscStatIncrementer_LocationClearedEvent()
+void RegisterExitDestructor_MiscStatIncrementer_LocationClearedEvent()
 {
-    return atexit_atonexit(atexit_DungeonClearedHandler);
+    atexit_atonexit(atexit_DungeonClearedHandler);
 }
 }   // namespace ns_init_DungeonClearedHandler
 
@@ -5250,9 +5078,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object FatmanDeathsHandler is statically initialised with the `anonymous namespace'::FatmanDeathsToMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::FatmanDeathsToMiscStatHandler object.
-int RegisterExitDestructor_FatmanDeathsToMiscStatHandler()
+void RegisterExitDestructor_FatmanDeathsToMiscStatHandler()
 {
-    return atexit_atonexit(atexit_FatmanDeathsHandler);
+    atexit_atonexit(atexit_FatmanDeathsHandler);
 }
 }   // namespace ns_init_FatmanDeathsHandler
 
@@ -5263,9 +5091,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object FusionCoreConsumedHandler is statically initialised with the `anonymous namespace'::FusionCoreConsumedToMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::FusionCoreConsumedToMiscStatHandler object.
-int RegisterExitDestructor_FusionCoreConsumedToMiscStatHandler()
+void RegisterExitDestructor_FusionCoreConsumedToMiscStatHandler()
 {
-    return atexit_atonexit(atexit_FusionCoreConsumedHandler);
+    atexit_atonexit(atexit_FusionCoreConsumedHandler);
 }
 }   // namespace ns_init_FusionCoreConsumedHandler
 
@@ -5275,9 +5103,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object FusionCoreEjectedHandler is statically initialised with the `anonymous namespace'::FusionCoreEjectedToMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::FusionCoreEjectedToMiscStatHandler object.
-int RegisterExitDestructor_FusionCoreEjectedToMiscStatHandler()
+void RegisterExitDestructor_FusionCoreEjectedToMiscStatHandler()
 {
-    return atexit_atonexit(atexit_FusionCoreEjectedHandler);
+    atexit_atonexit(atexit_FusionCoreEjectedHandler);
 }
 
 // @f4 0x142aa42b0  game/misc/TESTrackedEvents.cpp:201
@@ -5287,9 +5115,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object HarvestHandler is statically initialised with the `anonymous namespace'::HarvestToMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::HarvestToMiscStatHandler object.
-int RegisterExitDestructor_HarvestToMiscStatHandler()
+void RegisterExitDestructor_HarvestToMiscStatHandler()
 {
-    return atexit_atonexit(atexit_HarvestHandler);
+    atexit_atonexit(atexit_HarvestHandler);
 }
 }   // namespace ns_init_HarvestHandler
 
@@ -5300,9 +5128,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object HoursPassedHandler is statically initialised with the `anonymous namespace'::HoursPassedToMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::HoursPassedToMiscStatHandler object.
-int RegisterExitDestructor_HoursPassedToMiscStatHandler()
+void RegisterExitDestructor_HoursPassedToMiscStatHandler()
 {
-    return atexit_atonexit(atexit_HoursPassedHandler);
+    atexit_atonexit(atexit_HoursPassedHandler);
 }
 }   // namespace ns_init_HoursPassedHandler
 
@@ -5313,9 +5141,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object InventoryKillHandler is statically initialised with the `anonymous namespace'::InventoryKillStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::InventoryKillStatHandler object.
-int RegisterExitDestructor_InventoryKillStatHandler()
+void RegisterExitDestructor_InventoryKillStatHandler()
 {
-    return atexit_atonexit(atexit_InventoryKillHandler);
+    atexit_atonexit(atexit_InventoryKillHandler);
 }
 }   // namespace ns_init_InventoryKillHandler
 
@@ -5326,9 +5154,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object InventoryMiscStatHandler is statically initialised with the `anonymous namespace'::InventoryToMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::InventoryToMiscStatHandler object.
-int RegisterExitDestructor_InventoryToMiscStatHandler()
+void RegisterExitDestructor_InventoryToMiscStatHandler()
 {
-    return atexit_atonexit(atexit_InventoryMiscStatHandler);
+    atexit_atonexit(atexit_InventoryMiscStatHandler);
 }
 }   // namespace ns_init_InventoryMiscStatHandler
 
@@ -5339,9 +5167,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object InvestmentMadeHandler is statically initialised with the MiscStatIncrementer<InvestmentMade::Event> vtable)
 // Registers the exit-time destructor of that MiscStatIncrementer<InvestmentMade::Event> object.
-int RegisterExitDestructor_MiscStatIncrementer_InvestmentMadeEvent()
+void RegisterExitDestructor_MiscStatIncrementer_InvestmentMadeEvent()
 {
-    return atexit_atonexit(atexit_InvestmentMadeHandler);
+    atexit_atonexit(atexit_InvestmentMadeHandler);
 }
 }   // namespace ns_init_InvestmentMadeHandler
 
@@ -5352,9 +5180,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object ItemCraftedMiscHandler is statically initialised with the `anonymous namespace'::ItemCraftedToMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::ItemCraftedToMiscStatHandler object.
-int RegisterExitDestructor_ItemCraftedToMiscStatHandler()
+void RegisterExitDestructor_ItemCraftedToMiscStatHandler()
 {
-    return atexit_atonexit(atexit_ItemCraftedMiscHandler);
+    atexit_atonexit(atexit_ItemCraftedMiscHandler);
 }
 }   // namespace ns_init_ItemCraftedMiscHandler
 
@@ -5365,9 +5193,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object ItemPlacedMiscHandler is statically initialised with the `anonymous namespace'::ItemPlacedToMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::ItemPlacedToMiscStatHandler object.
-int RegisterExitDestructor_ItemPlacedToMiscStatHandler()
+void RegisterExitDestructor_ItemPlacedToMiscStatHandler()
 {
-    return atexit_atonexit(atexit_ItemPlacedMiscHandler);
+    atexit_atonexit(atexit_ItemPlacedMiscHandler);
 }
 }   // namespace ns_init_ItemPlacedMiscHandler
 
@@ -5377,9 +5205,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object ItemScrappedMiscHandler is statically initialised with the `anonymous namespace'::ItemScrappedToMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::ItemScrappedToMiscStatHandler object.
-int RegisterExitDestructor_ItemScrappedToMiscStatHandler()
+void RegisterExitDestructor_ItemScrappedToMiscStatHandler()
 {
-    return atexit_atonexit(atexit_ItemScrappedMiscHandler);
+    atexit_atonexit(atexit_ItemScrappedMiscHandler);
 }
 
 // @f4 0x142aa4330  game/misc/TESTrackedEvents.cpp:644
@@ -5389,9 +5217,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object ItemsPickpocketedMiscHandler is statically initialised with the `anonymous namespace'::ItemsPickpocketedToMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::ItemsPickpocketedToMiscStatHandler object.
-int RegisterExitDestructor_ItemsPickpocketedToMiscStatHandler()
+void RegisterExitDestructor_ItemsPickpocketedToMiscStatHandler()
 {
-    return atexit_atonexit(atexit_ItemsPickpocketedMiscHandler);
+    atexit_atonexit(atexit_ItemsPickpocketedMiscHandler);
 }
 }   // namespace ns_init_ItemsPickpocketedMiscHandler
 
@@ -5402,9 +5230,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object ItemsStolenMiscHandler is statically initialised with the `anonymous namespace'::ItemsStolenToMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::ItemsStolenToMiscStatHandler object.
-int RegisterExitDestructor_ItemsStolenToMiscStatHandler()
+void RegisterExitDestructor_ItemsStolenToMiscStatHandler()
 {
-    return atexit_atonexit(atexit_ItemsStolenMiscHandler);
+    atexit_atonexit(atexit_ItemsStolenMiscHandler);
 }
 }   // namespace ns_init_ItemsStolenMiscHandler
 
@@ -5415,9 +5243,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object JunkItemFoundHandler is statically initialised with the `anonymous namespace'::JunkItemFoundStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::JunkItemFoundStatHandler object.
-int RegisterExitDestructor_JunkItemFoundStatHandler()
+void RegisterExitDestructor_JunkItemFoundStatHandler()
 {
-    return atexit_atonexit(atexit_JunkItemFoundHandler);
+    atexit_atonexit(atexit_JunkItemFoundHandler);
 }
 }   // namespace ns_init_JunkItemFoundHandler
 
@@ -5428,9 +5256,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object LevelIncreaseMiscHandler is statically initialised with the `anonymous namespace'::LevelIncreaseToMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::LevelIncreaseToMiscStatHandler object.
-int RegisterExitDestructor_LevelIncreaseToMiscStatHandler()
+void RegisterExitDestructor_LevelIncreaseToMiscStatHandler()
 {
-    return atexit_atonexit(atexit_LevelIncreaseMiscHandler);
+    atexit_atonexit(atexit_LevelIncreaseMiscHandler);
 }
 }   // namespace ns_init_LevelIncreaseMiscHandler
 
@@ -5441,9 +5269,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object LocationDiscoveryHandler is statically initialised with the `anonymous namespace'::LocationDiscoveryMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::LocationDiscoveryMiscStatHandler object.
-int RegisterExitDestructor_LocationDiscoveryMiscStatHandler()
+void RegisterExitDestructor_LocationDiscoveryMiscStatHandler()
 {
-    return atexit_atonexit(atexit_LocationDiscoveryHandler);
+    atexit_atonexit(atexit_LocationDiscoveryHandler);
 }
 }   // namespace ns_init_LocationDiscoveryHandler
 
@@ -5454,9 +5282,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object LocksPickedMiscHandler is statically initialised with the MiscStatIncrementer<LocksPicked::Event> vtable)
 // Registers the exit-time destructor of that MiscStatIncrementer<LocksPicked::Event> object.
-int RegisterExitDestructor_MiscStatIncrementer_LocksPickedEvent()
+void RegisterExitDestructor_MiscStatIncrementer_LocksPickedEvent()
 {
-    return atexit_atonexit(atexit_LocksPickedMiscHandler);
+    atexit_atonexit(atexit_LocksPickedMiscHandler);
 }
 }   // namespace ns_init_LocksPickedMiscHandler
 
@@ -5467,9 +5295,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object MineDisarmedMiscHandler is statically initialised with the `anonymous namespace'::MineDisarmedToMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::MineDisarmedToMiscStatHandler object.
-int RegisterExitDestructor_MineDisarmedToMiscStatHandler()
+void RegisterExitDestructor_MineDisarmedToMiscStatHandler()
 {
-    return atexit_atonexit(atexit_MineDisarmedMiscHandler);
+    atexit_atonexit(atexit_MineDisarmedMiscHandler);
 }
 }   // namespace ns_init_MineDisarmedMiscHandler
 
@@ -5479,9 +5307,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object MurdersMiscHandler is statically initialised with the MiscStatIncrementer<MurderCrime::Event> vtable)
 // Registers the exit-time destructor of that MiscStatIncrementer<MurderCrime::Event> object.
-int RegisterExitDestructor_MiscStatIncrementer_MurderCrimeEvent()
+void RegisterExitDestructor_MiscStatIncrementer_MurderCrimeEvent()
 {
-    return atexit_atonexit(atexit_MurdersMiscHandler);
+    atexit_atonexit(atexit_MurdersMiscHandler);
 }
 
 // @f4 0x142aa43b0  game/misc/TESTrackedEvents.cpp:777
@@ -5491,9 +5319,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object MysteriousStrangerMiscHandler is statically initialised with the `anonymous namespace'::MysteriousStrangerToMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::MysteriousStrangerToMiscStatHandler object.
-int RegisterExitDestructor_MysteriousStrangerToMiscStatHandler()
+void RegisterExitDestructor_MysteriousStrangerToMiscStatHandler()
 {
-    return atexit_atonexit(atexit_MysteriousStrangerMiscHandler);
+    atexit_atonexit(atexit_MysteriousStrangerMiscHandler);
 }
 }   // namespace ns_init_MysteriousStrangerMiscHandler
 
@@ -5504,9 +5332,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object ObjectiveStateHandler is statically initialised with the `anonymous namespace'::ObjectiveStateToMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::ObjectiveStateToMiscStatHandler object.
-int RegisterExitDestructor_ObjectiveStateToMiscStatHandler()
+void RegisterExitDestructor_ObjectiveStateToMiscStatHandler()
 {
-    return atexit_atonexit(atexit_ObjectiveStateHandler);
+    atexit_atonexit(atexit_ObjectiveStateHandler);
 }
 }   // namespace ns_init_ObjectiveStateHandler
 
@@ -5517,9 +5345,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object PlayerAddictedHandler is statically initialised with the `anonymous namespace'::PlayerAddictedToMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::PlayerAddictedToMiscStatHandler object.
-int RegisterExitDestructor_PlayerAddictedToMiscStatHandler()
+void RegisterExitDestructor_PlayerAddictedToMiscStatHandler()
 {
-    return atexit_atonexit(atexit_PlayerAddictedHandler);
+    atexit_atonexit(atexit_PlayerAddictedHandler);
 }
 }   // namespace ns_init_PlayerAddictedHandler
 
@@ -5530,9 +5358,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object QuestStatusHandler is statically initialised with the `anonymous namespace'::QuestStatusToMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::QuestStatusToMiscStatHandler object.
-int RegisterExitDestructor_QuestStatusToMiscStatHandler()
+void RegisterExitDestructor_QuestStatusToMiscStatHandler()
 {
-    return atexit_atonexit(atexit_QuestStatusHandler);
+    atexit_atonexit(atexit_QuestStatusHandler);
 }
 }   // namespace ns_init_QuestStatusHandler
 
@@ -5543,9 +5371,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object RicochetHandler is statically initialised with the MiscStatIncrementer<RicochetHit::Event> vtable)
 // Registers the exit-time destructor of that MiscStatIncrementer<RicochetHit::Event> object.
-int RegisterExitDestructor_MiscStatIncrementer_RicochetHitEvent()
+void RegisterExitDestructor_MiscStatIncrementer_RicochetHitEvent()
 {
-    return atexit_atonexit(atexit_RicochetHandler);
+    atexit_atonexit(atexit_RicochetHandler);
 }
 }   // namespace ns_init_RicochetHandler
 
@@ -5556,9 +5384,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object SandmanKillMiscHandler is statically initialised with the MiscStatIncrementer<SandmanKill::Event> vtable)
 // Registers the exit-time destructor of that MiscStatIncrementer<SandmanKill::Event> object.
-int RegisterExitDestructor_MiscStatIncrementer_SandmanKillEvent()
+void RegisterExitDestructor_MiscStatIncrementer_SandmanKillEvent()
 {
-    return atexit_atonexit(atexit_SandmanKillMiscHandler);
+    atexit_atonexit(atexit_SandmanKillMiscHandler);
 }
 }   // namespace ns_init_SandmanKillMiscHandler
 
@@ -5569,9 +5397,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object SpeechChallengeSucceededMiscHandler is statically initialised with the `anonymous namespace'::SpeechChallengeSucceededStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::SpeechChallengeSucceededStatHandler object.
-int RegisterExitDestructor_SpeechChallengeSucceededStatHandler()
+void RegisterExitDestructor_SpeechChallengeSucceededStatHandler()
 {
-    return atexit_atonexit(atexit_SpeechChallengeSucceededMiscHandler);
+    atexit_atonexit(atexit_SpeechChallengeSucceededMiscHandler);
 }
 }   // namespace ns_init_SpeechChallengeSucceededMiscHandler
 
@@ -5581,9 +5409,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object TerminalsHackedMiscHandler is statically initialised with the `anonymous namespace'::TerminalsHackedToMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::TerminalsHackedToMiscStatHandler object.
-int RegisterExitDestructor_TerminalsHackedToMiscStatHandler()
+void RegisterExitDestructor_TerminalsHackedToMiscStatHandler()
 {
-    return atexit_atonexit(atexit_TerminalsHackedMiscHandler);
+    atexit_atonexit(atexit_TerminalsHackedMiscHandler);
 }
 
 // @f4 0x142aa4430  game/misc/TESTrackedEvents.cpp:528
@@ -5593,9 +5421,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object TrespassHandler is statically initialised with the `anonymous namespace'::TrespassToMiscStatHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::TrespassToMiscStatHandler object.
-int RegisterExitDestructor_TrespassToMiscStatHandler()
+void RegisterExitDestructor_TrespassToMiscStatHandler()
 {
-    return atexit_atonexit(atexit_TrespassHandler);
+    atexit_atonexit(atexit_TrespassHandler);
 }
 }   // namespace ns_init_TrespassHandler
 
@@ -5604,10 +5432,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESTrackedEvents {
 extern float fHk2BSScaleSC_TESTrackedEvents;
 extern float fBS2HkScaleSC_TESTrackedEvents;
 
-float init_bhkConvert_fBS2HkScaleSC_TESTrackedEvents()
+void init_bhkConvert_fBS2HkScaleSC_TESTrackedEvents()
 {
     fBS2HkScaleSC_TESTrackedEvents = 1.0f / fHk2BSScaleSC_TESTrackedEvents;
-    return 1.0f / fHk2BSScaleSC_TESTrackedEvents;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESTrackedEvents
 

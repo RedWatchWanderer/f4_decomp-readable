@@ -514,18 +514,6 @@ class BSPointerHandle : public Handle
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFileContainer SourceFiles;     // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
-
-
-
 struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
@@ -1520,7 +1508,6 @@ void CombatAIFormulas_CalcRangedGunReloadBehindCoverChance()
 
 // @f4 0x141240640  game/ai/combat/CombatAIFormulas_Ranged.cpp:441
 namespace ns_CombatAIFormulas_CalcTimeUntilReload_CombatAIFormulas_Ranged {
-class Actor;
 
 // What the visit callback captures: the actor and the running minimum.
 struct MinimumCaptures
@@ -1536,13 +1523,6 @@ struct MinimumVisitor
 
 
 void AIProcess_ForEachEquippedItem_lambda_4a42bf54(void* manager, char type, MinimumVisitor* visitor);
-
-class Actor
-{
-public:
-    char pad000[0x300];
-    AIProcess* pCurrentProcess;              // 0x300
-};
 
 // The smallest value the visitor finds among the manager's type-0x2B entries (FLT_MAX when none).
 float CombatAIFormulas_CalcTimeUntilReload_CombatAIFormulas_Ranged(Actor* apActor)
@@ -1955,12 +1935,6 @@ namespace ns_CombatAIFormulas_Ranged_lambda_0ace15a6_operator_call {
 // src: reasoned name. Per-entry callback: for entries whose form has the wanted form type, computes a value through CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT and
 // keeps the smallest one seen; always continues.
 
-struct TESForm
-{
-    char unk00[0x1a];
-    uint8_t cFormType;   // 1a
-};
-
 struct EquippedItem
 {
     TESForm* Item_pObject;          // 00
@@ -2023,7 +1997,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Ranged() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Ranged() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2032,7 +2006,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Ranged);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Ranged);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Ranged
 
@@ -2122,10 +2096,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Ranged()
 extern float fHk2BSScaleSC_CombatAIFormulas_Ranged;
 extern float fBS2HkScaleSC_CombatAIFormulas_Ranged;
 
-float init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_Ranged()
+void init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_Ranged()
 {
     fBS2HkScaleSC_CombatAIFormulas_Ranged = 1.0f / fHk2BSScaleSC_CombatAIFormulas_Ranged;
-    return 1.0f / fHk2BSScaleSC_CombatAIFormulas_Ranged;
 }
 
 // @f4 0x142ac23b0  bspathfinding/MovementDefines.h:247

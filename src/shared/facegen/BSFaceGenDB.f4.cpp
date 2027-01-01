@@ -1,4 +1,5 @@
 // Functions of shared/facegen/BSFaceGenDB in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include "MemoryManager.h"
@@ -269,11 +270,6 @@ FffTriFileDataS::~FffTriFileDataS()
 namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSFaceGenDB {
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class R> class BSTSmartPointer { public: T* pObject; };
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSFaceGenDB { namespace TRI { struct DBTraits {}; class TriData; } }
 
@@ -345,12 +341,6 @@ BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>, 2>::
 namespace ns_BSQueuedResourceCollection_Add_BSFaceGenDB {
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class R> class BSTSmartPointer { public: T* pObject; };
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString(BSFixedString&& arOther);
-    ~BSFixedString();
-};
 
 namespace BSFaceGenDB { namespace TRI { struct DBTraits {}; class TriData; } }
 
@@ -662,13 +652,6 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSFaceGenDB_FG {
 // src: PDB 1.10.155
 
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString();
-    ~BSFixedString();
-};
-
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class R = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer { public: T* p; };
 namespace BSFaceGenDB { namespace FG { class CoordData; struct DBTraits {}; } }
@@ -755,14 +738,6 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSFaceGenDB::FG::DBTraits
 
 // @f4 0x1406738b0  bsresource/BSResourceEntryDB.h:976
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_TRI {
-class BSFixedString
-{
-public:
-  BSFixedString();
-  BSFixedString(const BSFixedString& arRHS);
-  ~BSFixedString();
-  void* data;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -891,12 +866,6 @@ void BSResource::EntryDBBase<ThisTraits>::EmptyLoadQueue() {
 
 // @f4 0x140673ba0  bsresource/BSResourceEntryDB.h:768
 namespace ns_BSResource_EntryDBBase_ForceLoadEntry_CoordData {
-class BSFixedString {
-public:
-    void* pData;
-    BSFixedString();
-    ~BSFixedString();
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class R> class BSTSmartPointer {
@@ -994,13 +963,6 @@ void BSResource::EntryDBBase<FGTraits>::ForceLoadEntry(FGEntry* apEntry, IEntryD
 
 // @f4 0x140674240  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_CoordData {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount {
@@ -1494,17 +1456,6 @@ namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSFaceGenDB_FG {
 // Pops streamer requests of at least the given priority and loads them until one load fails to complete
 // or the streamer has nothing left; returns whether any request was popped.
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    // src: PC_PDB_2019 0x141b41ca0
-    BSFixedString();
-    // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
-
-    const char* data;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -1661,17 +1612,6 @@ namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_TRI {
 // Pops streamer requests of at least the given priority and loads them until one load fails to complete
 // or the streamer has nothing left; returns whether any request was popped.
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    // src: PC_PDB_2019 0x141b41ca0
-    BSFixedString();
-    // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
-
-    const char* data;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -2358,13 +2298,6 @@ void BSResource::Streamer<BSResource::TargetHandle, 512>::ReleaseRequestList(
 // @f4 0x1406768c0  bsresource/bsresourcestreamer.h:460
 namespace ns_BSResource_Streamer_Request_TRI {
 namespace BSStringPool { class Entry; }
-
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arOther);
-    BSStringPool::Entry* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class RefManager> class BSTSmartPointer {

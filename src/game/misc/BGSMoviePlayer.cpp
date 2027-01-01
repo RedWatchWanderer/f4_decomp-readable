@@ -127,8 +127,8 @@ namespace ns_BGSMoviePlayer_LockRenderer {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_Lock(void*);
 
-void* BGSMoviePlayer_LockRenderer(void) {
-    return BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
+void BGSMoviePlayer_LockRenderer(void) {
+    BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
 }
 }   // namespace ns_BGSMoviePlayer_LockRenderer
 
@@ -136,8 +136,8 @@ void* BGSMoviePlayer_LockRenderer(void) {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_Unlock(void*);
 
-void* BGSMoviePlayer_UnlockRenderer(void) {
-    return BSGraphics_Renderer_Unlock(&BSGraphics_gRenderer);
+void BGSMoviePlayer_UnlockRenderer(void) {
+    BSGraphics_Renderer_Unlock(&BSGraphics_gRenderer);
 }
 
 // @f4 0x140d1d5a0  game/misc/BGSMoviePlayer.cpp:93

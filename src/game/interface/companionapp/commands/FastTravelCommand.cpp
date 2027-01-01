@@ -362,7 +362,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Fas
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FastTravelCommand() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FastTravelCommand() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -371,7 +371,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FastTr
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FastTravelCommand);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FastTravelCommand);
 }
 
 // @f4 0x142a75fb0  bsmain/bspointerhandlemanager.h:614
@@ -449,10 +449,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FastTravelCommand()
 extern float fHk2BSScaleSC_FastTravelCommand;
 extern float fBS2HkScaleSC_FastTravelCommand;
 
-float init_bhkConvert_fBS2HkScaleSC_FastTravelCommand()
+void init_bhkConvert_fBS2HkScaleSC_FastTravelCommand()
 {
     fBS2HkScaleSC_FastTravelCommand = 1.0f / fHk2BSScaleSC_FastTravelCommand;
-    return 1.0f / fHk2BSScaleSC_FastTravelCommand;
 }
 
 // @f4 0x142a76060  bspathfinding/MovementDefines.h:247

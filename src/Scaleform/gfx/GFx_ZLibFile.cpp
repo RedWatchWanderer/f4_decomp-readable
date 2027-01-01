@@ -195,14 +195,14 @@ extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
 
 struct Vtbl {
     uint8_t unk_field_1[32];
-    int (__fastcall* getSize)(void*);
+    int (__fastcall* Tell)(void*);
     uint8_t unk_field_2[72];
-    void (__fastcall* setRange)(void*, uint32_t, void*);
+    void (__fastcall* Seek)(void*, uint32_t, void*);
 };
 
 struct Vtbl2 {
     uint8_t unk_field_3[96];
-    void (__fastcall* release)(void*, void*);
+    void (__fastcall* Free)(void*, void*);
 };
 
 struct ZLibFile {
@@ -223,11 +223,11 @@ extern "C" void Scaleform_GFx_ZLibFile_dtor(ZLibFile* self)
         if (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rdi) + 0x10) > 0) {
             void** obj = *reinterpret_cast<void***>(rdi);
             Vtbl* vtbl = *reinterpret_cast<Vtbl**>(obj);
-            int sz = vtbl->getSize(obj);
+            int sz = vtbl->Tell(obj);
             uint32_t count = static_cast<uint32_t>(sz) - *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rdi) + 0x10);
             void** obj2 = *reinterpret_cast<void***>(rdi);
             Vtbl* vtbl2 = *reinterpret_cast<Vtbl**>(obj2);
-            vtbl2->setRange(obj2, count, nullptr);
+            vtbl2->Seek(obj2, count, nullptr);
         }
         inflateEnd_2(reinterpret_cast<uint8_t*>(self->pImpl) + 8);
         rdi = self->pImpl;
@@ -238,7 +238,7 @@ extern "C" void Scaleform_GFx_ZLibFile_dtor(ZLibFile* self)
             }
             void* mgr = Scaleform_Memory_pGlobalHeap;
             Vtbl2* vtbl3 = *reinterpret_cast<Vtbl2**>(mgr);
-            vtbl3->release(mgr, rdi);
+            vtbl3->Free(mgr, rdi);
         }
     }
     Scaleform_RefCountImplCore_dtor(self);
@@ -305,7 +305,7 @@ struct ZLibFile;
 
 struct Vtbl {
     uint8_t unk00[0x70];
-    int32_t (__fastcall* fn70)(ZLibFile*, int32_t, int32_t);
+    int32_t (__fastcall* Seek)(ZLibFile*, int32_t, int32_t);
 };
 
 struct ZLibFile {
@@ -330,8 +330,8 @@ extern "C" int32_t Scaleform_GFx_ZLibFile_BytesAvailable(ZLibFile* self)
         return 0;
     }
     int32_t saved = sub->field70;
-    int32_t a = self->vtable->fn70(self, 0, 2);
-    int32_t b = self->vtable->fn70(self, saved, 0);
+    int32_t a = self->vtable->Seek(self, 0, 2);
+    int32_t b = self->vtable->Seek(self, saved, 0);
     return a - saved;
 }
 }   // namespace ns_Scaleform_GFx_ZLibFile_BytesAvailable
@@ -437,7 +437,7 @@ struct ZLibFile;
 
 struct Vtbl {
     uint8_t unk00[0x70];
-    int (__fastcall* fn70)(ZLibFile*, int, int);
+    int (__fastcall* Seek)(ZLibFile*, int, int);
 };
 
 struct ZLibFile {
@@ -462,8 +462,8 @@ extern "C" int Scaleform_GFx_ZLibFile_GetLength(ZLibFile* self)
         return 0;
     }
     int saved = sub->f70;
-    int result = self->vtable->fn70(self, 0, 2);
-    self->vtable->fn70(self, saved, 0);
+    int result = self->vtable->Seek(self, 0, 2);
+    self->vtable->Seek(self, saved, 0);
     return result;
 }
 }   // namespace ns_Scaleform_GFx_ZLibFile_GetLength
@@ -812,14 +812,14 @@ public:
     virtual uint64_t Seek(uint32_t, uint32_t) = 0;
 };
 
-uint64_t Scaleform_GFx_ZLibFileImpl_Reset(uint64_t self)
+void Scaleform_GFx_ZLibFileImpl_Reset(uint64_t self)
 {
     *reinterpret_cast<uint32_t*>((self + 8) + 0x64) = 0;
     *reinterpret_cast<uint8_t*>((self + 8) + 0x60) = static_cast<uint8_t>(0);
     const uint64_t callResult1 = inflateReset_2((self + 8));
     if (!(static_cast<uint32_t>(callResult1) == 0)) {
         *reinterpret_cast<uint32_t*>(self + 0x6c) = 1;
-        return callResult1;
+        return;
     }
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x60);
@@ -827,11 +827,10 @@ uint64_t Scaleform_GFx_ZLibFileImpl_Reset(uint64_t self)
     *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
     *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x20) = 0;
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_59*>(value4)->Seek(value5, 0);
+    reinterpret_cast<DispatchInterface_59*>(value4)->Seek(value5, 0);
     *reinterpret_cast<uint32_t*>(self + 0x64) = 0;
     *reinterpret_cast<uint64_t*>(self + 0x74) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x70) = 0;
-    return callResult2;
 }
 
 // @f4 0x1424003f0  Scaleform/gfx/GFx_ZLibFile.cpp:379
@@ -967,14 +966,14 @@ struct MemoryHeap {
     virtual void Realloc() {}
     virtual void Free() {}
     virtual void slot13() {}
-    virtual void dispatch(void* target, int factor, int count) {}
+    virtual void AllocAutoHeap(void* target, int factor, int count) {}
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_ZLibAllocFunc(void* opaque, unsigned int items, unsigned int size)
 {
-    Scaleform_Memory_pGlobalHeap->dispatch(opaque, size * items, 0);
+    Scaleform_Memory_pGlobalHeap->AllocAutoHeap(opaque, size * items, 0);
 }
 }   // namespace ns_Scaleform_GFx_ZLibAllocFunc
 

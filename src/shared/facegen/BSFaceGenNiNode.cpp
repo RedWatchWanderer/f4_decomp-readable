@@ -965,13 +965,13 @@ void BSFaceGenNiNode::ResetFaceBaseMorphData()
 struct BSFaceGenNiNode_ClearMorphingDataFromChildren_Object
 {
     uint32_t BSVisit_TraverseScenegraphGeometries_DoClearMorphingData(uint32_t* out);
-    uint32_t BSFaceGenNiNode_ClearMorphingDataFromChildren();
+    void BSFaceGenNiNode_ClearMorphingDataFromChildren();
 };
 
-uint32_t BSFaceGenNiNode_ClearMorphingDataFromChildren_Object::BSFaceGenNiNode_ClearMorphingDataFromChildren()
+void BSFaceGenNiNode_ClearMorphingDataFromChildren_Object::BSFaceGenNiNode_ClearMorphingDataFromChildren()
 {
     uint32_t processClearMorphingData;
-    return BSVisit_TraverseScenegraphGeometries_DoClearMorphingData(&processClearMorphingData);
+    BSVisit_TraverseScenegraphGeometries_DoClearMorphingData(&processClearMorphingData);
 }
 
 // @f4 0x140686270  shared/facegen/BSFaceGenNiNode.cpp:591
@@ -1562,15 +1562,6 @@ public:
     uint64_t unk118;
 };
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return object; }
-    T* operator->() const { return object; }
-
-    T* object;
-};
 
 // src: PC_PDB_2019 (class name)
 template <class T, class TAlloc>
@@ -1892,7 +1883,7 @@ Handle* NiPointer_BSFaceGenAnimationData_operator_assign_BSFaceGenNiNode(Handle*
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1913,7 +1904,7 @@ RefCell42a* NiPointer_BSFaceGenAnimationData_operator_assign_BSFaceGenNiNode_2(R
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1990,7 +1981,7 @@ void BSTScatterTableKernel_ConstructEntry_NiAVObject_BSTScatterTableScrapAllocat
         return;
     BSFixedString_ctor_2(target, key);
     target->unk08 = *link;
-    target->unk10 = payload;
+    target->pNext = payload;
 }
 
 // @f4 0x1406870c0  bscore/BSTScatterTable.h:301

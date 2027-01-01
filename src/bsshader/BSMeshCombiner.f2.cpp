@@ -10,29 +10,10 @@
 #include <new>
 #include "BSFixedString.h"
 #include "NiObjectNET.h"
+#include "NiPointer.h"
 
 // @f4 0x14283b090  bsshader/BSMeshCombiner.cpp:60
 namespace ns_BSMeshCombiner_AddTriShape {
-
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-
-    NiPointer(T* object) : m_pObject(object) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-        m_pObject = other.m_pObject;
-    }
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-};
 
 class NiTimeController;
 class NiExtraDataContainer;
@@ -209,15 +190,15 @@ void BSMeshCombiner::AddTriShape(BSTriShape* apShape, bool abPreserveMarkers, un
                 const BSTArray<ShapeEntry>& shapes = entry.shapes[l];
                 if (shapes.size <= 0)
                     continue;
-                BSTriShape* first = shapes.Data()[0].spShape.m_pObject;
+                BSTriShape* first = shapes.Data()[0].spShape;
                 const uint64_t firstDesc = BSGeometry_GetVertexDesc(first);
                 const bool sameFormat = BSGeometry_GetVertexDesc(apShape) == firstDesc;
                 const bool sameMaterial = BSMeshCombiner_MaterialsCompatible(apShape, first);
                 if (sameFormat && sameMaterial) {
                     const BSShaderProperty* property = reinterpret_cast<const BSShaderProperty*>(
-                        apShape->spProperties[1].m_pObject);
+                        apShape->spProperties[1].getPtr());
                     const BSShaderProperty* firstProperty = reinterpret_cast<const BSShaderProperty*>(
-                        first->spProperties[1].m_pObject);
+                        first->spProperties[1].getPtr());
                     const uint64_t ignoredFlags = uint64_t(1) << 41;
                     if ((~ignoredFlags & (firstProperty->ulFlags ^ property->ulFlags)) == 0 &&
                         (!addVertices || entry.uiNumVerts + apShape->VertexCount < UINT16_MAX) &&

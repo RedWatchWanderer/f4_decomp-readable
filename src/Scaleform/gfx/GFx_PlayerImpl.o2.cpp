@@ -187,7 +187,7 @@ public:
     virtual void Unk09();
     virtual void Unk0A();
     virtual void Unk0B();
-    virtual void Unk0C();  // 60
+    virtual void ScheduleGC();  // 60
 };
 
 struct MovieImpl {
@@ -201,7 +201,7 @@ struct MovieImpl {
 
 void MovieImpl::Scaleform_GFx_MovieImpl_ScheduleGC()
 {
-    inner->Unk0C();
+    inner->ScheduleGC();
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_ScheduleGC
 
@@ -2321,12 +2321,11 @@ void MovieImpl::Scaleform_GFx_MovieImpl_ShutdownTimersForMovieDef(void* defimpl)
 }   // namespace ns_Scaleform_GFx_MovieImpl_ShutdownTimersForMovieDef
 
 // @f4 0x14210a800  Scaleform/gfx/GFx_PlayerImpl.cpp:2229
-uint32_t Scaleform_GFx_MovieImpl_StopDrag(uint64_t self, uint64_t mouseIndex)
+void Scaleform_GFx_MovieImpl_StopDrag(uint64_t self, uint64_t mouseIndex)
 {
     *reinterpret_cast<uint64_t*>(self + ((static_cast<uint64_t>(static_cast<uint32_t>(mouseIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(mouseIndex)) * 2) + static_cast<uint64_t>(static_cast<uint32_t>(mouseIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(mouseIndex)) * 2)) * 8) + 0x28c8) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + ((static_cast<uint64_t>(static_cast<uint32_t>(mouseIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(mouseIndex)) * 2) + static_cast<uint64_t>(static_cast<uint32_t>(mouseIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(mouseIndex)) * 2)) * 8) + 0x28d0) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + ((static_cast<uint64_t>(static_cast<uint32_t>(mouseIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(mouseIndex)) * 2) + static_cast<uint64_t>(static_cast<uint32_t>(mouseIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(mouseIndex)) * 2)) * 8) + 0x28f4) = 0xffffffffu;
-    return 0;
 }
 
 // @f4 0x14210a830  Scaleform/gfx/GFx_PlayerImpl.cpp:2237
@@ -2356,7 +2355,7 @@ public:
     virtual void Unk08();
     virtual void Unk09();
     virtual void Unk0A();
-    virtual void Unk0B();  // 58
+    virtual void SuspendGC();  // 58
 };
 
 struct Object_14210a860 {
@@ -2370,7 +2369,7 @@ struct Object_14210a860 {
 
 void Object_14210a860::Scaleform_GFx_MovieImpl_SuspendGC()
 {
-    inner->Unk0B();
+    inner->SuspendGC();
 }
 
 // @f4 0x14210a870  Scaleform/kernel/sf_alg.h:911
@@ -3044,7 +3043,7 @@ struct Scaleform_Render_Point3_float { float x; float y; float z; };   // the me
 float sqrtf_2(float, float, float);
 uint64_t Scaleform_Render_Matrix3x4_float_View(uint64_t, Scaleform_Render_Point3_float*, uint64_t, uint64_t);
 
-uint64_t Scaleform_Render_Matrix3x4_float_ViewLH(uint64_t self, Scaleform_Render_Point3_float* eyePt, Scaleform_Render_Point3_float* lookAtPt, uint64_t upVec)
+void Scaleform_Render_Matrix3x4_float_ViewLH(uint64_t self, Scaleform_Render_Point3_float* eyePt, Scaleform_Render_Point3_float* lookAtPt, uint64_t upVec)
 {
     struct LocalHelperState1 {
         float value1;
@@ -3062,8 +3061,7 @@ uint64_t Scaleform_Render_Matrix3x4_float_ViewLH(uint64_t self, Scaleform_Render
     localState1.value1 = ((value201 - value361) / callResult1031);
     localState1.value2 = ((value301 - value581) / callResult1031);
     localState1.value3 = ((value631 - value731) / callResult1031);
-    const uint64_t callResult1541 = Scaleform_Render_Matrix3x4_float_View(self, eyePt, reinterpret_cast<uintptr_t>(&localState1), upVec);
-    return callResult1541;
+    Scaleform_Render_Matrix3x4_float_View(self, eyePt, reinterpret_cast<uintptr_t>(&localState1), upVec);
 }
 }   // namespace ns_Scaleform_Render_Matrix3x4_float_ViewLH
 
@@ -3074,7 +3072,7 @@ struct Scaleform_Render_Point3_float { float x; float y; float z; };   // the me
 float sqrtf_2(float, float, float);
 uint64_t Scaleform_Render_Matrix3x4_float_View(uint64_t, Scaleform_Render_Point3_float*, uint64_t, uint64_t);
 
-uint64_t Scaleform_Render_Matrix3x4_float_ViewRH(uint64_t self, Scaleform_Render_Point3_float* eyePt, Scaleform_Render_Point3_float* lookAtPt, uint64_t upVec)
+void Scaleform_Render_Matrix3x4_float_ViewRH(uint64_t self, Scaleform_Render_Point3_float* eyePt, Scaleform_Render_Point3_float* lookAtPt, uint64_t upVec)
 {
     struct LocalHelperState1 {
         float value1;
@@ -3092,8 +3090,7 @@ uint64_t Scaleform_Render_Matrix3x4_float_ViewRH(uint64_t self, Scaleform_Render
     localState1.value1 = ((value201 - value341) / callResult1031);
     localState1.value2 = ((value291 - value571) / callResult1031);
     localState1.value3 = ((value631 - value731) / callResult1031);
-    const uint64_t callResult1541 = Scaleform_Render_Matrix3x4_float_View(self, eyePt, reinterpret_cast<uintptr_t>(&localState1), upVec);
-    return callResult1541;
+    Scaleform_Render_Matrix3x4_float_View(self, eyePt, reinterpret_cast<uintptr_t>(&localState1), upVec);
 }
 }   // namespace ns_Scaleform_Render_Matrix3x4_float_ViewRH
 

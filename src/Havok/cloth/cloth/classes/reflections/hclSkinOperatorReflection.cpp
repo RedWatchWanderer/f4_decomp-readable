@@ -161,24 +161,11 @@ void Array::hkArrayBase_hclSkinOperator_BoneInfluence_clearAndDeallocate(Allocat
 
 // @f4 0x141e017a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclSkinOperator {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hclSkinOperator_BoneInfluence {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct BoneInfluence {
+    uint16_t f[1];   // size 0x2
 };
-
-void hkArray_clearAndDeallocate_hclSkinOperator(hkArray_hclSkinOperator_BoneInfluence* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 2);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hclSkinOperator
+template void hkArray<ns_hkArray_clearAndDeallocate_hclSkinOperator::BoneInfluence, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b0e810  Havok/cloth/cloth/classes/reflections/hclSkinOperatorReflection.cpp:74
 extern unsigned char hclSkinOperator_BoneInfluenceClass_Members[];

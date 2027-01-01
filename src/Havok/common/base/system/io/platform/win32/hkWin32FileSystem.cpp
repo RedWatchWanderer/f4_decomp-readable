@@ -201,7 +201,7 @@ struct ThreadContext {
 
 struct AllocatorVtable {
     void* unk00;
-    void* (*unk08)(void* allocator, uint32_t size);
+    void* (*blockAlloc)(void* allocator, uint32_t size);
 };
 
 struct Allocator {
@@ -224,7 +224,7 @@ void* hkWin32FileSystem_createIterator(void* owner, Win32Impl** out, const void*
 {
     ThreadContext* context = (ThreadContext*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Allocator* allocator = (Allocator*)context->allocator;
-    Win32Impl* impl = (Win32Impl*)allocator->vtable->unk08(allocator, 0x30);
+    Win32Impl* impl = (Win32Impl*)allocator->vtable->blockAlloc(allocator, 0x30);
 
     if (impl)
     {
@@ -358,16 +358,16 @@ extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
 void hkUtf8_Utf8FromWide_dtor(ByteBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->field08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
         hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkUtf8_Utf8FromWide_dtor
 
@@ -487,7 +487,7 @@ void hkFileSystem_Iterator_Impl_operator_delete(GameObject* object, uint64_t ind
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1416ddaa0

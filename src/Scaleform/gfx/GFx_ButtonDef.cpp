@@ -121,14 +121,7 @@ struct ButtonRecord;
 
 struct Scaleform_GFx_ButtonRecord
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
-	unsigned int u18;
-	unsigned int u1c;
+	unsigned int ButtonMatrix_M[2][4]; // +0x0
 	unsigned __int64 u20;
 	unsigned __int64 u28;
 	unsigned __int64 u30;
@@ -143,14 +136,7 @@ struct Scaleform_GFx_ButtonRecord
 
 struct ButtonRecord
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
-	unsigned int u18;
-	unsigned int u1c;
+	unsigned int ButtonMatrix_M[2][4]; // +0x0
 	unsigned __int64 u20;
 	unsigned __int64 u28;
 	unsigned __int64 u30;
@@ -167,14 +153,14 @@ void Scaleform_RefCountImpl_AddRef(unsigned __int64);
 
 ButtonRecord* Scaleform_GFx_ButtonRecord_ctor(ButtonRecord* apThis, Scaleform_GFx_ButtonRecord* apArg1)
 {
-	apThis->u0 = apArg1->u0;
-	apThis->u4 = apArg1->u4;
-	apThis->u8 = apArg1->u8;
-	apThis->uc = apArg1->uc;
-	apThis->u10 = apArg1->u10;
-	apThis->u14 = apArg1->u14;
-	apThis->u18 = apArg1->u18;
-	apThis->u1c = apArg1->u1c;
+	apThis->ButtonMatrix_M[0][0] = apArg1->ButtonMatrix_M[0][0];
+	apThis->ButtonMatrix_M[0][1] = apArg1->ButtonMatrix_M[0][1];
+	apThis->ButtonMatrix_M[0][2] = apArg1->ButtonMatrix_M[0][2];
+	apThis->ButtonMatrix_M[0][3] = apArg1->ButtonMatrix_M[0][3];
+	apThis->ButtonMatrix_M[1][0] = apArg1->ButtonMatrix_M[1][0];
+	apThis->ButtonMatrix_M[1][1] = apArg1->ButtonMatrix_M[1][1];
+	apThis->ButtonMatrix_M[1][2] = apArg1->ButtonMatrix_M[1][2];
+	apThis->ButtonMatrix_M[1][3] = apArg1->ButtonMatrix_M[1][3];
 	apThis->u20 = apArg1->u20;
 	apThis->u28 = apArg1->u28;
 	apThis->u30 = apArg1->u30;

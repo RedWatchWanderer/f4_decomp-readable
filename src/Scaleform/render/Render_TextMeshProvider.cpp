@@ -100,6 +100,18 @@ void Scaleform_Render_calcMiter_Scaleform_Render_CornerVertex(CornerVertex v0, C
 
 // @f4 0x1424695c0
 namespace ns_Scaleform_Render_TextMeshLayer_ctor {
+namespace Scaleform
+{
+    namespace Render
+    {
+        struct PrimitiveFill
+        {
+            char pad0[0x8];
+            int RefCount; // +0x8
+        };
+    }
+}
+
 extern char Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle[];
 void Scaleform_RefCountImpl_AddRef(void* p);
 
@@ -150,7 +162,7 @@ TextMeshLayer::TextMeshLayer(TextMeshLayer const& __that)
 
     void* fill = __that.pFill;
     if (fill != 0)
-        ++*(int*)((uint8_t*)fill + 8);
+        ++((Scaleform::Render::PrimitiveFill*)fill)->RefCount;
     pFill = __that.pFill;
 
     SizeScale = __that.SizeScale;
@@ -780,7 +792,7 @@ struct ScaleformHeap;
 struct HeapDispatch
 {
     void (*allocationMethods[12])();
-    void (*free)(ScaleformHeap*, void*);
+    void (*Free)(ScaleformHeap*, void*);
 };
 
 struct ScaleformHeap
@@ -822,9 +834,9 @@ void Scaleform_Render_TextMeshProvider_dtor(TextMeshProvider* loader)
         Scaleform_Render_MatrixPoolImpl_DataHeader_Release(sharedData->pHeader);
 
     Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(loader->Layers_Data_Data, loader->Layers_Data_Size);
-    Scaleform_Memory_pGlobalHeap->dispatch->free(Scaleform_Memory_pGlobalHeap, loader->Layers_Data_Data);
+    Scaleform_Memory_pGlobalHeap->dispatch->Free(Scaleform_Memory_pGlobalHeap, loader->Layers_Data_Data);
     Scaleform_ArrayDataBase_dtor_TextMeshEntry(&loader->resources);
-    Scaleform_Memory_pGlobalHeap->dispatch->free(Scaleform_Memory_pGlobalHeap, loader->Notifiers_Data_Data);
+    Scaleform_Memory_pGlobalHeap->dispatch->Free(Scaleform_Memory_pGlobalHeap, loader->Notifiers_Data_Data);
     loader->dispatch = Scaleform_Render_MeshProvider_vftable;
 }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_dtor
@@ -1014,7 +1026,7 @@ void Scaleform::Render::TextMeshProvider::AddNotifier(TextNotifier* notifier) {
 namespace ns_Scaleform_Render_TextMeshProvider_AddToInUseList {
 struct TextMeshProvider { char pad00[0x18]; layout::Render_GlyphCache* pCache; unsigned int Flags; };   // the members used here
 
-uint64_t Scaleform_Render_TextMeshProvider_AddToInUseList(TextMeshProvider* self)
+void Scaleform_Render_TextMeshProvider_AddToInUseList(TextMeshProvider* self)
 {
     const uint32_t value1 = self->Flags;
     if (!((static_cast<uint8_t>(value1) & 6) != 0)) {
@@ -1026,9 +1038,8 @@ uint64_t Scaleform_Render_TextMeshProvider_AddToInUseList(TextMeshProvider* self
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(&value2->TextInUse);
         *reinterpret_cast<uint64_t*>(value7 + 0x10) = reinterpret_cast<uint64_t>(self);
         *reinterpret_cast<uint64_t*>(&value2->TextInUse) = reinterpret_cast<uint64_t>(self);
-        return value7;
+        return;
     }
-    return static_cast<uint64_t>(value1);
 }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_AddToInUseList
 

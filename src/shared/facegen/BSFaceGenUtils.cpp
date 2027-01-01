@@ -1,4 +1,7 @@
 // Functions of shared/facegen/BSFaceGenUtils in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -71,6 +74,8 @@
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
 #include "layout/TESNPC.h"
 #include "TESObjectREFR.h"
+#include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x1406877b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenUtils_lambda_3917b636_operator_call {
@@ -627,14 +632,6 @@ extern "C" const NiRTTI BSFaceGenAnimationData_ms_RTTI; // BSFaceGenAnimationDat
 
 
 
-template <class T> class NiPointer {
-public:
-    T* get() const { return ptr; }
-
-private:
-    T* ptr;
-};
-
 template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
     const T& operator[](unsigned int index) const { return static_cast<const T*>(data)[index]; }
@@ -651,7 +648,7 @@ public:
     NiExtraData* GetAt(unsigned short index) const
     {
         BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> guard(Lock);
-        return ExtraA[index].get();
+        return ExtraA[index];
     }
 
 private:
@@ -1158,13 +1155,13 @@ void GenerateMipmapLevels(unsigned char *apucPixelBuffer, unsigned int auiDimens
 struct BSFaceGenUtils_CopyBaseVertsToBackBuffer_Object
 {
     void* BSVisit_TraverseScenegraphGeometries_CopyToBackBufferFunctor(const bool* flag);
-    void* BSFaceGenUtils_CopyBaseVertsToBackBuffer();
+    void BSFaceGenUtils_CopyBaseVertsToBackBuffer();
 };
 
-void* BSFaceGenUtils_CopyBaseVertsToBackBuffer_Object::BSFaceGenUtils_CopyBaseVertsToBackBuffer()
+void BSFaceGenUtils_CopyBaseVertsToBackBuffer_Object::BSFaceGenUtils_CopyBaseVertsToBackBuffer()
 {
     bool doCopyToBackBuffer = true;
-    return BSVisit_TraverseScenegraphGeometries_CopyToBackBufferFunctor(&doCopyToBackBuffer);
+    BSVisit_TraverseScenegraphGeometries_CopyToBackBufferFunctor(&doCopyToBackBuffer);
 }
 
 // @f4 0x140689ba0  shared/facegen/BSFaceGenUtils.cpp:1947
@@ -1176,10 +1173,6 @@ int BSFaceGenUtils_QCustomizationBufferSize()
 
 // @f4 0x14068aa60  shared/facegen/BSFaceGenUtils.cpp:2448
 namespace ns_BSFaceGenUtils_PollFaceCustomizationLoads {
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-};
 class NiTexture;
 namespace BSTextureArray {
 class StaticTexture {
@@ -1229,8 +1222,8 @@ bool PollFaceCustomizationLoads(const FaceGenData& arFaceGenData)
 {
     bool ready = !arFaceGenData.HairLookupTexture.IsLoading();
     for (unsigned ui = 0; ui < 4 && ready; ++ui) {
-        if (arFaceGenData.spTexturesA[ui].m_pObject)
-            ready &= arFaceGenData.spTexturesA[ui].m_pObject->PollLoadSlices();
+        if (arFaceGenData.spTexturesA[ui])
+            ready &= arFaceGenData.spTexturesA[ui]->PollLoadSlices();
     }
     return ready;
 }
@@ -2195,30 +2188,6 @@ public:
     float r;
     float g;
     float b;
-};
-
-struct NiPoint3 {
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-
-    NiPoint3& operator=(const NiPoint3& point) {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-
-    NiPoint3 operator*(float factor) const {
-        return NiPoint3(x * factor, y * factor, z * factor);
-    }
-    friend NiPoint3 operator+(const NiPoint3& first, const NiPoint3& second) {
-        return NiPoint3(first.x + second.x, first.y + second.y, first.z + second.z);
-    }
-
-    float x;
-    float y;
-    float z;
 };
 
 extern const NiPoint3 NiPoint3_ZERO;
@@ -4012,7 +3981,7 @@ struct FaceShader {
 struct FaceGeometry;
 struct GeometryMethods {
   void (*objectMethods[10])();
-  FaceGeometry *(*asTriShape)(FaceGeometry *);
+  FaceGeometry *(*IsTriShape)(FaceGeometry *);
 };
 struct AlphaProperty {
   char renderState[0x28];
@@ -4046,24 +4015,24 @@ unsigned lambda_8689f2c3bb318757c6a23e05d3fdd2e8::operator()(
   AlphaProperty *palpha = apGeometry->alpha;
   if (!apFace && (pprop->flags & 2) > 0 && plitmat &&
       plitmat->Feature() == 4) {
-    apFace = apGeometry->methods->asTriShape(apGeometry);
+    apFace = apGeometry->methods->IsTriShape(apGeometry);
   } else if ((pprop->flags & 2) > 0 && plitmat && (pprop->flags & 16) > 0) {
     char name[260] = "\0";
     strcpy_s(name, sizeof(name), BSFixedString_QString(&apGeometry->name));
     char *pch;
     strtok_s(name, "_", &pch);
     if (!apHairline && !_strnicmp(pch, "Hairline", 8))
-      apHairline = apGeometry->methods->asTriShape(apGeometry);
+      apHairline = apGeometry->methods->IsTriShape(apGeometry);
     if (_strnicmp(BSFixedString_QString(&apGeometry->name), "beard", 5) &&
         _strnicmp(BSFixedString_QString(&apGeometry->name), "bigbeard", 8) &&
         (!apHair || (apHair->alpha && !(apHair->alpha->flags & 1) &&
                    (!palpha || !(palpha->flags & 1)))))
-      apHair = apGeometry->methods->asTriShape(apGeometry);
+      apHair = apGeometry->methods->IsTriShape(apGeometry);
   } else if (!palpha && plitmat && (pprop->flags & 1) > 0 &&
              (BSGeometry_GetVertexDesc(apGeometry) & 0x4010000000000000ULL) &&
              plitmat->Feature() != 4 &&
              BSstristr_BGSModelMaterialSwap(BSFixedString_QString(&apGeometry->name), "eye")) {
-    apEyes = apGeometry->methods->asTriShape(apGeometry);
+    apEyes = apGeometry->methods->IsTriShape(apGeometry);
   }
   return 0;
 }
@@ -4440,10 +4409,6 @@ public:
     return !size ? 0 : static_cast<T *>(data) + size;
   }
 };
-class BSFixedString {
-public:
-  const char *pData;
-};
 namespace BGSCharacterMorph {
 struct Slider {
   BSFixedString pMorphNamesA[2];
@@ -4694,14 +4659,6 @@ namespace BSContainer
 enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
-class BSFixedString
-{
-public:
-    const char* BSFixedString_QString() const;   // QString
-    void* pData;
-};
-
-
 class NiAVObject
 {
 public:
@@ -4817,7 +4774,7 @@ BSContainer::ForEachResult ClothLambda::BSFaceGenUtils_lambda_70f6e012_operator_
         NiAVObject* obj = apFaceNode->GetObjectByName(apHeadPart->cFormEditorID);
         if (obj)
         {
-            const char* name = apHeadPart->cModel.BSFixedString_QString();
+            const char* name = apHeadPart->cModel.QString();
             BSClothExtraData* pclothExtra = BSClothUtils_CreateClothFor3d(*obj, name, refrTransf, pobjTemp);
             if (pclothExtra && apRef)
             {
@@ -6757,16 +6714,6 @@ public:
     virtual void* GetGroup() const;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return object; }
-
-private:
-    T* object;
-};
-
 class NiObjectNET : public NiObject
 {
 public:
@@ -6918,7 +6865,7 @@ BSVisitControl TraverseScenegraphAVObjectsPostOrder(NiAVObject* apAVObject, Visi
         if (NiNode* pnode = apAVObject->AsNode()) {
             const unsigned int icount = pnode->GetChildren().GetSize();
             for (unsigned int i = 0; i < icount && econtrol != Stop; ++i)
-                econtrol = TraverseScenegraphAVObjectsPostOrder(pnode->GetChildren()[i].get(), visitor);
+                econtrol = TraverseScenegraphAVObjectsPostOrder(pnode->GetChildren()[i], visitor);
         }
         if (econtrol != Stop)
             econtrol = visitor(apAVObject);
@@ -7734,7 +7681,7 @@ FR2MatrixVTC<float>& FR2MatrixVTC<float>::operator=(const FR2MatrixVTC<float>& o
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -7755,7 +7702,7 @@ RefCell42a* NiPointer_BSTextureArray_StaticTextureIndexed_operator_assign(RefCel
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -8999,10 +8946,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BSFaceGenUtils {
 extern float fHk2BSScaleSC_BSFaceGenUtils;
 extern float fBS2HkScaleSC_BSFaceGenUtils;
 
-float init_bhkConvert_fBS2HkScaleSC_BSFaceGenUtils()
+void init_bhkConvert_fBS2HkScaleSC_BSFaceGenUtils()
 {
     fBS2HkScaleSC_BSFaceGenUtils = 1.0f / fHk2BSScaleSC_BSFaceGenUtils;
-    return 1.0f / fHk2BSScaleSC_BSFaceGenUtils;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSFaceGenUtils
 

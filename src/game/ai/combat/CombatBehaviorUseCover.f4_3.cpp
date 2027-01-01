@@ -922,65 +922,6 @@ public:
 };
 
 
-class Actor : public TESObjectREFR, public MagicTarget, public ActorState
-{
-public:
-    float GetRadius() const;
-
-    unsigned char unknown138[0x490 - 0x138];
-};
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    NiPointer(T* apObject) : m_pObject(apObject) { m_pObject = Acquire(m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-protected:
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
-
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 template <class TUntyped>
@@ -3560,11 +3501,6 @@ public:
     unsigned int uiFlags2;    // +0x0c
 };
 
-class Actor : public TESObjectREFR, public MagicTarget, public ActorState {
-public:
-    bool IsMovementAnimationDriven() const;
-};
-
 class HandleManager;
 
 template <class T, class Manager>
@@ -4358,10 +4294,6 @@ void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFindFlankCove
 
 // @f4 0x1411c81c0  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_8f78da28 {
-struct TESForm {
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;              // +0x1a
-};
 
 struct Object {
     uint8_t unk00[0x94];
@@ -5872,7 +5804,7 @@ struct Source;
 struct SourceVtable
 {
     void* reserved[13];
-    void (*fetch)(Source* source, RefPtr* result);
+    void (*DoReadPathingRequest)(Source* source, RefPtr* result);
 };
 
 struct Source
@@ -5896,7 +5828,7 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindFlankCover(RefPtr* de
 {
     PathingStreamLoadGame stream;
     RefPtr fetched;
-    stream.source.vtable->fetch(&stream.source, &fetched);
+    stream.source.vtable->DoReadPathingRequest(&stream.source, &fetched);
     *destination = fetched;
 }
 }   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindFlankCover
@@ -5957,7 +5889,7 @@ extern "C" void CombatPathingSearchPolicyStandard_SaveGame(const void* search, B
 struct SaveWrapper {
     struct Vtbl {
         void* f[12];
-        void (*SaveRequest)(SaveWrapper*, const BSTSmartPointer<BSPathingRequest>&);
+        void (*DoWritePathingRequest)(SaveWrapper*, const BSTSmartPointer<BSPathingRequest>&);
     };
     Vtbl* vtbl;
     BGSSaveGameBuffer* buf;
@@ -5998,7 +5930,7 @@ template <>
 void CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>::LocalSaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const {
     {
         SaveWrapper w(apSaveGameBuffer);
-        w.vtbl->SaveRequest(&w, BSTSmartPointer<BSPathingRequest>(pRequest));
+        w.vtbl->DoWritePathingRequest(&w, BSTSmartPointer<BSPathingRequest>(pRequest));
     }
     goalPolicy.SaveGame(apSaveGameBuffer);
     searchPolicy.SaveGame(apSaveGameBuffer);

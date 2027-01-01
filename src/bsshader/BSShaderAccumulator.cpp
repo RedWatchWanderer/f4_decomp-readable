@@ -1193,7 +1193,7 @@ struct BSRenderPass;
 struct BSGeometryVTable
 {
     void* pad0[0x1d8 / 8];
-    BSRenderPass* (*GetRenderPass)(BSGeometry*);
+    BSRenderPass* (*GetSegmentData)(BSGeometry*);
 };
 
 struct BSGeometry
@@ -1204,7 +1204,7 @@ struct BSGeometry
 struct BSShaderPropertyVTable
 {
     void* pad0[0x170 / 8];
-    BSRenderPass* (*GetRenderPass)(BSShaderProperty*, BSGeometry*);
+    BSRenderPass* (*CreateVatsMaskRenderPass)(BSShaderProperty*, BSGeometry*);
 };
 
 struct BSShaderProperty
@@ -1235,8 +1235,8 @@ struct BSShaderAccumulator
 // src: PC_PDB_2019 0x14282da60
 bool BSShaderAccumulator::RegisterObject_VatsQuery(BSShaderAccumulator* apAccumulator, BSGeometry* apGeometry, BSShaderProperty* apShaderProp)
 {
-    if ((apGeometry == nullptr || apGeometry->vptr->GetRenderPass(apGeometry) == nullptr) && (apShaderProp->ulFlags & 0x0800000000000000ull) <= 0) return true;
-    BSRenderPass* ppass = apShaderProp->vptr->GetRenderPass(apShaderProp, apGeometry);
+    if ((apGeometry == nullptr || apGeometry->vptr->GetSegmentData(apGeometry) == nullptr) && (apShaderProp->ulFlags & 0x0800000000000000ull) <= 0) return true;
+    BSRenderPass* ppass = apShaderProp->vptr->CreateVatsMaskRenderPass(apShaderProp, apGeometry);
     if (ppass == nullptr || ppass->uiPassEnum == -1)
     {
         return true;
@@ -2325,9 +2325,9 @@ struct BSShaderAccumulator {
 void* BSBatchRenderer_StartGroupingAlphas(void* member, void* a, void* b, void* source, bool flag);
 
 // Calls BSBatchRenderer_StartGroupingAlphas on the member at +0xc8 with the source (+0x10) and flag (+0x51).
-void* BSShaderAccumulator_StartGroupingAlphas(BSShaderAccumulator* object, void* aBound, void* abZPrePass)
+void BSShaderAccumulator_StartGroupingAlphas(BSShaderAccumulator* object, void* aBound, void* abZPrePass)
 {
-    return BSBatchRenderer_StartGroupingAlphas(object->member, aBound, abZPrePass, object->m_pkCamera, object->m_bSortByClosestPoint);
+    BSBatchRenderer_StartGroupingAlphas(object->member, aBound, abZPrePass, object->m_pkCamera, object->m_bSortByClosestPoint);
 }
 }   // namespace ns_BSShaderAccumulator_StartGroupingAlphas
 

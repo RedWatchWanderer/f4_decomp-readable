@@ -33,6 +33,8 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "BSTSingletonSDM.h"
 #include "types/DialogueResponse.h"
+#include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fbcf20  game/ai/ProcessLists.h:413
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -127,65 +129,7 @@ struct OBJ_REFR
     class TESBoundObject* pObjectReference;
 };
 
-// src: PDB 1.10.155 (member, the default and copy constructors, the destructor, the assignment from a pointer,
-// the dereference, getPtr, the comparison with a pointer and the conversion, Acquire and Release)
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
 
-    NiPointer& operator=(TObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-    bool operator!=(TObject* pObject) const { return m_pObject != pObject; }
-    bool operator==(TObject* pObject) const { return m_pObject == pObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(TObject* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    TObject* m_pObject;
-};
-
-// src: PDB 1.10.155 (base NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex with their bodies as the
-// game's copies have them): a private stand-in for the flag-only BSHandleRefObject header, which lacks
-// QHandleEntryIndex
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse)
 template <class TUntyped>
@@ -547,7 +491,7 @@ public:
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActor, spactor);
     if (!spactor)
         return true;
-    if (spactor.getPtr() != pSourceActor)
+    if (spactor != pSourceActor)
     {
     if (!pSourceActor || spactor->GetHostileToActor(pSourceActor))
     {
@@ -565,7 +509,7 @@ public:
     {
         fMagnitude = MagicFormulas::CalcActiveEffectMagnitude(1.0f, fRadius - sqrtf(fDistanceSquared), fRadius - pHazard->QHazardBase()->QFullEffectRadius() * fBSUnitsPerFoot.uValue.f, pHazard->QHazardBase()->QTaperWeight(), pHazard->QHazardBase()->QTaperCurve());
     }
-    pCaster->CastSpellImmediate(pSpell, false, spactor.getPtr(), fMagnitude, false, pHazard->fMagnitude, 0);
+    pCaster->CastSpellImmediate(pSpell, false, spactor, fMagnitude, false, pHazard->fMagnitude, 0);
     }
     }
     }
@@ -680,65 +624,7 @@ struct OBJ_REFR
     class TESBoundObject* pObjectReference;
 };
 
-// src: PDB 1.10.155 (member, the default and copy constructors, the destructor, the assignment from a pointer,
-// the dereference, getPtr, the comparison with a pointer and the conversion, Acquire and Release)
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
 
-    NiPointer& operator=(TObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-    bool operator!=(TObject* pObject) const { return m_pObject != pObject; }
-    bool operator==(TObject* pObject) const { return m_pObject == pObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(TObject* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    TObject* m_pObject;
-};
-
-// src: PDB 1.10.155 (base NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex with their bodies as the
-// game's copies have them): a private stand-in for the flag-only BSHandleRefObject header, which lacks
-// QHandleEntryIndex
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse)
 template <class TUntyped>
@@ -1079,7 +965,7 @@ bool FindTargetsHighProcessVisitor::operator()(const BSPointerHandle<Actor, BSUn
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActor, spactor);
     if (!spactor)
         return true;
-    if (spactor.getPtr() == pSourceActor)
+    if (spactor == pSourceActor)
         return true;
     if (pSourceActor && !spactor->GetHostileToActor(pSourceActor))
         return true;
@@ -1099,7 +985,7 @@ bool FindTargetsHighProcessVisitor::operator()(const BSPointerHandle<Actor, BSUn
     {
         fMagnitude = MagicFormulas::CalcActiveEffectMagnitude(1.0f, fRadius - sqrtf(fDistanceSquared), fRadius - pHazard->QHazardBase()->QFullEffectRadius() * fBSUnitsPerFoot.uValue.f, pHazard->QHazardBase()->QTaperWeight(), pHazard->QHazardBase()->QTaperCurve());
     }
-    pCaster->CastSpellImmediate(pspell, false, spactor.getPtr(), fMagnitude, false, pHazard->fMagnitude, 0);
+    pCaster->CastSpellImmediate(pspell, false, spactor, fMagnitude, false, pHazard->fMagnitude, 0);
     return true;
 }
 }   // namespace ns_FindTargetsHighProcessVisitor_operator_call

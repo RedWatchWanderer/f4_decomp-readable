@@ -17,19 +17,19 @@ struct BSPathingSearchAreaRestrictions {
 
 struct Vtbl {
     void* unk00;
-    void (__fastcall* fn08)(void* self, float value);
+    void (__fastcall* DoWrite)(void* self, float value);
 };
 
 extern "C" void BSPathingSearchAreaRestrictions_Write(const BSPathingSearchAreaRestrictions* self, void* arStream)
 {
     Vtbl* vtbl = *reinterpret_cast<Vtbl**>(arStream);
-    vtbl->fn08(arStream, self->Center_x);
+    vtbl->DoWrite(arStream, self->Center_x);
     vtbl = *reinterpret_cast<Vtbl**>(arStream);
-    vtbl->fn08(arStream, self->Center_y);
+    vtbl->DoWrite(arStream, self->Center_y);
     vtbl = *reinterpret_cast<Vtbl**>(arStream);
-    vtbl->fn08(arStream, self->Center_z);
+    vtbl->DoWrite(arStream, self->Center_z);
     vtbl = *reinterpret_cast<Vtbl**>(arStream);
-    vtbl->fn08(arStream, self->fRadius);
+    vtbl->DoWrite(arStream, self->fRadius);
 }
 
 // @f4 0x14256bcc0  bspathfinding/BSPathingSearchAreaRestrictions.cpp:33
@@ -54,10 +54,10 @@ public:
     virtual uint64_t DoRead(uint64_t) = 0;
 };
 
-uint64_t BSPathingSearchAreaRestrictions_Read(uint64_t self, uint64_t arStream)
+void BSPathingSearchAreaRestrictions_Read(uint64_t self, uint64_t arStream)
 {
     reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(self);
     reinterpret_cast<DispatchInterface_26*>(arStream)->DoRead(self + 0x4);
     reinterpret_cast<DispatchInterface_33*>(arStream)->DoRead(self + 0x8);
-    return reinterpret_cast<DispatchInterface_4a*>(arStream)->DoRead(self + 0xc);
+    reinterpret_cast<DispatchInterface_4a*>(arStream)->DoRead(self + 0xc);
 }

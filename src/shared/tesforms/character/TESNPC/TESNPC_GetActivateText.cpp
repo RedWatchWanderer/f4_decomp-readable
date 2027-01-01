@@ -26,6 +26,7 @@
 #include "types/BGSEquipSlot.h"
 #include "shared/BGSLocalizedString.h"
 #include "types/BGSForcedLocRefType.h"
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x1405b6fe0 (function name, parameter names and the locals)
 // src: PDB 1.10.155 (class, member, method, enumeration and layout names of the stand-in types; template parameter
@@ -120,39 +121,6 @@ enum ACTOR_LIFE_STATE
 // src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
 
 
-// src: PDB 1.10.155 (class template, the dereference)
-template <class T> class NiPointer
-{
-public:
-	NiPointer() : m_pObject(0) {}
-	NiPointer(T* apObject) : m_pObject(apObject)
-	{
-		if (m_pObject)
-			m_pObject->IncRefCount();
-	}
-	~NiPointer()
-	{
-		if (m_pObject)
-			m_pObject->DecRefCount();
-	}
-	NiPointer& operator=(T* apObject)
-	{
-		T* pOld = m_pObject;
-		if (pOld != apObject)
-		{
-			if (apObject)
-				apObject->IncRefCount();
-			m_pObject = apObject;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	operator T*() const { return m_pObject; }
-	T* operator->() const { return m_pObject; }
-
-	T* m_pObject;
-};
 
 
 // src: PC_PDB_2019 0x14000ac90; src: PDB 1.10.155 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer, the const-reference overload)
@@ -190,7 +158,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 		const unsigned int uiIndex = aHandle.iBits & 0x1fffff;
 		const unsigned int uiAge = aHandle.iBits & 0x3e00000;
 		const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-		spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+		spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
 		if (!rEntry.IsValid(uiAge) || spSmartPointerOut->m_uiRefCount >> 11 != uiIndex)
 			spSmartPointerOut = 0;
 	}
@@ -198,7 +166,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 	{
 		spSmartPointerOut = 0;
 	}
-	return spSmartPointerOut.m_pObject != 0;
+	return spSmartPointerOut != 0;
 }
 
 template <class Interface> class BSPointerHandleSmartPointer;
@@ -629,13 +597,13 @@ bool TESNPC::GetActivateText(TESObjectREFR *apItemActivated,
                        : 0;
     if (pactor) {
       BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spcommander(pactor->GetCommandingActor());
-      if (spcommander.m_pObject && !pactor->IsMount()) {
+      if (spcommander && !pactor->IsMount()) {
         if (FixedStrings::FixedStrings_strEnglish == sLanguage.uValue.str)
           arstrResultString.SPrintF("%s's %s", pactor->GetDisplayFullName(),
-                                    spcommander.m_pObject->GetDisplayFullName());
+                                    spcommander->GetDisplayFullName());
         else
           arstrResultString.SPrintF("%s - %s",
-                                    spcommander.m_pObject->GetDisplayFullName(),
+                                    spcommander->GetDisplayFullName(),
                                     pactor->GetDisplayFullName());
         bretVal = true;
       }
@@ -648,7 +616,7 @@ bool TESNPC::GetActivateText(TESObjectREFR *apItemActivated,
     bool canSearch = !pactor || pactor->IsDead(true);
     bool empty = canSearch &&
                  !apItemActivated->GetInventoryCount(false, false) &&
-                 !spdroppedWeapon.m_pObject && !spdroppedShieldTorchStaff.m_pObject;
+                 !spdroppedWeapon && !spdroppedShieldTorchStaff;
     bool command = pPlayer->GetActorDoingPlayerCommand() &&
                    pPlayer->GetActorDoingPlayerCommand() != pactor &&
                    pactor && !pactor->IsDead(false) &&

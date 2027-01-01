@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/objects/BGSLensFlare in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -13,6 +14,7 @@
 #include "shared/IFormFactory.h"
 #include "types/BSLensFlareSpriteRenderData.h"
 #include "enums/OBJECT_TYPE.h"
+#include "BSTArray.inl"
 
 // @f4 0x1402ef740  shared/tesforms/objects/BGSLensFlare.cpp:42
 namespace ns_BGSLensFlare_ctor {
@@ -475,63 +477,10 @@ void* BGSLensFlare_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 
 // @f4 0x1402f0070  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
-struct BhkNPCollisionObject;
-
-// A BSTArray of bhkNPCollisionObject pointers: the heap block followed by the element count.
-struct BhkNPCollisionObjectPtrArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_BSLensFlareSpriteRenderData(BhkNPCollisionObjectPtrArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
-}
+template unsigned int BSTArray<NiPointer<BSLensFlareSpriteRenderData>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1402f00b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSLensFlareSpriteRenderData {
-struct NiPointer_BSLensFlareSpriteRenderData {
-    RefBase* m_pObject;
-};
-struct Elem16 {
-    RefBase* obj;
-    uint64_t unk08;
-};
-
-struct BSTArray_NiPointer_BSLensFlareSpriteRenderData {
-    NiPointer_BSLensFlareSpriteRenderData* pBuffer;
-    uint64_t cap;
-    uint32_t iSize;
-
-    void BSTArrayHeapAllocator_Deallocate();
-    void BSTArray_Clear_BSLensFlareSpriteRenderData(bool freeMem);
-};
-
-// src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void BSTArray_NiPointer_BSLensFlareSpriteRenderData::BSTArray_Clear_BSLensFlareSpriteRenderData(bool abFreeMemory) {
-    NiPointer_BSLensFlareSpriteRenderData* p = pBuffer;
-    if (p) {
-        if (iSize) {
-            size_t i = iSize;
-            do {
-                if (p->m_pObject) {
-                    p->m_pObject->DecRefCount();
-                }
-                ++p;
-                --i;
-            } while (i);
-        }
-        if (abFreeMemory) {
-            BSTArrayHeapAllocator_Deallocate();
-        }
-        iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSLensFlareSpriteRenderData
+template void BSTArray<NiPointer<BSLensFlareSpriteRenderData>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1402f0130  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSLensFlare_155_Create {
@@ -615,31 +564,7 @@ TESForm* ConcreteFormFactory_BGSLensFlare_155_Create(void*)
 }   // namespace ns_ConcreteFormFactory_BGSLensFlare_155_Create
 
 // @f4 0x1402f01d0  bscore/BSTArray.inl:1452
-// A reference-counted object: vtable at offset 0, refcount at offset 8.
-// Destroy is the second virtual function (vtable slot 1).
-struct RefObject {
-    virtual void Reserved() = 0;
-    virtual void Destroy() = 0;
-    volatile long refCount;
-};
-
-// An array-like holder whose first field points at the element array.
-struct ArrayHolder {
-    RefObject** pBuffer;
-    uint32_t capacity;
-};
-
-// Release a range of intrusive-refcounted pointers held in an array.
-// src: reasoned name - BSTArray-style release of a half-open index range
-void BSTArray_DestructItems_BSLensFlareSpriteRenderData(ArrayHolder* holder, uint32_t aiStartIndex, uint32_t aiCount)
-{
-    RefObject** items = holder->pBuffer + aiStartIndex;
-    for (uint32_t i = 0; i < aiCount; ++i) {
-        RefObject* obj = items[i];
-        if (obj && _InterlockedDecrement(&obj->refCount) == 0)
-            obj->Destroy();
-    }
-}
+template void BSTArray<NiPointer<BSLensFlareSpriteRenderData>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1402f0220  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSLensFlare_155_GetFormID {

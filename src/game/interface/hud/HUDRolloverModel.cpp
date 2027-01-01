@@ -2384,13 +2384,6 @@ extern "C" bool HUDRolloverModel_lambda_634c9550_operator_call(HUDRolloverModel_
 
 // @f4 0x140ab9d40  game/interface/hud/HUDRolloverModel.cpp:285
 namespace ns_HUDRolloverModel_lambda_ccbb3670_operator_call {
-struct Actor
-{
-    char pad00[0x43c];
-    uint32_t uiFlags;     // 0x43c
-
-    bool IsX() const { return (uiFlags >> 9) & 1; }
-};
 
 struct LazyPtr
 {
@@ -13438,12 +13431,6 @@ CachedTarget* BSTCachedCalculation_lambda_0ce233d3_operator_call(CachedTarget* s
 
 // @f4 0x140ac6590  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_13823755_operator_call {
-// src: RTTI
-struct Actor
-{
-    char pad0[0x43C];
-    unsigned int uiFlags;  // +0x43C
-};
 
 struct CachedSource
 {

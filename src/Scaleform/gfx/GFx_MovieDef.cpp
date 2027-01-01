@@ -6302,7 +6302,7 @@ struct MemoryHeap {
     virtual void Unk_09();
     virtual void Unk_0A();
     virtual void Unk_0B();
-    virtual __int64 Unk_0C(__int64);
+    virtual __int64 Free(__int64);
 };
 typedef void (*Callback)(__int64);
 
@@ -6332,7 +6332,7 @@ __int64 Scaleform_HashSetBase_dtor_ShapeMeshProvider(__int64 obj)
             index += 32;
             --count;
         } while (count != 0);
-        result = ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Unk_0C(*(__int64*)obj);
+        result = ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Free(*(__int64*)obj);
         *(__int64*)obj = count;
     }
     return result;
@@ -8545,14 +8545,7 @@ struct Object2
     void* m8; // +0x8
     void* m10; // +0x10
     void* m18; // +0x18
-    int m20; // +0x20
-    int m24; // +0x24
-    int m28; // +0x28
-    int m2c; // +0x2c
-    int m30; // +0x30
-    int m34; // +0x34
-    int m38; // +0x38
-    int m3c; // +0x3c
+    int Pos_Matrix_1_M[2][4]; // +0x20
     void* pFilters; // +0x40
     float Ratio; // +0x48
     int Depth; // +0x4c
@@ -8574,14 +8567,14 @@ void* Scaleform_GFx_CharPosInfo_operator_assign(Object2* apArg1, Scaleform_GFx_C
     apArg1->m8 = apArg2->m8;
     apArg1->m10 = apArg2->m10;
     apArg1->m18 = apArg2->m18;
-    apArg1->m20 = apArg2->m20;
-    apArg1->m24 = apArg2->m24;
-    apArg1->m28 = apArg2->m28;
-    apArg1->m2c = apArg2->m2c;
-    apArg1->m30 = apArg2->m30;
-    apArg1->m34 = apArg2->m34;
-    apArg1->m38 = apArg2->m38;
-    apArg1->m3c = apArg2->m3c;
+    apArg1->Pos_Matrix_1_M[0][0] = apArg2->m20;
+    apArg1->Pos_Matrix_1_M[0][1] = apArg2->m24;
+    apArg1->Pos_Matrix_1_M[0][2] = apArg2->m28;
+    apArg1->Pos_Matrix_1_M[0][3] = apArg2->m2c;
+    apArg1->Pos_Matrix_1_M[1][0] = apArg2->m30;
+    apArg1->Pos_Matrix_1_M[1][1] = apArg2->m34;
+    apArg1->Pos_Matrix_1_M[1][2] = apArg2->m38;
+    apArg1->Pos_Matrix_1_M[1][3] = apArg2->m3c;
     if (apArg2->pFilters != 0)
     {
         Scaleform_RefCountImpl_AddRef(apArg2->pFilters, apArg2);
@@ -11809,7 +11802,7 @@ struct MemoryManagerVtbl
     void* unk48;
     void* unk50;
     void* unk58;
-    void (*unk60)(LocalMemoryManager* self, void* block);
+    void (*Free)(LocalMemoryManager* self, void* block);
 };
 
 struct DataDesc
@@ -11833,7 +11826,7 @@ void Scaleform_HashsetCachedEntry_Clear_String(Scaleform_HashsetCachedEntry* han
     DataDesc* block = (DataDesc*)((uintptr_t)handle->Value & 0xfffffffffffffffc);
     if (_InterlockedDecrement(&block->refCount) == 0)
     {
-        Scaleform_Memory_pGlobalHeap->vtbl->unk60(Scaleform_Memory_pGlobalHeap, block);
+        Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, block);
         handle->NextInChain = 0xfffffffffffffffe;
     }
     else
@@ -11881,7 +11874,7 @@ struct MemoryManagerVtbl
     void* unk48;
     void* unk50;
     void* unk58;
-    void (*unk60)(MemoryManager* self, void* block);
+    void (*Free)(MemoryManager* self, void* block);
 };
 
 struct RefCountedBlock
@@ -11906,7 +11899,7 @@ void Scaleform_HashsetCachedNodeEntry_Clear_StringLH(Scaleform_HashsetCachedNode
     RefCountedBlock* block = (RefCountedBlock*)(handle->Value_Second & 0xFFFFFFFFFFFFFFFCull);
     if (_InterlockedDecrement(&block->refCount) == 0)
     {
-        Scaleform_Memory_pGlobalHeap->vtbl->unk60(Scaleform_Memory_pGlobalHeap, block);
+        Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, block);
         handle->NextInChain = 0xFFFFFFFFFFFFFFFEull;
     }
     else
@@ -11941,7 +11934,7 @@ struct MemoryManagerVtbl
     void* unk48;
     void* unk50;
     void* unk58;
-    void (*unk60)(MemoryManager* self, void* block);
+    void (*Free)(MemoryManager* self, void* block);
 };
 
 struct DataDesc
@@ -11966,7 +11959,7 @@ void Scaleform_HashsetCachedNodeEntry_Clear_String_bool(Scaleform_HashsetCachedN
     DataDesc* block = (DataDesc*)((uintptr_t)handle->Value_First & 0xfffffffffffffffc);
     if (_InterlockedDecrement(&block->refCount) == 0)
     {
-        (*reinterpret_cast<MemoryManager**>(&Scaleform_Memory_pGlobalHeap))->vtbl->unk60((*reinterpret_cast<MemoryManager**>(&Scaleform_Memory_pGlobalHeap)), block);
+        (*reinterpret_cast<MemoryManager**>(&Scaleform_Memory_pGlobalHeap))->vtbl->Free((*reinterpret_cast<MemoryManager**>(&Scaleform_Memory_pGlobalHeap)), block);
         handle->NextInChain = 0xfffffffffffffffe;
     }
     else
@@ -11999,7 +11992,7 @@ struct MemoryManagerVtbl
     void* unk48;
     void* unk50;
     void* unk58;
-    void (*unk60)(MemoryManager* self, void* block);
+    void (*Free)(MemoryManager* self, void* block);
 };
 
 struct DataDesc
@@ -12023,7 +12016,7 @@ void Scaleform_HashsetCachedNodeEntry_Clear_uint(Scaleform_HashsetCachedNodeEntr
     DataDesc* block = (DataDesc*)((uintptr_t)handle->Value_First & 0xfffffffffffffffc);
     if (_InterlockedDecrement(&block->refCount) == 0)
     {
-        Scaleform_Memory_pGlobalHeap->vtbl->unk60(Scaleform_Memory_pGlobalHeap, block);
+        Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, block);
         handle->NextInChain = 0xfffffffffffffffe;
     }
     else
@@ -12249,7 +12242,7 @@ struct MemoryHeap
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void* vf10(int, int);
+    virtual void* Alloc(int, int);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -12260,7 +12253,7 @@ void* Scaleform_GFx_GFxMovieDefImplKey_ctor(void*, void*, void*);
 
 void* Scaleform_GFx_MovieDefImpl_CreateMovieKey(void* apArg1, void* pdataDef, void* pbindStates)
 {
-    void* result = Scaleform_Memory_pGlobalHeap->vf10(0 + 0x20, 0);
+    void* result = Scaleform_Memory_pGlobalHeap->Alloc(0 + 0x20, 0);
     void* value4;
     if (result != 0)
     {
@@ -13141,7 +13134,7 @@ struct MemoryManagerVtbl
     void* unk48;
     void* unk50;
     void* unk58;
-    void (*unk60)(MemoryManager* self, void* block);
+    void (*Free)(MemoryManager* self, void* block);
 };
 
 struct DataDesc
@@ -13165,7 +13158,7 @@ void Scaleform_HashsetCachedEntry_Free_String(Scaleform_HashsetCachedEntry* hand
     DataDesc* block = (DataDesc*)((uintptr_t)handle->Value & 0xfffffffffffffffc);
     if (_InterlockedDecrement(&block->refCount) == 0)
     {
-        Scaleform_Memory_pGlobalHeap->vtbl->unk60(Scaleform_Memory_pGlobalHeap, block);
+        Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, block);
         handle->NextInChain = 0xfffffffffffffffe;
     }
     else
@@ -13267,7 +13260,7 @@ struct MemoryManagerVtbl
     void* unk48;
     void* unk50;
     void* unk58;
-    void (*unk60)(LocalMemoryManager* self, void* block);
+    void (*Free)(LocalMemoryManager* self, void* block);
 };
 
 struct DataDesc
@@ -13292,7 +13285,7 @@ void Scaleform_HashsetCachedNodeEntry_Free_String_bool(Scaleform_HashsetCachedNo
     DataDesc* block = (DataDesc*)((uintptr_t)handle->Value_First & 0xfffffffffffffffc);
     if (_InterlockedDecrement(&block->refCount) == 0)
     {
-        (*reinterpret_cast<LocalMemoryManager**>(&Scaleform_Memory_pGlobalHeap))->vtbl->unk60((*reinterpret_cast<LocalMemoryManager**>(&Scaleform_Memory_pGlobalHeap)), block);
+        (*reinterpret_cast<LocalMemoryManager**>(&Scaleform_Memory_pGlobalHeap))->vtbl->Free((*reinterpret_cast<LocalMemoryManager**>(&Scaleform_Memory_pGlobalHeap)), block);
         handle->NextInChain = 0xfffffffffffffffe;
     }
     else
@@ -13325,7 +13318,7 @@ struct MemoryManagerVtbl
     void* unk48;
     void* unk50;
     void* unk58;
-    void (*unk60)(MemoryManager* self, void* block);
+    void (*Free)(MemoryManager* self, void* block);
 };
 
 struct DataDesc
@@ -13349,7 +13342,7 @@ void Scaleform_HashsetCachedNodeEntry_Free_uint(Scaleform_HashsetCachedNodeEntry
     DataDesc* block = (DataDesc*)((uintptr_t)handle->Value_First & 0xfffffffffffffffc);
     if (_InterlockedDecrement(&block->refCount) == 0)
     {
-        Scaleform_Memory_pGlobalHeap->vtbl->unk60(Scaleform_Memory_pGlobalHeap, block);
+        Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, block);
         handle->NextInChain = 0xfffffffffffffffe;
     }
     else
@@ -17783,13 +17776,13 @@ struct ASMovieRootBase
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
-    virtual void vf17();
+    virtual void Init();
 };
 
 
 void MovieImpl::Init()
 {
-    pASMovieRoot->vf17();
+    pASMovieRoot->Init();
 }
 
 // @f4 0x1421fba00  Scaleform/gfx/GFx_ButtonDef.h:134

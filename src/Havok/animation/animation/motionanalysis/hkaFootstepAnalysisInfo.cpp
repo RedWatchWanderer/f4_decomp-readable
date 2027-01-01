@@ -207,7 +207,7 @@ void hkaFootstepAnalysisInfo_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141fa0d30
@@ -240,119 +240,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkaFootstepAnalysisInfo_scalar_deleting_dtor
 
 // @f4 0x141fa0d90  Havok/common/base/container/array/hkarray.inl:274
-namespace ns_hkArrayBase_hkRefPtr_hkaFootstepAnalysisInfo_pushBack {
-
-
-class hkaFootstepAnalysisInfo : public hkReferencedObject
-{
-};
-
-template <typename T>
-class hkRefPtr
-{
-public:
-	T* m_pntr;
-
-	hkRefPtr& operator=(const hkRefPtr& rhs)
-	{
-		if (rhs.m_pntr)
-			rhs.m_pntr->addReference();
-		m_pntr = rhs.m_pntr;
-		return *this;
-	}
-};
-
-class hkArrayUtil
-{
-public:
-	static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void _pushBack(hkMemoryAllocator& alloc, const T& t);
-};
-
-template <typename T>
-void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
-{
-	if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
-		hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-	T* p = &m_data[m_size];
-	if (p)
-		*p = t;
-	++m_size;
-}
-
-template class hkArrayBase<hkRefPtr<hkaFootstepAnalysisInfo>>;
-}   // namespace ns_hkArrayBase_hkRefPtr_hkaFootstepAnalysisInfo_pushBack
+template void hkArrayBase<hkRefPtr<hkaFootstepAnalysisInfo> >::_pushBack(hkMemoryAllocator&, const hkRefPtr<hkaFootstepAnalysisInfo>&);
 
 // @f4 0x141fa0e30  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_pushBack_hkaFootstepAnalysisInfo {
-
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
-
-class hkContainerHeapAllocator : public hkMemoryAllocator
-{
-};
-
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-
-template <typename T>
-class hkRefPtr
-{
-public:
-	T* m_pntr;
-
-	hkRefPtr& operator=(const hkRefPtr& rhs)
-	{
-		if (rhs.m_pntr != 0)
-			rhs.m_pntr->addReference();
-		m_pntr = rhs.m_pntr;
-		return *this;
-	}
-};
-
-class hkArrayUtil
-{
-public:
-	static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void pushBack(const T& t);
-};
-
-// src: PC_PDB_2019 0x141fa0e30
-template <typename T, typename A>
-void hkArray<T, A>::pushBack(const T& e)
-{
-	if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
-		hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(T));
-	T* p = &m_data[m_size];
-	if (p)
-		*p = e;
-	++m_size;
-}
-
-template class hkArray<hkRefPtr<hkaFootstepAnalysisInfo>, hkContainerHeapAllocator>;
-}   // namespace ns_hkArray_pushBack_hkaFootstepAnalysisInfo
+template void hkArray<hkRefPtr<hkaFootstepAnalysisInfo>, hkContainerHeapAllocator>::pushBack(const hkRefPtr<hkaFootstepAnalysisInfo>&);

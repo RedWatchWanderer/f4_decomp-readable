@@ -1,4 +1,7 @@
 // Functions of bspathfinding/MovementTweenerArbiter in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
@@ -34,6 +37,7 @@
 #include "types/MovementTweenerOutputData.h"
 #include "types/IPipelineStageInterface.h"
 #include "types/MovementTweenerAgent.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -119,6 +123,14 @@ extern void IMovementInterface_dtor(uint64_t);
 extern void MovementCorrection_dtor(uint64_t);
 extern void MovementArbiter_dtor(uint64_t);
 
+struct IMovementControllerRegisterInterface {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void UnregisterInterface(uint64_t);
+};
+
 void MovementTweenerArbiter_dtor(uint64_t *self)
 {
   int64_t *value1;
@@ -128,8 +140,8 @@ void MovementTweenerArbiter_dtor(uint64_t *self)
   self[4] = reinterpret_cast<uint64_t>(MovementTweenerArbiter_vftable_IMovementQueryTweener);
   value1 = (int64_t *)self[0x20];
   if (value1 != (int64_t *)0x0) {
-    ((Callback2V)(*(uint64_t *)(*value1 + 0x20)))((uint64_t)(value1), (uint64_t)(IMovementSetTweener_TypeString));
-    ((Callback2V)(*(uint64_t *)(*(int64_t *)self[0x20] + 0x20)))((uint64_t)(self[0x20]), (uint64_t)(IMovementQueryTweener_TypeString));
+    reinterpret_cast<IMovementControllerRegisterInterface*>(value1)->UnregisterInterface((uint64_t)(IMovementSetTweener_TypeString));
+    reinterpret_cast<IMovementControllerRegisterInterface*>(self[0x20])->UnregisterInterface((uint64_t)(IMovementQueryTweener_TypeString));
     self[0x20] = 0;
   }
   if (self[0x1d] != 0) {
@@ -1590,51 +1602,10 @@ CreatorObject* AutoRegisterMovementArbiterCreator_MovementTweenerArbiter_ctor(Cr
 }   // namespace ns_AutoRegisterMovementArbiterCreator_MovementTweenerArbiter_ctor
 
 // @f4 0x1424f75c0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_ctor {
-// The allocator and the count are built by their own constructors, which the
-// shared headers do not declare yet: they are called by placeholder.
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-void BSTArrayBase_ctor(BSTArrayBase* self);
-
-// A record's dynamic array: the heap allocator first, its count at 0x10.
-struct RecordArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase count;
-};
-
-// Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_ctor(RecordArray* self)
-{
-    BSTArrayHeapAllocator_ctor(&self->allocator);
-    BSTArrayBase_ctor(&self->count);
-    return self;
-}
-}   // namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_ctor
+template BSTArray<IMovementTweenerAgent*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1424f7760  bscore/BSTArray.inl:155
-namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_dtor {
-struct IMovementTweenerAgent;  // IMovementTweenerAgent
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<IMovementTweenerAgent*, BSTArrayHeapAllocator>
-struct IMovementTweenerAgentPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void IMovementTweenerAgentPtrArray::BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_dtor
+template BSTArray<IMovementTweenerAgent*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1424f7860
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementTweenerArbiter {
@@ -1949,64 +1920,13 @@ void* MovementTweenerArbiter_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_MovementTweenerArbiter_scalar_deleting_dtor
 
 // @f4 0x1424f7be0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_Add {
-struct IMovementTweenerAgent;  // IMovementTweenerAgent
-
-// BSTArray<IMovementTweenerAgent*, BSTArrayHeapAllocator>
-struct IMovementTweenerAgentPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(IMovementTweenerAgent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t IMovementTweenerAgentPtrArray::Add(IMovementTweenerAgent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(IMovementTweenerAgent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<IMovementTweenerAgent**>(data)[iindex]) IMovementTweenerAgent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<IMovementTweenerAgent*, BSTArrayHeapAllocator>::Add(IMovementTweenerAgent* const&);
 
 // @f4 0x1424f7c40  bscore/BSTArray.inl:731
-namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_AddUninitialized {
-struct IMovementTweenerAgent;  // IMovementTweenerAgent
-
-// BSTArray<IMovementTweenerAgent*, BSTArrayHeapAllocator>
-struct IMovementTweenerAgentPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t IMovementTweenerAgentPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(IMovementTweenerAgent*));
-}
-}   // namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<IMovementTweenerAgent*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1424f7c80  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_Clear {
-struct IMovementTweenerAgent;  // IMovementTweenerAgent
-
-// BSTArray<IMovementTweenerAgent*, BSTArrayHeapAllocator>
-struct IMovementTweenerAgentPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void IMovementTweenerAgentPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_Clear
+template void BSTArray<IMovementTweenerAgent*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1424f7cb0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementTweenerArbiter_MovementArbiter_Create {
@@ -2054,25 +1974,10 @@ void BSTDerivedCreator_MovementTweenerArbiter_MovementArbiter_Destroy(void*, Mov
 
 // @f4 0x1424f7d20  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<IMovementTweenerAgent*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1424f7d30  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_MoveItems {
-struct IMovementTweenerAgent;  // IMovementTweenerAgent
-
-// BSTArray<IMovementTweenerAgent*, BSTArrayHeapAllocator>
-struct IMovementTweenerAgentPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void IMovementTweenerAgentPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(IMovementTweenerAgent*));
-}
-}   // namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<IMovementTweenerAgent*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1424f7da0  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_QInstance_IMovementTweenerAgent {
@@ -2128,28 +2033,7 @@ StaticObject* BSTSingletonImplicit_QInstance_IMovementTweenerAgent()
 }   // namespace ns_BSTSingletonImplicit_QInstance_IMovementTweenerAgent
 
 // @f4 0x1424f7e50  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_RemoveFast {
-struct ArrayItem8 {
-    uint8_t data[8];
-};
-
-class ArrayItem8Array {
-public:
-    void RemoveRangeUnordered(uint32_t index, uint32_t count);
-
-    BSTArrayHeapAllocator allocator; // 00
-    BSTArrayBase base;               // 10
-};
-
-// src: reasoned name (BSTArray range erase that fills the hole with elements from the end)
-void ArrayItem8Array::RemoveRangeUnordered(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t tail = base.size - aiIndex - aiHowMany;
-    uint32_t moved = tail < aiHowMany ? tail : aiHowMany;
-    base.MoveItems(allocator.data, aiIndex, base.size - moved, moved, sizeof(ArrayItem8));
-    base.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_RemoveFast
+template void BSTArray<IMovementTweenerAgent*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1424f7eb0  bspathfinding/movementagentdatatracker.h:73
 namespace ns_MovementAgentNullTracker_TrackAgentData_IMovementTweenerAgent {

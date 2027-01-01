@@ -321,8 +321,8 @@ extern NiRTTI NiPSysModifierFloatCtlr_ms_RTTI;   // the float controller block i
 NiRTTI* NiRTTI_ctor(NiRTTI* rtti, const char* name, const NiRTTI* base);
 
 // Initialises the emitter controller's type information block.
-NiRTTI* init_NiPSysEmitterPlanarAngleVarCtlr_ms_RTTI()
+void init_NiPSysEmitterPlanarAngleVarCtlr_ms_RTTI()
 {
-    return NiRTTI_ctor(&NiPSysEmitterPlanarAngleVarCtlr_ms_RTTI, "NiPSysEmitterPlanarAngleVarCtlr", &NiPSysModifierFloatCtlr_ms_RTTI);
+    NiRTTI_ctor(&NiPSysEmitterPlanarAngleVarCtlr_ms_RTTI, "NiPSysEmitterPlanarAngleVarCtlr", &NiPSysModifierFloatCtlr_ms_RTTI);
 }
 }   // namespace ns_init_NiPSysEmitterPlanarAngleVarCtlr_ms_RTTI

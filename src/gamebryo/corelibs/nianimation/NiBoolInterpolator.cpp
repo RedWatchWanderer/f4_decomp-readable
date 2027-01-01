@@ -69,29 +69,29 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t NiBoolInterpolator_LoadBinary(layout::NiBoolInterpolator* self, NiStream* kStream)
+void NiBoolInterpolator_LoadBinary(layout::NiBoolInterpolator* self, NiStream* kStream)
 {
     NiKeyBasedInterpolator_LoadBinary();
     kStream->m_pkIstr->Read(reinterpret_cast<char*>(self) + 0x18, 1);
     const uint64_t callResult591 = NiStream_ResolveLinkID(kStream);
     NiBoolData* value641 = self->m_spBoolData.m_pObject;
     if (reinterpret_cast<uint64_t>(value641) == callResult591) {
-        return callResult591;
+        return;
     } else {
         if (!(callResult591 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult591)->value);
         }
         self->m_spBoolData.m_pObject = reinterpret_cast<NiBoolData*>(callResult591);
         if (value641 == 0) {
-            return callResult591;
+            return;
         } else {
             const uint32_t atomicValue911 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value641)->value));
             if (atomicValue911 != 0) {
-                return callResult591;
+                return;
             } else {
                 const uint64_t value971 = *reinterpret_cast<const uint64_t*>(value641);
-                const uint64_t callResult1001 = reinterpret_cast<DispatchInterface_64*>(value641)->DeleteThis();
-                return callResult1001;
+                reinterpret_cast<DispatchInterface_64*>(value641)->DeleteThis();
+                return;
             }
         }
     }
@@ -148,7 +148,7 @@ struct NiStream
     struct Dispatch
     {
         void* streamOperations[11];
-        void (*SaveLink)(NiStream*, const void*);
+        void (*SaveLinkID)(NiStream*, const void*);
     };
 
     Dispatch* dispatch;
@@ -172,7 +172,7 @@ void NiBoolInterpolator::SaveBinary(NiStream& kStream)
 {
     NiKeyBasedInterpolator_SaveBinary(this, &kStream);
     kStream.m_pkOstr->Write(&m_bBoolValue, sizeof(m_bBoolValue));
-    return kStream.dispatch->SaveLink(&kStream, m_spBoolData);
+    return kStream.dispatch->SaveLinkID(&kStream, m_spBoolData);
 }
 }   // namespace ns_NiBoolInterpolator_SaveBinary
 
@@ -736,7 +736,7 @@ extern "C" {
 
 struct RefCountedVTable {
     void* unk_0;
-    void (*Release)(RefCounted* self);
+    void (*DeleteThis)(RefCounted* self);
 };
 
 struct TargetObject {
@@ -752,7 +752,7 @@ void NiBoolInterpolator_dtor(TargetObject* self) {
     if (rc != nullptr) {
         if (_InterlockedDecrement((long*)&rc->refCount) == 0) {
             RefCountedVTable* vtable = *(RefCountedVTable**)rc;
-            vtable->Release(rc);
+            vtable->DeleteThis(rc);
         }
     }
     NiKeyBasedInterpolator_dtor(self);
@@ -764,7 +764,7 @@ void NiBoolInterpolator_dtor(TargetObject* self) {
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -785,7 +785,7 @@ RefCell42a* NiPointer_NiBoolData_operator_assign_NiBoolInterpolator(RefCell42a* 
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

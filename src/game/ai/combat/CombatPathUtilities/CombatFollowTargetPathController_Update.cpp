@@ -16,6 +16,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "ActorState.h"
 #include "enums/COMBAT_STANCE.h"
+#include "NiPointer.h"
 
 extern float AITimer_fTimer;
 extern const float fCombatFollowTargetUpdateTime_uValue_str;
@@ -45,35 +46,6 @@ public:
     unsigned short usTriangle;
     unsigned char uiFlags;
     unsigned char uiClientData;
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    __forceinline NiPointer() : m_pObject(0) {}
-    __forceinline ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    __forceinline NiPointer& operator=(T* p)
-    {
-        if (m_pObject != p)
-        {
-            if (p)
-                p->IncRefCount();
-            if (m_pObject)
-                m_pObject->DecRefCount();
-            m_pObject = p;
-        }
-        return *this;
-    }
-    __forceinline operator T*() const { return m_pObject; }
-    __forceinline T* operator->() const { return m_pObject; }
-    __forceinline T& operator*() const { return *m_pObject; }
-
-    T* m_pObject;
 };
 
 struct PaddedActorPtr
@@ -231,9 +203,9 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex)
+            || (spSmartPointerOut->m_uiRefCount >> 11) != iIndex)
         {
             aHandle.iBits = 0;
             spSmartPointerOut = 0;
@@ -243,7 +215,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     {
         spSmartPointerOut = 0;
     }
-    return spSmartPointerOut.m_pObject != 0;
+    return spSmartPointerOut != 0;
 }
 
 class CombatUtilities

@@ -61,6 +61,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/InventoryInterface_Handle.h"
+#include "NiPointer.h"
 
 // @f4 0x140af96f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BarterMenu_lambda_3917b636_operator_call {
@@ -141,7 +142,7 @@ class RecordSource {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual ReportedRecord* GetRecord();  // 02 (reasoned name)
+    virtual ReportedRecord* QData();  // 02 (reasoned name)
 };
 
 // src: reasoned name. A 32-bit value handed back.
@@ -152,7 +153,7 @@ struct ReportedValue {
 // src: reasoned name (a getter returning a small struct). The value of the source's record.
 ReportedValue* OpenBarterMenuMessage_GetBarterRef(ReportedValue* result, RecordSource* source)
 {
-    result->iBits = source->GetRecord()->value;
+    result->iBits = source->QData()->value;
     return result;
 }
 
@@ -657,7 +658,7 @@ class ContainerMenuBase {
 protected:
   struct Methods {
     void *inherited[32];
-    void (*UpdateTentativeList)(ContainerMenuBase *, bool) throw();
+    void (*UpdateList)(ContainerMenuBase *, bool) throw();
   } *methods;
   char menuBase[0x18];
   Value MenuObj;
@@ -786,7 +787,7 @@ void BarterMenu::CompleteTrade() throw() {
   ObjectHandle hbarterContainer =
       BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateBarterContainer(spvendor.ptr);
   SetContainerRef(hbarterContainer);
-  methods->UpdateTentativeList(this, true);
+  methods->UpdateList(this, true);
   Scaleform_GFx_Value_ObjectInterface_Invoke(MenuObj.pObjectInterface, MenuObj.mValue.ptr, 0,
                 "InvalidateLists", 0, 0, MenuObj.IsDisplayObject());
   {
@@ -981,7 +982,7 @@ protected:
     void *inherited[30];
     void (*UpdateEncumbranceAndCaps)(ContainerMenuBase *, bool, bool) throw();
     void *listMethods[1];
-    void (*UpdateTentativeList)(ContainerMenuBase *, bool) throw();
+    void (*UpdateList)(ContainerMenuBase *, bool) throw();
   } *methods;
   char menuBase[0x18];
   Value MenuObj;
@@ -1038,7 +1039,7 @@ void BarterMenu::CompleteInvestment(unsigned aNumCaps) throw() {
     ObjectHandle hbarterContainer =
         BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateBarterContainer(spvendorActor.ptr);
     SetContainerRef(hbarterContainer);
-    methods->UpdateTentativeList(this, true);
+    methods->UpdateList(this, true);
     Scaleform_GFx_Value_ObjectInterface_Invoke(MenuObj.pObjectInterface, MenuObj.mValue.ptr, 0,
                   "InvalidateLists", 0, 0, MenuObj.IsDisplayObject());
     methods->UpdateEncumbranceAndCaps(this, false, false);
@@ -1172,7 +1173,7 @@ struct InventoryHandle;
 struct InventoryQueryInterface
 {
     void (*unused[27])();
-    const InventoryHandle* (*getItemByListIndex)(void* self, bool fromContainer, unsigned int itemId);
+    const InventoryHandle* (*GetInventoryItemByListIndex)(void* self, bool fromContainer, unsigned int itemId);
 };
 
 struct InventoryHandle
@@ -1211,7 +1212,7 @@ unsigned int BGSInventoryItem_GetInventoryValue_uint(void* item, unsigned int in
 unsigned int BarterMenu::BarterMenu_GetItemValue(int auiItemIndex, bool abFromContainer)
 {
     // BarterMenu::GetItemValue  // src: PDB 1.10.155
-    const InventoryHandle* handle = dispatch->getItemByListIndex(this, abFromContainer, auiItemIndex);
+    const InventoryHandle* handle = dispatch->GetInventoryItemByListIndex(this, abFromContainer, auiItemIndex);
     if (handle != nullptr)
     {
         void* apItem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, *handle);
@@ -1892,11 +1893,6 @@ public:
   ObjectHandle GetItemDropper() const;
 };
 
-template <class T> class NiPointer {
-public:
-  T *ptr;
-};
-
 class BGSInventoryItem {
 public:
   class Stack {
@@ -2082,7 +2078,7 @@ int BarterMenu_lambda_f3ce9742_operator_call(const lambda_f3ce97426037ea9a8f185f
       } else if (self->__this->sellList.RemoveEntry(*self->pitem, aStackID)) {
         self->updatedTentativeContainerItems = true;
       }
-      if (!self->spdroppedItem.ptr) {
+      if (!self->spdroppedItem) {
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(stack->spExtra->GetItemDropper(), self->spdroppedItem);
       }
       if (!self->paliasextra)
@@ -5975,7 +5971,7 @@ struct ItemBarterData {
     uint64_t unk08;
 };
 
-int BSTScatterTableBase_KillTable_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu_2(BSTScatterTableBase* self, void* aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu_2(BSTScatterTableBase* self, void* aFunctor, bool abFreeMemory)
 {
     SlotEntry* pentry = self->pTable;
     if (pentry != nullptr)
@@ -6017,7 +6013,6 @@ int BSTScatterTableBase_KillTable_BSTScatterTableTraits_InventoryInterface_Handl
     }
     self->uiFree = self->uiSize;
     self->uiLastFree = self->uiSize;
-    return self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu_2
 
@@ -7352,7 +7347,7 @@ void BSTScatterTableKernel_ConstructEntry_InventoryInterface(ChainTarget* apEntr
         return;
     InventoryInterface_Handle_ctor_BGSInventoryInterface(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_InventoryInterface
 
@@ -8727,7 +8722,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Bar
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarterMenu() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarterMenu() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -8736,7 +8731,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Barter
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarterMenu);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarterMenu);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarterMenu
 

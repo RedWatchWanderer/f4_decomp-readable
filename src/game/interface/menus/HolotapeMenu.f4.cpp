@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/HolotapeMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -27,6 +28,7 @@
 #include "types/BGSSoundOutput.h"
 #include "enums/TESAudio.h"
 #include "Scaleform_GFx_Value.h"
+#include "BSFixedString.h"
 
 // @f4 0x140b81e90  game/interface/menus/HolotapeMenu.cpp:75
 namespace ns_HolotapeDataManager_SetHolotapeData {
@@ -370,19 +372,6 @@ namespace BSStringPool
 }
 
 // src: PC_PDB_2019 0x141b41ca0, 0x141b41d40, 0x141b41e60, 0x141b41ed0, 0x141b41fe0; src: PDB 1.10.155 (its member)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& arString);
-
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 
 
@@ -1251,15 +1240,6 @@ BSEventNotifyControl HolotapeMenu::ProcessEvent(const MenuOpenCloseEvent& arEven
 // @f4 0x140b83550  game/interface/menus/HolotapeMenu.cpp:413
 namespace ns_HolotapeMenu_GetTextReplaceForm {
 
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* text);
-    ~BSFixedString();
-
-    void* pData;
-};
-
 class ExtraTextDisplayData
 {
 public:
@@ -1480,14 +1460,6 @@ namespace ns_BSTArray_ConstructItems_HolotapeSaveData {
 // place. BSFixedString's copy constructor is bound by name; the pair and the array are private stand-ins in own
 // words.
 
-class BSFixedString  // src: symbol map
-{
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* data;
-};
-
 struct HolotapeSaveData
 {
     BSFixedString strKey;
@@ -1693,14 +1665,6 @@ public:
 }
 
 enum UI_MESSAGE_TYPE { UIMT_CHATTER_EVENT = 12 };
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* str);
-    ~BSFixedString();
-    const char* pData;
-};
 
 namespace InterfaceStrings
 {

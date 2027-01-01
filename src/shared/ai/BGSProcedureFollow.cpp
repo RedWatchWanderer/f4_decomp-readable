@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSProcedureFollow in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -59,6 +60,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSFixedString.h"
 
 // @f4 0x1406da3c0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -187,15 +189,6 @@ void BGSLoadGameBuffer_LoadDataEndian(LocalBGSLoadGameBuffer* apBuffer, void* ap
 void BGSLoadGameBuffer_LoadStringA_BSFixedString(LocalBGSLoadGameBuffer* apBuffer, void* apString) throw();
 // BSCRC32::GenerateCRC
 void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
-
-class BSFixedString
-{
-public:
-    BSFixedString() { BSFixedString_ctor(this); }
-    ~BSFixedString() { BSFixedString_dtor(this); }
-
-    const char* pData;
-};
 
 class IProcedureTreeExecState
 {
@@ -625,15 +618,6 @@ void BGSLoadGameBuffer_LoadDataEndian(LocalBGSLoadGameBuffer* apBuffer, void* ap
 void BGSLoadGameBuffer_LoadStringA_BSFixedString(LocalBGSLoadGameBuffer* apBuffer, void* apString) throw();
 // BSCRC32::GenerateCRC
 void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
-
-class BSFixedString
-{
-public:
-    BSFixedString() { BSFixedString_ctor(this); }
-    ~BSFixedString() { BSFixedString_dtor(this); }
-
-    const char* pData;
-};
 
 class IProcedureTreeExecState
 {
@@ -1073,7 +1057,6 @@ namespace ns_BGSProcedureFollowExecState_CleanUp {
 struct BGSProcedureCleanUpContext;
 struct BSTSmartPointer_MovementControllerNPC;
 struct MovementControllerNPC;
-struct Actor;
 struct Object6_6db2b0;
 struct NiRefObject;
 
@@ -1093,14 +1076,6 @@ struct MovementControllerNPC
     int uiRefCount;
 };
 
-
-struct Actor
-{
-    uint8_t pad0[0xb8];
-    TESObjectCELL* pParentCell;
-    uint8_t padc0[0x240];
-    AIProcess* pCurrentProcess;
-};
 
 struct Object6_6db2b0
 {
@@ -1396,8 +1371,8 @@ extern const char *BSFixedString_QString(const TypeName *);
 struct IAIWorldLocation {
   struct Methods {
     void (*baseMethods[23])();
-    const TypeName *(*type)(IAIWorldLocation *);
-    void (*save)(IAIWorldLocation *, BGSSaveFormBuffer *);
+    const TypeName *(*QType)(IAIWorldLocation *);
+    void (*SaveGame)(IAIWorldLocation *, BGSSaveFormBuffer *);
   } *methods;
 };
 struct ProcedureState {
@@ -1440,8 +1415,8 @@ struct PathingRequest {
 struct PathingStreamSaveGame {
   struct Methods {
     void *baseMethods[12];
-    void (*writePath)(PathingStreamSaveGame *, PathingRequest **);
-    void (*writeLocation)(PathingStreamSaveGame *, const void *);
+    void (*DoWritePathingRequest)(PathingStreamSaveGame *, PathingRequest **);
+    void (*DoWritePathingSolution)(PathingStreamSaveGame *, const void *);
   } *methods;
   BGSSaveFormBuffer *apSaveGameBuffer;
 };
@@ -1476,19 +1451,19 @@ void BGSProcedureFollowExecState::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer,
   }
   apSaveGameBuffer->SaveData(&bhasEndWhenFollowerAtLocation, sizeof(bhasEndWhenFollowerAtLocation));
   if (bhasEndWhenFollowerAtLocation) {
-    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(pEndWhenFollowerAtLocation->methods->type(pEndWhenFollowerAtLocation)), false);
-    pEndWhenFollowerAtLocation->methods->save(pEndWhenFollowerAtLocation, apSaveGameBuffer);
+    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(pEndWhenFollowerAtLocation->methods->QType(pEndWhenFollowerAtLocation)), false);
+    pEndWhenFollowerAtLocation->methods->SaveGame(pEndWhenFollowerAtLocation, apSaveGameBuffer);
   }
   apSaveGameBuffer->SaveData(&bhasEndWhenLeaderAtLocation, sizeof(bhasEndWhenLeaderAtLocation));
   if (bhasEndWhenLeaderAtLocation) {
-    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(pEndWhenLeaderAtLocation->methods->type(pEndWhenLeaderAtLocation)), false);
-    pEndWhenLeaderAtLocation->methods->save(pEndWhenLeaderAtLocation, apSaveGameBuffer);
+    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(pEndWhenLeaderAtLocation->methods->QType(pEndWhenLeaderAtLocation)), false);
+    pEndWhenLeaderAtLocation->methods->SaveGame(pEndWhenLeaderAtLocation, apSaveGameBuffer);
   }
   apSaveGameBuffer->SaveData(&bhasEndWhenLeaderLeavesLocation, sizeof(bhasEndWhenLeaderLeavesLocation));
   if (bhasEndWhenLeaderLeavesLocation) {
-    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(pEndWhenLeaderLeavesLocation->methods->type(pEndWhenLeaderLeavesLocation)),
+    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(pEndWhenLeaderLeavesLocation->methods->QType(pEndWhenLeaderLeavesLocation)),
                   false);
-    pEndWhenLeaderLeavesLocation->methods->save(pEndWhenLeaderLeavesLocation, apSaveGameBuffer);
+    pEndWhenLeaderLeavesLocation->methods->SaveGame(pEndWhenLeaderLeavesLocation, apSaveGameBuffer);
   }
   apSaveGameBuffer->SaveData(&fPursueTimer, sizeof(fPursueTimer));
   apSaveGameBuffer->SaveData(&fFollowRadiusMin, sizeof(fFollowRadiusMin));
@@ -1498,7 +1473,7 @@ void BGSProcedureFollowExecState::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer,
   PathingRequest *sprequest = spRequest;
   if (sprequest)
     _InterlockedIncrement(&sprequest->uiRefCount);
-  stream.methods->writePath(&stream, &sprequest);
+  stream.methods->DoWritePathingRequest(&stream, &sprequest);
   apSaveGameBuffer->SaveData(&flags[0], sizeof(flags[0]));
   apSaveGameBuffer->SaveData(&flags[1], sizeof(flags[1]));
   apSaveGameBuffer->SaveData(&flags[2], sizeof(flags[2]));
@@ -1507,9 +1482,9 @@ void BGSProcedureFollowExecState::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer,
   PathingRequest *previous = spTargetNotFollowingPathRequest;
   if (previous)
     _InterlockedIncrement(&previous->uiRefCount);
-  stream.methods->writePath(&stream, &previous);
+  stream.methods->DoWritePathingRequest(&stream, &previous);
   PathingRequest::release(previous);
-  stream.methods->writeLocation(&stream, &savedLocation);
+  stream.methods->DoWritePathingSolution(&stream, &savedLocation);
   apSaveGameBuffer->SaveData(&SpliceParameter, sizeof(SpliceParameter));
   apSaveGameBuffer->SaveData(&flags[5], sizeof(flags[5]));
   PathingRequest::release(sprequest);
@@ -3874,14 +3849,14 @@ struct BSPathingStreamRead {
     virtual void s11();
     virtual void s12();
     virtual void s13();
-    virtual void s14();
+    virtual void DoReadPathingSolution();
 };
 
 
 void BSPathingStream_Trait_Read_BSPathingSolution(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamRead*)((__int64)(arStream)))->s14();
+    ((BSPathingStreamRead*)((__int64)(arStream)))->DoReadPathingSolution();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_Read_BSPathingSolution
@@ -3922,14 +3897,14 @@ struct BSPathingStreamWrite {
     virtual void s10();
     virtual void s11();
     virtual void s12();
-    virtual void s13();
+    virtual void DoWritePathingSolution();
 };
 
 
 void BSPathingStream_Trait_Write_BSPathingSolution(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamWrite*)((__int64)(arStream)))->s13();
+    ((BSPathingStreamWrite*)((__int64)(arStream)))->DoWritePathingSolution();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_Write_BSPathingSolution
@@ -3941,7 +3916,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureFollow() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureFollow() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3950,7 +3925,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureFollow);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureFollow);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureFollow
 
@@ -3958,8 +3933,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureFollow(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureFollow(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x142a5aec0  bsresource/bsresourcestreamer.h:162
@@ -3967,8 +3942,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPr
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureFollow;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureFollow(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureFollow);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureFollow(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureFollow);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureFollow
 
@@ -3977,8 +3952,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSProcedureFollow;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSProcedureFollow(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSProcedureFollow);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSProcedureFollow(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSProcedureFollow);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSProcedureFollow
 
@@ -3987,8 +3962,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPro
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureFollow;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureFollow(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureFollow);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureFollow(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureFollow);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureFollow
 
@@ -3997,8 +3972,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedur
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureFollow;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureFollow(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureFollow);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureFollow(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureFollow);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureFollow
 
@@ -4007,8 +3982,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProce
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedureFollow;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedureFollow(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedureFollow);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedureFollow(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedureFollow);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedureFollow
 
@@ -4016,8 +3991,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedureFol
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureFollow;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureFollow(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureFollow);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureFollow(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureFollow);
 }
 
 // @f4 0x142a5af20  shared/ai/BGSProcedure.h:361
@@ -4275,10 +4250,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureFollow {
 extern float fHk2BSScaleSC_BGSProcedureFollow;
 extern float fBS2HkScaleSC_BGSProcedureFollow;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSProcedureFollow()
+void init_bhkConvert_fBS2HkScaleSC_BGSProcedureFollow()
 {
     fBS2HkScaleSC_BGSProcedureFollow = 1.0f / fHk2BSScaleSC_BGSProcedureFollow;
-    return 1.0f / fHk2BSScaleSC_BGSProcedureFollow;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureFollow
 

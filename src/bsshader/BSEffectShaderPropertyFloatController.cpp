@@ -9,6 +9,7 @@
 #include "types/BSEffectShaderPropertyFloatController.h"
 #include "NiRefObject.h"
 #include "NiObjectNET.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x1428c5b20  bsshader/BSEffectShaderPropertyFloatController.cpp:23
 namespace ns_BSEffectShaderPropertyFloatController_CreateClone {
@@ -129,23 +130,6 @@ void BSEffectShaderPropertyFloatController_CopyMembers(TargetObject* self, Targe
 
 // @f4 0x1428c5c30  bsshader/BSEffectShaderPropertyFloatController.cpp:44
 namespace ns_BSEffectShaderPropertyFloatController_LoadBinary {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // The file's stream sits at +0x398.  src: reasoned name
 struct NiStream {
     char unknown000[0x398];
@@ -199,26 +183,6 @@ void BSEffectShaderPropertyFloatController_RegisterStreamables(void)
 
 // @f4 0x1428c5ce0  bsshader/BSEffectShaderPropertyFloatController.cpp:78
 namespace ns_BSEffectShaderPropertyFloatController_SaveBinary {
-class NiBinaryStream
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual size_t DoWrite(const void* data, uint32_t size);
-
-    size_t m_uiAbsoluteCurrentPos;                // 0x08
-    size_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream
 {
     char pad000[0x3a0];
@@ -483,7 +447,7 @@ bool BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatControlle
 // @f4 0x1428c6000  bsshader/BSEffectShaderPropertyFloatController.cpp:132
 extern unsigned char BSEffectShaderPropertyFloatController_uiFloatOffsetTableA[];
 
-uint32_t BSEffectShaderPropertyFloatController_GetTargetFloatValue(BSEffectShaderPropertyFloatController* self, uint64_t fValue)
+void BSEffectShaderPropertyFloatController_GetTargetFloatValue(BSEffectShaderPropertyFloatController* self, uint64_t fValue)
 {
     const uint32_t value1 = self->uiType;
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uintptr_t>(BSEffectShaderPropertyFloatController_uiFloatOffsetTableA) + (static_cast<uint64_t>(value1) * 4));
@@ -491,7 +455,6 @@ uint32_t BSEffectShaderPropertyFloatController_GetTargetFloatValue(BSEffectShade
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value3) + 0x58);
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value4 + (static_cast<uint64_t>(value2) * 4));
     *reinterpret_cast<uint32_t*>(fValue) = value5;
-    return value5;
 }
 
 // @f4 0x1428c6030  bsshader/BSEffectShaderPropertyFloatController.cpp:24

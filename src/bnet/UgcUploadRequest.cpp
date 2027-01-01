@@ -9,67 +9,6 @@
 #include <vector>
 #include <string.h>
 
-// @f4 0x142627d20
-namespace ns_bnet_UgcUploadRequest_ctor {
-struct CbBase;
-extern const char str_x_ugc_content_id[];
-extern const char str_X_Filename[];
-
-namespace bnet {
-namespace _impl {
-template<class T> class StdAllocator;
-template<class T, unsigned N, bool Expand, class A> class FixedVector;
-}
-template<class T> class UniquePtr;
-template<class T,class Info> class Callback;
-class HttpResponseInfo;
-namespace UgcType { enum UploadStatus : int; }
-typedef UgcType::UploadStatus UploadResult;
-template<class C> class HttpRequest;
-template<> class HttpRequest<Callback<UploadResult,HttpResponseInfo> > {
-public:
-    HttpRequest(unsigned, const void*, const void*, unsigned, const CbBase&, bool);
-    virtual ~HttpRequest();
-    void bnet_BaseHttpRequest_AddBNETKey();
-    void bnet_BaseHttpRequest_AddFingerprint();
-    void bnet_BaseHttpRequest_AddUserToken_User_bool(const void*, bool);
-    void bnet_BaseHttpRequest_AddContentType(const char*);
-};
-typedef HttpRequest<Callback<UploadResult,HttpResponseInfo> > UploadRequestBase;
-struct UploadBytes {
-    unsigned char* first;
-    unsigned char* last;
-    unsigned char* limit;
-    UploadBytes() : first(nullptr), last(nullptr), limit(nullptr) {}
-    void std_vector_unsigned_char_bnet_impl_StdAllocator_unsigned_char_resize(size_t size);
-};
-typedef Callback<UgcType::UploadStatus, HttpResponseInfo> UploadCallback;
-template<class C> class UgcUploadRequest;
-template<> class UgcUploadRequest<UploadCallback> : public UploadRequestBase {
-public:
-    UgcUploadRequest(const void* options, const void* service, const char* firstHeader, const char* secondHeader, const void* data, size_t size, const void* endpoint, const CbBase& callback);
-private:
-    unsigned char storage[0x22668 - sizeof(UploadRequestBase)];
-    UploadBytes bytes;
-    void bnet_BaseHttpRequest_AddHeader_wchar_t_17_char(const char*, const char* const*);
-    void bnet_BaseHttpRequest_AddHeader_wchar_t_11_char(const char*, const char* const*);
-};
-// src: request RTTI, header keys and the byte vector used for the upload.
-UgcUploadRequest<UploadCallback>::UgcUploadRequest(const void* options, const void* service, const char* firstHeader, const char* secondHeader, const void* data, size_t size, const void* endpoint, const CbBase& callback)
-    : UploadRequestBase(6, service, endpoint, 1, callback, true)
-{
-    bnet_BaseHttpRequest_AddBNETKey();
-    bnet_BaseHttpRequest_AddFingerprint();
-    bnet_BaseHttpRequest_AddUserToken_User_bool(options, true);
-    bnet_BaseHttpRequest_AddHeader_wchar_t_17_char(str_x_ugc_content_id, &firstHeader);
-    bnet_BaseHttpRequest_AddHeader_wchar_t_11_char(str_X_Filename, &secondHeader);
-    bnet_BaseHttpRequest_AddContentType("application/octet-stream");
-    bytes.std_vector_unsigned_char_bnet_impl_StdAllocator_unsigned_char_resize(size);
-    memcpy(bytes.first, data, size);
-}
-}
-}   // namespace ns_bnet_UgcUploadRequest_ctor
-
 // @f4 0x142627f90
 namespace ns_bnet_UgcUploadRequest_dtor {
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void*);

@@ -47,9 +47,9 @@ void* Sky_GetInstance(void* object);
 void* Sky_SetWeatherExternal(void* resolved, void* value, bool a, bool b);
 
 // src: reasoned; Sky_SetWeatherExternal on what Sky_GetInstance resolves, with the value and both flags. Name unknown.
-void* GameScript_mem_Weather_SetActive(void* apVM, void* auiStackID, void* apSelf, bool arg1, bool arg2)
+void GameScript_mem_Weather_SetActive(void* apVM, void* auiStackID, void* apSelf, bool arg1, bool arg2)
 {
-    return Sky_SetWeatherExternal(Sky_GetInstance(apVM), apSelf, arg1, arg2);
+    Sky_SetWeatherExternal(Sky_GetInstance(apVM), apSelf, arg1, arg2);
 }
 }   // namespace ns_GameScript_mem_Weather_SetActive
 
@@ -61,26 +61,26 @@ struct Object;
 
 struct Object
 {
-    uint8_t pad0[0xa77];
-    unsigned char ma77; // +0xa77
+    char pad0[0xA6C];
+    unsigned char ucWeatherData[20]; // +0xA6C
 };
 
 
 int GameScript_mem_Weather_GetClassification(void* apVM, void* auiStackID, Object* apSelf)
 {
-    if ((apSelf->ma77 & 1) != 0)
+    if ((apSelf->ucWeatherData[11] & 1) != 0)
     {
         return 0;
     }
-    if ((apSelf->ma77 & 2) != 0)
+    if ((apSelf->ucWeatherData[11] & 2) != 0)
     {
         return 1;
     }
-    if ((apSelf->ma77 & 4) != 0)
+    if ((apSelf->ucWeatherData[11] & 4) != 0)
     {
         return 2;
     }
-    return ((apSelf->ma77 & 8) != 0 ? 3 : 0xffffffff);
+    return ((apSelf->ucWeatherData[11] & 8) != 0 ? 3 : 0xffffffff);
 }
 }   // namespace ns_GameScript_mem_Weather_GetClassification
 
@@ -92,7 +92,7 @@ struct Holder {
 // Reports entry 57 as "Weather".  src: STRING "Weather"
 void GameScript_BindTESWeatherTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(57, "Weather");
+    holder->pPtr->RegisterObjectType(57, "Weather");
 }
 
 // @f4 0x14144f9f0  game/script/bindings/BGSTESWeatherBindings.cpp:73
@@ -1595,7 +1595,7 @@ void* BSScript_TypeTraits_TESWeather_ptr_ExtractFromVariable(const void* var) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(var)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x39u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x39u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -1604,7 +1604,7 @@ void* BSScript_TypeTraits_TESWeather_ptr_ExtractFromVariable(const void* var) {
         void* obj2 = BSScript_Variable_AsObjectReference(var)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x39u, handle);
             }
         }

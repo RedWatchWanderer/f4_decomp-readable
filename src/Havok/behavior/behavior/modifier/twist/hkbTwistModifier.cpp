@@ -254,11 +254,10 @@ struct hkbTwistModifier
 };
 
 
-int hkbTwistModifier_deactivate(hkbTwistModifier* apArg1)
+void hkbTwistModifier_deactivate(hkbTwistModifier* apArg1)
 {
     apArg1->m_boneChainIndices_m_size = 0;
     apArg1->m_parentBoneIndices_m_size = 0;
-    return 0;
 }
 }   // namespace ns_hkbTwistModifier_deactivate
 
@@ -533,7 +532,7 @@ void hkbTwistModifier_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141ef6d20

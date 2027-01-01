@@ -1206,6 +1206,34 @@ struct TextLayout {
     uint64_t RefCntCount;
 };
 
+namespace Scaleform {
+namespace Render {
+struct Image {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Release();
+};
+}
+}
+
+namespace Scaleform {
+struct MemoryHeap {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Free(void*);
+};
+}
+
 extern "C" void Scaleform_Render_TextLayout_Clear(TextLayout* self)
 {
     uint64_t i = 0;
@@ -1219,7 +1247,7 @@ extern "C" void Scaleform_Render_TextLayout_Clear(TextLayout* self)
     for (i = 0; i < self->ImageCount; ++i) {
         void* p = self->pImages[i];
         void** vtbl = *reinterpret_cast<void***>(p);
-        reinterpret_cast<void(*)(void*)>(vtbl[2])(p);
+        reinterpret_cast<Scaleform::Render::Image*>(p)->Release();
     }
 
     for (i = 0; i < self->RefCntCount; ++i) {
@@ -1230,7 +1258,7 @@ extern "C" void Scaleform_Render_TextLayout_Clear(TextLayout* self)
         void* p = self->Data_Data_Data;
         if (p != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
-            reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(Scaleform_Memory_pGlobalHeap, p);
+            reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(p);
             self->Data_Data_Data = nullptr;
         }
         self->Data_Data_Policy = 0;

@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESObjectCELL_Reference in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
@@ -58,6 +59,7 @@
 #include "types/BSAnimationGraphVariableCache.h"
 #include "enums/BSContainer.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1712,9 +1714,9 @@ public:
     void *dtor;
     void (*DeleteThis)(BSMultiBoundShape *);
     void *objectQueries[38];
-    int (*GetType)(BSMultiBoundShape *);
+    int (*QType)(BSMultiBoundShape *);
     void *shapeQueries[7];
-    void (*SetPosition)(BSMultiBoundShape *, const NiPoint3 &);
+    void (*SetCenter)(BSMultiBoundShape *, const NiPoint3 &);
   } *methods;
   long m_uiRefCount;
   char shapeBounds[0x40 - 12];
@@ -1762,7 +1764,7 @@ class BGSPrimitive {
 public:
   struct Methods {
     void *queries[4];
-    BSMultiBoundShape *(*GetShape)(BGSPrimitive *, const NiPoint3 &);
+    BSMultiBoundShape *(*MakeMultiBoundShape)(BGSPrimitive *, const NiPoint3 &);
   } *methods;
 };
 class ExtraDataList {
@@ -2016,13 +2018,13 @@ BSMultiBoundNode *TESObjectCELL::AddMultiBoundRef(Handle ahRef,
       akangle.x = spref.ptr->angle.x;
       akangle.y = spref.ptr->angle.y;
       akangle.z = spref.ptr->angle.z;
-      shape = pprimitive->methods->GetShape(pprimitive, akangle);
+      shape = pprimitive->methods->MakeMultiBoundShape(pprimitive, akangle);
       pmb->SetShape(shape);
     }
   }
   if (shape) {
-    shape->methods->SetPosition(shape, spref.ptr->position);
-    if (shape->methods->GetType(shape) == 2) {
+    shape->methods->SetCenter(shape, spref.ptr->position);
+    if (shape->methods->QType(shape) == 2) {
       NiMatrix3 rot;
       shape->rotation = TESObjectREFR_GetOrientation(spref.ptr, rot);
     }
@@ -5435,9 +5437,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -5459,13 +5461,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_35d78784(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = TESObjectCELL_Reference_lambda_35d78784_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -5792,7 +5794,7 @@ OwnedRef** NiPointer_BSMultiBound_operator_assign_TESObjectCELL_Reference(OwnedR
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -5804,7 +5806,7 @@ OwnedRef** NiPointer_BSMultiBound_operator_assign_TESObjectCELL_Reference(OwnedR
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -5825,7 +5827,7 @@ RefCell42a* NiPointer_BSMultiBoundNode_operator_assign_TESObjectCELL_Reference(R
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -6597,21 +6599,11 @@ void NiTPointerListBase_AddTail_BSMultiBound(NiTPointerListBase* list, BSMultiBo
 
 // @f4 0x1403e8280  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_LOADED_CELL_DATA {
-struct LOADED_CELL_DATA_AnimatedRefObject;  // LOADED_CELL_DATA::AnimatedRefObject
-
-// BSTArray<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>
-struct LOADED_CELL_DATA_AnimatedRefObjectArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct AnimatedRefObject {
+    uint64_t f[1];   // size 0x8
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t LOADED_CELL_DATA_AnimatedRefObjectArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(LOADED_CELL_DATA::AnimatedRefObject) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_LOADED_CELL_DATA
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1403e82c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_QueuedNodeAttaches {
@@ -7794,13 +7786,6 @@ public:
     } handle;           // 0x20
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
-
 // BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t* handle, TESObjectREFR** out) throw();
 
@@ -7822,7 +7807,7 @@ void QueuedAttachData::QueuedAttachData_PerformAttach(const NiPointer<NiNode>& a
     if (childRef)
     {
         if (childRef->Get3D())
-            apPerformAttachFunc(*childRef, aspParent.m_pObject, RunMultiboundTest);
+            apPerformAttachFunc(*childRef, aspParent, RunMultiboundTest);
         childRef->handle.DecRefHandle();
     }
 }

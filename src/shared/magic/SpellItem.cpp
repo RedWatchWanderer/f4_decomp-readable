@@ -1477,12 +1477,12 @@ struct Obj {
 float SpellItem_GetRange(Obj* self) { return self->data_fRange; }
 
 // @f4 0x14007daf0  shared/magic/SpellItem.cpp:326
-struct VT { char pad[0x38]; void* (*fn)(void*, uint32_t); };
+struct VT { char pad[0x38]; void* (*GetEquipSlot)(void*, uint32_t); };
 bool SpellItem_IsTwoHanded(char* self)
 {
     void* o = self + 0xd0;
     VT* vt = *(VT**)o;
-    void* pslot = vt->fn(o, 0);
+    void* pslot = vt->GetEquipSlot(o, 0);
     return pslot && (*(uint8_t*)((char*)pslot + 0x38) & 1);
 }
 
@@ -1529,7 +1529,7 @@ public:
     virtual void v05();
     virtual void CopyComponent(BaseFormComponent* apComponent);
     virtual void* GetEquipType();
-    virtual void SetEquipTypeID(unsigned int auiEquipType);
+    virtual void SetEquipSlot(unsigned int auiEquipType);
 
     BGSEquipSlot* pEquipSlot; // 0x08
 };
@@ -1595,7 +1595,7 @@ void SpellItem::LoadMagicItemChunk(TESFile* apFile, CHUNK_ID apChunkID)
         {
             unsigned int uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));
-            equipType.SetEquipTypeID(uitempint);
+            equipType.SetEquipSlot(uitempint);
         }
         break;
     case DESC_ID:

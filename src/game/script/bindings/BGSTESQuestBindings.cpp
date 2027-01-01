@@ -591,7 +591,7 @@ struct Holder {
 // Reports entry 80 as "Quest".  src: STRING "Quest"
 void GameScript_BindTESQuestTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(80, "Quest");
+    holder->pPtr->RegisterObjectType(80, "Quest");
 }
 
 // @f4 0x141449980  game/script/bindings/BGSTESQuestBindings.cpp:425
@@ -4138,10 +4138,9 @@ uint64_t* BSScript_TypeTraits_BGSBaseAlias_QTypeInfo_BGSTESQuestBindings_2(uint6
 namespace ns_GameScript_QuestCallbackMgr_WaitForQuestStart_BGSTESQuestBindings {
 uint64_t GameScript_QuestCallbackMgr_WaitForQuestStartImpl(uint64_t, uint64_t, uint8_t, uint32_t, uint32_t, uint64_t);
 
-uint64_t GameScript_QuestCallbackMgr_WaitForQuestStart_BGSTESQuestBindings(uint64_t self, uint64_t auiQuestFormID, uint64_t auiStageToSet, uint64_t auiStackID, uint64_t apVM)
+void GameScript_QuestCallbackMgr_WaitForQuestStart_BGSTESQuestBindings(uint64_t self, uint64_t auiQuestFormID, uint64_t auiStageToSet, uint64_t auiStackID, uint64_t apVM)
 {
-    const uint64_t callResult1 = GameScript_QuestCallbackMgr_WaitForQuestStartImpl(self, auiQuestFormID, 1, static_cast<uint32_t>(auiStageToSet), static_cast<uint32_t>(auiStackID), apVM);
-    return callResult1;
+    GameScript_QuestCallbackMgr_WaitForQuestStartImpl(self, auiQuestFormID, 1, static_cast<uint32_t>(auiStageToSet), static_cast<uint32_t>(auiStackID), apVM);
 }
 }   // namespace ns_GameScript_QuestCallbackMgr_WaitForQuestStart_BGSTESQuestBindings
 
@@ -4150,9 +4149,9 @@ namespace ns_GameScript_QuestCallbackMgr_WaitForQuestStart_BGSTESQuestBindings_2
 void* GameScript_QuestCallbackMgr_WaitForQuestStartImpl(void* a, void* b, void* c, void* d, unsigned int e, void* f);
 
 // src: reasoned; forwards to GameScript_QuestCallbackMgr_WaitForQuestStartImpl with two null arguments in between. Name unknown.
-void* GameScript_QuestCallbackMgr_WaitForQuestStart_BGSTESQuestBindings_2(void* a, void* auiQuestFormID, unsigned int auiStackID, void* apVM)
+void GameScript_QuestCallbackMgr_WaitForQuestStart_BGSTESQuestBindings_2(void* a, void* auiQuestFormID, unsigned int auiStackID, void* apVM)
 {
-    return GameScript_QuestCallbackMgr_WaitForQuestStartImpl(a, auiQuestFormID, 0, 0, auiStackID, apVM);
+    GameScript_QuestCallbackMgr_WaitForQuestStartImpl(a, auiQuestFormID, 0, 0, auiStackID, apVM);
 }
 }   // namespace ns_GameScript_QuestCallbackMgr_WaitForQuestStart_BGSTESQuestBindings_2
 
@@ -4283,10 +4282,10 @@ void BSFixedString_ctor_char(void* fixedString, const char* stateName);
 int atexit_atonexit(void (*destructor)());
 void atexit_BSScript_Constants_sStateVarNameC_BGSTESQuestBindings();
 
-int init_BSScript_Constants_sStateVarNameC_BGSTESQuestBindings()
+void init_BSScript_Constants_sStateVarNameC_BGSTESQuestBindings()
 {
     BSFixedString_ctor_char(sStateVarNameC_BGSTESQuestBindings, "::State");
-    return atexit_atonexit(&atexit_BSScript_Constants_sStateVarNameC_BGSTESQuestBindings);
+    atexit_atonexit(&atexit_BSScript_Constants_sStateVarNameC_BGSTESQuestBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESQuestBindings
 

@@ -282,8 +282,8 @@ void* TESRaceForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRaceForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRaceForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRaceForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRaceForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRaceForm);
 }
 
 // @f4 0x1429acc30  bsresource/bsresourcestreamer.h:162
@@ -291,8 +291,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRac
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRaceForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRaceForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRaceForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRaceForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRaceForm);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRaceForm
 
@@ -300,8 +300,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRaceForm(v
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESRaceForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESRaceForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESRaceForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESRaceForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESRaceForm);
 }
 
 // @f4 0x1429acc50  bscore/bscoremath.h:47

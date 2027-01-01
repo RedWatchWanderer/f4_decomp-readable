@@ -897,6 +897,16 @@ struct Cls {
     void* m_pkOstr;
 };
 
+struct NiBinaryStream {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual uint64_t DoWrite(float*, int);
+};
+
 extern "C" void NiMatrix3_SaveBinary(float* data, Cls* self)
 {
     for (int i = 0; i < 3; ++i) {
@@ -904,8 +914,7 @@ extern "C" void NiMatrix3_SaveBinary(float* data, Cls* self)
         for (int j = 0; j < 3; ++j) {
             void* obj = self->m_pkOstr;
             float value = *row;
-            void** vtbl = *reinterpret_cast<void***>(obj);
-            uint64_t r = reinterpret_cast<uint64_t(*)(void*, float*, int)>(vtbl[6])(obj, &value, 4);
+            uint64_t r = reinterpret_cast<NiBinaryStream*>(obj)->DoWrite(&value, 4);
             row += 4;
             *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(obj) + 8) += r;
         }

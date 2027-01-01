@@ -345,12 +345,11 @@ struct hkbBlendingTransitionEffect
 };
 
 
-int hkbBlendingTransitionEffect_deactivate(hkbBlendingTransitionEffect* apArg1)
+void hkbBlendingTransitionEffect_deactivate(hkbBlendingTransitionEffect* apArg1)
 {
     apArg1->m_timeRemaining = 0;
     apArg1->m_characterPoseAtBeginningOfTransition_m_size = 0;
     apArg1->m_initializeCharacterPose = 0;
-    return 0;
 }
 }   // namespace ns_hkbBlendingTransitionEffect_deactivate
 
@@ -698,7 +697,7 @@ void hkbBlendingTransitionEffect_operator_delete(GameObject* object, uint64_t in
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141ecd9e0

@@ -16,14 +16,6 @@
 
 // @f4 0x14093eda0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Capsule_2 {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float px, float py, float pz) : x(px), y(py), z(pz) {}
-};
 
 struct CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule {
     uint32_t u00;
@@ -67,14 +59,6 @@ NiPoint3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Capsule_2(Ni
 
 // @f4 0x14093eed0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Cone_2 {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float px, float py, float pz) : x(px), y(py), z(pz) {}
-};
 
 struct CombatMathUtilities_SweptShape_CombatMathUtilities_Cone {
     uint32_t u00;
@@ -16809,24 +16793,6 @@ bool CheckIntersection<SweptShape<AABB>, SweptShape<Point> >(const SweptShape<AA
 
 // @f4 0x140958a40  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_6 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator-(const NiPoint3 &right) const {
-    NiPoint3 result(*this);
-    result.x -= right.x;
-    result.y -= right.y;
-    result.z -= right.z;
-    return result;
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-};
 namespace CombatMathUtilities {
 class Shape {
 public:
@@ -16946,7 +16912,7 @@ bool CheckIntersection<SweptShape<AABB>, AABB>(const SweptShape<AABB> &arShape1,
     NiPoint3 sup1 = arShape1.Support(dir);
     NiPoint3 sup2 = arShape2.Support(-dir);
     simplex.Push(sup1 - sup2);
-    if (!(simplex.Back().dot(dir) >= 0.0f))
+    if (!(simplex.Back().Dot(dir) >= 0.0f))
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
@@ -25299,7 +25265,7 @@ extern char CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sw
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_4();
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_5();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_4();
-void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_5();
+float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_5();
 
 void CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_2()
 {

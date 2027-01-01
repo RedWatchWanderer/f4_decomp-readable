@@ -106,11 +106,11 @@ void BSByteBuffer_Clear(layout::BSByteBuffer* self)
 }
 
 // @f4 0x141b0a7a0  bscompanion/BSByteBuffer.cpp:93
-uint32_t BSByteBuffer_CopyDataTo(layout::BSByteBuffer* self, uint64_t aBuffer, uint64_t aSize)
+void BSByteBuffer_CopyDataTo(layout::BSByteBuffer* self, uint64_t aBuffer, uint64_t aSize)
 {
     const uint64_t value1 = self->Offset;
     const uint64_t value2 = reinterpret_cast<uint64_t>(self->pData);
-    return static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(aBuffer), static_cast<size_t>(aSize), reinterpret_cast<const void*>(value2), static_cast<size_t>((aSize < value1) ? aSize : value1)));
+    memcpy_s(reinterpret_cast<void*>(aBuffer), static_cast<size_t>(aSize), reinterpret_cast<const void*>(value2), static_cast<size_t>((aSize < value1) ? aSize : value1));
 }
 
 // @f4 0x141b0a880  bscompanion/BSByteBuffer.cpp:117

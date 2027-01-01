@@ -1,4 +1,6 @@
 // Functions of bsshader/ImageSpaceManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -37,6 +39,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/ImageSpaceManager.h"
 #include "layout/NiPointer_BSTriShape.h"
+#include "BSTArray.inl"
+#include "BSFixedString.h"
 
 // @f4 0x1427d9950  bsshader/ImageSpaceManager.cpp:152
 namespace ns_ImageSpaceManager_ctor {
@@ -447,10 +451,9 @@ void ResetOwner::ImageSpaceManager_ReloadShaders() {
 // @f4 0x1427da0a0  bsshader/ImageSpaceManager.cpp:956
 uint64_t ImageSpaceManager_RenderEffectRange(uint64_t, uint32_t, uint32_t, uint32_t, uint32_t);
 
-uint64_t ImageSpaceManager_RenderEndOfFrameEffects(uint64_t self, uint64_t aiSourceTarget, uint64_t aiDestTarget)
+void ImageSpaceManager_RenderEndOfFrameEffects(uint64_t self, uint64_t aiSourceTarget, uint64_t aiDestTarget)
 {
-    const uint64_t callResult1 = ImageSpaceManager_RenderEffectRange(self, 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x15), static_cast<uint32_t>(aiSourceTarget), static_cast<uint32_t>(aiDestTarget));
-    return callResult1;
+    ImageSpaceManager_RenderEffectRange(self, 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x15), static_cast<uint32_t>(aiSourceTarget), static_cast<uint32_t>(aiDestTarget));
 }
 
 // @f4 0x1427da0d0  bsshader/ImageSpaceManager.cpp:1093
@@ -720,7 +723,7 @@ uint64_t BSReadWriteLock_UnlockRead(uint64_t);
 
 extern unsigned char ImageSpaceManager_kBaseDataLock[];
 
-uint64_t ImageSpaceManager_ResetToBaseData(layout::ImageSpaceManager* self)
+void ImageSpaceManager_ResetToBaseData(layout::ImageSpaceManager* self)
 {
     BSReadWriteLock_LockForRead(reinterpret_cast<uintptr_t>(ImageSpaceManager_kBaseDataLock));
     ImageSpaceData_ClearModData(reinterpret_cast<uint64_t>(&self->kCurrentEOFData));
@@ -731,7 +734,8 @@ uint64_t ImageSpaceManager_ResetToBaseData(layout::ImageSpaceManager* self)
         const uint32_t value6 = *reinterpret_cast<uint32_t*>(&self->MotionBlurIntensity);
         *reinterpret_cast<uint32_t*>(&self->kCurrentEOFData.kModData.fDataA[19]) = value6;
         self->UseBokehDepthOfField = false;
-        return BSReadWriteLock_UnlockRead(reinterpret_cast<uintptr_t>(ImageSpaceManager_kBaseDataLock));
+        BSReadWriteLock_UnlockRead(reinterpret_cast<uintptr_t>(ImageSpaceManager_kBaseDataLock));
+        return;
     }
     const ImageSpaceBaseData* value4 = self->pBaseData;
     const uint64_t callResult3 = ImageSpaceData_SetBaseData(reinterpret_cast<uint64_t>(&self->kCurrentEOFData), reinterpret_cast<uint64_t>(value4));
@@ -739,7 +743,7 @@ uint64_t ImageSpaceManager_ResetToBaseData(layout::ImageSpaceManager* self)
     const uint32_t value7 = *reinterpret_cast<uint32_t*>(&self->MotionBlurIntensity);
     *reinterpret_cast<uint32_t*>(&self->kCurrentEOFData.kModData.fDataA[19]) = value7;
     self->UseBokehDepthOfField = false;
-    return BSReadWriteLock_UnlockRead(reinterpret_cast<uintptr_t>(ImageSpaceManager_kBaseDataLock));
+    BSReadWriteLock_UnlockRead(reinterpret_cast<uintptr_t>(ImageSpaceManager_kBaseDataLock));
 }
 
 // @f4 0x1427dac60  bsshader/ImageSpaceManager.cpp:1453
@@ -839,11 +843,6 @@ namespace ns_ImageSpaceManager_SetOverrideLUTData {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
-struct BSFixedString
-{
-    void* pData;
-};
 
 struct NiTexture
 {
@@ -974,10 +973,10 @@ void ImageSpaceManager::SetOverrideLUTData(const ImageSpaceLUTData* apLUTData)
 void* ImageSpaceEffectRadialBlur_GetBoundParams(void* a, void* b, void* scratch);
 
 // Calls ImageSpaceEffectRadialBlur_GetBoundParams with a scratch value in the third argument's slot.
-void* ImageSpaceManager_GetRadialBlurCenterFromWorldBound(void* aWorldBound, void* aCenter)
+void ImageSpaceManager_GetRadialBlurCenterFromWorldBound(void* aWorldBound, void* aCenter)
 {
     char scratch;
-    return ImageSpaceEffectRadialBlur_GetBoundParams(aWorldBound, aCenter, &scratch);
+    ImageSpaceEffectRadialBlur_GetBoundParams(aWorldBound, aCenter, &scratch);
 }
 
 // @f4 0x1427db1b0  bsshader/ImageSpaceManager.cpp:693
@@ -2227,9 +2226,6 @@ void ImageSpaceManager::UpdateLUTData(ImageSpaceLUTData& arDest, const ImageSpac
 
 // @f4 0x1427e16d0  bsshader/ImageSpaceManager.cpp:714
 namespace ns_ImageSpaceManager_lambda_f7114b51_operator_call {
-struct BSFixedString {
-    const char* pData;
-};
 
 struct NiTexture {
     virtual void LocalUnk00() = 0;
@@ -18088,23 +18084,7 @@ void* ImageSpaceLUTData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_ImageSpaceLUTData_scalar_deleting_dtor
 
 // @f4 0x1428019f0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_char_BSTArrayHeapAllocator_Add_ImageSpaceManager {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(char* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t CharPtrArray::Add(char* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(char*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<char**>(data)[iindex]) char*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_Add_ImageSpaceManager
+template unsigned int BSTArray<char const*, BSTArrayHeapAllocator>::Add(const char* const&);
 
 // @f4 0x142801a70  bsgraphics/win32/BSGraphicsRenderer.inl:1731
 namespace ns_BSGraphics_Renderer_ApplyConstantGroupPS {

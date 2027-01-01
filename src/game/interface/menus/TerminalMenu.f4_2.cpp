@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/TerminalMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -39,6 +40,8 @@
 #include "enums/BSResource.h"
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "enums/LOCK_LEVEL.h"
+#include "BSFixedString.h"
+#include "Actor.h"
 
 // @f4 0x140bc94d0  game/interface/menus/TerminalMenu.cpp:2141
 #pragma push_macro("SF_INLINE")
@@ -262,15 +265,6 @@ namespace ns_TerminalMenu_UpdateBackButtonText {
 enum UI_MESSAGE_TYPE
 {
     UIMT_USER_EVENT = 6
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-private:
-    void* pData;
 };
 
 class BSUIMessageData
@@ -2532,13 +2526,6 @@ void ParseDictionaryFile() {
 
 // @f4 0x140bcce20  game/interface/menus/TerminalMenu.cpp:809
 namespace ns_HackingGame_Update {
-class BSFixedString {
-public:
-  const char *pData;
-  BSFixedString(const char *);
-  BSFixedString(const BSFixedString &);
-  ~BSFixedString();
-};
 class TerminalMenu;
 class TutorialEvent {
 public:
@@ -2755,10 +2742,6 @@ public:
 };
 extern void TESObjectREFR_UnLock(TESObjectREFR *self);
 
-class Actor {
-public:
-  void RewardExperience(float afAmount, bool abDirect, TESObjectREFR *apActionTarget, TESObjectWEAP *apKillWeapon);
-};
 class PlayerCharacter;
 extern PlayerCharacter *pPlayer;
 class PlayerCharacter : public Actor {
@@ -2798,13 +2781,6 @@ public:
   void SetDisplayText(const char *apText);
 };
 
-class BSFixedString {
-public:
-  const char *pData;
-  BSFixedString(const char *);
-  BSFixedString(const BSFixedString &);
-  ~BSFixedString();
-};
 class TutorialEvent {
 public:
   BSFixedString EventName;

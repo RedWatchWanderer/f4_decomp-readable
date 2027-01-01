@@ -7,6 +7,7 @@
 #include "NiMatrix3.h"
 #include "types/NiCamera.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x141cf7f90  bsmain/BSBezierCurve.cpp:287
 namespace ns_BSBezierCurve_GenerateDebugGeometry {
@@ -33,10 +34,6 @@ public:
   void Update(NiUpdateData &);
 };
 class NiNode : public NiAVObject {};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-};
 class BSGeometryConstructor {
   char TriShapeConstructor[40], LinesConstructor[40];
   NiPointer<NiNode> spParentNode;
@@ -84,7 +81,7 @@ void BSBezierCurve::GenerateDebugGeometry(NiPointer<NiNode> &arspNode,
                                           float afControlPointGeometryRadius,
                                           unsigned auiNumDisplaySamples,
                                           float afSampleGeometryRadius) const {
-  BSGeometryConstructor geomConstructor(arspNode.m_pObject);
+  BSGeometryConstructor geomConstructor(arspNode);
   for (unsigned i = 0; i < PointsA.size; ++i)
     geomConstructor.AddSphere(afControlPointGeometryRadius, PointsA[i],
                               NiColorA(1, 0, 1, 1), NiMatrix3_IDENTITY, 0);
@@ -95,6 +92,6 @@ void BSBezierCurve::GenerateDebugGeometry(NiPointer<NiNode> &arspNode,
   }
   geomConstructor.Flush();
   NiUpdateData updateData;
-  arspNode.m_pObject->Update(updateData);
+  arspNode->Update(updateData);
 }
 }   // namespace ns_BSBezierCurve_GenerateDebugGeometry

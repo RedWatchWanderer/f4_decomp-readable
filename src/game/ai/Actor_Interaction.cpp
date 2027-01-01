@@ -773,13 +773,20 @@ struct Cls {
 };
 
 
+struct RefrInteraction {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual int QInteractMethod();
+};
+
 extern "C" int Actor_Interaction_lambda_7d285814_operator_call(Cls* self, layout::BSTSmartPointer_RefrInteraction* aspInteraction)
 {
     void* rcx = aspInteraction->pPtr;
     int interactionResult = 1;
     if (rcx != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(rcx);
-        int r = reinterpret_cast<int(*)(void*)>(vtbl[3])(rcx);
+        int r = reinterpret_cast<RefrInteraction*>(rcx)->QInteractMethod();
         if (r == interactionResult) {
             void* pinteraction = aspInteraction->pPtr;
             if (pinteraction != nullptr) {
@@ -924,7 +931,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Interaction() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Interaction() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -933,7 +940,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Interaction);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Interaction);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Interaction
 
@@ -1060,10 +1067,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_Actor_Interaction {
 extern float fHk2BSScaleSC_Actor_Interaction;
 extern float fBS2HkScaleSC_Actor_Interaction;
 
-float init_bhkConvert_fBS2HkScaleSC_Actor_Interaction()
+void init_bhkConvert_fBS2HkScaleSC_Actor_Interaction()
 {
     fBS2HkScaleSC_Actor_Interaction = 1.0f / fHk2BSScaleSC_Actor_Interaction;
-    return 1.0f / fHk2BSScaleSC_Actor_Interaction;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Actor_Interaction
 

@@ -58,7 +58,7 @@ class MagicTarget {
 public:
   struct Methods {
     void *methods[8];
-    float (*effectiveness)(MagicTarget *, MagicItem *, EffectItem *, void *);
+    float (*CheckResistance)(MagicTarget *, MagicItem *, EffectItem *, void *);
   };
   Methods *methods;
 };
@@ -66,7 +66,7 @@ class Actor {
 public:
   struct Methods {
     void *actorMethods[192];
-    bool (*isDead)(Actor *, bool);
+    bool (*IsDead)(Actor *, bool);
   };
   Methods *methods;
   char form[0x58 - 8];
@@ -100,7 +100,7 @@ bool Actor::WouldSpellKill(Actor *apCaster, MagicItem *apSpell, bool abDualCast,
                            bool abIncludeArea) {
   if (!apSpell || Actor_GetEssential(this, false) || !Actor_CanKillMe(this, apCaster))
     return false;
-  bool bresult = methods->isDead(this, false);
+  bool bresult = methods->IsDead(this, false);
   arfWhen = 0;
   arfDamage = 0;
   float finstantHealthDamage = 0, ftimedHealthDamage = 0, ftimeOfDeath = 0;
@@ -132,7 +132,7 @@ bool Actor::WouldSpellKill(Actor *apCaster, MagicItem *apSpell, bool abDualCast,
         fmagnitude *= fpower;
     }
     fmagnitude *=
-        magicTarget.methods->effectiveness(&magicTarget, apSpell, peffect, 0);
+        magicTarget.methods->CheckResistance(&magicTarget, apSpell, peffect, 0);
     finstantHealthDamage += fmagnitude;
     if (fduration > 0) {
       ftimedHealthDamage += fduration * fmagnitude;

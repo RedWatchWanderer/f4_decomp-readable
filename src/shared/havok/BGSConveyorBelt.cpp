@@ -930,9 +930,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -954,13 +954,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = BGSConveyorBelt_lambda_35216c8d_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -981,9 +981,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -1005,13 +1005,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_9ecf11c3(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = BGSConveyorBelt_lambda_9ecf11c3_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -1032,9 +1032,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -1056,13 +1056,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_fc2cdbda(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = BGSConveyorBelt_lambda_fc2cdbda_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -1878,11 +1878,6 @@ void bhkAutoWorldMark::MarkWorld() {
 namespace ns_BGSConveyorBelt_ConveyorBelt_OnDetach {
 // addr: 0x140058e50
 // src: public PC_PDB_2019 0x140058e50
-
-class BSFixedString {
-public:
-    void* pData;
-};
 
 class NiAVObject {
 public:
@@ -2771,7 +2766,7 @@ uint64_t hknpWorld_getMaterialLibrary(int64_t self)
 
 // @f4 0x140059890  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hknpLinearSurfaceVelocity_setAndDontIncrementRefCount {
-struct LocalVT { char pad[0x18]; void (*dtor)(void*); };
+struct LocalVT { char pad[0x18]; void (*deleteThisReferencedObject)(void*); };
 struct hknpLinearSurfaceVelocity { LocalVT* vt; uint32_t m_memSizeAndRefCount; };
 
 void hkRefPtr_hknpLinearSurfaceVelocity_setAndDontIncrementRefCount(hknpLinearSurfaceVelocity** self, hknpLinearSurfaceVelocity* e)
@@ -2784,7 +2779,7 @@ void hkRefPtr_hknpLinearSurfaceVelocity_setAndDontIncrementRefCount(hknpLinearSu
             n = (o & 0xffff0000u) | ((o - 1) & 0xffffu);
         } while (_InterlockedCompareExchange((long*)&old->m_memSizeAndRefCount, n, o) != o);
         if ((uint16_t)n == 0)
-            old->vt->dtor(old);
+            old->vt->deleteThisReferencedObject(old);
     }
     *self = e;
 }
@@ -2795,9 +2790,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyor
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyorBelt()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyorBelt()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyorBelt);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyorBelt);
 }
 
 // @f4 0x1429a2a80  bsresource/bsresourcestreamer.h:162
@@ -2806,9 +2801,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorB
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorBelt()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorBelt()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorBelt);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorBelt);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorBelt
 
@@ -2821,10 +2816,10 @@ void atexit_BGSConveyorBelt_ConveyorBeltVelocityNodeNameSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ConveyorBeltVelocityNode" string and schedules its release.  src: STRING "ConveyorBeltVelocityNode"
-int init_BGSConveyorBelt_ConveyorBeltVelocityNodeNameSC()
+void init_BGSConveyorBelt_ConveyorBeltVelocityNodeNameSC()
 {
     BSFixedString_ctor_char(&ConveyorBeltVelocityNodeNameSC, "ConveyorBeltVelocityNode");
-    return atexit_atonexit(atexit_BGSConveyorBelt_ConveyorBeltVelocityNodeNameSC);
+    atexit_atonexit(atexit_BGSConveyorBelt_ConveyorBeltVelocityNodeNameSC);
 }
 }   // namespace ns_init_BGSConveyorBelt_ConveyorBeltVelocityNodeNameSC
 
@@ -2837,10 +2832,10 @@ void atexit_BGSConveyorBelt_ConveyorBeltsNodeNameSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ConveyorBeltsNode" string and schedules its release.  src: STRING "ConveyorBeltsNode"
-int init_BGSConveyorBelt_ConveyorBeltsNodeNameSC()
+void init_BGSConveyorBelt_ConveyorBeltsNodeNameSC()
 {
     BSFixedString_ctor_char(&ConveyorBeltsNodeNameSC, "ConveyorBeltsNode");
-    return atexit_atonexit(atexit_BGSConveyorBelt_ConveyorBeltsNodeNameSC);
+    atexit_atonexit(atexit_BGSConveyorBelt_ConveyorBeltsNodeNameSC);
 }
 }   // namespace ns_init_BGSConveyorBelt_ConveyorBeltsNodeNameSC
 

@@ -20,7 +20,7 @@ struct ThreadContext
 struct AllocatorVtable
 {
     void* unk00;
-    void* (*unk08)(void* allocator, uint32_t size);
+    void* (*blockAlloc)(void* allocator, uint32_t size);
 };
 
 struct State
@@ -34,7 +34,7 @@ void* hkbPoseMatchingGenerator_createInternalState()
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     ThreadContext* context = (ThreadContext*)tls;
     AllocatorVtable* vtable = *(AllocatorVtable**)context->allocator;
-    State* state = (State*)vtable->unk08(context->allocator, 0x28);
+    State* state = (State*)vtable->blockAlloc(context->allocator, 0x28);
     if (state != 0)
     {
         state->flags = 0xffff0001;

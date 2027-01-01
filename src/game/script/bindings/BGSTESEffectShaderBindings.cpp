@@ -174,7 +174,7 @@ struct Holder {
 // Reports entry 88 as "EffectShader".  src: STRING "EffectShader"
 void GameScript_BindTESEffectShaderTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(88, "EffectShader");
+    holder->pPtr->RegisterObjectType(88, "EffectShader");
 }
 
 // @f4 0x1413e9380  bsmain/BSQueuedResourceCollection.h:216

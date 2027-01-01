@@ -7637,65 +7637,6 @@ void* std_Pop_heap_bnet_ElementNode_int64_bnet_ElementNode_lessThanKey(Entry* sr
 }
 }   // namespace ns_std_Pop_heap_bnet_ElementNode_int64_bnet_ElementNode_lessThanKey
 
-// @f4 0x1426df460
-namespace ns_std_Pop_heap_0_bnet_ElementNode_bnet_ElementNode_lessThanKey {
-// src: reasoned from the array-element move and cleanup calls in the target.
-extern "C" void std_Adjust_heap_bnet_ElementNode_int64_bnet_ElementNode_lessThanKey(void*, long long, long long, void*, bool) throw(...);
-extern "C" void bnet_impl_Array_dtor_ElementNode(void*);
-
-struct Inner {
-    unsigned long long m_first;
-    unsigned long long m_count;
-    unsigned long long m_data;
-    unsigned long long m_end;
-    ~Inner();
-};
-
-struct Outer {
-    unsigned int m_kind;
-    unsigned int m_pad;
-    unsigned long long m_08;
-    unsigned long long m_10;
-    unsigned long long m_18;
-    unsigned long long m_20;
-    Inner m_inner;
-};
-
-void std_Pop_heap_0_bnet_ElementNode_bnet_ElementNode_lessThanKey(Outer* base, Outer* onePast, bool flags)
-{
-    __declspec(align(16)) Outer temp;
-    temp.m_kind = onePast[-1].m_kind;
-    temp.m_08 = onePast[-1].m_08;
-    temp.m_10 = onePast[-1].m_10;
-    temp.m_18 = onePast[-1].m_18;
-    temp.m_20 = onePast[-1].m_20;
-    temp.m_inner.m_first = onePast[-1].m_inner.m_first;
-    temp.m_inner.m_count = onePast[-1].m_inner.m_count;
-    temp.m_inner.m_data = onePast[-1].m_inner.m_data;
-    onePast[-1].m_inner.m_count = 0;
-    onePast[-1].m_inner.m_data = 0;
-    temp.m_inner.m_end = onePast[-1].m_inner.m_end;
-    onePast[-1].m_kind = base->m_kind;
-    onePast[-1].m_08 = base->m_08;
-    onePast[-1].m_10 = base->m_10;
-    onePast[-1].m_18 = base->m_18;
-    onePast[-1].m_20 = base->m_20;
-    onePast[-1].m_inner.m_first = base->m_inner.m_first;
-    onePast[-1].m_inner.m_count = base->m_inner.m_count;
-    onePast[-1].m_inner.m_data = base->m_inner.m_data;
-    base->m_inner.m_count = 0;
-    base->m_inner.m_data = 0;
-    onePast[-1].m_inner.m_end = base->m_inner.m_end;
-    long long index = ((char*)onePast - (char*)base - 0x48) / 0x48;
-    std_Adjust_heap_bnet_ElementNode_int64_bnet_ElementNode_lessThanKey(base, 0, index, &temp, flags);
-}
-
-Inner::~Inner()
-{
-    bnet_impl_Array_dtor_ElementNode(this);
-}
-}   // namespace ns_std_Pop_heap_0_bnet_ElementNode_bnet_ElementNode_lessThanKey
-
 // @f4 0x1426df8c0
 namespace ns_std_Sort_heap_bnet_ElementNode_lessThanKey {
 struct HeapElem { char unk00[0x48]; };
@@ -11864,7 +11805,7 @@ InitObject* BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptO
     self->vtable = &BSTScatterTableKernel_deadbeef_BSScript_BoundScript_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -12424,7 +12365,7 @@ InitObject* BSTScrapHashMap_ctor_BSFixedString_BoundScript(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_BSScript_BoundScript_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

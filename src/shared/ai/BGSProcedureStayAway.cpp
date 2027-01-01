@@ -1,4 +1,7 @@
 // Functions of shared/ai/BGSProcedureStayAway in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
@@ -33,6 +36,7 @@
 #include "enums/BSContainer.h"
 #include "types/TESPackage.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -102,7 +106,6 @@ class BGSProcedureStayAway;
 extern "C" int Actor_GetProcessLevel(void*);
 extern "C" void BGSProcedureStayAway_UpdateExecState(void*, void*);
 extern "C" void BGSProcedureStayAwayExecState_ProcessHigh(void*, void*);
-struct Actor { char pad[0x300]; void* pCurrentProcess; };
 struct BGSProcessParams { Actor* rProcessingActor; };
 struct BGSProcessContext { BGSProcessParams* rParams; void* rExecState; };
 void BGSProcedureStayAway_Process(void* self, BGSProcessContext* arContext)
@@ -385,7 +388,6 @@ namespace ns_BGSProcedureStayAway_ProcessHigh {
 class BGSProcedureStayAway;
 extern "C" void BGSProcedureStayAway_UpdateExecState(void*, void*);
 extern "C" void BGSProcedureStayAwayExecState_ProcessHigh(void*, void*);
-struct Actor { char pad[0x300]; void* pCurrentProcess; };
 struct BGSProcessParams { Actor* rProcessingActor; };
 struct BGSProcessContext { BGSProcessParams* rParams; void* rExecState; };
 void BGSProcedureStayAway_ProcessHigh(void* self, BGSProcessContext* arContext)
@@ -1180,15 +1182,6 @@ uint32_t BGSProcedureStayAway_lambda_fb5cd639_operator_call(Functor* self, Form*
 
 // @f4 0x140028bd0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BGSProcedureStayAway {
-// src: PC_PDB_2019 0x140028bd0
-// BSTArray<BSPathingAvoidNode,BSTArrayHeapAllocator>::ConstructItems<BSPathingAvoidNode const&>
-// (Shared/AI/BGSProcedureStayAway.cpp)
-
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-};
 
 class BSPathingAvoidNode {
 public:
@@ -1846,38 +1839,10 @@ void* BGSProcedureStayAwayExecState::BGSProcedureStayAwayExecState_scalar_deleti
 }   // namespace ns_BGSProcedureStayAwayExecState_scalar_deleting_dtor
 
 // @f4 0x1400296c0  bscore/BSTArray.inl:584
-// A growable array of 32-bit values: the heap block plus the element count.
-struct UInt32Array
-{
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    inline uint32_t PushBack(const uint32_t& item)
-    {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-        uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(uint32_t));
-        if (index != 0xFFFFFFFF)
-            new (&static_cast<uint32_t*>(allocator.data)[index]) uint32_t(item);
-        return index;
-    }
-};
-
-// Appends one value to the array, growing it through the heap allocator when it is full.
-uint32_t BSTArray_Add_BGSProcedureStayAway(UInt32Array* array, const layout::BSPointerHandle_TESObjectREFR* value)
-{
-    return array->PushBack(value->iBits);
-}
+template unsigned int BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::Add(const BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>&);
 
 // @f4 0x140029720  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Add_BGSProcedureStayAway {
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    float x;
-    float y;
-    float z;
-};
 
 class BSPathingAvoidNode
 {
@@ -1917,82 +1882,26 @@ unsigned int BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::Add(const BSPa
 }   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Add_BGSProcedureStayAway
 
 // @f4 0x1400297c0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BGSProcedureStayAway {
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215;  // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>
-
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 4  /* sizeof(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BGSProcedureStayAway
+template unsigned int BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140029800  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_AddUninitialized {
-struct BSPathingAvoidNode;  // BSPathingAvoidNode
-
-// BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>
-struct BSPathingAvoidNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BSPathingAvoidNode {
+    uint32_t f[9];   // size 0x24
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPathingAvoidNodeArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 36  /* sizeof(BSPathingAvoidNode) */);
-}
 }   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_AddUninitialized::BSPathingAvoidNode, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140029840  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BGSProcedureStayAway {
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215;  // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>
-
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BGSProcedureStayAway
+template void BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140029870  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Clear {
-struct BSPathingAvoidNode;  // BSPathingAvoidNode
-
-// BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>
-struct BSPathingAvoidNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct BSPathingAvoidNode {
+    uint32_t f[9];   // size 0x24
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSPathingAvoidNodeArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Clear::BSPathingAvoidNode, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140029970  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_BGSProcedureStayAway_IProcedure_Destroy {
@@ -2017,9 +1926,7 @@ void BSTDerivedCreator<BGSProcedureStayAway, IProcedure>::Destroy(IProcedure* ap
 
 // @f4 0x140029990  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BGSProcedureStayAway()
-{
-}
+template void BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1400299a0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
@@ -2119,31 +2026,10 @@ void* BGSPackageDataTypeCheck_IAITarget_BGSPackageDataObjectList_GetTypeName()
 }   // namespace ns_BGSPackageDataTypeCheck_IAITarget_BGSPackageDataObjectList_GetTypeName
 
 // @f4 0x140029a50  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_BGSProcedureStayAway {
-void BSTArrayBase_InitialReserve(void*, void*, uint32_t, uint32_t);
-
-void BSTArray_InitialReserve_BGSProcedureStayAway(char* self, uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> f((BSTArrayHeapAllocator*)self);
-    BSTArrayBase_InitialReserve(self + 0x10, &f, aiReserveSize, 4);
-}
-}   // namespace ns_BSTArray_InitialReserve_BGSProcedureStayAway
+template bool BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140029a90  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BGSProcedureStayAway {
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215;  // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>
-
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 4  /* sizeof(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>) */);
-}
-}   // namespace ns_BSTArray_MoveItems_BGSProcedureStayAway
+template void BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140029ac0  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureStayAwayParamTypes {
@@ -2278,62 +2164,18 @@ void* BGSPackageDataObjectList_QTypeS()
 }   // namespace ns_BGSPackageDataObjectList_QTypeS
 
 // @f4 0x140029ba0  bscore/BSTArray.inl:1040
-void BSTArray_Remove_BGSProcedureStayAway(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 4);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140029c00  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint {
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215;  // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>
-
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array::BSTArray_RemoveFast_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, 4  /* sizeof(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>) */);
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint
+template void BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140029c60  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_SetAllocSize {
-struct BSPathingAvoidNode;  // BSPathingAvoidNode
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>
-struct BSPathingAvoidNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
+struct BSPathingAvoidNode {
+    uint32_t f[9];   // size 0x24
 };
-
-// Grows or shrinks the block to room for newSize items.
-void BSPathingAvoidNodeArray::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 36  /* sizeof(BSPathingAvoidNode) */);
-}
 }   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_SetAllocSize::BSPathingAvoidNode, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140029ca0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_BGSProcedureStayAway {
@@ -2395,7 +2237,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureStayAway() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureStayAway() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2404,7 +2246,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureStayAway);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureStayAway);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureStayAway
 
@@ -2412,8 +2254,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureStayAway(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureStayAway(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429a1b50  bsresource/bsresourcestreamer.h:162
@@ -2422,9 +2264,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedur
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureStayAway()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureStayAway()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureStayAway);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureStayAway);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureStayAway
 
@@ -2434,9 +2276,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPr
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSProcedureStayAway()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSProcedureStayAway()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSProcedureStayAway);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSProcedureStayAway);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSProcedureStayAway
 
@@ -2446,9 +2288,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedure
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureStayAway()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureStayAway()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureStayAway);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureStayAway);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureStayAway
 
@@ -2458,9 +2300,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureStayA
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureStayAway()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureStayAway()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureStayAway);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureStayAway);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureStayAway
 
@@ -2470,9 +2312,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedureSt
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedureStayAway()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedureStayAway()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedureStayAway);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedureStayAway);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedureStayAway
 
@@ -2482,9 +2324,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureStayAway
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureStayAway()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureStayAway()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureStayAway);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureStayAway);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureStayAway
 

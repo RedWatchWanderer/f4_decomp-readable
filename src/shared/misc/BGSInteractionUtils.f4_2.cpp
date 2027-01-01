@@ -1,4 +1,5 @@
 // Functions of shared/misc/BGSInteractionUtils in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -11,14 +12,10 @@
 #include "types/IAnimationEventDataForEachFunctor.h"
 #include "types/ClipGeneratorData.h"
 #include "types/BoundAnimationData.h"
+#include "BSFixedString.h"
 
 // @f4 0x140199410  shared/misc/BGSInteractionUtils.cpp:483
 namespace ns_InteractionUtils_CollectActionIdlesAndInteractionData {
-class BSFixedString {
-public:
-  ~BSFixedString() throw();
-  const char *data;
-};
 
 class ScrapHeap;
 class BSScrapArrayAllocator {
@@ -273,13 +270,6 @@ extern "C" {
 }
 
 class TESIdleForm;
-
-class BSFixedString {
-public:
-    void* pData;
-    ~BSFixedString();
-};
-
 
 struct BGSBehaviorRootData {
     BSFixedString str0;
@@ -636,15 +626,6 @@ public:
         }
     }
 };
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    const char* pData;
-};
-
-
 
 struct Unknown_SubGraphArray;
 struct Unknown_RootArray;

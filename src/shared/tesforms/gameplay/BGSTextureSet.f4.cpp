@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/BGSTextureSet in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "NiRefObject.h"
@@ -77,14 +78,6 @@ public:
     virtual uint32_t GetFormComponentType() const;
     virtual void InitializeDataComponent();
     void* TextureName;
-};
-// A shared, case-insensitive string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
 };
 // A NetImmerse object.  src: PC_PDB_2019 (class name)
 class NiObject : public NiRefObject {
@@ -190,16 +183,6 @@ public:
 	MEM_CONTEXT eOldContext;
 };
 
-class BSFixedString
-{
-public:
-	BSFixedString& operator=(const char* apString);
-
-	const char* pData;
-};
-
-
-
 class DecalData
 {
 public:
@@ -269,16 +252,6 @@ inline MemoryManager& MemoryManager::Instance()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 0x141b41d40
-    BSFixedString(const char* string);
-    // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 
 
@@ -382,14 +355,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-// src: RTTI
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* s);
-
-    const char* data;
-};
 
 struct Slot
 {
@@ -455,16 +420,6 @@ struct MemoryContextScope {
     uint32_t saved;
 };
 
-// src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 0x141b41ca0
-    BSFixedString();
-    // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // src: PC_PDB_2019 (class name)
 class BSShaderProperty {

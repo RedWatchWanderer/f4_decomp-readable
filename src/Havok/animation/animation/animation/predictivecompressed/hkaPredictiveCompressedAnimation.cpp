@@ -154,7 +154,7 @@ struct hkaPredictiveCompressedAnimation
 
 void hkaPredictiveCompressedAnimation_getCompressedDataOffset(void*, void*, void*, void*);
 
-int hkaPredictiveCompressedAnimation_getDataChunks(hkaPredictiveCompressedAnimation* apArg1, void* frame, void* delta, Object* apArg4)
+void hkaPredictiveCompressedAnimation_getDataChunks(hkaPredictiveCompressedAnimation* apArg1, void* frame, void* delta, Object* apArg4)
 {
     int tmp;
     int tmp2;
@@ -179,7 +179,6 @@ int hkaPredictiveCompressedAnimation_getDataChunks(hkaPredictiveCompressedAnimat
     int value4 = apArg1->m_floatData_m_size * 4;
     apArg4->m30 = value3;
     apArg4->m38 = value4;
-    return value4;
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_getDataChunks
 

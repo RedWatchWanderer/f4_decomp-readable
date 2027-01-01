@@ -2206,7 +2206,7 @@ struct TESObjectREFR;
 
 struct TESObjectREFRVtblAngle {
     uint8_t pad00[0x68];
-    bool (*SetModelState)(TESObjectREFR* ref, int state);
+    bool (*AddChange)(TESObjectREFR* ref, int state);
 };
 
 struct TESObjectREFR {
@@ -2234,7 +2234,7 @@ void TESObjectREFR::SetAngleOnReferenceX(float afx)
     data_Angle_x = afx;
 
     if (!loadedData) {
-        vtbl->SetModelState(this, 2);
+        vtbl->AddChange(this, 2);
         return;
     }
 
@@ -2243,7 +2243,7 @@ void TESObjectREFR::SetAngleOnReferenceX(float afx)
         return;
     }
 
-    if (!vtbl->SetModelState(this, 2)) {
+    if (!vtbl->AddChange(this, 2)) {
         return;
     }
 

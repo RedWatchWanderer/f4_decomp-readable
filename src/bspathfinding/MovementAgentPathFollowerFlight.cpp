@@ -870,7 +870,7 @@ public:
     virtual void v11();
     virtual void v12();
     virtual void ReadHandle(void* handle);
-    virtual void ReadFormHandle(void* handle);
+    virtual void DoReadPathingSolution(void* handle);
 };
 
 // src: RTTI (.?AVMovementAgentPathFollowerFlight@@); fields from this function
@@ -903,7 +903,7 @@ void MovementAgentPathFollowerFlight_LoadGame(MovementAgentPathFollowerFlightLoa
     stream->ReadFloat(&agent->fApproximateSolutionDistance);
     stream->ReadFloat(&agent->fSolutionDistanceTraveled);
     stream->ReadHandle(agent->unk58);
-    stream->ReadFormHandle(agent->unk60);
+    stream->DoReadPathingSolution(agent->unk60);
     stream->ReadFloat(&agent->State_fCurveDistanceTraveled);
     stream->ReadUInt32(&agent->uiCurPathNodeIndex);
     stream->ReadUInt32(&agent->uiLastPathNodeIndex);

@@ -1753,6 +1753,81 @@ struct Holder
     void* unkFF8;
 };
 
+namespace Scaleform {
+namespace GFx {
+struct DisplayObjectBase {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual void Unk3A();
+    virtual void Unk3B();
+    virtual void Unk3C();
+    virtual void Unk3D();
+    virtual void Unk3E();
+    virtual void Unk3F();
+    virtual void Unk40();
+    virtual void Unk41();
+    virtual void Unk42();
+    virtual void* GetFontManager();
+};
+}
+}
+
 void* Scaleform_GFx_DisplayObjContainer_GetFontManager(Holder* holder)
 {
     Object* primary = (Object*)holder->pRootNode;
@@ -1771,7 +1846,7 @@ void* Scaleform_GFx_DisplayObjContainer_GetFontManager(Holder* holder)
     Dispatch* object = (Dispatch*)dispatch;
     void (**vtable)(Dispatch*);
     vtable = *(void (***)(Dispatch*))object;
-    return ((void* (*)(Dispatch*))vtable[0x43])(object);
+    return reinterpret_cast<Scaleform::GFx::DisplayObjectBase*>(object)->GetFontManager();
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_GetFontManager
 
@@ -3155,7 +3230,7 @@ void Scaleform_GFx_InteractiveObject_DoMouseDrag(DisplayObjContainer* object, in
 void Scaleform_GFx_DisplayList_PropagateMouseEvent(uint8_t* context, EventId* data);
 void* Scaleform_RefCountNTSImpl_Release(DisplayObjContainer* object);
 
-void* Scaleform_GFx_DisplayObjContainer_PropagateMouseEvent(DisplayObjContainer* object, EventId* id)
+void Scaleform_GFx_DisplayObjContainer_PropagateMouseEvent(DisplayObjContainer* object, EventId* id)
 {
     if (object)
         ++object->RefCount;
@@ -3181,7 +3256,7 @@ void* Scaleform_GFx_DisplayObjContainer_PropagateMouseEvent(DisplayObjContainer*
         }
     }
 
-    return Scaleform_RefCountNTSImpl_Release(object);
+    Scaleform_RefCountNTSImpl_Release(object);
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_PropagateMouseEvent
 
@@ -3319,7 +3394,7 @@ public:
     struct VTable
     {
         void* slots[40];
-        void (*Slot40)(ASMovieRootBase* self, DisplayObjectBase* ch); // +0x140
+        void (*ResolveStickyVariables)(ASMovieRootBase* self, DisplayObjectBase* ch); // +0x140
     };
     VTable* vtbl;
 };
@@ -3367,7 +3442,7 @@ void DisplayObjContainer::ReplaceDisplayObject(const CharPosInfo& pos, DisplayOb
         ch->CharToDisplayObject_Unsafe()->SetName(name);
     mDisplayList.ReplaceDisplayObject(this, pos, ch);
     if (!name.IsEmpty() && ch->IsFlag7())
-        pASRoot->vtbl->Slot40(pASRoot, ch);
+        pASRoot->vtbl->ResolveStickyVariables(pASRoot, ch);
     SetDirtyFlag();
 }
 

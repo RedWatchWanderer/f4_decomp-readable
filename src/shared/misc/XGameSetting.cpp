@@ -202,8 +202,8 @@ unsigned char SettingCollectionMap_Setting_Get(Object* apThis, unsigned __int64 
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_XGameSetting;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_XGameSetting(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_XGameSetting);
+void init_BSResource_StreamerTraits_MaxKeyValue_XGameSetting(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_XGameSetting);
 }
 
 // @f4 0x142b60b80

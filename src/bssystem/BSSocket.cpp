@@ -17,10 +17,10 @@ struct WSAData {
 };
 
 // src: Windows import (WSAStartup); starts Winsock 2.2. Name unknown.
-int BSSocket_InitSDM()
+void BSSocket_InitSDM()
 {
     WSAData wsaData;
-    return WSAStartup(0x202, &wsaData);
+    WSAStartup(0x202, &wsaData);
 }
 }   // namespace ns_BSSocket_InitSDM
 
@@ -132,10 +132,10 @@ extern "C" __declspec(dllimport) int __stdcall shutdown(unsigned long long socke
 extern "C" __declspec(dllimport) int __stdcall WSAGetLastError();
 
 // src: Windows import (shutdown with SD_BOTH, then WSAGetLastError); shuts the socket down both ways. Name unknown.
-int BSSocket_Disconnect_uint64(unsigned long long socket)
+void BSSocket_Disconnect_uint64(unsigned long long socket)
 {
     shutdown(socket, 2);
-    return WSAGetLastError();
+    WSAGetLastError();
 }
 
 // @f4 0x141b67230  bssystem/BSSocket.cpp:77

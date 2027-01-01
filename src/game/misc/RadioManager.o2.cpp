@@ -1,4 +1,5 @@
 // Functions of game/misc/RadioManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -16,6 +17,7 @@
 #include "shared/ScatterEntry.h"
 #include "shared/NoOpFunctor.h"
 #include "Setting.h"
+#include "BSTEventSource.inl"
 
 // @f4 0x140cd52e0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
@@ -565,310 +567,16 @@ void BSTScatterTableBase_SetAtImpl_RadioManager_10(HashMap* map, const uint32_t*
 }
 
 // @f4 0x140cd6340  bscore/bstevent.h:166
-namespace ns_BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_PipboyFrequencyDetectionEvent(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock              mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t                 cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_PipboyFrequencyDetectionEvent(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_UnregisterSink
+namespace RadioManager { struct PipboyFrequencyDetectionEvent; }
+template void BSTEventSource<RadioManager::PipboyFrequencyDetectionEvent>::UnregisterSink(BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>*);
 
 // @f4 0x140cd64e0  bscore/bstevent.h:166
-namespace ns_BSTEventSource_RadioManager_PipboyRadioTuningEvent_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_PipboyRadioTuningEvent(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock              mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t                 cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_PipboyRadioTuningEvent(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_RadioManager_PipboyRadioTuningEvent_UnregisterSink
+namespace RadioManager { struct PipboyRadioTuningEvent; }
+template void BSTEventSource<RadioManager::PipboyRadioTuningEvent>::UnregisterSink(BSTEventSink<RadioManager::PipboyRadioTuningEvent>*);
 
 // @f4 0x140cd6680  bscore/bstevent.h:166
-namespace ns_BSTEventSource_UnregisterSink_RadioManager {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_PipboyTransmitterDetectionEvent(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock              mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t                 cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_PipboyTransmitterDetectionEvent(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_UnregisterSink_RadioManager
+namespace RadioManager { struct PipboyTransmitterDetectionEvent; }
+template void BSTEventSource<RadioManager::PipboyTransmitterDetectionEvent>::UnregisterSink(BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent>*);
 
 // @f4 0x142a9b8c0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RadioManager {
@@ -877,7 +585,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Rad
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RadioManager() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RadioManager() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -886,7 +594,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RadioM
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RadioManager);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RadioManager);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RadioManager
 
@@ -1425,9 +1133,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object TheInitialLoadListener is statically initialised with the `anonymous namespace'::InitialLoadListener vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::InitialLoadListener object.
-int RegisterExitDestructor_InitialLoadListener()
+void RegisterExitDestructor_InitialLoadListener()
 {
-    return atexit_atonexit(atexit_TheInitialLoadListener);
+    atexit_atonexit(atexit_TheInitialLoadListener);
 }
 }   // namespace ns_init_TheInitialLoadListener
 
@@ -1438,9 +1146,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object TheLoadGameListener is statically initialised with the `anonymous namespace'::LoadGameListener vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::LoadGameListener object.
-int RegisterExitDestructor_LoadGameListener()
+void RegisterExitDestructor_LoadGameListener()
 {
-    return atexit_atonexit(atexit_TheLoadGameListener);
+    atexit_atonexit(atexit_TheLoadGameListener);
 }
 }   // namespace ns_init_TheLoadGameListener
 
@@ -1451,9 +1159,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object ThePlayerCellListener is statically initialised with the `anonymous namespace'::PlayerCellListener vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::PlayerCellListener object.
-int RegisterExitDestructor_PlayerCellListener()
+void RegisterExitDestructor_PlayerCellListener()
 {
-    return atexit_atonexit(atexit_ThePlayerCellListener);
+    atexit_atonexit(atexit_ThePlayerCellListener);
 }
 }   // namespace ns_init_ThePlayerCellListener
 
@@ -1464,9 +1172,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object TheWorkshopListener is statically initialised with the `anonymous namespace'::WorkshopListener vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::WorkshopListener object.
-int RegisterExitDestructor_WorkshopListener()
+void RegisterExitDestructor_WorkshopListener()
 {
-    return atexit_atonexit(atexit_TheWorkshopListener);
+    atexit_atonexit(atexit_TheWorkshopListener);
 }
 }   // namespace ns_init_TheWorkshopListener
 
@@ -1578,10 +1286,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_RadioManager {
 extern float fHk2BSScaleSC_RadioManager;
 extern float fBS2HkScaleSC_RadioManager;
 
-float init_bhkConvert_fBS2HkScaleSC_RadioManager()
+void init_bhkConvert_fBS2HkScaleSC_RadioManager()
 {
     fBS2HkScaleSC_RadioManager = 1.0f / fHk2BSScaleSC_RadioManager;
-    return 1.0f / fHk2BSScaleSC_RadioManager;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_RadioManager
 

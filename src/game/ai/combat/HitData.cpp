@@ -1432,7 +1432,7 @@ struct BSPHandle
 struct HandleRefVtbl
 {
     void* destructor;
-    void (*deleteThis)(void* self);
+    void (*DeleteThis)(void* self);
 };
 
 struct BSHandleRefObject
@@ -1589,7 +1589,7 @@ float HitData::DetermineCriticalDamage()  // src: PC_PDB_2019 0x140fc1b00
                 bcritical = true;
             BSHandleRefObject* ref = &spsource.m_pObject->handleRef;
             if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
-                ref->vtable->deleteThis(ref);
+                ref->vtable->DeleteThis(ref);
         }
     }
 
@@ -1632,14 +1632,14 @@ float HitData::DetermineCriticalDamage()  // src: PC_PDB_2019 0x140fc1b00
     {
         BSHandleRefObject* ref = &sptarget.m_pObject->handleRef;
         if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
-            ref->vtable->deleteThis(ref);
+            ref->vtable->DeleteThis(ref);
     }
 
     if (spaggressor.m_pObject != nullptr)
     {
         BSHandleRefObject* ref = &spaggressor.m_pObject->handleRef;
         if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
-            ref->vtable->deleteThis(ref);
+            ref->vtable->DeleteThis(ref);
     }
 
     return result;
@@ -2376,7 +2376,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hit
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HitData() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HitData() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2385,7 +2385,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HitDat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HitData);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HitData);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HitData
 

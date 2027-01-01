@@ -45,7 +45,7 @@ struct _14144f010_VM {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, _14144f010_TypeInfo** out);
+    virtual bool GetScriptObjectType(uint32_t kind, _14144f010_TypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -59,7 +59,7 @@ struct _14144f010_VM {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual _14144f010_Policy* GetPolicy();
+    virtual _14144f010_Policy* GetObjectHandlePolicy();
 };
 
 extern "C" {
@@ -122,7 +122,7 @@ _14144f010_Variable* BSScript_Internal_CreateVarFromValue_TESQuest_2(_14144f010_
             _14144f010_VarType tmp;
             _14144f010_VarType def;
             _14144f010_VarType* p;
-            if (vm->ResolveType(0x50, &tp.pPtr)) {
+            if (vm->GetScriptObjectType(0x50, &tp.pPtr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -133,11 +133,11 @@ _14144f010_Variable* BSScript_Internal_CreateVarFromValue_TESQuest_2(_14144f010_
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         _14144f010_ObjPtr objPtr;
-        void* handle = vm->GetPolicy()->GetHandle(0x50, obj);
+        void* handle = vm->GetObjectHandlePolicy()->GetHandle(0x50, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (vm->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_TESQuest_BGSTESTopicInfoBindings(&objPtr.ptr, obj, vm->GetPolicy(), vm);
+                BSScript_Internal_BindCObject_TESQuest_BGSTESTopicInfoBindings(&objPtr.ptr, obj, vm->GetObjectHandlePolicy(), vm);
             }
         }
         if (objPtr.ptr) {

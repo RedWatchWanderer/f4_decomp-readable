@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/BGSLocAlias in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <string.h>
@@ -21,6 +22,7 @@
 #include "types/BGSLocation.h"
 #include "types/TESConditionItem.h"
 #include "enums/BSContainer.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1219,25 +1221,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSBaseAlias_BSTScatterTableDefaultK
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSBaseAlias_BSTScatterTableDefaultKVStorage
 
 // @f4 0x14056bbb0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Clear {
-struct BGSBaseAlias;  // BGSBaseAlias
-
-// BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>
-struct BGSBaseAliasPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSBaseAliasPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Clear
+template void BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14056bbe0  shared/tesforms/character/BGSLocAlias.h:88
 // BGSLocAlias_ClearExternalQuest: clears the pointer at +0x38.
@@ -1519,17 +1503,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_BGSBaseAlias_Hash(void* unused, const 
 }
 
 // @f4 0x14056c020  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_MoveItems {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14056c060  shared/tesforms/character/BGSLocAlias.h:87
 namespace ns_BGSLocAlias_QExternalQuest {
@@ -1736,23 +1710,7 @@ void BSTScatterTable<uint64_t, uint64_t, WorldCellSecondaryMapTag>::Grow() {
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSBaseAlias_uint
 
 // @f4 0x14056c210  bscore/BSTArray.inl:1040
-void BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x14056c270  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_BGSBaseAlias_uint {

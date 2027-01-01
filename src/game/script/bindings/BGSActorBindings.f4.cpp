@@ -1,4 +1,5 @@
 // Functions of game/script/bindings/BGSActorBindings in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -68,18 +69,10 @@
 #include "enums/HitData_Flag.h"
 #include "layout/Actor.h"
 #include "layout/OBJ_REFR.h"
+#include "NiPointer.h"
 
 // @f4 0x1413865c0  game/script/bindings/BGSActorBindings.cpp:151
 namespace ns_GameScript_PlayIdleAction {
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;
-};
 
 
 // src: PC_PDB_2019 (ActionInput)
@@ -290,21 +283,6 @@ bool PlayIdleAction(Actor* apActor, BGSAction* apAction, TESObjectREFR* apTarget
 // @f4 0x141386fa0  game/script/bindings/BGSActorBindings.cpp:406
 namespace ns_GameScript_ResurrectFunctor_operator_call {
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();                                        // src: PC_PDB_2019 0x141b41ca0
-    BSFixedString(const char* apString);                    // src: PC_PDB_2019 0x141b41d40
-    ~BSFixedString();                                       // src: PC_PDB_2019 0x141b41e60
-    BSFixedString& operator=(const char* apString);         // src: PC_PDB_2019 0x141b41e70
-    BSFixedString& operator=(const BSFixedString& arOther); // src: PC_PDB_2019 0x141b41ed0
-
-    // src: reasoned name (pooled strings are equal when they are the same entry)
-    bool operator==(const BSFixedString& arOther) const { return pString == arOther.pString; }
-
-    const char* pString;
-};
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -388,12 +366,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-// src: PC_PDB_2019 (Actor; its first own virtual function follows the shared table in slot CC)
-class Actor : public TESObjectREFR
-{
-public:
-    virtual void Resurrect(bool abResetInventory, bool abAttach3D);    // src: PC_PDB_2019 0x140d78d50
-};
 
 // src: PC_PDB_2019 (NiPointer<Actor>)
 template <class T>
@@ -619,9 +591,6 @@ BSScript::Variable GameScript::ResurrectFunctor::operator()()
 
 // @f4 0x1413870f0  game/script/bindings/BGSActorBindings.cpp:419
 namespace ns_GameScript_ResurrectFunctor_SaveImpl {
-// src: RTTI (Actor)
-class Actor : public TESObjectREFR {
-};
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<Actor>)
 template <class T>
@@ -785,16 +754,6 @@ bool ResurrectFunctor::SaveImpl(BSStorage& arStorage) const
 
 // @f4 0x141387360  game/script/bindings/BGSActorBindings.cpp:486
 namespace ns_GameScript_mem_Actor_HasPerk {
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    const char* text;
-};
 
 namespace BSScript {
 
@@ -1025,14 +984,6 @@ void PapyrusDispatch(IVirtualMachine* apVM, uint32_t auiStackID, void* apSelf, v
 namespace ns_GameScript_mem_Actor_HasMagicEffectWithKeyword {
 class MagicItem;
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 namespace BSScript
 {
@@ -1161,15 +1112,6 @@ bool GameScript_mem_Actor_HasMagicEffectWithKeyword(BSScript::IVirtualMachine* a
 
 // @f4 0x1413876a0  game/script/bindings/BGSActorBindings.cpp:578
 namespace ns_GameScript_mem_Actor_AddSpell {
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;
-};
 
 // src: PC_PDB_2019 (TESFullName)
 class TESFullName
@@ -1354,14 +1296,6 @@ public:
     bool HasSpell(SpellItem* apSpell);
 };
 
-// src: PC_PDB_2019 BSFixedString
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* pData;
-};
 
 namespace BSScript
 {
@@ -1785,12 +1719,6 @@ namespace GameScript
 
 // @f4 0x141388140  game/script/bindings/BGSActorBindings.cpp:902
 namespace ns_GameScript_mem_Actor_EquipItem {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 namespace BSScript {
 class ErrorLogger {
@@ -2079,16 +2007,6 @@ void* ForceEmit = &mem_Actor_EquipItem;
 
 // @f4 0x141388620  game/script/bindings/BGSActorBindings.cpp:997
 namespace ns_GameScript_mem_Actor_EquipSpell {
-class BSFixedString {
-public:
-    __forceinline BSFixedString() {
-        BSFixedString_ctor();
-    }
-    ~BSFixedString();
-    void BSFixedString_ctor();
-
-    void* data;
-};
 
 namespace BSScript {
 
@@ -2211,14 +2129,6 @@ void GameScript_mem_Actor_EquipSpell(BSScript::IVirtualMachine* apVM, uint32_t a
 
 // @f4 0x141388af0  game/script/bindings/BGSActorBindings.cpp:1131
 namespace ns_GameScript_mem_Actor_GetEquippedSpell {
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 namespace BSScript
 {
@@ -2381,14 +2291,6 @@ SpellItem* GameScript_mem_Actor_GetEquippedSpell(BSScript::IVirtualMachine* apVM
 
 // @f4 0x141388d00  game/script/bindings/BGSActorBindings.cpp:1194
 namespace ns_GameScript_mem_Actor_GetFactionRank {
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 namespace BSScript
 {
@@ -2511,14 +2413,6 @@ int GameScript_mem_Actor_GetFactionRank(BSScript::IVirtualMachine* apVM, unsigne
 
 // @f4 0x141389010  game/script/bindings/BGSActorBindings.cpp:1319
 namespace ns_GameScript_mem_Actor_HasAssociation {
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 namespace BSScript
 {
@@ -2677,14 +2571,6 @@ bool GameScript_mem_Actor_HasAssociation(BSScript::IVirtualMachine* apVM, unsign
 
 // @f4 0x1413891f0  game/script/bindings/BGSActorBindings.cpp:1388
 namespace ns_GameScript_mem_Actor_HasParentRelationship {
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 namespace BSScript
 {
@@ -3297,13 +3183,6 @@ namespace ns_GameScript_mem_Actor_ModFactionRank {
 
 extern Actor* TESObjectREFR_pPlayerRefr;
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
-
 namespace BSScript {
 
 class ICachedErrorMessage {
@@ -3408,21 +3287,6 @@ void GameScript_mem_Actor_ModFactionRank(BSScript::IVirtualMachine* apVM, unsign
 // @f4 0x141389c60  game/script/bindings/BGSActorBindings.cpp:1780
 namespace ns_GameScript_MoveToPackLocFunctor_operator_call {
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();                                        // src: PC_PDB_2019 0x141b41ca0
-    BSFixedString(const char* apString);                    // src: PC_PDB_2019 0x141b41d40
-    ~BSFixedString();                                       // src: PC_PDB_2019 0x141b41e60
-    BSFixedString& operator=(const char* apString);         // src: PC_PDB_2019 0x141b41e70
-    BSFixedString& operator=(const BSFixedString& arOther); // src: PC_PDB_2019 0x141b41ed0
-
-    // src: reasoned name (pooled strings are equal when they are the same entry)
-    bool operator==(const BSFixedString& arOther) const { return pString == arOther.pString; }
-
-    const char* pString;
-};
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -4627,17 +4491,6 @@ void PapyrusDispatch(IVirtualMachine* apVM, uint32_t auiStackID, layout::Actor* 
 namespace ns_GameScript_mem_Actor_SetEyeTexture {
 // Papyrus: swaps the texture set used by an actor's eye geometry.
 
-class BSFixedString
-{
-public:
-    BSFixedString();                       // src: PC_PDB_2019 0x141b41ca0
-    BSFixedString(const char* a_string);   // src: PC_PDB_2019 0x141b41d40
-    ~BSFixedString();                      // src: PC_PDB_2019 0x141b41e60
-
-    const char* pData;
-};
-
-
 class NiAVObject
 {
 public:
@@ -4978,13 +4831,6 @@ void GameScript_mem_Actor_SetEyeTexture(BSScript::IVirtualMachine* apVM, uint32_
 
 // @f4 0x14138b150  game/script/bindings/BGSActorBindings.cpp:2422
 namespace ns_GameScript_mem_Actor_SetRelationshipRank {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 class TESActorBase : public TESForm
 {
@@ -5629,14 +5475,6 @@ public:
     operator T*() const { return m_pObject; }
 
     T* m_pObject;
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
 };
 
 class Actor;
@@ -6489,14 +6327,6 @@ public:
 // BSStringT<char,-1,DynamicMemoryManagementPol>::SPrintF.
 __declspec(noalias) int BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(BSStringT_char_1* apString, const char* apFormat, ...);
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 
 // The allocator block of an array, cleared on construction.
@@ -6908,15 +6738,6 @@ namespace ns_GameScript_mem_Actor_WornHasKeyword {
 
 
 // src: PC_PDB_2019 0x141b41ca0
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    const void* entry;
-};
 
 namespace BSScript
 {
@@ -7057,14 +6878,6 @@ bool mem_Actor_WornHasKeyword(BSScript::IVirtualMachine* apVM, unsigned int auiS
 
 // @f4 0x14138c4e0  game/script/bindings/BGSActorBindings.cpp:3011
 namespace ns_GameScript_mem_Actor_WouldBeStealing {
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 namespace BSScript
 {
@@ -7188,12 +7001,6 @@ namespace ns_GameScript_mem_Actor_DogPlaceInMouth {
 
 
 
-// src: PC_PDB_2019 (template name)
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 
 
@@ -7566,10 +7373,10 @@ namespace {
         ModelHandle kHandle;
         NiAVObject* p3D = pRef ? pRef->Get3D() : nullptr;
         if (!p3D) {
-            if ((!BSModelDB::GetCached(pObj->GetModelFileName(nullptr), kHandle) || !(p3D = kHandle.pEntry->Data.m_pObject))
+            if ((!BSModelDB::GetCached(pObj->GetModelFileName(nullptr), kHandle) || !(p3D = kHandle.pEntry->Data))
                 && BSModelDB::Demand(pObj->GetModelFileName(nullptr), kHandle, BSModelDB::DBTraits::ArgsType()) == BSResource::kErrorCode_None
                 && kHandle.pEntry) {
-                p3D = kHandle.pEntry->Data.m_pObject;
+                p3D = kHandle.pEntry->Data;
             }
         }
 

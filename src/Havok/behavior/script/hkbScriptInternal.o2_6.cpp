@@ -30,14 +30,14 @@ struct vc0 {
     virtual void s9();
     virtual void s10();
     virtual void s11();
-    virtual void s12();
+    virtual void OnRuntimeProfileStatsCallBack();
 };
 
 
 void hkbInternal_hks_Debugger_OnRuntimeProfileStats(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s12();
+    ((vc0*)((__int64)(self)))->OnRuntimeProfileStatsCallBack();
     return;
 }
 
@@ -2677,17 +2677,16 @@ struct LuaObject
     int m_object_t; // +0x8
     uint8_t padc[0x4];
     int m10; // +0x10
-    int Reset();
+    void Reset();
 };
 
 void hkbInternal_LuaPlus_LuaObject_RemoveFromLinkedList(void*);
 
-int LuaObject::Reset()
+void LuaObject::Reset()
 {
     hkbInternal_LuaPlus_LuaObject_RemoveFromLinkedList(this);
     m_object_t = 0;
     m10 = 0;
-    return 0;
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaObject_Reset
 
@@ -2701,17 +2700,16 @@ struct LuaObject
     int m_object_t; // +0x8
     uint8_t padc[0x4];
     int m10; // +0x10
-    bool AssignBoolean(void* apArg2, bool apArg3);
+    void AssignBoolean(void* apArg2, bool apArg3);
 };
 
 void hkbInternal_LuaPlus_LuaObject_ChangeState(void*, void*, unsigned char);
 
-bool LuaObject::AssignBoolean(void* state, bool value)
+void LuaObject::AssignBoolean(void* state, bool value)
 {
     hkbInternal_LuaPlus_LuaObject_ChangeState(this, state, value);
     m_object_t = 1;
     m10 = (value != 0);
-    return (value != 0);
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaObject_AssignBoolean
 
@@ -4142,7 +4140,7 @@ struct LuaStateOutFile
     virtual void* unknown000(unsigned int flags);
     virtual bool unknown008(void* state, const char* filename);
     virtual void unknown010();
-    virtual void unknown018(const char* format, ...);
+    virtual void Print(const char* format, ...);
 };
 
 }}
@@ -4154,7 +4152,7 @@ void hkbInternal_LuaPlus_LuaStateOutFile_Indent(hkbInternal::LuaPlus::LuaStateOu
     for (; index < indentLevel; ++index)
         spaces[index] = 9;
     spaces[index] = 0;
-    object->unknown018(spaces);
+    object->Print(spaces);
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaStateOutFile_Indent
 

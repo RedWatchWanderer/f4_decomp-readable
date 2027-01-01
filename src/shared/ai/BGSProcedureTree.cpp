@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSProcedureTree in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -47,6 +48,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
 
 // @f4 0x140705700  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -144,10 +146,6 @@ bool BGSProcedureTree_lambda_4b841932_operator_call(void* unused, Record** aHand
 namespace ns_LoadProcedureTreeItem {
 class L5810Loader;
 
-// A string as the loader reads it (a pointer to pooled text).
-struct BSFixedString {
-    void* pData;
-};
 
 // An object made by a factory: slot 3 (vtable offset 0x18) loads it.
 class IProcedureTreeItem {
@@ -958,9 +956,9 @@ bool BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_GetAllowPreferredSpeed
 
 // @f4 0x140705db0  shared/ai/BGSProcedureTree.cpp:339
 struct VTable {
-    void (*fn00)(void*, void*);
-    void (*fn08)(void*, void*);
-    void (*fn10)(void*, void*);
+    void (*VisitTreeNode)(void*, void*);
+    void (*EndVisitTreeNode)(void*, void*);
+    void (*VisitProcedure)(void*, void*);
 };
 
 struct Obj {
@@ -970,14 +968,14 @@ struct Obj {
 extern "C" void BGSProcedureTreeProcedure_ReceiveVisitor(Obj* self, Obj* arVisitor)
 {
     VTable* vt = arVisitor->vtable;
-    vt->fn00(arVisitor, self);
+    vt->VisitTreeNode(arVisitor, self);
     void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10);
     if (p != nullptr) {
         VTable* vt2 = arVisitor->vtable;
-        vt2->fn10(arVisitor, p);
+        vt2->VisitProcedure(arVisitor, p);
     }
     VTable* vt3 = arVisitor->vtable;
-    vt3->fn08(arVisitor, self);
+    vt3->EndVisitTreeNode(arVisitor, self);
 }
 
 // @f4 0x140705e00  shared/ai/BGSProcedureTree.cpp:288
@@ -1706,8 +1704,8 @@ struct BehaviorNode
 
 struct BehaviorVisitorDispatch
 {
-    void (*enterGroup)(BehaviorVisitor* visitor, BehaviorGroup* group);
-    void (*leaveGroup)(BehaviorVisitor* visitor, BehaviorGroup* group);
+    void (*VisitTreeNode)(BehaviorVisitor* visitor, BehaviorGroup* group);
+    void (*EndVisitTreeNode)(BehaviorVisitor* visitor, BehaviorGroup* group);
     void (*visitNode)(BehaviorVisitor* visitor, BehaviorNode* node);
     bool (*shouldStop)(BehaviorVisitor* visitor);
 };
@@ -1729,7 +1727,7 @@ struct BehaviorGroup : BehaviorNode
 
 void BehaviorGroup::BGSProcedureTreeBranch_ReceiveVisitor(BehaviorVisitor* visitor)
 {
-    visitor->dispatch->enterGroup(visitor, this);
+    visitor->dispatch->VisitTreeNode(visitor, this);
     const uint32_t ichildrenCount = ChildrenA_iSize;
     for (uint32_t i = 0; i < ichildrenCount; ++i)
     {
@@ -1739,7 +1737,7 @@ void BehaviorGroup::BGSProcedureTreeBranch_ReceiveVisitor(BehaviorVisitor* visit
         BehaviorNode* child = ChildrenA_pBuffer[i];
         child->dispatch->visit(child, visitor);
     }
-    visitor->dispatch->leaveGroup(visitor, this);
+    visitor->dispatch->EndVisitTreeNode(visitor, this);
 }
 
 // @f4 0x140706600  shared/ai/BGSProcedureTree.cpp:635
@@ -1836,7 +1834,7 @@ public:
 };
 
 
-uint64_t BGSProcedureTreeOneChildExecState_SaveGame(uint64_t self, uint64_t apSaveGameBuffer, uint64_t apCustomData)
+void BGSProcedureTreeOneChildExecState_SaveGame(uint64_t self, uint64_t apSaveGameBuffer, uint64_t apCustomData)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value1 == 0)) {
@@ -1846,9 +1844,10 @@ uint64_t BGSProcedureTreeOneChildExecState_SaveGame(uint64_t self, uint64_t apSa
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, callResult2, 0);
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6);
-        return reinterpret_cast<DispatchInterface_59*>(value6)->SaveGame(apSaveGameBuffer, apCustomData);
+        reinterpret_cast<DispatchInterface_59*>(value6)->SaveGame(apSaveGameBuffer, apCustomData);
+        return;
     }
-    return BGSSaveGameBuffer_SaveString(apSaveGameBuffer, reinterpret_cast<uintptr_t>(""), 0);
+    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, reinterpret_cast<uintptr_t>(""), 0);
 }
 }   // namespace ns_BGSProcedureTreeOneChildExecState_SaveGame
 
@@ -3325,7 +3324,7 @@ namespace ns_BGSProcedureTreeSimultaneousExecState_InitLoadGame {
 // The virtual interface of a running procedure.  src: reasoned name
 struct ProcedureTreeExecStateVtable {
     void* unused00[8];                          // +0x00..+0x3f
-    void (*run)(void* self, void* argument);    // +0x40 (slot 8)
+    void (*InitLoadGame)(void* self, void* argument);    // +0x40 (slot 8)
 };
 
 // A running child procedure.  src: reasoned name
@@ -3370,7 +3369,7 @@ void RunChildren(BGSProcedureTreeSimultaneousExecState* self, void* apLoadGameBu
 
     for (ChildInfo* child = first; child != last; ++child) {
         if (child->pExecState != NULL)
-            child->pExecState->vtable->run(child->pExecState, apLoadGameBuffer);
+            child->pExecState->vtable->InitLoadGame(child->pExecState, apLoadGameBuffer);
     }
 }
 }   // namespace ns_BGSProcedureTreeSimultaneousExecState_InitLoadGame
@@ -3728,7 +3727,7 @@ struct Object3
     void* pBuffer; // +0x0
 };
 
-void* BGSProcedureTreeOneChildExecState_SaveGame(void*, void*);
+void BGSProcedureTreeOneChildExecState_SaveGame(void*, void*);
 void* BGSSaveGameBuffer_SaveVariableSizedValue(void*, int);
 void* BGSSaveGameBuffer_ExpandBuffer(void*, int);
 
@@ -4914,25 +4913,7 @@ void* BGSProcedureTreeProcedure_scalar_deleting_dtor(BGSProcedureTreeProcedure* 
 }   // namespace ns_BGSProcedureTreeProcedure_scalar_deleting_dtor
 
 // @f4 0x140708d50  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_Add_BGSProcedureTree(KeywordPointerArray* array, Keyword* const& keyword)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
-    return iindex;
-}
+template unsigned int BSTArray<IProcedureTreeItem*, BSTArrayHeapAllocator>::Add(IProcedureTreeItem*&&);
 
 // @f4 0x140708db0  shared/ai/BGSProcedureTree.h:117
 
@@ -5138,73 +5119,27 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& arName)
 
 // @f4 0x140708ff0  bscore/BSTArray.inl:745
 namespace ns_BSTArray_Insert_BGSProcedureTreeSimultaneousExecState {
-// BSTArray_Insert_BGSProcedureTreeSimultaneousExecState: inserts a 16-byte element at a given index of an engine array.
-// src: RTTI (?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@)
-
 struct ChildInfo {
-    void* first;
-    void* pExecState;
+    uint64_t f[2];   // size 0x10
 };
-
-class ElementArray {
-public:
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor,
-                   void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-bool BSTArray_Insert_BGSProcedureTreeSimultaneousExecState(ElementArray* array, uint32_t aiIndex, const ChildInfo& aValue)
-{
-    void* data = array->allocator.data;
-    uint32_t capacity = array->allocator.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, &functor, data, capacity, aiIndex, sizeof(ChildInfo));
-    if (bres) {
-        ChildInfo* slot = static_cast<ChildInfo*>(array->allocator.data) + aiIndex;
-        if (slot)
-            *slot = aValue;
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_Insert_BGSProcedureTreeSimultaneousExecState
+template bool BSTArray<ns_BSTArray_Insert_BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>::Insert(unsigned int, const ns_BSTArray_Insert_BGSProcedureTreeSimultaneousExecState::ChildInfo&);
 
 // @f4 0x140709070  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_BGSProcedureTreeSimultaneousExecState {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_InsertUninitialized_BGSProcedureTreeSimultaneousExecState(uint32_t count);
+struct ChildInfo {
+    uint64_t f[2];   // size 0x10
 };
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_InsertUninitialized_BGSProcedureTreeSimultaneousExecState(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 16);
-}
 }   // namespace ns_BSTArray_InsertUninitialized_BGSProcedureTreeSimultaneousExecState
+template bool BSTArray<ns_BSTArray_InsertUninitialized_BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x1407090b0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BGSProcedureTreeSimultaneousExecState {
-struct BGSProcedureTreeSimultaneousExecState_ChildInfo;  // BGSProcedureTreeSimultaneousExecState::ChildInfo
-
-// BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>
-struct BGSProcedureTreeSimultaneousExecState_ChildInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct ChildInfo {
+    uint64_t f[2];   // size 0x10
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSProcedureTreeSimultaneousExecState_ChildInfoArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(BGSProcedureTreeSimultaneousExecState::ChildInfo) */);
-}
 }   // namespace ns_BSTArray_MoveItems_BGSProcedureTreeSimultaneousExecState
+template void BSTArray<ns_BSTArray_MoveItems_BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140709190  shared/ai/BGSTypedItem.h:46
 namespace ns_BGSTypedItem_QType_BGSProcedureTreeProcedure {
@@ -5284,23 +5219,7 @@ void BSTArray_Remove_BGSProcedureTreeSimultaneousExecState(void* storage, uint32
 }
 
 // @f4 0x140709220  bscore/BSTArray.inl:451
-namespace ns_BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<IProcedureTreeItem*, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1407092a0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_BGSProcedureTreeSimultaneousExecState {
@@ -5381,7 +5300,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureTree() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureTree() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -5390,7 +5309,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureTree);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureTree);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureTree
 
@@ -5460,10 +5379,10 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureTree();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureTree()
+void init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureTree()
 {
     BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
-    return atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureTree);
+    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureTree);
 }
 }   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureTree
 
@@ -5476,10 +5395,10 @@ void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeN
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureTree()
+void init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureTree()
 {
     BSFixedString_ctor(&BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName);
-    return atexit_atonexit(atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureTree);
+    atexit_atonexit(atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureTree);
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureTree
 
@@ -5492,10 +5411,10 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureTree();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureTree()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureTree()
 {
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeProcedure);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureTree);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureTree);
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureTree
 
@@ -5508,10 +5427,10 @@ void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_2()
+void init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_2()
 {
     BSFixedString_ctor(&BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName);
-    return atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_2);
+    atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_2);
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_2
 
@@ -5524,10 +5443,10 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureTr
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureTree()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureTree()
 {
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureTree);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureTree);
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureTree
 
@@ -5539,10 +5458,10 @@ void atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeNam
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_2()
+void init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_2()
 {
     BSFixedString_ctor(&BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName);
-    return atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_2);
+    atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_2);
 }
 
 // @f4 0x142a60560  shared/ai/BGSTypedItem.h:57
@@ -5554,10 +5473,10 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedure
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureTree()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureTree()
 {
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureTree);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureTree);
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureTree
 
@@ -5570,10 +5489,10 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureTree(
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureTree()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureTree()
 {
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureTree);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureTree);
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureTree
 
@@ -5586,10 +5505,10 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProce
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureTree()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureTree()
 {
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureTree);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureTree);
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureTree
 
@@ -5602,10 +5521,10 @@ void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_2()
+void init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_2()
 {
     BSFixedString_ctor(&BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName);
-    return atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_2);
+    atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_2);
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_2
 
@@ -5618,10 +5537,10 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureT
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureTree()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureTree()
 {
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureTree);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureTree);
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureTree
 

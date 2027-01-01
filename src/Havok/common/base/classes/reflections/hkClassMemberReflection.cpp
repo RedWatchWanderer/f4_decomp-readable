@@ -20,12 +20,11 @@ extern void* hkClassMember_Members_3_m_enum;
 extern void* hkClassMember_Members_4_m_enum;
 extern void* hkClassMember_Members_6_m_enum;
 
-void* init_hkClassMember_Members()
+void init_hkClassMember_Members()
 {
     hkClassMember_Members_3_m_enum = hkClassMemberTypeEnum;
     hkClassMember_Members_4_m_enum = hkClassMemberTypeEnum;
     hkClassMember_Members_6_m_enum = hkClassMemberFlagValuesEnum;
-    return hkClassMemberFlagValuesEnum;
 }
 
 // @f4 0x142ae31d0  Havok/common/base/classes/reflections/hkClassMemberReflection.cpp:148

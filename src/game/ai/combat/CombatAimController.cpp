@@ -1,4 +1,8 @@
 // Functions of game/ai/combat/CombatAimController in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -58,6 +62,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x140fef050  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatAimController_lambda_3917b636_operator_call {
@@ -993,14 +999,6 @@ public:
 };
 
 
-// src: PC_PDB_2019
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (BSHandleRefObject; vtable slots from the code)
 class BSHandleRefObject
@@ -1109,15 +1107,6 @@ public:
     uint32_t iBufferPosition;        // 14
 };
 
-// src: PC_PDB_2019
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-    NiPoint3& operator=(const NiPoint3& arPoint) { x = arPoint.x; y = arPoint.y; z = arPoint.z; return *this; }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject
@@ -2570,7 +2559,7 @@ __int64 AIProcess_GetWeaponBone(__int64, __int64, __int64, int);
 void BSFixedString_ctor_char(__int64, __int64);
 void* BSUtilities_GetObjectByName(void*, void*, bool, bool);
 
-__int64 CombatProjectileAimController_FinishLoadGame(__int64 self)
+void CombatProjectileAimController_FinishLoadGame(__int64 self)
 {
     struct { __int64 q[8]; } spattacker;
     unsigned int v1007;
@@ -2707,7 +2696,6 @@ __int64 CombatProjectileAimController_FinishLoadGame(__int64 self)
             }
         }
     }
-    return (__int64)(v1039);
 }
 }   // namespace ns_CombatProjectileAimController_FinishLoadGame
 
@@ -5063,32 +5051,11 @@ AutoRegisterFactory<BSTDerivedCreator<CombatTrackTargetAimController, CombatObje
 }   // namespace ns_AutoRegisterFactory_ctor_CombatTrackTargetAimController
 
 // @f4 0x140ff71d0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_CombatProjectileDebugData {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_CombatProjectileDebugData(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_CombatProjectileDebugData
+namespace ns_BSTArray_ctor_CombatProjectileDebugData { struct ProjectileData; }   // CombatProjectileDebugData::ProjectileData
+template BSTArray<ns_BSTArray_ctor_CombatProjectileDebugData::ProjectileData*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ff71f0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArrayHeapAllocator_ctor
+template BSTArray<BSTTuple<NiPoint3,NiPoint3>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ff7510
 namespace ns_CombatProjectileAimController_ctor_CombatAimController {
@@ -5224,54 +5191,11 @@ CombatProjectileAimController::CombatProjectileAimController()
 }   // namespace ns_CombatProjectileAimController_ctor_CombatAimController_2
 
 // @f4 0x140ff79c0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_CombatProjectileDebugData {
-struct CombatProjectileDebugData_ProjectileData;  // CombatProjectileDebugData::ProjectileData
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<CombatProjectileDebugData::ProjectileData*, BSTArrayHeapAllocator>
-struct CombatProjectileDebugData_ProjectileDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_CombatProjectileDebugData();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void CombatProjectileDebugData_ProjectileDataPtrArray::BSTArray_dtor_CombatProjectileDebugData()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_CombatProjectileDebugData
+namespace ns_BSTArray_dtor_CombatProjectileDebugData { struct ProjectileData; }   // CombatProjectileDebugData::ProjectileData
+template BSTArray<ns_BSTArray_dtor_CombatProjectileDebugData::ProjectileData*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ff7a00  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArrayHeapAllocator_dtor {
-struct BSTTupleNiPoint3NiPoint3;  // BSTTuple<NiPoint3,NiPoint3>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTTuple<NiPoint3,NiPoint3>, BSTArrayHeapAllocator>
-struct BSTTupleNiPoint3NiPoint3Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTTupleNiPoint3NiPoint3Array::BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArrayHeapAllocator_dtor
+template BSTArray<BSTTuple<NiPoint3,NiPoint3>, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ff7ad0
 namespace ns_CombatMatchTargetAimController_dtor {
@@ -5374,6 +5298,9 @@ uint64_t CombatProjectileAimController_dtor(uint64_t self)
 
 // @f4 0x140ff7bb0  game/ai/combat/CombatAimController.h:348
 namespace ns_CombatProjectileDebugData_dtor {
+// plain data here: this function runs the constructors or destructors itself
+struct BSTArrayBase { uint32_t size; };
+class BSTArrayHeapAllocator { public: void* data; uint32_t capacity; void Deallocate(); };
 // src: RTTI (CombatProjectileDebugData). Destructor: deletes every entry of its array (+0x10) through a visitor
 // (BSTArray_ForEach_CombatProjectileDebugData), frees the array, then the array member and the base part (CombatObjectBase_dtor).
 
@@ -7583,46 +7510,11 @@ void* CombatProjectileDebugData_ProjectileData_scalar_deleting_dtor(ProjectileDa
 }   // namespace ns_CombatProjectileDebugData_ProjectileData_scalar_deleting_dtor
 
 // @f4 0x140ff8b20  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_CombatProjectileDebugData {
-struct CombatProjectileDebugData_ProjectileData;  // CombatProjectileDebugData::ProjectileData
-
-// BSTArray<CombatProjectileDebugData::ProjectileData*, BSTArrayHeapAllocator>
-struct CombatProjectileDebugData_ProjectileDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CombatProjectileDebugData_ProjectileDataPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_CombatProjectileDebugData
+namespace ns_BSTArray_Clear_CombatProjectileDebugData { struct ProjectileData; }   // CombatProjectileDebugData::ProjectileData
+template void BSTArray<ns_BSTArray_Clear_CombatProjectileDebugData::ProjectileData*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140ff8b50  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArrayHeapAllocator_Clear {
-struct BSTTupleNiPoint3NiPoint3;  // BSTTuple<NiPoint3,NiPoint3>
-
-// BSTArray<BSTTuple<NiPoint3,NiPoint3>, BSTArrayHeapAllocator>
-struct BSTTupleNiPoint3NiPoint3Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleNiPoint3NiPoint3Array::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTTuple<NiPoint3,NiPoint3>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140ff8b80  game/ai/combat/CombatAimController.h:124
 namespace ns_CombatAimController_ClearCombatController {
@@ -7647,9 +7539,7 @@ void BSTArray_ConstructDefaultItems_CombatProjectileDebugData()
 
 // @f4 0x140ff8ba0  bscore/BSTArray.inl:1313
 // Does nothing (an empty override or callback).
-void BSTArray_ConstructDefaultItems_BSTTuple_NiPoint3()
-{
-}
+template void BSTArray<BSTTuple<NiPoint3,NiPoint3>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 
 // @f4 0x140ff8bb0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatAimController_CombatObjectBase_Create {
@@ -8355,9 +8245,7 @@ void BSTArray_DestructItems_CombatProjectileDebugData()
 
 // @f4 0x140ff8fc0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<BSTTuple<NiPoint3,NiPoint3>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140ff8fd0  game/ai/combat/CombatAimController.h:98
 namespace ns_CombatAimController_GetAttacker {
@@ -8782,77 +8670,11 @@ void BGSSaveGameBuffer::SaveData(const NiPoint2* apData, unsigned int auiSize, u
 }
 
 // @f4 0x140ff9380  bscore/BSTArray.inl:380
-namespace ns_BSTArray_SetSize_CombatProjectileDebugData {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_SetSize_CombatProjectileDebugData(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_SetSize_CombatProjectileDebugData
+namespace ns_BSTArray_SetSize_CombatProjectileDebugData { struct ProjectileData; }   // CombatProjectileDebugData::ProjectileData
+template bool BSTArray<ns_BSTArray_SetSize_CombatProjectileDebugData::ProjectileData*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x140ff9410  bscore/BSTArray.inl:380
-namespace ns_BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArrayHeapAllocator_SetSize {
-struct BSTTupleNiPoint3NiPoint3;  // BSTTuple<NiPoint3,NiPoint3>
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<BSTTuple<NiPoint3,NiPoint3>, BSTArrayHeapAllocator>
-struct BSTTupleNiPoint3NiPoint3Array : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BSTTupleNiPoint3NiPoint3Array::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 24  /* sizeof(BSTTuple<NiPoint3,NiPoint3>) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 24  /* sizeof(BSTTuple<NiPoint3,NiPoint3>) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<BSTTuple<NiPoint3,NiPoint3>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x142ab7380  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAimController {
@@ -9046,10 +8868,10 @@ void atexit_registerCombatAimController();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatAimController()
+void init_registerCombatAimController()
 {
     AutoRegisterCombatObject_CombatAimController_ctor(&registerCombatAimController);
-    return atexit_atonexit(atexit_registerCombatAimController);
+    atexit_atonexit(atexit_registerCombatAimController);
 }
 }   // namespace ns_init_registerCombatAimController
 
@@ -9062,10 +8884,10 @@ void atexit_registerCombatDisableAimController();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatDisableAimController()
+void init_registerCombatDisableAimController()
 {
     AutoRegisterCombatObject_CombatDisableAimController_ctor(&registerCombatDisableAimController);
-    return atexit_atonexit(atexit_registerCombatDisableAimController);
+    atexit_atonexit(atexit_registerCombatDisableAimController);
 }
 }   // namespace ns_init_registerCombatDisableAimController
 
@@ -9078,10 +8900,10 @@ void atexit_registerCombatMatchTargetAimController();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatMatchTargetAimController()
+void init_registerCombatMatchTargetAimController()
 {
     AutoRegisterCombatObject_CombatMatchTargetAimController_ctor(&registerCombatMatchTargetAimController);
-    return atexit_atonexit(atexit_registerCombatMatchTargetAimController);
+    atexit_atonexit(atexit_registerCombatMatchTargetAimController);
 }
 }   // namespace ns_init_registerCombatMatchTargetAimController
 
@@ -9094,10 +8916,10 @@ void atexit_registerCombatMeleeAimController();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatMeleeAimController()
+void init_registerCombatMeleeAimController()
 {
     AutoRegisterCombatObject_CombatMeleeAimController_ctor(&registerCombatMeleeAimController);
-    return atexit_atonexit(atexit_registerCombatMeleeAimController);
+    atexit_atonexit(atexit_registerCombatMeleeAimController);
 }
 }   // namespace ns_init_registerCombatMeleeAimController
 
@@ -9110,10 +8932,10 @@ void atexit_registerCombatProjectileAimController();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatProjectileAimController()
+void init_registerCombatProjectileAimController()
 {
     AutoRegisterCombatObject_CombatProjectileAimController_ctor(&registerCombatProjectileAimController);
-    return atexit_atonexit(atexit_registerCombatProjectileAimController);
+    atexit_atonexit(atexit_registerCombatProjectileAimController);
 }
 }   // namespace ns_init_registerCombatProjectileAimController
 
@@ -9126,10 +8948,10 @@ void atexit_registerCombatProjectileDebugData();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatProjectileDebugData()
+void init_registerCombatProjectileDebugData()
 {
     AutoRegisterCombatObject_CombatProjectileDebugData_ctor(&registerCombatProjectileDebugData);
-    return atexit_atonexit(atexit_registerCombatProjectileDebugData);
+    atexit_atonexit(atexit_registerCombatProjectileDebugData);
 }
 }   // namespace ns_init_registerCombatProjectileDebugData
 
@@ -9142,10 +8964,10 @@ void atexit_registerCombatTrackTargetAimController();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatTrackTargetAimController()
+void init_registerCombatTrackTargetAimController()
 {
     AutoRegisterCombatObject_CombatTrackTargetAimController_ctor(&registerCombatTrackTargetAimController);
-    return atexit_atonexit(atexit_registerCombatTrackTargetAimController);
+    atexit_atonexit(atexit_registerCombatTrackTargetAimController);
 }
 }   // namespace ns_init_registerCombatTrackTargetAimController
 

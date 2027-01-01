@@ -576,10 +576,9 @@ class hkClassEnum;
 extern hkClassEnum* hkpConstraintAtomSolvingMethodEnum;
 extern void* hkpBallSocketConstraintAtom_Members_0_m_enum;
 
-void* init_hkpBallSocketConstraintAtom_Members()
+void init_hkpBallSocketConstraintAtom_Members()
 {
     hkpBallSocketConstraintAtom_Members_0_m_enum = hkpConstraintAtomSolvingMethodEnum;
-    return hkpConstraintAtomSolvingMethodEnum;
 }
 
 // @f4 0x142b098b0  Havok/physics/constraint/classes/reflections/hkpConstraintAtomReflection.cpp:66
@@ -726,10 +725,9 @@ class hkClassEnum;
 extern hkClassEnum* hkpConeLimitConstraintAtomMeasurementModeEnum;
 extern void* hkpConeLimitConstraintAtomClass_Members_3_m_enum;
 
-void* init_hkpConeLimitConstraintAtomClass_Members()
+void init_hkpConeLimitConstraintAtomClass_Members()
 {
     hkpConeLimitConstraintAtomClass_Members_3_m_enum = hkpConeLimitConstraintAtomMeasurementModeEnum;
-    return hkpConeLimitConstraintAtomMeasurementModeEnum;
 }
 
 // @f4 0x142b09cc0  Havok/physics/constraint/classes/reflections/hkpConstraintAtomReflection.cpp:729

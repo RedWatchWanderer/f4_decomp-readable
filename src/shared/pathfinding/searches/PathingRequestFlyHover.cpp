@@ -1,4 +1,5 @@
 // Functions of shared/pathfinding/searches/PathingRequestFlyHover in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
@@ -20,6 +21,7 @@
 #include "enums/BSCRC32.h"
 #include "types/BSPathingStreamWrite.h"
 #include "layout/BSTArray_BSPathingGoal.h"
+#include "BSTArray.inl"
 
 // @f4 0x140793d20  shared/pathfinding/searches/PathingRequestFlyHover.cpp:33
 namespace ns_PathingRequestFlyHover_ctor_2 {
@@ -170,7 +172,7 @@ namespace ns_PathingRequestFlyHover_Write {
 class BSPathingStreamWrite {
 public:
     virtual void unk00();
-    virtual void unk08(float value);
+    virtual void DoWrite(float value);
     virtual void unk10();
     virtual void unk18();
     virtual void unk20(int count);
@@ -197,9 +199,9 @@ void BSPathingGoal_Write(Element* element, BSPathingStreamWrite* sink);
 void PathingRequestFlyHover_Write(PathingRequestFlyHover* object, BSPathingStreamWrite* arStream)
 {
     PathingRequestFly_Write(object);
-    arStream->unk08(object->HoverLocation_x);
-    arStream->unk08(object->HoverLocation_y);
-    arStream->unk08(object->HoverLocation_z);
+    arStream->DoWrite(object->HoverLocation_x);
+    arStream->DoWrite(object->HoverLocation_y);
+    arStream->DoWrite(object->HoverLocation_z);
 
     uint32_t count = object->ProspectiveGoalsA_iSize;
     arStream->unk20(count);
@@ -666,19 +668,6 @@ BSPathingGoal* BSPathingGoal_ctor_PathingRequestFlyHover(BSPathingGoal* apThis, 
 
 // @f4 0x140794520  bspathfinding/BSPathingGoal.h:69
 namespace ns_BSPathingGoal_ctor_PathingRequestFlyHover_2 {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 
 // Position with a squared-distance bound, an embedded record, and two more bounds.
 struct BSPathingGoal {
@@ -1078,22 +1067,7 @@ void* Owner::PathingRequestFlyHover_scalar_deleting_dtor(uint32_t flags)
 }   // namespace ns_PathingRequestFlyHover_scalar_deleting_dtor
 
 // @f4 0x140794a10  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_AddUninitialized {
-struct BSPathingGoal;  // BSPathingGoal
-
-// BSTArray<BSPathingGoal, BSTArrayHeapAllocator>
-struct BSPathingGoalArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPathingGoalArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 80  /* sizeof(BSPathingGoal) */);
-}
-}   // namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BSPathingGoal, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140794a50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Clear {
@@ -1218,24 +1192,7 @@ void BSTArray<BSPathingGoal, BSTArrayHeapAllocator>::DestructItems(
 }   // namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140794c00  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_InitialReserve {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSPathingGoal_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 80);
-}
-}   // namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<BSPathingGoal, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140794c50  bspathfinding/bspathingstreamhelper.h:239
 namespace ns_BSPathingStream_Trait_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Read {
@@ -1292,23 +1249,7 @@ bool BSPathingStream_Trait_BSPathingGoal_Read(char* arStream, char* arVal)
 }   // namespace ns_BSPathingStream_Trait_BSPathingGoal_Read
 
 // @f4 0x140794ce0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 80);
-}
-}   // namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<BSPathingGoal, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140794d20  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetSize {

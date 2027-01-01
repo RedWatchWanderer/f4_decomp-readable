@@ -49,16 +49,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void cleanupLoadedObjecthkBitField(ValueBuffer* p)
 {
-    int32_t count = p->count;
-    p->unk08 = 0;
+    int32_t count = p->m_capacityAndFlags;
+    p->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(p->data, bytes);
+        allocator->bufFree(p->m_data, bytes);
     }
-    p->data = 0;
-    p->count = static_cast<int32_t>(0x80000000u);
+    p->m_data = 0;
+    p->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_cleanupLoadedObjecthkBitField
 

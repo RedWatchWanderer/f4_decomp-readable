@@ -1,4 +1,5 @@
 // Functions of bspathfinding/MovementPathManagerArbiter in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -32,6 +33,7 @@
 #include "layout/BSTSmartPointer_BSPathingRequest.h"
 #include "layout/BSTSmartPointer_BSPathingSolution.h"
 #include "layout/BSTSmartPointer_MovementMessage.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -503,7 +505,7 @@ extern "C" void* IMovementQueryPathingState_TypeString;
 
 struct VTable {
     void* pTraits;
-    void (*func08)(void* self, void* key, void* out);
+    void (*RegisterInterface)(void* self, void* key, void* out);
 };
 
 struct MovementPathManagerArbiter {
@@ -522,9 +524,9 @@ extern "C" void MovementPathManagerArbiter_RegisterWithController(MovementPathMa
 {
     self->pRegisterInterface = arRegisterInterface;
     VTable* vtable = *reinterpret_cast<VTable**>(arRegisterInterface);
-    vtable->func08(arRegisterInterface, &IMovementSetGoal_TypeString, &self->unk18);
+    vtable->RegisterInterface(arRegisterInterface, &IMovementSetGoal_TypeString, &self->unk18);
     VTable* vtable2 = *reinterpret_cast<VTable**>(arRegisterInterface);
-    vtable2->func08(arRegisterInterface, &IMovementQueryPathingState_TypeString, &self->unk20);
+    vtable2->RegisterInterface(arRegisterInterface, &IMovementQueryPathingState_TypeString, &self->unk20);
 }
 }   // namespace ns_MovementPathManagerArbiter_RegisterWithController
 
@@ -806,7 +808,7 @@ public:
     virtual void OnDeactivated() = 0;
     virtual void OnRequestChanged() = 0;
     virtual void OnPathUpdated() = 0;
-    virtual void ApplyRequestRestrictions(BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> const& arspRequest) = 0;
+    virtual void AddRestrictionsForRepath(BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> const& arspRequest) = 0;
 };
 
 class MovementPathManagerArbiter {
@@ -830,7 +832,7 @@ void MovementPathManagerArbiter::SetRequestRestrictions(BSTSmartPointer<BSPathin
 
     for (uint32_t i = 0; i < agentCount; ++i) {
         IMovementPathManagerAgent* pAgent = pAgents[i];
-        pAgent->ApplyRequestRestrictions(arspRequest);
+        pAgent->AddRestrictionsForRepath(arspRequest);
     }
 }
 }   // namespace ns_MovementPathManagerArbiter_SetRequestRestrictions
@@ -1652,7 +1654,7 @@ struct IMovementPathManagerAgent {
     virtual void s0();
     virtual void s1();
     virtual void s2();
-    virtual void s3(__int64, __int64);
+    virtual void PathManagerUpdate(__int64, __int64);
 };
 struct vc1 {
     virtual void s0();
@@ -1792,7 +1794,7 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
             v1074 = (__int64)(*(__int64*)((char*)(v1071)));
             v1075 = (__int64)(v1069 + v1072);
             v1076 = (__int64)(v1071);
-            ((IMovementPathManagerAgent*)(v1076))->s3((__int64)(v1073), (__int64)(v1075));
+            ((IMovementPathManagerAgent*)(v1076))->PathManagerUpdate((__int64)(v1073), (__int64)(v1075));
             v1090 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
             v1091 = (__int64)((__int64)&v_lh0);
             v1092 = (unsigned int)(*(int*)((char*)(v1072) + v1090));
@@ -2420,11 +2422,6 @@ namespace ns_AutoRegisterMovementArbiterCreator_MovementPathManagerArbiter_ctor 
 struct MovementCreator
 {
     const void* const* vtable;
-};
-
-struct BSFixedString
-{
-    const char* pData;
 };
 
 struct CreatorTable
@@ -3274,66 +3271,13 @@ void* MovementPathManagerNullTracker_scalar_deleting_dtor(void** self, uint32_t 
 }
 
 // @f4 0x142501ef0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_Add {
-// The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
-
-struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<IMovementPathManagerAgent*, BSTArrayHeapAllocator>::Add(IMovementPathManagerAgent* const&);
 
 // @f4 0x142501f50  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_IMovementPathManagerAgent {
-struct IMovementPathManagerAgent;  // IMovementPathManagerAgent
-
-// BSTArray<IMovementPathManagerAgent*, BSTArrayHeapAllocator>
-struct IMovementPathManagerAgentPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t IMovementPathManagerAgentPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(IMovementPathManagerAgent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_IMovementPathManagerAgent
+template unsigned int BSTArray<IMovementPathManagerAgent*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x142501f90  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_Clear {
-struct IMovementPathManagerAgent;  // IMovementPathManagerAgent
-
-// BSTArray<IMovementPathManagerAgent*, BSTArrayHeapAllocator>
-struct IMovementPathManagerAgentPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void IMovementPathManagerAgentPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_Clear
+template void BSTArray<IMovementPathManagerAgent*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x142501fc0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_MovementPathManagerAgentReturnData_BSScrapArrayAllocator_Clear {
@@ -3411,9 +3355,7 @@ void BSTDerivedCreator_MovementPathManagerArbiter_MovementArbiter_Destroy(void*,
 
 // @f4 0x142502110  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<IMovementPathManagerAgent*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x142502120  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_MovementPathManagerAgentReturnData {
@@ -3481,25 +3423,7 @@ int MovementMessageUpdateRequestImmediate_GetType()
 }   // namespace ns_MovementMessageUpdateRequestImmediate_GetType
 
 // @f4 0x1425021e0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_MovementPathManagerAgentReturnData {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_MovementPathManagerAgentReturnData(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_MovementPathManagerAgentReturnData(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 64);
-}
-}   // namespace ns_BSTArray_InitialReserve_MovementPathManagerAgentReturnData
+template bool BSTArray<MovementPathManagerAgentReturnData, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x142502220  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_InitialSetup_MovementPathManagerAgentReturnData {
@@ -3529,20 +3453,7 @@ bool ScrapArray::BSTArray_InitialSetup_MovementPathManagerAgentReturnData(uint32
 }   // namespace ns_BSTArray_InitialSetup_MovementPathManagerAgentReturnData
 
 // @f4 0x1425022b0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_MoveItems {
-struct IMovementPathManagerAgent;  // IMovementPathManagerAgent
-
-// BSTArray<IMovementPathManagerAgent*, BSTArrayHeapAllocator>
-struct IMovementPathManagerAgentPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void IMovementPathManagerAgentPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(IMovementPathManagerAgent*));
-}
-}   // namespace ns_BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<IMovementPathManagerAgent*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x142502320  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_MovementPathManagerNullTracker_QInstance {
@@ -3597,19 +3508,7 @@ StaticObject* BSTSingletonImplicit_MovementPathManagerNullTracker_QInstance()
 }   // namespace ns_BSTSingletonImplicit_MovementPathManagerNullTracker_QInstance
 
 // @f4 0x1425024e0  bscore/BSTArray.inl:1146
-void BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template void BSTArray<IMovementPathManagerAgent*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x142b3a820  bspathfinding/MovementPathManagerArbiter.cpp:123
 namespace ns_init_IMovementPathManagerAgent_StageString {

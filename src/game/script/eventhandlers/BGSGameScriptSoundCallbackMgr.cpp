@@ -528,7 +528,7 @@ class EntryTable { public:
     uint32_t flag; uint32_t count; uint64_t reserved08; uint64_t reserved10; uint64_t reserved18; ListEntry* entries; };
 struct Iter { ListEntry* cur; ListEntry* end;
   bool atEmpty() const { return cur < end && cur->owner == 0; } };
-int BSTScatterTableBase_ForEachImpl_SoundMgrInternal(EntryTable* table, void* context)
+void BSTScatterTableBase_ForEachImpl_SoundMgrInternal(EntryTable* table, void* context)
 {
     ListEntry* it = 0; ListEntry* end = 0;
     if (table->entries) {
@@ -549,7 +549,6 @@ int BSTScatterTableBase_ForEachImpl_SoundMgrInternal(EntryTable* table, void* co
             ++it;
         } while (it < end && it->owner == 0);
     }
-    return result;
 }
 
 // @f4 0x141356860  bscore/BSTScatterTable.h:342

@@ -28,147 +28,20 @@
 #include "shared/StaticDispatchReceiver_Target.h"
 #include "shared/ScaleformHeap.h"
 #include "shared/ASStringNode.h"
+#include "shared/Scaleform_GFx_AS3_ThunkFunc.h"
 
 namespace Scaleform { namespace GFx { class ASString; } }
 
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
 
 // @f4 0x1423b8cf0  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_5 {
-struct VM {
-    char pad[0xa8];
-    uint8_t HandleException;
-};
-
-struct Value {
-    char pad[0x10];
-    int64_t value_VNumber;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
-    VM* Vm;
-    void* r;
-    double amount;
-};
-
-double Scaleform_GFx_NumberUtil_NaN(void* first, VM* object, Value* source);
-void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_5_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_5)(int64_t base, void* target, double amount);
-
-// Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_5(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
-{
-    int64_t base = obj->value_VNumber;
-    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
-
-    args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.Vm = vm;
-    args.r = result;
-    if (argc > 0) {
-        Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
-    }
-    if (vm->HandleException == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_5(Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_5_at_8 + base, args.r, args.amount);
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_5
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_media::SoundTransform, 5, const Value, double>; }}}
 
 // @f4 0x1423b8d80  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_6 {
-union ScaleformValueData
-{
-    double number;
-    struct
-    {
-        void* first;
-        void* second;
-    };
-};
-
-struct Scaleform_GFx_AS3_Value
-{
-    uint32_t Flags;
-    uint32_t unk04;
-    void* Bonus;
-    ScaleformValueData data;
-
-    void SetNumber(double value)
-    {
-        ScaleformValueData temp;
-        temp.number = value;
-        Flags = (Flags & ~0x1bu) | 4;
-        data = temp;
-    }
-};
-
-class __multiple_inheritance ScaleformNumberSetter;
-typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
-
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_6;
-double Scaleform_GFx_NumberUtil_NaN(void* context);
-
-struct ScaleformNumberResult
-{
-    ScaleformVMState* Vm;
-    Scaleform_GFx_AS3_Value* Result;
-    double value;
-};
-
-// src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
-{
-    ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
-    ScaleformNumberResult args;
-    args.Vm = vm;
-    args.Result = result;
-    args.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_6)(&args.value);
-    if (!args.Vm->exceptionRaised)
-        args.Result->SetNumber(args.value);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_6
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_media::SoundTransform, 6, double>; }}}
 
 // @f4 0x1423b8df0  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_7 {
-struct VM {
-    char pad[0xa8];
-    uint8_t HandleException;
-};
-
-struct Value {
-    char pad[0x10];
-    int64_t value_VNumber;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
-    VM* Vm;
-    void* r;
-    double amount;
-};
-
-double Scaleform_GFx_NumberUtil_NaN(void* first, VM* object, Value* source);
-void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_7_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_7)(int64_t base, void* target, double amount);
-
-// Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_7(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
-{
-    int64_t base = obj->value_VNumber;
-    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
-
-    args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.Vm = vm;
-    args.r = result;
-    if (argc > 0) {
-        Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
-    }
-    if (vm->HandleException == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_7(Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_7_at_8 + base, args.r, args.amount);
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_7
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_media::SoundTransform, 7, const Value, double>; }}}
 
 // @f4 0x1423b8e80  Scaleform/gfx/as3/obj/media/as3_obj_media_soundmixer.cpp:88
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundMixer_MakeClassTraits {
@@ -273,100 +146,10 @@ Pickable<ClassTraits::fl_media::SoundMixer> ClassTraits::fl_media::SoundMixer::M
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundMixer_MakeClassTraits
 
 // @f4 0x1423b8f70  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_8 {
-union ScaleformValueData
-{
-    double number;
-    struct
-    {
-        void* first;
-        void* second;
-    };
-};
-
-struct Scaleform_GFx_AS3_Value
-{
-    uint32_t Flags;
-    uint32_t unk04;
-    void* Bonus;
-    ScaleformValueData data;
-
-    void SetNumber(double value)
-    {
-        ScaleformValueData temp;
-        temp.number = value;
-        Flags = (Flags & ~0x1bu) | 4;
-        data = temp;
-    }
-};
-
-class __multiple_inheritance ScaleformNumberSetter;
-typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
-
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_8;
-double Scaleform_GFx_NumberUtil_NaN(void* context);
-
-struct ScaleformNumberResult
-{
-    ScaleformVMState* Vm;
-    Scaleform_GFx_AS3_Value* Result;
-    double value;
-};
-
-// src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
-{
-    ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
-    ScaleformNumberResult args;
-    args.Vm = vm;
-    args.Result = result;
-    args.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_8)(&args.value);
-    if (!args.Vm->exceptionRaised)
-        args.Result->SetNumber(args.value);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_8
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_media::SoundTransform, 8, double>; }}}
 
 // @f4 0x1423b8fe0  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_9 {
-struct VM {
-    char pad[0xa8];
-    uint8_t HandleException;
-};
-
-struct Value {
-    char pad[0x10];
-    int64_t base;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
-    VM* Vm;
-    void* r;
-    double amount;
-};
-
-double Scaleform_GFx_NumberUtil_NaN(void* first, VM* object, Value* source);
-void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_9_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_9)(int64_t base, void* target, double amount);
-
-// Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_9(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
-{
-    int64_t base = obj->base;
-    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
-
-    args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.Vm = vm;
-    args.r = result;
-    if (argc > 0) {
-        Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
-    }
-    if (vm->HandleException == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_9(Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_9_at_8 + base, args.r, args.amount);
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_9
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_media::SoundTransform, 9, const Value, double>; }}}
 
 // @f4 0x1423b9070  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:255
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundTransform_MakeClassTraits {
@@ -472,298 +255,19 @@ Pickable<ClassTraits::fl_media::SoundTransform> ClassTraits::fl_media::SoundTran
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundTransform_MakeClassTraits
 
 // @f4 0x1423b9150  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_10 {
-union ScaleformValueData
-{
-    double number;
-    struct
-    {
-        void* first;
-        void* second;
-    };
-};
-
-struct Scaleform_GFx_AS3_Value
-{
-    uint32_t Flags;
-    uint32_t unk04;
-    void* Bonus;
-    ScaleformValueData data;
-
-    void SetNumber(double value)
-    {
-        ScaleformValueData temp;
-        temp.number = value;
-        Flags = (Flags & ~0x1bu) | 4;
-        data = temp;
-    }
-};
-
-class __multiple_inheritance ScaleformNumberSetter;
-typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
-
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_10;
-double Scaleform_GFx_NumberUtil_NaN(void* context);
-
-struct ScaleformNumberResult
-{
-    ScaleformVMState* Vm;
-    Scaleform_GFx_AS3_Value* Result;
-    double value;
-};
-
-// src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
-{
-    ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
-    ScaleformNumberResult args;
-    args.Vm = vm;
-    args.Result = result;
-    args.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_10)(&args.value);
-    if (!args.Vm->exceptionRaised)
-        args.Result->SetNumber(args.value);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_10
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_media::SoundTransform, 10, double>; }}}
 
 // @f4 0x1423b91c0  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_11 {
-struct VM {
-    char pad[0xa8];
-    uint8_t HandleException;
-};
-
-struct Value {
-    char pad[0x10];
-    int64_t base;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
-    VM* Vm;
-    void* r;
-    double amount;
-};
-
-double Scaleform_GFx_NumberUtil_NaN(void* first, VM* object, Value* source);
-void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_11_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_11)(int64_t base, void* target, double amount);
-
-// Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_11(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
-{
-    int64_t base = obj->base;
-    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
-
-    args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.Vm = vm;
-    args.r = result;
-    if (argc > 0) {
-        Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
-    }
-    if (vm->HandleException == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_11(Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_11_at_8 + base, args.r, args.amount);
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_11
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_media::SoundTransform, 11, const Value, double>; }}}
 
 // @f4 0x1423b9250  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_ulong {
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_ulong_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_ulong)(long long, unsigned int*);
-
-struct VM {
-    unsigned char field_00[0xa8];
-    unsigned char HandleException;
-};
-
-struct Source {
-    long long field_00;
-    long long field_08;
-    long long offset;
-};
-
-struct VU {
-    unsigned int code;
-    unsigned int field_04;
-    long long field_08;
-};
-
-struct Value {
-    unsigned int Flags;
-    unsigned int field_04;
-    long long Bonus;
-    VU value;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV0_unsigned_long {
-    VM* Vm;
-    Value* Result;
-    unsigned int r;
-};
-
-// Looks up a value through the global callback and stores it in the record unless the context is disabled.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_0(void* unused, VM* vm, Source* obj, Value* record, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args;
-    args.Vm = vm;
-    args.Result = record;
-    args.r = 0;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_ulong(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_ulong_at_8) + obj->offset, &args.r);
-    if (args.Vm->HandleException == 0) {
-        Value* target = args.Result;
-        unsigned int code = args.r;
-        unsigned int flags = target->Flags;
-        target->Flags = (flags & 0xffffffe3) | 3;
-        VU result;
-        result.code = code;
-        target->value = result;
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_ulong
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_media::Sound, 0, unsigned long>; }}}
 
 // @f4 0x1423b92c0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_1 {
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_1_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_1)(long long, unsigned int*);
-
-struct VM {
-    unsigned char field_00[0xa8];
-    unsigned char HandleException;
-};
-
-struct Source {
-    long long field_00;
-    long long field_08;
-    long long offset;
-};
-
-struct VU {
-    unsigned int code;
-    unsigned int field_04;
-    long long field_08;
-};
-
-struct Value {
-    unsigned int Flags;
-    unsigned int field_04;
-    long long Bonus;
-    VU value;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV0_long {
-    VM* Vm;
-    Value* Result;
-    unsigned int r;
-};
-
-// Looks up a value through the global callback and stores it in the record unless the context is disabled.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_1(void* unused, VM* vm, Source* obj, Value* record, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    Scaleform_GFx_AS3_UnboxArgV0_long args;
-    args.Vm = vm;
-    args.Result = record;
-    args.r = 0;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_1(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_1_at_8) + obj->offset, &args.r);
-    if (args.Vm->HandleException == 0) {
-        Value* target = args.Result;
-        unsigned int code = args.r;
-        unsigned int flags = target->Flags;
-        target->Flags = (flags & 0xffffffe2) | 2;
-        VU result;
-        result.code = code;
-        target->value = result;
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_1
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_media::Sound, 1, long>; }}}
 
 // @f4 0x1423b9330  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ID3Info {
-struct Scaleform_GFx_AS3_Object
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t RefCount;  // 20
-};
-
-struct Value
-{
-    uint64_t unk00;
-    uint64_t Bonus;
-    char* value_VNumber;
-};
-
-struct VM
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t StringManagerRef;
-    uint64_t GC;
-    uint64_t UI;
-    uint64_t unk28;
-    uint64_t MHeap;
-    uint64_t XMLSupport_;
-    uint64_t OpStack_pCurrent;
-    uint64_t OpStack_pStack;
-    uint64_t OpStack_pCurrentPage;
-    uint64_t OpStack_pReserved;
-    uint64_t unk60;
-    uint64_t RegisterFile_pRF;
-    uint64_t unk70;
-    uint64_t RegisterFile_pCurrentPage;
-    uint64_t RegisterFile_pReserved;
-    uint64_t ScopeStack_Data_Data;
-    uint64_t ScopeStack_Data_Size;
-    uint64_t ScopeStack_Data_Policy;
-    uint64_t ScopeStack_Data_pHeap;
-    bool HandleException;
-};
-
-typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
-
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_ID3Info;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_ID3Info_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
-
-static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
-{
-    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
-        obj->RefCount--;
-        Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
-    }
-}
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_ID3Info(void* unused, VM* ctx, Value* holder, void* target, unsigned int, const Scaleform::GFx::AS3::Value*)
-{
-    struct Locals
-    {
-        VM* ctx;
-        void* target;
-        Scaleform_GFx_AS3_Object* obj;
-    } l;
-    l.ctx = ctx;
-    l.target = target;
-    l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_ID3Info(holder->value_VNumber + Scaleform_GFx_AS3_ThunkFunc0_Method_ID3Info_at_8, &l.obj);
-    if (!l.ctx->HandleException) {
-        void* t = l.target;
-        Scaleform_GFx_AS3_Object* arg = l.obj;
-        if (arg) {
-            arg->RefCount++;
-            arg->RefCount &= 0x8FBFFFFF;
-        }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
-        ReleaseRef(arg);
-    }
-    ReleaseRef(l.obj);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ID3Info
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_media::Sound, 2, SPtr<Instances::fl_media::ID3Info> >; }}}
 
 // @f4 0x1423b93e0  Scaleform/gfx/as3/obj/media/as3_obj_media_soundchannel.cpp:211
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundChannel_MakeClassTraits {
@@ -869,152 +373,16 @@ Pickable<ClassTraits::fl_media::SoundChannel> ClassTraits::fl_media::SoundChanne
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundChannel_MakeClassTraits
 
 // @f4 0x1423b94c0  Scaleform/gfx/as3/as3_marshalling.h:2626
-struct NativeTarget : NativeBaseA, NativeBaseB
-{
-};
-
-extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_3)(bool& result);
-
-struct CallArgs
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    NativeTarget* target;  // 0x10
-};
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_3(void* self, CallState* state, CallArgs* args, ResultSlot* out, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    CallContext context = { state, out, false };
-    (args->target->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_3)(context.result);
-    if (!context.state->failed)
-    {
-        ResultSlot* slot = context.out;
-        bool flag = context.result;
-        slot->flags = (slot->flags & ~0x1Eu) | 1;
-        slot->value = ResultValue(flag);
-    }
-}
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_media::Sound, 3, bool>; }}}
 
 // @f4 0x1423b9530  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_4 {
-union ScaleformValueData
-{
-    double number;
-    struct
-    {
-        void* first;
-        void* second;
-    };
-};
-
-struct Scaleform_GFx_AS3_Value
-{
-    uint32_t Flags;
-    uint32_t unk04;
-    void* Bonus;
-    ScaleformValueData data;
-
-    void SetNumber(double value)
-    {
-        ScaleformValueData temp;
-        temp.number = value;
-        Flags = (Flags & ~0x1bu) | 4;
-        data = temp;
-    }
-};
-
-class __multiple_inheritance ScaleformNumberSetter;
-typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
-
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_4;
-double Scaleform_GFx_NumberUtil_NaN(void* context);
-
-struct ScaleformNumberResult
-{
-    ScaleformVMState* Vm;
-    Scaleform_GFx_AS3_Value* Result;
-    double value;
-};
-
-// src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
-{
-    ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
-    ScaleformNumberResult args;
-    args.Vm = vm;
-    args.Result = result;
-    args.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_4)(&args.value);
-    if (!args.Vm->exceptionRaised)
-        args.Result->SetNumber(args.value);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_4
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_media::Sound, 4, double>; }}}
 
 // @f4 0x1423b95a0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_5 {
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_5)(void* target, void* slot);
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_5_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* target, void* slot);
-void Scaleform_GFx_ASStringNode_ReleaseNode(void* object);
-
-struct ASStringNode {
-    uint8_t pad0[0x18];
-    int32_t RefCount;
-
-    void Release() {
-        if (--RefCount == 0)
-            Scaleform_GFx_ASStringNode_ReleaseNode(this);
-    }
-};
-
-struct ASStringManager {
-    uint8_t pad0[0x40];
-    ASStringNode object;
-};
-
-struct StringManager {
-    uint8_t pad0[0x208];
-    ASStringManager* pStringManager;
-};
-
-struct VM {
-    uint8_t pad0[0x10];
-    StringManager* StringManagerRef;
-    uint8_t pad1[0x90];
-    bool HandleException;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString {
-    VM* Vm;
-    void* Result;
-    ASStringNode* r;
-};
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_5(void* owner, VM* vm, AnimationContext* obj, void* result, unsigned int,
-    const Scaleform::GFx::AS3::Value*) {
-    char* anchor = obj->anchor;
-    Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString args;
-    args.Vm = vm;
-    args.Result = result;
-    args.r = &args.Vm->StringManagerRef->pStringManager->object;
-    ++args.r->RefCount;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_5(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_5_at_8, &args.r);
-    if (!args.Vm->HandleException)
-        Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(args.Result, &args.r);
-    args.r->Release();
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_5
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_media::Sound, 5, Scaleform::GFx::ASString>; }}}
 
 // @f4 0x1423b9610  Scaleform/gfx/as3/as3_marshalling.h:2626
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_6_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_6)(void*, void*);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_6(void* apA, void* apB, char* apC, void* apD, unsigned int, const Scaleform::GFx::AS3::Value*)
-{
-	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_6(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_6_at_8, apD);
-}
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_media::Sound, 6, const Value>; }}}
 
 // @f4 0x1423b9630  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_media {
@@ -1370,256 +738,16 @@ Pickable<ClassTraits::fl_media::ID3Info> ClassTraits::fl_media::ID3Info::MakeCla
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_ID3Info_MakeClassTraits
 
 // @f4 0x1423b9aa0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundChannel_0 {
-union ScaleformValueData
-{
-    double number;
-    struct
-    {
-        void* first;
-        void* second;
-    };
-};
-
-struct Scaleform_GFx_AS3_Value
-{
-    uint32_t Flags;
-    uint32_t unk04;
-    void* Bonus;
-    ScaleformValueData data;
-
-    void SetNumber(double value)
-    {
-        ScaleformValueData temp;
-        temp.number = value;
-        Flags = (Flags & ~0x1bu) | 4;
-        data = temp;
-    }
-};
-
-class __multiple_inheritance ScaleformNumberSetter;
-typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
-
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_0;
-double Scaleform_GFx_NumberUtil_NaN(void* context);
-
-struct ScaleformNumberResult
-{
-    ScaleformVMState* Vm;
-    Scaleform_GFx_AS3_Value* Result;
-    double value;
-};
-
-// src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
-{
-    ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
-    ScaleformNumberResult args;
-    args.Vm = vm;
-    args.Result = result;
-    args.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_0)(&args.value);
-    if (!args.Vm->exceptionRaised)
-        args.Result->SetNumber(args.value);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundChannel_0
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_media::SoundChannel, 0, double>; }}}
 
 // @f4 0x1423b9b10  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundChannel_1 {
-union ScaleformValueData
-{
-    double number;
-    struct
-    {
-        void* first;
-        void* second;
-    };
-};
-
-struct Scaleform_GFx_AS3_Value
-{
-    uint32_t Flags;
-    uint32_t unk04;
-    void* Bonus;
-    ScaleformValueData data;
-
-    void SetNumber(double value)
-    {
-        ScaleformValueData temp;
-        temp.number = value;
-        Flags = (Flags & ~0x1bu) | 4;
-        data = temp;
-    }
-};
-
-class __multiple_inheritance ScaleformNumberSetter;
-typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
-
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_1;
-double Scaleform_GFx_NumberUtil_NaN(void* context);
-
-struct ScaleformNumberResult
-{
-    ScaleformVMState* Vm;
-    Scaleform_GFx_AS3_Value* Result;
-    double value;
-};
-
-// src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
-{
-    ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
-    ScaleformNumberResult args;
-    args.Vm = vm;
-    args.Result = result;
-    args.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_1)(&args.value);
-    if (!args.Vm->exceptionRaised)
-        args.Result->SetNumber(args.value);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundChannel_1
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_media::SoundChannel, 1, double>; }}}
 
 // @f4 0x1423b9b80  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundChannel_2 {
-union ScaleformValueData
-{
-    double number;
-    struct
-    {
-        void* first;
-        void* second;
-    };
-};
-
-struct Scaleform_GFx_AS3_Value
-{
-    uint32_t Flags;
-    uint32_t unk04;
-    void* Bonus;
-    ScaleformValueData data;
-
-    void SetNumber(double value)
-    {
-        ScaleformValueData temp;
-        temp.number = value;
-        Flags = (Flags & ~0x1bu) | 4;
-        data = temp;
-    }
-};
-
-class __multiple_inheritance ScaleformNumberSetter;
-typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
-
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_2;
-double Scaleform_GFx_NumberUtil_NaN(void* context);
-
-struct ScaleformNumberResult
-{
-    ScaleformVMState* Vm;
-    Scaleform_GFx_AS3_Value* Result;
-    double value;
-};
-
-// src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
-{
-    ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
-    ScaleformNumberResult args;
-    args.Vm = vm;
-    args.Result = result;
-    args.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_2)(&args.value);
-    if (!args.Vm->exceptionRaised)
-        args.Result->SetNumber(args.value);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundChannel_2
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_media::SoundChannel, 2, double>; }}}
 
 // @f4 0x1423b9bf0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_SoundChannel_SoundTransform {
-struct Scaleform_GFx_AS3_Object
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t RefCount;  // 20
-};
-
-struct Value
-{
-    uint64_t unk00;
-    uint64_t Bonus;
-    char* unk10;
-};
-
-struct VM
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    bool unkA8;
-};
-
-typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
-
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_SoundChannel_SoundTransform;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_SoundChannel_SoundTransform_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
-
-static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
-{
-    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
-        obj->RefCount--;
-        Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
-    }
-}
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_SoundTransform(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    struct Locals
-    {
-        VM* ctx;
-        void* target;
-        Scaleform_GFx_AS3_Object* obj;
-    } l;
-    l.ctx = ctx;
-    l.target = target;
-    l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_SoundChannel_SoundTransform(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_SoundChannel_SoundTransform_at_8, &l.obj);
-    if (!l.ctx->unkA8) {
-        void* t = l.target;
-        Scaleform_GFx_AS3_Object* arg = l.obj;
-        if (arg) {
-            arg->RefCount++;
-            arg->RefCount &= 0x8FBFFFFF;
-        }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
-        ReleaseRef(arg);
-    }
-    ReleaseRef(l.obj);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_SoundChannel_SoundTransform
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_media::SoundChannel, 3, SPtr<Instances::fl_media::SoundTransform> >; }}}
 
 // @f4 0x1423b9ca0  Scaleform/gfx/as3/obj/media/as3_obj_media_soundloadercontext.cpp:89
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundLoaderContext_MakeClassTraits {
@@ -1701,14 +829,7 @@ Scaleform_Pickable_Scaleform_GFx_AS3_ClassTraits_Traits* Scaleform_Pickable_Scal
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundLoaderContext_MakeClassTraits
 
 // @f4 0x1423b9e30  Scaleform/gfx/as3/as3_marshalling.h:2626
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_5_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_5)(void*, void*);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundChannel(void* apA, void* apB, char* apC, void* apD, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_5(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_5_at_8, apD);
-}
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_media::SoundChannel, 5, const Value>; }}}
 
 // @f4 0x1423b9e50  Scaleform/gfx/as3/obj/media/as3_obj_media_microphone.cpp:115
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_Microphone_MakeClassTraits {
@@ -1813,253 +934,19 @@ Pickable<ClassTraits::fl_media::Microphone> ClassTraits::fl_media::Microphone::M
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_Microphone_MakeClassTraits
 
 // @f4 0x1423b9f40  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_0 {
-union ScaleformValueData
-{
-    double number;
-    struct
-    {
-        void* first;
-        void* second;
-    };
-};
-
-struct Scaleform_GFx_AS3_Value
-{
-    uint32_t Flags;
-    uint32_t unk04;
-    void* Bonus;
-    ScaleformValueData data;
-
-    void SetNumber(double value)
-    {
-        ScaleformValueData temp;
-        temp.number = value;
-        Flags = (Flags & ~0x1bu) | 4;
-        data = temp;
-    }
-};
-
-class __multiple_inheritance ScaleformNumberSetter;
-typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
-
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_0;
-double Scaleform_GFx_NumberUtil_NaN(void* context);
-
-struct ScaleformNumberResult
-{
-    ScaleformVMState* Vm;
-    Scaleform_GFx_AS3_Value* Result;
-    double value;
-};
-
-// src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
-{
-    ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
-    ScaleformNumberResult args;
-    args.Vm = vm;
-    args.Result = result;
-    args.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_0)(&args.value);
-    if (!args.Vm->exceptionRaised)
-        args.Result->SetNumber(args.value);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_0
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_media::SoundTransform, 0, double>; }}}
 
 // @f4 0x1423b9fb0  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_1 {
-struct VM {
-    char pad[0xa8];
-    uint8_t HandleException;
-};
-
-struct Value {
-    char pad[0x10];
-    int64_t base;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
-    VM* Vm;
-    void* r;
-    double amount;
-};
-
-double Scaleform_GFx_NumberUtil_NaN(void* first, VM* object, Value* source);
-void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_1_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_1)(int64_t base, void* target, double amount);
-
-// Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_1(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
-{
-    int64_t base = obj->base;
-    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
-
-    args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.Vm = vm;
-    args.r = result;
-    if (argc > 0) {
-        Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
-    }
-    if (vm->HandleException == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_1(Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_1_at_8 + base, args.r, args.amount);
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_1
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_media::SoundTransform, 1, const Value, double>; }}}
 
 // @f4 0x1423ba040  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_2 {
-union ScaleformValueData
-{
-    double number;
-    struct
-    {
-        void* first;
-        void* second;
-    };
-};
-
-struct Scaleform_GFx_AS3_Value
-{
-    uint32_t Flags;
-    uint32_t unk04;
-    void* Bonus;
-    ScaleformValueData data;
-
-    void SetNumber(double value)
-    {
-        ScaleformValueData temp;
-        temp.number = value;
-        Flags = (Flags & ~0x1bu) | 4;
-        data = temp;
-    }
-};
-
-class __multiple_inheritance ScaleformNumberSetter;
-typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
-
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_2;
-double Scaleform_GFx_NumberUtil_NaN(void* context);
-
-struct ScaleformNumberResult
-{
-    ScaleformVMState* Vm;
-    Scaleform_GFx_AS3_Value* Result;
-    double value;
-};
-
-// src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
-{
-    ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
-    ScaleformNumberResult args;
-    args.Vm = vm;
-    args.Result = result;
-    args.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_2)(&args.value);
-    if (!args.Vm->exceptionRaised)
-        args.Result->SetNumber(args.value);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_2
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_media::SoundTransform, 2, double>; }}}
 
 // @f4 0x1423ba0b0  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_3 {
-// Unknown purpose: computes a value, passes it through an optional list of modifiers, then hands it to a
-// handler stored as a global pointer to member unless the owner's flag at +0xa8 is set.
-class __multiple_inheritance Target;
-struct Owner;
-
-struct Value {
-    void* unk00;
-    void* Bonus;
-    Target* target;
-};
-
-typedef void (Target::*Handler)(void* arg, double value);
-
-extern Handler Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_3;
-
-double Scaleform_GFx_NumberUtil_NaN(void* context, Owner* owner, Value* holder, void* arg);
-void Scaleform_GFx_AS3_Value_Convert2Number(void* modifiers, uint32_t* count, double* value);
-
-struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
-    Owner* Vm;
-    void* arg;
-    double value;
-};
-
-void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_3(void* context, Owner* vm, Value* obj, void* result, uint32_t argc, void* argv)
-{
-    Target* target = obj->target;
-    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
-    args.value = Scaleform_GFx_NumberUtil_NaN(context, vm, obj, result);
-    args.Vm = vm;
-    args.arg = result;
-    if (argc > 0) {
-        Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.value);
-    }
-    bool disabled = *((bool*)vm + 0xa8);
-    if (!disabled) {
-        (target->*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_3)(args.arg, args.value);
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_3
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_media::SoundTransform, 3, const Value, double>; }}}
 
 // @f4 0x1423ba140  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_4 {
-union ScaleformValueData
-{
-    double number;
-    struct
-    {
-        void* first;
-        void* second;
-    };
-};
-
-struct Scaleform_GFx_AS3_Value
-{
-    uint32_t Flags;
-    uint32_t unk04;
-    void* Bonus;
-    ScaleformValueData data;
-
-    void SetNumber(double value)
-    {
-        ScaleformValueData temp;
-        temp.number = value;
-        Flags = (Flags & ~0x1bu) | 4;
-        data = temp;
-    }
-};
-
-class __multiple_inheritance ScaleformNumberSetter;
-typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
-
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_4;
-double Scaleform_GFx_NumberUtil_NaN(void* context);
-
-struct ScaleformNumberResult
-{
-    ScaleformVMState* Vm;
-    Scaleform_GFx_AS3_Value* Result;
-    double value;
-};
-
-// src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
-{
-    ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
-    ScaleformNumberResult args;
-    args.Vm = vm;
-    args.Result = result;
-    args.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_4)(&args.value);
-    if (!args.Vm->exceptionRaised)
-        args.Result->SetNumber(args.value);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_4
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_media::SoundTransform, 4, double>; }}}
 
 // @f4 0x1423ba1b0  Scaleform/gfx/as3/as3_value.h:712
 namespace ns_Scaleform_GFx_AS3_Value_operator_assign_ID3Info {
@@ -4711,12 +3598,12 @@ void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_media_ID3Info_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_media_ID3Info_MakeObject(void* object, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_media_ID3Info_MakeObject(void* object, void* result, void* t)
 {
     void* found = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (found)
         found = Scaleform_GFx_AS3_Instances_fl_media_ID3Info_ctor(found, t);
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, found);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, found);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_ID3Info_MakeObject
 
@@ -4728,7 +3615,7 @@ CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_media_Sound_MakeObject(void* object, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_media_Sound_MakeObject(void* object, void* result, void* t)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (created != NULL)
@@ -4740,7 +3627,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_media_Sound_MakeObject(void* object, v
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, created);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_Sound_MakeObject
 
@@ -4752,7 +3639,7 @@ CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundChannel_MakeObject(void* object, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundChannel_MakeObject(void* object, void* result, void* t)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (created != NULL)
@@ -4764,7 +3651,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundChannel_MakeObject(void* ob
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, created);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundChannel_MakeObject
 
@@ -4809,7 +3696,7 @@ CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundTransform_MakeObject(void* object, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundTransform_MakeObject(void* object, void* result, void* t)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (created != NULL)
@@ -4821,7 +3708,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundTransform_MakeObject(void* 
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, created);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundTransform_MakeObject
 

@@ -19,11 +19,11 @@ int atexit_atonexit(void (*fn)());
 
 // Initializes and registers an INI setting under TLS context 0x63.
 // src: reasoned name
-int init_fDialogueHeadRollExaggeration() {
+void init_fDialogueHeadRollExaggeration() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&fDialogueHeadRollExaggeration);
     etMemContextS = prev;
-    return atexit_atonexit(atexit_fDialogueHeadRollExaggeration);
+    atexit_atonexit(atexit_fDialogueHeadRollExaggeration);
 }

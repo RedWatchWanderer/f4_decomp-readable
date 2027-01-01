@@ -22,24 +22,6 @@
 // @f4 0x141bae260  gamebryo/corelibs/nimain/NiGeometryData.cpp:535
 namespace ns_NiGeometryData_LoadBinary {
 
-struct NiBinaryStream
-{
-    virtual void f0();
-    virtual void f1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void*, uint64_t);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint64_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 
 class NiGeometryData
 {
@@ -209,31 +191,31 @@ struct InterlockedWord4At8 {
 class DispatchInterface_41 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t NiGeometryData_LinkObject(uint64_t self, uint64_t kStream)
+void NiGeometryData_LinkObject(uint64_t self, uint64_t kStream)
 {
     NiObject_LinkObject();
     const uint64_t callResult241 = NiStream_GetObjectFromLinkID(kStream);
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x60);
     if (value291 == callResult241) {
-        return callResult241;
+        return;
     } else {
         if (!(callResult241 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x60) = callResult241;
         if (value291 == 0) {
-            return callResult241;
+            return;
         } else {
             const uint32_t atomicValue561 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
             if (atomicValue561 != 0) {
-                return callResult241;
+                return;
             } else {
                 const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value291);
-                const uint64_t callResult651 = reinterpret_cast<DispatchInterface_41*>(value291)->Invoke();
-                return callResult651;
+                reinterpret_cast<DispatchInterface_41*>(value291)->DeleteThis();
+                return;
             }
         }
     }
@@ -1491,7 +1473,7 @@ int NiGeometryData::ChoosePivot(unsigned short* pusIndex, int l, int r, const Ni
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1512,7 +1494,7 @@ RefCell42a* NiPointer_NiAdditionalGeometryData_operator_assign(RefCell42a* self,
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

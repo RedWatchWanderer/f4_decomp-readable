@@ -262,7 +262,7 @@ void hkaFootstepAnalysisInfoContainer_operator_delete(GameObject* object, uint64
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141e12e80
@@ -314,166 +314,13 @@ void* hkaFootstepAnalysisInfoContainer_scalar_deleting_dtor(hkReferencedObject* 
 }   // namespace ns_hkaFootstepAnalysisInfoContainer_scalar_deleting_dtor
 
 // @f4 0x141e12f50  Havok/common/base/container/array/hkarray.inl:169
-namespace ns_hkArrayBase_hkRefPtr_hkaFootstepAnalysisInfo_clearAndDeallocate {
-struct hkReferencedObject {
-    virtual void dtor() = 0;
-    virtual void f08() = 0;
-    virtual void getClassType() = 0;
-    virtual void deleteThisReferencedObject() const = 0;
-    union {
-        long m_refCountAndSize;
-        struct {
-            unsigned short m_referenceCount;
-            unsigned short m_memSizeAndFlags;
-        };
-    };
-};
-
-struct hkRefPtr {
-    const hkReferencedObject* m_pntr;
-    ~hkRefPtr() {
-        const hkReferencedObject* p = m_pntr;
-        if (p && p->m_memSizeAndFlags != 0) {
-            long oldVal;
-            long nextVal;
-            do {
-                oldVal = p->m_refCountAndSize;
-                nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
-            } while (_InterlockedCompareExchange((long*)&p->m_refCountAndSize, nextVal, oldVal) != oldVal);
-            if ((short)nextVal == 0) {
-                p->deleteThisReferencedObject();
-            }
-        }
-        m_pntr = 0;
-    }
-};
-
-
-struct hkArrayBase {
-    hkRefPtr* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc);
-};
-
-// src: PC_PDB_2019 0x141e12f50
-void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
-    hkRefPtr* p = m_data;
-    for (int i = m_size - 1; i >= 0; --i) {
-        p[i].~hkRefPtr();
-    }
-    m_size = 0;
-    if (m_capacityAndFlags >= 0) {
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(hkRefPtr));
-    }
-    m_data = 0;
-    m_capacityAndFlags = (int)0x80000000;
-}
-}   // namespace ns_hkArrayBase_hkRefPtr_hkaFootstepAnalysisInfo_clearAndDeallocate
+template void hkArrayBase<hkRefPtr<hkaFootstepAnalysisInfo> >::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141e13020  Havok/common/base/container/array/hkarray.inl:90
-namespace ns_hkArrayBase_hkRefPtr_hkaFootstepAnalysisInfo_clear {
-struct hkReferencedObject {
-    virtual void dtor() = 0;
-    virtual void f08() = 0;
-    virtual void getClassType() = 0;
-    virtual void deleteThisReferencedObject() const = 0;
-    union {
-        long m_refCountAndSize;
-        struct {
-            unsigned short m_referenceCount;
-            unsigned short m_memSizeAndFlags;
-        };
-    };
-};
-
-struct hkRefPtr {
-    const hkReferencedObject* m_pntr;
-    ~hkRefPtr() {
-        const hkReferencedObject* p = m_pntr;
-        if (p && p->m_memSizeAndFlags != 0) {
-            long oldVal;
-            long nextVal;
-            do {
-                oldVal = p->m_refCountAndSize;
-                nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
-            } while (_InterlockedCompareExchange((long*)&p->m_refCountAndSize, nextVal, oldVal) != oldVal);
-            if ((short)nextVal == 0) {
-                p->deleteThisReferencedObject();
-            }
-        }
-        m_pntr = 0;
-    }
-};
-
-struct hkArrayBase {
-    hkRefPtr* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clear();
-};
-
-// src: PC_PDB_2019 0x141e13020
-void hkArrayBase::clear() {
-    hkRefPtr* p = m_data;
-    for (int i = m_size - 1; i >= 0; --i) {
-        p[i].~hkRefPtr();
-    }
-    m_size = 0;
-}
-}   // namespace ns_hkArrayBase_hkRefPtr_hkaFootstepAnalysisInfo_clear
+template void hkArrayBase<hkRefPtr<hkaFootstepAnalysisInfo> >::clear();
 
 // @f4 0x141e130d0  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_clearAndDeallocate_hkaFootstepAnalysisInfo {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytes);
-    virtual void bufFree(void* p, int numBytes);
-};
-
-
-
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    static __forceinline void destruct(T* p, int n) {
-        for (int64_t i = n - 1; i >= 0; --i)
-            p[i].~T();
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    ~hkArray();
-    void clearAndDeallocate();
-    void releaseMemory() {
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(this->m_data, (this->m_capacityAndFlags & hkArrayBase<T>::CAPACITY_MASK) * sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
-};
-
-// src: PC_PDB_2019 0x141e130d0
-template <>
-void hkArray<hkRefPtr<hkaFootstepAnalysisInfo>, hkContainerHeapAllocator>::clearAndDeallocate() {
-    destruct(m_data, m_size);
-    m_size = 0;
-    releaseMemory();
-}
-}   // namespace ns_hkArray_clearAndDeallocate_hkaFootstepAnalysisInfo
+template void hkArray<hkRefPtr<hkaFootstepAnalysisInfo>, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b13f80  Havok/animation/animation/classes/reflections/hkaFootstepAnalysisInfoReflection.cpp:71
 namespace ns_init_hkaFootstepAnalysisInfoClass {

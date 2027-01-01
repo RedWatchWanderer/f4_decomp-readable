@@ -1508,14 +1508,14 @@ struct TESWordOfPower
 {
     uint8_t pad0[0x30];
     void* Translation; // +0x30
-    void GetTranslationLength();
+    unsigned int GetTranslationLength();
 };
 
 extern "C" uint32_t BGSLocalizedString_QLength(void*);
 
-void TESWordOfPower::GetTranslationLength()
+unsigned int TESWordOfPower::GetTranslationLength()
 {
-    BGSLocalizedString_QLength(&Translation);
+    return BGSLocalizedString_QLength(&Translation);
 }
 }   // namespace ns_TESWordOfPower_GetTranslationLength
 

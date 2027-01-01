@@ -1,4 +1,5 @@
 // Functions of bshavok/bhkCharRigidBodyManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -23,6 +24,7 @@
 #include "types/bhkIWorldStepListener.h"
 #include "types/hkTaskGraph.h"
 #include "types/bhkNPCollisionObject.h"
+#include "BSTArray.inl"
 
 // @f4 0x141dd4190  bshavok/bhkCharRigidBodyManager.cpp:91
 namespace ns_bhkCharRigidBodyManager_RegisterCharRigidBodyController {
@@ -1145,43 +1147,12 @@ void* DeleteCharRigidBodyBetweenCollideAndSolveTask(void* object, uint32_t flags
 }   // namespace ns_CharRigidBodyBetweenCollideAndSolveTask_scalar_deleting_dtor
 
 // @f4 0x141dd5150  bscore/BSTArray.inl:584
-namespace ns_BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_Add {
-struct BhkCharRigidBodyController;  // bhkCharRigidBodyController
-
-// BSTArray<bhkCharRigidBodyController*, BSTArrayHeapAllocator>
-struct BhkCharRigidBodyControllerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BhkCharRigidBodyController* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BhkCharRigidBodyControllerPtrArray::Add(BhkCharRigidBodyController* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BhkCharRigidBodyController*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BhkCharRigidBodyController**>(data)[iindex]) BhkCharRigidBodyController*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_Add
+class bhkCharRigidBodyController;
+template unsigned int BSTArray<bhkCharRigidBodyController*, BSTArrayHeapAllocator>::Add(bhkCharRigidBodyController* const&);
 
 // @f4 0x141dd51b0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_bhkCharRigidBodyController {
-struct BhkCharRigidBodyController;  // bhkCharRigidBodyController
-
-// BSTArray<bhkCharRigidBodyController*, BSTArrayHeapAllocator>
-struct BhkCharRigidBodyControllerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BhkCharRigidBodyControllerPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BhkCharRigidBodyController*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_bhkCharRigidBodyController
+class bhkCharRigidBodyController;
+template unsigned int BSTArray<bhkCharRigidBodyController*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141dd51f0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkCharRigidBodyController {
@@ -1321,12 +1292,9 @@ uint32_t BSTScatterTableDefaultHashPolicy_bhkCharRigidBodyController_Hash(void* 
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_bhkCharRigidBodyController_Hash
 
 // @f4 0x141dd5470  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_MoveItems {
 // src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize8(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
-    reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, aiDestIndex, aiSrcIndex, aiCount, 0x8);
-}
-}   // namespace ns_BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_MoveItems
+class bhkCharRigidBodyController;
+template void BSTArray<bhkCharRigidBodyController*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141dd54c0  bscore/BSTScatterTable.h:360
 namespace ns_BSTScatterTableKernel_QContainsKey_bhkCharRigidBodyController {
@@ -1582,21 +1550,8 @@ bool NameMap::BSTScatterTableBase_RemoveAtImpl_bhkCharRigidBodyController(const 
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_bhkCharRigidBodyController
 
 // @f4 0x141dd57c0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_RemoveFast
+class bhkCharRigidBodyController;
+template void BSTArray<bhkCharRigidBodyController*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141dd5830  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_BSTScatterTableHeapAllocator {

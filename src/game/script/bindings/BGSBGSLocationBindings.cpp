@@ -362,9 +362,9 @@ struct BSTSmartPointer_BSScript_IVirtualMachine {
     IVirtualMachine* pPtr;
 };
 
-int GameScript_BindBGSLocationTypeToScript(BSTSmartPointer_BSScript_IVirtualMachine* apVM)
+void GameScript_BindBGSLocationTypeToScript(BSTSmartPointer_BSScript_IVirtualMachine* apVM)
 {
-    return apVM->pPtr->RegisterObjectType(0x6b, "Location");
+    apVM->pPtr->RegisterObjectType(0x6b, "Location");
 }
 }   // namespace ns_GameScript_BindBGSLocationTypeToScript
 
@@ -935,10 +935,10 @@ class IObjectHandlePolicy {
 public:
     virtual ~IObjectHandlePolicy();
     virtual bool HandleIsType(uint32_t typeId, uint64_t handle);
+    virtual bool GetHandleType(uint64_t handle, uint32_t& typeId);
+    virtual bool IsHandleLoaded(uint64_t handle);
     virtual bool IsHandleObjectAvailable(uint64_t handle);
-    virtual bool Unk03();
-    virtual bool Unk04();
-    virtual bool Unk05();
+    virtual bool ShouldAttemptToCleanHandle(uint64_t handle);
     virtual uint64_t EmptyHandle();
     virtual uint64_t GetHandleForObject(uint32_t typeId, const void* object);
 };
@@ -2544,10 +2544,10 @@ struct BSTSmartPointer_BSScript_Object {
 
 struct IObjectHandlePolicy {
     virtual void Slot0();
-    virtual bool IsHandleObjectAvailable(uint32_t typeId, uint64_t handle);
+    virtual bool HandleIsType(uint32_t typeId, uint64_t handle);
     virtual void GetHandleType();
     virtual bool IsHandleLoaded(uint64_t handle);
-    virtual void Slot4();
+    virtual void IsHandleObjectAvailable();
     virtual void ShouldAttemptToCleanHandle();
     virtual void EmptyHandle();
     virtual void GetHandleForObject();
@@ -2574,7 +2574,7 @@ void* UnpackScriptForm_1413ade50(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->pPtr;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x5u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x5u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }

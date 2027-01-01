@@ -765,7 +765,7 @@ public:
 class BSPathingStreamWrite
 {
 public:
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
@@ -928,7 +928,7 @@ public:
 class BSPathingStreamWrite
 {
 public:
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
     virtual void v1();
     virtual void v2();
     virtual void v3();
@@ -1058,7 +1058,7 @@ public:
 class BSPathingStreamWrite
 {
 public:
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
     virtual void v08();
     virtual void v10();
     virtual void v18();

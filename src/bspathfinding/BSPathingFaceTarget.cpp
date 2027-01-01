@@ -44,7 +44,7 @@ public:
     virtual uint64_t DoWrite(float) = 0;
 };
 
-uint64_t BSPathingFaceTarget_Write(uint64_t self, uint64_t arStream)
+void BSPathingFaceTarget_Write(uint64_t self, uint64_t arStream)
 {
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self);
     reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(value2);
@@ -59,7 +59,7 @@ uint64_t BSPathingFaceTarget_Write(uint64_t self, uint64_t arStream)
     const float value17 = *reinterpret_cast<const float*>(self + 0x14);
     reinterpret_cast<DispatchInterface_5e*>(arStream)->DoWrite(value17);
     const float value20 = *reinterpret_cast<const float*>(self + 0x18);
-    return reinterpret_cast<DispatchInterface_76*>(arStream)->DoWrite(value20);
+    reinterpret_cast<DispatchInterface_76*>(arStream)->DoWrite(value20);
 }
 
 // @f4 0x142534630  bspathfinding/BSPathingFaceTarget.cpp:40
@@ -70,7 +70,7 @@ public:
     virtual void Read(void* value);
     virtual void unk10();
     virtual void unk18();
-    virtual void ReadType(uint32_t* value);
+    virtual void DoRead(uint32_t* value);
 };
 
 struct BSPathingFaceTarget
@@ -93,7 +93,7 @@ struct BSPathingFaceTarget
 void BSPathingFaceTarget::Read(BSPathingStreamRead& arStream)
 {
     uint32_t type;
-    arStream.ReadType(&type);
+    arStream.DoRead(&type);
     eType = static_cast<FACE_TARGET_TYPE>(type);
     NiPoint3* pPoint = &Point;
     arStream.Read(&fAngle);

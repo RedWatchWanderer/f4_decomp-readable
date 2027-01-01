@@ -64,7 +64,7 @@ void BSPCGamepadDevice_ClearInputState(uint8_t* fields) {
 // @f4 0x141b32960  bsdevices/pc/BSPCGamepadDevice.cpp:123
 uint64_t XInputSetState_2(uint32_t, uint64_t);
 
-uint64_t BSPCGamepadDevice_SetVibration(uint64_t self, float afBigMotor, float afSmallMotor)
+void BSPCGamepadDevice_SetVibration(uint64_t self, float afBigMotor, float afSmallMotor)
 {
     struct LocalHelperState1 {
         uint16_t value1;
@@ -73,8 +73,7 @@ uint64_t BSPCGamepadDevice_SetVibration(uint64_t self, float afBigMotor, float a
     LocalHelperState1 XInput;
     XInput.value1 = static_cast<uint16_t>(static_cast<int64_t>(afBigMotor));
     XInput.value2 = static_cast<uint16_t>(static_cast<int64_t>(afSmallMotor));
-    const uint64_t callResult1 = XInputSetState_2(0, reinterpret_cast<uintptr_t>(&XInput));
-    return callResult1;
+    XInputSetState_2(0, reinterpret_cast<uintptr_t>(&XInput));
 }
 
 // @f4 0x141b32990

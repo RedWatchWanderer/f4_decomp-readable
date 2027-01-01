@@ -2768,7 +2768,7 @@ private:
 class IVirtualMachine {
 public:
     virtual ~IVirtualMachine();
-    virtual void SetLinkedCallback();
+    virtual void SetLoader();
     virtual void TraceStack();
     virtual void Update(float seconds);
     virtual void UpdateTasklets(float seconds);

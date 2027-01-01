@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/BGSBodyPart in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include <string.h>
@@ -10,16 +11,10 @@
 #include "types/BGSDebris.h"
 #include "types/BGSImpactDataSet.h"
 #include "types/TESModel.h"
+#include "BSFixedString.h"
 
 // @f4 0x14055c0d0  shared/tesforms/character/BGSBodyPart.cpp:175
 namespace ns_BGSBodyPart_ctor {
-// A string kept once in the global string table.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BSFixedString();
-    void* pData;
-};
 // A model file name with its texture data.  src: PC_PDB_2019 (class name); layout src: reasoned
 class TESModel : public BaseFormComponent {
 public:
@@ -103,14 +98,6 @@ struct TESFile
 struct AutoScrapBuffer
 {
     char* pPtr;
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-    void* data;
 };
 
 extern Point3 NiPoint3_ZERO;

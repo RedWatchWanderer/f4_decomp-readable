@@ -1205,7 +1205,7 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t CombatMagicCaster_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void CombatMagicCaster_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatFormObject();
     const uint64_t callResult241 = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apLoadGameBuffer);
@@ -1226,7 +1226,6 @@ uint64_t CombatMagicCaster_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     const uint64_t value681 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint64_t callResult751 = reinterpret_cast<CombatInventoryItemMagic*>(value681)->GetMagic();
     *reinterpret_cast<uint64_t*>(self + 0x18) = callResult751;
-    return callResult751;
 }
 }   // namespace ns_CombatMagicCaster_LoadGame
 
@@ -1791,7 +1790,7 @@ struct MagicItem;
 struct Object2Vtbl
 {
     void* pad0[105];
-    int (*vf105)(MagicItem*, void*);
+    int (*GetCastingType)(MagicItem*, void*);
 };
 
 struct MagicItem
@@ -1846,7 +1845,7 @@ void CombatMagicCasterOffensive_NotifyStartCast(CombatMagicCasterOffensive* apAr
     int tmp;
     StackObj20 spattacker;
     MagicItem* obj = apArg1->pMagic;
-    int result = obj->vtbl->vf105(obj, apCombatController);
+    int result = obj->vtbl->GetCastingType(obj, apCombatController);
     if (result == 2)
     {
         void* value2 = apCombatController->spCachedAttacker;
@@ -3291,7 +3290,7 @@ struct CasterVTable
     void (*vf07)(void*);
     void (*vf08)(void*);
     void (*vf09)(void*);
-    CasterLookup* (*getLookup)(void* self, LookupOutput* out, void* arg); // +0x50
+    CasterLookup* (*GetMagicTarget)(void* self, LookupOutput* out, void* arg); // +0x50
 };
 
 // A magic caster whose first word is its virtual table.  src: reasoned name
@@ -3305,7 +3304,7 @@ bool CombatMagicCasterStagger_IsStaggered(MagicCaster* self, void* apCombatContr
 {
     CombatHandlePtr_Actor sptarget;
     bool result = false;
-    CasterLookup* lookup = self->vtable->getLookup(self, &sptarget.output, apCombatController);
+    CasterLookup* lookup = self->vtable->GetMagicTarget(self, &sptarget.output, apCombatController);
 
     sptarget.spObject = nullptr;
     uint32_t typeId = lookup->typeId;

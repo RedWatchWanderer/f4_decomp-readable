@@ -380,9 +380,9 @@ struct TESObjectANIO
 
 int BSFixedString_QLength(void*);
 
-void TESObjectANIO_GetFormEditorIDLength(TESObjectANIO* apArg1)
+unsigned int TESObjectANIO_GetFormEditorIDLength(TESObjectANIO* apArg1)
 {
-    BSFixedString_QLength(&apArg1->cFormEditorID);
+    return BSFixedString_QLength(&apArg1->cFormEditorID);
 }
 }   // namespace ns_TESObjectANIO_GetFormEditorIDLength
 

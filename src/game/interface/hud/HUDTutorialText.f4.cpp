@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDTutorialText in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -9,18 +10,10 @@
 #include "shared/BSTValueEvent.h"
 #include "BSTEventSink.h"
 #include "types/HUDTutorialTextEvent.h"
+#include "BSFixedString.h"
 
 // @f4 0x140ae0100  game/interface/hud/HUDTutorialText.cpp:29
 namespace ns_HUDTutorialText_UpdateDisplayObject {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString&);
-    ~BSFixedString();
-    const char* QString() const;
-
-private:
-    const char* data;
-};
 
 namespace Scaleform {
 namespace GFx {
@@ -176,14 +169,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pString;
-};
-
 template <class Event>
 class BSTEventSink
 {
@@ -302,14 +287,6 @@ inline bool IsActionSet(CopyEventDataAction eActionFlag, CopyEventDataAction eFl
     const CopyEventDataAction eMasked = static_cast<CopyEventDataAction>(eActionFlag & eFlag);
     return (static_cast<uint8_t>(eMasked) & static_cast<uint8_t>(eMasked)) != 0;
 }
-
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& a_other);
-    ~BSFixedString();
-
-    void* data;
-};
 
 template <class T>
 class BSTOptional {

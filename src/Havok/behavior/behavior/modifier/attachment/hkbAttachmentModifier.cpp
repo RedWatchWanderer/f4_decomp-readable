@@ -157,7 +157,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-int hkbAttachmentModifier_activate(hkbAttachmentModifier* apArg1)
+void hkbAttachmentModifier_activate(hkbAttachmentModifier* apArg1)
 {
     if (apArg1->m_attacheeRB != 0)
     {
@@ -166,7 +166,6 @@ int hkbAttachmentModifier_activate(hkbAttachmentModifier* apArg1)
     apArg1->m_attacheeRB = 0;
     apArg1->m_oldFilterInfo = 0;
     apArg1->m_attachment = 0;
-    return 0;
 }
 }   // namespace ns_hkbAttachmentModifier_activate
 
@@ -392,7 +391,7 @@ public:
     virtual void unk98();
     virtual void unkA0();
     virtual int getMotionType(hkReferencedObject* body);
-    virtual void setMotionType(hkReferencedObject* body, int motionType, int activation);
+    virtual void setRigidBodyTypeImpl(hkReferencedObject* body, int motionType, int activation);
     virtual void unkB8();
     virtual void setCollisionFilterInfo(hkReferencedObject* body, int filterInfo);
 };
@@ -527,7 +526,7 @@ void hkbAttachmentModifier::detach(const hkbContext& context)
             physics->markForWrite();
             if (!m_attachmentSetup->m_keepMotionType && m_oldMotionType != 0xff
                 && physics->getMotionType(m_attacheeRB) == 0)
-                physics->setMotionType(m_attacheeRB, m_oldMotionType, 0);
+                physics->setRigidBodyTypeImpl(m_attacheeRB, m_oldMotionType, 0);
             physics->setCollisionFilterInfo(m_attacheeRB, m_oldFilterInfo);
             physics->unmarkForWrite();
         }
@@ -688,7 +687,7 @@ void hkbAttachmentModifier_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141ecbb00  Havok/common/base/types/hkrefptr.inl:109

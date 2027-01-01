@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions_Console in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -57,13 +58,6 @@
 
 // @f4 0x1405186b0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:4097
 namespace ns_Script_TriggerPipboyEffect {
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    const char* QString() const;
-    const char* pData;
-};
 
 class ConsoleLog {
 public:
@@ -621,15 +615,6 @@ bool Script::SetTargetRefractionFire(const SCRIPT_PARAMETER* apParameters, const
 
 // @f4 0x1405211f0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:16984
 namespace ns_Script_FindForm {
-class BSFixedString
-{
-public:
-    const char* pData;
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& rhs);
-    const char* QString() const;
-};
 
 
 class TESForm
@@ -937,16 +922,6 @@ bool Script::ShowQuestVarsFunction(const SCRIPT_PARAMETER* apParameters, const c
 
 // @f4 0x140521eb0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:1990
 namespace ns_Script_SetPapyrusVariable {
-
-class BSFixedString
-{
-public:
-    const char* data;
-    BSFixedString();
-    BSFixedString(const char* apStr);
-    BSFixedString& operator=(BSFixedString&& arRhs);
-    ~BSFixedString();
-};
 
 class IObjectHandlePolicy
 {
@@ -1408,37 +1383,6 @@ public:
       DeleteThis();
   }
 };
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  ~NiPointer() {
-    if (ptr)
-      ptr->DecRefCount();
-  }
-  NiPointer &operator=(const NiPointer &other) {
-    T *old = ptr;
-    T *value = other.ptr;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      ptr = value;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-  NiPointer &operator=(T *value) {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      ptr = value;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-};
 struct Texture {
   char pad[0x3d];
   unsigned char uiDegradeLevel;
@@ -1580,7 +1524,7 @@ bool Script::DumpTexturePalette(const SCRIPT_PARAMETER *apParameters,
         do {
           if (slot != -1)
             break;
-          if (!pLargestTex[idx].ptr)
+          if (!pLargestTex[idx])
             slot = idx;
           idx++;
         } while (++n < 3000);
@@ -1594,7 +1538,7 @@ bool Script::DumpTexturePalette(const SCRIPT_PARAMETER *apParameters,
     int i = 0;
     NiPointer<NiTexture> *entry = pLargestTex;
     for (; i < 3000; i++, entry++) {
-      NiTexture *tex = entry->ptr;
+      NiTexture *tex = entry->getPtr();
       if (!tex)
         continue;
       char ptextext[260];
@@ -1838,14 +1782,6 @@ bool Script::DumpModelMap(const SCRIPT_PARAMETER* apParameters, const char* apCo
 
 // @f4 0x1405245d0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:17572
 namespace ns_Script_PerformActionFunction {
-class BSFixedString {
-public:
-  const char *pData;
-  BSFixedString() throw();
-  ~BSFixedString() throw();
-  const char *QString() const throw();
-  unsigned int QLength() const throw();
-};
 
 class TESForm {
 public:
@@ -2199,8 +2135,7 @@ bool Script::ShowInventoryVarsFunction(const SCRIPT_PARAMETER *apParameters, con
 
 // @f4 0x140526c00  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:12918
 namespace ns_Script_ShowMenu {
-// src: F03 script command ABI; target BSFixedString constructor/destructor symbols.
-struct BSFixedString{const char* value;BSFixedString(const char*);~BSFixedString();};struct Manager{void UIMessageQueue_AddMessage(const BSFixedString&,unsigned);};extern Manager* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;extern bool Script_ParseParameters(void*,void*,unsigned*,void*,void*,void*,void*,...);
+struct Manager{void UIMessageQueue_AddMessage(const BSFixedString&,unsigned);};extern Manager* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;extern bool Script_ParseParameters(void*,void*,unsigned*,void*,void*,void*,void*,...);
 bool Script_ShowMenu(void* apParameters,void* apCompiledParams,void* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,double* afReturnValue,unsigned* auiOffset){char movieName[0x104];if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,movieName))return false;Manager* manager=BSTSingletonSDMBase_pinstanceS_UIMessageQueue;manager->UIMessageQueue_AddMessage(BSFixedString(movieName),UIMT_SHOW);return true;}
 }   // namespace ns_Script_ShowMenu
 
@@ -2317,15 +2252,6 @@ bool Script_DumpInputEnableLayers(const void*, const char*, void*, void*, void*,
 // @f4 0x14052e170  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:17031
 namespace ns_Script_StartPapyrusScriptProfile {
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-
-    void* data;
-};
-
 struct ScriptProfiler
 {
     void GameScript_Profiler_RegisterScriptForProfile(const BSFixedString& scriptName);
@@ -2366,20 +2292,6 @@ bool Cmd_StartPapyrusScriptProfile_Execute(const SCRIPT_PARAMETER* apParameters,
 
 // @f4 0x1405335a0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:1177
 namespace ns_CalculateAliasFromString {
-// src: PC_PDB_2019 (BSFixedString: the interned string and its out-of-line members)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arString);
-    BSFixedString& operator=(const char* apString);
-    unsigned int QLength() const;
-    const char* QString() const;
-
-    void* pData;
-};
 
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;      // guard of the shared empty string
 extern BSFixedString BSFixedString_QEmptyString_empty;     // the shared empty string
@@ -2964,7 +2876,7 @@ public:
     virtual void unresolved_vfunc_141();
     virtual void unresolved_vfunc_142();
     // slot 143 (+0x478): fills the animation graph project paths to load for this reference
-    virtual bool GetAnimationGraphProjects(bool abForceDefault, BSScrapArray<BSStaticStringT<260> >& arProjects);
+    virtual bool PopulateGraphProjectsToLoad(bool abForceDefault, BSScrapArray<BSStaticStringT<260> >& arProjects);
 
     BSTEventSinkBase* pAnimGraphEventSink;      // 0x38
     BSTEventSinkBase* pInventoryEventSink;      // 0x40
@@ -3125,7 +3037,7 @@ BSContainer::ForEachResult ForceReloadAnimationsSaver::operator()(BSPointerHandl
         AnimationStreamSaveGame saveStream(saveFormBuffer);
         spactor->animGraphHolder.SaveAnimationGraphManager(saveStream, true);
         BSScrapArray<BSStaticStringT<260> > projectsToLoad(2);
-        if (spactor->GetAnimationGraphProjects(false, projectsToLoad)) {
+        if (spactor->PopulateGraphProjectsToLoad(false, projectsToLoad)) {
             BGSLoadGameSubBuffer subBuffer(saveFormBuffer);
             spactor->pExtraList->SetSavedAnimation(subBuffer);
             ForceReloadLoadingTask* ptask = new ForceReloadLoadingTask(projectsToLoad, spactor);
@@ -5043,14 +4955,6 @@ template std::basic_stringstream<char, std::char_traits<char>, std::allocator<ch
 
 // @f4 0x140549970  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:1930
 namespace ns_SetPapyrusVarFunctor_ctor_BSTSmartPointer {
-class BSFixedString {
-    const char* text;
-public:
-    BSFixedString();
-    BSFixedString(const char*);
-    BSFixedString& operator=(BSFixedString&&);
-    ~BSFixedString();
-};
 namespace BSScript { class IVirtualMachine { public: void* methods; volatile long uiRefCount; }; }
 struct BSTSmartPointer_BSScript_IVirtualMachine {
     BSScript::IVirtualMachine* pPtr;
@@ -5078,14 +4982,6 @@ SetPapyrusVarFunctor::SetPapyrusVarFunctor(const BSTSmartPointer_BSScript_IVirtu
 
 // @f4 0x14054ae10  bsmain/BSQueuedResourceCollection.h:117
 namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BShkbHkxDB {
-
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* data;
-};
-
 
 namespace BShkbHkxDB {
     struct DBTraits {};
@@ -5184,15 +5080,6 @@ namespace BSStringPool
 struct Entry;
 }
 
-// src: PDB 1.10.155 (member, the destructor)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: the destructor and Clear with its parameter);
 // both with their bodies as the template defines them
@@ -5452,13 +5339,6 @@ bool ClearDetectionStatesFunctor::operator()(BSPointerHandle<Actor, BSUntypedPoi
 
 // @f4 0x14054dfb0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BShkbHkxDB_48 {
-
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void* data;
-};
-
 
 namespace BShkbHkxDB {
     struct DBTraits {};

@@ -2518,7 +2518,7 @@ public:
     virtual void ReadU16(unsigned __int16&);
     virtual void ReadShort(short&);
     virtual bool ReadInt(int&);
-    virtual void ReadCount(unsigned&);
+    virtual void ReadImpl(unsigned&);
     virtual bool ReadU64(unsigned __int64&);
     virtual void ReadString(BSFixedString&);
 };
@@ -3365,7 +3365,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
 
     // 1. stateMachineInfo
     unsigned uinumStateInfos = 0;
-    arReadFrom.ReadCount(uinumStateInfos);
+    arReadFrom.ReadImpl(uinumStateInfos);
     TableHolderT<BSTScatterTableBase_dtor_SavedStateMachineData> stateMachineInfo;
     BSTScatterTableBase_ctor_SavedStateMachineData(&stateMachineInfo.t, uinumStateInfos);
     {
@@ -3394,7 +3394,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
 
     // 2. clipDatas
     unsigned uinumClipInfos = 0;
-    arReadFrom.ReadCount(uinumClipInfos);
+    arReadFrom.ReadImpl(uinumClipInfos);
     TableHolderT<BSTScatterTableBase_dtor_ClipGeneratorSaveData> clipDatas;
     BSTScatterTableBase_ctor_ClipGeneratorSaveData(&clipDatas.t, uinumClipInfos);
     BSFixedString readClipName;
@@ -3477,7 +3477,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
 
     // 3. sequenceDatas + variable reset & reads
     unsigned uinumGSInfos = 0;
-    arReadFrom.ReadCount(uinumGSInfos);
+    arReadFrom.ReadImpl(uinumGSInfos);
     TableHolderT<BSTScatterTableBase_dtor_BSFixedString_float_BSTScatterTableScrapAllocator> sequenceDatas;
     BSTScatterTableBase_ctor_BSFixedString_float(&sequenceDatas.t, uinumGSInfos);
     ReadNodeData_float(&arReadFrom, &sequenceDatas, uinumGSInfos);
@@ -3540,13 +3540,13 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
 
     // 4. eventDrivenModifierData + activeTransitionInfoA
     unsigned uinumEDMInfos = 0;
-    arReadFrom.ReadCount(uinumEDMInfos);
+    arReadFrom.ReadImpl(uinumEDMInfos);
     TableHolderT<BSTScatterTableBase_dtor_BSFixedString_bool_BSTScatterTableScrapAllocator> eventDrivenModifierData;
     BSTScatterTableBase_ctor_BSFixedString_bool_BSTScatterTableScrapAllocator_uint(&eventDrivenModifierData.t, uinumEDMInfos);
     ReadNodeData_bool(&arReadFrom, &eventDrivenModifierData, uinumEDMInfos);
 
     unsigned uinumActiveTransitionInfos = 0;
-    arReadFrom.ReadCount(uinumActiveTransitionInfos);
+    arReadFrom.ReadImpl(uinumActiveTransitionInfos);
     StringRecordArray activeTransitionInfoA(uinumActiveTransitionInfos, uinumActiveTransitionInfos);
     for (unsigned ui = 0; ui < uinumActiveTransitionInfos; ++ui)
     {
@@ -3568,7 +3568,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
 
     // 5. intervalTransitionInfoA + timerModifierData
     unsigned uinumIntervalTransitionInfos = 0;
-    arReadFrom.ReadCount(uinumIntervalTransitionInfos);
+    arReadFrom.ReadImpl(uinumIntervalTransitionInfos);
     LoadedRecords<SavedIntervalTransitionInfo> intervalTransitionInfoA(uinumIntervalTransitionInfos, uinumIntervalTransitionInfos);
     for (unsigned ui = 0; ui < uinumIntervalTransitionInfos; ++ui)
     {
@@ -3580,7 +3580,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
     }
 
     unsigned uinumTMInfos = 0;
-    arReadFrom.ReadCount(uinumTMInfos);
+    arReadFrom.ReadImpl(uinumTMInfos);
     TableHolderT<BSTScatterTableBase_dtor_BSFixedString_float_BSTScatterTableScrapAllocator> timerModifierData;
     BSTScatterTableBase_ctor_BSFixedString_float(&timerModifierData.t, uinumTMInfos);
     ReadNodeData_float(&arReadFrom, &timerModifierData, uinumTMInfos);
@@ -3599,11 +3599,11 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
 
     // 7. limbIKModifierData + lookAtModifierData
     unsigned uinumLIKMInfos = 0;
-    arReadFrom.ReadCount(uinumLIKMInfos);
+    arReadFrom.ReadImpl(uinumLIKMInfos);
     ReadNodeData_float(&arReadFrom, &limbIKModifierData, uinumLIKMInfos);
 
     unsigned uinumLAMInfos = 0;
-    arReadFrom.ReadCount(uinumLAMInfos);
+    arReadFrom.ReadImpl(uinumLAMInfos);
     {
         BSFixedString readLAMName;
         for (unsigned ui = 0; ui < uinumLAMInfos; ++ui)
@@ -3618,8 +3618,8 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
             arReadFrom.ReadFlag(loadedLookAtModifierData.bSnapToTarget);
             unsigned uinumBones = 0;
             unsigned uinumEyeBones = 0;
-            arReadFrom.ReadCount(uinumBones);
-            arReadFrom.ReadCount(uinumEyeBones);
+            arReadFrom.ReadImpl(uinumBones);
+            arReadFrom.ReadImpl(uinumEyeBones);
             BSTArray_SetSize_BShkbUtils(&loadedLookAtModifierData.bonesA, uinumBones);
             for (unsigned uj = 0; uj < uinumBones; ++uj)
                 ReadSavedLookAtModifierBoneData(&arReadFrom, static_cast<SavedLookAtModifierBoneData*>(loadedLookAtModifierData.bonesA.data) + uj);
@@ -3646,11 +3646,11 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
 
     // 8. passByTargetTriggerModifierData + tweenerModifierData
     unsigned uinumPBTTMInfos = 0;
-    arReadFrom.ReadCount(uinumPBTTMInfos);
+    arReadFrom.ReadImpl(uinumPBTTMInfos);
     ReadNodeData_bool(&arReadFrom, &passByTargetTriggerModifierData, uinumPBTTMInfos);
 
     unsigned uinumTwMInfos = 0;
-    arReadFrom.ReadCount(uinumTwMInfos);
+    arReadFrom.ReadImpl(uinumTwMInfos);
     {
         SavedTweenerModifierData loadedTweenerModifierData;
         loadedTweenerModifierData.fDuration = 0.0f;
@@ -3684,7 +3684,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
     TableHolderT<BSTScatterTableBase_dtor_SavedSyncClipGenData> syncClipGeneratorData;
     BSTScatterTableBase_ctor_SavedSyncClipGenData(&syncClipGeneratorData.t, 2);
     unsigned uinumSyncClipInfos = 0;
-    arReadFrom.ReadCount(uinumSyncClipInfos);
+    arReadFrom.ReadImpl(uinumSyncClipInfos);
     {
         SavedSyncClipGenData loadedSyncClipGenData;
         loadedSyncClipGenData.fCurrentLerp = 0.0f;
@@ -3716,7 +3716,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
 
     // 10. queued events
     unsigned uinumQueuedEvents = 0;
-    arReadFrom.ReadCount(uinumQueuedEvents);
+    arReadFrom.ReadImpl(uinumQueuedEvents);
     hkbEventQueue tempQueue = { nullptr, 0, 0, 0, 0 };
     if (uinumQueuedEvents > 0)
     {
@@ -3754,7 +3754,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
     TableHolderT<BSTScatterTableBase_dtor_SavedPoseMatchingGenData> poseMatchingGeneratorData;
     BSTScatterTableBase_ctor_SavedPoseMatchingGenData(&poseMatchingGeneratorData.t, 2);
     unsigned uinumPoseMatchingGenerators = 0;
-    arReadFrom.ReadCount(uinumPoseMatchingGenerators);
+    arReadFrom.ReadImpl(uinumPoseMatchingGenerators);
     {
         SavedPoseMatchingGenData poseMatchingGenData;
         poseMatchingGenData.iCurrentMatch = -1;
@@ -3786,7 +3786,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
 
     // 12. directAtModifierData
     unsigned uinumDAMInfos = 0;
-    arReadFrom.ReadCount(uinumDAMInfos);
+    arReadFrom.ReadImpl(uinumDAMInfos);
     {
         SavedDirectAtModifierData loadedDirectAtModifierData;
         for (unsigned i = 0; i < uinumDAMInfos; ++i)
@@ -3828,7 +3828,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
     // 13. layerGeneratorData
     unsigned numLayerGeneratorInfos = 0;
     if (arReadFrom.DoGetVersion() >= 0x27)
-        arReadFrom.ReadCount(numLayerGeneratorInfos);
+        arReadFrom.ReadImpl(numLayerGeneratorInfos);
     TableHolderT<BSTScatterTableBase_dtor_SavedLayerGeneratorData> layerGeneratorData;
     BSTDefaultScrapScatterTable_ctor_SavedLayerGeneratorData(&layerGeneratorData.t);
     for (unsigned ui = 0; ui < numLayerGeneratorInfos; ++ui)
@@ -3838,8 +3838,8 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
         SavedLayerGeneratorData layerGenInfo;
         layerGenInfo.LayerStartIndex = 0;
         layerGenInfo.NumberOfLayers = 0;
-        arReadFrom.ReadCount(layerGenInfo.LayerStartIndex);
-        arReadFrom.ReadCount(layerGenInfo.NumberOfLayers);
+        arReadFrom.ReadImpl(layerGenInfo.LayerStartIndex);
+        arReadFrom.ReadImpl(layerGenInfo.NumberOfLayers);
         unsigned uiCRC = HashKey(layerGeneratorName);
         NoOpPreviousValueFunctor noOp;
         while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_2(&layerGeneratorData.t, layerGeneratorData.entries(), uiCRC, &layerGeneratorName, &layerGenInfo, &noOp))
@@ -3849,7 +3849,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
     // 14. layerDataA
     unsigned numLayerInfos = 0;
     if (arReadFrom.DoGetVersion() >= 0x27)
-        arReadFrom.ReadCount(numLayerInfos);
+        arReadFrom.ReadImpl(numLayerInfos);
     LoadedRecords<SavedLayerData> layerDataA(numLayerInfos);
     for (unsigned ui = 0; ui < numLayerInfos; ++ui)
     {
@@ -3862,7 +3862,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
 
     // 15. limbCycleDataA
     unsigned numLimbCycleModifiers = 0;
-    arReadFrom.ReadCount(numLimbCycleModifiers);
+    arReadFrom.ReadImpl(numLimbCycleModifiers);
     TableHolderT<BSTScatterTableBase_dtor_BSFixedString_short_BSTScatterTableScrapAllocator> limbCycleDataA;
     BSTScatterTableBase_ctor_BSFixedString_short(&limbCycleDataA.t, numLimbCycleModifiers);
     for (unsigned ui = 0; ui < numLimbCycleModifiers; ++ui)
@@ -3879,7 +3879,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
 
     // 16. manualSelectorGeneratorDataA
     unsigned numManualSelectorGenerators = 0;
-    arReadFrom.ReadCount(numManualSelectorGenerators);
+    arReadFrom.ReadImpl(numManualSelectorGenerators);
     TableHolderT<BSTScatterTableBase_dtor_SavedManualSelectorGeneratorData> manualSelectorGeneratorDataA;
     BSTScatterTableBase_ctor_SavedManualSelectorGeneratorData(&manualSelectorGeneratorDataA.t, numManualSelectorGenerators);
     for (unsigned ui = 0; ui < numManualSelectorGenerators; ++ui)
@@ -4963,7 +4963,7 @@ class NiAVObject {
   public:
     struct VTable {
         void *baseMethods[4];
-        NiNode *(*AsNode)(NiAVObject *);
+        NiNode *(*IsNode)(NiAVObject *);
     } *vfptr;
     char objectAndTransforms[0xf8];
     bhkNPCollisionObject *m_spCollisionObject;
@@ -5112,7 +5112,7 @@ bool ReplaceRagdoll(hkbCharacter &arCharacterInstance, NiAVObject &arRoot,
                         if (collision && collision->vfptr->AsNPCollisionObject(collision) &&
                             collision->spSystem == mark.pragdollSystem)
                             collision->m_uFlags |= 0x400;
-                        NiNode *node = object->vfptr->AsNode(object);
+                        NiNode *node = object->vfptr->IsNode(object);
                         if (node) {
                             unsigned count = node->m_kChildren.m_usSize;
                             for (; i < count && result != 1; ++i) {
@@ -6833,50 +6833,6 @@ bool BSTArray<BShkbAnimationGraph::PushedSpeedContourInfo, BSTSmallArrayHeapAllo
 
 // @f4 0x1416498b0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkaSkeleton_Partition_copyFromArray {
-
-
-
-
-namespace hkTrait {
-template <bool B>
-struct TraitBool {};
-}
-
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    __forceinline hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-
-    static __forceinline void destruct(T* p, int32_t n)
-    {
-        for (int32_t i = n - 1; i >= 0; --i) {
-            p[i].~T();
-        }
-    }
-
-    static __forceinline void copy(T* dst, const T* src, int32_t n)
-    {
-        for (int32_t i = 0; i < n; ++i) {
-            dst[i] = src[i];
-        }
-    }
-
-    static __forceinline void construct(T* dst, const T* src, int32_t n)
-    {
-        for (int32_t i = 0; i < n; ++i) {
-            new (&dst[i]) T(src[i]);
-        }
-    }
-
-protected:
-    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<false>);
-    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<true>);
-};
-
 class hkaSkeleton {
 public:
     struct Partition {
@@ -6885,31 +6841,8 @@ public:
         int16_t m_numBones;
     };
 };
-
-// src: PC_PDB_2019 0x1416498b0
-template <>
-hkArrayBase<hkaSkeleton::Partition>&
-hkArrayBase<hkaSkeleton::Partition>::copyFromArray(
-    hkMemoryAllocator& alloc,
-    const hkArrayBase<hkaSkeleton::Partition>& a,
-    hkTrait::TraitBool<false>)
-{
-    int32_t oldSize = m_size;
-    int32_t newSize = a.m_size;
-    int32_t copiedSize = (newSize > oldSize) ? oldSize : newSize;
-    int32_t cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < newSize) {
-        int32_t cap2 = 2 * cap;
-        int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
-        hkArrayUtil::_reserve(alloc, this, nextCap, sizeof(hkaSkeleton::Partition));
-    }
-    destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, a.m_data, copiedSize);
-    construct(m_data + copiedSize, a.m_data + copiedSize, newSize - copiedSize);
-    m_size = newSize;
-    return *this;
-}
 }   // namespace ns_hkArrayBase_hkaSkeleton_Partition_copyFromArray
+template hkArrayBase<ns_hkArrayBase_hkaSkeleton_Partition_copyFromArray::hkaSkeleton::Partition>& hkArrayBase<ns_hkArrayBase_hkaSkeleton_Partition_copyFromArray::hkaSkeleton::Partition>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<ns_hkArrayBase_hkaSkeleton_Partition_copyFromArray::hkaSkeleton::Partition>&, hkTrait::TraitBool<0>);
 
 // @f4 0x141649ae0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkStringPtr_copyFromArray {
@@ -7017,50 +6950,6 @@ StringHandleArray& StringHandleArray::hkArrayBase_hkStringPtr_copyFromArray(hkMe
 
 // @f4 0x141649bf0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkaBone_copyFromArray {
-
-
-
-
-namespace hkTrait {
-template <bool B>
-struct TraitBool {};
-}
-
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    __forceinline hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-
-    static __forceinline void destruct(T* p, int32_t n)
-    {
-        for (int32_t i = n - 1; i >= 0; --i) {
-            p[i].~T();
-        }
-    }
-
-    static __forceinline void copy(T* dst, const T* src, int32_t n)
-    {
-        for (int32_t i = 0; i < n; ++i) {
-            dst[i] = src[i];
-        }
-    }
-
-    static __forceinline void construct(T* dst, const T* src, int32_t n)
-    {
-        for (int32_t i = 0; i < n; ++i) {
-            new (&dst[i]) T(src[i]);
-        }
-    }
-
-protected:
-    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<false>);
-    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<true>);
-};
-
 class hkaBone {
 public:
     hkStringPtr m_name;
@@ -7075,28 +6964,5 @@ public:
         return *this;
     }
 };
-
-// src: PC_PDB_2019 0x141649bf0
-template <>
-hkArrayBase<hkaBone>&
-hkArrayBase<hkaBone>::copyFromArray(
-    hkMemoryAllocator& alloc,
-    const hkArrayBase<hkaBone>& a,
-    hkTrait::TraitBool<false>)
-{
-    int32_t oldSize = m_size;
-    int32_t newSize = a.m_size;
-    int32_t copiedSize = (newSize > oldSize) ? oldSize : newSize;
-    int32_t cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < newSize) {
-        int32_t cap2 = 2 * cap;
-        int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
-        hkArrayUtil::_reserve(alloc, this, nextCap, sizeof(hkaBone));
-    }
-    destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, a.m_data, copiedSize);
-    construct(m_data + copiedSize, a.m_data + copiedSize, newSize - copiedSize);
-    m_size = newSize;
-    return *this;
-}
 }   // namespace ns_hkArrayBase_hkaBone_copyFromArray
+template hkArrayBase<ns_hkArrayBase_hkaBone_copyFromArray::hkaBone>& hkArrayBase<ns_hkArrayBase_hkaBone_copyFromArray::hkaBone>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<ns_hkArrayBase_hkaBone_copyFromArray::hkaBone>&, hkTrait::TraitBool<0>);

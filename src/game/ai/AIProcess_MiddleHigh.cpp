@@ -1,4 +1,5 @@
 // Functions of game/ai/AIProcess_MiddleHigh in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -112,7 +113,6 @@ namespace ns_EquippedItem_SaveGame {
 
 class BGSLoadFormBuffer;
 class EquippedItem;
-class TESForm;
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, the SaveData overload
 // used here and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any
@@ -158,12 +158,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-// src: PDB 1.10.155 (the virtual destructor)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-};
 
 // src: PDB 1.10.155 (base)
 class BGSEquipSlot : public TESForm
@@ -2057,7 +2051,7 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t AIProcess_SetCurrentAmmoCount(uint64_t self, uint64_t aEquipIndex, uint32_t auiCount)
+void AIProcess_SetCurrentAmmoCount(uint64_t self, uint64_t aEquipIndex, uint32_t auiCount)
 {
     uint64_t spequippedWeaponData;
     spequippedWeaponData = 0;
@@ -2067,16 +2061,16 @@ uint64_t AIProcess_SetCurrentAmmoCount(uint64_t self, uint64_t aEquipIndex, uint
         *reinterpret_cast<uint32_t*>(value281 + 0x18) = auiCount;
     }
     if (value281 == 0) {
-        return callResult231;
+        return;
     } else {
         const uint32_t atomicValue451 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value281)->value));
         if (atomicValue451 != 0) {
-            return callResult231;
+            return;
         } else {
             const uint64_t value511 = spequippedWeaponData;
             const uint64_t value561 = *reinterpret_cast<const uint64_t*>(value511);
-            const uint64_t callResult591 = reinterpret_cast<NiRefObject*>(value511)->DeleteThis();
-            return callResult591;
+            reinterpret_cast<NiRefObject*>(value511)->DeleteThis();
+            return;
         }
     }
 }
@@ -2608,7 +2602,7 @@ struct Actor
     virtual void Is3rdPersonVisible();
     virtual void PopulateGraphProjectsToLoad();
     virtual void GetTESModel();
-    virtual void* GetThing();
+    virtual void* GetVisualsRace();
 };
 
 void* ActorUtils_GetWeaponBoneName(void* a, uint32_t b);
@@ -2635,7 +2629,7 @@ void* AIProcess::AIProcess_GetWeaponBone(Actor* arActor, Target** aspBiped, BGSE
 int AIProcess::AIProcess_GetWeaponBone(Actor* arActor, Target** aspBiped, BGSEquipIndex aEquipIndex)
 #endif
 {
-    void* rweaponBoneName = ActorUtils_GetWeaponBoneName(arActor->GetThing(), aEquipIndex.uiIndex);
+    void* rweaponBoneName = ActorUtils_GetWeaponBoneName(arActor->GetVisualsRace(), aEquipIndex.uiIndex);
     if (*aspBiped)
         return BSUtilities_GetObjectByName((*aspBiped)->pRoot, rweaponBoneName, true, true);
     return 0;
@@ -3153,11 +3147,6 @@ void AIProcess::ClearDefaultAndWeaponAnimationSubGraphs(void* arActor)
 namespace ns_AIProcess_AddSubGraphIdleManagerRoot {
 // addr: 0x140e71390
 // src: public symbols, PC_PDB_2019 0x140e71390 (AIProcess::AddSubGraphIdleManagerRoot)
-
-struct BSFixedString
-{
-    void* pData;
-};
 
 struct SubgraphIdentifier
 {
@@ -10374,8 +10363,8 @@ struct FlagObject {
 
 struct VTable58 {
     void* unk0;
-    float (*func8)(void* self, void* arg);
-    float (*func10)(void* self, void* arg);
+    float (*GetActorValue)(void* self, void* arg);
+    float (*GetPermanentActorValue)(void* self, void* arg);
 };
 
 struct Obj58 {
@@ -10413,8 +10402,8 @@ void AIProcess_CheckCachedValueFlags(ThisType* self, Param2* param) {
     void* rbx = BSTSingletonImplicit_ActorValue_QInstance()->pHEALTH;
     void* rdi = BSTSingletonImplicit_ActorValue_QInstance()->pHEALTH;
 
-    float first = param->obj58.vtbl->func8(&param->obj58, rbx);
-    float second = param->obj58.vtbl->func10(&param->obj58, rdi);
+    float first = param->obj58.vtbl->GetActorValue(&param->obj58, rbx);
+    float second = param->obj58.vtbl->GetPermanentActorValue(&param->obj58, rdi);
 
     bool bhealthDamaged = second > first;
 
@@ -15911,7 +15900,7 @@ struct AIProcess {
 
 struct Vtbl {
     uint8_t unk00[0x458];
-    void* (*unk458)(void* self, int a);
+    void* (*Get3D)(void* self, int a);
 };
 
 extern "C" void* AIProcess_AccessClothExtraDataCache(const AIProcess* self, void* arActor)
@@ -15927,7 +15916,7 @@ extern "C" void* AIProcess_AccessClothExtraDataCache(const AIProcess* self, void
         return rbx;
     }
     Vtbl* vtbl = *reinterpret_cast<Vtbl**>(arActor);
-    void* pactor3d = vtbl->unk458(arActor, 0);
+    void* pactor3d = vtbl->Get3D(arActor, 0);
     if (pactor3d == nullptr) {
         return rbx;
     }
@@ -17599,6 +17588,61 @@ struct Cls {
     float fFallTime;
 };
 
+struct bhkCharacterController {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void GetPositionImpl(__m128*, uint8_t);
+};
+
 extern "C" void SetupKnockOutCharController()
 {
     void* pcon = Actor_GetCharController();
@@ -17608,11 +17652,10 @@ extern "C" void SetupKnockOutCharController()
     Cls* self = static_cast<Cls*>(pcon);
     self->eWantState = 2;
     bhkCharacterController_UpdateState(self);
-    void** vtbl = *reinterpret_cast<void***>(self);
     self->iFlags &= 0xfffffeffU;
     __m128 tmp;
     self->fFallTime = 0;
-    reinterpret_cast<void(*)(void*, __m128*, uint8_t)>(vtbl[0x33])(self, &tmp, 1);
+    reinterpret_cast<bhkCharacterController*>(self)->GetPositionImpl(&tmp, 1);
     void* rbx = self->Context_m_stateManager;
     __m128 v = _mm_and_ps(hkVector4fComparison_maskToComparison_16_AIProcess_MiddleHigh, tmp);
     __m128 s1 = _mm_shuffle_ps(v, v, 0x4e);
@@ -19327,12 +19370,6 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_64846c0f
 // target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
 // filter are private stand-ins; BSTArray's begin/end are written as the shared header's fields allow.
 
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
-};
-
 struct EquippedWeapon
 {
     TESForm* Item_pObject;
@@ -19381,11 +19418,6 @@ uint32_t ItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6
 
 // @f4 0x140e892d0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_75c03154 {
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
-};
 
 struct EquippedItem
 {
@@ -19792,10 +19824,6 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_b2d0fd8a(PointerL
 
 // @f4 0x140e89690  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_57b7808e {
-struct TESForm {
-	char pad[0x1a];
-	uint8_t cFormType;
-};
 
 struct EquippedWeapon {
 	TESForm* Item_pObject;

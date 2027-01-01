@@ -494,7 +494,7 @@ uint64_t BSStringT_char_40_FixedLengthMemoryManagementPol_Set(uint64_t, uint64_t
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
 
-uint64_t BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn(uint64_t self)
+void BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn(uint64_t self)
 {
     const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x84);
     if (!(value61 == 0)) {
@@ -506,7 +506,7 @@ uint64_t BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn(uint64_t s
     *reinterpret_cast<uint8_t*>(self + 0x84) = 1;
     GenerateUuid(self, 0);
     GetPersistentUuid(self + 0x38);
-    return LogClientEventToBNet_InternalEventType_BSPlatform(0, self, reinterpret_cast<uintptr_t>("BI Event: BSG DAU (BNET Initialize)"));
+    LogClientEventToBNet_InternalEventType_BSPlatform(0, self, reinterpret_cast<uintptr_t>("BI Event: BSG DAU (BNET Initialize)"));
 }
 }   // namespace ns_BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn
 
@@ -1457,7 +1457,7 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-int init_uPersistentUuidData0()
+void init_uPersistentUuidData0()
 {
     struct SettingInit : SettingLifetime
     {
@@ -1468,7 +1468,7 @@ int init_uPersistentUuidData0()
         }
     };
     reinterpret_cast<SettingInit &>(uPersistentUuidData0).SettingInit::SettingInit();
-    return atexit(atexit_uPersistentUuidData0);
+    atexit(atexit_uPersistentUuidData0);
 }
 }   // namespace ns_init_uPersistentUuidData0
 
@@ -1494,7 +1494,7 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-int init_uPersistentUuidData1()
+void init_uPersistentUuidData1()
 {
     struct SettingInit : SettingLifetime
     {
@@ -1505,7 +1505,7 @@ int init_uPersistentUuidData1()
         }
     };
     reinterpret_cast<SettingInit &>(uPersistentUuidData1).SettingInit::SettingInit();
-    return atexit(atexit_uPersistentUuidData1);
+    atexit(atexit_uPersistentUuidData1);
 }
 }   // namespace ns_init_uPersistentUuidData1
 
@@ -1531,7 +1531,7 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-int init_uPersistentUuidData2()
+void init_uPersistentUuidData2()
 {
     struct SettingInit : SettingLifetime
     {
@@ -1542,7 +1542,7 @@ int init_uPersistentUuidData2()
         }
     };
     reinterpret_cast<SettingInit &>(uPersistentUuidData2).SettingInit::SettingInit();
-    return atexit(atexit_uPersistentUuidData2);
+    atexit(atexit_uPersistentUuidData2);
 }
 }   // namespace ns_init_uPersistentUuidData2
 
@@ -1568,7 +1568,7 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-int init_uPersistentUuidData3()
+void init_uPersistentUuidData3()
 {
     struct SettingInit : SettingLifetime
     {
@@ -1579,7 +1579,7 @@ int init_uPersistentUuidData3()
         }
     };
     reinterpret_cast<SettingInit &>(uPersistentUuidData3).SettingInit::SettingInit();
-    return atexit(atexit_uPersistentUuidData3);
+    atexit(atexit_uPersistentUuidData3);
 }
 }   // namespace ns_init_uPersistentUuidData3
 

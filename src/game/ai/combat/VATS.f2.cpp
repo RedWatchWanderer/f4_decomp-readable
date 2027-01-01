@@ -216,7 +216,7 @@ struct NiPointLight;
 struct LightDispatch
 {
     void* sceneMethods[0x168 / 8];
-    void (*update)(NiPointLight*, unsigned);
+    void (*SetAppCulled)(NiPointLight*, unsigned);
 };
 
 struct NiPointLight
@@ -326,7 +326,7 @@ void VATS::UpdateVATSLight(const NiPoint3& arAttackerPos, const NiPointer<TESObj
     light->radius = NiPoint3(fradius, fradius, fradius);
     pointLight()->diffuse = color;
     light = pointLight();
-    light->dispatch->update(light, 0);
+    light->dispatch->SetAppCulled(light, 0);
 }
 }   // namespace ns_VATS_UpdateVATSLight
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -736,12 +736,6 @@ void BSTArrayBase_dtor(BSTArrayBase* self) throw();
 class BSStringPool { public: struct Entry; };
 
 template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
-
-template <class T>
 class BSTSmartPointer
 {
 public:
@@ -842,7 +836,7 @@ bool GetTimesForClipFromEventOnActor(const NiPointer<Actor>& arActor, const BSFi
     float feventTime = 3.402823466e+38f;
     float fcurrentTime = 3.402823466e+38f;
     BSTSmartPointer<BSAnimationGraphManager> spgraphManager;
-    if (arActor.m_pObject->animationGraphHolder.GetAnimationGraphManagerImpl(spgraphManager))
+    if (arActor->animationGraphHolder.GetAnimationGraphManagerImpl(spgraphManager))
     {
         BSScrapArray<AnimationSystemUtils::UtilsClipData> rclipDataA;
         if (AnimationSystemUtils::GetClipInfo(*spgraphManager, -1, rclipDataA)
@@ -1202,13 +1196,6 @@ extern "C" {
 }
 
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
-
 namespace VATSUtils {
     void ApplyPathStraightLine(NiPointer<Actor> const& attacker,
                                NiPointer<TESObjectREFR> const& target,
@@ -1231,17 +1218,17 @@ void VATSUtils::MoveToPathPosition(
     }
     else
     {
-        if (aspVATSAttacker.m_pObject && aspTargetRef.m_pObject)
+        if (aspVATSAttacker && aspTargetRef)
         {
-            ((Actor *)aspVATSAttacker.m_pObject)->SetPosition(*(const NiPoint3 *)&VATSUtils_DeferredPathLoc, true);
-            aspVATSAttacker.m_pObject->SetHeading(aspTargetRef.m_pObject);
-            aspVATSAttacker.m_pObject->SettleActorAtLocation();
+            ((Actor *)aspVATSAttacker)->SetPosition(*(const NiPoint3 *)&VATSUtils_DeferredPathLoc, true);
+            aspVATSAttacker->SetHeading(aspTargetRef);
+            aspVATSAttacker->SettleActorAtLocation();
         }
 
         VATSUtils_DeferredPathLoc = NiPoint3_INFINITY_POINT3;
     }
 
-    ((Actor *)aspVATSAttacker.m_pObject)->Update3DPosition(true);
+    ((Actor *)aspVATSAttacker)->Update3DPosition(true);
 }
 }   // namespace ns_VATSUtils_MoveToPathPosition
 
@@ -1520,7 +1507,7 @@ public:
     virtual void Set3D(); virtual void ShouldBackgroundClone(); virtual void IsReadyForAttach(); virtual void vf458();
     virtual void vf460(); virtual void GetFullyLoaded3D(); virtual void Is3rdPersonVisible(); virtual void PopulateGraphProjectsToLoad();
     virtual void GetTESModel(); virtual void GetVisualsRace(); virtual void GetPhysicsTransform(); virtual void GetBoundMin();
-    virtual NiPoint3 GetBoundHalfExtents() const;
+    virtual NiPoint3 GetBoundMax() const;
     virtual void GetBehaviorRootNameOverrides(); virtual void GetBehaviorRootNameReplacement(); virtual void GetBehaviorRootData();
     virtual void OnHeadInitialized(); virtual void InitNonNPCAnimation(); virtual void CheckAndFixSkinAndBoneOrder(); virtual void ModifyAnimationUpdateData();
     virtual void ShouldSaveAnimationOnUnloading(); virtual void ShouldSaveAnimationOnSaving(); virtual void ShouldPerformRevert(); virtual void UpdateAnimation();
@@ -1743,12 +1730,12 @@ void VATSCameraContext::UpdateCurrentCameraAction(
         } else if (spref.m_pObject) {
             int32_t hitDist1 = iVATSCameraHitDist_uValue_str;
             float dist1 = (spref.m_pObject->data_Location - aspFirstProjectile.m_pObject->data_Location).Length();
-            if (dist1 < static_cast<float>(hitDist1) + spref.m_pObject->GetBoundHalfExtents().y) {
+            if (dist1 < static_cast<float>(hitDist1) + spref.m_pObject->GetBoundMax().y) {
                 eCameraAction = BGSCameraShot::kAction_Hit;
             } else if (aspLastProjectile.m_pObject) {
                 int32_t hitDist2 = iVATSCameraHitDist_uValue_str;
                 float dist2 = (spref.m_pObject->data_Location - aspLastProjectile.m_pObject->data_Location).Length();
-                if (dist2 < static_cast<float>(hitDist2) + spref.m_pObject->GetBoundHalfExtents().y) {
+                if (dist2 < static_cast<float>(hitDist2) + spref.m_pObject->GetBoundMax().y) {
                     eCameraAction = BGSCameraShot::kAction_Hit;
                 }
             }

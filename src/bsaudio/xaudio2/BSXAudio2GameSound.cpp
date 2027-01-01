@@ -1817,13 +1817,13 @@ struct PlayerTable
     void* slot16;
     void* slot17;
     void* slot18;
-    int32_t (*SetPosition)(IXAudio2SourceVoice* player, int32_t position, int32_t flags);
+    int32_t (*Start)(IXAudio2SourceVoice* player, int32_t position, int32_t flags);
     void* slot20;
     void* slot21;
     void* slot22;
     void* slot23;
     void* slot24;
-    int32_t (*GetInfo)(IXAudio2SourceVoice* player, PlaybackInfo* info);
+    int32_t (*GetState)(IXAudio2SourceVoice* player, PlaybackInfo* info);
 };
 
 struct IXAudio2SourceVoice
@@ -1847,9 +1847,9 @@ int32_t BSXAudio2GameSound::BSXAudio2GameSound_StartXAudio2Voice(unsigned int au
     if (pSourceVoice)
     {
         PlaybackInfo state;
-        pSourceVoice->vtable->GetInfo(pSourceVoice, &state);
+        pSourceVoice->vtable->GetState(pSourceVoice, &state);
         iNetSamplesAtStart = state.position - auiCurrSampleOffset;
-        return pSourceVoice->vtable->SetPosition(pSourceVoice, 0, 0);
+        return pSourceVoice->vtable->Start(pSourceVoice, 0, 0);
     }
     return 0x80004005;
 }
@@ -2019,7 +2019,7 @@ public:
 
 extern unsigned char BSIAudioEffectVisitor_std_reference_wrapper_lambda_f37815d3_vftable[];
 
-uint64_t BSIAudioEffectChain_ForEachEffect_std_reference_wrapper_lambda_f37815d3(uint64_t self, uint64_t arFunctor)
+void BSIAudioEffectChain_ForEachEffect_std_reference_wrapper_lambda_f37815d3(uint64_t self, uint64_t arFunctor)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -2028,8 +2028,7 @@ uint64_t BSIAudioEffectChain_ForEachEffect_std_reference_wrapper_lambda_f37815d3
     LocalHelperState1 localState1;
     localState1.value2 = arFunctor;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSIAudioEffectVisitor_std_reference_wrapper_lambda_f37815d3_vftable);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1d*>(self)->Invoke(reinterpret_cast<uintptr_t>(&localState1));
-    return callResult1;
+    reinterpret_cast<DispatchInterface_1d*>(self)->Invoke(reinterpret_cast<uintptr_t>(&localState1));
 }
 
 // @f4 0x141aff040  bscore/BSTScatterTable.h:962
@@ -2820,7 +2819,7 @@ extern "C" void BSCXAPOWrapper_ApplyParams(BSCXAPOWrapper* self, void* arg)
 namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Begin {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -2836,13 +2835,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Begin
@@ -3089,14 +3088,14 @@ struct BSISoundOutputModel {
     virtual void s0();
     virtual void s1();
     virtual void s2();
-    virtual void s3();
+    virtual void DoGetSpeakerBias();
 };
 
 
 void BSISoundOutputModel_GetSpeakerBias(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->s3();
+    ((BSISoundOutputModel*)((__int64)(self)))->DoGetSpeakerBias();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetSpeakerBias
@@ -3115,14 +3114,14 @@ struct BSISoundOutputModel {
     virtual void s8();
     virtual void s9();
     virtual void s10();
-    virtual void s11();
+    virtual void DoGetSupportsMonitor();
 };
 
 
 void BSISoundOutputModel_GetSupportsMonitor(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->s11();
+    ((BSISoundOutputModel*)((__int64)(self)))->DoGetSupportsMonitor();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetSupportsMonitor
@@ -3686,7 +3685,7 @@ void BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(No
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -3862,7 +3861,7 @@ BlockIterator BlockQueue::BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc
 // @f4 0x141b00b70  bscore/BSTObjectArena.h:555
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -3878,13 +3877,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_begin_BSISoundOutputModel(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 

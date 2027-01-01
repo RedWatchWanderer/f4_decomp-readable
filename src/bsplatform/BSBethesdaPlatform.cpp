@@ -6135,7 +6135,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -6154,7 +6154,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform(std
     OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
+        block->_Delete_this(block != static_cast<const void*>(self));
         self->_Impl = NULL;
     }
 }
@@ -6201,7 +6201,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -6220,7 +6220,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSBethesdaPlatform(std__Fu
     OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
+        block->_Delete_this(block != static_cast<const void*>(self));
         self->_Impl = NULL;
     }
 }
@@ -6977,10 +6977,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_bEnableBNetPlatform()
+void init_bEnableBNetPlatform()
 {
     reinterpret_cast<SettingInit &>(bEnableBNetPlatform).SettingInit::SettingInit();
-    return atexit(atexit_bEnableBNetPlatform);
+    atexit(atexit_bEnableBNetPlatform);
 }
 }   // namespace ns_init_bEnableBNetPlatform
 
@@ -7014,10 +7014,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_sBNetEnvironment()
+void init_sBNetEnvironment()
 {
     reinterpret_cast<SettingInit &>(sBNetEnvironment).SettingInit::SettingInit();
-    return atexit(atexit_sBNetEnvironment);
+    atexit(atexit_sBNetEnvironment);
 }
 }   // namespace ns_init_sBNetEnvironment
 

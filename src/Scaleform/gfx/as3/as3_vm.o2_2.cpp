@@ -3028,7 +3028,7 @@ struct RefCountVImpl
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2(int);
+    virtual void Release(int);
 };
 
 struct MemoryHeap
@@ -3055,7 +3055,7 @@ void* Scaleform_Render_Text_ImageDesc_scalar_deleting_dtor(ImageDesc* apArg1, in
 {
     if (apArg1->pImage != 0)
     {
-        apArg1->pImage->vf2(apArg2);
+        apArg1->pImage->Release(apArg2);
     }
     Scaleform_RefCountNTSImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
@@ -7580,7 +7580,7 @@ struct MemoryHeap
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void* vf10(int, int, int);
+    virtual void* Alloc(int, int, int);
 };
 
 void* Scaleform_GFx_AS3_LoadQueueEntry_ctor_fl_utils(void*, void*, void*, int);
@@ -7588,7 +7588,7 @@ void Scaleform_GFx_MovieImpl_AddLoadQueueEntry(void*, void*);
 
 void MovieRoot::AddNewLoadQueueEntry(void* bytes, void* loader, int method)
 {
-    void* result = pMovieImpl->pHeap->vf10(0 + 0x60, 0, method);
+    void* result = pMovieImpl->pHeap->Alloc(0 + 0x60, 0, method);
     if (result != 0)
     {
         void* result2 = Scaleform_GFx_AS3_LoadQueueEntry_ctor_fl_utils(result, bytes, loader, method);
@@ -12445,7 +12445,7 @@ struct Heap
     virtual void* Unknown7();
     virtual void* Unknown8();
     virtual void* Unknown9();
-    virtual void* Alloc_2(unsigned int size, void* hint);
+    virtual void* Alloc(unsigned int size, void* hint);
 };
 
 struct MovieImpl : MovieImplBase, StateBag
@@ -12545,7 +12545,7 @@ bool Scaleform::GFx::AS3::MovieRoot::CheckAvm()
         self.root->state = 3;
 
         AllocHolder alloc;
-        alloc.mem = self.root->pMovieImpl->pHeap->Alloc_2(0x3c8, nullptr);
+        alloc.mem = self.root->pMovieImpl->pHeap->Alloc(0x3c8, nullptr);
         if (alloc.mem != nullptr)
         {
             AddrPair pair;
@@ -13219,7 +13219,7 @@ struct MemoryManagerVtbl
     void* unk48;
     void* unk50;
     void* unk58;
-    void (*unk60)(MemoryManager* self, void* block);
+    void (*Free)(MemoryManager* self, void* block);
 };
 
 
@@ -13247,7 +13247,7 @@ void Value::Clean()
         {
             WeakProxy* block = this->Bonus;
             if (--block->refCount == 0)
-                (*reinterpret_cast<MemoryManager**>(&Scaleform_Memory_pGlobalHeap))->vtbl->unk60((*reinterpret_cast<MemoryManager**>(&Scaleform_Memory_pGlobalHeap)), block);
+                (*reinterpret_cast<MemoryManager**>(&Scaleform_Memory_pGlobalHeap))->vtbl->Free((*reinterpret_cast<MemoryManager**>(&Scaleform_Memory_pGlobalHeap)), block);
             this->Bonus = 0;
             unk10 = 0;
             unk18 = 0;
@@ -17316,7 +17316,7 @@ struct HeapLimit
     MemoryContextImpl* MemContext; // +0x10
     uint8_t pad18[0x8];
     void* LastCollectionFootprint; // +0x20
-    void* Collect(MemoryHeap* apArg2);
+    void Collect(MemoryHeap* apArg2);
 };
 
 struct MemoryContextImpl
@@ -17367,7 +17367,7 @@ void Scaleform_GFx_AS3_ASRefCountCollector_ForceCollect(void*, int, int);
 void Scaleform_Render_Text_Allocator_FlushParagraphFormatCache(void*, unsigned char);
 void Scaleform_Render_Text_Allocator_FlushTextFormatCache(void*, unsigned char);
 
-void* HeapLimit::Collect(MemoryHeap* heap)
+void HeapLimit::Collect(MemoryHeap* heap)
 {
     if (MemContext->TextAllocator != 0)
     {
@@ -17388,7 +17388,6 @@ void* HeapLimit::Collect(MemoryHeap* heap)
     }
     void* result4 = heap->GetFootprint();
     LastCollectionFootprint = result4;
-    return result4;
 }
 }   // namespace ns_Scaleform_GFx_AS3_MemoryContextImpl_HeapLimit_Collect
 
@@ -17859,6 +17858,24 @@ extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 
 namespace Scaleform { namespace GFx { namespace AS3 {
 
+namespace Scaleform {
+struct MemoryHeap {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Free(int);
+};
+}
+
 // src: PC_PDB_2019 0x142086510
 bool VM::Construct(char const* gname, VMAppDomain& appDomain, Value& result, unsigned int argc, Value const* argv, bool extCall)
 {
@@ -17910,7 +17927,7 @@ done:
             if (--*(int32_t*)counter == 0)
             {
                 GlobalObject* obj = Scaleform_Memory_pGlobalHeap;
-                ((void (*)(GlobalObject*, int))obj->vtable[12])(obj, 0);
+                reinterpret_cast<Scaleform::MemoryHeap*>(obj)->Free(0);
             }
         }
         else
@@ -18119,9 +18136,9 @@ void Scaleform_ConstructorPOD_unsigned_int64_ConstructArray_AS3_All(void*, unsig
 // @f4 0x1420869b0  Scaleform/kernel/sf_allocator.h:291
 void* memcpy_2(void* dest, const void* src, uint64_t size);
 
-void* Scaleform_ConstructorPOD_unsigned_int64_ConstructArray_AS3_All_2(void* dest, uint64_t count, const void* src)
+void Scaleform_ConstructorPOD_unsigned_int64_ConstructArray_AS3_All_2(void* dest, uint64_t count, const void* src)
 {
-    return memcpy_2(dest, src, count * 8);
+    memcpy_2(dest, src, count * 8);
 }
 
 // @f4 0x142086c80  Scaleform/render/Render_Context.h:966

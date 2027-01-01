@@ -1,4 +1,5 @@
 // Functions of bshavok/BSConnectPoint in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -46,14 +47,6 @@ public:
     uint32_t uiRefCount;            // 0x00
 };
 
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-
-    float x, y, z;
-};
-
 extern const NiPoint3 NiPoint3_ZERO;      // NiPoint3::ZERO
 
 
@@ -94,10 +87,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();  // MemoryManager::UpdateInitState (protected)
 extern unsigned MemoryManager_Instance_uiinitFence;
 
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-};
 extern const NiQuaternion NiQuaternion_IDENTITY;
 extern const NiPoint3 NiPoint3_ZERO;
 

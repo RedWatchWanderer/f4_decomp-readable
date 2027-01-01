@@ -72,10 +72,9 @@ struct hkbEventDrivenModifier
 };
 
 
-int hkbEventDrivenModifier_activate(hkbEventDrivenModifier* apArg1)
+void hkbEventDrivenModifier_activate(hkbEventDrivenModifier* apArg1)
 {
     apArg1->m_isActive = apArg1->m_activeByDefault;
-    return apArg1->m_activeByDefault;
 }
 }   // namespace ns_hkbEventDrivenModifier_activate
 
@@ -358,7 +357,7 @@ void hkbEventDrivenModifier_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141ed3b80

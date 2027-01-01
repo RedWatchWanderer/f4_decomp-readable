@@ -151,19 +151,6 @@ layout::ConditionCheckParams* InitializeFieldsFromArgumentAt0And8And10And18And20
 namespace ns_ConditionCheckParams_InitFromForm {
 // Finds the quest that owns a dialogue info, quest, package or scene, and caches it with one of its fields.
 
-struct TESForm
-{
-    void* vtable;
-    uint64_t SourceFiles_pArray;
-    uint32_t iFormFlags;
-    uint16_t unk14;
-    uint16_t unk16;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-    uint8_t unk1B;
-    uint32_t unk1C;
-};
-
 struct TESQuest : TESForm
 {
     uint64_t unk020;
@@ -1646,7 +1633,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCondition() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCondition() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1655,7 +1642,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCon
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCondition);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCondition);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCondition
 

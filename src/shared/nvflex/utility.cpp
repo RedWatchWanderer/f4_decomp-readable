@@ -1,4 +1,8 @@
 // Functions of shared/nvflex/utility in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
@@ -33,6 +37,7 @@
 #include "types/FlexCollisionGeometry.h"
 #include "layout/bhkWorld.h"
 #include "layout/hkRefPtr_hknpBSWorld.h"
+#include "BSTArray.inl"
 
 // @f4 0x1402745e0  Havok/common/base/math/vector/mx/hkmxvectorfutil.inl:1154
 namespace ns_hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirectionH_utility {
@@ -829,62 +834,14 @@ void rotateDirection(const hkMxVectorf4& mat, const hkMxVectorf4& vIn, hkMxVecto
 
 // @f4 0x14027dd80  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
+struct Triangle {
+    uint32_t f[3];   // size 0xc
+};
 }   // namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_ctor
+template BSTArray<ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_ctor::Triangle, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x14027dda0  bscore/BSTArray.inl:72
-namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_ctor_uint {
-extern "C" void BSTArrayHeapAllocator_ctor(void* self);
-extern "C" void BSTArrayBase_ctor(void* self);
-extern "C" bool BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t count, uint32_t itemSize);
-
-struct BSTArrayAllocatorFunctorVtbl {
-    void* entry0;
-};
-
-extern "C" BSTArrayAllocatorFunctorVtbl BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-
-struct BSTArray_NiPoint3 {
-    uint64_t pBuffer;
-    uint32_t iAllocSize;
-    uint32_t unk0c;
-    uint32_t iSize;
-};
-
-extern "C" BSTArray_NiPoint3* BSTArray_NiPoint3_BSTArrayHeapAllocator_ctor_uint(BSTArray_NiPoint3* self, uint32_t aiReserveSize, uint32_t aiInitialSize)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->iSize);
-
-    void* vtable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-
-    uint32_t count = (aiReserveSize > aiInitialSize) ? aiReserveSize : aiInitialSize;
-    self->iSize = 0;
-
-    struct {
-        void* vtable;
-        BSTArray_NiPoint3* allocator;
-    } functor;
-    functor.vtable = vtable;
-    functor.allocator = self;
-
-    bool ok = BSTArrayBase_InitialReserve(&self->iSize, &functor, count, 0xc);
-
-    if (ok && aiInitialSize != 0) {
-        self->iSize = aiInitialSize;
-    }
-    return self;
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_ctor_uint
+template BSTArray<NiPoint3, BSTArrayHeapAllocator>::BSTArray(unsigned int, unsigned int);
 
 // @f4 0x14027e230  Havok/common/base/math/quaternion/hkQuaternionf.inl:44
 void hkQuaternionf_set(void* apThis);
@@ -953,28 +910,11 @@ hknpShapeCollectorWithInplaceTriangle::hknpShapeCollectorWithInplaceTriangle()
 
 // @f4 0x14027e2d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_dtor {
-struct NVFlex_Triangle;  // NVFlex::Triangle
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<NVFlex::Triangle, BSTArrayHeapAllocator>
-struct NVFlex_TriangleArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct Triangle {
+    uint32_t f[3];   // size 0xc
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void NVFlex_TriangleArray::BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_dtor
+template BSTArray<ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_dtor::Triangle, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x14027e350  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_NiPoint3_uint {
@@ -1297,47 +1237,10 @@ void* hkGeometry::hkGeometry_scalar_deleting_dtor(unsigned flags) {
 }   // namespace ns_hkGeometry_scalar_deleting_dtor
 
 // @f4 0x14027e970  bscore/BSTArray.inl:602
-namespace ns_BSTArray_int_BSTArrayHeapAllocator_Add_utility {
-// BSTArray<int, BSTArrayHeapAllocator>
-struct IntArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(int&& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t IntArray::Add(int&& amValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(int));
-    new (&static_cast<int*>(data)[iindex]) int(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_Add_utility
+template unsigned int BSTArray<int, BSTArrayHeapAllocator>::Add(int&&);
 
 // @f4 0x14027e9d0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_int_BSTArrayHeapAllocator_Add_utility_2 {
-// A growable array of 32-bit values: the heap block plus the element count.
-struct UInt32Array
-{
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    inline uint32_t PushBack(const uint32_t& item)
-    {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-        uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(uint32_t));
-        if (index != 0xFFFFFFFF)
-            new (&static_cast<uint32_t*>(allocator.data)[index]) uint32_t(item);
-        return index;
-    }
-};
-
-// Appends one value to the array, growing it through the heap allocator when it is full.
-uint32_t BSTArray_int_BSTArrayHeapAllocator_Add(UInt32Array* array, const uint32_t* aValue)
-{
-    return array->PushBack(*aValue);
-}
-}   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_Add_utility_2
+template unsigned int BSTArray<int, BSTArrayHeapAllocator>::Add(const int&);
 
 // @f4 0x14027ea30  bscore/BSTArray.inl:616
 namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_Add {
@@ -1422,71 +1325,14 @@ uint32_t NVFlexQuaternionArray::Add()
 
 // @f4 0x14027eb10  bscore/BSTArray.inl:602
 namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_Add {
-extern "C" uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* self, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-extern "C" void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-
 struct Triangle {
-    uint32_t a;
-    uint32_t b;
-    uint32_t c;
+    uint32_t f[3];   // size 0xc
 };
-
-struct BSTArray_NVFlex_Triangle {
-    Triangle* pBuffer;
-    uint32_t iAllocSize;
-    uint32_t pad0c;
-    BSTArrayBase base;
-};
-
-extern "C" uint32_t BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_Add(BSTArray_NVFlex_Triangle* self, Triangle* amValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(self));
-    *reinterpret_cast<void**>(&functor) = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    uint32_t iindex = BSTArrayBase_AddUninitialized(&self->base, functor, self->iAllocSize, 0xc);
-    Triangle* ploc = reinterpret_cast<Triangle*>(
-        reinterpret_cast<uint8_t*>(self->pBuffer) + static_cast<uint64_t>(iindex) * 0xc);
-    if (ploc != nullptr) {
-        ploc->a = amValue->a;
-        ploc->b = amValue->b;
-        ploc->c = amValue->c;
-    }
-    return iindex;
-}
 }   // namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_Add::Triangle, BSTArrayHeapAllocator>::Add(ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_Add::Triangle&&);
 
 // @f4 0x14027eb80  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_Add_utility {
-// NiPoint3
-struct NiPoint3 {
-    NiPoint3(const NiPoint3& other)
-    {
-        value0 = other.value0;
-        value1 = other.value1;
-        value2 = other.value2;
-    }
-
-    uint32_t value0;
-    uint32_t value1;
-    uint32_t value2;
-};
-
-// BSTArray<NiPoint3, BSTArrayHeapAllocator>
-struct NiPoint3Array : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const NiPoint3& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t NiPoint3Array::Add(const NiPoint3& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPoint3));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<NiPoint3*>(data)[iindex]) NiPoint3(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_Add_utility
+template unsigned int BSTArray<NiPoint3, BSTArrayHeapAllocator>::Add(const NiPoint3&);
 
 // @f4 0x14027ec00  bscore/BSTArray.inl:616
 namespace ns_BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_Add {
@@ -1502,20 +1348,7 @@ uint32_t AppendPinnedEntryOfSize10(uint8_t* fields) {
 }   // namespace ns_BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_Add
 
 // @f4 0x14027ec40  bscore/BSTArray.inl:731
-namespace ns_BSTArray_int_BSTArrayHeapAllocator_AddUninitialized {
-// BSTArray<int, BSTArrayHeapAllocator>
-struct IntArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t IntArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 4  /* sizeof(int) */);
-}
-}   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<int, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14027ec80  bscore/BSTArray.inl:731
 namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_AddUninitialized {
@@ -1558,21 +1391,11 @@ uint32_t AppendPinnedEntryOfSize10(uint8_t* fields) {
 
 // @f4 0x14027ed40  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_AddUninitialized {
-struct NVFlex_Triangle;  // NVFlex::Triangle
-
-// BSTArray<NVFlex::Triangle, BSTArrayHeapAllocator>
-struct NVFlex_TriangleArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct Triangle {
+    uint32_t f[3];   // size 0xc
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NVFlex_TriangleArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 12  /* sizeof(NVFlex::Triangle) */);
-}
 }   // namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_AddUninitialized::Triangle, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14027ed80  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_AddUninitialized {
@@ -1606,24 +1429,11 @@ void* Allocate24ByteEntries(void*, uint32_t auiCount)
 
 // @f4 0x14027ee10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_Clear {
-struct NVFlex_Triangle;  // NVFlex::Triangle
-
-// BSTArray<NVFlex::Triangle, BSTArrayHeapAllocator>
-struct NVFlex_TriangleArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct Triangle {
+    uint32_t f[3];   // size 0xc
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NVFlex_TriangleArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_Clear::Triangle, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14027ee70  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_ConstructDefaultItems {
@@ -1778,41 +1588,10 @@ uint32_t BSTScatterTableDefaultHashPolicy_NiPoint3_Hash(void* object, void* aKey
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_NiPoint3_Hash
 
 // @f4 0x14027f1f0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_InitialReserve {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_NiPoint3_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_NiPoint3_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 12);
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<NiPoint3, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14027f230  bscore/BSTArray.inl:1495
-namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_InitialSetup {
-extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-
-// src: REASONED resets the count and reserves at least the new count before restoring it on success.
-void ResetAndReserveHeapArrayForCByteEntries(uint8_t* fields, uint32_t aiReserveSize, uint32_t aiInitialSize) {
-    uint32_t capacity = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    entries->size = 0;
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, fields};
-    if (BSTArrayBase_InitialReserve(entries, callback, capacity, 0xc) && aiInitialSize) {
-        entries->size = aiInitialSize;
-    }
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_InitialSetup
+template bool BSTArray<NiPoint3, BSTArrayHeapAllocator>::InitialSetup(unsigned int, unsigned int);
 
 // @f4 0x14027f3f0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint {
@@ -2168,169 +1947,26 @@ XMMATRIX XMMatrixRotationNormal(const __m128& NormalAxis, float Angle)
 }   // namespace ns_DirectX_XMMatrixRotationNormal
 
 // @f4 0x14027fc90  Havok/common/base/container/array/hkarray.inl:169
-namespace ns_hkArrayBase_unsigned_char_clearAndDeallocate_utility {
-struct hkMemoryAllocator
-{
-    virtual void* Allocate(int32_t bytes) = 0;
-    virtual void* AllocateBuffer(int32_t& bytes) = 0;
-    virtual void Free(void* buffer, int32_t bytes) = 0;
-    virtual void* ResizeBuffer(void* buffer, int32_t oldBytes, int32_t& newBytes) = 0;
-    virtual void bufFree(void* buffer, int32_t bytes) = 0;
-};
-
-struct hkArrayBase_unsigned_char
-{
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    void hkArrayBase_unsigned_char_clearAndDeallocate_utility(hkMemoryAllocator* allocator);
-};
-
-void hkArrayBase_unsigned_char::hkArrayBase_unsigned_char_clearAndDeallocate_utility(hkMemoryAllocator* alloc)
-{
-    int32_t capacity = m_capacityAndFlags;
-    m_size = 0;
-    if (capacity >= 0)
-        alloc->bufFree(m_data, capacity & 0x3fffffff);
-    m_data = 0;
-    m_capacityAndFlags = INT32_MIN;
-}
-}   // namespace ns_hkArrayBase_unsigned_char_clearAndDeallocate_utility
+template void hkArrayBase<unsigned char>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14027fcf0  Havok/common/base/container/array/hkarray.inl:169
-namespace ns_hkArrayBase_int_clearAndDeallocate {
-struct hkMemoryAllocator
-{
-    virtual void* Allocate(int32_t bytes) = 0;
-    virtual void* AllocateBuffer(int32_t& bytes) = 0;
-    virtual void Free(void* buffer, int32_t bytes) = 0;
-    virtual void* ResizeBuffer(void* buffer, int32_t oldBytes, int32_t& newBytes) = 0;
-    virtual void bufFree(void* buffer, int32_t bytes) = 0;
-};
-
-struct hkArrayBase_int
-{
-    uint32_t* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    void hkArrayBase_int_clearAndDeallocate(hkMemoryAllocator* allocator);
-};
-
-void hkArrayBase_int::hkArrayBase_int_clearAndDeallocate(hkMemoryAllocator* alloc)
-{
-    const int32_t capacity = m_capacityAndFlags;
-    m_size = 0;
-    if (capacity >= 0)
-    {
-        const uint32_t bytes = (capacity & 0x3fffffffu) * sizeof(*m_data);
-        alloc->bufFree(m_data, static_cast<int32_t>(bytes));
-    }
-    m_data = 0;
-    m_capacityAndFlags = INT32_MIN;
-}
-}   // namespace ns_hkArrayBase_int_clearAndDeallocate
+template void hkArrayBase<int>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14027fd50  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkGeometry_Triangle_clearAndDeallocate {
-// Empties an hkArray of 16-byte elements and gives its buffer back to the given allocator, unless the array does
-// not own its buffer.
-
-
-// src: CommonLibF4 (RE/Havok/hkMemoryAllocator.h); a private stand-in until include/ has the type.
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* BlockAlloc(int32_t numBytes);
-    virtual void BlockFree(void* block, int32_t numBytes);
-    virtual void* BufAlloc(int32_t& numBytes);
-    virtual void bufFree(void* buffer, int32_t numBytes);
-};
-
 struct Triangle
 {
     uint64_t first;
     uint64_t second;
 };
-
-// src: CommonLibF4 (RE/Havok/hkArray.h); a private stand-in until include/ has the type.
-class hkArrayBase_hkGeometry_Triangle
-{
-public:
-    enum
-    {
-        kCapacityMask = 0x3FFFFFFF,
-        kDontDeallocate = (int32_t)0x80000000
-    };
-
-    void hkArrayBase_hkGeometry_Triangle_clearAndDeallocate(hkMemoryAllocator& allocator);
-
-    Triangle* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-void hkArrayBase_hkGeometry_Triangle::hkArrayBase_hkGeometry_Triangle_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if ((m_capacityAndFlags & kDontDeallocate) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & kCapacityMask) * sizeof(Triangle));
-    m_data = 0;
-    m_capacityAndFlags = kDontDeallocate;
-}
 }   // namespace ns_hkArrayBase_hkGeometry_Triangle_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkGeometry_Triangle_clearAndDeallocate::Triangle>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14027fdb0  Havok/common/base/container/array/hkarray.inl:169
-namespace ns_hkArrayBase_hkVector4f_clearAndDeallocate {
-// Empties a Havok array of 16-byte elements and gives its buffer back to the allocator (unless the buffer is not
-// owned), leaving it with no storage.
-
-
-struct hkVector4f
-{
-	float x, y, z, w;
-};
-
-struct hkArrayBase_hkVector4f
-{
-	void hkArrayBase_hkVector4f_clearAndDeallocate(hkMemoryAllocator* a_allocator);
-
-	hkVector4f* m_data;            // 00
-	int32_t m_size;               // 08
-	int32_t m_capacityAndFlags;   // 0C
-};
-
-void hkArrayBase_hkVector4f::hkArrayBase_hkVector4f_clearAndDeallocate(hkMemoryAllocator* alloc)
-{
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-		alloc->bufFree(m_data, (int32_t)((m_capacityAndFlags & 0x3FFFFFFF) * sizeof(hkVector4f)));
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-}   // namespace ns_hkArrayBase_hkVector4f_clearAndDeallocate
+template void hkArrayBase<hkVector4f>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14027fe10  Havok/common/base/container/array/hkarray.inl:274
-namespace ns_hkArrayBase_int_pushBack {
-// src: New Vegas reference; FO4 target uses its address-specific name.
-typedef unsigned int Element;
-template<class T> inline void ConstructWithCopy(T* destination, int count, const T& value) {
- for(int i=0; i<count; ++i) destination[i]=value;
-}
-struct Allocator;
-extern void hkArrayUtil_reserveMore(Allocator&, void*, int);
-struct hkArrayBase_int {
- Element* m_data; int m_size; int m_capacityAndFlags;
- void hkArrayBase_int_pushBack(Allocator& allocator, const Element& value);
-};
-void hkArrayBase_int::hkArrayBase_int_pushBack(Allocator& alloc, const Element& t) {
- if(m_size==(m_capacityAndFlags&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
- ConstructWithCopy(m_data+m_size,1,t);
- ++m_size;
-}
-}   // namespace ns_hkArrayBase_int_pushBack
+template void hkArrayBase<int>::_pushBack(hkMemoryAllocator&, const int&);
 
 // @f4 0x14027fe80  Havok/physics/physics/collide/shape/convex/triangle/hknpTriangleShape.inl:78
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -2425,30 +2061,7 @@ void hknpTriangleShape::_setVertices(const hkVector4f& a, const hkVector4f& b, c
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x140280270  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_clearAndDeallocate_utility {
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct hkArray_unsigned_char {
-    void* m_data;
-    uint32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-extern "C" void hkArray_unsigned_char_hkContainerHeapAllocator_clearAndDeallocate(hkArray_unsigned_char* self)
-{
-    uint32_t cap = self->m_capacityAndFlags;
-    self->m_size = 0;
-    if (static_cast<int32_t>(cap) >= 0) {
-        void* data = self->m_data;
-        void** vtbl = *reinterpret_cast<void***>(&hkContainerHeapAllocator_s_alloc);
-        typedef void (*FreeFn)(void*, void*, uint32_t);
-        FreeFn fn = reinterpret_cast<FreeFn>(vtbl[4]);
-        fn(&hkContainerHeapAllocator_s_alloc, data, cap & 0x3FFFFFFFU);
-    }
-    self->m_data = nullptr;
-    self->m_capacityAndFlags = 0x80000000U;
-}
-}   // namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_clearAndDeallocate_utility
+template void hkArray<unsigned char, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1402802d0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_int_hkContainerHeapAllocator_clearAndDeallocate {
@@ -2467,39 +2080,21 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_int_hkContainerHeapAllocator_clearAndDeallocate(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_int_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x140280330  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_clearAndDeallocate {
-struct HavokAllocator;
-
-struct HavokAllocatorDispatch
-{
-    void* allocateBlock;
-    void* freeBlock;
-    void* allocateBuffer;
-    void* reallocateBuffer;
-    void (*freeBuffer)(HavokAllocator* allocator, void* buffer, int32_t bytes);
-};
-
-struct HavokAllocator
-{
-    const HavokAllocatorDispatch* dispatch;
-};
-
-extern HavokAllocator hkContainerHeapAllocator_s_alloc;
-
 struct Triangle
 {
     float m_a;
@@ -2507,52 +2102,11 @@ struct Triangle
     float m_c;
     float m_material;
 };
-
-struct hkArray_hkGeometry_Triangle
-{
-    Triangle* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    void hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_clearAndDeallocate();
-};
-
-void hkArray_hkGeometry_Triangle::hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_clearAndDeallocate()
-{
-    const int32_t capacity = m_capacityAndFlags;
-    m_size = 0;
-    if (capacity >= 0)
-    {
-        HavokAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->dispatch->freeBuffer(allocator, m_data,
-            (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(Triangle)));
-    }
-    m_data = 0;
-    m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_clearAndDeallocate
+template void hkArray<ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_clearAndDeallocate::Triangle, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x140280390  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_clearAndDeallocate {
-struct hkArray_hkVector4f {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hkVector4f_hkContainerHeapAllocator_clearAndDeallocate(hkArray_hkVector4f* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 16);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
-}   // namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_clearAndDeallocate
+template void hkArray<hkVector4f, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x140280620  Havok/physics/physics/collide/shape/hknpShapeCollector.inl:69
 namespace ns_hknpShapeCollector_prepareShape {
@@ -2689,42 +2243,7 @@ void hknpShapeCollector::prepareShape(int index)
 }   // namespace ns_hknpShapeCollector_prepareShape
 
 // @f4 0x140280850  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_int_hkContainerHeapAllocator_pushBack {
-// src: reasoned name unknown; kept as the placeholder.
-
-class hkMemoryAllocator;
-
-struct hkArrayUtil {
-    static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-    template <class T>
-    static void constructWithCopy(T* destination, int count, const T& value)
-    {
-        for (int i = 0; i < count; ++i)
-            destination[i] = value;
-    }
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-// A Havok array of ints: data, size, capacity with flag bits.
-struct hkArray_int {
-    int* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-    void hkArray_int_hkContainerHeapAllocator_pushBack(const int& e);
-};
-
-// Appends one value, growing the storage when it is full.
-void hkArray_int::hkArray_int_hkContainerHeapAllocator_pushBack(const int& e)
-{
-    if (m_size == getCapacity())
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(int));
-    hkArrayUtil::constructWithCopy(m_data + m_size, 1, e);
-    m_size++;
-}
-}   // namespace ns_hkArray_int_hkContainerHeapAllocator_pushBack
+template void hkArray<int, hkContainerHeapAllocator>::pushBack(const int&);
 
 // @f4 0x1402808b0  Havok/physics/physics/collide/shape/hknpShapeCollector.inl:24
 namespace ns_hknpShapeCollector_reset {

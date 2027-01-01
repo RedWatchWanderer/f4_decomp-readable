@@ -527,7 +527,7 @@ void hkDefaultImage_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x142038b20  Havok/common/imageutilities/image/hkImage.h:17
@@ -542,7 +542,7 @@ void hkImage_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x142038b70  Havok/common/base/container/array/hkarray.inl:583
@@ -694,39 +694,6 @@ HashSlot* hkArrayBase_hkImage_ChannelInfo_reserve(HashTable* table, HashSlot* sl
 
 // @f4 0x142038fc0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkImage_ChannelInfo_copyFromArray {
-// src: PC_PDB_2019 0x142038fc0
-
-
-
-namespace hkTrait
-{
-    template <int VALUE>
-    struct TraitBool
-    {
-    };
-}
-
-// src: Havok (hkArrayUtil)
-struct hkArrayUtil
-{
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-
-    template <class T>
-    static inline void copy(T* dst, const T* src, int n)
-    {
-        for (int i = 0; i < n; ++i)
-            dst[i] = src[i];
-    }
-
-    template <class T>
-    static inline void constructWithArray(T* dst, int n, const T* src)
-    {
-        for (int i = 0; i < n; ++i)
-            new (dst + i) T(src[i]);
-    }
-};
-
-// src: Havok (hkImage)
 class hkImage
 {
 public:
@@ -737,48 +704,5 @@ public:
         int m_size;
     };
 };
-
-// src: Havok (hkArrayBase<T>)
-template <class T>
-class hkArrayBase
-{
-public:
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-    int getSize() const { return m_size; }
-
-    void reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n) {
-            int capacity2 = 2 * capacity;
-            int newCapacity = (n < capacity2) ? capacity2 : n;
-            hkArrayUtil::_reserve(alloc, this, newCapacity, sizeof(T));
-        }
-    }
-
-protected:
-    hkArrayBase& copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase& a, hkTrait::TraitBool<0>);
-
-public:
-    T* m_data;                 // 00
-    int m_size;                // 08
-    int m_capacityAndFlags;    // 0c
-};
-
-template <class T>
-hkArrayBase<T>& hkArrayBase<T>::copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase<T>& a, hkTrait::TraitBool<0>)
-{
-    const int oldSize = m_size;
-    const int newSize = a.getSize();
-    const int copiedSize = newSize > oldSize ? oldSize : newSize;
-
-    reserve(alloc, newSize);
-    hkArrayUtil::copy<T>(m_data, a.m_data, copiedSize);
-    hkArrayUtil::constructWithArray<T>(m_data + copiedSize, newSize - copiedSize, a.m_data + copiedSize);
-
-    m_size = newSize;
-    return *this;
-}
-
-template class hkArrayBase<hkImage::ChannelInfo>;
 }   // namespace ns_hkArrayBase_hkImage_ChannelInfo_copyFromArray
+template hkArrayBase<ns_hkArrayBase_hkImage_ChannelInfo_copyFromArray::hkImage::ChannelInfo>& hkArrayBase<ns_hkArrayBase_hkImage_ChannelInfo_copyFromArray::hkImage::ChannelInfo>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<ns_hkArrayBase_hkImage_ChannelInfo_copyFromArray::hkImage::ChannelInfo>&, hkTrait::TraitBool<0>);

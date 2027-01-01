@@ -106,6 +106,22 @@ extern uint64_t BSFixedString_QString(uint64_t);
 extern uint64_t BSFixedString_QLength(uint64_t);
 extern void BSGFxDisplayObject_GotoAndPlay(uint64_t, uint64_t);
 
+struct HUDActorValueMeterBase {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void OnBeginFlashingMeter();
+};
+
 void HUDActorValueMeterBase_BeginFlashingMeterBar(int64_t *self)
 {
   char value1;
@@ -120,7 +136,7 @@ void HUDActorValueMeterBase_BeginFlashingMeterBar(int64_t *self)
   if ((char)self[0x80] == '\0') {
     BSGFxDisplayObject_GotoAndPlay((uint64_t)(self + 0x66), (uint64_t)("Start"));
   }
-                     ((Callback1V)(*(uint64_t *)(*self + 0x60)))((uint64_t)(self));
+                     reinterpret_cast<HUDActorValueMeterBase*>(self)->OnBeginFlashingMeter();
   return;
 }
 }   // namespace ns_HUDActorValueMeterBase_BeginFlashingMeterBar
@@ -173,18 +189,18 @@ uint64_t BSFixedString_QLength(uint64_t);
 uint64_t BSFixedString_QString(uint64_t);
 uint64_t UIUtils_PlayMenuSound_char(uint64_t);
 
-uint64_t HUDActorValueMeterBase_onBarFlashedDark(uint64_t self)
+void HUDActorValueMeterBase_onBarFlashedDark(uint64_t self)
 {
     const uint64_t callResult1 = reinterpret_cast<HUDActorValueMeterBase*>(self)->CanPlaySoundEffects();
     if (static_cast<uint8_t>(callResult1) == 0) {
-        return callResult1;
+        return;
     }
     const uint64_t callResult2 = BSFixedString_QLength(self + 0x3f0);
     if (static_cast<uint32_t>(callResult2) == 0) {
-        return callResult2;
+        return;
     }
     const uint64_t callResult3 = BSFixedString_QString(self + 0x3f0);
-    return UIUtils_PlayMenuSound_char(callResult3);
+    UIUtils_PlayMenuSound_char(callResult3);
 }
 }   // namespace ns_HUDActorValueMeterBase_onBarFlashedDark
 
@@ -707,7 +723,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActorValueMeterBase() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActorValueMeterBase() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -716,7 +732,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDAct
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActorValueMeterBase);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActorValueMeterBase);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActorValueMeterBase
 
@@ -810,10 +826,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDActorValueMeterBase {
 extern float fHk2BSScaleSC_HUDActorValueMeterBase;
 extern float fBS2HkScaleSC_HUDActorValueMeterBase;
 
-float init_bhkConvert_fBS2HkScaleSC_HUDActorValueMeterBase()
+void init_bhkConvert_fBS2HkScaleSC_HUDActorValueMeterBase()
 {
     fBS2HkScaleSC_HUDActorValueMeterBase = 1.0f / fHk2BSScaleSC_HUDActorValueMeterBase;
-    return 1.0f / fHk2BSScaleSC_HUDActorValueMeterBase;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDActorValueMeterBase
 

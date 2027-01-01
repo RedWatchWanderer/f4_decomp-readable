@@ -428,36 +428,36 @@ bool BGSMotorAction::SetOn(TESObjectREFR& arReference, bool abOn)
 
 // @f4 0x140059e80  shared/extradata/ExtraInitActions.h:136
 namespace ns_BGSMotorAction_lambda_571b29cc_operator_call {
-struct LocalVT { char pad[8]; void (*fn1)(void*, void*); };
+struct LocalVT { char pad[8]; void (*OnInit)(void*, void*); };
 struct Obj { LocalVT* vt; };
 
 bool BGSMotorAction_lambda_571b29cc_operator_call(void* a, Obj* arAction)
 {
-    arAction->vt->fn1(arAction, *(void**)a);
+    arAction->vt->OnInit(arAction, *(void**)a);
     return true;
 }
 }   // namespace ns_BGSMotorAction_lambda_571b29cc_operator_call
 
 // @f4 0x140059eb0  shared/extradata/ExtraInitActions.h:139
 namespace ns_BGSMotorAction_lambda_3d8b9731_operator_call {
-struct LocalVT { char pad[0x10]; void (*fn)(void*, void*); };
+struct LocalVT { char pad[0x10]; void (*OnDetach)(void*, void*); };
 struct Obj { LocalVT* vt; };
 
 bool BGSMotorAction_lambda_3d8b9731_operator_call(void* a, Obj* arAction)
 {
-    arAction->vt->fn(arAction, *(void**)a);
+    arAction->vt->OnDetach(arAction, *(void**)a);
     return true;
 }
 }   // namespace ns_BGSMotorAction_lambda_3d8b9731_operator_call
 
 // @f4 0x140059ee0  shared/extradata/ExtraInitActions.h:150
 namespace ns_BGSMotorAction_lambda_21e5af72_operator_call {
-struct LocalVT { char pad[0x28]; void (*fn)(void*, void*); };
+struct LocalVT { char pad[0x28]; void (*OnFinishLoadGame)(void*, void*); };
 struct Obj { LocalVT* vt; };
 
 bool BGSMotorAction_lambda_21e5af72_operator_call(void* a, Obj* arAction)
 {
-    arAction->vt->fn(arAction, *(void**)a);
+    arAction->vt->OnFinishLoadGame(arAction, *(void**)a);
     return true;
 }
 }   // namespace ns_BGSMotorAction_lambda_21e5af72_operator_call
@@ -1268,6 +1268,15 @@ void* hknpUnaryAction::hknpUnaryAction_scalar_deleting_dtor(unsigned int flags)
 
 // @f4 0x14005a9d0  shared/havok/BGSMotorAction.cpp:123
 namespace ns_BGSMotorAction_Action_Attach {
+namespace BGSMotorAction
+{
+    struct Action
+    {
+        char pad0[0x31];
+        bool bAttached; // +0x31
+    };
+}
+
 extern __declspec(thread) unsigned char bhkAutoWorldMark_UseEmptyMarks;
 void hknpActionManager_addAction(__int64, __int64, __int64);
 __int64 hknpBSWorld_getActionManager(__int64);
@@ -1282,7 +1291,7 @@ int BGSMotorAction_Action_Attach(__int64 obj, __int64 apWorld)
     unsigned int value3;
     __int64 value4;
     __int64 value5;
-    bres = *(unsigned char*)(obj + 0x31) == 0;
+    bres = ((BGSMotorAction::Action*)obj)->bAttached == 0;
     if (bres) {
         value2 = apWorld;
         value3 = 1;
@@ -1295,7 +1304,7 @@ int BGSMotorAction_Action_Attach(__int64 obj, __int64 apWorld)
             value3 = (unsigned int)value2 + 2;
         }
         hknpActionManager_addAction(hknpBSWorld_getActionManager(apWorld), (__int64)&value4, obj);
-        *(unsigned char*)(obj + 0x31) = 1;
+        ((BGSMotorAction::Action*)obj)->bAttached = 1;
         if (value2 != 0) {
             value5 = value2;
             if (value3 == 0) {
@@ -2051,9 +2060,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMotorAct
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMotorAction()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMotorAction()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMotorAction);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMotorAction);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMotorAction
 
@@ -2063,9 +2072,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMotorActi
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMotorAction()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMotorAction()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMotorAction);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMotorAction);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMotorAction
 

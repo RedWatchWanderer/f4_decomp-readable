@@ -1,4 +1,5 @@
 // Functions of bsshader/BSShaderManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -11,6 +12,7 @@
 #include "Setting.h"
 #include "NiAVObject.h"
 #include "types/BSPortalGraph.h"
+#include "BSFixedString.h"
 
 // @f4 0x1427d4f90  bsshader/BSShaderManager.cpp:383
 namespace ns_BSShaderManager_Initialize {
@@ -158,11 +160,6 @@ int NiTexture_QLoadLevel();
 void BSTextureDB_Demand(const char*, NiRefObject**, bool, bool, int, bool, bool, bool);
 extern NiRefObject* BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
 
-// One texture file name of a texture set.
-struct BSFixedString {
-    BSFixedString();
-    const char* pData;
-};
 
 // The texture set base (NiObject + texture lookups).
 class BSTextureSet_NiObject_ctor {

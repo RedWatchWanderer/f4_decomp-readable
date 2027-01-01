@@ -877,25 +877,6 @@ public:
 };
 
 
-// Gamebryo's reference-counting pointer (after CommonLibF4 NiSmartPointer.h).
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 
 class NiAVObject : public NiRefObject
@@ -946,11 +927,11 @@ public:
             new (&BSFixedString_QEmptyString_empty) BSFixedString("");
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
-        if (!spBaseObj.m_pObject)
+        if (!spBaseObj.getPtr())
             return BSFixedString_QEmptyString_empty;
         if (iBone >= 0)
-            return ((BSFlattenedBoneTree*)spBaseObj.m_pObject)->pBoneA[iBone].Name;
-        return spBaseObj.m_pObject->m_kName;
+            return ((BSFlattenedBoneTree*)spBaseObj.getPtr())->pBoneA[iBone].Name;
+        return spBaseObj->m_kName;
     }
 
     NiPointer<NiAVObject> spBaseObj;
@@ -975,7 +956,7 @@ BSContainer::ForEachResult BSBoneByTransformFinder::operator()(const NiTransform
     BSContainer::ForEachResult eResult = BSContainer::Stop;
     BSFlattenedBoneRef kRef(0, -1);
     BSFlattenedBoneTree::GetBoneByTransform(*pbonetree, arTrans, kRef);
-    if (!kRef.spBaseObj.m_pObject || kRef.GetName() != *arBoneName)
+    if (!kRef.spBaseObj.getPtr() || kRef.GetName() != *arBoneName)
     {
         eResult = BSContainer::Continue;
         ++*uiboneindex;

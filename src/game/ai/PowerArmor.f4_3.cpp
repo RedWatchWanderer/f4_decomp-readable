@@ -1,4 +1,6 @@
 // Functions of game/ai/PowerArmor in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -25,6 +27,7 @@
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "enums/INPUT_DEVICE_LIGHT_STATE.h"
 #include "enums/RESET_3D_FLAGS.h"
+#include "BSFixedString.h"
 
 // @f4 0x1409ccfd0  game/ai/PowerArmor.cpp:3221
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -121,15 +124,6 @@ struct BSAutoWriteLock {
             pLock->UnlockWrite();
         }
     }
-};
-
-class BSFixedString {
-public:
-    BSFixedString() : pData(0) {}
-    BSFixedString(const char* apStr);
-    ~BSFixedString();
-
-    void* pData;
 };
 
 template <int V0, int V1>
@@ -619,7 +613,7 @@ public:
     virtual void vfunc131(); virtual void vfunc132(); virtual void vfunc133(); virtual void vfunc134();
     virtual void vfunc135(); virtual void vfunc136(); virtual void vfunc137(); virtual void vfunc138();
     virtual void vfunc139();
-    virtual NiAVObject* Get3D_460(); // slot 140 (+0x460)
+    virtual NiAVObject* Get3D(); // slot 140 (+0x460)
 
     TESNPC* GetNPC() const;
     void StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apInst, int aiCount, int aiValue, TESForm* apOwner, bool abFlag);
@@ -675,16 +669,6 @@ struct NiMatrix3 {
     NiPoint4 entry[3];
 };
 
-// The transform's translation: three floats that are assigned member by member.
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& rhs) {
-        x = rhs.x;
-        y = rhs.y;
-        z = rhs.z;
-        return *this;
-    }
-};
 
 struct NiTransform {
     NiTransform() : m_fScale(1.0f) {}
@@ -968,7 +952,7 @@ void PowerArmor::SwitchToPowerArmor(Actor& arWearer, TESObjectREFR* apArmorFurni
             if (pCamNode) {
                 cameraTransform = pCamNode->m_kLocal;
                 static BSFixedString camTarget("CamTarget");
-                NiAVObject* pTarget = BSUtilities::GetObjectByName(pPlayer->Get3D_460(), camTarget, true, true);
+                NiAVObject* pTarget = BSUtilities::GetObjectByName(pPlayer->Get3D(), camTarget, true, true);
                 if (pTarget) {
                     cameraTargetTransform = pTarget->m_kLocal;
                 }
@@ -1009,7 +993,7 @@ void PowerArmor::SwitchToPowerArmor(Actor& arWearer, TESObjectREFR* apArmorFurni
                 if (pcameraNode) {
                     pcameraNode->m_kLocal = cameraTransform;
                     static BSFixedString camTarget("CamTarget");
-                    NiAVObject* ptargetBone = BSUtilities::GetObjectByName(pPlayer->Get3D_460(), camTarget, true, true);
+                    NiAVObject* ptargetBone = BSUtilities::GetObjectByName(pPlayer->Get3D(), camTarget, true, true);
                     if (ptargetBone) {
                         ptargetBone->m_kLocal = cameraTargetTransform;
                     }

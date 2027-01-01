@@ -369,7 +369,7 @@ extern "C" {
 // Stand-in interfaces: the second virtual slot is the one the engine calls here.
 struct IScaleQuery {
     virtual float slot0() { return 0.0f; }
-    virtual float slot1(void* guard) { return 0.0f; }
+    virtual float GetActorValue(void* guard) { return 0.0f; }
 };
 
 struct IStateQuery {
@@ -446,7 +446,7 @@ void BGSEntryPointFunction_SetToActorValueMultFunction(SourceObj* source, uint32
 
     if (matched != nullptr && pinfo != nullptr)
     {
-        const float value = matched->scalePart.slot1(pinfo) * fmult;
+        const float value = matched->scalePart.GetActorValue(pinfo) * fmult;
         *static_cast<float*>(first) = value;
         SendPerkEntryRun(context, nullptr, source);
     }

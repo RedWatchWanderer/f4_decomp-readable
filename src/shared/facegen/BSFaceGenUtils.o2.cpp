@@ -1,4 +1,5 @@
 // Functions of shared/facegen/BSFaceGenUtils in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -15,6 +16,7 @@
 #include "NiExtraData.h"
 #include <stdexcept>
 #include "enums/BSContainer.h"
+#include "BSTArray.inl"
 
 // @f4 0x140691190  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_BGSHeadPart_BSScrapArrayAllocator {
@@ -119,21 +121,5 @@ uint32_t PointerCollector::BSFaceGenUtils_CopyOutHeadParts_operator_call(void* a
 }   // namespace ns_BSFaceGenUtils_CopyOutHeadParts_operator_call
 
 // @f4 0x140694300  bscore/BSTArray.inl:451
-namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BGSHeadPart_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BGSHeadPart_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_SetAllocSize
+class BGSHeadPart;
+template bool BSTArray<BGSHeadPart*, BSScrapArrayAllocator>::SetAllocSize(unsigned int);

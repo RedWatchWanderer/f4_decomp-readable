@@ -195,12 +195,6 @@ void DebrisInstanceGroup::Add(DebrisInstanceNode* instance) {
 // @f4 0x142835420  bsshader/DebrisInstanceGroup.cpp:125
 namespace ns_NVFlex_DebrisInstanceGroup_Remove {
 // src: PC_PDB_2019 0x142835420
-template <class T> class NiPointer
-{
-public:
-    T* get() const { return m_pObject; }
-    T* m_pObject;
-};
 
 template <class T, class A> class BSTArray : public A, public BSTArrayBase
 {
@@ -210,7 +204,7 @@ public:
         unsigned int uiIndex = (unsigned int)-1;
         for (unsigned int i = 0; i < size && uiIndex == (unsigned int)-1; ++i)
         {
-            if (((T*)this->data)[i].get() == arItem)
+            if (((T*)this->data)[i] == arItem)
                 uiIndex = i;
         }
         return uiIndex;
@@ -540,7 +534,7 @@ uint64_t NVFlex_DebrisInstanceGroupPass_Render_function(uint64_t, uint64_t);
 
 extern unsigned char std_Func_impl_vftable_lambda_fc0b1edd[];
 
-uint64_t NVFlex_DebrisInstanceGroupPass_Render(uint64_t self)
+void NVFlex_DebrisInstanceGroupPass_Render(uint64_t self)
 {
     struct LocalRecord1 {
         uint64_t value0;
@@ -550,8 +544,7 @@ uint64_t NVFlex_DebrisInstanceGroupPass_Render(uint64_t self)
     LocalRecord1 localRecord1;
     localRecord1.value0 = reinterpret_cast<uintptr_t>(std_Func_impl_vftable_lambda_fc0b1edd);
     localRecord1.value18 = reinterpret_cast<uintptr_t>(&localRecord1);
-    const uint64_t callResult311 = NVFlex_DebrisInstanceGroupPass_Render_function(self, reinterpret_cast<uintptr_t>(&localRecord1));
-    return callResult311;
+    NVFlex_DebrisInstanceGroupPass_Render_function(self, reinterpret_cast<uintptr_t>(&localRecord1));
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroupPass_Render
 
@@ -1788,7 +1781,7 @@ OwnedRef** NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGro
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -1827,7 +1820,7 @@ NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_Pointe
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1848,7 +1841,7 @@ RefCell42a* NiPointer_NVFlex_DebrisInstanceGroupPass_operator_assign(RefCell42a*
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2344,7 +2337,7 @@ struct DebrisInstanceGroupPass
 struct DebrisInstanceData
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* DeleteThis(int);
     int m_uiRefCount; // +0x8
 };
 
@@ -2365,7 +2358,7 @@ void* NVFlex_DebrisInstanceGroupPass_scalar_deleting_dtor(DebrisInstanceGroupPas
         DebrisInstanceData* value = apArg1->m_visibleInstances;
         if (_InterlockedDecrement((long*)&apArg1->m_visibleInstances->m_uiRefCount) == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
     apArg1->m0 = NiRefObject_vftable;

@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorFlee in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -747,14 +749,6 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_
 
 // @f4 0x1411477e0  game/ai/combat/CombatPathBuilder.inl:242
 namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyTunnel {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(float a,float b,float c) : x(a), y(b), z(c) {}
-    NiPoint3 operator-(const NiPoint3& position) const {
-        return NiPoint3(x-position.x,y-position.y,z-position.z);
-    }
-    float Length() const { float sum = x*x; sum += y*y; sum += z*z; return sqrtf(sum); }
-};
 struct BSNavmesh { virtual void Destroy() = 0; virtual unsigned QNavmeshID() = 0; };
 struct BSFastNavmeshEdgeHandle { BSNavmesh* pNavMesh; unsigned short usTriangle; unsigned edgeData[2]; };
 struct CombatNavmeshSearchNode { BSNavmesh* mesh; unsigned short triangle; unsigned flags; NiPoint3 position; unsigned nodeData[3]; };

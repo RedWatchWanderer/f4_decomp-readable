@@ -476,7 +476,7 @@ struct HavokAllocatorDispatch
 {
     void* (*allocateBlock)(HavokAllocator* allocator, int32_t size);
     void* (*allocateBuffer)(HavokAllocator* allocator, int32_t& size);
-    void (*freeBlock)(HavokAllocator* allocator, void* block, int32_t size);
+    void (*blockFree)(HavokAllocator* allocator, void* block, int32_t size);
 };
 
 struct HavokAllocator
@@ -515,7 +515,7 @@ hclObjectSpaceMeshMeshDeformOperator* hclObjectSpaceMeshMeshDeformOperator_scala
         }
         HavokMemoryRouter* router = static_cast<HavokMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
         HavokAllocator* allocator = router->heap;
-        allocator->dispatch->freeBlock(allocator, object, size);
+        allocator->dispatch->blockFree(allocator, object, size);
     }
     return object;
 }
@@ -574,73 +574,28 @@ void ArrayStorage::hkArrayBase_clearAndDeallocate_FourBlendEntryBlock(BlockAlloc
 
 // @f4 0x141dfd6a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclObjectSpaceDeformer_LocalBlockPN_clearAndDeallocate {
-struct hkArrayBase_hclObjectSpaceDeformer_LocalBlockPN {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct LocalBlockPN {
+    uint64_t f[32];   // size 0x100
 };
-
-void hkArrayBase_hclObjectSpaceDeformer_LocalBlockPN_clearAndDeallocate(hkArrayBase_hclObjectSpaceDeformer_LocalBlockPN* self, hkMemoryAllocator* alloc) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 256);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_hclObjectSpaceDeformer_LocalBlockPN_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hclObjectSpaceDeformer_LocalBlockPN_clearAndDeallocate::LocalBlockPN>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141dfd700  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_LocalBlockUnpackedPN {
-struct hkArrayBase_hclObjectSpaceDeformer_LocalBlockUnpackedPN {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct LocalBlockUnpackedPN {
+    uint64_t f[64];   // size 0x200
 };
-
-void hkArrayBase_clearAndDeallocate_LocalBlockUnpackedPN(hkArrayBase_hclObjectSpaceDeformer_LocalBlockUnpackedPN* self, hkMemoryAllocator* alloc) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 512);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_clearAndDeallocate_LocalBlockUnpackedPN
+template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_LocalBlockUnpackedPN::LocalBlockUnpackedPN>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141dfd760  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclObjectSpaceDeformer_OneBlendEntryBlock_clearAndDeallocate {
 struct OneBlendEntryBlock { __m128 normal, velocity; float friction, upFriction, downFriction, dynamic; int priority; };
-
-struct hkMemoryAllocator
-{
-    virtual void slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void*, int);
-};
-struct hkArrayBase_hclObjectSpaceDeformer_OneBlendEntryBlock
-{
-    OneBlendEntryBlock* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hclObjectSpaceDeformer_OneBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-// src: New Vegas Havok array clear and deallocate reference.
-void hkArrayBase_hclObjectSpaceDeformer_OneBlendEntryBlock::hkArrayBase_hclObjectSpaceDeformer_OneBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(OneBlendEntryBlock));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_hclObjectSpaceDeformer_OneBlendEntryBlock_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hclObjectSpaceDeformer_OneBlendEntryBlock_clearAndDeallocate::OneBlendEntryBlock>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141dfd7c0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_ThreeBlendEntryBlock {
-
 // class key unknown (no RTTI)
 class hclObjectSpaceDeformer {
 public:
@@ -649,224 +604,64 @@ public:
         uint8_t data[0xB0];  // src: reasoned (the size the code uses)
     };
 };
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    void _clearAndDeallocate(hkMemoryAllocator& allocator);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// Empties the array and frees its heap block (unless it does not own it).  src: modding community (Buffout 4 PDB)
-template <>
-void hkArrayBase<hclObjectSpaceDeformer::ThreeBlendEntryBlock>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if (m_capacityAndFlags >= 0) {
-        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hclObjectSpaceDeformer::ThreeBlendEntryBlock)));
-    }
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
 }   // namespace ns_hkArrayBase_clearAndDeallocate_ThreeBlendEntryBlock
+template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_ThreeBlendEntryBlock::hclObjectSpaceDeformer::ThreeBlendEntryBlock>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141dfd820  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclObjectSpaceDeformer_TwoBlendEntryBlock_clearAndDeallocate {
-struct hkArrayBase_hclObjectSpaceDeformer_TwoBlendEntryBlock {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct TwoBlendEntryBlock {
+    uint64_t f[16];   // size 0x80
 };
-
-void hkArrayBase_hclObjectSpaceDeformer_TwoBlendEntryBlock_clearAndDeallocate(hkArrayBase_hclObjectSpaceDeformer_TwoBlendEntryBlock* self, hkMemoryAllocator* alloc) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 128);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_hclObjectSpaceDeformer_TwoBlendEntryBlock_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hclObjectSpaceDeformer_TwoBlendEntryBlock_clearAndDeallocate::TwoBlendEntryBlock>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141dfd8e0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_FourBlendEntryBlock {
-extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hclObjectSpaceDeformer_FourBlendEntryBlock {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    // Resets element count to zero and deallocates owned array storage.
-    // src: reasoned name
-    void ClearAndDeallocate();
+struct FourBlendEntryBlock {
+    uint64_t f[28];   // size 0xe0
 };
-
-void hkArray_hclObjectSpaceDeformer_FourBlendEntryBlock::ClearAndDeallocate() {
-    int32_t cap = m_capacityAndFlags;
-    m_size = 0;
-    if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (cap & 0x3fffffff) * 0xe0);
-        m_data = 0;
-        m_capacityAndFlags = (int32_t)0x80000000u;
-    } else {
-        m_data = 0;
-        m_capacityAndFlags = (int32_t)0x80000000u;
-    }
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_FourBlendEntryBlock
+template void hkArray<ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_FourBlendEntryBlock::FourBlendEntryBlock, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141dfd950  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockPN {
-// Storage of a dynamic array: element pointer, element count, and capacity with flag bits in the top two bits.
-// src: reasoned from the layout
-struct hkArray_hclObjectSpaceDeformer_LocalBlockPN {
-    void* m_data;
-    uint32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct LocalBlockPN {
+    uint64_t f[32];   // size 0x100
 };
-
-// Global heap manager that owns the engine's allocation blocks. Only the fifth table entry is used here.
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* Allocate(uint32_t size);
-    virtual void Free(void* block, uint32_t size);
-    virtual void bufAlloc();
-    virtual void bufFree(void* block, uint32_t sizeKey);
-};
-
-extern void* hkContainerHeapAllocator_s_alloc;
-
-// Empties the array and releases its block unless the top capacity bit is set.
-void hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockPN(hkArray_hclObjectSpaceDeformer_LocalBlockPN* array)
-{
-    array->m_size = 0;
-    if (!(array->m_capacityAndFlags & 0x80000000)) {
-        uint32_t capacity = array->m_capacityAndFlags;
-        reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(array->m_data, (capacity & 0x3fffffff) * 256u);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockPN
+template void hkArray<ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockPN::LocalBlockPN, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141dfd9b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedPN {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hclObjectSpaceDeformer_LocalBlockUnpackedPN {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct LocalBlockUnpackedPN {
+    uint64_t f[64];   // size 0x200
 };
-
-void hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedPN(hkArray_hclObjectSpaceDeformer_LocalBlockUnpackedPN* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 512);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedPN
+template void hkArray<ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedPN::LocalBlockUnpackedPN, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141dfda10  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_OneBlendEntryBlock {
-struct hkMemoryAllocator
-{
-    virtual void ReserveSlot();
-    virtual void CommitSlot();
-    virtual void AllocateBlock();
-    virtual void ResizeBlock();
-    virtual void bufFree(void* block, uint32_t bytes);
+struct OneBlendEntryBlock {
+    uint64_t f[8];   // size 0x40
 };
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkArray_hclObjectSpaceDeformer_OneBlendEntryBlock
-{
-    void* m_data;
-    uint32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    void hkArray_clearAndDeallocate_hclObjectSpaceDeformer_OneBlendEntryBlock();
-};
-
-inline void FreeEntries(void* entries, uint32_t bytes)
-{
-    hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-    allocator->bufFree(entries, bytes);
-}
-
-void hkArray_hclObjectSpaceDeformer_OneBlendEntryBlock::hkArray_clearAndDeallocate_hclObjectSpaceDeformer_OneBlendEntryBlock()
-{
-    const int32_t flags = m_capacityAndFlags;
-    m_size = 0;
-    if (flags >= 0)
-    {
-        FreeEntries(m_data, (flags & 0x3fffffff) * 64);
-    }
-    m_data = 0;
-    m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_OneBlendEntryBlock
+template void hkArray<ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_OneBlendEntryBlock::OneBlendEntryBlock, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141dfda70  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_ThreeBlendEntryBlock {
-extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hclObjectSpaceDeformer_ThreeBlendEntryBlock {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    // Resets element count to zero and deallocates owned array storage.
-    // src: reasoned name
-    void ClearAndDeallocate();
+struct ThreeBlendEntryBlock {
+    uint64_t f[22];   // size 0xb0
 };
-
-void hkArray_hclObjectSpaceDeformer_ThreeBlendEntryBlock::ClearAndDeallocate() {
-    int32_t cap = m_capacityAndFlags;
-    m_size = 0;
-    if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (cap & 0x3fffffff) * 0xb0);
-        m_data = 0;
-        m_capacityAndFlags = (int32_t)0x80000000u;
-    } else {
-        m_data = 0;
-        m_capacityAndFlags = (int32_t)0x80000000u;
-    }
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_ThreeBlendEntryBlock
+template void hkArray<ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_ThreeBlendEntryBlock::ThreeBlendEntryBlock, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141dfdae0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_TwoBlendEntryBlock {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hclObjectSpaceDeformer_TwoBlendEntryBlock {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct TwoBlendEntryBlock {
+    uint64_t f[16];   // size 0x80
 };
-
-void hkArray_clearAndDeallocate_hclObjectSpaceDeformer_TwoBlendEntryBlock(hkArray_hclObjectSpaceDeformer_TwoBlendEntryBlock* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 128);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_TwoBlendEntryBlock
+template void hkArray<ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_TwoBlendEntryBlock::TwoBlendEntryBlock, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b0ce00  Havok/cloth/cloth/classes/reflections/hclObjectSpaceMeshMeshDeformPNOperatorReflection.cpp:62
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the

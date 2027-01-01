@@ -1,4 +1,7 @@
 // Functions of game/dialogue/MenuTopic in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -377,11 +380,6 @@ struct MenuTopicManager
     uint32_t hSpeaker_iBits;  // 0x14
 };
 
-// Menu singletons: their first word is the class vtable the comparisons test.
-struct BSFixedString
-{
-    void* pData;  // 0x00
-};
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(uint32_t* handle, MenuTopicTarget** result);
 BSFixedString* InterfaceStrings_QBarterMenu();
@@ -976,6 +974,11 @@ struct MenuTopicManager {
     uint8_t unk00[0x14];
 };
 
+struct NiRefObject {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" bool MenuTopicManager_GetSpeakerAsActor(MenuTopicManager* self, void** arpActor)
 {
     void* result = nullptr;
@@ -994,8 +997,7 @@ extern "C" bool MenuTopicManager_GetSpeakerAsActor(MenuTopicManager* self, void*
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
         if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
+            reinterpret_cast<NiRefObject*>(rc)->DeleteThis();
         }
     }
     return ok;
@@ -1071,14 +1073,6 @@ inline RefPointer LookupRef(const ObjectRefHandle& h)
     return ref;
 }
 
-// src: PC_PDB_2019 (NiPoint3)
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -1436,12 +1430,6 @@ int MenuTopic_lambda_2ed9bd8a_operator_call(Target** slot)
 
 // @f4 0x140ca48e0  game/dialogue/MenuTopic.cpp:204
 namespace ns_MenuTopic_lambda_0183a108_operator_call {
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* apString);
-    const char* pData;
-};
 
 int FormatTextBuffer(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 
@@ -1820,7 +1808,7 @@ struct Cls {
 
 struct Vtbl {
     uint8_t unk00[0x1d0];
-    const char* (*getText)(void* self);
+    const char* (*GetFormEditorID)(void* self);
 };
 
 struct Obj {
@@ -1833,7 +1821,7 @@ extern "C" void BSInputEnableManager_DebugNameFunctor_lambda_0183a108_operator_c
 {
     Obj* obj = *reinterpret_cast<Obj**>(*reinterpret_cast<void**>(self->rFunctor));
     uint32_t ebx = obj->iFormID;
-    const char* text = obj->vtable->getText(obj);
+    const char* text = obj->vtable->GetFormEditorID(obj);
     char buffer[0x100];
     BSsprintf_char_uint64(buffer, 0x100, "%s (%08X) now dialogue speaker", text, ebx);
     BSFixedString_operator_shl(out, buffer);
@@ -1896,7 +1884,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Men
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuTopic() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuTopic() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1905,7 +1893,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuTo
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuTopic);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuTopic);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuTopic
 
@@ -2036,10 +2024,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_MenuTopic {
 extern float fHk2BSScaleSC_MenuTopic;
 extern float fBS2HkScaleSC_MenuTopic;
 
-float init_bhkConvert_fBS2HkScaleSC_MenuTopic()
+void init_bhkConvert_fBS2HkScaleSC_MenuTopic()
 {
     fBS2HkScaleSC_MenuTopic = 1.0f / fHk2BSScaleSC_MenuTopic;
-    return 1.0f / fHk2BSScaleSC_MenuTopic;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MenuTopic
 

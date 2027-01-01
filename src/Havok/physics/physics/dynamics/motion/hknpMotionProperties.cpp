@@ -230,26 +230,4 @@ char* hkAddByteOffset_hknpMotionProperties(char* a, size_t b) {
 }
 
 // @f4 0x1417bf580  Havok/common/base/types/hkBaseTypes.h:799
-namespace ns_hkFlags_hknpMotionProperties_FlagsEnum_unsigned_int_orWith {
-namespace hknpMotionProperties
-{
-    enum FlagsEnum { kFlagNone = 0 };
-}
-
-template <class E, class T>
-struct hkFlags
-{
-    T m_value;          // 0x00
-
-    void orWith(T s);
-};
-
-template <class E, class T>
-void hkFlags<E, T>::orWith(T s)
-{
-    m_value |= s;
-}
-
-// src: PC_PDB_2019 0x1417bf580
-template void hkFlags<hknpMotionProperties::FlagsEnum, unsigned int>::orWith(unsigned int s);
-}   // namespace ns_hkFlags_hknpMotionProperties_FlagsEnum_unsigned_int_orWith
+template void hkFlags<hknpMotionProperties::FlagsEnum, unsigned int>::orWith(unsigned int);

@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorFindAttackLocation in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "AITimer.h"
@@ -539,32 +540,6 @@ void CombatBehaviorContextFindAttackLocation::Enter()
 namespace ns_CombatBehaviorFindLateralAttackLocation_Enter {
 #define NIPOINT3_SPECIAL_MEMBERS
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer() : m_pObject(0) {}
-  NiPointer(T *apObject) : m_pObject(apObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  T *operator->() const { return m_pObject; }
-};
-
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   unsigned int QRefCount() const { return BSHandleRefObject::GetRefCount(); }
@@ -629,7 +604,7 @@ public:
       }
     } else
       spSmartPointerOut = 0;
-    return spSmartPointerOut.m_pObject != 0;
+    return spSmartPointerOut != 0;
   }
 };
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
@@ -645,7 +620,7 @@ struct CombatHandlePtr_Actor {
   explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.iBits) {
       BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(source.handle, spObject);
-      pObject = spObject.m_pObject;
+      pObject = spObject;
     } else {
       pObject = source.direct;
     }
@@ -821,7 +796,7 @@ void CombatBehaviorFindLateralAttackLocation::Enter() {
       }
     }
   }
-  if (!spPath.m_pObject) {
+  if (!spPath) {
     CombatBehaviorThread *pThread = CombatBehaviorController_pCurrentThread;
     pThread->SetFailed(true);
     pThread->Ascend();
@@ -1394,16 +1369,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_NoOpPrevi
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindAttackLocation {
 class CombatNavmeshSearch;
 
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-
-    float x;
-    float y;
-    float z;
-};
-
 struct BSTSmartPointerIntrusiveRefCount
 {
 };
@@ -1542,7 +1507,6 @@ template CombatNavmeshSearchT<CombatPathingGoalPolicyFindAttackLocation, CombatP
 namespace ns_CombatPathT_ctor_CombatBehaviorFindAttackLocation_8 {
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
@@ -2465,7 +2429,7 @@ struct Source;
 struct SourceVtable
 {
     void* reserved[13];
-    void (*fetch)(Source* source, RefPtr* result);
+    void (*DoReadPathingRequest)(Source* source, RefPtr* result);
 };
 
 struct Source
@@ -2489,7 +2453,7 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindAttackLocation(RefPtr
 {
     PathingStreamLoadGame stream;
     RefPtr fetched;
-    stream.source.vtable->fetch(&stream.source, &fetched);
+    stream.source.vtable->DoReadPathingRequest(&stream.source, &fetched);
     *destination = fetched;
 }
 }   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindAttackLocation

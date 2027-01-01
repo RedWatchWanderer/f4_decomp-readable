@@ -636,7 +636,6 @@ uint32_t NiStream::GetLinkIDFromObject(const NiObject* pkObject) const
 // @f4 0x141bb9fe0  gamebryo/corelibs/nimain/NiStream.cpp:458
 namespace ns_NiStream_ReadLinkID {
 struct NiStream;
-class NiBinaryStream;
 struct Local8;
 struct Type;
 struct Elem4_8;
@@ -646,25 +645,6 @@ struct NiStream
 	char pad00[0x398];
 	NiBinaryStream* m_pkIstr;
     void ReadLinkID();
-};
-
-class NiBinaryStream
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual unsigned __int64 DoRead(void*, unsigned int);
-	unsigned __int64 m_uiAbsoluteCurrentPos;
-    unsigned __int64 Read(void* apBuffer, unsigned auiBytes)
-    {
-        const unsigned __int64 uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
 };
 
 struct Local8
@@ -2063,7 +2043,7 @@ struct OutStream3 {
     virtual void Seek(uint64_t delta);
     virtual uint64_t GetPosition();
     virtual void v4(); virtual void v5();
-    virtual uint64_t v30(const uint32_t* val, uint32_t sz);
+    virtual uint64_t DoWrite(const uint32_t* val, uint32_t sz);
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -2082,7 +2062,7 @@ bool NiStream_SaveObjectSizeTable(WriterObj* self, uint64_t auiStartOffset) {
     for (uint32_t ui = 0; ui < self->m_kObjectSizes_m_uiSize; ++ui) {
         uint32_t val = self->m_kObjectSizes_m_pBase[ui];
         OutStream3* s = self->m_pkOstr;
-        s->m_uiAbsoluteCurrentPos += s->v30(&val, 4);
+        s->m_uiAbsoluteCurrentPos += s->DoWrite(&val, 4);
     }
     return true;
 }
@@ -2090,23 +2070,6 @@ bool NiStream_SaveObjectSizeTable(WriterObj* self, uint64_t auiStartOffset) {
 // @f4 0x141bbb7a0  gamebryo/corelibs/nimain/NiStream.cpp:788
 namespace ns_NiStream_LoadObjectSizeTable {
 // BSStream slot 22: reads one 32-bit value per entry into a counted array.
-
-struct NiBinaryStream
-{
-    virtual void v00();
-    virtual void v01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual size_t DoRead(void* buffer, size_t bytes);
-    size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 struct CountedArray
 {
@@ -2256,7 +2219,7 @@ void NiStream::SetSelectiveUpdateFlagsTTTFRecursive(NiAVObject* pkAVObject)
 
 // @f4 0x141bbb960  gamebryo/corelibs/nimain/NiStream.cpp:1517
 
-uint32_t NiStream_LoadRTTIString(layout::NiStream* self, uint64_t pcString)
+void NiStream_LoadRTTIString(layout::NiStream* self, uint64_t pcString)
 {
     uint32_t uiLength;
     self->m_pkIstr->Read(&uiLength, 4);
@@ -2264,7 +2227,6 @@ uint32_t NiStream_LoadRTTIString(layout::NiStream* self, uint64_t pcString)
     self->m_pkIstr->Read(reinterpret_cast<void*>(pcString), value6);
     const uint32_t value10 = uiLength;
     *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(value10) + pcString) = 0;
-    return value10;
 }
 
 // @f4 0x141bbc240  gamebryo/corelibs/nimain/NiStream.cpp:707

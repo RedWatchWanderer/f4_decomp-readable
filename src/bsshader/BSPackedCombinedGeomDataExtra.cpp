@@ -66,19 +66,6 @@ void BSPackedCombinedGeomDataExtra_RegisterStreamables(void)
 
 // @f4 0x1428430a0  bsshader/BSPackedCombinedGeomDataExtra.cpp:1366
 namespace ns_BSPackedCombinedGeomDataExtra_SaveBinary {
-// src: PC_PDB_2019 0x1428430a0
-class NiBinaryStream {
-public:
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5();
-    virtual unsigned __int64 DoWrite(const void* p, unsigned __int64 n);
-    unsigned __int64 m_uiAbsoluteCurrentPos;
-    unsigned __int64 Write(const void* apBuffer, unsigned __int64 auiBytes)
-    {
-        const unsigned __int64 uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 class NiStream {
 public:
     char pad[0x3a0];
@@ -2572,12 +2559,12 @@ struct BSPackedCombinedGeomDataExtra {
 void* BSTScatterTableBase_ForEachImpl_lambda_d13fd16f(void* member, Pair* pair);
 
 // Calls BSTScatterTableBase_ForEachImpl_lambda_d13fd16f on the member at +0x20 with the object and argument as a pair.
-void* BSPackedCombinedGeomDataExtra_ForEachShape_lambda_5b59a855(BSPackedCombinedGeomDataExtra* object, void* aFunctor)
+void BSPackedCombinedGeomDataExtra_ForEachShape_lambda_5b59a855(BSPackedCombinedGeomDataExtra* object, void* aFunctor)
 {
     Pair pair;
     pair.__this = object;
     pair.aFunctor = aFunctor;
-    return BSTScatterTableBase_ForEachImpl_lambda_d13fd16f(object->member, &pair);
+    BSTScatterTableBase_ForEachImpl_lambda_d13fd16f(object->member, &pair);
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_ForEachShape_lambda_5b59a855
 
@@ -2594,12 +2581,12 @@ struct BSPackedCombinedGeomDataExtra {
 void* BSTScatterTableBase_ForEachImpl_lambda_4b97420e(void* member, Pair* pair);
 
 // Calls BSTScatterTableBase_ForEachImpl_lambda_4b97420e on the member at +0x20 with the object and argument as a pair.
-void* BSPackedCombinedGeomDataExtra_ForEachShape_lambda_68707ef3(BSPackedCombinedGeomDataExtra* object, void* aFunctor)
+void BSPackedCombinedGeomDataExtra_ForEachShape_lambda_68707ef3(BSPackedCombinedGeomDataExtra* object, void* aFunctor)
 {
     Pair pair;
     pair.__this = object;
     pair.aFunctor = aFunctor;
-    return BSTScatterTableBase_ForEachImpl_lambda_4b97420e(object->member, &pair);
+    BSTScatterTableBase_ForEachImpl_lambda_4b97420e(object->member, &pair);
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_ForEachShape_lambda_68707ef3
 
@@ -2616,12 +2603,12 @@ struct BSPackedCombinedGeomDataExtra {
 void* BSTScatterTableBase_ForEachImpl_lambda_113c176a(void* member, Pair* pair);
 
 // Calls BSTScatterTableBase_ForEachImpl_lambda_113c176a on the member at +0x50 with the object and argument as a pair.
-void* BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_77732676(BSPackedCombinedGeomDataExtra* object, void* aFunctor)
+void BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_77732676(BSPackedCombinedGeomDataExtra* object, void* aFunctor)
 {
     Pair pair;
     pair.__this = object;
     pair.aFunctor = aFunctor;
-    return BSTScatterTableBase_ForEachImpl_lambda_113c176a(object->member, &pair);
+    BSTScatterTableBase_ForEachImpl_lambda_113c176a(object->member, &pair);
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_77732676
 
@@ -2638,12 +2625,12 @@ struct BSPackedCombinedGeomDataExtra {
 void* BSTScatterTableBase_ForEachImpl_lambda_989cd099(void* member, Pair* pair);
 
 // Calls BSTScatterTableBase_ForEachImpl_lambda_989cd099 on the member at +0x50 with the object and argument as a pair.
-void* BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_af23bc16(BSPackedCombinedGeomDataExtra* object, void* aFunctor)
+void BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_af23bc16(BSPackedCombinedGeomDataExtra* object, void* aFunctor)
 {
     Pair pair;
     pair.__this = object;
     pair.aFunctor = aFunctor;
-    return BSTScatterTableBase_ForEachImpl_lambda_989cd099(object->member, &pair);
+    BSTScatterTableBase_ForEachImpl_lambda_989cd099(object->member, &pair);
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_af23bc16
 
@@ -2660,12 +2647,12 @@ struct BSPackedCombinedGeomDataExtra {
 void* BSTScatterTableBase_ForEachImpl_lambda_992ea5f0(void* member, Pair* pair);
 
 // Calls BSTScatterTableBase_ForEachImpl_lambda_992ea5f0 on the member at +0x50 with the object and argument as a pair.
-void* BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_ca936b57(BSPackedCombinedGeomDataExtra* object, void* aFunctor)
+void BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_ca936b57(BSPackedCombinedGeomDataExtra* object, void* aFunctor)
 {
     Pair pair;
     pair.__this = object;
     pair.aFunctor = aFunctor;
-    return BSTScatterTableBase_ForEachImpl_lambda_992ea5f0(object->member, &pair);
+    BSTScatterTableBase_ForEachImpl_lambda_992ea5f0(object->member, &pair);
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_ca936b57
 

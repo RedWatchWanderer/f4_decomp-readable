@@ -1020,10 +1020,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_AppMemory {
 extern float fHk2BSScaleSC_AppMemory;
 extern float fBS2HkScaleSC_AppMemory;
 
-float init_bhkConvert_fBS2HkScaleSC_AppMemory()
+void init_bhkConvert_fBS2HkScaleSC_AppMemory()
 {
     fBS2HkScaleSC_AppMemory = 1.0f / fHk2BSScaleSC_AppMemory;
-    return 1.0f / fHk2BSScaleSC_AppMemory;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_AppMemory
 

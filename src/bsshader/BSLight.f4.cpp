@@ -279,30 +279,6 @@ void BSLight::ClearRenderPasses()
 namespace ns_BSLight_ParseObjectRemove {
 class BSFadeNode;
 
-template <class T> class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& rhs) {
-        if (m_pObject != rhs.m_pObject) {
-            if (rhs.m_pObject)
-                rhs.m_pObject->IncRefCount();
-            T* pOld = m_pObject;
-            m_pObject = rhs.m_pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
-
 template <class T> struct NiTListItem {
     NiTListItem* m_pkNext;
     NiTListItem* m_pkPrev;
@@ -316,7 +292,7 @@ template <class Allocator, class T> class NiTPointerListBase {
 public:
     T Remove(const T& element) {
         for (NiTListItem<T>* pkItem = m_pkHead; pkItem; pkItem = pkItem->m_pkNext) {
-            if (pkItem->m_element.m_pObject != element.m_pObject)
+            if (pkItem->m_element != element)
                 continue;
             if (pkItem->m_pkPrev)
                 pkItem->m_pkPrev->m_pkNext = pkItem->m_pkNext;
@@ -426,39 +402,6 @@ class BSFadeNode;
 class NiLight;
 
 
-
-template<class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-    NiPointer(T* object) : m_pObject(object)
-    {
-        if (object)
-            object->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& other)
-    {
-        return *this = other.m_pObject;
-    }
-    NiPointer& operator=(T* object)
-    {
-        if (m_pObject != object) {
-            T* old = m_pObject;
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-};
 
 namespace DirectX {
 struct __declspec(align(16)) XMFLOAT4X4A { float m[4][4]; }; // projection matrix
@@ -571,7 +514,7 @@ void BSLight::UpdateGeometryForShadowLight_Recurse(NiAVObject* apObject)
         NiNode* node = static_cast<NiNode*>(apObject);
         unsigned int uicnt = node->m_kChildren.m_usSize;
         for (unsigned int i = 0; i < uicnt; ++i) {
-            NiAVObject* apobj = node->m_kChildren.m_pBase[i].m_pObject;
+            NiAVObject* apobj = node->m_kChildren.m_pBase[i];
             if (apobj)
                 UpdateGeometryForShadowLight_Recurse(apobj);
         }

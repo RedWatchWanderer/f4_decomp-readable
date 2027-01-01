@@ -2002,13 +2002,13 @@ struct ChunkVisitor
     virtual void vf155();
     virtual void vf156();
     virtual void vf157();
-    virtual void vf158();
+    virtual void visit_chunk();
 };
 
 
 void hkbInternal_hks_ChunkVisitor_pre_cclosure(ChunkVisitor* apArg1)
 {
-    apArg1->vf158();
+    apArg1->visit_chunk();
 }
 }   // namespace ns_hkbInternal_hks_ChunkVisitor_pre_cclosure
 
@@ -2385,13 +2385,13 @@ struct ChunkVisitor
     virtual void vf155();
     virtual void vf156();
     virtual void vf157();
-    virtual void vf158();
+    virtual void visit_chunk();
 };
 
 
 void hkbInternal_hks_ChunkVisitor_pre_UpValue(ChunkVisitor* apArg1)
 {
-    apArg1->vf158();
+    apArg1->visit_chunk();
 }
 }   // namespace ns_hkbInternal_hks_ChunkVisitor_pre_UpValue
 
@@ -6066,11 +6066,9 @@ struct CallSite
 };
 
 
-void* hkbInternal_hks_statePopCallsite(lua_State* s)
+void hkbInternal_hks_statePopCallsite(lua_State* s)
 {
-    void* value = s->m_callsites;
     s->m_callsites = (CallSite*)s->m_callsites->m_prev;
-    return value;
 }
 }   // namespace ns_hkbInternal_hks_statePopCallsite
 

@@ -1721,10 +1721,6 @@ public:
     return reinterpret_cast<Get>(methods[51])(this);
   }
 };
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-};
 struct TESEquipEvent {
   NiPointer<TESObjectREFR> hActor;
   unsigned uiBaseObjectFormID;
@@ -1901,8 +1897,8 @@ InventoryEventHandler::ProcessEvent(const TESEquipEvent &arEvt,
   BSFixedString sactorFuncName(arEvt.bEquipped ? sOnItemEquippedEventC : sOnItemUnequippedEventC);
   TESForm *pform = TESForm_GetFormByNumericID(arEvt.uiOriginalRefrFormID);
   TESObjectREFR *prefr = pform ? pform->AsReference() : 0;
-  VMHandle actor = rHandlePolicy.GetHandle(arEvt.hActor.m_pObject->cFormType,
-                                           arEvt.hActor.m_pObject);
+  VMHandle actor = rHandlePolicy.GetHandle(arEvt.hActor->cFormType,
+                                           arEvt.hActor);
   TESForm *pbaseObj = TESForm_GetFormByNumericID(arEvt.uiBaseObjectFormID);
   {
     Filter filter;
@@ -1914,7 +1910,7 @@ InventoryEventHandler::ProcessEvent(const TESEquipEvent &arEvt,
     BSFixedString sobjFuncName(arEvt.bEquipped ? sOnEquippedEventC : sOnUnequippedEventC);
     bool bhasValidUniqueID = arEvt.usUniqueID != 0;
     if (bhasValidUniqueID) {
-      VMHandle effect = GameScript_HandlePolicy_GetHandleForInventoryID(arEvt.usUniqueID, arEvt.hActor.m_pObject->iFormID);
+      VMHandle effect = GameScript_HandlePolicy_GetHandleForInventoryID(arEvt.usUniqueID, arEvt.hActor->iFormID);
       Filter filter;
       pVM->SendEvent(effect, sobjFuncName, GameScript_SingleActorArgument_ctor_NiPointer(arEvt.hActor, *pVM),
                      filter, Callback());

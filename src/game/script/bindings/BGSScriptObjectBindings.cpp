@@ -1390,6 +1390,75 @@ void BSScript_Object_dtor(ScriptObject* object);
 void GameScript_CombatEventHandler_UnregisterForAllHitEvents(CombatEventHandler* handler, ScriptObject** slot, void* handle);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* flags);
 
+namespace BSScript {
+struct IVirtualMachine {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual ScriptObject* GetObjectHandlePolicy();
+};
+}
+
+namespace BSScript {
+struct IObjectHandlePolicy {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void* EmptyHandle();
+};
+}
+
 // Papyrus native: removes this object's hit-event registrations for the target.
 void GameScript_mem_ScriptObject_UnregisterForAllHitEvents(ScriptVirtualMachine* apVM, uint32_t auiStackID, ScriptObject* self, ScriptObject* arg1)
 {
@@ -1397,8 +1466,8 @@ void GameScript_mem_ScriptObject_UnregisterForAllHitEvents(ScriptVirtualMachine*
     if (arg1 != 0) {
         handle = BSScript_Object_GetHandle(arg1);
     } else {
-        ScriptObject* noneTarget = reinterpret_cast<ScriptObject* (*)(ScriptVirtualMachine*)>(apVM->vtable[51])(apVM);
-        handle = reinterpret_cast<void* (*)(ScriptObject*)>(noneTarget->vtable[6])(noneTarget);
+        ScriptObject* noneTarget = reinterpret_cast<BSScript::IVirtualMachine*>(apVM)->GetObjectHandlePolicy();
+        handle = reinterpret_cast<BSScript::IObjectHandlePolicy*>(noneTarget)->EmptyHandle();
     }
     ScriptObject* previous = self;
     if (self != 0) {
@@ -1442,6 +1511,75 @@ void BSScript_Object_dtor(ScriptObject* object);
 void GameScript_CombatEventHandler_UnregisterForAllMagicEffectApplyEvents(CombatEventHandler* handler, ScriptObject** slot, void* handle);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* flags);
 
+namespace BSScript {
+struct IVirtualMachine {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual ScriptObject* GetObjectHandlePolicy();
+};
+}
+
+namespace BSScript {
+struct IObjectHandlePolicy {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void* EmptyHandle();
+};
+}
+
 // Papyrus native: removes this object's hit-event registrations for the target.
 void GameScript_mem_ScriptObject_UnregisterForAllMagicEffectApplyEvents(ScriptVirtualMachine* apVM, uint32_t auiStackID, ScriptObject* self, ScriptObject* arg1)
 {
@@ -1449,8 +1587,8 @@ void GameScript_mem_ScriptObject_UnregisterForAllMagicEffectApplyEvents(ScriptVi
     if (arg1 != 0) {
         handle = BSScript_Object_GetHandle(arg1);
     } else {
-        ScriptObject* noneTarget = reinterpret_cast<ScriptObject* (*)(ScriptVirtualMachine*)>(apVM->vtable[51])(apVM);
-        handle = reinterpret_cast<void* (*)(ScriptObject*)>(noneTarget->vtable[6])(noneTarget);
+        ScriptObject* noneTarget = reinterpret_cast<BSScript::IVirtualMachine*>(apVM)->GetObjectHandlePolicy();
+        handle = reinterpret_cast<BSScript::IObjectHandlePolicy*>(noneTarget)->EmptyHandle();
     }
     ScriptObject* previous = self;
     if (self != 0) {
@@ -6476,7 +6614,7 @@ void BGSScriptObjectBindings_lambda_9581e4b0_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_9581e4b0_GetErrorMsg(MessageObject* object, void* destination)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_9581e4b0_GetErrorMsg(MessageObject* object, void* destination)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -6486,7 +6624,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_9581e4b0_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSScriptObjectBindings_lambda_9581e4b0_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(destination, &object->name);
+    BSFixedString_operator_assign(destination, &object->name);
 }
 
 // @f4 0x1413e3330  bsscript/BSScriptErrorLogger.h:164
@@ -6509,7 +6647,7 @@ int atexit_atonexit(void (*cleanup)());
 void BGSScriptObjectBindings_lambda_ef55d7a0_operator_call(ErrorSource* source, BSFixedString* message);
 BSFixedString* BSFixedString_operator_assign(BSFixedString* destination, const BSFixedString* source);
 
-BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_ef55d7a0_GetErrorMsg(CachedErrorMessage* error, BSFixedString* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_ef55d7a0_GetErrorMsg(CachedErrorMessage* error, BSFixedString* arMessage)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
@@ -6520,7 +6658,7 @@ BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_ef55d7a0_GetError
 
     if (error->sCachedValue.pData == BSFixedString_QEmptyString_empty.pData)
         BGSScriptObjectBindings_lambda_ef55d7a0_operator_call(error->Functor, &error->sCachedValue);
-    return BSFixedString_operator_assign(arMessage, &error->sCachedValue);
+    BSFixedString_operator_assign(arMessage, &error->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ef55d7a0_GetErrorMsg
 

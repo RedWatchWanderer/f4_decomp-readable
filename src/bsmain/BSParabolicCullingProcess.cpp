@@ -693,7 +693,7 @@ struct NiBound {
 
 struct CullVtable {
     void* slots[31];
-    void (*accept)(void*, const NiBound&);
+    void (*TestBaseVisibility)(void*, const NiBound&);
 };
 
 // BSParabolicCullingProcess.  src: RTTI (class key ??_R0?AVBSParabolicCullingProcess@@@8,
@@ -718,18 +718,12 @@ void BSParabolicCullingProcess::Process(const BSOcclusionPlane* aPlane) {
     kbound.z = aPlane->position[2];
     kbound.radius = radius;
 
-    vtable->accept(this, kbound);
+    vtable->TestBaseVisibility(this, kbound);
 }
 }   // namespace ns_BSParabolicCullingProcess_TestBaseVisibility_BSOcclusionPlane
 
 // @f4 0x1429778e0  bsmain/BSParabolicCullingProcess.cpp:357
 namespace ns_BSParabolicCullingProcess_TestBaseVisibility_BSMultiBound {
-// src: modding community (NiPoint3); the query block is a reasoned layout (a point and a zeroed word)
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 struct NiBound {
     NiPoint3 m_kCenter;  // 00

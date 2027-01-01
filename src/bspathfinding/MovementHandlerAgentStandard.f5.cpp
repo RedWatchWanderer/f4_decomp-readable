@@ -16,7 +16,7 @@ __int64 atexit_atonexit(__int64);          // register an atexit callback
 void atexit_fMaxAngleDeltaToTurnInPlaceS();                    // atexit destructor for the setting
 
 
-__int64 init_fMaxAngleDeltaToTurnInPlaceS()
+void init_fMaxAngleDeltaToTurnInPlaceS()
 {
     int savedGuard = etMemContextS;
     etMemContextS = 99;
@@ -28,7 +28,7 @@ __int64 init_fMaxAngleDeltaToTurnInPlaceS()
 
     etMemContextS = savedGuard;
 
-    return atexit_atonexit((__int64)atexit_fMaxAngleDeltaToTurnInPlaceS);
+    atexit_atonexit((__int64)atexit_fMaxAngleDeltaToTurnInPlaceS);
 }
 }   // namespace ns_init_fMaxAngleDeltaToTurnInPlaceS
 
@@ -70,13 +70,13 @@ void DestroyINISetting_fMaxAngleToCrossBlend_Pathfinding();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fMaxAngleToCrossBlendS()
+void init_fMaxAngleToCrossBlendS()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fMaxAngleToCrossBlendS);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fMaxAngleToCrossBlend_Pathfinding);
+	atexit_atonexit(DestroyINISetting_fMaxAngleToCrossBlend_Pathfinding);
 }
 }   // namespace ns_init_fMaxAngleToCrossBlendS

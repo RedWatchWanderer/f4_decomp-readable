@@ -1,4 +1,5 @@
 // Functions of shared/facegen/BSFaceGenDB in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
@@ -49,6 +50,7 @@
 #include "types/BSSafeSleep.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
+#include "BSTArray.inl"
 
 // @f4 0x14066b440  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
@@ -3673,7 +3675,7 @@ struct ResourceData;
 struct ResourceDispatch
 {
     std::aligned_storage<0x18, 8>::type resourceMethods;
-    ResourceData* (*getData)(Stream* resource);
+    ResourceData* (*DoGetKey)(Stream* resource);
 };
 
 struct Stream
@@ -3692,7 +3694,7 @@ ResourceData* BSResource_StreamRequestGetStreamKey_CoordData(const BSResource_En
 {
     Stream* resource = aEntry->pStream;
     if (resource)
-        return resource->dispatch->getData(resource);
+        return resource->dispatch->DoGetKey(resource);
     return 0;
 }
 }   // namespace ns_BSResource_StreamRequestGetStreamKey_CoordData
@@ -5991,7 +5993,7 @@ void** BSTSmartPointer_operator_assign_BSFaceGenDB_TRI_TriData_BSFaceGenDB_2(voi
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -6012,7 +6014,7 @@ RefCell42a* NiPointer_BSFaceGenMorphData_operator_assign(RefCell42a* self, RefCo
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -7305,7 +7307,7 @@ uint32_t Array::BSTArray_AddUninitialized_BSFaceGenDB()
 namespace ns_BSTObjectArena_Begin_CoordData {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x400;
         if (begin >= limit) {
@@ -7321,13 +7323,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_Begin_BSFaceGenDB(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_Begin_CoordData
@@ -7626,23 +7628,7 @@ void BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_CancelLoads(Object* apArg1)
 }   // namespace ns_BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_CancelLoads
 
 // @f4 0x140672510  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_short_BSTArrayHeapAllocator_Clear {
-// BSTArray<short, BSTArrayHeapAllocator>
-struct ShortArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void ShortArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_short_BSTArrayHeapAllocator_Clear
+template void BSTArray<short, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140672540  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear {
@@ -8527,10 +8513,6 @@ uint32_t BSResource_EntryDBBase_DemandEntry_CoordData(void* context, const char*
 
 // @f4 0x140673570  bsresource/BSResourceEntryDB.h:723
 namespace ns_BSResource_EntryDBBase_DemandEntry_TRI {
-// Handle string used as a local; its constructor and destructor are engine functions.
-struct BSFixedString {
-    uint64_t handle;
-};
 
 // Reference-counted object (count word at +0xc, release through slot 0).
 struct RefCountedObject {
@@ -11137,7 +11119,7 @@ namespace LocalSr {
 
 struct StreamVtbl {
     uint64_t f00[3];
-    uint64_t (*GetHash)(void* self);
+    uint64_t (*DoGetKey)(void* self);
 };
 struct Stream {
     StreamVtbl* vtbl;
@@ -11197,7 +11179,7 @@ extern "C" bool BSResource_Streamer_Request_CoordData(LocalSr::Streamer* self, L
         ::new (slot) Slot(*arArgs);
     }
     uint32_t seq = static_cast<uint32_t>(_InterlockedIncrement(&self->seqCounter));
-    uint64_t hash = apEntry->f10 ? apEntry->f10->vtbl->GetHash(apEntry->f10) : 0;
+    uint64_t hash = apEntry->f10 ? apEntry->f10->vtbl->DoGetKey(apEntry->f10) : 0;
     req->f38 = apEntry;
     req->f30 = 0;
     req->f00 = (static_cast<uint64_t>(aPriority) << 32) | (hash >> 32);

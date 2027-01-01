@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptUnlinkedTypes in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -18,6 +19,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "shared/BSTScatterTableScrapAllocator.h"
 #include "BSScript_ErrorLogger.h"
+#include "BSFixedString.h"
 
 // @f4 0x14278abd0  bsscript/BSScriptUnlinkedTypes.cpp:493
 namespace ns_BSScript_UnlinkedTypes_InstructionStream_dtor {
@@ -1074,16 +1076,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PDB 1.10.155 (class BSFixedString and its members)
-class BSFixedString
-{
-public:
-    BSFixedString();                                                     // src: PC_PDB_2019 0x141b41ca0
-    ~BSFixedString();                                                    // src: PC_PDB_2019 0x141b41e60
-    BSFixedString& operator=(const BSFixedString& arOther);              // src: PC_PDB_2019 0x141b41ed0
-
-    BSStringPool::Entry* pData;                                          // 00
-};
 
 template <class T, class TAllocator>
 class BSTArray : protected TAllocator, public BSTArrayBase
@@ -2597,14 +2589,6 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    void* pData;
-};
-
 
 struct BSTArrayBase_dtor_ : public BSTArrayBase
 {

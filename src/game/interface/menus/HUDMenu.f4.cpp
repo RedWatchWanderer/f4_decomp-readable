@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/HUDMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
@@ -83,14 +84,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    const char* QString() const;
-    BSFixedString& operator=(const BSFixedString& other);
-    const char* pData;
-};
 
 // The colours of the HUD.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum HUDColorTypes {
@@ -461,16 +454,6 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// An interned string.  src: f4decomp_symbols.json (BSFixedString constructors, destructor, QString)
-class BSFixedString {
-public:
-    BSFixedString(const char* string);
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* QString() const;
-
-    const char* data;
-};
 
 // The name of a HUD mode.  src: PC_PDB_2019 HUDMenu (HUDModesA element type)
 class HUDModeType : public BSFixedString {
@@ -1443,16 +1426,6 @@ public:
     struct Entry;
 };
 
-// src: PDB 1.10.155 (member, the constructor, the destructor)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 
 
@@ -1906,12 +1879,6 @@ namespace BSStringPool
 }
 
 // src: PDB 1.10.155 (class BSFixedString, kit flag-only Q5)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apData);
-    BSStringPool::Entry* pData;
-};
 
 
 

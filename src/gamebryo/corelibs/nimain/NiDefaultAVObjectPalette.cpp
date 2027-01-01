@@ -130,7 +130,7 @@ public:
     virtual void SetGroup();
     virtual void IsNiControllerManager();
     virtual void GetAVObject();
-    virtual void VisitName(NameString* name, uint32_t flags);
+    virtual void SetAVObject(NameString* name, uint32_t flags);
 };
 
 class NiAVObject {
@@ -165,7 +165,7 @@ public:
 void RecurseAndRemoveObjectsFromPalette(NiAVObject* apObj3D, NiDefaultAVObjectPalette* apPalette) {
     if (apObj3D && apPalette) {
         if (BSFixedString_QString(reinterpret_cast<NameString*>(&apObj3D->m_kName))) {
-            apPalette->VisitName(reinterpret_cast<NameString*>(&apObj3D->m_kName), 0);
+            apPalette->SetAVObject(reinterpret_cast<NameString*>(&apObj3D->m_kName), 0);
         }
         NiNode* pnode = apObj3D->IsNode();
         if (pnode) {
@@ -1355,7 +1355,7 @@ void BSTScatterTableKernel_ConstructEntry_BSFixedString_NiAVObject(ChainTarget* 
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_NiAVObject
 

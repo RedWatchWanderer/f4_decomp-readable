@@ -208,7 +208,7 @@ struct HavokAllocator;
 struct HavokAllocatorDispatch
 {
     void (*allocatorMethods[4])();
-    void (*freeBlock)(HavokAllocator*, void* memory, int32_t bytes);
+    void (*bufFree)(HavokAllocator*, void* memory, int32_t bytes);
 };
 
 struct HavokAllocator
@@ -230,7 +230,7 @@ void hkArrayBase_clearAndDeallocate_hclMeshMeshDeformOperator(HavokBuffer* buffe
     if (capacityAndFlags >= 0)
     {
         const int32_t capacity = capacityAndFlags & 0x3fffffff;
-        allocator->dispatch->freeBlock(allocator, buffer->m_data, capacity * 0x30);
+        allocator->dispatch->bufFree(allocator, buffer->m_data, capacity * 0x30);
     }
     buffer->m_data = 0;
     buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -242,42 +242,8 @@ struct TriangleVertexPair
 {
     float transform[3][4];
 };
-
-struct hkArray_hclMeshMeshDeformOperator_TriangleVertexPair
-{
-    TriangleVertexPair* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-struct PhysicsAllocator;
-struct PhysicsAllocatorDispatch
-{
-    void (*precedingMethods[4])();
-    void (*FreeBlock)(PhysicsAllocator* allocator, void* allocation, int32_t byteCount);
-};
-
-struct PhysicsAllocator
-{
-    const PhysicsAllocatorDispatch* dispatch;
-};
-
-extern PhysicsAllocator hkContainerHeapAllocator_s_alloc;
-
-void hkArray_clearAndDeallocate_hclMeshMeshDeformOperator(hkArray_hclMeshMeshDeformOperator_TriangleVertexPair* buffer)
-{
-    const int32_t capacityAndFlags = buffer->m_capacityAndFlags;
-    buffer->m_size = 0;
-    if (capacityAndFlags >= 0)
-    {
-        PhysicsAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->dispatch->FreeBlock(
-            allocator, buffer->m_data, (capacityAndFlags & 0x3fffffff) * sizeof(TriangleVertexPair));
-    }
-    buffer->m_data = 0;
-    buffer->m_capacityAndFlags = INT_MIN;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hclMeshMeshDeformOperator
+template void hkArray<ns_hkArray_clearAndDeallocate_hclMeshMeshDeformOperator::TriangleVertexPair, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b0cb70  Havok/cloth/cloth/classes/reflections/hclMeshMeshDeformOperatorReflection.cpp:173
 extern unsigned char hclMeshMeshDeformOperator_Default[];

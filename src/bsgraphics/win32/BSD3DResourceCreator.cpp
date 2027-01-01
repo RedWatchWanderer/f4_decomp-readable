@@ -1207,7 +1207,7 @@ void* BSTLocklessQueue_PtrMultiProdCons_Next_Request(char* pool);
 
 // Runs the request directly on the owning thread; any other thread queues a
 // message for it and signals the event.
-int BSD3DResourceCreator_AddStructuredBufferToRelease(char* self, void* apBuffer)
+void BSD3DResourceCreator_AddStructuredBufferToRelease(char* self, void* apBuffer)
 {
     if (GetCurrentThreadId() != ((fields::BSD3DResourceCreator *)self)->m_ThreadID) {
         WaitForSingleObject(*(void* *)&((fields::BSD3DResourceCreator *)self)->RequestAvailable_hSemaphore, 0xffffffff);
@@ -1219,10 +1219,11 @@ int BSD3DResourceCreator_AddStructuredBufferToRelease(char* self, void* apBuffer
 
         BSTLocklessQueue_PtrMultiProdCons_Add_Request(self + 0x38100, message);
 
-        return SetEvent(*(void* *)&((fields::BSD3DResourceCreator *)self)->RequestAdded_hEvent);
+        SetEvent(*(void* *)&((fields::BSD3DResourceCreator *)self)->RequestAdded_hEvent);
+        return;
     }
 
-    return BSD3DResourceCreator_ReleaseStructuredBufferRequested(self, apBuffer);
+    BSD3DResourceCreator_ReleaseStructuredBufferRequested(self, apBuffer);
 }
 }   // namespace ns_BSD3DResourceCreator_AddStructuredBufferToRelease
 
@@ -1390,13 +1391,13 @@ struct BSD3DResourceCreator
     void* RequestAvailable;
     void* RequestAdded;
 
-    int BSD3DResourceCreator_AddUAVToRelease_Buffer(JobTarget* target);
+    void BSD3DResourceCreator_AddUAVToRelease_Buffer(JobTarget* target);
 };
 
 Request* BSTLocklessQueue_PtrMultiProdCons_Next_Request(GeometryJobQueue* queue);
 void BSTLocklessQueue_PtrMultiProdCons_Add_Request(GeometryJobQueue* queue, Request* job);
 
-int BSD3DResourceCreator::BSD3DResourceCreator_AddUAVToRelease_Buffer(JobTarget* apBuffer)
+void BSD3DResourceCreator::BSD3DResourceCreator_AddUAVToRelease_Buffer(JobTarget* apBuffer)
 {
     WaitForSingleObject(RequestAvailable, 0xffffffffUL);
     Request* job = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&ResourceRequestQueue_Free);
@@ -1404,7 +1405,7 @@ int BSD3DResourceCreator::BSD3DResourceCreator_AddUAVToRelease_Buffer(JobTarget*
     job->pEventToSignal = 0;
     job->target = apBuffer;
     BSTLocklessQueue_PtrMultiProdCons_Add_Request(&ResourceRequestQueue_Queued, job);
-    return SetEvent(RequestAdded);
+    SetEvent(RequestAdded);
 }
 }   // namespace ns_BSD3DResourceCreator_AddUAVToRelease_Buffer
 
@@ -1980,11 +1981,11 @@ void BSD3DResourceCreator::ConsumeRequestQueue(DeferredRequestQueue& apDeferredR
 namespace ns_BSD3DResourceCreator_AddRequestToQueue {
 uint64_t BSTLocklessQueue_PtrMultiProdCons_Add_Request(uint64_t);
 
-uint32_t BSD3DResourceCreator_AddRequestToQueue(uint64_t self)
+void BSD3DResourceCreator_AddRequestToQueue(uint64_t self)
 {
     BSTLocklessQueue_PtrMultiProdCons_Add_Request((self + 0x38100));
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x99150);
-    return static_cast<uint32_t>(SetEvent(reinterpret_cast<void*>(value2)));
+    SetEvent(reinterpret_cast<void*>(value2));
 }
 }   // namespace ns_BSD3DResourceCreator_AddRequestToQueue
 
@@ -2931,7 +2932,7 @@ struct ID3D11Device {
     virtual void CreateTexture1D() = 0;
     virtual void CreateTexture2D() = 0;
     virtual void CreateTexture3D() = 0;
-    virtual void submit(void* source, D3D11_SHADER_RESOURCE_VIEW_DESC* record, void* completion) = 0;
+    virtual void CreateShaderResourceView(void* source, D3D11_SHADER_RESOURCE_VIEW_DESC* record, void* completion) = 0;
 };
 
 extern "C" volatile uint32_t BSGraphics_PresentBarrier;
@@ -2953,7 +2954,7 @@ void BSD3DResourceCreator_CreateSRVRequested(BSD3DResourceCreator* unused, Buffe
         while (BSGraphics_PresentBarrier)
             Sleep(1);
 
-        pDeviceProxy->submit(apBuffer->pBuffer, &srvDesc, &apBuffer->pShaderResource);
+        pDeviceProxy->CreateShaderResourceView(apBuffer->pBuffer, &srvDesc, &apBuffer->pShaderResource);
     }
     _InterlockedDecrement(&apBuffer->PendingRequests);
 }
@@ -3600,6 +3601,18 @@ struct BSD3DResourceCreator {
     void* DeferredTextureCopyCache_pAlloc;
 };
 
+struct ID3D11ShaderResourceView {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Release();
+};
+
+struct ID3D11Texture2D {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Release();
+};
+
 extern "C" void BSD3DResourceCreator_ReleaseDeferredTextureCopy(BSD3DResourceCreator* self, DeferredTextureCopyInfo* apDeferredTextureCopyInfo)
 {
     if (apDeferredTextureCopyInfo->pNewSRView != nullptr) {
@@ -3607,7 +3620,7 @@ extern "C" void BSD3DResourceCreator_ReleaseDeferredTextureCopy(BSD3DResourceCre
             Sleep(1);
         }
         void** vtbl = *reinterpret_cast<void***>(apDeferredTextureCopyInfo->pNewSRView);
-        reinterpret_cast<void(*)(void*)>(vtbl[2])(apDeferredTextureCopyInfo->pNewSRView);
+        reinterpret_cast<ID3D11ShaderResourceView*>(apDeferredTextureCopyInfo->pNewSRView)->Release();
         apDeferredTextureCopyInfo->pNewSRView = nullptr;
     }
     if (apDeferredTextureCopyInfo->pNewTexture2D != nullptr) {
@@ -3616,7 +3629,7 @@ extern "C" void BSD3DResourceCreator_ReleaseDeferredTextureCopy(BSD3DResourceCre
             Sleep(1);
         }
         void** vtbl = *reinterpret_cast<void***>(apDeferredTextureCopyInfo->pNewTexture2D);
-        reinterpret_cast<void(*)(void*)>(vtbl[2])(apDeferredTextureCopyInfo->pNewTexture2D);
+        reinterpret_cast<ID3D11Texture2D*>(apDeferredTextureCopyInfo->pNewTexture2D)->Release();
         apDeferredTextureCopyInfo->pNewTexture2D = nullptr;
     }
     BSGraphics_Renderer_DecRef_Texture(&BSGraphics_gRenderer, apDeferredTextureCopyInfo->pOriginalTexture);
@@ -9445,10 +9458,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_iMaxNumberOfCopiesPerFrame()
+void init_iMaxNumberOfCopiesPerFrame()
 {
     reinterpret_cast<SettingInit &>(iMaxNumberOfCopiesPerFrame).SettingInit::SettingInit();
-    return atexit(atexit_iMaxNumberOfCopiesPerFrame);
+    atexit(atexit_iMaxNumberOfCopiesPerFrame);
 }
 }   // namespace ns_init_iMaxNumberOfCopiesPerFrame
 

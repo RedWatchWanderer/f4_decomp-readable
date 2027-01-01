@@ -2681,10 +2681,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kFollower type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveFollowerExtraData(ExtraDataList* list)
+void RemoveFollowerExtraData(ExtraDataList* list)
 {
     const unsigned char followerType = 0x1d;
-    return ExtraDataList_RemoveExtra_uchar(list, followerType);
+    ExtraDataList_RemoveExtra_uchar(list, followerType);
 }
 }   // namespace ns_ExtraDataList_RemoveFollowerExtra
 
@@ -3802,10 +3802,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kFriendHits type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveFriendHitsExtraData(ExtraDataList* list)
+void RemoveFriendHitsExtraData(ExtraDataList* list)
 {
     const unsigned char friendHitsType = 0x44;
-    return ExtraDataList_RemoveExtra_uchar(list, friendHitsType);
+    ExtraDataList_RemoveExtra_uchar(list, friendHitsType);
 }
 }   // namespace ns_ExtraDataList_RemoveFriendHitsExtra
 
@@ -5265,7 +5265,7 @@ struct ResolverVTable {
     VTableSlot slot20, slot21, slot22, slot23, slot24, slot25, slot26, slot27;
     VTableSlot slot28, slot29, slot2a, slot2b, slot2c, slot2d, slot2e, slot2f;
     VTableSlot slot30, slot31, slot32;
-    void* (*resolveReference)(void* self);
+    void* (*IsReference)(void* self);
 };
 
 struct ReferenceResolver {
@@ -5293,7 +5293,7 @@ uint32_t* ExtraDataList_GetEnableStateParent(GameForm* form, uint32_t* __restric
                 GameForm* pmissing = ExtraDataList_GetExtraData(form, EXTRA_MISSING_REF_IDS);
                 ReferenceResolver* resolver = TESForm_GetFormByNumericID(pmissing->sourceId);
                 if (resolver) {
-                    void* pref = resolver->vtable->resolveReference(resolver);
+                    void* pref = resolver->vtable->IsReference(resolver);
                     if (pref) {
                         uint32_t resolved;
                         uint32_t* result = TESObjectREFR_GetHandle(pref, &resolved);
@@ -8202,10 +8202,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kBadPosition type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveBadPositionExtraData(ExtraDataList* list)
+void RemoveBadPositionExtraData(ExtraDataList* list)
 {
     const unsigned char badPositionType = 0x93;
-    return ExtraDataList_RemoveExtra_uchar(list, badPositionType);
+    ExtraDataList_RemoveExtra_uchar(list, badPositionType);
 }
 }   // namespace ns_ExtraDataList_RemoveBadPositionExtra
 
@@ -9593,10 +9593,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kPackageData type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemovePackageDataExtraData(ExtraDataList* list)
+void RemovePackageDataExtraData(ExtraDataList* list)
 {
     const unsigned char packageDataType = 0x6c;
-    return ExtraDataList_RemoveExtra_uchar(list, packageDataType);
+    ExtraDataList_RemoveExtra_uchar(list, packageDataType);
 }
 }   // namespace ns_ExtraDataList_RemoveActorPackageData
 
@@ -9917,10 +9917,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kLight type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveLightExtraData(ExtraDataList* list)
+void RemoveLightExtraData(ExtraDataList* list)
 {
     const unsigned char lightType = 0x29;
-    return ExtraDataList_RemoveExtra_uchar(list, lightType);
+    ExtraDataList_RemoveExtra_uchar(list, lightType);
 }
 }   // namespace ns_ExtraDataList_RemoveLightPtr
 
@@ -9931,10 +9931,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kMagicLight type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveMagicLightExtraData(ExtraDataList* list)
+void RemoveMagicLightExtraData(ExtraDataList* list)
 {
     const unsigned char magicLightType = 0x3f;
-    return ExtraDataList_RemoveExtra_uchar(list, magicLightType);
+    ExtraDataList_RemoveExtra_uchar(list, magicLightType);
 }
 }   // namespace ns_ExtraDataList_RemoveSpellEffectLightPtr
 
@@ -9972,10 +9972,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kAction type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveActionExtraData(ExtraDataList* list)
+void RemoveActionExtraData(ExtraDataList* list)
 {
     const unsigned char actionType = 0xd;
-    return ExtraDataList_RemoveExtra_uchar(list, actionType);
+    ExtraDataList_RemoveExtra_uchar(list, actionType);
 }
 }   // namespace ns_ExtraDataList_RemoveActionPtr
 
@@ -10000,10 +10000,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 global type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveGlobalExtraData(ExtraDataList* list)
+void RemoveGlobalExtraData(ExtraDataList* list)
 {
     const unsigned char globalType = 0x22;
-    return ExtraDataList_RemoveExtra_uchar(list, globalType);
+    ExtraDataList_RemoveExtra_uchar(list, globalType);
 }
 }   // namespace ns_ExtraDataList_RemoveGlobal
 
@@ -10014,10 +10014,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 rank type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveRankExtraData(ExtraDataList* list)
+void RemoveRankExtraData(ExtraDataList* list)
 {
     const unsigned char rankType = 0x23;
-    return ExtraDataList_RemoveExtra_uchar(list, rankType);
+    ExtraDataList_RemoveExtra_uchar(list, rankType);
 }
 }   // namespace ns_ExtraDataList_RemoveRank
 
@@ -10028,10 +10028,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kGhost type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveGhostExtraData(ExtraDataList* list)
+void RemoveGhostExtraData(ExtraDataList* list)
 {
     const unsigned char ghostType = 0x1f;
-    return ExtraDataList_RemoveExtra_uchar(list, ghostType);
+    ExtraDataList_RemoveExtra_uchar(list, ghostType);
 }
 }   // namespace ns_ExtraDataList_RemoveGhost
 
@@ -10042,10 +10042,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 health type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveHealthExtraData(ExtraDataList* list)
+void RemoveHealthExtraData(ExtraDataList* list)
 {
     const unsigned char healthType = 0x25;
-    return ExtraDataList_RemoveExtra_uchar(list, healthType);
+    ExtraDataList_RemoveExtra_uchar(list, healthType);
 }
 }   // namespace ns_ExtraDataList_RemoveHealth
 
@@ -10056,10 +10056,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kCount type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveCountExtraData(ExtraDataList* list)
+void RemoveCountExtraData(ExtraDataList* list)
 {
     const unsigned char countType = 0x24;
-    return ExtraDataList_RemoveExtra_uchar(list, countType);
+    ExtraDataList_RemoveExtra_uchar(list, countType);
 }
 }   // namespace ns_ExtraDataList_RemoveCount
 
@@ -10070,10 +10070,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kTimeLeft type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveTimeLeftExtraData(ExtraDataList* list)
+void RemoveTimeLeftExtraData(ExtraDataList* list)
 {
     const unsigned char timeLeftType = 0x27;
-    return ExtraDataList_RemoveExtra_uchar(list, timeLeftType);
+    ExtraDataList_RemoveExtra_uchar(list, timeLeftType);
 }
 }   // namespace ns_ExtraDataList_RemoveTimeLeft
 
@@ -10084,10 +10084,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kCharge type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveChargeExtraData(ExtraDataList* list)
+void RemoveChargeExtraData(ExtraDataList* list)
 {
     const unsigned char chargeType = 0x28;
-    return ExtraDataList_RemoveExtra_uchar(list, chargeType);
+    ExtraDataList_RemoveExtra_uchar(list, chargeType);
 }
 }   // namespace ns_ExtraDataList_RemoveCharge
 
@@ -10204,10 +10204,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kPackagesStartLoc type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemovePackagesStartLocExtraData(ExtraDataList* list)
+void RemovePackagesStartLocExtraData(ExtraDataList* list)
 {
     const unsigned char packagesStartLocType = 0x18;
-    return ExtraDataList_RemoveExtra_uchar(list, packagesStartLocType);
+    ExtraDataList_RemoveExtra_uchar(list, packagesStartLocType);
 }
 }   // namespace ns_ExtraDataList_RemovePackageStartLocation
 
@@ -10218,10 +10218,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kReferenceHandle type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveReferenceHandleExtraData(ExtraDataList* list)
+void RemoveReferenceHandleExtraData(ExtraDataList* list)
 {
     const unsigned char referenceHandleType = 0x1c;
-    return ExtraDataList_RemoveExtra_uchar(list, referenceHandleType);
+    ExtraDataList_RemoveExtra_uchar(list, referenceHandleType);
 }
 }   // namespace ns_ExtraDataList_RemoveReferenceHandle
 
@@ -10232,10 +10232,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kPackage type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemovePackageExtraData(ExtraDataList* list)
+void RemovePackageExtraData(ExtraDataList* list)
 {
     const unsigned char packageType = 0x19;
-    return ExtraDataList_RemoveExtra_uchar(list, packageType);
+    ExtraDataList_RemoveExtra_uchar(list, packageType);
 }
 }   // namespace ns_ExtraDataList_RemovePackageExtra
 
@@ -10396,10 +10396,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kOutfitItem type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveOutfitItemExtraData(ExtraDataList* list)
+void RemoveOutfitItemExtraData(ExtraDataList* list)
 {
     const unsigned char outfitItemType = 0x8e;
-    return ExtraDataList_RemoveExtra_uchar(list, outfitItemType);
+    ExtraDataList_RemoveExtra_uchar(list, outfitItemType);
 }
 }   // namespace ns_ExtraDataList_RemoveOutfitItemExtra
 
@@ -10410,10 +10410,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kRunOncePackages type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool ExtraDataList_RemoveExtraRunOncePackageList(ExtraDataList* list)
+void ExtraDataList_RemoveExtraRunOncePackageList(ExtraDataList* list)
 {
     const unsigned char runOncePackagesType = 0x1b;
-    return ExtraDataList_RemoveExtra_uchar(list, runOncePackagesType);
+    ExtraDataList_RemoveExtra_uchar(list, runOncePackagesType);
 }
 
 // @f4 0x140094c60  shared/extradata/ExtraDataList.cpp:7236
@@ -10423,10 +10423,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kCannotWear type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveCannotWearExtraData(ExtraDataList* list)
+void RemoveCannotWearExtraData(ExtraDataList* list)
 {
     const unsigned char cannotWearType = 0x3d;
-    return ExtraDataList_RemoveExtra_uchar(list, cannotWearType);
+    ExtraDataList_RemoveExtra_uchar(list, cannotWearType);
 }
 }   // namespace ns_ExtraDataList_RemoveCannotWearExtra
 
@@ -10437,10 +10437,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kLastFinishedSequence type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveLastFinishedSequenceExtraData(ExtraDataList* list)
+void RemoveLastFinishedSequenceExtraData(ExtraDataList* list)
 {
     const unsigned char lastFinishedSequenceType = 0x40;
-    return ExtraDataList_RemoveExtra_uchar(list, lastFinishedSequenceType);
+    ExtraDataList_RemoveExtra_uchar(list, lastFinishedSequenceType);
 }
 }   // namespace ns_ExtraDataList_RemoveLastFinishedSequence
 
@@ -10451,10 +10451,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kSayToTopicInfo type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveSayToTopicInfoExtraData(ExtraDataList* list)
+void RemoveSayToTopicInfoExtraData(ExtraDataList* list)
 {
     const unsigned char sayToTopicInfoType = 0x71;
-    return ExtraDataList_RemoveExtra_uchar(list, sayToTopicInfoType);
+    ExtraDataList_RemoveExtra_uchar(list, sayToTopicInfoType);
 }
 }   // namespace ns_ExtraDataList_RemoveSayToInfoExtra
 
@@ -10952,10 +10952,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kModelSwap type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveModelSwapExtraData(ExtraDataList* list)
+void RemoveModelSwapExtraData(ExtraDataList* list)
 {
     const unsigned char modelSwapType = 0x58;
-    return ExtraDataList_RemoveExtra_uchar(list, modelSwapType);
+    ExtraDataList_RemoveExtra_uchar(list, modelSwapType);
 }
 }   // namespace ns_ExtraDataList_RemoveModelSwap
 
@@ -11277,10 +11277,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kSavedHavokData type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveSavedHavokDataExtraData(ExtraDataList* list)
+void RemoveSavedHavokDataExtraData(ExtraDataList* list)
 {
     const unsigned char savedHavokDataType = 0x3c;
-    return ExtraDataList_RemoveExtra_uchar(list, savedHavokDataType);
+    ExtraDataList_RemoveExtra_uchar(list, savedHavokDataType);
 }
 }   // namespace ns_ExtraDataList_RemoveSavedHavokData
 
@@ -11369,10 +11369,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kTalkToPlayer type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveTalkToPlayerExtraData(ExtraDataList* list)
+void RemoveTalkToPlayerExtraData(ExtraDataList* list)
 {
     const unsigned char talkToPlayerType = 0x54;
-    return ExtraDataList_RemoveExtra_uchar(list, talkToPlayerType);
+    ExtraDataList_RemoveExtra_uchar(list, talkToPlayerType);
 }
 }   // namespace ns_ExtraDataList_RemoveTalkToPlayer
 
@@ -11383,10 +11383,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kEditorID type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveEditorIDExtraData(ExtraDataList* list)
+void RemoveEditorIDExtraData(ExtraDataList* list)
 {
     const unsigned char editorIDType = 0x6;
-    return ExtraDataList_RemoveExtra_uchar(list, editorIDType);
+    ExtraDataList_RemoveExtra_uchar(list, editorIDType);
 }
 }   // namespace ns_ExtraDataList_RemoveEditorID
 
@@ -11916,10 +11916,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kObjectHealth type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveObjectHealthExtraData(ExtraDataList* list)
+void RemoveObjectHealthExtraData(ExtraDataList* list)
 {
     const unsigned char objectHealthType = 0x55;
-    return ExtraDataList_RemoveExtra_uchar(list, objectHealthType);
+    ExtraDataList_RemoveExtra_uchar(list, objectHealthType);
 }
 }   // namespace ns_ExtraDataList_RemoveObjectHealth
 
@@ -12011,10 +12011,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kFactionChanges type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveFactionChangesExtraData(ExtraDataList* list)
+void RemoveFactionChangesExtraData(ExtraDataList* list)
 {
     const unsigned char factionChangesType = 0x5b;
-    return ExtraDataList_RemoveExtra_uchar(list, factionChangesType);
+    ExtraDataList_RemoveExtra_uchar(list, factionChangesType);
 }
 
 // @f4 0x140096eb0  shared/extradata/ExtraDataList.cpp:17374
@@ -12182,10 +12182,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kDismemberedLimbs type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveDismemberedLimbsExtraData(ExtraDataList* list)
+void RemoveDismemberedLimbsExtraData(ExtraDataList* list)
 {
     const unsigned char dismemberedLimbsType = 0x5c;
-    return ExtraDataList_RemoveExtra_uchar(list, dismemberedLimbsType);
+    ExtraDataList_RemoveExtra_uchar(list, dismemberedLimbsType);
 }
 }   // namespace ns_ExtraDataList_RemoveDismembermentExtra
 
@@ -13537,10 +13537,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kGIDBuffer type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveGIDBufferExtraData(ExtraDataList* list)
+void RemoveGIDBufferExtraData(ExtraDataList* list)
 {
     const unsigned char gIDBufferType = 0xb2;
-    return ExtraDataList_RemoveExtra_uchar(list, gIDBufferType);
+    ExtraDataList_RemoveExtra_uchar(list, gIDBufferType);
 }
 }   // namespace ns_ExtraDataList_FreeGIDBuffer
 
@@ -13789,10 +13789,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kPowerArmor type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemovePowerArmorExtraData(ExtraDataList* list)
+void RemovePowerArmorExtraData(ExtraDataList* list)
 {
     const unsigned char powerArmorType = 0xbb;
-    return ExtraDataList_RemoveExtra_uchar(list, powerArmorType);
+    ExtraDataList_RemoveExtra_uchar(list, powerArmorType);
 }
 }   // namespace ns_ExtraDataList_DestroyPowerArmorExtraData
 

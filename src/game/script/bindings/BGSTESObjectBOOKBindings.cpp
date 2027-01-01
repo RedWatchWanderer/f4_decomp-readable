@@ -16,7 +16,7 @@ struct Holder {
 // Reports entry 30 as "Book".  src: STRING "Book"
 void GameScript_BindTESObjectBOOKTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(30, "Book");
+    holder->pPtr->RegisterObjectType(30, "Book");
 }
 
 // @f4 0x142adb5e0  bsscript/bsscriptconstants.h:46
@@ -42,10 +42,10 @@ extern void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectBOOKBindings(
 extern int atexit_atonexit(void (*callback)());
 
 // src: reasoned name; initializes an empty static string and registers its cleanup.
-int InitializeStaticEmptyString()
+void InitializeStaticEmptyString()
 {
     BSFixedString_ctor_char(&sEmptyStateNameC_BGSTESObjectBOOKBindings, "");
-    return atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectBOOKBindings);
+    atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectBOOKBindings);
 }
 
 // @f4 0x142adb640  bsscript/bsscriptconstants.h:45

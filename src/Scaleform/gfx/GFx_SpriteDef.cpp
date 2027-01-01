@@ -860,7 +860,7 @@ extern char Scaleform_GFx_Resource_vftable;
 
 struct AllocVtbl {
     void* reserved[12];
-    void (*deallocate)(void* self, void* ptr);
+    void (*Free)(void* self, void* ptr);
 };
 
 struct Allocator {
@@ -890,8 +890,8 @@ void Scaleform_GFx_SpriteDef_dtor(SpriteDef* self, unsigned int destructorFlags)
     for (; i < self->count; ++i) {
         Scaleform_GFx_TimelineDef_Frame_DestroyTags(&self->elements[i]);
     }
-    ((Allocator*)Scaleform_Memory_pGlobalHeap)->vtbl->deallocate(Scaleform_Memory_pGlobalHeap, self->spare);
-    ((Allocator*)Scaleform_Memory_pGlobalHeap)->vtbl->deallocate(Scaleform_Memory_pGlobalHeap, self->elements);
+    ((Allocator*)Scaleform_Memory_pGlobalHeap)->vtbl->Free(Scaleform_Memory_pGlobalHeap, self->spare);
+    ((Allocator*)Scaleform_Memory_pGlobalHeap)->vtbl->Free(Scaleform_Memory_pGlobalHeap, self->elements);
     Scaleform_HashSetBase_dtor_StringLH_HashNode_uint(&self->lock);
     self->vtable = &Scaleform_GFx_Resource_vftable;
 }
@@ -3012,13 +3012,12 @@ void Scaleform_GFx_GFxPlaceObjectUnpacked_Execute(GFxPlaceObjectUnpacked* self, 
 // @f4 0x142315d00  Scaleform/gfx/GFx_SpriteDef.cpp:1458
 uint64_t Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(uint64_t, uint32_t, uint64_t);
 
-uint64_t Scaleform_GFx_RemoveObject2Tag_Execute(uint64_t self, uint64_t m)
+void Scaleform_GFx_RemoveObject2Tag_Execute(uint64_t self, uint64_t m)
 {
     uint32_t outputValue1;
     const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0x8);
     outputValue1 = 0x40000;
-    const uint64_t callResult1 = Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(m, static_cast<uint32_t>(value1), reinterpret_cast<uintptr_t>(&outputValue1));
-    return callResult1;
+    Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(m, static_cast<uint32_t>(value1), reinterpret_cast<uintptr_t>(&outputValue1));
 }
 
 // @f4 0x142315d30  Scaleform/gfx/GFx_SpriteDef.cpp:1432
@@ -4282,7 +4281,7 @@ void Scaleform_ArrayBase_RemoveAt_TimelineSnapshot(ArrayData* object, uint64_t i
 // @f4 0x142317190  Scaleform/gfx/GFx_SpriteDef.h:327
 uint64_t Scaleform_ArrayBase_RemoveAt_TimelineSnapshot(uint64_t, uint64_t, uint64_t);
 
-uint64_t Scaleform_GFx_TimelineSnapshot_RemoveAtIndex(uint64_t self, uint64_t idx)
+void Scaleform_GFx_TimelineSnapshot_RemoveAtIndex(uint64_t self, uint64_t idx)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (idx * 8));
@@ -4296,7 +4295,6 @@ uint64_t Scaleform_GFx_TimelineSnapshot_RemoveAtIndex(uint64_t self, uint64_t id
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     *reinterpret_cast<uint64_t*>(value2) = value10;
     *reinterpret_cast<uint64_t*>(self + 0x18) = value2;
-    return value10;
 }
 
 // @f4 0x1423171e0  Scaleform/kernel/sf_array.h:114
@@ -4639,12 +4637,11 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_TimelineDef(Scaleform_ArrayDataBa
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TimelineDef_Frame_264
 
 // @f4 0x142317500  Scaleform/gfx/GFx_SpriteDef.cpp:838
-uint32_t Scaleform_GFx_PlaceObject2Tag_RestructureForEventHandlers(uint64_t pdata)
+void Scaleform_GFx_PlaceObject2Tag_RestructureForEventHandlers(uint64_t pdata)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(pdata + 0x8);
     *reinterpret_cast<uint64_t*>(pdata + 0x1) = 0;
     *reinterpret_cast<uint8_t*>(pdata) = static_cast<uint8_t>(static_cast<uint32_t>(value1));
-    return static_cast<uint32_t>(value1);
 }
 
 // @f4 0x142317510  Scaleform/kernel/sf_stringhash.h:207
@@ -4691,17 +4688,16 @@ public:
     virtual void ReservedSlot29() = 0;
     virtual void ReservedSlot30() = 0;
     virtual void ReservedSlot31() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t SetBackgroundColor(uint64_t) = 0;
 };
 
-uint64_t Scaleform_GFx_MovieImpl_SetBackgroundColorByTag(layout::MovieImpl* self, uint64_t color)
+void Scaleform_GFx_MovieImpl_SetBackgroundColorByTag(layout::MovieImpl* self, uint64_t color)
 {
     uint32_t outputValue1;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(color);
     outputValue1 = value1;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_17*>(self)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<DispatchInterface_17*>(self)->SetBackgroundColor(reinterpret_cast<uintptr_t>(&outputValue1));
     self->Flags = (self->Flags | 0x20000);
-    return callResult1;
 }
 
 // @f4 0x142317610  Scaleform/gfx/GFx_SpriteDef.h:138

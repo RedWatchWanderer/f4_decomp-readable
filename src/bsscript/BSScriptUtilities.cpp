@@ -1,4 +1,9 @@
 // Functions of bsscript/BSScriptUtilities in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdlib.h>
@@ -59,6 +64,7 @@
 #include "layout/BSScript_StructTypeInfo.h"
 #include "layout/BSTSmartPointer_ObjectTypeInfo.h"
 #include "layout/BSTSmartPointer_StructTypeInfo.h"
+#include "BSTArray.inl"
 
 // @f4 0x14270deb0  bsscript/BSScriptUtilities.cpp:262
 struct TargetStruct
@@ -1253,6 +1259,14 @@ unsigned char BSScript_Internal_ReadableTypeTable_ReadObjTable(__int64, __int64,
 unsigned char BSScript_Internal_ReadableTypeTable_ReadStructTable(__int64, __int64, __int64, __int64, int);
 void BSTScatterTableBase_ReserveImpl_ReadableTypeTable(__int64, int);
 
+struct BSStorage {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual int Read(int, __int64);
+};
+
 unsigned char BSScript_Internal_ReadableTypeTable_Init(__int64 self, __int64 aInput, __int64 arSaveLoadInterface, __int64 arVM)
 {
     __int64 v1008;
@@ -1294,14 +1308,14 @@ unsigned char BSScript_Internal_ReadableTypeTable_Init(__int64 self, __int64 aIn
 
 
     uistructTypeCount = (unsigned int)(uiobjTypeCount);
-    v1022 = (int)((int (*)(__int64, int, __int64))(*(__int64*)((char*)(v1008) + 32)))((__int64)(aInput), (int)((int)(v1013)), (__int64)(v1014));
+    v1022 = (int)reinterpret_cast<BSStorage*>(aInput)->Read((int)((int)(v1013)), (__int64)(v1014));
     if (v1022 == (unsigned int)0) {
         v1031 = (__int64)(*(__int64*)((char*)(aInput)));
         uiobjTypeCount = (unsigned int)(v_lh1);
         v1032 = (__int64)((__int64)&v_lh1);
         v1033 = (unsigned int)((int)4);
 
-        v1039 = (int)((int (*)(__int64, int, __int64))(*(__int64*)((char*)(v1031) + 32)))((__int64)(aInput), (int)((int)(v1033)), (__int64)(v1032));
+        v1039 = (int)reinterpret_cast<BSStorage*>(aInput)->Read((int)((int)(v1033)), (__int64)(v1032));
         if (v1039 == (unsigned int)0) {
             uistructTypeCount = (unsigned int)(v_lh1);
             bretVal = ((unsigned char)1);
@@ -2647,7 +2661,7 @@ uint64_t BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSmartPointer
 uint64_t BSScript_Internal_WritableStringTable_AddToStringTable(uint64_t, uint64_t);
 uint64_t BSTScatterTableBase_ForEachImpl_lambda_eda8ee28(uint64_t, uint64_t);
 
-uint64_t BSScript_Internal_WritableTypeTable_AddToTypeTable_StructTypeInfo(uint64_t self, layout::BSTSmartPointer_StructTypeInfo* apType, uint64_t aSaveLoadInterface)
+void BSScript_Internal_WritableTypeTable_AddToTypeTable_StructTypeInfo(uint64_t self, layout::BSTSmartPointer_StructTypeInfo* apType, uint64_t aSaveLoadInterface)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -2660,11 +2674,11 @@ uint64_t BSScript_Internal_WritableTypeTable_AddToTypeTable_StructTypeInfo(uint6
     const uint64_t callResult2 = BSScript_Internal_WritableTypeTable_GetStructMap(self);
     layout::BSScript_StructTypeInfo* value4 = apType->pPtr;
     if (value4 == 0) {
-        return callResult2;
+        return;
     }
     const uint64_t callResult3 = BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSmartPointer_BSScript_BSScriptUtilities_4(callResult2 + 0x8, (reinterpret_cast<uint64_t>(&value4->sName)), apType);
     if (static_cast<uint8_t>(callResult3) == 0) {
-        return callResult3;
+        return;
     }
     layout::BSScript_StructTypeInfo* value6 = apType->pPtr;
     BSScript_Internal_WritableStringTable_AddToStringTable(callResult1, (reinterpret_cast<uint64_t>(&value6->sName)));
@@ -2672,8 +2686,7 @@ uint64_t BSScript_Internal_WritableTypeTable_AddToTypeTable_StructTypeInfo(uint6
     localState1.value1 = reinterpret_cast<uint64_t>(value8);
     localState2 = callResult1;
     localState1.value2 = reinterpret_cast<uintptr_t>(&localState2);
-    const uint64_t callResult5 = BSTScatterTableBase_ForEachImpl_lambda_eda8ee28((reinterpret_cast<uint64_t>(value8) + 0x40), reinterpret_cast<uintptr_t>(&localState1));
-    return callResult5;
+    BSTScatterTableBase_ForEachImpl_lambda_eda8ee28((reinterpret_cast<uint64_t>(value8) + 0x40), reinterpret_cast<uintptr_t>(&localState1));
 }
 }   // namespace ns_BSScript_Internal_WritableTypeTable_AddToTypeTable_StructTypeInfo
 
@@ -3863,10 +3876,6 @@ struct ObjectTypeInfo {
     ObjectTypeInfo* pParentTypeInfo;
 };
 
-struct BSFixedString {
-    void* pData;
-};
-
 struct BSScript_Object {
     void* reserved;
     ObjectTypeInfo* pType;
@@ -5022,12 +5031,12 @@ struct StructTypeInfo {
 void* BSTScatterTableBase_ForEachImpl_lambda_eda8ee28(void* member, Pair* pair);
 
 // Calls BSTScatterTableBase_ForEachImpl_lambda_eda8ee28 on the member at +0x40 with the object and argument as a pair.
-void* BSScript_StructTypeInfo_ForEachVariable_lambda_8e604b27_BSScriptUtilities(StructTypeInfo* object, void* arFunctor)
+void BSScript_StructTypeInfo_ForEachVariable_lambda_8e604b27_BSScriptUtilities(StructTypeInfo* object, void* arFunctor)
 {
     Pair pair;
     pair.__this = object;
     pair.arFunctor = arFunctor;
-    return BSTScatterTableBase_ForEachImpl_lambda_eda8ee28(object->member, &pair);
+    BSTScatterTableBase_ForEachImpl_lambda_eda8ee28(object->member, &pair);
 }
 }   // namespace ns_BSScript_StructTypeInfo_ForEachVariable_lambda_8e604b27_BSScriptUtilities
 
@@ -5044,12 +5053,12 @@ struct StructTypeInfo {
 void* BSTScatterTableBase_ForEachImpl_lambda_eda8ee28(void* member, Pair* pair);
 
 // Calls BSTScatterTableBase_ForEachImpl_lambda_eda8ee28 on the member at +0x40 with the object and argument as a pair.
-void* BSScript_StructTypeInfo_ForEachVariable_lambda_8e604b27_BSScriptUtilities_2(StructTypeInfo* object, void* arFunctor)
+void BSScript_StructTypeInfo_ForEachVariable_lambda_8e604b27_BSScriptUtilities_2(StructTypeInfo* object, void* arFunctor)
 {
     Pair pair;
     pair.__this = object;
     pair.arFunctor = arFunctor;
-    return BSTScatterTableBase_ForEachImpl_lambda_eda8ee28(object->member, &pair);
+    BSTScatterTableBase_ForEachImpl_lambda_eda8ee28(object->member, &pair);
 }
 }   // namespace ns_BSScript_StructTypeInfo_ForEachVariable_lambda_8e604b27_BSScriptUtilities_2
 
@@ -6354,26 +6363,11 @@ InitializedOwner* BSScrapArray_BSScript_Internal_ReadableStringTable_StringEntry
 
 // @f4 0x1427144f0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_ReadableStringTable {
-// Zeroes the three plain fields and constructs the embedded array.
-// src: reasoned name (list constructor)
-
-struct BSTArray {
-    void* pScrapHeap;                      // 0x00
-    BSTArrayHeapAllocator allocator;  // 0x08 data, 0x10 capacity
-    BSTArrayBase base;                // 0x18 size
+struct StringEntry {
+    uint64_t f[2];   // size 0x10
 };
-
-void* BSTArrayBase_ctor(BSTArrayBase* base);
-
-BSTArray* BSTArray_ctor_ReadableStringTable(BSTArray* self)
-{
-    self->pScrapHeap = 0;
-    self->allocator.data = 0;
-    self->allocator.capacity = 0;
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
 }   // namespace ns_BSTArray_ctor_ReadableStringTable
+template BSTArray<ns_BSTArray_ctor_ReadableStringTable::StringEntry, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x142714520  bscore/bstscraphashmap.h:61
 namespace ns_BSTDefaultScrapScatterTable_ctor_ObjectTypeInfo {
@@ -6501,7 +6495,7 @@ InitObject* BSTHashMapBase_ctor_ObjectTypeInfo(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_BSScript_ObjectTypeInfo_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6528,7 +6522,7 @@ InitObject* BSTHashMapBase_ctor_ReadableTypeTable(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_ReadableTypeTable;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6555,7 +6549,7 @@ InitObject* BSTHashMapBase_ctor_StructTypeInfo(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_BSScript_StructTypeInfo_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6960,7 +6954,7 @@ InitObject* BSTScrapHashMap_ctor_Internal(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_ReadableTypeTable;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6987,7 +6981,7 @@ InitObject* BSTScrapHashMap_ctor_StructTypeInfo(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_BSScript_StructTypeInfo_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -8690,7 +8684,7 @@ void BSScriptUtilities_lambda_15e19293_operator_call(void* owner, StringHandle* 
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_15e19293_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_15e19293_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -8700,7 +8694,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_15e19293_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptUtilities_lambda_15e19293_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_15e19293_GetErrorMsg
 
@@ -8716,7 +8710,7 @@ void BSScriptUtilities_lambda_1af8c5e2_operator_call(void* owner, StringHandle* 
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_1af8c5e2_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_1af8c5e2_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -8726,7 +8720,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_1af8c5e2_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptUtilities_lambda_1af8c5e2_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_1af8c5e2_GetErrorMsg
 
@@ -8742,7 +8736,7 @@ void BSScriptUtilities_lambda_35d81f77_operator_call(void* owner, StringHandle* 
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_35d81f77_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_35d81f77_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -8752,7 +8746,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_35d81f77_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptUtilities_lambda_35d81f77_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_35d81f77_GetErrorMsg
 
@@ -8768,7 +8762,7 @@ void BSScriptUtilities_lambda_6c92b5e9_operator_call(void* owner, StringHandle* 
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_6c92b5e9_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_6c92b5e9_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -8778,7 +8772,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_6c92b5e9_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptUtilities_lambda_6c92b5e9_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_6c92b5e9_GetErrorMsg
 
@@ -8794,7 +8788,7 @@ void BSScriptUtilities_lambda_9dc072ec_operator_call(void* owner, StringHandle* 
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_9dc072ec_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_9dc072ec_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -8804,7 +8798,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_9dc072ec_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptUtilities_lambda_9dc072ec_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9dc072ec_GetErrorMsg
 
@@ -8820,7 +8814,7 @@ void BSScriptUtilities_lambda_c03fb01d_operator_call(void* owner, StringHandle* 
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_c03fb01d_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_c03fb01d_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -8830,7 +8824,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_c03fb01d_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptUtilities_lambda_c03fb01d_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c03fb01d_GetErrorMsg
 

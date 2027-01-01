@@ -1,4 +1,7 @@
 // Functions of bspathfinding/BSPathingRequest in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -39,14 +42,10 @@
 #include "types/MovementActorAvoidanceParameters.h"
 #include "types/BSPathingAvoidNode.h"
 #include "layout/BSPathingRequest.h"
+#include "BSTArray.inl"
 
 // @f4 0x1424c1f50  bspathfinding/BSPathingRequest.cpp:140
 namespace ns_BSPathingRequest_ctor {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(const NiPoint3 &arSrc) : x(arSrc.x), y(arSrc.y), z(arSrc.z) {}
-};
 extern const NiPoint3 NiPoint3_ZERO;
 extern const NiPoint3 NiPoint3_INFINITY_POINT3;
 
@@ -528,7 +527,7 @@ public:
     virtual bool WriteFloat(float) = 0;
     virtual bool WriteUnsigned64(uint64_t) = 0;
     virtual bool WriteSigned64(int64_t) = 0;
-    virtual bool WriteUnsigned32(unsigned int) = 0;
+    virtual bool DoWrite(unsigned int) = 0;
     virtual bool WriteSigned32(int) = 0;
     virtual bool WriteUnsigned16(unsigned short) = 0;
     virtual bool WriteSigned16(short) = 0;
@@ -678,14 +677,14 @@ void BSPathingRequest::Write(BSPathingStreamWrite& arStream) const
     ActorAttributes.Write(arStream);
     if (spDefaultParameters) {
         const unsigned int type = spDefaultParameters->GetType();
-        arStream.WriteUnsigned32(type);
+        arStream.DoWrite(type);
         spDefaultParameters->Write(arStream);
     } else {
-        arStream.WriteUnsigned32(0);
+        arStream.DoWrite(0);
     }
     ActorAvoidanceParameters.Write(arStream);
     const unsigned int inumOptionalStarts = OptionalStartArray.size;
-    arStream.WriteUnsigned32(inumOptionalStarts);
+    arStream.DoWrite(inumOptionalStarts);
     for (unsigned int index = 0; index < inumOptionalStarts; ++index)
         OptionalStartArray[index].Write(arStream);
     arStream.WriteBool(bShouldMotionCorrectStartIdle);
@@ -704,7 +703,7 @@ public:
     virtual void ReadU16(unsigned short& value) = 0;
     virtual void ReadU32(unsigned int& value) = 0;
     virtual void ReadI64(long long& value) = 0;
-    virtual void ReadU32At4(uint32_t& value) = 0;
+    virtual void DoRead(uint32_t& value) = 0;
     virtual void ReadF32(float& value) = 0;
     virtual void ReadF64(double& value) = 0;
     virtual void ReadText() = 0;
@@ -787,7 +786,7 @@ void BSPathingRequest_Read(BSPathingRequest* pThis, BSPathingStreamRead& arStrea
     MovementActorAvoidanceParameters_Read(pThis->ActorAvoidanceParameters, arStream);
 
     uint32_t inumOptionalStarts = 0;
-    arStream.ReadU32At4(inumOptionalStarts);
+    arStream.DoRead(inumOptionalStarts);
     for (uint32_t i = 0; i < inumOptionalStarts; ++i)
     {
         BSTArray_BSPathingStart_BSTArrayHeapAllocator_Add_BSPathingRequest_2(pThis->OptionalStartArray);
@@ -887,9 +886,9 @@ Obj* BSPathingRequest_QActorAvoidanceParameters(Obj* self) { return (Obj*)(self 
 int MovementActorAvoidanceParameters_SetActorAvoidanceType(void* self, unsigned int value);
 
 // src: reasoned - advances self by 0xe0 and tail-calls MovementActorAvoidanceParameters_SetActorAvoidanceType with 0
-int BSPathingRequest_SetActorAvoidanceParametersAllActors(void* self)
+void BSPathingRequest_SetActorAvoidanceParametersAllActors(void* self)
 {
-    return MovementActorAvoidanceParameters_SetActorAvoidanceType((char*)self + 0xe0, MovementActorAvoidanceParameters::AVOID_ALL_ACTORS);
+    MovementActorAvoidanceParameters_SetActorAvoidanceType((char*)self + 0xe0, MovementActorAvoidanceParameters::AVOID_ALL_ACTORS);
 }
 
 // @f4 0x1424c28d0  bspathfinding/BSPathingRequest.cpp:308
@@ -920,15 +919,25 @@ typedef void (*StoredCallback1)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t
 typedef void (*StoredCallback2)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 void BSPathingLocation_PrintDebugText(uint64_t, uint64_t, uint64_t);
 
+struct IDebugText {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void PrintLine(uint64_t, uint64_t, uint64_t, uint64_t);
+};
+
 void BSPathingRequest_PrintDebugText(int64_t self,int64_t *apDebugText)
 
 {
   uint8_t buffer [272];
 
   BSPathingLocation_PrintDebugText((uint64_t)(self + 0x10),(uint64_t)(buffer),(uint64_t)(0x104));
-  (*reinterpret_cast<const StoredCallback1*>((*apDebugText + 0x30)))((uint64_t)(apDebugText), (uint64_t)(0), (uint64_t)(1), (uint64_t)("Origin: %s"), (uint64_t)(buffer));
+  reinterpret_cast<IDebugText*>(apDebugText)->PrintLine((uint64_t)(0), (uint64_t)(1), (uint64_t)("Origin: %s"), (uint64_t)(buffer));
   BSPathingLocation_PrintDebugText((uint64_t)(self + 0x58),(uint64_t)(buffer),(uint64_t)(0x104));
-  (*reinterpret_cast<const StoredCallback2*>((*apDebugText + 0x30)))((uint64_t)(apDebugText), (uint64_t)(0), (uint64_t)(1), (uint64_t)("Destination: %s"), (uint64_t)(buffer));
+  reinterpret_cast<IDebugText*>(apDebugText)->PrintLine((uint64_t)(0), (uint64_t)(1), (uint64_t)("Destination: %s"), (uint64_t)(buffer));
   return;
 }
 
@@ -2037,21 +2046,11 @@ uint32_t Unknown_Array::BSTArray_BSPathingStart_BSTArrayHeapAllocator_Add_BSPath
 
 // @f4 0x1424c39b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPathingStart_BSTArrayHeapAllocator_AddUninitialized {
-struct BSPathingStart;  // BSPathingStart
-
-// BSTArray<BSPathingStart, BSTArrayHeapAllocator>
-struct BSPathingStartArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BSPathingStart {
+    uint64_t f[7];   // size 0x38
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPathingStartArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 56  /* sizeof(BSPathingStart) */);
-}
 }   // namespace ns_BSTArray_BSPathingStart_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSPathingStart_BSTArrayHeapAllocator_AddUninitialized::BSPathingStart, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1424c39f0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_BSPathingStart_BSTArrayHeapAllocator_ConstructDefaultItems {
@@ -2305,20 +2304,7 @@ void* ScatterTableFindValue(Owner* self, const uint32_t& arName)
 }   // namespace ns_BSTFactoryManager_GetFactory_IMovementParameters
 
 // @f4 0x1424c3cf0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_MoveItems {
-struct BSPathingAvoidNode;  // BSPathingAvoidNode
-
-// BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>
-struct BSPathingAvoidNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSPathingAvoidNodeArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 36  /* sizeof(BSPathingAvoidNode) */);
-}
-}   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1424c3d40  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_NullPathBuilderTracker_QInstance {
@@ -2483,23 +2469,7 @@ bool LocalRead(BSStream* stream, BSTSmartPointer_IMovementParameters& aspRetObje
 }   // namespace ns_BSTPathingFactoryManager_Read_IMovementParameters
 
 // @f4 0x1424c3f20  bscore/BSTArray.inl:1040
-void BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 36);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1424c3f80  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_RemoveAt {
@@ -2572,47 +2542,15 @@ Item** BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_RemoveFast_BSTArrayIter
 }
 
 // @f4 0x1424c40f0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_RemoveFast_uint {
-struct Record;
-struct RecordArray
-{
-    Record* entries;
-    uint32_t capacity;
-    uint32_t growth;
-    uint32_t count;
-};
-
-int BSTArrayBase_MoveItems(uint32_t* count, Record* buffer, uint32_t destinationIndex,
-                    uint32_t sourceIndex, uint32_t moveCount, uint32_t elementSize);
-
-void BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_RemoveFast_uint(RecordArray* array, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    const uint32_t count = array->count;
-    const uint32_t trailing = count - aiIndex - aiHowMany;
-    const uint32_t moveCount = trailing < aiHowMany ? trailing : aiHowMany;
-    BSTArrayBase_MoveItems(&array->count, array->entries, aiIndex, count - moveCount, moveCount, 36);
-    array->count -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_RemoveFast_uint
+template void BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1424c4150  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSPathingStart_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSPathingStart_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct BSPathingStart {
+    uint64_t f[7];   // size 0x38
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSPathingStart_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 56);
-}
 }   // namespace ns_BSTArray_BSPathingStart_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSPathingStart_BSTArrayHeapAllocator_SetAllocSize::BSPathingStart, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1424c41d0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSPathingStart_BSTArrayHeapAllocator_SetSize {

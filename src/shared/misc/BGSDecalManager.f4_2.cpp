@@ -8,6 +8,7 @@
 #include "NiAVObject.h"
 #include "shared/NiTObjectArray.h"
 #include "types/NiNode.h"
+#include "NiPointer.h"
 
 // @f4 0x140182000  shared/misc/BGSDecalManager.cpp:1725
 namespace ns_BGSDecalManager_SaveAllDecals {
@@ -39,21 +40,6 @@ public:
   unsigned int StartVariableSizedValue() { return BGSSaveGameBuffer_StartVariableSizedValue(this); }
   void SaveVariableSizedValue(unsigned int aiVariableValue, unsigned int aiPosition) { BGSSaveGameBuffer_SaveVariableSizedValue_2(this, aiVariableValue, aiPosition); }
 };
-
-template <class T>
-class NiPointer {
-public:
-  T *object;
-  NiPointer(const NiPointer &other) : object(other.object) {
-    if (object)
-      object->IncRefCount();
-  }
-  ~NiPointer() {
-    if (object)
-      object->DecRefCount();
-  }
-};
-
 
 template <class T>
 class NodeArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -152,7 +138,7 @@ void BGSDecalManager::SaveAllDecals(BGSSaveGameBuffer *apSaveGameBuffer) {
   unsigned int uidecalCountPosition = apSaveGameBuffer->StartVariableSizedValue();
   unsigned int uinumSavedDecals = 0;
   for (NiPointer<BSTempEffect> spdecalNode : kDecalA) {
-    BSTempEffectScreenSpaceDecal *pDecal = static_cast<BSTempEffectScreenSpaceDecal *>(spdecalNode.object);
+    BSTempEffectScreenSpaceDecal *pDecal = static_cast<BSTempEffectScreenSpaceDecal *>(spdecalNode.getPtr());
     if (pDecal->info) {
       pDecal->SaveGame(apSaveGameBuffer);
       ++uinumSavedDecals;
@@ -162,14 +148,14 @@ void BGSDecalManager::SaveAllDecals(BGSSaveGameBuffer *apSaveGameBuffer) {
   unsigned int uidecalNodeCountPosition = apSaveGameBuffer->StartVariableSizedValue();
   unsigned int uinumSavedDecalNodes = 0;
   for (NiPointer<BGSDecalNode> &spNode : DecalNodeA) {
-    NiAVObject *pParent = spNode.object->m_pkParent;
-    bool skinned = spNode.object->bSkinned;
+    NiAVObject *pParent = spNode->m_pkParent;
+    bool skinned = spNode->bSkinned;
     apSaveGameBuffer->SaveData(&skinned, 1);
     BSSaveGameAVObject(apSaveGameBuffer, pParent, true, true, 0);
     unsigned int nodeCount = 0;
-    unsigned int childCount = spNode.object->m_kChildren.m_usSize;
+    unsigned int childCount = spNode->m_kChildren.m_usSize;
     for (unsigned int i = 0; i < childCount; ++i) {
-      NiAVObject *pChild = spNode.object->m_kChildren.m_pBase[i];
+      NiAVObject *pChild = spNode->m_kChildren.m_pBase[i];
       if (pChild && pChild->GetRTTI() == &NiNode_ms_RTTI)
         ++nodeCount;
     }

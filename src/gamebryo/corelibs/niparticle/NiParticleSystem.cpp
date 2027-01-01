@@ -218,7 +218,7 @@ extern "C" void NiParticles_SaveBinary(void* self);
 // The stream's virtual table: the writer entry at 0x30.  src: reasoned name
 struct StreamVTable {
     void* pad000[0x30 / 8];
-    uint64_t (*write)(Stream* stream, const void* data, uint32_t size);  // 0x30
+    uint64_t (*DoWrite)(Stream* stream, const void* data, uint32_t size);  // 0x30
 };
 
 // The stream the object state is written to.  src: reasoned name
@@ -230,7 +230,7 @@ struct Stream {
 // The serializer's virtual table: the child visitor at 0x58.  src: reasoned name
 struct SerializerVTable {
     void* pad000[0x58 / 8];
-    void (*visit)(Serializer* self, void* child);  // 0x58
+    void (*SaveLinkID)(Serializer* self, void* child);  // 0x58
 };
 
 // What the writer is attached to: its vtable, the state flag at 0x19e, the value at 0x180,
@@ -268,17 +268,17 @@ void NiParticleSystem_SaveBinary(Writer* self, Serializer* serializer)
 
     uint8_t flag = self->m_bWorldSpace;
     Stream* stream = serializer->m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->vtable->write(stream, &flag, 1);
+    stream->m_uiAbsoluteCurrentPos += stream->vtable->DoWrite(stream, &flag, 1);
 
     uint32_t value = self->m_kModifierList_m_kAllocator;
     stream = serializer->m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->vtable->write(stream, &value, 4);
+    stream->m_uiAbsoluteCurrentPos += stream->vtable->DoWrite(stream, &value, 4);
 
     ChildNode* kIter = (ChildNode*)self->m_kModifierList_m_pkHead;
     while (kIter != NULL) {
         void*& child = kIter->child;
         kIter = kIter->next;
-        serializer->vtable->visit(serializer, child);
+        serializer->vtable->SaveLinkID(serializer, child);
     }
 }
 
@@ -622,7 +622,7 @@ struct NiParticleSystem { char pad00[0x130]; layout::NiPointer_NiProperty spProp
 uint64_t NiParticleSystem_UpdateSystemTransform(NiParticleSystem*, NiUpdateData*);
 uint64_t BSGeometry_UpdateDownwardPass(uint64_t, NiUpdateData*, uint32_t);
 
-uint64_t NiParticleSystem_UpdateDownwardPass(NiParticleSystem* self, NiUpdateData* UpdateData, uint32_t uFlags)
+void NiParticleSystem_UpdateDownwardPass(NiParticleSystem* self, NiUpdateData* UpdateData, uint32_t uFlags)
 {
     const uint32_t value181 = UpdateData->Flags;
     if (!((static_cast<uint8_t>((value181 >> 1)) & 1) == 0)) {
@@ -638,7 +638,6 @@ uint64_t NiParticleSystem_UpdateDownwardPass(NiParticleSystem* self, NiUpdateDat
             UpdateData->Flags = (UpdateData->Flags | 0x200000);
         }
     }
-    return reinterpret_cast<uint64_t>(value661);
 }
 }   // namespace ns_NiParticleSystem_UpdateDownwardPass
 
@@ -712,18 +711,6 @@ public:
     uint64_t ulFlags;  // 30
 };
 
-// src: CommonLibF4 NiSmartPointer.h (NiPointer: one pointer)
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const
-    {
-        return m_pObject;
-    }
-
-    T* m_pObject;
-};
 
 // src: RTTI (NiAVObject), flags after CommonLibF4 NiAVObject.h
 class NiAVObject
@@ -770,7 +757,7 @@ void NiParticleSystem::UpdateSelectedDownwardPass(NiUpdateData& UpdateData, uint
         }
         BSGeometry::UpdateSelectedDownwardPass(UpdateData, uFlags);
     }
-    BSShaderProperty* shaderProperty = static_cast<BSShaderProperty*>(spProperties[1].get());
+    BSShaderProperty* shaderProperty = static_cast<BSShaderProperty*>(spProperties[1].getPtr());
     if (shaderProperty && (shaderProperty->ulFlags & (1ull << BSShaderProperty::BSSP_FLAG_EFFECT_LIGHTING)) > 0) {
         UpdateData.Flags |= 0x200000;
     }
@@ -1180,14 +1167,6 @@ public:
     const NiRTTI* m_pkBaseRTTI;
 };
 
-template<class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-    operator T*() const { return m_pObject; }
-};
-
 class NiObject : public NiRefObject
 {
 public:
@@ -1423,7 +1402,7 @@ public:
 
 void NiParticleSystem::PerformSystemReset()
 {
-    NiPSysData* pkData = static_cast<NiPSysData*>(m_spModelData.m_pObject);
+    NiPSysData* pkData = static_cast<NiPSysData*>(m_spModelData.getPtr());
     pkData->SetActiveVertexCount(0);
     pkData->m_usNumAddedParticles = 0;
     pkData->m_usAddedParticlesBase = 0;
@@ -1755,7 +1734,7 @@ OwnedRef** NiPointer_NiPSysModifier_operator_assign_NiParticleSystem(OwnedRef** 
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -1767,7 +1746,7 @@ OwnedRef** NiPointer_NiPSysModifier_operator_assign_NiParticleSystem(OwnedRef** 
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1788,7 +1767,7 @@ RefCell42a* NiPointer_NiPSysModifier_operator_assign_NiParticleSystem_2(RefCell4
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1853,7 +1832,7 @@ struct NiTPointerListBase {
     uint32_t m_kAllocator;
 };
 
-uint64_t NiTPointerListBase_AddHead_NiPSysModifier(NiTPointerListBase* typed1, uint64_t element)
+void NiTPointerListBase_AddHead_NiPSysModifier(NiTPointerListBase* typed1, uint64_t element)
 {
     const uint64_t pkNode = BSPointerAllocator_Allocate((reinterpret_cast<uintptr_t>(typed1) + 16));
     const uint64_t value381 = *reinterpret_cast<const uint64_t*>(pkNode + 0x10);
@@ -1882,7 +1861,6 @@ uint64_t NiTPointerListBase_AddHead_NiPSysModifier(NiTPointerListBase* typed1, u
     }
     typed1->m_kAllocator = (typed1->m_kAllocator + 1);
     typed1->m_pkHead = pkNode;
-    return value941;
 }
 }   // namespace ns_NiTPointerListBase_AddHead_NiPSysModifier
 

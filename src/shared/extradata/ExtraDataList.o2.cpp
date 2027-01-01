@@ -1,4 +1,5 @@
 // Functions of shared/extradata/ExtraDataList in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
@@ -86,6 +87,7 @@
 #include "layout/ExtraLinkedRef_LinkedRef.h"
 #include "layout/NiPointer_BSMultiBoundRoom.h"
 #include "layout/TESObjectREFR.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1173,10 +1175,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kIgnoredAttractKeywords type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveIgnoredAttractKeywordsExtraData(ExtraDataList* list)
+void RemoveIgnoredAttractKeywordsExtraData(ExtraDataList* list)
 {
     const unsigned char ignoredAttractKeywordsType = 0xc8;
-    return ExtraDataList_RemoveExtra_uchar(list, ignoredAttractKeywordsType);
+    ExtraDataList_RemoveExtra_uchar(list, ignoredAttractKeywordsType);
 }
 }   // namespace ns_ExtraDataList_ClearIgnoredAttractionKeywords
 
@@ -3937,7 +3939,7 @@ struct Node {
 void BSTObjectArenaScrapAlloc_Deallocate(BSTBTreePolicy* pool, Node* node);
 
 // Releases the node held in *slot together with its children.
-int BSTBTreePolicy_ClearNode_BSPointerHandle(BSTBTreePolicy* pool, Node** appNode, void* arFunctor, bool abFreeMemory) {
+void BSTBTreePolicy_ClearNode_BSPointerHandle(BSTBTreePolicy* pool, Node** appNode, void* arFunctor, bool abFreeMemory) {
   Node* pnode = *appNode;
   if (pnode != nullptr) {
     unsigned int uientry = pnode->uiUsedEntries;
@@ -3953,16 +3955,15 @@ int BSTBTreePolicy_ClearNode_BSPointerHandle(BSTBTreePolicy* pool, Node** appNod
       BSTObjectArenaScrapAlloc_Deallocate(pool, pnode);
       pool->uiAllocatedSize -= 8;
       *appNode = nullptr;
-      return 0;
+      return;
     }
     pnode->pNodes[0] = pool->pAvailNodes;
     pnode->uiUsedEntries = 0;
     pool->pAvailNodes = pnode;
     *appNode = nullptr;
-    return 0;
+    return;
   }
   *appNode = nullptr;
-  return 0;
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_BSPointerHandle
 
@@ -6559,7 +6560,7 @@ struct MapEntryObject {
     void* unk30;
 };
 
-int BSTScatterTableBase_KillTable_ExtraAnimSounds(BSTScatterTableBase* self, void (*aFunctor)(BSTScatterTableEntry*, void*), bool abFreeMemory)
+void BSTScatterTableBase_KillTable_ExtraAnimSounds(BSTScatterTableBase* self, void (*aFunctor)(BSTScatterTableEntry*, void*), bool abFreeMemory)
 {
     BSTScatterTableEntry* pentry = self->pTable;
     if (pentry != nullptr)
@@ -6605,7 +6606,6 @@ int BSTScatterTableBase_KillTable_ExtraAnimSounds(BSTScatterTableBase* self, voi
     }
     self->uiFree = self->uiSize;
     self->uiLastFree = self->uiSize;
-    return self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_ExtraAnimSounds
 
@@ -8419,13 +8419,6 @@ namespace ns_ExtraWaterCurrentZoneData_ctor {
 struct WaterCurrentZone;
 struct WaterCurrentEntry;
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct ExtraData
 {
     const void* vtable;
@@ -8788,7 +8781,7 @@ void BSSimpleList_RunOncePackage_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_RunOncePackage_dtor
 
@@ -8856,7 +8849,7 @@ void BSSimpleList_TESObjectREFR_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_TESObjectREFR_dtor
 
@@ -11133,7 +11126,7 @@ namespace ns_NiPointer_BSMultiBound_operator_assign_ExtraDataList {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -11154,7 +11147,7 @@ NiPointer_BSMultiBound* NiPointer_BSMultiBound_operator_assign_ExtraDataList(NiP
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -11170,7 +11163,7 @@ namespace ns_NiPointer_BSMultiBoundRoom_operator_assign_ExtraDataList {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -11191,7 +11184,7 @@ NiPointer_BSMultiBoundRoom* NiPointer_BSMultiBoundRoom_operator_assign_ExtraData
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -11207,7 +11200,7 @@ namespace ns_NiPointer_BSOcclusionShape_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -11228,7 +11221,7 @@ NiPointer_BSOcclusionShape* NiPointer_BSOcclusionShape_operator_assign(NiPointer
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -11244,7 +11237,7 @@ namespace ns_NiPointer_BSPortal_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -11265,7 +11258,7 @@ NiPointer_BSPortal* NiPointer_BSPortal_operator_assign(NiPointer_BSPortal* self,
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -11307,7 +11300,7 @@ namespace ns_NiPointer_NiNode_operator_assign_ExtraDataList {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -11328,7 +11321,7 @@ NiPointer_NiNode* NiPointer_NiNode_operator_assign_ExtraDataList(NiPointer_NiNod
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -11648,132 +11641,29 @@ bool BSTObjectArena_Iterator::BSTObjectArena_Iterator_operator_ne_NiAVObject(con
 }   // namespace ns_BSTObjectArena_Iterator_operator_ne_NiAVObject
 
 // @f4 0x1400ad230  bscore/BSTArray.inl:462
-namespace ns_BSTArray_float_BSTArrayHeapAllocator_operator_index {
-struct BSTArray_float
-{
-    uint32_t* BSTArray_float_BSTArrayHeapAllocator_operator_index(uint32_t index) const;
-
-    uint32_t* pBuffer; // 0x00
-};
-
-// The address of the item at the index.
-uint32_t* BSTArray_float::BSTArray_float_BSTArrayHeapAllocator_operator_index(uint32_t aiIndex) const
-{
-    return &pBuffer[aiIndex];
-}
-}   // namespace ns_BSTArray_float_BSTArrayHeapAllocator_operator_index
+template float& BSTArray<float, BSTArrayHeapAllocator>::operator[](unsigned int);
 
 // @f4 0x1400ad240  bscore/BSTArray.inl:462
-namespace ns_BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_operator_index_ExtraDataList {
-// BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_operator_index_ExtraDataList: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
-// src: reasoned (name unknown)
-struct BSTArray_BGSLocationRefType_ptr {
-    uint64_t* pBuffer;  // 00
-
-    uint64_t* BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_operator_index_ExtraDataList(uint32_t a_index);
-};
-
-uint64_t* BSTArray_BGSLocationRefType_ptr::BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_operator_index_ExtraDataList(uint32_t aiIndex)
-{
-    return &pBuffer[aiIndex];
-}
-}   // namespace ns_BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_operator_index_ExtraDataList
+template BGSLocationRefType*& BSTArray<BGSLocationRefType*, BSTArrayHeapAllocator>::operator[](unsigned int);
 
 // @f4 0x1400ad250  bscore/BSTArray.inl:471
-namespace ns_BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_operator_index_ExtraDataList_2 {
-// BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_operator_index_ExtraDataList_2: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
-// src: reasoned (name unknown)
-struct BSTArray_BGSLocationRefType_ptr {
-    uint64_t* pBuffer;  // 00
-
-    uint64_t* BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_operator_index_ExtraDataList_2(uint32_t a_index);
-};
-
-uint64_t* BSTArray_BGSLocationRefType_ptr::BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_operator_index_ExtraDataList_2(uint32_t aiIndex)
-{
-    return &pBuffer[aiIndex];
-}
-}   // namespace ns_BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_operator_index_ExtraDataList_2
+template BGSLocationRefType* const& BSTArray<BGSLocationRefType*, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 
 // @f4 0x1400ad260  bscore/BSTArray.inl:462
-namespace ns_BSTArray_DismemberedLimb_BSTArrayHeapAllocator_operator_index {
-// BSTArray_DismemberedLimb_BSTArrayHeapAllocator_operator_index: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
-// src: reasoned (name unknown)
-struct BSTArray_DismemberedLimb_ptr {
-    uint64_t* pBuffer;  // 00
-
-    uint64_t* BSTArray_DismemberedLimb_BSTArrayHeapAllocator_operator_index(uint32_t a_index);
-};
-
-uint64_t* BSTArray_DismemberedLimb_ptr::BSTArray_DismemberedLimb_BSTArrayHeapAllocator_operator_index(uint32_t aiIndex)
-{
-    return &pBuffer[aiIndex];
-}
-}   // namespace ns_BSTArray_DismemberedLimb_BSTArrayHeapAllocator_operator_index
+class DismemberedLimb;
+template DismemberedLimb*& BSTArray<DismemberedLimb*, BSTArrayHeapAllocator>::operator[](unsigned int);
 
 // @f4 0x1400ad270  bscore/BSTArray.inl:462
-namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_operator_index {
-// BSTArray_NiAVObject_BSTArrayHeapAllocator_operator_index: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
-// src: reasoned (name unknown)
-struct BSTArray_NiAVObject_ptr {
-    uint64_t* pBuffer;  // 00
-
-    uint64_t* BSTArray_NiAVObject_BSTArrayHeapAllocator_operator_index(uint32_t a_index);
-};
-
-uint64_t* BSTArray_NiAVObject_ptr::BSTArray_NiAVObject_BSTArrayHeapAllocator_operator_index(uint32_t aiIndex)
-{
-    return &pBuffer[aiIndex];
-}
-}   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_operator_index
+template NiAVObject*& BSTArray<NiAVObject*, BSTArrayHeapAllocator>::operator[](unsigned int);
 
 // @f4 0x1400ad280  bscore/BSTArray.inl:462
-namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_operator_index_ExtraDataList {
-// BSTArray_TESForm_BSTArrayHeapAllocator_operator_index_ExtraDataList: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
-// src: reasoned (name unknown)
-struct BSTArray_TESForm_ptr {
-    uint64_t* pBuffer;  // 00
-
-    uint64_t* BSTArray_TESForm_BSTArrayHeapAllocator_operator_index_ExtraDataList(uint32_t a_index);
-};
-
-uint64_t* BSTArray_TESForm_ptr::BSTArray_TESForm_BSTArrayHeapAllocator_operator_index_ExtraDataList(uint32_t aiIndex)
-{
-    return &pBuffer[aiIndex];
-}
-}   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_operator_index_ExtraDataList
+template TESForm*& BSTArray<TESForm*, BSTArrayHeapAllocator>::operator[](unsigned int);
 
 // @f4 0x1400ad290  bscore/BSTArray.inl:471
-namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_operator_index_ExtraDataList_2 {
-// BSTArray_TESForm_BSTArrayHeapAllocator_operator_index_ExtraDataList_2: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
-// src: reasoned (name unknown)
-struct BSTArray_TESForm_ptr {
-    uint64_t* pBuffer;  // 00
-
-    uint64_t* BSTArray_TESForm_BSTArrayHeapAllocator_operator_index_ExtraDataList_2(uint32_t a_index);
-};
-
-uint64_t* BSTArray_TESForm_ptr::BSTArray_TESForm_BSTArrayHeapAllocator_operator_index_ExtraDataList_2(uint32_t aiIndex)
-{
-    return &pBuffer[aiIndex];
-}
-}   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_operator_index_ExtraDataList_2
+template TESForm* const& BSTArray<TESForm*, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 
 // @f4 0x1400ad2a0  bscore/BSTArray.inl:471
-namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_operator_index {
-// BSTArray_BGSKeyword_BSTArrayHeapAllocator_operator_index: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
-// src: reasoned (name unknown)
-struct BSTArray_BGSKeyword_ptr {
-    uint64_t* pBuffer;  // 00
-
-    uint64_t* BSTArray_BGSKeyword_BSTArrayHeapAllocator_operator_index(uint32_t a_index);
-};
-
-uint64_t* BSTArray_BGSKeyword_ptr::BSTArray_BGSKeyword_BSTArrayHeapAllocator_operator_index(uint32_t aiIndex)
-{
-    return &pBuffer[aiIndex];
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_operator_index
+template const BGSKeyword* const& BSTArray<BGSKeyword const*, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 
 // @f4 0x1400ad2b0  bscore/BSTArray.inl:471
 namespace ns_BSTArray_operator_index_ExtraMissingRefIDs {
@@ -11801,105 +11691,51 @@ uint64_t* SmallEntryArray::BSTArray_operator_index_ExtraMissingRefIDs(uint32_t a
 
 // @f4 0x1400ad2d0  bscore/BSTArray.inl:471
 namespace ns_BSTArray_BGSRefAliasInstanceData_BSTArrayHeapAllocator_operator_index {
-struct Entry
-{
-    uint8_t unknown000[0x18];
+struct BGSRefAliasInstanceData {
+    uint64_t f[3];   // size 0x18
 };
-
-Entry* BSTArray_BGSRefAliasInstanceData_BSTArrayHeapAllocator_operator_index(Entry* const& object, uint32_t aiIndex)
-{
-    return object + aiIndex;
-}
 }   // namespace ns_BSTArray_BGSRefAliasInstanceData_BSTArrayHeapAllocator_operator_index
+template const ns_BSTArray_BGSRefAliasInstanceData_BSTArrayHeapAllocator_operator_index::BGSRefAliasInstanceData& BSTArray<ns_BSTArray_BGSRefAliasInstanceData_BSTArrayHeapAllocator_operator_index::BGSRefAliasInstanceData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 
 // @f4 0x1400ad2e0  bscore/BSTArray.inl:462
 namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_operator_index_ExtraDataList {
-struct Item
-{
-    uint64_t pFaction;
-    uint64_t unk08;
+struct FACTION_RANK {
+    uint64_t f[2];   // size 0x10
 };
-
-struct BSTArray_FACTION_RANK
-{
-    Item* BSTArray_FACTION_RANK_BSTArrayHeapAllocator_operator_index_ExtraDataList(uint32_t index) const;
-
-    Item* pBuffer; // 0x00
-};
-
-// The address of the item at the index.
-Item* BSTArray_FACTION_RANK::BSTArray_FACTION_RANK_BSTArrayHeapAllocator_operator_index_ExtraDataList(uint32_t aiIndex) const
-{
-    return &pBuffer[aiIndex];
-}
 }   // namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_operator_index_ExtraDataList
+template ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_operator_index_ExtraDataList::FACTION_RANK& BSTArray<ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_operator_index_ExtraDataList::FACTION_RANK, BSTArrayHeapAllocator>::operator[](unsigned int);
 
 // @f4 0x1400ad2f0  bscore/BSTArray.inl:471
 namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_operator_index_ExtraDataList_2 {
-struct Item
-{
-    uint64_t pFaction;
-    uint64_t unk08;
+struct FACTION_RANK {
+    uint64_t f[2];   // size 0x10
 };
-
-struct BSTArray_FACTION_RANK
-{
-    Item* BSTArray_FACTION_RANK_BSTArrayHeapAllocator_operator_index_ExtraDataList_2(uint32_t index) const;
-
-    Item* pBuffer; // 0x00
-};
-
-// The address of the item at the index.
-Item* BSTArray_FACTION_RANK::BSTArray_FACTION_RANK_BSTArrayHeapAllocator_operator_index_ExtraDataList_2(uint32_t aiIndex) const
-{
-    return &pBuffer[aiIndex];
-}
 }   // namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_operator_index_ExtraDataList_2
+template const ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_operator_index_ExtraDataList_2::FACTION_RANK& BSTArray<ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_operator_index_ExtraDataList_2::FACTION_RANK, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 
 // @f4 0x1400ad300  bscore/BSTArray.inl:462
 namespace ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_operator_index_ExtraDataList {
-// BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_operator_index_ExtraDataList: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
-// src: reasoned (name unknown)
-struct BSTArray_ExtraFollower_FollowerInfo {
-    uint64_t* pBuffer;  // 00
-
-    uint64_t* BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_operator_index_ExtraDataList(uint32_t a_index);
+struct FollowerInfo {
+    uint64_t f[1];   // size 0x8
 };
-
-uint64_t* BSTArray_ExtraFollower_FollowerInfo::BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_operator_index_ExtraDataList(uint32_t aiIndex)
-{
-    return &pBuffer[aiIndex];
-}
 }   // namespace ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_operator_index_ExtraDataList
+template ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_operator_index_ExtraDataList::FollowerInfo& BSTArray<ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_operator_index_ExtraDataList::FollowerInfo, BSTArrayHeapAllocator>::operator[](unsigned int);
 
 // @f4 0x1400ad310  bscore/BSTArray.inl:471
 namespace ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_operator_index_ExtraDataList_2 {
-// BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_operator_index_ExtraDataList_2: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
-// src: reasoned (name unknown)
-struct BSTArray_ExtraFollower_FollowerInfo {
-    uint64_t* pBuffer;  // 00
-
-    uint64_t* BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_operator_index_ExtraDataList_2(uint32_t a_index);
+struct FollowerInfo {
+    uint64_t f[1];   // size 0x8
 };
-
-uint64_t* BSTArray_ExtraFollower_FollowerInfo::BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_operator_index_ExtraDataList_2(uint32_t aiIndex)
-{
-    return &pBuffer[aiIndex];
-}
 }   // namespace ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_operator_index_ExtraDataList_2
+template const ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_operator_index_ExtraDataList_2::FollowerInfo& BSTArray<ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_operator_index_ExtraDataList_2::FollowerInfo, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 
 // @f4 0x1400ad320  bscore/BSTArray.inl:462
 namespace ns_BSTArray_operator_index_ExtraGuardedRefData {
-struct Entry {
-  uint64_t first;
-  uint64_t iGuardActiveTimeStamp;
-  uint64_t third;
+struct GuardInfo {
+    uint64_t f[3];   // size 0x18
 };
-
-const Entry *BSTArray_operator_index_ExtraGuardedRefData(const Entry *const *entries, uint32_t aiIndex) {
-  return *entries + aiIndex;
-}
 }   // namespace ns_BSTArray_operator_index_ExtraGuardedRefData
+template ns_BSTArray_operator_index_ExtraGuardedRefData::GuardInfo& BSTArray<ns_BSTArray_operator_index_ExtraGuardedRefData::GuardInfo, BSTArrayHeapAllocator>::operator[](unsigned int);
 
 // @f4 0x1400ad330  bscore/BSTArray.inl:462
 namespace ns_BSTArray_operator_index_ExtraDataList {
@@ -11962,40 +11798,19 @@ uint64_t* BSTArray::BSTArray_operator_index_RefrInteraction(uint32_t aiIndex)
 
 // @f4 0x1400ad3c0  bscore/BSTArray.inl:462
 namespace ns_BSTArray_AITimeStamp_BSTArrayHeapAllocator_operator_index {
-
-// BSTArray<AITimeStamp, BSTArrayHeapAllocator>: the buffer pointer is the first member.  src: PDB 1.10.155
-struct BSTArray_AITimeStamp {
-    AITimeStamp* pBuffer; // +0
+struct AITimeStamp {
+    uint32_t f[1];   // size 0x4
 };
-
-// BSTArray<AITimeStamp, BSTArrayHeapAllocator>::operator[]  src: PDB 1.10.155
-AITimeStamp* BSTArray_AITimeStamp_BSTArrayHeapAllocator_operator_index(BSTArray_AITimeStamp* this_, unsigned int aiIndex)
-{
-    return &this_->pBuffer[aiIndex];
-}
 }   // namespace ns_BSTArray_AITimeStamp_BSTArrayHeapAllocator_operator_index
+template ns_BSTArray_AITimeStamp_BSTArrayHeapAllocator_operator_index::AITimeStamp& BSTArray<ns_BSTArray_AITimeStamp_BSTArrayHeapAllocator_operator_index::AITimeStamp, BSTArrayHeapAllocator>::operator[](unsigned int);
 
 // @f4 0x1400ad3d0  bscore/BSTArray.inl:462
 namespace ns_BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_operator_index {
-struct Item
-{
-    uint64_t pObject;
-    uint64_t spInstanceData;
+struct BGSObjectInstance {
+    uint64_t f[2];   // size 0x10
 };
-
-struct BSTArray_BGSObjectInstance
-{
-    Item* BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_operator_index(uint32_t index) const;
-
-    Item* pBuffer; // 0x00
-};
-
-// The address of the item at the index.
-Item* BSTArray_BGSObjectInstance::BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_operator_index(uint32_t aiIndex) const
-{
-    return &pBuffer[aiIndex];
-}
 }   // namespace ns_BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_operator_index
+template ns_BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_operator_index::BGSObjectInstance& BSTArray<ns_BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_operator_index::BGSObjectInstance, BSTArrayHeapAllocator>::operator[](unsigned int);
 
 // @f4 0x1400ad3e0  bssystem/BSTSmartPointer.h:264
 namespace ns_BSTSmartPointer_operator_cast_void_cdecl_void_BSInputEnableLayer {

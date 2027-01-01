@@ -64,12 +64,12 @@ public:
 
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual void ReadFloat(float& arValue);
     virtual void Unk02();
     virtual void Unk03();
     virtual void ReadUInt32(uint32_t& arValue);
-    virtual void ReadInt32(int32_t& arValue);
+    virtual void DoRead(int32_t& arValue);
     virtual void Unk06();
     virtual void Unk07();
     virtual void Unk08();
@@ -149,8 +149,8 @@ void BSPathingSolution::Read(BSPathingStreamRead& arStream)
 {
     ScopedMemoryContext context(0x4a);
     BSPathingStream::Trait<BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112> > >::Read(arStream, VirtualPathingNodes);
-    arStream.ReadInt32(iFirstLoadedVirtualNodeIndex);
-    arStream.ReadInt32(iLastLoadedVirtualNodeIndex);
+    arStream.DoRead(iFirstLoadedVirtualNodeIndex);
+    arStream.DoRead(iLastLoadedVirtualNodeIndex);
     BSPathingStream::Trait<BSTArray<BSPathingNode, BSTArrayHeapAllocator> >::Read(arStream, CurrentPathingNodes);
     arStream.ReadFloat(fGoalRadius);
     arStream.ReadBool(bIncompletePath);

@@ -1,4 +1,5 @@
 // Functions of game/script/bindings/BGSTESObjectREFRBindings in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <new>
@@ -27,6 +28,7 @@
 #include "layout/BGSInventoryItem_Stack.h"
 #include "layout/BSScript_StackFrame.h"
 #include "layout/BSTSmartPointer_ExtraDataList.h"
+#include "BSTArray.inl"
 
 namespace BSScript { class IVirtualMachine; }
 
@@ -2017,65 +2019,10 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESOb
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESObjectREFRBindings_2
 
 // @f4 0x141439f60  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BGSLocationRefType_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BGSLocationRefType_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_Clear
+template void BSTArray<BGSLocationRefType*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x141439f90  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSComponent_BSScrapArrayAllocator_Clear {
-class ScrapHeap;
-
-// src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    void BSScrapArrayAllocator_Deallocate(); // frees the block
-
-    ScrapHeap* allocator; // 0x00
-    void*      data;      // 0x08
-    uint32_t   capacity;  // 0x10
-};
-
-// A scrap-heap array.
-struct Array_141439f90 : BSScrapArrayAllocator, BSTArrayBase
-{
-    void BSTArray_BGSComponent_BSScrapArrayAllocator_Clear(bool freeMemory);
-};
-
-// Empties the array, freeing the storage when asked.
-void Array_141439f90::BSTArray_BGSComponent_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (data)
-    {
-        if (abFreeMemory)
-        {
-            BSScrapArrayAllocator_Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSComponent_BSScrapArrayAllocator_Clear
+template void BSTArray<BGSComponent const*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x141439fc0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_GameScript_FadeStatus_BSTArrayHeapAllocator_Clear {
@@ -4422,6 +4369,15 @@ void* BSScript_TypeTraits_TESWorldSpace_CreateVarFromValue(void* apThis)
 }   // namespace ns_BSScript_TypeTraits_TESWorldSpace_CreateVarFromValue
 
 // @f4 0x14143b070  bsscript/bsscripttypetraitsarray.inl:56
+namespace BSScript
+{
+    struct Variable
+    {
+        char pad0[0x8];
+        void* uiValue; // +0x8
+    };
+}
+
 void BSScript_Variable_Assign(void*);
 void BSScript_Variable_Cleanup(void*);
 
@@ -4429,7 +4385,7 @@ void* BSScript_TypeTraits_BSScript_ArrayWrapper_float_CreateVarFromValue(void* a
 {
     *(void**)apArg1 = nullptr;
     *(int*)apArg1 = 0;
-    *(void**)((uint8_t*)apArg1 + 8) = nullptr;
+    ((BSScript::Variable*)apArg1)->uiValue = nullptr;
     BSScript_Variable_Assign(apArg1);
     BSScript_Variable_Cleanup(apArg2);
     return apArg1;
@@ -4510,7 +4466,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x68u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x68u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -4519,7 +4475,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x68u, handle);
             }
         }
@@ -4546,7 +4502,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x87u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x87u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -4555,7 +4511,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x87u, handle);
             }
         }
@@ -4582,7 +4538,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x90u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x90u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -4591,7 +4547,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x90u, handle);
             }
         }
@@ -4618,7 +4574,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x4eu, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x4eu, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -4627,7 +4583,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x4eu, handle);
             }
         }
@@ -4700,7 +4656,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x4u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x4u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -4709,7 +4665,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x4u, handle);
             }
         }
@@ -8054,25 +8010,7 @@ void BSTSingletonSDMBase<BSTSDMTraits<GameScript::AnimCallbackMgr,
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_AnimCallbackMgr
 
 // @f4 0x14143c820  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_BGSLocationRefType_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_BGSLocationRefType_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<BGSLocationRefType*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14143c860  game/script/bindings/BGSTESObjectREFRBindings.cpp:567
 // Always true (a trivial override).
@@ -17919,29 +17857,7 @@ bool DispatchFunction::MarshallAndDispatch(Variable &arSelf, IVirtualMachine &ar
 }   // namespace ns_BSScript_NativeFunction9_MarshallAndDispatch_TESObjectREFR
 
 // @f4 0x141443e70  bscore/BSTArray.inl:1478
-extern "C" {
-    void BSTArrayBase_MoveItems(BSTArrayBase* self, void* param_rdx, uint32_t param_r8, uint32_t param_r9, uint32_t param_rsp_20, uint32_t param_rsp_28);
-}
-
-void BSTArray_TESForm_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    void* param_rax = self;
-    void* param_rdx_deref = *(void**)((uint8_t*)param_rax + 8);
-
-    uint32_t stack_28 = 8;
-    uint32_t stack_20 = aiCount;
-    uint32_t arg_r8 = aiSrcIndex;
-    uint32_t arg_rdx = aiDestIndex;
-
-    BSTArrayBase_MoveItems(
-        (BSTArrayBase*)((uint8_t*)self + 0x18),
-        param_rdx_deref,
-        arg_rdx,
-        arg_r8,
-        stack_20,
-        stack_28
-    );
-}
+template void BSTArray<TESForm*, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141443ea0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_GameScript_FadeStatus_BSTArrayHeapAllocator_MoveItems {

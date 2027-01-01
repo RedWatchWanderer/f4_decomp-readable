@@ -194,10 +194,10 @@ void BSFixedString_ctor_char(FixedString* string, const char* text);
 void atexit_HUDCRC32_HDT_QUEST_FAILED();
 int atexit_atonexit(void (*cleanup)());
 
-int init_HUDCRC32_HDT_QUEST_FAILED()
+void init_HUDCRC32_HDT_QUEST_FAILED()
 {
     BSFixedString_ctor_char(&HUDCRC32_HDT_QUEST_FAILED, "HDT_QUEST_FAILED");
-    return atexit_atonexit(atexit_HUDCRC32_HDT_QUEST_FAILED);
+    atexit_atonexit(atexit_HUDCRC32_HDT_QUEST_FAILED);
 }
 }   // namespace ns_init_HUDCRC32_HDT_QUEST_FAILED
 

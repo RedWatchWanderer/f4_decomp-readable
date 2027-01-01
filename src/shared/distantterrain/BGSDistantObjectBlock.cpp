@@ -229,11 +229,11 @@ BGSBtoDB_DBTraits_ArgsType* BGSBtoDB_DBTraits_ArgsType_operator_assign(BGSBtoDB_
 // @f4 0x1407a6fd0  shared/distantterrain/BGSDistantObjectBlock.cpp:564
 uint64_t BSTextureDB_WaitFor(uint64_t, uint8_t);
 
-uint64_t BGSBtoDB_DBTraits_ArgsType_WaitForTextures(uint64_t self)
+void BGSBtoDB_DBTraits_ArgsType_WaitForTextures(uint64_t self)
 {
     BSTextureDB_WaitFor((self + 16), 1);
     BSTextureDB_WaitFor(self + 0x18, 1);
-    return BSTextureDB_WaitFor(self + 0x20, 1);
+    BSTextureDB_WaitFor(self + 0x20, 1);
 }
 
 // @f4 0x1407a7210  shared/distantterrain/BGSDistantObjectBlock.cpp:611
@@ -696,7 +696,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t) = 0;
+    virtual uint64_t IsNode(uint64_t, uint64_t) = 0;
 };
 class DispatchInterface_38 {
 public:
@@ -713,7 +713,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t IsSubIndexTriShape() = 0;
 };
 
 uint64_t BGSDistantObjectBlock_GetMesh(uint64_t self, uint64_t auiMesh)
@@ -725,11 +725,11 @@ uint64_t BGSDistantObjectBlock_GetMesh(uint64_t self, uint64_t auiMesh)
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1 + 0x128);
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + (static_cast<uint64_t>(value2) * 8));
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
-        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_24*>(value5)->Invoke(auiMesh, value1);
+        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_24*>(value5)->IsNode(auiMesh, value1);
         const uint64_t value8 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x128);
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8);
         const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value9);
-        return reinterpret_cast<DispatchInterface_38*>(value9)->Invoke();
+        return reinterpret_cast<DispatchInterface_38*>(value9)->IsSubIndexTriShape();
     }
     return static_cast<uint64_t>(0);
 }
@@ -4595,7 +4595,7 @@ struct NiObject
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void vf3();
-    virtual Object6* vf4(BGSDistantObjectBlock*, void*);
+    virtual Object6* IsNode(BGSDistantObjectBlock*, void*);
 };
 
 struct Object6
@@ -4727,7 +4727,7 @@ unsigned int BGSBtoDB_EnableBlockVisibilityFunctor_operator_call(void* apArg1, v
             if (i < cur2->spNode->m_kChildren_m_usESize)
             {
                 NiObject* sub = (NiObject*)(((void**)cur2->spNode->m_kChildren_m_pBase)[i]);
-                Object6* result = sub->vf4(cur2, cur2->spNode);
+                Object6* result = sub->IsNode(cur2, cur2->spNode);
                 value9 = result->m128->m0->IsSubIndexTriShape();
             }
             else
@@ -5259,7 +5259,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BG
 // @f4 0x1407abdf0  bscore/BSTObjectArena.h:554
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x400;
         if (begin >= limit) {
@@ -5275,13 +5275,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_Begin_BGSDistantObjectBlock(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 

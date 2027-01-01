@@ -262,193 +262,11 @@ void hkbKeyframeBonesModifier_operator_delete(GameObject* object, uint64_t index
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141ee9780  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_operator_assign_hkbKeyframeBonesModifier {
-typedef uint8_t hkUint8;
-typedef uint16_t hkUint16;
-typedef uint32_t hkUint32;
-
-
-struct hkResult
-{
-    hkResult() {}
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-
-    template<typename T>
-    T* _bufAlloc(int& reqNumInOut)
-    {
-        const int SIZE_ELEM = sizeof(T);
-        int n = reqNumInOut * SIZE_ELEM;
-        void* p = bufAlloc(n);
-        reqNumInOut = n / SIZE_ELEM;
-        return p;
-    }
-};
-
-struct hkContainerHeapAllocator
-{
-    struct Allocator : public hkMemoryAllocator
-    {
-    };
-
-    static hkMemoryAllocator& get(const void*) { return hkContainerHeapAllocator_s_alloc; }
-
-    // hkContainerHeapAllocator::s_alloc
-    static Allocator hkContainerHeapAllocator_s_alloc;
-};
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int elemSize);
-};
-
-class hkPlacementNewArg;
-inline void* operator new(size_t, hkPlacementNewArg* p) throw() { return p; }
-inline void operator delete(void*, hkPlacementNewArg*) throw() {}
-
-namespace hkTrait
-{
-    template<bool B>
-    struct TraitBool
-    {
-    };
-}
-
-class hkStringPtr
-{
-public:
-    hkStringPtr();
-    hkStringPtr(const hkStringPtr& strRef);
-    ~hkStringPtr();
-    hkStringPtr& operator=(const hkStringPtr& string);
-
-    const char* m_stringAndFlag;
-};
-
-
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
-
-    int getSize() const { return m_size; }
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    static void copy(T* dst, const T* src, int n)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            dst[i] = src[i];
-        }
-    }
-
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline hkResult _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            const int cap2 = 2 * capacity;
-            const int newSize = (n < cap2) ? cap2 : n;
-            return hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-        return HK_SUCCESS;
-    }
-
-    static __forceinline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-            t[i].~T();
-    }
-
-    static __forceinline void constructWithArray(T* t, int n, const T* tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-            new ((t + i)) T(tcopy[i]);
-    }
-
-protected:
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline hkArrayBase& copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase& a, hkTrait::TraitBool<false>)
-    {
-        const int oldSize = m_size;
-        const int newSize = a.getSize();
-        const int copiedSize = newSize > oldSize ? oldSize : newSize;
-        _reserve(alloc, newSize);
-        destruct(m_data + newSize, oldSize - newSize);
-        copy(m_data, a.m_data, copiedSize);
-        constructWithArray(m_data + copiedSize, newSize - copiedSize, a.m_data + copiedSize);
-        m_size = newSize;
-        return *this;
-    }
-
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline hkArray() {}
-
-    __forceinline hkArray(const hkArray& a) : hkArrayBase<T>()
-    {
-        int n = a.getSize();
-        const int size = n;
-        T* p = n ? Allocator::get(this).template _bufAlloc<T>(n) : 0;
-        this->m_data = p;
-        this->m_size = size;
-        this->m_capacityAndFlags = n ? n : int(hkArrayBase<T>::DONT_DEALLOCATE_FLAG);
-        hkArrayBase<T>::constructWithArray(p, size, a.m_data);
-    }
-
-    __forceinline ~hkArray()
-    {
-        hkArrayBase<T>::destruct(this->m_data, this->m_size);
-        this->m_size = 0;
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get(this).bufFree(this->m_data, this->getCapacity() * int(sizeof(T)));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
-
-    // Assigns a's elements (see hkArrayBase::copyFromArray).
-    // src: PC_PDB_2019 0x141ee9780
-    hkArray& operator=(const hkArray& a)
-    {
-        this->copyFromArray(Allocator::get(this), a, hkTrait::TraitBool<false>());
-        return *this;
-    }
-};
-
 class hkVector4f
 {
 public:
@@ -458,7 +276,6 @@ public:
 
     __m128 m_quad;
 };
-
 class hkQuaternionf
 {
 public:
@@ -468,8 +285,6 @@ public:
 
     hkVector4f m_vec;
 };
-
-
 class hkbKeyframeBonesModifier
 {
 public:
@@ -481,9 +296,8 @@ public:
         hkBool m_isValid;
     };
 };
-
-template hkArray<hkbKeyframeBonesModifier::KeyframeInfo, hkContainerHeapAllocator>& hkArray<hkbKeyframeBonesModifier::KeyframeInfo, hkContainerHeapAllocator>::operator=(const hkArray<hkbKeyframeBonesModifier::KeyframeInfo, hkContainerHeapAllocator>& a);
 }   // namespace ns_hkArray_operator_assign_hkbKeyframeBonesModifier
+template hkArray<ns_hkArray_operator_assign_hkbKeyframeBonesModifier::hkbKeyframeBonesModifier::KeyframeInfo,hkContainerHeapAllocator>& hkArray<ns_hkArray_operator_assign_hkbKeyframeBonesModifier::hkbKeyframeBonesModifier::KeyframeInfo, hkContainerHeapAllocator>::operator=(const hkArray<ns_hkArray_operator_assign_hkbKeyframeBonesModifier::hkbKeyframeBonesModifier::KeyframeInfo,hkContainerHeapAllocator>&);
 
 // @f4 0x141ee98f0
 namespace ns_hkbKeyframeBonesModifier_scalar_deleting_dtor {
@@ -516,65 +330,19 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141ee9950  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbKeyframeBonesModifier_KeyframeInfo_clearAndDeallocate {
-// src: PC_PDB_2019 0x141ee9950
-
-struct hkMemoryAllocator {
-    virtual void v0();
-    virtual void blockAlloc();
-    virtual void v2();
-    virtual void bufAlloc();
-    virtual void bufFree(void* p, int32_t numBytes);
+struct KeyframeInfo {
+    uint64_t f[6];   // size 0x30
 };
-
-struct hkArrayBase {
-    void* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
-    self->m_size = 0;
-    if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 48u));
-    }
-    self->m_data = nullptr;
-    self->m_capacityAndFlags = 0x80000000u;
-}
 }   // namespace ns_hkArrayBase_hkbKeyframeBonesModifier_KeyframeInfo_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkbKeyframeBonesModifier_KeyframeInfo_clearAndDeallocate::KeyframeInfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141ee99a0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbKeyframeBonesModifier_KeyframeInfo_reserve {
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-struct Elem {
+struct KeyframeInfo {
     uint8_t unk00[48];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    hkResult _reserve(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141ee99a0
-template <>
-hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        return hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    return hkResult(0);
-}
 }   // namespace ns_hkArrayBase_hkbKeyframeBonesModifier_KeyframeInfo_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkbKeyframeBonesModifier_KeyframeInfo_reserve::KeyframeInfo>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141ee9a00  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbKeyframeBonesModifier {
@@ -593,50 +361,6 @@ template struct hkArray<Elem>;
 
 // @f4 0x141ee9aa0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkbKeyframeBonesModifier_KeyframeInfo_copyFromArray {
-
-
-
-
-namespace hkTrait {
-template <bool B>
-struct TraitBool {};
-}
-
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    __forceinline hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-
-    static __forceinline void destruct(T* p, int32_t n)
-    {
-        for (int32_t i = n - 1; i >= 0; --i) {
-            p[i].~T();
-        }
-    }
-
-    static __forceinline void copy(T* dst, const T* src, int32_t n)
-    {
-        for (int32_t i = 0; i < n; ++i) {
-            dst[i] = src[i];
-        }
-    }
-
-    static __forceinline void construct(T* dst, const T* src, int32_t n)
-    {
-        for (int32_t i = 0; i < n; ++i) {
-            new (&dst[i]) T(src[i]);
-        }
-    }
-
-protected:
-    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<false>);
-    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<true>);
-};
-
 class hkbKeyframeBonesModifier {
 public:
     struct __declspec(align(16)) KeyframeInfo {
@@ -646,28 +370,5 @@ public:
         uint8_t m_isValid;
     };
 };
-
-// src: PC_PDB_2019 0x141ee9aa0
-template <>
-hkArrayBase<hkbKeyframeBonesModifier::KeyframeInfo>&
-hkArrayBase<hkbKeyframeBonesModifier::KeyframeInfo>::copyFromArray(
-    hkMemoryAllocator& alloc,
-    const hkArrayBase<hkbKeyframeBonesModifier::KeyframeInfo>& a,
-    hkTrait::TraitBool<false>)
-{
-    int32_t oldSize = m_size;
-    int32_t newSize = a.m_size;
-    int32_t common = (newSize > oldSize) ? oldSize : newSize;
-    int32_t cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < newSize) {
-        int32_t cap2 = 2 * cap;
-        int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
-        hkArrayUtil::_reserve(alloc, this, nextCap, sizeof(hkbKeyframeBonesModifier::KeyframeInfo));
-    }
-    destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, a.m_data, common);
-    construct(m_data + common, a.m_data + common, newSize - common);
-    m_size = newSize;
-    return *this;
-}
 }   // namespace ns_hkArrayBase_hkbKeyframeBonesModifier_KeyframeInfo_copyFromArray
+template hkArrayBase<ns_hkArrayBase_hkbKeyframeBonesModifier_KeyframeInfo_copyFromArray::hkbKeyframeBonesModifier::KeyframeInfo>& hkArrayBase<ns_hkArrayBase_hkbKeyframeBonesModifier_KeyframeInfo_copyFromArray::hkbKeyframeBonesModifier::KeyframeInfo>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<ns_hkArrayBase_hkbKeyframeBonesModifier_KeyframeInfo_copyFromArray::hkbKeyframeBonesModifier::KeyframeInfo>&, hkTrait::TraitBool<0>);

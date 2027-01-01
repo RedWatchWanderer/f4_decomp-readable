@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptInternalVDescTable in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <stdlib.h>
@@ -10,6 +11,7 @@
 #include "MemoryManager.h"
 #include "enums/BSCRC32.h"
 #include "layout/Internal_VDescTable.h"
+#include "BSFixedString.h"
 
 // @f4 0x142793f90  bsscript/BSScriptInternalVDescTable.cpp:38
 void** BSScript_Internal_VDescTable_ctor_BSScriptInternalVDescTable(layout::Internal_VDescTable* apThis)
@@ -35,7 +37,7 @@ void BSScript_Internal_VDescTable_dtor(void)
 namespace ns_BSScript_Internal_VDescTable_Adopt {
 uint64_t BSScript_Internal_VDescTable_RemoveTable();
 
-uint32_t BSScript_Internal_VDescTable_Adopt(layout::Internal_VDescTable* self, layout::Internal_VDescTable* arDescTable)
+void BSScript_Internal_VDescTable_Adopt(layout::Internal_VDescTable* self, layout::Internal_VDescTable* arDescTable)
 {
     BSScript_Internal_VDescTable_RemoveTable();
     layout::BSTTuple_BSFixedString* value2 = arDescTable->pEntries;
@@ -47,7 +49,6 @@ uint32_t BSScript_Internal_VDescTable_Adopt(layout::Internal_VDescTable* self, l
     arDescTable->pEntries = 0;
     arDescTable->usParamCount = 0;
     arDescTable->usTotalEntries = 0;
-    return 0;
 }
 }   // namespace ns_BSScript_Internal_VDescTable_Adopt
 
@@ -57,13 +58,6 @@ extern "C" unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* fence);
 extern "C" void MemoryManager_Deallocate(void* cbuffer, void* memory, bool zero);
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    const char* pData;
-};
 
 namespace BSScript {
 

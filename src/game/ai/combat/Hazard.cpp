@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/Hazard in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
@@ -36,6 +37,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -946,7 +948,7 @@ struct Hazard {
 
 struct VTable {
     char gap[0x140];
-    void (*Virtual)(void* self, bool arg);
+    void (*SetDelete)(void* self, bool arg);
 };
 
 // src: PC_PDB_2019 0x140fbb980
@@ -959,7 +961,7 @@ void Hazard::Update(float afDelta)
         if (IsFlag20())
             return;
         VTable* vt = *(VTable**)this;
-        vt->Virtual(this, true);
+        vt->SetDelete(this, true);
         return;
     }
 
@@ -1012,7 +1014,7 @@ extern unsigned char BGSHazard_RTTI_Type_Descriptor[];
 extern unsigned char TESBoundObject_RTTI_Type_Descriptor[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_Hazard;
 
-uint64_t Hazard_InitItemImpl(uint64_t self)
+void Hazard_InitItemImpl(uint64_t self)
 {
     TESObjectREFR_InitItemImpl();
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
@@ -1022,7 +1024,7 @@ uint64_t Hazard_InitItemImpl(uint64_t self)
     const uint32_t value6 = *reinterpret_cast<const uint32_t*>(callResult2 + 0xc4);
     *reinterpret_cast<uint32_t*>(self + 0x128) = value6;
     const uint64_t value8 = BSTSingletonSDMBase_pinstanceS_Hazard;
-    return Hazard_Manager_Add(value8, self);
+    Hazard_Manager_Add(value8, self);
 }
 }   // namespace ns_Hazard_InitItemImpl
 
@@ -1787,7 +1789,7 @@ struct Cls {
 
 struct Vtable {
     void* slot0;
-    void (*dtor)(void*);
+    void (*DeleteThis)(void*);
 };
 
 struct RefCounted {
@@ -1804,7 +1806,7 @@ extern "C" void Hazard_DetachLight(Cls* self)
         if (q != nullptr) {
             self->spLight = nullptr;
             if (_InterlockedDecrement(&q->refCount) == 0) {
-                q->vtable->dtor(q);
+                q->vtable->DeleteThis(q);
             }
         }
     }
@@ -2540,12 +2542,11 @@ float ProcessLists_GetSystemTimeClock(uint64_t, uint64_t, uint64_t, uint64_t);
 extern uint64_t BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern float fLastSpawnTime;
 
-float SetLastSpawnTime(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+void SetLastSpawnTime(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     const float systemTimeClock = ProcessLists_GetSystemTimeClock(value1, arg2, arg3, arg4);
     fLastSpawnTime = systemTimeClock;
-    return systemTimeClock;
 }
 }   // namespace ns_SetLastSpawnTime
 
@@ -3281,26 +3282,7 @@ void* ScalarDeletingDestructor(Hazard* object, unsigned int flags)
 }   // namespace ns_Hazard_scalar_deleting_dtor
 
 // @f4 0x140fbd900  bscore/BSTArray.inl:584
-struct UInt32Array
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t PushBack(const uint32_t& item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(uint32_t));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<uint32_t*>(allocator.data)[index]) uint32_t(item);
-		return index;
-	}
-};
-
-// Appends one value to the array, growing it through the heap allocator when needed; returns the new index.
-uint32_t BSTArray_Add_Hazard(UInt32Array* array, const layout::BSPointerHandle_Hazard* value)
-{
-	return array->PushBack(value->iBits);
-}
+template unsigned int BSTArray<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::Add(const BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>&);
 
 // @f4 0x140fbd960  bsmain/bspointerhandlemanager.h:383
 namespace ns_BSPointerHandleManagerInterface_Hazard_HandleManager_Destroy {
@@ -3389,35 +3371,10 @@ bool BGSHazard_IsFlagSet_Object::BGSHazard_IsFlagSet(uint32_t aeFlag)
 }
 
 // @f4 0x140fbda90  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_Hazard {
-struct BSPointerHandleHazardBSUntypedPointerHandle215;  // BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>
-
-// BSTArray<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
-struct BSPointerHandleHazardBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSPointerHandleHazardBSUntypedPointerHandle215Array::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 4  /* sizeof(BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>) */);
-}
-}   // namespace ns_BSTArray_MoveItems_Hazard
+template void BSTArray<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140fbdc00  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_Hazard(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 4);
-    array->elements.size -= count;
-}
+template void BSTArray<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x142ab5380  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hazard {
@@ -3426,7 +3383,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Haz
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hazard() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hazard() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3435,7 +3392,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hazard
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hazard);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hazard);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hazard
 

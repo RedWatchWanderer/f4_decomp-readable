@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorChargingMovement in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
@@ -23,6 +24,8 @@
 #include "types/BGSKeyword.h"
 #include "types/CombatDelegateBase.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140846430  game/ai/combat/CombatBehaviorChargingMovement.cpp:383
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -55,7 +58,7 @@ class bhkCharacterController {
 public:
   struct Methods {
     void *slots[74];
-    void (*SetPositionPointer)(bhkCharacterController *, void *, bool);
+    void (*SendEventOnNonSupportContactsImpl)(bhkCharacterController *, void *, bool);
   } *methods;
 };
 class Actor : public TESObjectREFR {
@@ -213,7 +216,7 @@ CombatBehaviorContextChargingMovement::CombatBehaviorContextChargingMovement()
   if (spattacker.pObject) {
     bhkCharacterController *pController = spattacker.pObject->GetCharController();
     if (pController)
-      pController->methods->SetPositionPointer(pController, spattacker.pObject->pCurrentProcess, true);
+      pController->methods->SendEventOnNonSupportContactsImpl(pController, spattacker.pObject->pCurrentProcess, true);
   }
 }
 }   // namespace ns_CombatBehaviorContextChargingMovement_ctor
@@ -851,14 +854,6 @@ namespace ns_CombatBehaviorContextChargingMovement_CalcInitialStompRoarChance {
 
 class HandleManager;
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pData;  // name guessed
-};
-
 class NiRefObject
 {
 public:
@@ -1458,16 +1453,6 @@ public:
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { class Event; }

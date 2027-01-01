@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatGroup in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -1017,23 +1018,6 @@ int CombatGroup::GetMaxTargetDetectionLevel() const
 
 // @f4 0x141029a80  game/ai/combat/CombatGroup.cpp:2448
 namespace ns_CombatGroup_CreateFlankingAvoidNodeArray {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() throw() {}
-  NiPoint3(float a, float b, float c) throw() : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &p) throw() : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3 operator+(const NiPoint3 &p) const throw() {
-    return NiPoint3(x + p.x, y + p.y, z + p.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &p) const throw() {
-    return NiPoint3(x - p.x, y - p.y, z - p.z);
-  }
-  NiPoint3 operator*(float f) const throw() {
-    return NiPoint3(x * f, y * f, z * f);
-  }
-  float SqrLength() const throw() { return x * x + y * y + z * z; }
-};
 extern float fMovementTargetAvoidCost_uValue_str;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;

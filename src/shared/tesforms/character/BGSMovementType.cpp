@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/BGSMovementType in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
@@ -1136,13 +1137,6 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_BGSMovementType_ctor(void* a
 
 // @f4 0x14056d540  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_BGSMovementType {
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& aOther);
-	~BSFixedString();
-	void* pData;
-};
 
 struct BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr
 {
@@ -1445,7 +1439,7 @@ void BSTScatterTableKernel_ConstructEntry_BGSMovementType(ChainTarget* apEntry, 
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSMovementType
 

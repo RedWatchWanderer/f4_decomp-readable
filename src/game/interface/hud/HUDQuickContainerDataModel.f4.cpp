@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDQuickContainerDataModel in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -3536,11 +3537,6 @@ extern "C" {
 struct SmallArr {
     uint8_t data[0x90];
     inline ~SmallArr() { BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_dtor(this); }
-};
-
-struct BSFixedString {
-    const char* pData;
-    inline ~BSFixedString() { BSFixedString_dtor(this); }
 };
 
 struct BSFixedStringCS {

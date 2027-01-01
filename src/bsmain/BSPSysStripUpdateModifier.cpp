@@ -64,12 +64,11 @@ void* BSPSysStripUpdateModifier_CreateClone(void* self, void* arg) {
 // @f4 0x141cfd670  bsmain/BSPSysStripUpdateModifier.cpp:107
 uint64_t NiPSysModifier_LoadBinary();
 
-uint64_t BSPSysStripUpdateModifier_LoadBinary(BSPSysStripUpdateModifier* self, NiStream* kStream)
+void BSPSysStripUpdateModifier_LoadBinary(BSPSysStripUpdateModifier* self, NiStream* kStream)
 {
     NiPSysModifier_LoadBinary();
     self->m_uiOrder = 0x1f40;
-    const uint64_t callResult2 = kStream->m_pkIstr->Read(reinterpret_cast<char*>(self) + 0x30, 4);
-    return callResult2;
+    kStream->m_pkIstr->Read(reinterpret_cast<char*>(self) + 0x30, 4);
 }
 
 // @f4 0x141cfd6c0  bsmain/BSPSysStripUpdateModifier.cpp:116

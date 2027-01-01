@@ -64,6 +64,7 @@
 #include "layout/BShkbHkxDB_DBTraits_ArgsType.h"
 #include "layout/Movement_TypeData.h"
 #include "layout/TESRace.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace BGSCharacterMorph { struct Group; }
@@ -4523,7 +4524,7 @@ struct Inner
 struct InnerVtbl
 {
     char pad000[8];
-    bool (*m_pfn8)(Inner* self, void* a2, int a3);   // 0x08
+    bool (*HasKeyword)(Inner* self, void* a2, int a3);   // 0x08
 };
 
 // The singleton's state.  src: reasoned name
@@ -4549,7 +4550,7 @@ bool TESRace::GetIsVampire()
     Singleton* p = (Singleton*)BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     if (p->m_p8b0 != NULL) {
         Inner* inner = (Inner*)((char*)this + 0x80);
-        if (inner->m_pVtbl->m_pfn8(inner, p->m_p8b0, 0)) return true;
+        if (inner->m_pVtbl->HasKeyword(inner, p->m_p8b0, 0)) return true;
     }
     return false;
 }
@@ -10407,11 +10408,6 @@ struct Object
     Base base;
 };
 
-struct BSFixedString
-{
-    void* pData;
-};
-
 struct LoadedSubGraphData
 {
     Object ActorKeywordA;
@@ -11312,209 +11308,31 @@ void* TESRace_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESRace_scalar_deleting_dtor
 
 // @f4 0x14060e140  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Add_TESRace {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Add_TESRace(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Add_TESRace
+namespace BGSCharacterMorph { struct Group; }
+template unsigned int BSTArray<BGSCharacterMorph::Group*, BSTArrayHeapAllocator>::Add(BGSCharacterMorph::Group* const&);
 
 // @f4 0x14060e1a0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSColorForm_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSColorForm_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSColorForm_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BGSColorForm*, BSTArrayHeapAllocator>::Add(BGSColorForm* const&);
 
 // @f4 0x14060e200  bscore/BSTArray.inl:602
-namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Add_TESRace {
-// The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Add_TESRace(KeywordPointerArray* array, Keyword* const& amValue)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Add_TESRace
+template unsigned int BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>::Add(BGSHeadPart*&&);
 
 // @f4 0x14060e260  bscore/BSTArray.inl:602
-namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_Add_TESRace {
-// BSTArray<BGSKeyword *, BSScrapArrayAllocator>::Add  // src: PDB 1.10.155
-
-extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-class ScrapHeap;        // src: PDB 1.10.155
-struct BGSKeyword;      // src: PDB 1.10.155
-
-// BSScrapArrayAllocator  // src: PDB 1.10.155
-struct BSTArray_BGSKeyword_ptr_BSScrapArrayAllocator {
-    ScrapHeap* pScrapHeap;
-    BGSKeyword** pBuffer;
-    uint32_t uiAllocSize;
-};
-
-// BSTArray<BGSKeyword *, BSScrapArrayAllocator>  // src: PDB 1.10.155
-struct KeywordScrapArray {
-    BSTArray_BGSKeyword_ptr_BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator>  // src: PDB 1.10.155
-struct ScrapAllocatorFunctor {
-    const void* __vftable;
-    BSTArray_BGSKeyword_ptr_BSScrapArrayAllocator* pAllocator;
-};
-
-int BSTArrayBase_AddUninitialized(BSTArrayBase* array, ScrapAllocatorFunctor* functor, uint32_t capacity, uint32_t itemSize);
-
-uint32_t BSTArray_BGSKeyword_BSScrapArrayAllocator_Add_TESRace(KeywordScrapArray* self, BGSKeyword** amValue)
-{
-    ScrapAllocatorFunctor functor;
-    functor.__vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    functor.pAllocator = &self->allocator;
-    uint32_t uiAllocSize = self->allocator.uiAllocSize;
-    uint32_t iindex = BSTArrayBase_AddUninitialized(&self->base, &functor, uiAllocSize, 8);
-    BGSKeyword** ploc = &self->allocator.pBuffer[iindex];
-    if (ploc != nullptr)
-        *ploc = *amValue;
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_Add_TESRace
+template unsigned int BSTArray<BGSKeyword*, BSScrapArrayAllocator>::Add(BGSKeyword*&&);
 
 // @f4 0x14060e2c0  bscore/BSTArray.inl:602
-namespace ns_BSTArray_BGSTextureSet_BSTArrayHeapAllocator_Add_TESRace {
-// The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_BGSTextureSet_BSTArrayHeapAllocator_Add_TESRace(KeywordPointerArray* array, Keyword* const& amValue)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSTextureSet_BSTArrayHeapAllocator_Add_TESRace
+template unsigned int BSTArray<BGSTextureSet*, BSTArrayHeapAllocator>::Add(BGSTextureSet*&&);
 
 // @f4 0x14060e320  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSTextureSet_BSTArrayHeapAllocator_Add_TESRace_2 {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSTextureSet_BSTArrayHeapAllocator_Add_TESRace_2(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSTextureSet_BSTArrayHeapAllocator_Add_TESRace_2
+template unsigned int BSTArray<BGSTextureSet*, BSTArrayHeapAllocator>::Add(BGSTextureSet* const&);
 
 // @f4 0x14060e380  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSCharacterMorph_FacialBoneRegion_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSCharacterMorph_FacialBoneRegion_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSCharacterMorph_FacialBoneRegion_BSTArrayHeapAllocator_Add
+namespace BGSCharacterMorph { class FacialBoneRegion; }
+template unsigned int BSTArray<BGSCharacterMorph::FacialBoneRegion*, BSTArrayHeapAllocator>::Add(BGSCharacterMorph::FacialBoneRegion* const&);
 
 // @f4 0x14060e3e0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TESNPC_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_TESNPC_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_TESNPC_BSTArrayHeapAllocator_Add
+class TESNPC;
+template unsigned int BSTArray<TESNPC*, BSTArrayHeapAllocator>::Add(TESNPC* const&);
 
 // @f4 0x14060e440  bscore/BSTArray.inl:584
 namespace ns_BSTArray_TESRace_MOVEMENT_SPEED_OVERRIDE_BSTArrayHeapAllocator_Add {
@@ -11626,148 +11444,46 @@ void FacialBoneRegion::BGSCharacterMorph_FacialBoneRegion_AddAssociatedMorphSlid
 }   // namespace ns_BGSCharacterMorph_FacialBoneRegion_AddAssociatedMorphSlider
 
 // @f4 0x14060e610  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_AddUninitialized_TESRace {
-struct BGSCharacterMorph_Group;  // BGSCharacterMorph::Group
-
-// BSTArray<BGSCharacterMorph::Group*, BSTArrayHeapAllocator>
-struct BGSCharacterMorph_GroupPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSCharacterMorph_GroupPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSCharacterMorph_Group*));
-}
-}   // namespace ns_BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_AddUninitialized_TESRace
+namespace BGSCharacterMorph { struct Group; }
+template unsigned int BSTArray<BGSCharacterMorph::Group*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14060e650  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSColorForm_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSColorForm;  // BGSColorForm
-
-// BSTArray<BGSColorForm*, BSTArrayHeapAllocator>
-struct BGSColorFormPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSColorFormPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSColorForm*));
-}
-}   // namespace ns_BSTArray_BGSColorForm_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BGSColorForm*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14060e690  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSTextureSet_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSTextureSet;  // BGSTextureSet
-
-// BSTArray<BGSTextureSet*, BSTArrayHeapAllocator>
-struct BGSTextureSetPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSTextureSetPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSTextureSet*));
-}
-}   // namespace ns_BSTArray_BGSTextureSet_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BGSTextureSet*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14060e6d0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BGSCharacterMorph {
-struct BGSCharacterMorph_FacialBoneRegion;  // BGSCharacterMorph::FacialBoneRegion
-
-// BSTArray<BGSCharacterMorph::FacialBoneRegion*, BSTArrayHeapAllocator>
-struct BGSCharacterMorph_FacialBoneRegionPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSCharacterMorph_FacialBoneRegionPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSCharacterMorph_FacialBoneRegion*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BGSCharacterMorph
+namespace BGSCharacterMorph { class FacialBoneRegion; }
+template unsigned int BSTArray<BGSCharacterMorph::FacialBoneRegion*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14060e710  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESNPC_BSTArrayHeapAllocator_AddUninitialized {
-struct TESNPC;  // TESNPC
-
-// BSTArray<TESNPC*, BSTArrayHeapAllocator>
-struct TESNPCPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESNPCPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESNPC*));
-}
-}   // namespace ns_BSTArray_TESNPC_BSTArrayHeapAllocator_AddUninitialized
+class TESNPC;
+template unsigned int BSTArray<TESNPC*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14060e750  bscore/BSTArray.inl:731
 namespace ns_BSTArray_EquipSlotData_BSTArrayHeapAllocator_AddUninitialized {
-struct EquipSlotData;  // EquipSlotData
-
-// BSTArray<EquipSlotData, BSTArrayHeapAllocator>
-struct EquipSlotDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct EquipSlotData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t EquipSlotDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(EquipSlotData) */);
-}
 }   // namespace ns_BSTArray_EquipSlotData_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_EquipSlotData_BSTArrayHeapAllocator_AddUninitialized::EquipSlotData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14060e790  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TESRace {
-struct TESRace_MOVEMENT_SPEED_OVERRIDE;  // TESRace::MOVEMENT_SPEED_OVERRIDE
-
-// BSTArray<TESRace::MOVEMENT_SPEED_OVERRIDE, BSTArrayHeapAllocator>
-struct TESRace_MOVEMENT_SPEED_OVERRIDEArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct MOVEMENT_SPEED_OVERRIDE {
+    uint64_t f[15];   // size 0x78
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESRace_MOVEMENT_SPEED_OVERRIDEArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 120  /* sizeof(TESRace::MOVEMENT_SPEED_OVERRIDE) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_TESRace
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_TESRace::MOVEMENT_SPEED_OVERRIDE, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14060e7d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSCharacterMorph_Preset;  // BGSCharacterMorph::Preset
-
-// BSTArray<BGSCharacterMorph::Preset, BSTArrayHeapAllocator>
-struct BGSCharacterMorph_PresetArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct Preset {
+    uint64_t f[4];   // size 0x20
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSCharacterMorph_PresetArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(BGSCharacterMorph::Preset) */);
-}
 }   // namespace ns_BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_AddUninitialized::Preset, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14060e810  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_Slider {
@@ -11854,109 +11570,22 @@ void* BSTScatterTableHeapAllocator_Allocate_BoneBaseScales(ArrayAllocator*, uint
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BoneBaseScales
 
 // @f4 0x14060e950  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Clear_TESRace {
-struct BGSCharacterMorph_Group;  // BGSCharacterMorph::Group
-
-// BSTArray<BGSCharacterMorph::Group*, BSTArrayHeapAllocator>
-struct BGSCharacterMorph_GroupPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSCharacterMorph_GroupPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Clear_TESRace
+namespace BGSCharacterMorph { struct Group; }
+template void BSTArray<BGSCharacterMorph::Group*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14060e980  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSColorForm_BSTArrayHeapAllocator_Clear {
-struct BGSColorForm;  // BGSColorForm
-
-// BSTArray<BGSColorForm*, BSTArrayHeapAllocator>
-struct BGSColorFormPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSColorFormPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSColorForm_BSTArrayHeapAllocator_Clear
+template void BSTArray<BGSColorForm*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14060e9b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSTextureSet_BSTArrayHeapAllocator_Clear {
-struct BGSTextureSet;  // BGSTextureSet
-
-// BSTArray<BGSTextureSet*, BSTArrayHeapAllocator>
-struct BGSTextureSetPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSTextureSetPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSTextureSet_BSTArrayHeapAllocator_Clear
+template void BSTArray<BGSTextureSet*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14060e9e0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSCharacterMorph_FacialBoneRegion_BSTArrayHeapAllocator_Clear {
-struct BGSCharacterMorph_FacialBoneRegion;  // BGSCharacterMorph::FacialBoneRegion
-
-// BSTArray<BGSCharacterMorph::FacialBoneRegion*, BSTArrayHeapAllocator>
-struct BGSCharacterMorph_FacialBoneRegionPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSCharacterMorph_FacialBoneRegionPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSCharacterMorph_FacialBoneRegion_BSTArrayHeapAllocator_Clear
+namespace BGSCharacterMorph { class FacialBoneRegion; }
+template void BSTArray<BGSCharacterMorph::FacialBoneRegion*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14060ea10  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESNPC_BSTArrayHeapAllocator_Clear {
-struct TESNPC;  // TESNPC
-
-// BSTArray<TESNPC*, BSTArrayHeapAllocator>
-struct TESNPCPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESNPCPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESNPC_BSTArrayHeapAllocator_Clear
+class TESNPC;
+template void BSTArray<TESNPC*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14060ea40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_AnimationStanceNodeLocationData_NiPoint3 {
@@ -12082,24 +11711,11 @@ void ScrapEntryArray::BSTArray_Clear_InteractionUtils(bool abFreeMemory)
 
 // @f4 0x14060eb90  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_TESRace_MOVEMENT_SPEED_OVERRIDE_BSTArrayHeapAllocator_Clear {
-struct TESRace_MOVEMENT_SPEED_OVERRIDE;  // TESRace::MOVEMENT_SPEED_OVERRIDE
-
-// BSTArray<TESRace::MOVEMENT_SPEED_OVERRIDE, BSTArrayHeapAllocator>
-struct TESRace_MOVEMENT_SPEED_OVERRIDEArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct MOVEMENT_SPEED_OVERRIDE {
+    uint64_t f[15];   // size 0x78
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESRace_MOVEMENT_SPEED_OVERRIDEArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_TESRace_MOVEMENT_SPEED_OVERRIDE_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_TESRace_MOVEMENT_SPEED_OVERRIDE_BSTArrayHeapAllocator_Clear::MOVEMENT_SPEED_OVERRIDE, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14060ebc0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_Clear {
@@ -12230,7 +11846,7 @@ void BSTScatterTableKernel_ConstructEntry_BONE_MODIFIER_MIN_MAX(ChainTarget* apE
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BONE_MODIFIER_MIN_MAX
 
@@ -12810,26 +12426,11 @@ int64_t BSTArray_GetIndex_BGSCharacterMorph(uintptr_t rcx, uintptr_t aWhere)
 
 // @f4 0x14060f620  bscore/BSTArray.inl:546
 namespace ns_BSTArray_EquipSlotData_BSTArrayHeapAllocator_GetLast {
-struct EquipSlotData
-{
-    uint8_t data[0x10];
+struct EquipSlotData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Reasoned: a BSTArray (data at 0x00, size at 0x10); its last entry.
-struct BSTArray_EquipSlotData
-{
-    EquipSlotData* BSTArray_EquipSlotData_BSTArrayHeapAllocator_GetLast();
-
-    EquipSlotData* pBuffer;     // 0x00
-    uint64_t      capacity; // 0x08
-    uint32_t      iSize;     // 0x10
-};
-
-EquipSlotData* BSTArray_EquipSlotData::BSTArray_EquipSlotData_BSTArrayHeapAllocator_GetLast()
-{
-    return &pBuffer[iSize - 1];
-}
 }   // namespace ns_BSTArray_EquipSlotData_BSTArrayHeapAllocator_GetLast
+template ns_BSTArray_EquipSlotData_BSTArrayHeapAllocator_GetLast::EquipSlotData& BSTArray<ns_BSTArray_EquipSlotData_BSTArrayHeapAllocator_GetLast::EquipSlotData, BSTArrayHeapAllocator>::GetLast();
 
 // @f4 0x14060f630  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_Slider {
@@ -13109,125 +12710,41 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESRace_Hash(void* unused, const uint6
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_TESRace_Hash
 
 // @f4 0x14060f9a0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_InitialReserve_TESRace {
-extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
-
-void BSTArray_BGSKeyword_BSScrapArrayAllocator_InitialReserve_TESRace(void* self, uint32_t aiReserveSize)
-{
-    DispatchView view = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_InitialReserve_TESRace
+template bool BSTArray<BGSKeyword*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14060fa60  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_MoveItems {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_MoveItems
+namespace BGSCharacterMorph { struct Group; }
+template void BSTArray<BGSCharacterMorph::Group*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14060fa90  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSColorForm_BSTArrayHeapAllocator_MoveItems {
-struct BGSColorForm;  // BGSColorForm
-
-// BSTArray<BGSColorForm*, BSTArrayHeapAllocator>
-struct BGSColorFormPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSColorFormPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSColorForm*));
-}
-}   // namespace ns_BSTArray_BGSColorForm_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BGSColorForm*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14060fac0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSTextureSet_BSTArrayHeapAllocator_MoveItems {
-struct BGSTextureSet;  // BGSTextureSet
-
-// BSTArray<BGSTextureSet*, BSTArrayHeapAllocator>
-struct BGSTextureSetPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSTextureSetPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSTextureSet*));
-}
-}   // namespace ns_BSTArray_BGSTextureSet_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BGSTextureSet*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14060faf0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BGSCharacterMorph {
-struct BGSCharacterMorph_FacialBoneRegion;  // BGSCharacterMorph::FacialBoneRegion
-
-// BSTArray<BGSCharacterMorph::FacialBoneRegion*, BSTArrayHeapAllocator>
-struct BGSCharacterMorph_FacialBoneRegionPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSCharacterMorph_FacialBoneRegionPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSCharacterMorph_FacialBoneRegion*));
-}
-}   // namespace ns_BSTArray_MoveItems_BGSCharacterMorph
+namespace BGSCharacterMorph { class FacialBoneRegion; }
+template void BSTArray<BGSCharacterMorph::FacialBoneRegion*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14060fb20  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_TESNPC_BSTArrayHeapAllocator_MoveItems {
-struct TESNPC;  // TESNPC
-
-// BSTArray<TESNPC*, BSTArrayHeapAllocator>
-struct TESNPCPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void TESNPCPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(TESNPC*));
-}
-}   // namespace ns_BSTArray_TESNPC_BSTArrayHeapAllocator_MoveItems
+class TESNPC;
+template void BSTArray<TESNPC*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14060fb50  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_EquipSlotData_BSTArrayHeapAllocator_MoveItems {
-struct EquipSlotData;  // EquipSlotData
-
-// BSTArray<EquipSlotData, BSTArrayHeapAllocator>
-struct EquipSlotDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct EquipSlotData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void EquipSlotDataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(EquipSlotData) */);
-}
 }   // namespace ns_BSTArray_EquipSlotData_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_EquipSlotData_BSTArrayHeapAllocator_MoveItems::EquipSlotData, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14060fb80  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_TESRace_MOVEMENT_SPEED_OVERRIDE_BSTArrayHeapAllocator_MoveItems {
-struct TESRace_MOVEMENT_SPEED_OVERRIDE;  // TESRace::MOVEMENT_SPEED_OVERRIDE
-
-// BSTArray<TESRace::MOVEMENT_SPEED_OVERRIDE, BSTArrayHeapAllocator>
-struct TESRace_MOVEMENT_SPEED_OVERRIDEArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct MOVEMENT_SPEED_OVERRIDE {
+    uint64_t f[15];   // size 0x78
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void TESRace_MOVEMENT_SPEED_OVERRIDEArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 120  /* sizeof(TESRace::MOVEMENT_SPEED_OVERRIDE) */);
-}
 }   // namespace ns_BSTArray_TESRace_MOVEMENT_SPEED_OVERRIDE_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_TESRace_MOVEMENT_SPEED_OVERRIDE_BSTArrayHeapAllocator_MoveItems::MOVEMENT_SPEED_OVERRIDE, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14060fbb0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_Slider {
@@ -14179,23 +13696,8 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BoneBaseScales() {
 }   // namespace ns_BSTScatterTableBase_Rehash_BoneBaseScales
 
 // @f4 0x1406103c0  bscore/BSTArray.inl:1040
-void BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+namespace BGSCharacterMorph { struct Group; }
+template void BSTArray<BGSCharacterMorph::Group*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140610420  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_BGSColorForm_BSTArrayHeapAllocator_Remove {
@@ -14219,65 +13721,15 @@ void BSTArray_BGSColorForm_BSTArrayHeapAllocator_Remove(void* storage, uint32_t 
 }   // namespace ns_BSTArray_BGSColorForm_BSTArrayHeapAllocator_Remove
 
 // @f4 0x140610480  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_BGSTextureSet_BSTArrayHeapAllocator_Remove {
-void BSTArray_BGSTextureSet_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (aiHowMany == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
-                                  array->elements.size - aiIndex - aiHowMany, 8);
-        array->elements.size -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_BGSTextureSet_BSTArrayHeapAllocator_Remove
+template void BSTArray<BGSTextureSet*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1406104e0  bscore/BSTArray.inl:1040
-void BSTArray_BGSCharacterMorph_FacialBoneRegion_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+namespace BGSCharacterMorph { class FacialBoneRegion; }
+template void BSTArray<BGSCharacterMorph::FacialBoneRegion*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140610540  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_TESNPC_BSTArrayHeapAllocator_Remove {
-void BSTArray_TESNPC_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (aiHowMany == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
-                                  array->elements.size - aiIndex - aiHowMany, 8);
-        array->elements.size -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_TESNPC_BSTArrayHeapAllocator_Remove
+class TESNPC;
+template void BSTArray<TESNPC*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1406105a0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_EquipSlotData_BSTArrayHeapAllocator_Remove {
@@ -14493,21 +13945,8 @@ BSTArrayIterator_BGSCharacterMorph_FacialBoneRegion_ptr PointerArray::BSTArray_R
 }   // namespace ns_BSTArray_RemoveFast_BGSCharacterMorph_FacialBoneRegion_BSTArrayIterator
 
 // @f4 0x140610890  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BGSCharacterMorph_FacialBoneRegion_uint {
-void BSTArray_RemoveFast_BGSCharacterMorph_FacialBoneRegion_uint(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BGSCharacterMorph_FacialBoneRegion_uint
+namespace BGSCharacterMorph { class FacialBoneRegion; }
+template void BSTArray<BGSCharacterMorph::FacialBoneRegion*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1406108f0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_EquipSlotData_BSTArrayHeapAllocator_RemoveFast {
@@ -14551,20 +13990,11 @@ void BSTArray_EquipSlotData_BSTArrayHeapAllocator_RemoveFast(BSTArray_EquipSlotD
 
 // @f4 0x1406109a0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESRace {
-void BSTArray_RemoveFast_TESRace(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 120);
-    array->elements.size -= aiHowMany;
-}
+struct MOVEMENT_SPEED_OVERRIDE {
+    uint64_t f[15];   // size 0x78
+};
 }   // namespace ns_BSTArray_RemoveFast_TESRace
+template void BSTArray<ns_BSTArray_RemoveFast_TESRace::MOVEMENT_SPEED_OVERRIDE, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140610a00  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_TESRace {
@@ -14588,42 +14018,15 @@ void InsertHashedName(BSTScatterTableBase* table, const char** aKey)
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_TESRace
 
 // @f4 0x140610a50  bscore/BSTArray.inl:451
-namespace ns_BSTArray_BGSTextureSet_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BGSTextureSet_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BGSTextureSet_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_BGSTextureSet_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<BGSTextureSet*, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140610a90  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct Preset {
+    uint64_t f[4];   // size 0x20
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 32);
-}
 }   // namespace ns_BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_SetAllocSize::Preset, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140610b60  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BGSCharacterMorph_Slider_BSTScatterTableHeapAllocator {

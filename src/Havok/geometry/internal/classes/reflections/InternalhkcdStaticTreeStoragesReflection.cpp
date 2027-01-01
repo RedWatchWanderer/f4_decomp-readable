@@ -65,16 +65,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void cleanupLoadedObjecthkcdStaticTreeDynamicStorage4(ValueBuffer* p)
 {
-    int32_t count = p->count;
-    p->unk08 = 0;
+    int32_t count = p->m_capacityAndFlags;
+    p->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(p->data, bytes);
+        allocator->bufFree(p->m_data, bytes);
     }
-    p->data = 0;
-    p->count = static_cast<int32_t>(0x80000000u);
+    p->m_data = 0;
+    p->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_cleanupLoadedObjecthkcdStaticTreeDynamicStorage4
 
@@ -503,7 +503,7 @@ struct Codec3Axis5
 struct AllocVtable
 {
 	void* pad00[4];
-	void (*m_deallocate)(void* a_allocator, void* a_data, unsigned int a_size);
+	void (*bufFree)(void* a_allocator, void* a_data, unsigned int a_size);
 };
 
 extern void* hkContainerHeapAllocator_s_alloc;
@@ -526,7 +526,7 @@ void* hkcdStaticTree_DynamicStorage_scalar_deleting_dtor_Codec3Axis5(hkcdStaticT
 		unsigned int size = cap & 0x3fffffffU;
 		size += size * 4;
 		AllocVtable* vtable = *(AllocVtable**)&hkContainerHeapAllocator_s_alloc;
-		vtable->m_deallocate(&hkContainerHeapAllocator_s_alloc, data, size);
+		vtable->bufFree(&hkContainerHeapAllocator_s_alloc, data, size);
 	}
 	self->m_data = 0;
 	self->m_capacityAndFlags = 0x80000000U;

@@ -2586,10 +2586,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProjectile {
 extern float fHk2BSScaleSC_BGSProjectile;
 extern float fBS2HkScaleSC_BGSProjectile;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSProjectile()
+void init_bhkConvert_fBS2HkScaleSC_BGSProjectile()
 {
     fBS2HkScaleSC_BGSProjectile = 1.0f / fHk2BSScaleSC_BGSProjectile;
-    return 1.0f / fHk2BSScaleSC_BGSProjectile;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProjectile
 

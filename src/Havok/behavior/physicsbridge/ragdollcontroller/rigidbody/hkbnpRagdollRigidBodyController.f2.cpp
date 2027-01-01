@@ -80,7 +80,7 @@ struct hkbRagdollControllerData
 class hknpRagdollController : public hkReferencedObject
 {
 public:
-    virtual void UnknownVirtual04() = 0;
+    virtual void driveToPose() = 0;
 
     hkRefPtr<hknpRagdoll> uiUnknown10;  // meaning unknown
     float uiUnknown18;  // meaning unknown
@@ -147,7 +147,7 @@ void hkbnpRagdollRigidBodyController::driveToPose(hkbRagdollControllerData const
         hknpRagdollKeyFrameHierarchyController* controller = m_controller;
         controller->m_keyFrameData_m_worldFromRoot = *data.m_worldFromModel;
         controller->m_ragdollControl_m_deltaTime = deltaTime;
-        m_controller->UnknownVirtual04();
+        m_controller->driveToPose();
 
         m_controller->uiUnknown20._setDataUnchecked(nullptr, 0, 0);
         boneWeights._setDataUnchecked(oldBoneWeights, 0, oldCapacity);

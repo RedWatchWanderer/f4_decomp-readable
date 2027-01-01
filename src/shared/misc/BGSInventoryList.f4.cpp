@@ -2,6 +2,8 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "enums/BSContainer.h"
+#include "MemoryManager.h"
 #include "BaseFormComponent.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
@@ -1597,6 +1599,97 @@ void BGSInventoryList::RemoveItem(uint32_t auiIndex) {
     }
 }
 }   // namespace ns_BGSInventoryList_RemoveItem
+
+// @f4 0x1401ad9c0  shared/misc/BGSInventoryList.cpp:48
+namespace ns_BGSInventoryList_lambda_3e19872c_operator_call {
+template <class T> inline T BSMAX(T aFirst, T aSecond) { return aFirst < aSecond ? aSecond : aFirst; }
+
+class TESBoundObject : public TESForm {};
+// TESForm::GetFormComponent, the one for an object that may be changed.
+BaseFormComponent* TESForm_GetFormComponent_2(TESForm*, unsigned int);
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    template <class A, class B, class C> unsigned int Add(A, B, C);
+};
+
+class ExtraDataList : public BSIntrusiveRefCounted
+{
+public:
+    ExtraDataList();
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    TBO_InstanceData* CreateInstanceData(TESBoundObject*, bool);
+
+    BaseExtraList ExtraData;
+    BSReadWriteLock ExtraRWLock;
+};
+
+namespace BGSMod { namespace Template {
+class Item;
+struct INSTANCE_FILTER;
+class Items : public BaseFormComponent
+{
+public:
+    static bool CreateInstanceDataForObjectAndExtra(TESBoundObject&, ExtraDataList&, const INSTANCE_FILTER*, bool);
+
+    BSTArray<Item*> ItemA;
+};
+}}   // namespace BGSMod::Template
+
+namespace BGSInventoryListEvent { class Event; }
+
+class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event>
+{
+public:
+    void AddItem(TESBoundObject*, unsigned int, ExtraDataList*, unsigned short);
+
+    BSTArray<BGSInventoryItem> DataA;
+};
+
+class ContainerItemExtra;
+class ContainerObject
+{
+public:
+    int i_count;
+    TESBoundObject* pObj;
+    ContainerItemExtra* pItemExtra;
+};
+
+// src: PC_PDB_2019 0x1401ad9c0
+// The lambda of BGSInventoryList::BuildFromContainer: puts one entry of the container into the inventory. An object that can have
+// modifications gets extra data of its own for each piece.
+struct lambda_3e19872cdd7ba1f74cc79c25dd728fb9
+{
+    BGSInventoryList* __this;
+    BSContainer::ForEachResult operator()(const ContainerObject* apObject) const;
+};
+
+BSContainer::ForEachResult lambda_3e19872cdd7ba1f74cc79c25dd728fb9::operator()(const ContainerObject* apObject) const
+{
+    if (apObject)
+    {
+        BGSMod::Template::Items* ptemplatedata = static_cast<BGSMod::Template::Items*>(TESForm_GetFormComponent_2(apObject->pObj, 'TJBO'));
+        if (ptemplatedata && ptemplatedata->ItemA.size)
+        {
+            for (int i = 0; i < apObject->i_count; i++)
+            {
+                ExtraDataList* pnewItemExtra = new ExtraDataList;
+                BGSMod::Template::Items::CreateInstanceDataForObjectAndExtra(*apObject->pObj, *pnewItemExtra, nullptr, false);
+                pnewItemExtra->CreateInstanceData(apObject->pObj, true);
+                __this->AddItem(apObject->pObj, 1, pnewItemExtra, 0);
+            }
+        }
+        else if (apObject->pObj->cFormType != ENUM_FORM_ID::LVLI_ID)
+        {
+            ExtraDataList* pextra = new ExtraDataList;
+            __this->DataA.Add(apObject->pObj, pextra, BSMAX<unsigned int>(apObject->i_count, 1));
+        }
+    }
+    return BSContainer::Continue;
+}
+}   // namespace ns_BGSInventoryList_lambda_3e19872c_operator_call
 
 // @f4 0x1401adc30  shared/misc/BGSInventoryList.cpp:142
 namespace ns_BGSInventoryList_lambda_6706c004_operator_call {

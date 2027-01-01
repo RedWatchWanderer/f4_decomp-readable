@@ -198,7 +198,7 @@ public:
     virtual void unknown0a8();
     virtual void unknown0b0();
     virtual void unknown0b8();
-    virtual void unknown0c0(uint32_t context, uint32_t value, bool flag);
+    virtual void Advance(uint32_t context, uint32_t value, bool flag);
 };
 
 struct IMenu
@@ -213,7 +213,7 @@ struct IMenu
 void IMenu::DoAdvanceMovie(uint32_t afTimeDelta)
 {
     _InterlockedIncrement((long*)&AdvanceWithoutRenderCount);
-    pUIMovie->unknown0c0(afTimeDelta, 2, true);
+    pUIMovie->Advance(afTimeDelta, 2, true);
 }
 }   // namespace ns_IMenu_DoAdvanceMovie
 
@@ -520,11 +520,45 @@ struct Handle {
     }
 };
 
+namespace Scaleform {
+namespace GFx {
+struct Movie {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual Handle* GetDisplayHandle();
+};
+}
+}
+
 extern "C" void IMenu_DisplayMenu(IMenu* self, bool abRenderMenu)
 {
     void* obj = *(void* *)&((fields::IMenu *)self)->pUIMovie_pObject;
     if (obj) {
-        Handle* src = ((Handle*(*)(void*))(*(void***)obj)[26])(obj);
+        Handle* src = reinterpret_cast<Scaleform::GFx::Movie*>(obj)->GetDisplayHandle();
         Handle h(*src);
         BSScaleformRenderer_DisplayMovie(*(void**)(BSTSingletonSDMBase_pinstanceS_BSScaleformManager + 0x18), &h, abRenderMenu && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->flag != 0);
         _InterlockedExchange((long*)((uint8_t*)self + 0x5c), 0);
@@ -759,7 +793,7 @@ public:
 uint64_t SWFToCodeFunctionHandler_UnregisterCodeObject(uint64_t, uint64_t);
 uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, uint64_t);
 
-uint32_t IMenu_ReleaseMenu(uint64_t self)
+void IMenu_ReleaseMenu(uint64_t self)
 {
     reinterpret_cast<IMenu*>(self)->OnMenuDisplayStateChanged();
     SWFToCodeFunctionHandler_UnregisterCodeObject(self, self + 0x20);
@@ -770,10 +804,9 @@ uint32_t IMenu_ReleaseMenu(uint64_t self)
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value6, self + 0x20, value5);
         *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint32_t*>(self + 0x28) = 0;
-        return 0;
+        return;
     }
     *reinterpret_cast<uint32_t*>(self + 0x28) = 0;
-    return 0;
 }
 }   // namespace ns_IMenu_ReleaseMenu
 
@@ -875,11 +908,10 @@ public:
     virtual uint64_t CacheShaderFXQuadsForRenderer_Impl() = 0;
 };
 
-uint64_t IMenu_CacheShaderFXQuadsForRenderer(uint64_t self)
+void IMenu_CacheShaderFXQuadsForRenderer(uint64_t self)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->CacheShaderFXQuadsForRenderer_Impl();
     *reinterpret_cast<uint8_t*>(self + 0x62) = static_cast<uint8_t>(callResult1);
-    return callResult1;
 }
 
 // @f4 0x14210f9f0  bsmenu/IMenu.cpp:299

@@ -1,8 +1,10 @@
 // Functions of shared/tesforms/character/BGSBodyPartData in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "BSFixedString.h"
 
 // @f4 0x14055f080  shared/tesforms/character/BGSBodyPartData.cpp:60
 namespace ns_BGSBodyPartData_dtor {
@@ -14,13 +16,6 @@ extern char BGSBodyPartData_vftable_TESForm[];
 extern char BGSBodyPartData_vftable_TESModel[];
 extern char BGSBodyPartData_vftable_BGSPreloadable[];
 extern char BaseFormComponent_vftable[];
-
-class BSFixedString
-{
-public:
-    void* pData;
-    ~BSFixedString() { BSFixedString_dtor(this); }
-};
 
 class HitReactionData
 {

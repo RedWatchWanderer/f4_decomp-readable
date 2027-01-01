@@ -333,7 +333,7 @@ extern NiRTTI BSSegmentedTriShape_ms_RTTI;
 extern const NiRTTI NiTriShape_ms_RTTI;
 NiRTTI* NiRTTI_ctor(NiRTTI* type, const char* name, const NiRTTI* baseType);
 
-NiRTTI* init_BSSegmentedTriShape_ms_RTTI()
+void init_BSSegmentedTriShape_ms_RTTI()
 {
-    return NiRTTI_ctor(&BSSegmentedTriShape_ms_RTTI, "BSSegmentedTriShape", &NiTriShape_ms_RTTI);
+    NiRTTI_ctor(&BSSegmentedTriShape_ms_RTTI, "BSSegmentedTriShape", &NiTriShape_ms_RTTI);
 }

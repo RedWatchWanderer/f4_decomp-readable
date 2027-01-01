@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/BarrierProjectile in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -31,6 +32,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 // @f4 0x140fa2db0  game/ai/combat/BarrierProjectile.cpp:53
 namespace ns_BarrierProjectile_ctor {
@@ -1080,24 +1082,11 @@ void* Projectile_ImpactData_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140fa3eb0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BarrierProjectile_CollisionData_BSTArrayHeapAllocator_Clear {
-struct BarrierProjectile_CollisionData;  // BarrierProjectile::CollisionData
-
-// BSTArray<BarrierProjectile::CollisionData, BSTArrayHeapAllocator>
-struct BarrierProjectile_CollisionDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct CollisionData {
+    uint64_t f[1];   // size 0x8
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BarrierProjectile_CollisionDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BarrierProjectile_CollisionData_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BarrierProjectile_CollisionData_BSTArrayHeapAllocator_Clear::CollisionData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140fa3ee0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_Clear {
@@ -1191,19 +1180,11 @@ bool BarrierProjectile_IsBarrierProjectile(const BarrierProjectile*)
 
 // @f4 0x140fa3fc0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BarrierProjectile_CollisionData_BSTArrayHeapAllocator_MoveItems {
-struct BarrierProjectile_CollisionData;  // BarrierProjectile::CollisionData
-
-// BSTArray<BarrierProjectile::CollisionData, BSTArrayHeapAllocator>
-struct BarrierProjectile_CollisionDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct CollisionData {
+    uint64_t f[1];   // size 0x8
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BarrierProjectile_CollisionDataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(BarrierProjectile::CollisionData) */);
-}
 }   // namespace ns_BSTArray_BarrierProjectile_CollisionData_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_BarrierProjectile_CollisionData_BSTArrayHeapAllocator_MoveItems::CollisionData, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140fa4000  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BarrierProjectile(void* storage, uint32_t first, uint32_t count)
@@ -1270,7 +1251,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Bar
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarrierProjectile() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarrierProjectile() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1279,7 +1260,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Barrie
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarrierProjectile);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarrierProjectile);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarrierProjectile
 

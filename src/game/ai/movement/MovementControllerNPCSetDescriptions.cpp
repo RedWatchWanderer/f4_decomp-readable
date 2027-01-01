@@ -2934,13 +2934,13 @@ struct BSPathingStreamWrite {
     virtual void unk08() = 0;
     virtual void unk10() = 0;
     virtual void unk18() = 0;
-    virtual void unk20(uint32_t count) = 0;
+    virtual void DoWrite(uint32_t count) = 0;
 };
 
 bool BSPathingStream_Trait_Write_BSFixedString_8(BSPathingStreamWrite* arStream, BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8* arVal)
 {
     uint32_t isize = arVal->iSize;
-    arStream->unk20(isize);
+    arStream->DoWrite(isize);
     for (uint32_t i = 0; i < isize; i++)
     {
         Object* buffer = (Object*)arVal;
@@ -2972,14 +2972,14 @@ public:
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
-    virtual void WriteCount(uint32_t count);          // 0x20
+    virtual void DoWrite(uint32_t count);          // 0x20
 };
 
 // Writes the item count, then every item.
 bool BSPathingStream_Trait_Write_BSFixedString_16(SaveStream* stream, ItemArray* items)
 {
     uint32_t isize = items->iSize;
-    stream->WriteCount(isize);
+    stream->DoWrite(isize);
     for (uint32_t i = 0; i < isize; ++i)
     {
         uint64_t* data = (items->capacity & 0x80000000) ? items->local : items->heap;
@@ -3013,7 +3013,7 @@ public:
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual void WriteCount(uint32_t count);
+    virtual void DoWrite(uint32_t count);
 };
 
 struct BSPathingStream
@@ -3031,7 +3031,7 @@ struct BSPathingStream::Trait<BSTArray<BSFixedString, BSTSmallArrayHeapAllocator
 bool BSPathingStream::Trait<BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<24> > >::Write(BSPathingStreamWrite& arStream, const BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<24> >& arVal)
 {
     uint32_t isize = arVal.size;
-    arStream.WriteCount(isize);
+    arStream.DoWrite(isize);
     for (uint32_t i = 0; i < isize; ++i)
     {
         const BSFixedString* data = (arVal.capacity & 0x80000000) ? (const BSFixedString*)&arVal.heap : (const BSFixedString*)arVal.heap;
@@ -3054,7 +3054,7 @@ public:
     virtual void F1();
     virtual void F2();
     virtual void F3();
-    virtual bool WriteCount(unsigned int auiCount);
+    virtual bool DoWrite(unsigned int auiCount);
 };
 
 class BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32
@@ -3072,7 +3072,7 @@ public:
 bool BSPathingStream_Trait_Write_BSFixedString_32(BSPathingStreamWrite& arStream, const BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32& arVal)
 {
     unsigned int isize = arVal.iSize;
-    arStream.WriteCount(isize);
+    arStream.DoWrite(isize);
     for (unsigned int i = 0; i < isize; ++i)
     {
         BSFixedString* pData = (arVal.uiCapacity & 0x80000000) ? (BSFixedString*)arVal.local : arVal.pHeap;

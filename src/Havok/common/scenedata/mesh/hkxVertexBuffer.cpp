@@ -370,7 +370,7 @@ struct Object
 };
 
 
-int hkxVertexBuffer_VertexData_clear(Object* apArg1)
+void hkxVertexBuffer_VertexData_clear(Object* apArg1)
 {
     apArg1->m_vectorData_m_size = 0;
     apArg1->m_floatData_m_size = 0;
@@ -380,7 +380,6 @@ int hkxVertexBuffer_VertexData_clear(Object* apArg1)
     apArg1->m50 = 0;
     apArg1->m58 = 0;
     apArg1->m60 = 0;
-    return 0;
 }
 
 // @f4 0x141ab53d0  Havok/common/scenedata/mesh/hkxVertexBuffer.cpp:28
@@ -531,27 +530,4 @@ uint16_t* hkArrayBase_unsigned_short_expandBy(Table* table, void* key, int delta
 }
 
 // @f4 0x141ab5990  Havok/common/base/container/array/hkarray.h:352
-namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_expandBy {
-// src: placeholder name hkArray_unsigned_short_hkContainerHeapAllocator_expandBy (the real member is an hkArray method; shape and callee from local disassembly)
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
-struct hkElemStub { char bytes[2]; };
-struct hkArray_unsigned_short {
-    hkElemStub *m_data; int m_size; int m_capacityAndFlags;
-    hkElemStub *hkArray_unsigned_short_hkContainerHeapAllocator_expandBy(int n);
-};
-hkElemStub *hkArray_unsigned_short::hkArray_unsigned_short_hkContainerHeapAllocator_expandBy(int n)
-{
-    int oldSize = m_size;
-    int newSize = oldSize + n;
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < newSize) {
-        int want = cap * 2;
-        hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, newSize < want ? want : newSize, 2);
-    }
-    hkElemStub *p = m_data + oldSize;
-    m_size += n;
-    return p;
-}
-}   // namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_expandBy
+template unsigned short* hkArray<unsigned short, hkContainerHeapAllocator>::expandBy(int);

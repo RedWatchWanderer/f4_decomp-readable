@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatAnimation in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include <float.h>
@@ -340,14 +341,6 @@ namespace ns_CombatAnimation_FindAnimation_lambda_0dd91ace {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (BSFixedString: the interned string and its assignment)
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const BSFixedString& arString);
-
-    void* pData;
-};
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T, class Allocator>

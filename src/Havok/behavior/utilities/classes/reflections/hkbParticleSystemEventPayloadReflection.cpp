@@ -123,7 +123,7 @@ void hkbParticleSystemEventPayload_operator_delete(GameObject* p, uint64_t nbyte
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbParticleSystemEventPayload_operator_delete
 
@@ -175,10 +175,9 @@ class hkClassEnum;
 extern hkClassEnum* hkbParticleSystemEventPayloadSystemTypeEnum;
 extern void* hkbParticleSystemEventPayloadClass_Members_0_m_enum;
 
-void* init_hkbParticleSystemEventPayloadClass_Members()
+void init_hkbParticleSystemEventPayloadClass_Members()
 {
     hkbParticleSystemEventPayloadClass_Members_0_m_enum = hkbParticleSystemEventPayloadSystemTypeEnum;
-    return hkbParticleSystemEventPayloadSystemTypeEnum;
 }
 
 // @f4 0x142b04d70  Havok/behavior/utilities/classes/reflections/hkbParticleSystemEventPayloadReflection.cpp:220

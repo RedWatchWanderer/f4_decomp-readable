@@ -9814,7 +9814,7 @@ void std_vector::Reserve(size_t _Count) {
 uint64_t std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reallocate();
 
 
-uint64_t std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_reserve(uint64_t self, uint64_t _Count)
+void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_reserve(uint64_t self, uint64_t _Count)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
@@ -9822,9 +9822,9 @@ uint64_t std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_reserve(u
         if (!(_Count <= 0x3fffffffffffffffULL)) {
             std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>("vector<T> too long")));
         }
-        return std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reallocate();
+        std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reallocate();
+        return;
     }
-    return static_cast<uint64_t>((static_cast<int64_t>((value1 - value2)) >> 2));
 }
 
 // @f4 0x14259a9c0  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
@@ -10524,10 +10524,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_uiDefaultNumSearchResults()
+void init_uiDefaultNumSearchResults()
 {
     reinterpret_cast<SettingInit &>(uiDefaultNumSearchResults).SettingInit::SettingInit();
-    return atexit(atexit_uiDefaultNumSearchResults);
+    atexit(atexit_uiDefaultNumSearchResults);
 }
 }   // namespace ns_init_uiDefaultNumSearchResults
 
@@ -10561,10 +10561,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_uiDownloadBufferSize()
+void init_uiDownloadBufferSize()
 {
     reinterpret_cast<SettingInit &>(uiDownloadBufferSize).SettingInit::SettingInit();
-    return atexit(atexit_uiDownloadBufferSize);
+    atexit(atexit_uiDownloadBufferSize);
 }
 }   // namespace ns_init_uiDownloadBufferSize
 
@@ -10598,10 +10598,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_uiUploadBufferSize()
+void init_uiUploadBufferSize()
 {
     reinterpret_cast<SettingInit &>(uiUploadBufferSize).SettingInit::SettingInit();
-    return atexit(atexit_uiUploadBufferSize);
+    atexit(atexit_uiUploadBufferSize);
 }
 }   // namespace ns_init_uiUploadBufferSize
 

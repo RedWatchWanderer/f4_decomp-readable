@@ -313,7 +313,7 @@ struct hkVector4f
 void hknpThreadSafetyCheck_acquireReadAccess(void*) throw();
 void hknpThreadSafetyCheck_releaseReadAccess(void*);
 
-__m128 hkbnpCharacterRigidBodyController_getLinearVelocity(const hkbnpCharacterRigidBodyController* apArg1, hkVector4f& linearVelocityOut)
+void hkbnpCharacterRigidBodyController_getLinearVelocity(const hkbnpCharacterRigidBodyController* apArg1, hkVector4f& linearVelocityOut)
 {
     hknpWorld* value2;
     value2 = apArg1->m_characterRigidBody->m_world;
@@ -334,7 +334,6 @@ __m128 hkbnpCharacterRigidBodyController_getLinearVelocity(const hkbnpCharacterR
     hknpThreadSafetyCheck_releaseReadAccess(value5->m_threadSafetyCheck);
     __m128 hoist0 = value7->m40;
     (&linearVelocityOut.m_quad)[0] = hoist0;
-    return hoist0;
 }
 }   // namespace ns_hkbnpCharacterRigidBodyController_getLinearVelocity
 
@@ -590,7 +589,7 @@ void hkbnpCharacterRigidBodyController_operator_delete(GameObject* object, uint6
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1419c0880

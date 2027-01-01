@@ -1,4 +1,5 @@
 // Functions of bsshader/BSOrderedNode in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "shared/NiBinaryStream.h"
 #include "NiObject.h"
@@ -6,6 +7,7 @@
 #include "NiExtraData.h"
 #include "types/NiNode.h"
 #include "types/BSNiNode.h"
+#include "NiPoint3.h"
 
 // @f4 0x1428be740  bsshader/BSOrderedNode.cpp:146
 namespace ns_BSOrderedNode_LoadBinary {
@@ -130,13 +132,6 @@ void BSOrderedNode::LoadBinary(NiStream& kStream)
 namespace ns_BSOrderedNode_IsEqual {
 
 
-
-class NiPoint3
-{
-public:
-    bool operator==(const NiPoint3& kPt) const { return x == kPt.x && y == kPt.y && z == kPt.z; }
-    float x, y, z;
-};
 
 class NiBound
 {

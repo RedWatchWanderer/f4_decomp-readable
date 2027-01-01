@@ -8,6 +8,7 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "types/NiStream.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c4abc0  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:23
 namespace ns_NiBezFloatKey_RegisterLoader {
@@ -112,7 +113,7 @@ public:
     virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiBezFloatKey_LoadBinary(uint64_t self, NiStream* stream)
+void NiBezFloatKey_LoadBinary(uint64_t self, NiStream* stream)
 {
     NiFloatKey_LoadBinary();
     const uint64_t value2 = reinterpret_cast<uint64_t>(stream->m_pkIstr);
@@ -121,31 +122,11 @@ uint64_t NiBezFloatKey_LoadBinary(uint64_t self, NiStream* stream)
     const uint64_t value6 = reinterpret_cast<uint64_t>(stream->m_pkIstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4f*>(value6)->DoRead(self + 0xc, 4);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
-    return callResult3;
 }
 }   // namespace ns_NiBezFloatKey_LoadBinary
 
 // @f4 0x141c4aea0  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:194
 namespace ns_NiBezFloatKey_SaveToStream {
-class NiBinaryStream {
-public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(void* destination, uint32_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream {
     uint8_t field00[0x3a0];
     NiBinaryStream* m_pkOstr;
@@ -197,7 +178,7 @@ public:
     virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiBezFloatKey_SaveBinary(NiStream* stream, uint64_t pkKey)
+void NiBezFloatKey_SaveBinary(NiStream* stream, uint64_t pkKey)
 {
     NiFloatKey_SaveBinary();
     const uint64_t value2 = reinterpret_cast<uint64_t>(stream->m_pkOstr);
@@ -206,7 +187,6 @@ uint64_t NiBezFloatKey_SaveBinary(NiStream* stream, uint64_t pkKey)
     const uint64_t value6 = reinterpret_cast<uint64_t>(stream->m_pkOstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4f*>(value6)->DoWrite(pkKey + 0xc, 4);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
-    return callResult3;
 }
 }   // namespace ns_NiBezFloatKey_SaveBinary
 

@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSProcedureHeadtrack in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSScrapArray.h"
@@ -32,6 +33,7 @@
 #include "types/ScrapHeap.h"
 #include "types/EquippedWeaponData.h"
 #include "enums/BSContainer.h"
+#include "BSTArray.inl"
 
 // @f4 0x14000f410  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureHeadtrack_lambda_3917b636_operator_call {
@@ -1382,7 +1384,7 @@ namespace ns_EquippedItem_dtor {
 // and the count itself at offset 8.
 struct RefCountVtableA {
     void* reserved;
-    void (*release)(void* object);
+    void (*DeleteThis)(void* object);
 };
 
 struct EquippedItemData {
@@ -1420,7 +1422,7 @@ void EquippedItem::EquippedItem_dtor() {
     if (first) {
         long remaining = _InterlockedDecrement(&first->m_uiRefCount);
         if (!remaining)
-            first->vtable->release(first);
+            first->vtable->DeleteThis(first);
     }
 
     TBO_InstanceData* second = Item_spInstanceData;
@@ -2086,41 +2088,19 @@ uint32_t BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(BSTArray_EquippedWeap
 
 // @f4 0x140011660  bscore/BSTArray.inl:731
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_AddUninitialized {
-struct EquippedItem;  // EquippedItem
-class ScrapHeap;
-
-// BSTArray<EquippedItem, BSScrapArrayAllocator>
-struct EquippedItemArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct EquippedItem {
+    uint64_t f[5];   // size 0x28
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t EquippedItemArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(EquippedItem) */);
-}
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_EquippedItem_BSScrapArrayAllocator_AddUninitialized::EquippedItem, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1400116a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_AddUninitialized {
-struct EquippedWeapon;  // EquippedWeapon
-class ScrapHeap;
-
-// BSTArray<EquippedWeapon, BSScrapArrayAllocator>
-struct EquippedWeaponArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct EquippedWeapon {
+    uint64_t f[5];   // size 0x28
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t EquippedWeaponArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(EquippedWeapon) */);
-}
 }   // namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_AddUninitialized::EquippedWeapon, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1400116e0  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_BSScrapArrayAllocator_Allocate {
@@ -3011,14 +2991,14 @@ struct BGSProcedureBase {
     virtual void s6();
     virtual void s7();
     virtual void s8();
-    virtual void s9();
+    virtual void InitExecState();
 };
 
 
 void BGSProcedureBase_InitActorLocation(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BGSProcedureBase*)((__int64)(self)))->s9();
+    ((BGSProcedureBase*)((__int64)(self)))->InitExecState();
     return;
 }
 }   // namespace ns_BGSProcedureBase_InitActorLocation
@@ -3956,7 +3936,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureHeadtrack() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureHeadtrack() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3965,7 +3945,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureHeadtrack);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureHeadtrack);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureHeadtrack
 
@@ -3973,8 +3953,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureHeadtrack(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureHeadtrack(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429a01f0  bsresource/bsresourcestreamer.h:162
@@ -3983,9 +3963,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedur
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureHeadtrack()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureHeadtrack()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureHeadtrack);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureHeadtrack);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureHeadtrack
 
@@ -3995,9 +3975,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedure
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureHeadtrack()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureHeadtrack()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureHeadtrack);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureHeadtrack);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureHeadtrack
 
@@ -4007,9 +3987,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureHeadt
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureHeadtrack()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureHeadtrack()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureHeadtrack);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureHeadtrack);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureHeadtrack
 
@@ -4019,9 +3999,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHeadtrac
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHeadtrack()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHeadtrack()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHeadtrack);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHeadtrack);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHeadtrack
 

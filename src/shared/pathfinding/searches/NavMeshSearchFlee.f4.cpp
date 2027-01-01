@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/AStarSearchBase.h"
+#include "NiPointer.h"
 
 // @f4 0x140789ce0  shared/pathfinding/searches/NavMeshSearchFlee.cpp:276
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -120,21 +121,6 @@ public:
     unsigned char uiClientData;
 };
 
-// src: PDB 1.10.155 (the class template, from its instance NiPointer<BSPathingAvoidNodeArray> (the parameter
-// names are ours), the constructors, the destructor, the conversion and the dereference, the size, 0x8)
-template <class T0>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T0* apObject) : m_pObject(apObject) {}
-    ~NiPointer() {}
-
-    operator T0*() const { return m_pObject; }
-    T0* operator->() const { return m_pObject; }
-
-    T0* m_pObject;
-};
 
 // src: PDB 1.10.155 (class, GetCostForPoint with its parameter, the size, 0x20, gaps named by their offset)
 class BSPathingAvoidNodeArray

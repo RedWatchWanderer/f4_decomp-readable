@@ -556,16 +556,16 @@ extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
 void hkArray_unsigned_char_hkContainerTempAllocator_dtor(ByteBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->field08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
         hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_unsigned_char_hkContainerTempAllocator_dtor
 
@@ -586,16 +586,16 @@ extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_float_hkContainerTempAllocator_dtor(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_float_hkContainerTempAllocator_dtor
 
@@ -1179,45 +1179,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkBinaryTagfileReader_scalar_deleting_dtor
 
 // @f4 0x1417e4470  Havok/common/base/container/array/hkarray.inl:406
-namespace ns_hkArrayBase_char_append_hkBinaryTagfileReader {
-// src: PDB 1.10.155
-typedef char* CharPtr;
-
-
-
-
-template <class T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    __forceinline int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-    __forceinline void _reserve(hkMemoryAllocator& alloc, int n) {
-        int cap = getCapacity();
-        if (cap < n) {
-            int cap2 = 2 * cap;
-            int req = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, req, sizeof(T));
-        }
-    }
-    void append(hkMemoryAllocator& alloc, const T* t, int numtoinsert);
-};
-
-template <>
-void hkArrayBase<CharPtr>::append(hkMemoryAllocator& alloc, const CharPtr* a, int numtoinsert) {
-    int newSize = m_size + numtoinsert;
-    if (newSize > getCapacity()) {
-        _reserve(alloc, newSize);
-    }
-    CharPtr* dst = m_data + m_size;
-    for (int i = 0; i < numtoinsert; ++i) {
-        dst[i] = a[i];
-    }
-    m_size = newSize;
-}
-}   // namespace ns_hkArrayBase_char_append_hkBinaryTagfileReader
+template void hkArrayBase<char*>::_append(hkMemoryAllocator&, char* const*, int);
 
 // @f4 0x1417e4510  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkDataObject_MemberHandle_clearAndDeallocate {
@@ -1235,87 +1197,23 @@ public:
 
 void hkArrayBase_hkDataObject_MemberHandle_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->bufFree(buffer->data, bytes);
+        alloc->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_hkDataObject_MemberHandle_clearAndDeallocate
 
 // @f4 0x1417e4570  Havok/common/base/container/array/hkarray.inl:169
-namespace ns_hkArrayBase_hkDataArray_Value_clearAndDeallocate {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x1417e4570)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-struct Elem {
-    uint64_t f[2];
-};
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
-}   // namespace ns_hkArrayBase_hkDataArray_Value_clearAndDeallocate
+template void hkArrayBase<hkDataArray_Value>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1417e45d0  Havok/common/base/container/array/hkarray.inl:169
-namespace ns_hkArrayBase_hkDataObject_Value_clearAndDeallocate {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x1417e45d0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-struct Elem {
-    uint64_t f[2];
-};
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
-}   // namespace ns_hkArrayBase_hkDataObject_Value_clearAndDeallocate
+template void hkArrayBase<hkDataObject_Value>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1417e4630  Havok/common/serialize/tagfile/binary/hkBinaryTagfileReader.cpp:63
 namespace ns_IntReader_fillBuffer {
@@ -1345,87 +1243,18 @@ uint8_t IntReader_fillBuffer(IntReader* reader)
 }   // namespace ns_IntReader_fillBuffer
 
 // @f4 0x1417e4680  Havok/common/base/container/array/hkarray.inl:274
-namespace ns_hkArrayBase_hkDataArray_Value_pushBack {
-// addr: 0x1417e4680
-// src: reasoned
-
-
-struct hkArrayBase_hkDataArray_Value
-{
-    hkDataArray_Value* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
-
-void hkArrayBase_hkDataArray_Value_pushBack(hkArrayBase_hkDataArray_Value* array, void* alloc, const hkDataArray_Value* t)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(alloc, array, 0x10);
-
-    hkDataArray_Value* slot = array->m_data + array->m_size;
-    if (slot != 0)
-        *slot = *t;
-
-    array->m_size++;
-}
-}   // namespace ns_hkArrayBase_hkDataArray_Value_pushBack
+template void hkArrayBase<hkDataArray_Value>::_pushBack(hkMemoryAllocator&, const hkDataArray_Value&);
 
 // @f4 0x1417e46e0  Havok/common/base/container/array/hkarray.inl:274
-namespace ns_hkArrayBase_hkDataObject_Value_pushBack {
-// addr: 0x1417e46e0
-// src: reasoned from disassembly
-
-
-struct hkArrayBase_hkDataObject_Value
-{
-    hkDataObject_Value* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
-
-void hkArrayBase_hkDataObject_Value_pushBack(hkArrayBase_hkDataObject_Value* array, void* alloc, const hkDataObject_Value* t)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(alloc, array, 0x10);
-
-    hkDataObject_Value* slot = array->m_data + array->m_size;
-    if (slot != 0)
-        *slot = *t;
-
-    array->m_size++;
-}
-}   // namespace ns_hkArrayBase_hkDataObject_Value_pushBack
+template void hkArrayBase<hkDataObject_Value>::_pushBack(hkMemoryAllocator&, const hkDataObject_Value&);
 
 // @f4 0x1417e5490  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkDataClass_Cinfo_Member_setSize {
-struct Elem {
+struct Member {
     uint8_t unk00[24];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void _setSize(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x1417e5490
-template <>
-void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = n;
-}
 }   // namespace ns_hkArrayBase_hkDataClass_Cinfo_Member_setSize
+template void hkArrayBase<ns_hkArrayBase_hkDataClass_Cinfo_Member_setSize::Member>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x1417e5510  Havok/common/serialize/data/hkDataObject.inl:412
 namespace ns_hkDataArray_Value_asArray {
@@ -1560,242 +1389,39 @@ extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
 void hkArray_unsigned_char_hkContainerTempAllocator_clearAndDeallocate(ByteBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->field08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
         hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_unsigned_char_hkContainerTempAllocator_clearAndDeallocate
 
 // @f4 0x1417e5690  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_float_hkContainerTempAllocator_clearAndDeallocate {
-// src: PC_PDB_2019 0x140060630 (twin 0x1417e5690)
-
-
-extern "C" void* hkContainerTempAllocator_s_alloc;
-
-struct Elem {
-    uint32_t f;
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerTempAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
-}   // namespace ns_hkArray_float_hkContainerTempAllocator_clearAndDeallocate
+template void hkArray<float, hkContainerTempAllocator>::clearAndDeallocate();
 
 // @f4 0x1417e56f0  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_hkDataClassImpl_hkContainerHeapAllocator_clearAndDeallocate {
-// src: PC_PDB_2019 0x140060630 (twin 0x1417e56f0)
-
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f;
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
-}   // namespace ns_hkArray_hkDataClassImpl_hkContainerHeapAllocator_clearAndDeallocate
+template void hkArray<hkDataClassImpl*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1417e5750  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_hkDataObjectImpl_hkContainerHeapAllocator_clearAndDeallocate {
-// src: PC_PDB_2019 0x140060630 (twin 0x1417e5750)
-
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f;
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
-}   // namespace ns_hkArray_hkDataObjectImpl_hkContainerHeapAllocator_clearAndDeallocate
+template void hkArray<hkDataObjectImpl*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1417e57b0  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_clearAndDeallocate_hkDataObject_MemberHandle {
-// src: PC_PDB_2019 0x140060630 (twin 0x1417e57b0)
-
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f;
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hkDataObject_MemberHandle
+template void hkArray<_hkDataObject_MemberHandle const*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1417e5810  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_clearAndDeallocate_hkDataClass_MemberInfo_hkContainerHeapAllocator {
-// src: PC_PDB_2019 0x140060630 (twin 0x1417e5810)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f[4];
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hkDataClass_MemberInfo_hkContainerHeapAllocator
+template void hkArray<hkDataClass_MemberInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1417e5870  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_hkDataArray_Value_hkContainerHeapAllocator_clearAndDeallocate {
-// src: PC_PDB_2019 0x140060630 (twin 0x1417e5870)
-
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f[2];
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
-}   // namespace ns_hkArray_hkDataArray_Value_hkContainerHeapAllocator_clearAndDeallocate
+template void hkArray<hkDataArray_Value, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1417e58d0  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_hkDataObject_Value_hkContainerHeapAllocator_clearAndDeallocate {
-// src: PC_PDB_2019 0x140060630 (twin 0x1417e58d0)
-
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f[2];
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
-}   // namespace ns_hkArray_hkDataObject_Value_hkContainerHeapAllocator_clearAndDeallocate
+template void hkArray<hkDataObject_Value, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1417e59c0  Havok/common/serialize/data/hkDataObject.inl:377
 namespace ns_hkDataArray_getClass {
@@ -1833,193 +1459,16 @@ void* hkDataArray_getClass(hkDataArray* apArg1, hkDataClass* apArg2)
 }   // namespace ns_hkDataArray_getClass
 
 // @f4 0x1417e5a80  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_hkDataClassImpl_hkContainerHeapAllocator_pushBack {
-// pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
-// when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
-// stand-ins until include/ has them.
-
-// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // the allocator of container buffers
-
-inline hkMemoryAllocator& ContainerAllocator()
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the plain-data overload)
-struct hkArrayUtil
-{
-    template <class T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-            t[i] = tcopy;
-    }
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
-template <class T>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void pushBack(const T& t);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
-
-template <class T>
-void hkArray<T>::pushBack(const T& e)
-{
-    if (m_size == getCapacity())
-        hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
-    m_size++;
-}
-
-template void hkArray<uint64_t>::pushBack(const uint64_t& t);
-}   // namespace ns_hkArray_hkDataClassImpl_hkContainerHeapAllocator_pushBack
+template void hkArray<hkDataClassImpl*, hkContainerHeapAllocator>::pushBack(hkDataClassImpl* const&);
 
 // @f4 0x1417e5ae0  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_hkDataObjectImpl_hkContainerHeapAllocator_pushBack {
-// pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
-// when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
-// stand-ins until include/ has them.
-
-// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // the allocator of container buffers
-
-inline hkMemoryAllocator& ContainerAllocator()
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the plain-data overload)
-struct hkArrayUtil
-{
-    template <class T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-            t[i] = tcopy;
-    }
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
-template <class T>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void pushBack(const T& t);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
-
-template <class T>
-void hkArray<T>::pushBack(const T& e)
-{
-    if (m_size == getCapacity())
-        hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
-    m_size++;
-}
-
-template void hkArray<uint64_t>::pushBack(const uint64_t& t);
-}   // namespace ns_hkArray_hkDataObjectImpl_hkContainerHeapAllocator_pushBack
+template void hkArray<hkDataObjectImpl*, hkContainerHeapAllocator>::pushBack(hkDataObjectImpl* const&);
 
 // @f4 0x1417e5b40  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_hkDataArray_Value_hkContainerHeapAllocator_pushBack {
-struct hkDataArray_Value
-{
-    uint64_t m_impl;
-    uint64_t unknown008;
-};
-
-struct hkArray_hkDataArray_Value
-{
-    hkDataArray_Value* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-extern unsigned char hkContainerHeapAllocator_s_alloc[];
-
-void hkArrayUtil_reserveMore(unsigned char* allocator, hkArray_hkDataArray_Value* array, int entrySize);
-
-void hkArray_hkDataArray_Value_hkContainerHeapAllocator_pushBack(hkArray_hkDataArray_Value* array, const hkDataArray_Value* e)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(hkDataArray_Value));
-    hkDataArray_Value* entry = array->m_data + array->m_size;
-    if (entry != nullptr)
-    {
-        entry->m_impl = e->m_impl;
-        entry->unknown008 = e->unknown008;
-    }
-    array->m_size++;
-}
-}   // namespace ns_hkArray_hkDataArray_Value_hkContainerHeapAllocator_pushBack
+template void hkArray<hkDataArray_Value, hkContainerHeapAllocator>::pushBack(const hkDataArray_Value&);
 
 // @f4 0x1417e5ba0  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_hkDataObject_Value_hkContainerHeapAllocator_pushBack {
-
-struct hkArray_hkDataObject_Value
-{
-    hkDataObject_Value* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-extern unsigned char hkContainerHeapAllocator_s_alloc[];
-
-void hkArrayUtil_reserveMore(unsigned char* allocator, hkArray_hkDataObject_Value* array, int entrySize);
-
-void hkArray_hkDataObject_Value_hkContainerHeapAllocator_pushBack(hkArray_hkDataObject_Value* array, const hkDataObject_Value* e)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(hkDataObject_Value));
-    hkDataObject_Value* entry = array->m_data + array->m_size;
-    if (entry != nullptr)
-    {
-        entry->m_impl = e->m_impl;
-        entry->m_handle = e->m_handle;
-    }
-    array->m_size++;
-}
-}   // namespace ns_hkArray_hkDataObject_Value_hkContainerHeapAllocator_pushBack
+template void hkArray<hkDataObject_Value, hkContainerHeapAllocator>::pushBack(const hkDataObject_Value&);
 
 // @f4 0x1417e5c00  Havok/common/base/system/io/iarchive/hkIArchive.inl:27
 namespace ns_hkIArchive_read16u {
@@ -2434,136 +1883,21 @@ void ForwardReferences::remember(const hkDataObject_Value* value)
 }   // namespace ns_Reader_ForwardReferences_remember_hkDataObject_Value
 
 // @f4 0x1417e7ee0  Havok/common/base/container/array/hkarray.h:346
-namespace ns_hkArray_unsigned_char_hkContainerTempAllocator_reserve {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; }
-};
-struct Elem {
-    uint8_t unk00[1];
-};
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    hkResult reserve(int n);
-};
-
-// src: PC_PDB_2019 0x1417e7ee0
-template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    return hkResult(0);
-}
-}   // namespace ns_hkArray_unsigned_char_hkContainerTempAllocator_reserve
+template hkResult hkArray<unsigned char, hkContainerTempAllocator>::reserve(int);
 
 // @f4 0x1417e7f70  Havok/common/base/container/array/hkarray.h:348
-namespace ns_hkArray_unsigned_char_hkContainerTempAllocator_setSize_hkBinaryTagfileReader {
-class hkMemoryAllocator {};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; }
-};
-struct Elem {
-    uint8_t unk00[1];
-};
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    void setSize(int n);
-};
-
-// src: PC_PDB_2019 0x1417e7f70
-template <>
-void hkArray<Elem, LocalAlloc>::setSize(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = size;
-}
-}   // namespace ns_hkArray_unsigned_char_hkContainerTempAllocator_setSize_hkBinaryTagfileReader
+template void hkArray<unsigned char, hkContainerTempAllocator>::setSize(int);
 
 // @f4 0x1417e7fd0  Havok/common/base/container/array/hkarray.h:348
-namespace ns_hkArray_float_hkContainerTempAllocator_setSize {
-class hkMemoryAllocator {};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; }
-};
-struct Elem {
-    uint8_t unk00[4];
-};
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    void setSize(int n);
-};
-
-// src: PC_PDB_2019 0x1417e7fd0
-template <>
-void hkArray<Elem, LocalAlloc>::setSize(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = size;
-}
-}   // namespace ns_hkArray_float_hkContainerTempAllocator_setSize
+template void hkArray<float, hkContainerTempAllocator>::setSize(int);
 
 // @f4 0x1417e8030  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkDataClass_Cinfo_Member_hkContainerHeapAllocator_setSize {
-class hkMemoryAllocator {};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem {
+struct Member {
     uint8_t unk00[24];
 };
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    void setSize(int n);
-};
-
-// src: PC_PDB_2019 0x1417e8030
-template <>
-void hkArray<Elem, LocalAlloc>::setSize(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = size;
-}
 }   // namespace ns_hkArray_hkDataClass_Cinfo_Member_hkContainerHeapAllocator_setSize
+template void hkArray<ns_hkArray_hkDataClass_Cinfo_Member_hkContainerHeapAllocator_setSize::Member, hkContainerHeapAllocator>::setSize(int);
 
 // @f4 0x1417e8160  Havok/common/serialize/data/hkDataObject.inl:486
 namespace ns_hkDataArray_swizzleObjectMember {

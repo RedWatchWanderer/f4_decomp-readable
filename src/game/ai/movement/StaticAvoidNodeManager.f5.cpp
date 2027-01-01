@@ -1,17 +1,16 @@
 // Functions of game/ai/movement/StaticAvoidNodeManager in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <math.h>
 #include <new>
 #include "types/BSNavmeshInfo.h"
+#include "NiPoint3.h"
 
 // @f4 0x140f4d4a0  game/ai/movement/StaticAvoidNodeManager.cpp:120
 namespace ns_StaticAvoidNodeManager_AddAvoidNode {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 class BSPathingLocation {
   public:
     NiPoint3 Location;

@@ -371,6 +371,11 @@ protected:
     unsigned int uiFlags;
 };
 
+struct NiNode {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 // src: PC_PDB_2019 0x1402e59c0
 bool BGSArtObjectCloneTask::Process() throw()
 {
@@ -407,7 +412,7 @@ bool BGSArtObjectCloneTask::Process() throw()
                 long prev = _InterlockedExchangeAdd(&old->refCount, -1);
                 --prev;
                 if (prev == 0)
-                    ((void (*)(NiAVObject*))old->vtable[1])(old);
+                    reinterpret_cast<NiNode*>(old)->DeleteThis();
             }
         }
         _mm_mfence();
@@ -417,7 +422,7 @@ bool BGSArtObjectCloneTask::Process() throw()
             long prev = _InterlockedExchangeAdd(&clone->refCount, -1);
             --prev;
             if (prev == 0)
-                ((void (*)(NiAVObject*))clone->vtable[1])(clone);
+                reinterpret_cast<NiNode*>(clone)->DeleteThis();
         }
     }
     return false;

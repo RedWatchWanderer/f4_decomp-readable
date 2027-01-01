@@ -1,4 +1,5 @@
 // Functions of bsplatform/BSModsManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
@@ -31,6 +32,7 @@
 #include "enums/BSPlatform.h"
 #include "enums/bnet_Language.h"
 #include "types/BSSystemFileStorage.h"
+#include "BSFixedString.h"
 
 // @f4 0x14257cbc0  bsplatform/BSModsManager.cpp:54
 namespace ns_BSPlatform_BSModsManager_ctor {
@@ -374,11 +376,6 @@ struct CallbackBind : public MidCallback {
     }
 };
 
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
-};
-
 struct BSAsyncRequestBase {
     void* vtbl;
     AsyncOp kOp;
@@ -671,11 +668,6 @@ struct CallbackBind : public MidCallback {
     }
 };
 
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
-};
-
 struct BSAsyncRequestBase {
     void* vtbl;
     AsyncOp kOp;
@@ -966,11 +958,6 @@ struct CallbackBind : public MidCallback {
         pObj = obj;
         pHandler = handler;
     }
-};
-
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 struct BSAsyncRequestBase {
@@ -2342,7 +2329,7 @@ struct Object
 
 void* BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, void*, int, void*);
 
-void* BSPlatform_BSModsManager_CreateUGCSyncCallback(void* apArg1, int aeResult, void* auiRequestId, void* apContentId, Object* apResultOut, void* apContentIdOut)
+void BSPlatform_BSModsManager_CreateUGCSyncCallback(void* apArg1, int aeResult, void* auiRequestId, void* apContentId, Object* apResultOut, void* apContentIdOut)
 {
     if (apResultOut != 0)
     {
@@ -2350,9 +2337,9 @@ void* BSPlatform_BSModsManager_CreateUGCSyncCallback(void* apArg1, int aeResult,
     }
     if (aeResult == BSPlatform::BNET_SUCCESS && apContentIdOut != 0)
     {
-        return BSStringT_char_1_DynamicMemoryManagementPol_Set(apContentIdOut, apContentId, 0, apContentId);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(apContentIdOut, apContentId, 0, apContentId);
+        return;
     }
-    return apResultOut;
 }
 }   // namespace ns_BSPlatform_BSModsManager_CreateUGCSyncCallback
 
@@ -2394,7 +2381,7 @@ struct Object
 
 void* BSPlatform_BSUserContent_operator_assign(void*, void*, void*, void*);
 
-void* BSPlatform_BSModsManager_GetUGCSyncCallback(void* apArg1, int aeResult, void* auiRequestId, void* arContent, Object* apResultOut, void* apContentOut)
+void BSPlatform_BSModsManager_GetUGCSyncCallback(void* apArg1, int aeResult, void* auiRequestId, void* arContent, Object* apResultOut, void* apContentOut)
 {
     if (apResultOut != 0)
     {
@@ -2402,9 +2389,9 @@ void* BSPlatform_BSModsManager_GetUGCSyncCallback(void* apArg1, int aeResult, vo
     }
     if (apContentOut != 0 && aeResult == BSPlatform::BNET_SUCCESS)
     {
-        return BSPlatform_BSUserContent_operator_assign(apContentOut, arContent, auiRequestId, arContent);
+        BSPlatform_BSUserContent_operator_assign(apContentOut, arContent, auiRequestId, arContent);
+        return;
     }
-    return apResultOut;
 }
 }   // namespace ns_BSPlatform_BSModsManager_GetUGCSyncCallback
 
@@ -2978,159 +2965,6 @@ FixedVectorImpl::FixedVectorImpl(void* first, void* last)
 	bnet_impl_FixedVector_assign_Platform(this, first, last);
 }
 }   // namespace ns_bnet_impl_FixedVector_ctor_BSModsManager
-
-// @f4 0x142585860  VC/functional:673
-namespace ns_std_function_ctor_BSStringT_BSModsManager {
-// src: PC_PDB_2019 0x142585860
-
-extern "C" {
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
-    extern char std_Func_impl_vftable_Callable_obj_Bind_1_4[];
-    void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* fence);
-    void* MemoryManager_Allocate(void* cbuffer, unsigned long long size, unsigned int align, bool flag);
-}
-namespace std { __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc(); }
-
-// Bound callable: observable qwords at 0, 8, 0x10 and 0x30.
-struct BindObj {
-    void* f0;
-    void* f8;
-    void* f10;
-    char pad[0x18];
-    void* f30;
-};
-
-// Heap _Func_impl: vptr at 0, callable copy at +8, +0x10, +0x18 and +0x38.
-struct FuncImpl {
-    const void* vtbl;
-    void* f0;
-    void* f8;
-    void* f10;
-    char pad[0x18];
-    void* f30;
-};
-
-// std::function stores its impl pointer at +0x18.
-struct std_function {
-    char pad[0x18];
-    FuncImpl* _Impl;
-};
-
-std_function* std_function_ctor_BSStringT(std_function* self, BindObj* _Func) {
-    FuncImpl* impl;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    impl = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x48, 0, false);
-    if (!impl) std::_Xbad_alloc();
-    impl->vtbl = &std_Func_impl_vftable_Callable_obj_Bind_1_4;
-    impl->f0 = _Func->f0;
-    impl->f8 = _Func->f8;
-    impl->f10 = _Func->f10;
-    impl->f30 = _Func->f30;
-    try { self->_Impl = impl; } catch (...) { self->pad[0] = 0; throw; }
-    return self;
-}
-}   // namespace ns_std_function_ctor_BSStringT_BSModsManager
-
-// @f4 0x142585960  VC/functional:673
-namespace ns_std_function_ctor_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_Bind {
-// src: PC_PDB_2019 0x142585960
-
-extern "C" {
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
-    extern const void* std_Func_impl_vftable_Callable_obj_Bind_1_3;
-    void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* fence);
-    void* MemoryManager_Allocate(void* cbuffer, unsigned long long size, unsigned int align, bool flag);
-}
-namespace std { __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc(); }
-
-// Bound callable: observable qwords at 0, 8, 0x10 and 0x30.
-struct BindObj {
-    void* f0;
-    void* f8;
-    void* f10;
-    char pad[0x18];
-    void* f30;
-};
-
-// Heap _Func_impl: vptr at 0, callable copy at +8, +0x10, +0x18 and +0x38.
-struct FuncImpl {
-    const void* vtbl;
-    void* f0;
-    void* f8;
-    void* f10;
-    char pad[0x18];
-    void* f30;
-};
-
-// std::function stores its impl pointer at +0x18.
-struct std_function {
-    char pad[0x18];
-    FuncImpl* _Impl;
-};
-
-std_function* std_function_ctor_BSUserContent(std_function* self, BindObj* _Func) {
-    FuncImpl* impl;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    impl = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x48, 0, false);
-    if (!impl) std::_Xbad_alloc();
-    impl->vtbl = &std_Func_impl_vftable_Callable_obj_Bind_1_3;
-    impl->f0 = _Func->f0;
-    impl->f8 = _Func->f8;
-    impl->f10 = _Func->f10;
-    impl->f30 = _Func->f30;
-    try { self->_Impl = impl; } catch (...) { self->pad[0] = 0; throw; }
-    return self;
-}
-}   // namespace ns_std_function_ctor_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_Bind
-
-// @f4 0x142585d20  VC/functional:673
-namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_ctor_BSStringT {
-// src: PC_PDB_2019 0x142585d20
-
-extern "C" {
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
-    extern const void* std_Func_impl_vftable_Callable_obj_Bind_1;
-    void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* fence);
-    void* MemoryManager_Allocate(void* cbuffer, unsigned long long size, unsigned int align, bool flag);
-}
-
-struct BindObj {
-    void* f0;
-    void* f8;
-    void* f10;
-    char pad[0x18];
-    void* f30;
-};
-struct FuncImpl {
-    const void* vtbl;
-    void* f0;
-    void* f8;
-    void* f10;
-    char pad[0x18];
-    void* f30;
-};
-struct std_function_void_BSPlatform_BNetResult_unsigned___int64_char { char pad[0x18]; FuncImpl* _Impl; };
-
-std_function_void_BSPlatform_BNetResult_unsigned___int64_char* std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_ctor(std_function_void_BSPlatform_BNetResult_unsigned___int64_char* self, BindObj* _Func) {
-    FuncImpl* impl;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    impl = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x48, 0, false);
-    if (!impl) std::_Xbad_alloc();
-    impl->vtbl = &std_Func_impl_vftable_Callable_obj_Bind_1;
-    impl->f0 = _Func->f0;
-    impl->f8 = _Func->f8;
-    impl->f10 = _Func->f10;
-    impl->f30 = _Func->f30;
-    try { self->_Impl = impl; } catch (...) { self->pad[0] = 0; throw; }
-    return self;
-}
-}   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_ctor_BSStringT
 
 // @f4 0x142585e70  VC/Memory:1369
 struct std_unique_ptr_operator_assign_ExamineMenu_Struct {
@@ -7601,9 +7435,9 @@ struct std__Callable_obj
 };
 
 // Invokes the stored handler with its context, the dereferenced id and object, and the stored extras.
-void* std_Callable_obj_ApplyX_BSStringT_char_DynamicMemoryManagementPol(std__Callable_obj* callback, const uint32_t* _V0, void** _V1, void* _V2)
+void std_Callable_obj_ApplyX_BSStringT_char_DynamicMemoryManagementPol(std__Callable_obj* callback, const uint32_t* _V0, void** _V1, void* _V2)
 {
-    return callback->_Object__Myfun(callback->context, *_V0, *_V1, _V2, callback->extraB, callback->extraA);
+    callback->_Object__Myfun(callback->context, *_V0, *_V1, _V2, callback->extraB, callback->extraA);
 }
 }   // namespace ns_std_Callable_obj_ApplyX_BSStringT_char_DynamicMemoryManagementPol
 
@@ -9907,7 +9741,7 @@ struct std_vector_bnet_Platform_bnet__impl_StdAllocator_bnet_Platform { int* _My
 uint64_t std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_erase(std_vector_bnet_Platform_bnet__impl_StdAllocator_bnet_Platform*, uint64_t, uint64_t, uint64_t);
 uint64_t std_vector_Insert_Platform(std_vector_bnet_Platform_bnet__impl_StdAllocator_bnet_Platform*, uint64_t, uint64_t, uint64_t, uint8_t);
 
-uint64_t std_vector_assign_Platform(std_vector_bnet_Platform_bnet__impl_StdAllocator_bnet_Platform* self, uint64_t _First, uint64_t _Last)
+void std_vector_assign_Platform(std_vector_bnet_Platform_bnet__impl_StdAllocator_bnet_Platform* self, uint64_t _First, uint64_t _Last)
 {
     uint8_t outputValue1;
     const uint64_t value1 = reinterpret_cast<uint64_t>(self->_Mylast);
@@ -9915,8 +9749,7 @@ uint64_t std_vector_assign_Platform(std_vector_bnet_Platform_bnet__impl_StdAlloc
     std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_erase(self, reinterpret_cast<uintptr_t>(&outputValue1), value2, value1);
     const uint8_t value4 = outputValue1;
     const uint64_t value5 = reinterpret_cast<uint64_t>(self->_Myfirst);
-    const uint64_t callResult2 = std_vector_Insert_Platform(self, value5, _First, _Last, static_cast<uint8_t>(static_cast<uint32_t>(value4)));
-    return callResult2;
+    std_vector_Insert_Platform(self, value5, _First, _Last, static_cast<uint8_t>(static_cast<uint32_t>(value4)));
 }
 }   // namespace ns_std_vector_assign_Platform
 
@@ -10323,14 +10156,6 @@ namespace ns_BSPlatform_BSAsyncRequest_ctor_bnet_AsyncOperationProxy {
 
 extern "C" __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
-
-
 struct Member08;
 void bnet_AsyncOperationProxy_ctor(Member08* self);
 struct Member08 {
@@ -10404,13 +10229,6 @@ namespace ns_BSPlatform_BSAsyncRequest_ctor_BSStringT {
 
 extern "C" __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
-
 template <class T, class Alloc = BSTArrayHeapAllocator> class BSTArray {};
 
 struct Member08;
@@ -10481,13 +10299,6 @@ namespace ns_BSPlatform_BSAsyncRequest_ctor_BSTArray_BSUserContent {
 
 extern "C" __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
-
 template <class T, class Alloc = BSTArrayHeapAllocator> class BSTArray {};
 
 struct Member08;
@@ -10557,14 +10368,6 @@ namespace ns_BSPlatform_BSAsyncRequest_ctor_BSUserContent_bnet {
 // src: PC_PDB_2019 0x14258c230
 
 extern "C" __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
-
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
-
 
 struct Member08;
 void bnet_AsyncOperationProxy_ctor(Member08* self);
@@ -10638,14 +10441,6 @@ namespace ns_BSPlatform_BSAsyncRequest_ctor_char_bnet {
 // src: PC_PDB_2019 0x14258c2d0
 
 extern "C" __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
-
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
-
 
 struct Member08;
 void bnet_AsyncOperationProxy_ctor(Member08* self);
@@ -13518,12 +13313,6 @@ UgcFilterInfo::UgcFilterInfo()
 
 // @f4 0x142590050
 namespace ns_BSPlatform_BSAsyncRequest_dtor_BSModsManager {
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    const char* data;
-};
 
 namespace bnet { namespace _impl {
 
@@ -13585,12 +13374,6 @@ namespace ns_BSPlatform_BSAsyncRequest_dtor_BSStringT {
 // Destructor: reset the stored callback, destroy it as a member, then the base destructor: store the base
 // vtable, destroy the name string and release the observer.
 void bnet_impl_Observer_Release(void *observer);
-
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void *data;
-};
 
 namespace bnet {
 enum BNetError { BNetErrorNone };
@@ -13656,12 +13439,6 @@ namespace ns_BSPlatform_BSAsyncRequest_dtor_BSTArray_BSUserContent {
 // vtable, destroy the name string and release the observer.
 void bnet_impl_Observer_Release(void *observer);
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void *data;
-};
-
 namespace bnet {
 enum BNetError { BNetErrorNone };
 namespace _impl {
@@ -13726,12 +13503,6 @@ namespace ns_BSPlatform_BSAsyncRequest_dtor_BSUserContent {
 // vtable, destroy the name string and release the observer.
 void bnet_impl_Observer_Release(void *observer);
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void *data;
-};
-
 namespace bnet {
 enum BNetError { BNetErrorNone };
 namespace _impl {
@@ -13795,12 +13566,6 @@ namespace ns_BSPlatform_BSAsyncRequest_dtor_char {
 // Destructor: reset the stored callback, destroy it as a member, then the base destructor: store the base
 // vtable, destroy the name string and release the observer.
 void bnet_impl_Observer_Release(void *observer);
-
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void *data;
-};
 
 namespace bnet {
 enum BNetError { BNetErrorNone };

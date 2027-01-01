@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/WorkshopMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -60,6 +61,7 @@
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "enums/UserEvents.h"
 #include "shared/BGSSaveLoadManager.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140bede90  game/interface/menus/WorkshopMenu.cpp:384
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -698,14 +700,6 @@ namespace ns_WorkshopMenu_dtor {
 extern "C" long _InterlockedDecrement(long volatile *value);
 extern "C" int atexit(void (*)(void));
 
-class BSFixedString {
-public:
-    BSFixedString(const char *apString);
-    ~BSFixedString();
-    BSFixedString &operator=(const BSFixedString &aRhs);
-    void *pData;
-};
-
 class SWFToCodeFunctionHandler {
     unsigned refs;
 
@@ -806,20 +800,6 @@ private:
     long refCount;
 };
 }
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        T *task = ptr;
-        if (task) {
-            const long newRefCount = task->DecRefCount();
-            if (newRefCount == 0)
-                delete task;
-        }
-    }
-
-private:
-    T *ptr;
-};
 typedef BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3> LoadEntry;
 template <> class BSTArray<LoadEntry, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
@@ -1326,15 +1306,6 @@ public:
             DeleteThis();
         }
     }
-};
-
-class TESForm {
-public:
-    // src: PC_PDB_2019 (bound name)
-    virtual ~TESForm();
-    uint64_t SourceFiles_pArray;   // +08
-    uint64_t unknown10;   // +10
-    uint64_t unknown18;   // +18
 };
 
 // A placed object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4: BSHandleRefObject at
@@ -2242,15 +2213,6 @@ public:
 
 }
 }
-
-class BSFixedString {
-public:
-    BSFixedString(const char* str);
-    ~BSFixedString();
-
-    const char* data;
-};
-
 
 class IAnimationGraphManagerHolder {
 public:
@@ -4634,22 +4596,6 @@ void WorkshopMenuGeometry::SetGeometryAlpha(const char* apName, float afAlpha)
 // @f4 0x140bf8260  game/interface/menus/WorkshopMenu.cpp:1042
 namespace ns_Workshop_CanNavigate {
 
-// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -4748,7 +4694,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = nullptr;
         }
@@ -4770,7 +4716,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
         }
     } else {

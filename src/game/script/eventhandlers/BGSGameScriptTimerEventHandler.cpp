@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptTimerEventHandler in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <atomic>
@@ -28,6 +29,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTSmartPointer_Object.h"
+#include "BSTArray.inl"
 
 // @f4 0x14146c770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptTimerEventHandler_lambda_3917b636_operator_call {
@@ -4022,7 +4024,7 @@ struct CachedErrorMessageImpl {
 // +0x1e8.  src: reasoned name (BSScript error sink)
 struct BSReportTargetVtbl {
     uint8_t pad000[0x1E8];                                            // 0x000
-    void (__fastcall* report)(void* self, void* message, uint32_t code);  // 0x1E8
+    void (__fastcall* PostCachedErrorToLogger)(void* self, void* message, uint32_t code);  // 0x1E8
 };
 
 struct BSReportTarget {
@@ -4048,7 +4050,7 @@ void BSScript_ReportCachedErrorMessage(BSReportTarget* self, void* aFunctorOrStr
     message.vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_7b9ecf76_vftable;
     BSFixedString_ctor(&message.reference);
 
-    self->vtbl->report(self, &message, aSeverity);
+    self->vtbl->PostCachedErrorToLogger(self, &message, aSeverity);
 
     BSFixedString_dtor(&message.reference);
     BSScript_ICachedErrorMessage_dtor(&message);
@@ -5750,7 +5752,7 @@ class Callable {
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual void* Slot02(int* first, float* second);
+    virtual void* _Do_call(int* first, float* second);
 };
 
 struct std__Func_class {
@@ -5765,7 +5767,7 @@ void* std_Func_class_operator_call_BSContainer_uint(const std__Func_class* funct
     if (!impl) {
         std::_Xbad_function_call();
     }
-    return impl->Slot02(&_Vx0, &_Vx1);
+    return impl->_Do_call(&_Vx0, &_Vx1);
 }
 }   // namespace ns_std_Func_class_operator_call_BSContainer_uint
 
@@ -6460,21 +6462,11 @@ uint32_t GameScript_Internal_ScriptTimerPtrArray::Add(const GameScript_Internal_
 
 // @f4 0x141473300  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TimerEventHandler {
-struct GameScript_TimerEventHandler_WaitingTimer;  // GameScript::TimerEventHandler::WaitingTimer
-
-// BSTArray<GameScript::TimerEventHandler::WaitingTimer, BSTArrayHeapAllocator>
-struct GameScript_TimerEventHandler_WaitingTimerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct WaitingTimer {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t GameScript_TimerEventHandler_WaitingTimerArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(GameScript::TimerEventHandler::WaitingTimer) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_TimerEventHandler
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_TimerEventHandler::WaitingTimer, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141473340  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ScriptTimer {
@@ -6760,7 +6752,7 @@ void BGSGameScriptTimerEventHandler_lambda_2a1f1212_operator_call(ScriptErrorArg
 BSFixedString* BSFixedString_operator_assign(BSFixedString* destination, const BSFixedString* source);
 
 // src: RTTI (the cached script error interface) and the lazy text initialization.
-BSFixedString* ReadCachedScriptErrorMessage(CachedScriptErrorMessage* message, BSFixedString* arMessage)
+void ReadCachedScriptErrorMessage(CachedScriptErrorMessage* message, BSFixedString* arMessage)
 {
     const uint32_t flags = BSFixedString_QEmptyString_local_static_guard;
     if ((flags & 1) == 0) {
@@ -6772,7 +6764,7 @@ BSFixedString* ReadCachedScriptErrorMessage(CachedScriptErrorMessage* message, B
     if (message->sCachedValue.pData == BSFixedString_QEmptyString_empty.pData) {
         BGSGameScriptTimerEventHandler_lambda_2a1f1212_operator_call(message->Functor, &message->sCachedValue);
     }
-    return BSFixedString_operator_assign(arMessage, &message->sCachedValue);
+    BSFixedString_operator_assign(arMessage, &message->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2a1f1212_GetErrorMsg
 
@@ -6788,7 +6780,7 @@ void BGSGameScriptTimerEventHandler_lambda_2f99d02b_operator_call(void* owner, S
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_2f99d02b_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_2f99d02b_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -6798,7 +6790,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_2f99d02b_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptTimerEventHandler_lambda_2f99d02b_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2f99d02b_GetErrorMsg
 
@@ -6854,7 +6846,7 @@ void BGSGameScriptTimerEventHandler_lambda_7b9ecf76_operator_call(void* owner, S
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_7b9ecf76_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_7b9ecf76_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -6864,7 +6856,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_7b9ecf76_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptTimerEventHandler_lambda_7b9ecf76_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7b9ecf76_GetErrorMsg
 
@@ -6880,7 +6872,7 @@ void BGSGameScriptTimerEventHandler_lambda_7e5af306_operator_call(void* owner, S
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_7e5af306_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_7e5af306_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -6890,16 +6882,12 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_7e5af306_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptTimerEventHandler_lambda_7e5af306_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7e5af306_GetErrorMsg
 
 // @f4 0x1414738e0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_914ba33a_GetErrorMsg {
-// Engine string handle, stored as one pointer-sized field.
-struct BSFixedString {
-    const char* pData;
-};
 
 struct CachedErrorMessageStandIn {
     void* field_00;
@@ -6924,7 +6912,7 @@ void* BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormattedMessag
 void* BSFixedString_operator_assign(void* name, BSFixedString* message);
 
 // Virtual slot 1: formats the message once and binds it when the name is still the default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_914ba33a_GetErrorMsg(CachedErrorMessageStandIn* self, void* arMessage) {
+void BSScript_Internal_CachedErrorMessageImpl_lambda_914ba33a_GetErrorMsg(CachedErrorMessageStandIn* self, void* arMessage) {
     const char* text = "";
     uint32_t guard = BSFixedString_QEmptyString_local_static_guard;
     if ((guard & 1) == 0) {
@@ -6943,7 +6931,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_914ba33a_GetErrorMsg(Cache
         }
         BSFixedString_operator_shl(&self->sCachedValue, text);
     }
-    return BSFixedString_operator_assign(arMessage, &self->sCachedValue);
+    BSFixedString_operator_assign(arMessage, &self->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_914ba33a_GetErrorMsg
 
@@ -6959,7 +6947,7 @@ void BGSGameScriptTimerEventHandler_lambda_92d8ddaf_operator_call(void* owner, S
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_92d8ddaf_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_92d8ddaf_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -6969,7 +6957,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_92d8ddaf_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptTimerEventHandler_lambda_92d8ddaf_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_92d8ddaf_GetErrorMsg
 
@@ -6985,7 +6973,7 @@ void BGSGameScriptTimerEventHandler_lambda_9bb0063a_operator_call(void* owner, S
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_9bb0063a_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_9bb0063a_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -6995,7 +6983,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_9bb0063a_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptTimerEventHandler_lambda_9bb0063a_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9bb0063a_GetErrorMsg
 
@@ -7049,7 +7037,7 @@ void BGSGameScriptTimerEventHandler_lambda_ad594db7_operator_call(void* owner, S
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_ad594db7_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_ad594db7_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -7059,7 +7047,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_ad594db7_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptTimerEventHandler_lambda_ad594db7_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ad594db7_GetErrorMsg
 
@@ -7129,7 +7117,7 @@ void BGSGameScriptTimerEventHandler_lambda_f81463f1_operator_call(void* owner, S
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_f81463f1_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_f81463f1_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -7139,29 +7127,17 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_f81463f1_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptTimerEventHandler_lambda_f81463f1_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f81463f1_GetErrorMsg
 
 // @f4 0x141473d00  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_TimerEventHandler {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_TimerEventHandler(uint32_t count);
+struct WaitingTimer {
+    uint64_t f[2];   // size 0x10
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_TimerEventHandler(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
-}
 }   // namespace ns_BSTArray_InitialReserve_TimerEventHandler
+template bool BSTArray<ns_BSTArray_InitialReserve_TimerEventHandler::WaitingTimer, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141473d40  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_ScriptTimer {
@@ -7350,19 +7326,11 @@ uint32_t BSTBinaryHeap<BSTSmartPointer<GameScript::Internal::ScriptTimer>, GameS
 
 // @f4 0x141473f90  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TimerEventHandler {
-struct GameScript_TimerEventHandler_WaitingTimer;  // GameScript::TimerEventHandler::WaitingTimer
-
-// BSTArray<GameScript::TimerEventHandler::WaitingTimer, BSTArrayHeapAllocator>
-struct GameScript_TimerEventHandler_WaitingTimerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct WaitingTimer {
+    uint64_t f[2];   // size 0x10
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void GameScript_TimerEventHandler_WaitingTimerArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(GameScript::TimerEventHandler::WaitingTimer) */);
-}
 }   // namespace ns_BSTArray_MoveItems_TimerEventHandler
+template void BSTArray<ns_BSTArray_MoveItems_TimerEventHandler::WaitingTimer, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141473fc0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_ScriptTimer {

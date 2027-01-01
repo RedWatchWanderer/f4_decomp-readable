@@ -15,6 +15,8 @@
 #include "types/BGSModelMaterialSwap.h"
 #include "shared/HandleManager.h"
 #include "BSTSingletonSDM.h"
+#include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -33,42 +35,6 @@ namespace BGSInventoryListEvent
 
 template <class T> class BSScrapArray;
 
-// src: PDB 1.10.155 (member, the default and pointer constructors, the destructor, the assignment from
-// a pointer, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldObject) pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    bool operator!=(T* apObject) const { return m_pObject != apObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class template: member Flags, GetBit with its parameter aMask)
 template <class TFlagsType, class TOwner>
@@ -255,14 +221,6 @@ public:
 
 // src: PDB 1.10.155 (base, IncRefCount, DecRefCount and QHandleEntryIndex): a private stand-in
 // because the shared header declares the layout only, without QHandleEntryIndex
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount() { if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0) DeleteThis(); }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 // src: PDB 1.10.155 (bases at their offsets; the remaining bases and members are one gap; the size, 0x110)
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
@@ -306,9 +264,9 @@ public:
             const unsigned int uiIndex = uiHandleBits & 0x1FFFFF;
             const unsigned int uiGeneration = uiHandleBits & 0x3E00000;
             BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-            spSmartPointerOut = rEntry.spPointer.getPtr() ? static_cast<TESObjectREFR*>(rEntry.spPointer.getPtr()) : (TESObjectREFR*)0;
+            spSmartPointerOut = rEntry.spPointer ? static_cast<TESObjectREFR*>(rEntry.spPointer.getPtr()) : (TESObjectREFR*)0;
             if ((rEntry.iHandleEntryBits & 0x4000000) && (rEntry.iHandleEntryBits & 0x3E00000) == uiGeneration &&
-                spSmartPointerOut.getPtr()->QHandleEntryIndex() == uiIndex)
+                spSmartPointerOut->QHandleEntryIndex() == uiIndex)
             {
             }
             else
@@ -321,7 +279,7 @@ public:
         {
             spSmartPointerOut = (TESObjectREFR*)0;
         }
-        return spSmartPointerOut.getPtr() != 0;
+        return spSmartPointerOut != 0;
     }
 };
 

@@ -1010,56 +1010,6 @@ uint32_t BGSGameBindings_lambda_0f6520bf_operator_call(lambda_0f6520bf* self, ui
 
 // @f4 0x1413c0b80  game/script/bindings/BGSGameBindings.cpp:418
 namespace ns_BGSGameBindings_lambda_81d0e461_operator_call {
-class TESForm {
-public:
-    virtual void Unk00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual bool IsBoundObject();
-};
 
 
 struct FormCollection {
@@ -3638,13 +3588,12 @@ extern unsigned char BSShaderManager_St_PendingForceDisableSSR;
 extern unsigned char BSShaderManager_St_PendingForceDisableGodrays;
 extern unsigned char BSShaderManager_St_PendingForceDisableDirLights;
 
-int GameScript_BindGameToScript_st_Game_ForceDisableSSRGodraysDirLight_Game_ForceDisableSSRGodraysDirLight(void* apArg1, void* apArg2, void* apArg3, unsigned char arg1, unsigned char arg2, unsigned char arg3)
+void GameScript_BindGameToScript_st_Game_ForceDisableSSRGodraysDirLight_Game_ForceDisableSSRGodraysDirLight(void* apArg1, void* apArg2, void* apArg3, unsigned char arg1, unsigned char arg2, unsigned char arg3)
 {
     BSShaderManager_St_PendingForceDisableSSR = arg1;
     BSShaderManager_St_PendingForceDisableGodrays = arg2;
     BSShaderManager_St_PendingForceDisableDirLights = arg3;
     BSShaderManager_St_uiForceDisableFrame = BSShaderManager_St_uiFrameCount;
-    return BSShaderManager_St_uiFrameCount;
 }
 
 // @f4 0x1413c57f0  game/script/bindings/BGSGameBindings.cpp:1224
@@ -3778,14 +3727,14 @@ void GameScript_BindGameToScript_st_Game_PrecacheCharGenClear_Game_PrecacheCharG
 // @f4 0x1413c58f0  game/script/bindings/BGSGameBindings.cpp:1272
 namespace ns_GameScript_BindGameToScript_st_Game_ServeTime_Game_ServeTime {
 struct Service;
-struct Operations { void* preceding[219]; void (*invoke)(Service*); };
+struct Operations { void* preceding[219]; void (*ServePrisonTime)(Service*); };
 struct Service { Operations* operations; };
 extern void* pPlayer;
 
 void GameScript_BindGameToScript_st_Game_ServeTime_Game_ServeTime()
 {
     Service* service = static_cast<Service*>(pPlayer);
-    service->operations->invoke(service);
+    service->operations->ServePrisonTime(service);
 }
 }   // namespace ns_GameScript_BindGameToScript_st_Game_ServeTime_Game_ServeTime
 
@@ -3833,7 +3782,7 @@ struct Object3
 
 extern Object* pPlayer;
 
-Object2* GameScript_BindGameToScript_st_Game_SetInChargen_Game_SetInChargen(void* apArg1, void* apArg2, void* apArg3, bool arg1, bool arg2, bool arg3)
+void GameScript_BindGameToScript_st_Game_SetInChargen_Game_SetInChargen(void* apArg1, void* apArg2, void* apArg3, bool arg1, bool arg2, bool arg3)
 {
     Object2* value3;
     if (arg1 != 0)
@@ -3859,10 +3808,9 @@ Object2* GameScript_BindGameToScript_st_Game_SetInChargen_Game_SetInChargen(void
     if (arg3 != 0)
     {
         value3->m0 |= 4;
-        return value3;
+        return;
     }
     value3->m0 &= -5;
-    return value3;
 }
 }   // namespace ns_GameScript_BindGameToScript_st_Game_SetInChargen_Game_SetInChargen
 
@@ -4933,7 +4881,7 @@ struct SinkVTable {
     void* slot_20;
     void* slot_28;
     void* (*current)(IObjectHandlePolicy* self);
-    void* (*open)(IObjectHandlePolicy* self, uint32_t kind, void* context);
+    void* (*GetHandleForObject)(IObjectHandlePolicy* self, uint32_t kind, void* context);
 };
 struct IObjectHandlePolicy {
     SinkVTable* vtable;
@@ -4953,7 +4901,7 @@ struct SourceVTable {
     void* slot_48;
     void* slot_50;
     void* slot_58;
-    bool (*probe)(IVirtualMachine* self, void* payload, uint32_t* result);
+    bool (*GetTypeIDForScriptObject)(IVirtualMachine* self, void* payload, uint32_t* result);
     void* slot_0x68;
     void* slot_70;
     void* slot_78;
@@ -4994,7 +4942,7 @@ struct SourceVTable {
     void* slot_190;
     void* slot_198;
     void* slot_1a0;
-    void* (*target)(IVirtualMachine* self);
+    void* (*GetObjectBindPolicy)(IVirtualMachine* self);
 };
 struct IVirtualMachine {
     SourceVTable* vtable;
@@ -5011,10 +4959,10 @@ void BSScript_Internal_BindCObject_Actor_BGSGameBindings(BSTSmartPointer_BSScrip
         held = holder->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
-    if (arVM->vtable->probe(arVM, &held->sName, &value)) {
-        void* item = akHandlePolicy->vtable->open(akHandlePolicy, 0x41, akCObj);
+    if (arVM->vtable->GetTypeIDForScriptObject(arVM, &held->sName, &value)) {
+        void* item = akHandlePolicy->vtable->GetHandleForObject(akHandlePolicy, 0x41, akCObj);
         if (akHandlePolicy->vtable->accept(akHandlePolicy, value, item) || item == akHandlePolicy->vtable->current(akHandlePolicy)) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->target(arVM), holder, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->GetObjectBindPolicy(arVM), holder, item);
         }
     }
     if (held) {
@@ -9536,7 +9484,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x62u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x62u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -9545,7 +9493,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x62u, handle);
             }
         }
@@ -9646,7 +9594,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x5eu, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x5eu, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -9655,7 +9603,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x5eu, handle);
             }
         }
@@ -9682,7 +9630,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x84u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x84u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -9691,7 +9639,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x84u, handle);
             }
         }

@@ -801,7 +801,7 @@ void hkbRadialSelectorGenerator_operator_delete(GameObject* object, uint64_t ind
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141f542c0  Havok/common/base/container/array/hkarray.inl:583
@@ -884,38 +884,7 @@ void hkArrayBase_hkbRadialSelectorGenerator_GeneratorPair_clearAndDeallocate(Buf
 }
 
 // @f4 0x141f544f0  Havok/common/base/container/array/hkarray.inl:76
-namespace ns_hkArrayBase_hkbRadialSelectorGenerator_GeneratorPair_reserve {
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-struct Elem {
-    uint8_t unk00[40];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    hkResult _reserve(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141f544f0
-template <>
-hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        return hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    return hkResult(0);
-}
-}   // namespace ns_hkArrayBase_hkbRadialSelectorGenerator_GeneratorPair_reserve
+template hkResult hkArrayBase<hkbRadialSelectorGenerator::GeneratorPair>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141f54560  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbRadialSelectorGenerator {
@@ -933,87 +902,4 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkbRadialSelectorGenerator
 
 // @f4 0x141f54610  Havok/common/base/container/array/hkarray.inl:137
-namespace ns_hkArrayBase_hkbRadialSelectorGenerator_GeneratorPair_copyFromArray {
-
-
-struct hkArrayUtil {
-    static hkResult __cdecl _reserve(hkMemoryAllocator& a, void* array, int32_t reqElem, int32_t sizeElem);
-};
-
-
-namespace hkTrait {
-template <bool B>
-struct TraitBool {};
-}
-
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    __forceinline hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-
-    static __forceinline void destruct(T* p, int32_t n)
-    {
-        for (int32_t i = n - 1; i >= 0; --i) {
-            p[i].~T();
-        }
-    }
-
-    static __forceinline void copy(T* dst, const T* src, int32_t n)
-    {
-        for (int32_t i = 0; i < n; ++i) {
-            dst[i] = src[i];
-        }
-    }
-
-    static __forceinline void construct(T* dst, const T* src, int32_t n)
-    {
-        for (int32_t i = 0; i < n; ++i) {
-            new (&dst[i]) T(src[i]);
-        }
-    }
-
-protected:
-    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<false>);
-    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<true>);
-};
-
-class hkbRadialSelectorGenerator {
-public:
-    class GeneratorPair {
-    public:
-        uint64_t unk00;
-        uint64_t unk08;
-        uint64_t unk10;
-        uint64_t unk18;
-        uint64_t unk20;
-    };
-};
-
-// src: PC_PDB_2019 0x141f54610
-template <>
-hkArrayBase<hkbRadialSelectorGenerator::GeneratorPair>&
-hkArrayBase<hkbRadialSelectorGenerator::GeneratorPair>::copyFromArray(
-    hkMemoryAllocator& alloc,
-    const hkArrayBase<hkbRadialSelectorGenerator::GeneratorPair>& a,
-    hkTrait::TraitBool<false>)
-{
-    int32_t oldSize = m_size;
-    int32_t newSize = a.m_size;
-    int32_t common = (newSize > oldSize) ? oldSize : newSize;
-    int32_t cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < newSize) {
-        int32_t cap2 = 2 * cap;
-        int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
-        hkArrayUtil::_reserve(alloc, this, nextCap, sizeof(hkbRadialSelectorGenerator::GeneratorPair));
-    }
-    destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, a.m_data, common);
-    construct(m_data + common, a.m_data + common, newSize - common);
-    m_size = newSize;
-    return *this;
-}
-}   // namespace ns_hkArrayBase_hkbRadialSelectorGenerator_GeneratorPair_copyFromArray
+template hkArrayBase<hkbRadialSelectorGenerator::GeneratorPair>& hkArrayBase<hkbRadialSelectorGenerator::GeneratorPair>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<hkbRadialSelectorGenerator::GeneratorPair>&, hkTrait::TraitBool<0>);

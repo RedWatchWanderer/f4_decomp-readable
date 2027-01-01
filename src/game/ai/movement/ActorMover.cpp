@@ -1065,7 +1065,7 @@ struct ControllerOperations
     void (*destroy)(Controller*, uint32_t);
     void (*retainResources)(Controller*);
     void (*releaseResources)(Controller*);
-    ControllerState* (*query)(Controller*, const InterfaceId&);
+    ControllerState* (*GetInterface)(Controller*, const InterfaceId&);
 };
 
 struct Controller
@@ -1118,7 +1118,7 @@ bool ActorMover::ActorMover_IsWaitingOnPath()
     ControllerReference retained(Actor_QMovementControllerNPC(pActor));
     if (retained.controller)
     {
-        ControllerState* pqueryPathingState = retained.controller->operations->query(retained.controller, IMovementQueryPathingState_TypeString);
+        ControllerState* pqueryPathingState = retained.controller->operations->GetInterface(retained.controller, IMovementQueryPathingState_TypeString);
         if (pqueryPathingState)
             bresult = pqueryPathingState->operations->isReady(pqueryPathingState);
         retained.ReleaseNonNull();
@@ -3524,7 +3524,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMover() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMover() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3533,7 +3533,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorM
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMover);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMover);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMover
 
@@ -3664,10 +3664,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorMover {
 extern float fHk2BSScaleSC_ActorMover;
 extern float fBS2HkScaleSC_ActorMover;
 
-float init_bhkConvert_fBS2HkScaleSC_ActorMover()
+void init_bhkConvert_fBS2HkScaleSC_ActorMover()
 {
     fBS2HkScaleSC_ActorMover = 1.0f / fHk2BSScaleSC_ActorMover;
-    return 1.0f / fHk2BSScaleSC_ActorMover;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorMover
 

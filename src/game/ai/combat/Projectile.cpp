@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/Projectile in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -84,6 +85,9 @@
 #include "layout/NiPointer_bhkNPCollisionObject.h"
 #include "layout/OBJ_REFR.h"
 #include "layout/Projectile.h"
+#include "NiPointer.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace InventoryKill { struct Event; }
@@ -2118,7 +2122,7 @@ void Projectile::PostLoad3D(NiAVObject* ap3D)
 namespace ns_Projectile_UpdateInstant {
 struct Vtable {
     void* pad0[219];
-    void (*unk6d8)(void* self);
+    void (*RunTargetPick)(void* self);
 };
 
 struct Projectile {
@@ -2130,7 +2134,7 @@ struct Projectile {
 
 void Projectile::UpdateInstant() {
     if (flag & 1)
-        vtable->unk6d8(this);
+        vtable->RunTargetPick(this);
 }
 }   // namespace ns_Projectile_UpdateInstant
 
@@ -2894,12 +2898,6 @@ class BGSMaterialType;
 class NiNode;
 
 // src: Gamebryo (NiPointer; only its layout is needed here)
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (TESObjectREFR, 272 bytes; GetHandle)
 class TESObjectREFR
@@ -3846,12 +3844,6 @@ class NiAVObject;
 class NiNode;
 
 template <class T>
-class NiPointer {
-public:
-	T* m_pObject;
-};
-
-template <class T>
 class NiTObjectArray {
 public:
 	void* __vftable;
@@ -3919,7 +3911,7 @@ bool Projectile::FindBlastNodes(NiAVObject* apRoot, NiPoint3& arBlastPosition)
 	NiNode* pnode = apRoot->IsNode();
 	if (pnode) {
 		for (unsigned int i = 0; !bblastNodeFound && i < pnode->m_kChildren.m_usSize; ++i) {
-			NiAVObject* pChild = pnode->m_kChildren.m_pBase[i].m_pObject;
+			NiAVObject* pChild = pnode->m_kChildren.m_pBase[i];
 			bblastNodeFound |= FindBlastNodes(pChild, arBlastPosition);
 		}
 	}
@@ -4064,18 +4056,17 @@ public:
     virtual void ReservedSlot37() = 0;
     virtual void ReservedSlot38() = 0;
     virtual void ReservedSlot39() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t SetSceneGraphObject() = 0;
 };
 uint64_t bhkWorld_EnableCollision(uint64_t, uint32_t, uint8_t, uint32_t);
 uint64_t bhkWorld_SetMotion(uint64_t, uint32_t, uint8_t, uint32_t, uint8_t);
 
-uint64_t Projectile_HandleNew3D(layout::Projectile* self, uint64_t ap3D)
+void Projectile_HandleNew3D(layout::Projectile* self, uint64_t ap3D)
 {
     bhkNPCollisionObject* value1 = self->spCollisionObject.m_pObject;
-    reinterpret_cast<DispatchInterface_13*>(value1)->Invoke();
+    reinterpret_cast<DispatchInterface_13*>(value1)->SetSceneGraphObject();
     bhkWorld_EnableCollision(ap3D, 0, 1, 0);
-    const uint64_t callResult3 = bhkWorld_SetMotion(ap3D, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2), 1, 0, 1);
-    return callResult3;
+    bhkWorld_SetMotion(ap3D, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2), 1, 0, 1);
 }
 
 // @f4 0x140fd0c70  game/ai/combat/Projectile.cpp:668
@@ -4796,17 +4787,6 @@ public:
     const hknpBody* GetBody() const;
 };
 
-// src: PDB 1.10.155 (member, the conversion and the member access)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
 class TESForm
@@ -4930,13 +4910,6 @@ struct GlobalSettings
 {
     uint8_t pObject[0x360];
     uint32_t flags360;
-};
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
 };
 
 struct TBO_InstanceData
@@ -8082,7 +8055,7 @@ extern unsigned int iProjectileMaxRefCount_uValue_str;
 
 struct ProjectileVTable {
     char pad[0x6e8];
-    bool (*isAvailable)(void* self);
+    bool (*ShouldBeLimited)(void* self);
 };
 
 struct RefObjVTable {
@@ -8141,7 +8114,7 @@ int Projectile_lambda_8640bcf2_operator_call(LambdaCtx* self, Projectile** arPro
             (((unsigned char)(projectile->uiFlags.value >> 25) & 1) && (projectile->ImpactsA_iSize == 0 || ((unsigned char)(projectile->uiFlags.value >> 22) & 1)))) {
             Projectile_Manager_DeleteProjectile(mgr, projectile);
             *arRemove = true;
-        } else if (projectile->vtable->isAvailable(projectile)) {
+        } else if (projectile->vtable->ShouldBeLimited(projectile)) {
             BSTArray_Add_Projectile(&self->__this->LimitedA_pBuffer, arProjectile);
             if (self->__this->LimitedA_iSize > iProjectileMaxRefCount_uValue_str) {
                 Projectile* front = (Projectile*)self->__this->LimitedA_pBuffer[0];
@@ -8721,9 +8694,9 @@ struct ObjectVTable {
     void* unk330;
     void* unk338;
     void* unk340;
-    int (*fn348)(void*);   // 0x348
+    int (*GetCastingType)(void*);   // 0x348
     void* unk350;          // 0x350
-    int (*fn358)(void*);   // 0x358
+    int (*GetDelivery)(void*);   // 0x358
 };
 
 struct Object {
@@ -8739,8 +8712,8 @@ struct Pair {
 int Projectile_lambda_00d81bc3_operator_call(Pair* self, Object* apEnch)
 {
     if (apEnch != 0) {
-        if (apEnch->vtable->fn348(apEnch) == 1) {
-            if (apEnch->vtable->fn358(apEnch) == 1) {
+        if (apEnch->vtable->GetCastingType(apEnch) == 1) {
+            if (apEnch->vtable->GetDelivery(apEnch) == 1) {
                 TESObjectREFR_QuickRelease_MagicItem(*self->spshooter, apEnch, *self->pcollideeActor, 0);
             }
         }
@@ -10340,9 +10313,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -10364,13 +10337,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_198dabe5(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = Projectile_lambda_198dabe5_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -10391,9 +10364,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -10415,13 +10388,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_3951ba7e(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = Projectile_lambda_3951ba7e_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -11433,46 +11406,11 @@ void* ScalarDeletingDestructor(Projectile* object, unsigned int flags)
 }   // namespace ns_Projectile_scalar_deleting_dtor
 
 // @f4 0x140fdd860  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_InventoryKill_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkInventoryKill_Event;  // BSTEventSink<InventoryKill::Event>
-
-// BSTArray<BSTEventSink<InventoryKill::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkInventoryKill_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkInventoryKill_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkInventoryKill_EventPtrArray::Add(BSTEventSinkInventoryKill_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkInventoryKill_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkInventoryKill_Event**>(data)[iindex]) BSTEventSinkInventoryKill_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_InventoryKill_Event_BSTArrayHeapAllocator_Add
+namespace InventoryKill { struct Event; }
+template unsigned int BSTArray<BSTEventSink<InventoryKill::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<InventoryKill::Event>* const&);
 
 // @f4 0x140fdd8c0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_ProjectileBeginUpdateEvent {
-struct BSTEventSinkProjectileBeginUpdateEvent;  // BSTEventSink<ProjectileBeginUpdateEvent>
-
-// BSTArray<BSTEventSink<ProjectileBeginUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkProjectileBeginUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkProjectileBeginUpdateEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkProjectileBeginUpdateEventPtrArray::Add(BSTEventSinkProjectileBeginUpdateEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkProjectileBeginUpdateEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkProjectileBeginUpdateEvent**>(data)[iindex]) BSTEventSinkProjectileBeginUpdateEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_ProjectileBeginUpdateEvent
+template unsigned int BSTArray<BSTEventSink<ProjectileBeginUpdateEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ProjectileBeginUpdateEvent>* const&);
 
 // @f4 0x140fdd920  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_Projectile {
@@ -11530,40 +11468,11 @@ uint32_t AppendDefaultHeapEntryOfSize60(uint8_t* fields) {
 }   // namespace ns_BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_Add
 
 // @f4 0x140fdd9f0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_InventoryKill {
-struct BSTEventSinkInventoryKill_Event;  // BSTEventSink<InventoryKill::Event>
-
-// BSTArray<BSTEventSink<InventoryKill::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkInventoryKill_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkInventoryKill_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkInventoryKill_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_InventoryKill
+namespace InventoryKill { struct Event; }
+template unsigned int BSTArray<BSTEventSink<InventoryKill::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140fdda30  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_ProjectileBeginUpdateEvent {
-struct BSTEventSinkProjectileBeginUpdateEvent;  // BSTEventSink<ProjectileBeginUpdateEvent>
-
-// BSTArray<BSTEventSink<ProjectileBeginUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkProjectileBeginUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkProjectileBeginUpdateEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkProjectileBeginUpdateEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_ProjectileBeginUpdateEvent
+template unsigned int BSTArray<BSTEventSink<ProjectileBeginUpdateEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140fdda70  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSPointerHandleSmartPointer_Projectile {
@@ -11585,81 +11494,26 @@ uint32_t BSPointerHandleSmartPointerBSPointerHandleManagerInterfaceProjectileHan
 
 // @f4 0x140fddab0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_AddUninitialized {
-struct Projectile_ImpactData;  // Projectile::ImpactData
-
-// BSTArray<Projectile::ImpactData, BSTArrayHeapAllocator>
-struct Projectile_ImpactDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct ImpactData {
+    uint64_t f[12];   // size 0x60
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t Projectile_ImpactDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 96  /* sizeof(Projectile::ImpactData) */);
-}
 }   // namespace ns_BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_AddUninitialized::ImpactData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140fddaf0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_AddUninitialized {
-struct Projectile_WobbleControl;  // Projectile::WobbleControl
-
-// BSTArray<Projectile::WobbleControl, BSTArrayHeapAllocator>
-struct Projectile_WobbleControlArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct WobbleControl {
+    uint64_t f[8];   // size 0x40
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t Projectile_WobbleControlArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 64  /* sizeof(Projectile::WobbleControl) */);
-}
 }   // namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_AddUninitialized::WobbleControl, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140fddb30  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_InventoryKill_Event_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkInventoryKill_Event;  // BSTEventSink<InventoryKill::Event>
-
-// BSTArray<BSTEventSink<InventoryKill::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkInventoryKill_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkInventoryKill_EventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_InventoryKill_Event_BSTArrayHeapAllocator_Clear
+namespace InventoryKill { struct Event; }
+template void BSTArray<BSTEventSink<InventoryKill::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140fddb60  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_ProjectileBeginUpdateEvent {
-struct BSTEventSinkProjectileBeginUpdateEvent;  // BSTEventSink<ProjectileBeginUpdateEvent>
-
-// BSTArray<BSTEventSink<ProjectileBeginUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkProjectileBeginUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkProjectileBeginUpdateEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_ProjectileBeginUpdateEvent
+template void BSTArray<BSTEventSink<ProjectileBeginUpdateEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140fddb90  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSPointerHandleSmartPointer_Projectile {
@@ -11731,24 +11585,11 @@ void ReferencePtrArray::BSTArray_Clear_Projectile(bool abFreeMemory)
 
 // @f4 0x140fddc20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Clear {
-struct Projectile_WobbleControl;  // Projectile::WobbleControl
-
-// BSTArray<Projectile::WobbleControl, BSTArrayHeapAllocator>
-struct Projectile_WobbleControlArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct WobbleControl {
+    uint64_t f[8];   // size 0x40
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void Projectile_WobbleControlArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Clear::WobbleControl, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140fddc50  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_Projectile {
@@ -11871,18 +11712,13 @@ void BSTSingletonSDMOpStaticBuffer_BSClonePools_Destroy(void)
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_BSClonePools_Destroy
 
 // @f4 0x140fddde0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_InventoryKill {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_InventoryKill()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_InventoryKill
+namespace InventoryKill { struct Event; }
+template void BSTArray<BSTEventSink<InventoryKill::Event>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140fdddf0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_ProjectileBeginUpdateEvent()
-{
-}
+template void BSTArray<BSTEventSink<ProjectileBeginUpdateEvent>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140fdde00  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_Projectile {
@@ -11990,36 +11826,11 @@ void BSTSingletonSDMBase_KillSDM_BSClonePools()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSClonePools
 
 // @f4 0x140fde010  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_InventoryKill {
-struct BSTEventSinkInventoryKill_Event;  // BSTEventSink<InventoryKill::Event>
-
-// BSTArray<BSTEventSink<InventoryKill::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkInventoryKill_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkInventoryKill_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkInventoryKill_Event*));
-}
-}   // namespace ns_BSTArray_MoveItems_InventoryKill
+namespace InventoryKill { struct Event; }
+template void BSTArray<BSTEventSink<InventoryKill::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140fde040  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_ProjectileBeginUpdateEvent {
-struct BSTEventSinkProjectileBeginUpdateEvent;  // BSTEventSink<ProjectileBeginUpdateEvent>
-
-// BSTArray<BSTEventSink<ProjectileBeginUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkProjectileBeginUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkProjectileBeginUpdateEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkProjectileBeginUpdateEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_ProjectileBeginUpdateEvent
+template void BSTArray<BSTEventSink<ProjectileBeginUpdateEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140fde070  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSPointerHandleSmartPointer {
@@ -12039,19 +11850,11 @@ void BSPointerHandleSmartPointerBSPointerHandleManagerInterfaceProjectileHandleM
 
 // @f4 0x140fde0a0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_MoveItems {
-struct Projectile_WobbleControl;  // Projectile::WobbleControl
-
-// BSTArray<Projectile::WobbleControl, BSTArrayHeapAllocator>
-struct Projectile_WobbleControlArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct WobbleControl {
+    uint64_t f[8];   // size 0x40
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void Projectile_WobbleControlArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 64  /* sizeof(Projectile::WobbleControl) */);
-}
 }   // namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_MoveItems::WobbleControl, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140fde0d0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_InventoryKill_Event_Notify {
@@ -12338,194 +12141,11 @@ void BSTEventSource_ProjectileBeginUpdateEvent::BSTEventSource_ProjectileBeginUp
 }   // namespace ns_BSTEventSource_ProjectileBeginUpdateEvent_Notify
 
 // @f4 0x140fde780  bscore/bstevent.h:131
-namespace ns_BSTEventSource_InventoryKill_Event_RegisterSink {
-extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = (tailCount < removeCount) ? tailCount : removeCount;
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    // BSTEventSource<T>::RegisterSink instantiation; exact owner unverified
-    void RegisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingRegistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingRegistersA.Push(pSink);
-        }
-    } else {
-        if (pSinksA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pSinksA.Push(pSink);
-        }
-    }
-
-    uint32_t unregIdx = pPendingUnregistersA.Find(pSink);
-    if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingUnregistersA.RemoveFast(unregIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_InventoryKill_Event_RegisterSink
+namespace InventoryKill { struct Event; }
+template void BSTEventSource<InventoryKill::Event>::RegisterSink(BSTEventSink<InventoryKill::Event>*);
 
 // @f4 0x140fde930  bscore/bstevent.h:131
-namespace ns_BSTEventSource_ProjectileBeginUpdateEvent_RegisterSink {
-extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = (tailCount < removeCount) ? tailCount : removeCount;
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    // BSTEventSource<T>::RegisterSink instantiation; exact owner unverified
-    void RegisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingRegistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingRegistersA.Push(pSink);
-        }
-    } else {
-        if (pSinksA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pSinksA.Push(pSink);
-        }
-    }
-
-    uint32_t unregIdx = pPendingUnregistersA.Find(pSink);
-    if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingUnregistersA.RemoveFast(unregIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_ProjectileBeginUpdateEvent_RegisterSink
+template void BSTEventSource<ProjectileBeginUpdateEvent>::RegisterSink(BSTEventSink<ProjectileBeginUpdateEvent>*);
 
 // @f4 0x140fdeae0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Remove_BSPointerHandleSmartPointer {
@@ -12594,28 +12214,11 @@ void BSTArray_Remove_BSPointerHandleSmartPointer(BSTArray* arr, uint32_t aiIndex
 
 // @f4 0x140fdebe0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Remove {
-// A dynamic array of 64-byte elements: the heap block followed by the element count.
-struct LargeArray : BSTArrayHeapAllocator
-{
-    BSTArrayBase base;
+struct WobbleControl {
+    uint64_t f[8];   // size 0x40
 };
-
-// Removes count elements starting at first, shifting the rest down.
-void BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Remove(LargeArray* array, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    if (aiHowMany == array->base.size)
-    {
-        if (array->data != 0)
-            array->base.size = 0;
-    }
-    else
-    {
-        array->base.MoveItems(array->data, aiIndex, aiIndex + aiHowMany,
-                              array->base.size - aiIndex - aiHowMany, 0x40);
-        array->base.size -= aiHowMany;
-    }
-}
 }   // namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Remove
+template void BSTArray<ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Remove::WobbleControl, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140fdec40  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_RemoveAt_BSPointerHandleSmartPointer {
@@ -12744,38 +12347,11 @@ template BSTArrayIterator<Projectile::WobbleControl> BSTArray<Projectile::Wobble
 }   // namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveAt
 
 // @f4 0x140fded50  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_InventoryKill {
-void BSTArray_RemoveFast_InventoryKill(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_InventoryKill
+namespace InventoryKill { struct Event; }
+template void BSTArray<BSTEventSink<InventoryKill::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140fdedb0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_ProjectileBeginUpdateEvent {
-void BSTArray_RemoveFast_ProjectileBeginUpdateEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_ProjectileBeginUpdateEvent
+template void BSTArray<BSTEventSink<ProjectileBeginUpdateEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140fdee10  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_Projectile {
@@ -13147,178 +12723,11 @@ done:
 }   // namespace ns_BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x140fdf230  bscore/bstevent.h:166
-namespace ns_BSTEventSource_InventoryKill_Event_UnregisterSink {
-struct ListedObject;
-
-// A BSTArray<ListedObject*> laid out as the engine's arrays are.
-struct ListedObjectArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A lock-guarded set of object lists.
-struct BSTEventSource_InventoryKill_Event {
-    BSSpinLock mLock;
-    ListedObjectArray pSinksA;
-    ListedObjectArray pPendingRegistersA;
-    ListedObjectArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_InventoryKill(ListedObjectArray* array, uint32_t index, uint32_t count);
-
-void BSTEventSource_InventoryKill_Event_UnregisterSink(BSTEventSource_InventoryKill_Event* lists, ListedObject* pSink)
-{
-    if (!pSink) {
-        return;
-    }
-    BSSpinLock_Lock(&lists->mLock, NULL);
-
-    uint32_t index = 0xFFFFFFFF;
-    if (lists->cNotifying > 0) {
-        ListedObjectArray& deferred = lists->pPendingUnregistersA;
-        for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index == 0xFFFFFFFF) {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&deferred.allocator);
-            uint32_t slot = deferred.base.AddUninitialized(functor, deferred.allocator.capacity, sizeof(ListedObject*));
-            if (slot != 0xFFFFFFFF) {
-                ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
-                if (entry) {
-                    *entry = pSink;
-                }
-            }
-        }
-    } else {
-        ListedObjectArray& active = lists->pSinksA;
-        for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_InventoryKill(&active, index, 1);
-        }
-    }
-
-    ListedObjectArray& pending = lists->pPendingRegistersA;
-    uint32_t pendingIndex = 0xFFFFFFFF;
-    for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
-            pendingIndex = j;
-        }
-    }
-    if (pendingIndex != 0xFFFFFFFF) {
-        uint32_t count = 1;
-        uint32_t tail = pending.base.size - pendingIndex - 1;
-        if (tail < count) {
-            count = tail;
-        }
-        pending.base.MoveItems(pending.allocator.data, pendingIndex, pending.base.size - count, count, sizeof(ListedObject*));
-        --pending.base.size;
-    }
-
-    uint32_t lockCount = lists->mLock.lockCount;
-    if (lockCount - 1 == 0) {
-        lists->mLock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, lockCount);
-    } else {
-        _InterlockedDecrement((long*)&lists->mLock.lockCount);
-    }
-}
-}   // namespace ns_BSTEventSource_InventoryKill_Event_UnregisterSink
+namespace InventoryKill { struct Event; }
+template void BSTEventSource<InventoryKill::Event>::UnregisterSink(BSTEventSink<InventoryKill::Event>*);
 
 // @f4 0x140fdf3d0  bscore/bstevent.h:166
-namespace ns_BSTEventSource_ProjectileBeginUpdateEvent_UnregisterSink {
-struct ListedObject;
-
-// A BSTArray<ListedObject*> laid out as the engine's arrays are.
-struct ListedObjectArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A lock-guarded set of object lists.
-struct BSTEventSource_ProjectileBeginUpdateEvent {
-    BSSpinLock mLock;
-    ListedObjectArray pSinksA;
-    ListedObjectArray pPendingRegistersA;
-    ListedObjectArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_ProjectileBeginUpdateEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
-
-void BSTEventSource_ProjectileBeginUpdateEvent_UnregisterSink(BSTEventSource_ProjectileBeginUpdateEvent* lists, ListedObject* pSink)
-{
-    if (!pSink) {
-        return;
-    }
-    BSSpinLock_Lock(&lists->mLock, NULL);
-
-    uint32_t index = 0xFFFFFFFF;
-    if (lists->cNotifying > 0) {
-        ListedObjectArray& deferred = lists->pPendingUnregistersA;
-        for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index == 0xFFFFFFFF) {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&deferred.allocator);
-            uint32_t slot = deferred.base.AddUninitialized(functor, deferred.allocator.capacity, sizeof(ListedObject*));
-            if (slot != 0xFFFFFFFF) {
-                ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
-                if (entry) {
-                    *entry = pSink;
-                }
-            }
-        }
-    } else {
-        ListedObjectArray& active = lists->pSinksA;
-        for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_ProjectileBeginUpdateEvent(&active, index, 1);
-        }
-    }
-
-    ListedObjectArray& pending = lists->pPendingRegistersA;
-    uint32_t pendingIndex = 0xFFFFFFFF;
-    for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
-            pendingIndex = j;
-        }
-    }
-    if (pendingIndex != 0xFFFFFFFF) {
-        uint32_t count = 1;
-        uint32_t tail = pending.base.size - pendingIndex - 1;
-        if (tail < count) {
-            count = tail;
-        }
-        pending.base.MoveItems(pending.allocator.data, pendingIndex, pending.base.size - count, count, sizeof(ListedObject*));
-        --pending.base.size;
-    }
-
-    uint32_t lockCount = lists->mLock.lockCount;
-    if (lockCount - 1 == 0) {
-        lists->mLock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, lockCount);
-    } else {
-        _InterlockedDecrement((long*)&lists->mLock.lockCount);
-    }
-}
-}   // namespace ns_BSTEventSource_ProjectileBeginUpdateEvent_UnregisterSink
+template void BSTEventSource<ProjectileBeginUpdateEvent>::UnregisterSink(BSTEventSink<ProjectileBeginUpdateEvent>*);
 
 // @f4 0x142ab5b80  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Projectile {
@@ -13327,7 +12736,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pro
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Projectile() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Projectile() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -13336,7 +12745,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Projec
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Projectile);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Projectile);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Projectile
 

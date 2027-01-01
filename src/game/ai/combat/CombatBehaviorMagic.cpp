@@ -759,7 +759,7 @@ extern "C" float fCombatMagicDualCastChance_uValue_str;
 // Virtual table of the first object.  src: reasoned name
 struct FirstVtbl {
     void* pad000[0x16];                 // +0x00 .. +0xaf
-    int (*isReady)(void* self);         // +0xb0
+    int (*GetCastingSource)(void* self);         // +0xb0
 };
 
 struct ActorMagicCaster {
@@ -769,7 +769,7 @@ struct ActorMagicCaster {
 // Virtual table of the second object.  src: reasoned name
 struct SecondVtbl {
     void* pad000[8];                            // +0x00 .. +0x3f
-    float (*sample)(void* self, void* context); // +0x40
+    float (*CalcCastMagicChance)(void* self, void* context); // +0x40
 };
 
 struct CombatMagicCaster {
@@ -788,13 +788,13 @@ struct CombatBehaviorContextMagic {
 float CombatBehaviorContextMagic::CalcDualCastMagicChance()
 {
     ActorMagicCaster* first = pMagicCaster;
-    if (!first->vtable->isReady(first)) {
+    if (!first->vtable->GetCastingSource(first)) {
         float scale = fCombatMagicDualCastChance_uValue_str;
         CombatMagicCaster* second = spCaster;
         void* world = CombatBehaviorController_pCurrentThread;
         void* holder = *(void**)((char*)world + 0x158);
         void* context = *(void**)((char*)holder + 0x68);
-        return second->vtable->sample(second, context) * scale;
+        return second->vtable->CalcCastMagicChance(second, context) * scale;
     }
     return 0.0f;
 }
@@ -3555,7 +3555,7 @@ void CombatBehaviorContext_CombatBehaviorContextMagic_dtor(void* object) {
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
             ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            child->DestroyObject(static_cast<char*>(object) + child->offset);
         }
     }
 }
@@ -3576,7 +3576,7 @@ void CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextMagic(void* object
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
             ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            child->DestroyObject(static_cast<char*>(object) + child->offset);
         }
     }
 }
@@ -5729,7 +5729,7 @@ struct BGSSaveFormBuffer   // the members used here
 uint64_t AITimer_SaveGame(uint64_t, uint64_t);
 uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
-uint64_t CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCastImmediateSpell(uint64_t self, layout::CombatBehaviorThread* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCastImmediateSpell(uint64_t self, layout::CombatBehaviorThread* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     const uint32_t value151 = apThread->uiStackPosition;
     const uint64_t value241 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
@@ -5744,7 +5744,6 @@ uint64_t CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCastImmediateSp
     const uint64_t value651 = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
     *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(value621) + value651) = static_cast<uint8_t>(static_cast<uint32_t>(value381));
     apSaveGameBuffer->iBufferPosition = (value421 + 1);
-    return value651;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCastImmediateSpell
 
@@ -5765,7 +5764,7 @@ struct Entry;
 
 struct EntryVtable {
     void* slots_00[6];
-    void (*write)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
+    void (*SaveObject)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
 };
 
 struct Entry {
@@ -5800,7 +5799,7 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextMagic(Owner* owner, BG
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&pmember->field_08), 0);
         uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
         uint32_t iposition1 = apSaveGameBuffer->iBufferPosition;
-        pmember->vtable->write(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
+        pmember->vtable->SaveObject(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
         BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - iposition1, isizePosition);
     }
 }
@@ -5972,7 +5971,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMagic() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMagic() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -5981,7 +5980,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMagic);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMagic);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMagic
 

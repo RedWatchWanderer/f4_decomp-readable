@@ -82,9 +82,8 @@ struct Object
 };
 
 
-int hkaAnimationBinding_setIdentity(Object* apArg1)
+void hkaAnimationBinding_setIdentity(Object* apArg1)
 {
     apArg1->m_transformTrackToBoneIndices_m_size = 0;
     apArg1->m_floatTrackToFloatSlotIndices_m_size = 0;
-    return 0;
 }

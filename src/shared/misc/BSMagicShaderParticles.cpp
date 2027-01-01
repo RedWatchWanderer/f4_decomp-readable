@@ -21,6 +21,7 @@
 #include "enums/BSVisit.h"
 #include "enums/BSResource.h"
 #include "enums/NiPSysMeshEmitter_MeshEmissionType.h"
+#include "NiPointer.h"
 
 // @f4 0x1401cc590  shared/misc/BSMagicShaderParticles.cpp:124
 struct BlockLinks {
@@ -692,12 +693,6 @@ public:
     virtual class BSTriShape* IsTriShape();
 };
 
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
-
 namespace BSStringPool { class Entry; }
 class NiExtraData : public NiObject { public: BSFixedString m_kName; };
 
@@ -846,7 +841,7 @@ void SetupMSTarget(NiAVObject* apObject, BSTArray<NiPSysMeshEmitter*, BSTArrayHe
         NiNode* node = static_cast<NiNode*>(apObject);
         for (unsigned int i = 0; i < node->m_kChildren.m_usSize; ++i)
         {
-            NiAVObject* pchild = node->m_kChildren.m_pBase[i].m_pObject;
+            NiAVObject* pchild = node->m_kChildren.m_pBase[i];
             if (pchild)
                 SetupMSTarget(pchild, apEmitters, apFilter);
         }
@@ -908,28 +903,6 @@ public:
     uint32_t m_uiRefCount;
 };
 
-// A counted reference to a scene graph object.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        if (m_pObject != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            T* old = m_pObject;
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BSTriShape : public NiObject {
 };
@@ -1309,7 +1282,7 @@ struct Obj;
 
 struct Vtbl {
     void* unk00[18];
-    void* (__fastcall* GetSomething)(Obj* self);
+    void* (__fastcall* IsParticleSystem)(Obj* self);
 };
 
 struct Obj {
@@ -1320,9 +1293,9 @@ struct Obj {
 
 extern "C" void* BSMagicShaderParticles_lambda_6d1d8229_operator_call(Obj* self, Obj* apObj)
 {
-    void* p = apObj->vtable->GetSomething(apObj);
+    void* p = apObj->vtable->IsParticleSystem(apObj);
     if (p != nullptr) {
-        Obj* q = static_cast<Obj*>(apObj->vtable->GetSomething(apObj));
+        Obj* q = static_cast<Obj*>(apObj->vtable->IsParticleSystem(apObj));
         q->unk194 = 0;
     }
     return nullptr;
@@ -2206,10 +2179,10 @@ void atexit_MSParticleRootName();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "Magic Shader Particles" string and schedules its release.  src: STRING "Magic Shader Particles"
-int init_MSParticleRootName()
+void init_MSParticleRootName()
 {
     BSFixedString_ctor_char(&MSParticleRootName, "Magic Shader Particles");
-    return atexit_atonexit(atexit_MSParticleRootName);
+    atexit_atonexit(atexit_MSParticleRootName);
 }
 }   // namespace ns_init_MSParticleRootName
 

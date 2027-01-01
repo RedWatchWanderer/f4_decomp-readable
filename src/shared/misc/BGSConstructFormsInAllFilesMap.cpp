@@ -1,4 +1,9 @@
 // Functions of shared/misc/BGSConstructFormsInAllFilesMap in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
@@ -36,6 +41,8 @@
 #include "types/TESObjectCELL.h"
 #include "types/UnloadedRefData.h"
 #include "enums/BSContainer.h"
+#include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x140176400  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSConstructFormsInAllFilesMap_lambda_3917b636_operator_call {
@@ -1422,11 +1429,6 @@ bool IsReferencePersistent(TESObjectREFR* apRef)
 
 // @f4 0x1401798f0  shared/misc/BGSConstructFormsInAllFilesMap.cpp:1135
 namespace ns_FindFormID {
-struct TESForm
-{
-    uint8_t  unk00[0x14];
-    uint32_t iFormID; // 0x14
-};
 
 // Reasoned: whether the referenced data has the id.
 struct ConstructFormData
@@ -3951,18 +3953,7 @@ BSScrapArray_OffsetData* BSScrapArray_OffsetData_ctor(BSScrapArray_OffsetData* o
 }   // namespace ns_BSScrapArray_OffsetData_ctor
 
 // @f4 0x14017bdf0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ConstructFormData_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ConstructFormData_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ConstructFormData_BSTArrayHeapAllocator_ctor
+template BSTArray<ConstructFormData, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x14017be10  bscore/BSTArray.inl:72
 namespace ns_BSTArray_OffsetData_BSScrapArrayAllocator_ctor {
@@ -4070,79 +4061,13 @@ uint64_t BGSOffsetDataArray_ctor(uint64_t self)
 }   // namespace ns_BGSOffsetDataArray_ctor
 
 // @f4 0x14017c610
-namespace ns_BSScrapArray_OffsetData_dtor {
-struct OffsetData;  // OffsetData
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<OffsetData, BSScrapArrayAllocator>
-struct OffsetDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_OffsetData_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void OffsetDataArrayScrap::BSScrapArray_OffsetData_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_OffsetData_dtor
+template BSScrapArray<OffsetData>::~BSScrapArray();
 
 // @f4 0x14017c640  bscore/BSTArray.inl:155
-namespace ns_BSTArray_ConstructFormData_BSTArrayHeapAllocator_dtor {
-struct ConstructFormData;  // ConstructFormData
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<ConstructFormData, BSTArrayHeapAllocator>
-struct ConstructFormDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_ConstructFormData_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void ConstructFormDataArray::BSTArray_ConstructFormData_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_ConstructFormData_BSTArrayHeapAllocator_dtor
+template BSTArray<ConstructFormData, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x14017c680  bscore/BSTArray.inl:155
-namespace ns_BSTArray_OffsetData_BSScrapArrayAllocator_dtor {
-struct BSTArray_OffsetData_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_OffsetData_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_OffsetData_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_OffsetData_BSScrapArrayAllocator::BSTArray_OffsetData_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_OffsetData_BSScrapArrayAllocator_dtor
+template BSTArray<OffsetData, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x14017c840  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSConstructCellBlocksMap {
@@ -5186,45 +5111,10 @@ void* BGSConstructWorldSpacesMap_scalar_deleting_dtor(BGSConstructWorldSpacesMap
 }   // namespace ns_BGSConstructWorldSpacesMap_scalar_deleting_dtor
 
 // @f4 0x14017d7b0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add {
-// One element of the array: two words.  src: reasoned name
-
-// BSTArray<PairEntry, BSTArrayHeapAllocator>
-struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-};
-
-// Appends a copy of the element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add(PairEntryArray* array, const ConstructFormData& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-        ::new (static_cast<ConstructFormData*>(array->data) + iindex) ConstructFormData(aValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<ConstructFormData, BSTArrayHeapAllocator>::Add(const ConstructFormData&);
 
 // @f4 0x14017d820  bscore/BSTArray.inl:584
-namespace ns_BSTArray_OffsetData_BSScrapArrayAllocator_Add {
-
-// BSTArray<OffsetData, BSScrapArrayAllocator>
-struct OffsetDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t Add(const OffsetData& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t OffsetDataArrayScrap::Add(const OffsetData& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(OffsetData));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<OffsetData*>(data)[iindex]) OffsetData(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_OffsetData_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<OffsetData, BSScrapArrayAllocator>::Add(const OffsetData&);
 
 // @f4 0x14017d890  shared/misc/BGSConstructFormsInAllFilesMap.cpp:571
 namespace ns_BGSOffsetDataArray_AddOffset {
@@ -5268,41 +5158,10 @@ void BGSOffsetDataArray::AddOffset(uint32_t aiOffset, BGSConstructFormsMap* apFo
 }   // namespace ns_BGSOffsetDataArray_AddOffset
 
 // @f4 0x14017d900  bscore/BSTArray.inl:731
-namespace ns_BSTArray_ConstructFormData_BSTArrayHeapAllocator_AddUninitialized {
-struct ConstructFormData;  // ConstructFormData
-
-// BSTArray<ConstructFormData, BSTArrayHeapAllocator>
-struct ConstructFormDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t ConstructFormDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(ConstructFormData) */);
-}
-}   // namespace ns_BSTArray_ConstructFormData_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ConstructFormData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14017d940  bscore/BSTArray.inl:731
-namespace ns_BSTArray_OffsetData_BSScrapArrayAllocator_AddUninitialized {
-struct OffsetData;  // OffsetData
-class ScrapHeap;
-
-// BSTArray<OffsetData, BSScrapArrayAllocator>
-struct OffsetDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t OffsetDataArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(OffsetData) */);
-}
-}   // namespace ns_BSTArray_OffsetData_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<OffsetData, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14017d980  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSConstructCellBlocksMap {
@@ -5531,48 +5390,10 @@ void* TESFileBGSConstructFormsInFileMapEntryAllocator::BSTScatterTableHeapAlloca
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSConstructFormsInFileMap
 
 // @f4 0x14017dc60  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_ConstructFormData_BSTArrayHeapAllocator_Clear {
-struct ConstructFormData;  // ConstructFormData
-
-// BSTArray<ConstructFormData, BSTArrayHeapAllocator>
-struct ConstructFormDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void ConstructFormDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_ConstructFormData_BSTArrayHeapAllocator_Clear
+template void BSTArray<ConstructFormData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14017dc90  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_OffsetData_BSScrapArrayAllocator_Clear {
-struct BSTArray_OffsetData_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t pad14;
-    uint32_t iSize;
-};
-
-extern void BSScrapArrayAllocator_Deallocate(BSTArray_OffsetData_BSScrapArrayAllocator* buffer);
-
-// src: reasoned name (empties the buffer, optionally releasing its storage)
-void BSTArray_OffsetData_BSScrapArrayAllocator_Clear(BSTArray_OffsetData_BSScrapArrayAllocator* buffer, bool abFreeMemory)
-{
-    if (buffer->pBuffer) {
-        if (abFreeMemory)
-            BSScrapArrayAllocator_Deallocate(buffer);
-        buffer->iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_OffsetData_BSScrapArrayAllocator_Clear
+template void BSTArray<OffsetData, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14017de10  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSConstructCellBlocksMap {
@@ -6364,16 +6185,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESFile_Hash(void* unused, const uint6
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_TESFile_Hash
 
 // @f4 0x14017ec00  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_OffsetData_BSScrapArrayAllocator_InitialReserve {
-extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
-
-void BSTArray_OffsetData_BSScrapArrayAllocator_InitialReserve(void* self, uint32_t aiReserveSize)
-{
-    DispatchView view = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, aiReserveSize, 0x10);
-}
-}   // namespace ns_BSTArray_OffsetData_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<OffsetData, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14017ec40  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_OffsetData_BSScrapArrayAllocator_InitialSetup {
@@ -7150,23 +6962,7 @@ void BSTScatterTableBase_Rehash_BGSConstructFormsInFileMap(unsigned char* table)
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
 // @f4 0x14017f670  bscore/BSTArray.inl:451
-namespace ns_BSTArray_ConstructFormData_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_ConstructFormData_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_ConstructFormData_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
-}
-}   // namespace ns_BSTArray_ConstructFormData_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ConstructFormData, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x14017f6b0  shared/misc/BGSConstructFormsInAllFilesMap.h:194
 namespace ns_BGSConstructedForms_SetAllocSize {
@@ -7687,7 +7483,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSConstructFormsInAllFilesMap() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSConstructFormsInAllFilesMap() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -7696,7 +7492,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCon
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSConstructFormsInAllFilesMap);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSConstructFormsInAllFilesMap);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSConstructFormsInAllFilesMap
 
@@ -7705,8 +7501,8 @@ namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManag
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSConstructFormsInAllFilesMap(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSConstructFormsInAllFilesMap(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSConstructFormsInAllFilesMap
 
@@ -7715,8 +7511,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCo
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConstructFormsInAllFilesMap;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConstructFormsInAllFilesMap(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConstructFormsInAllFilesMap);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConstructFormsInAllFilesMap(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConstructFormsInAllFilesMap);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConstructFormsInAllFilesMap
 
@@ -7725,8 +7521,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSConstructFormsInAllFilesMap;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSConstructFormsInAllFilesMap(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSConstructFormsInAllFilesMap);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSConstructFormsInAllFilesMap(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSConstructFormsInAllFilesMap);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSConstructFormsInAllFilesMap
 
@@ -7735,8 +7531,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCon
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConstructFormsInAllFilesMap;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConstructFormsInAllFilesMap(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConstructFormsInAllFilesMap);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConstructFormsInAllFilesMap(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConstructFormsInAllFilesMap);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConstructFormsInAllFilesMap
 
@@ -7745,8 +7541,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSConstruc
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSConstructFormsInAllFilesMap;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSConstructFormsInAllFilesMap(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSConstructFormsInAllFilesMap);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSConstructFormsInAllFilesMap(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSConstructFormsInAllFilesMap);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSConstructFormsInAllFilesMap
 
@@ -7755,8 +7551,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSConst
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSConstructFormsInAllFilesMap;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSConstructFormsInAllFilesMap(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSConstructFormsInAllFilesMap);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSConstructFormsInAllFilesMap(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSConstructFormsInAllFilesMap);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSConstructFormsInAllFilesMap
 
@@ -7765,8 +7561,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSConstructFo
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSConstructFormsInAllFilesMap;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSConstructFormsInAllFilesMap(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSConstructFormsInAllFilesMap);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSConstructFormsInAllFilesMap(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSConstructFormsInAllFilesMap);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSConstructFormsInAllFilesMap
 

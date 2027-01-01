@@ -17,7 +17,7 @@ struct Holder {
 // Reports entry 98 as "ActorValue".  src: STRING "ActorValue"
 void GameScript_BindActorValueTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(98, "ActorValue");
+    holder->pPtr->RegisterObjectType(98, "ActorValue");
 }
 
 // @f4 0x1413a4e40  game/script/bindings/BGSActorValueBindings.cpp:41
@@ -88,10 +88,10 @@ FixedString* BSFixedString_ctor_char(FixedString* string, const char* text);
 void atexit_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings();
 int atexit_atonexit(void (*cleanup)());
 
-int init_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings()
+void init_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings()
 {
     BSFixedString_ctor_char(&sBaseObjectNameC_BGSActorValueBindings, "ScriptObject");
-    return atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings);
+    atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings
 
@@ -116,10 +116,10 @@ void BSFixedString_ctor_char(FixedString* destination, const char* text);
 void atexit_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings();
 int atexit_atonexit(void (*cleanup)());
 
-int init_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings()
+void init_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings()
 {
     BSFixedString_ctor_char(&sSelfVarNameC_BGSActorValueBindings, "self");
-    return atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings);
+    atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings
 
