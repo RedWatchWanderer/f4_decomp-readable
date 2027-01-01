@@ -22449,7 +22449,7 @@
 },
 {
 "address":"0x1404ce450",
-"symbol":"?ClearOutputAndSucceed@@YA_NPEBX00PEAI@Z",
+"symbol":"?Script_GetIsMyClassDefaultConditionFunction@@YA_NPEBX00PEAI@Z",
 "size":10
 },
 {
@@ -62952,7 +62952,7 @@
 },
 {
 "address":"0x1405597e0",
-"symbol":"?GetStridedRecordValue@@YA_KPEB_KH@Z",
+"symbol":"?TESShout_QSpell@@YA_KPEB_KH@Z",
 "size":13
 },
 {
@@ -94579,7 +94579,7 @@
 },
 {
 "address":"0x14031b0a0",
-"symbol":"?GetTESGrassFactoryObjectCategory@@YA?AW4OBJECT_CATEGORY_TYPE@@PEBVIFormFactory@@@Z",
+"symbol":"?ConcreteObjectFormFactory_TESGrass_GetObjectCategory@@YA?AW4OBJECT_CATEGORY_TYPE@@PEBVIFormFactory@@@Z",
 "size":6
 },
 {
@@ -108715,7 +108715,7 @@
 },
 {
 "address":"0x1403381a0",
-"symbol":"?IsInitialEvenOperation@@YA_NI@Z",
+"symbol":"?OBJ_BOOK_IsTeachingFlag@@YA_NI@Z",
 "size":26
 },
 {
@@ -195285,7 +195285,7 @@
 },
 {
 "address":"0x14048e170",
-"symbol":"?BlendWeatherAlphaRows@@YAXPEAMIIIII@Z",
+"symbol":"?AverageData_float@@YAXPEAMIIIII@Z",
 "size":251
 },
 {

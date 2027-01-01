@@ -94276,7 +94276,7 @@
 },
 {
 "address":"0x1400bd260",
-"symbol":"?DifferInFloatOrValue@@YA_NPEBVExtraCreatureAwakeSound@@PEBX@Z",
+"symbol":"?ExtraCreatureAwakeSound_CompareImpl@@YA_NPEBVExtraCreatureAwakeSound@@PEBX@Z",
 "size":60
 },
 {
@@ -123186,7 +123186,7 @@
 },
 {
 "address":"0x1400ee490",
-"symbol":"?CompleteOperation@@YAXPEAX@Z",
+"symbol":"?BSTextureDB_QueuedHandlesWithCallback_DoOnCollectionFinished@@YAXPEAX@Z",
 "size":47
 },
 {
@@ -147146,7 +147146,7 @@
 },
 {
 "address":"0x14013f4c0",
-"symbol":"?fn_14013f4c0@@YAPEAXPEAUForm_14013f4c0@@@Z",
+"symbol":"?BGSEquipType_GetFormAsEquipType@@YAPEAXPEAUForm_14013f4c0@@@Z",
 "size":351
 },
 {
@@ -166692,7 +166692,7 @@
 },
 {
 "address":"0x1401547d0",
-"symbol":"?MaskDwordAt14ByFFFFFF@@YAIPEBVTESForm@@@Z",
+"symbol":"?TESForm_GetFormIDWithoutIndex@@YAIPEBVTESForm@@@Z",
 "size":9
 },
 {
@@ -260810,7 +260810,7 @@
 },
 {
 "address":"0x140644480",
-"symbol":"?EraseInlineRangeByMovingTailOfItemSize4@@YAXPEAEII@Z",
+"symbol":"?BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_RemoveFast@@YAXPEAEII@Z",
 "size":95
 },
 {
@@ -267351,7 +267351,7 @@
 },
 {
 "address":"0x140072ce0",
-"symbol":"?GetSharedEffectSetting@@YAPEAVEffectSetting@@XZ",
+"symbol":"?EffectSettingCollection_GetUsageMonitorEffectSetting@@YAPEAVEffectSetting@@XZ",
 "size":8
 },
 {
@@ -271678,7 +271678,7 @@
 },
 {
 "address":"0x14007b8c0",
-"symbol":"?SelectDefaultMagicForm@@YAPEAVTESForm@@I@Z",
+"symbol":"?MagicSystem_GetMagicFailureSound@@YAPEAVTESForm@@I@Z",
 "size":48
 },
 {
@@ -301469,7 +301469,7 @@
 },
 {
 "address":"0x1401bd4b0",
-"symbol":"?GetBuildConfiguration@@YAPEBDXZ",
+"symbol":"?BGSVersion_GetConfigName@@YAPEBDXZ",
 "size":8
 },
 {

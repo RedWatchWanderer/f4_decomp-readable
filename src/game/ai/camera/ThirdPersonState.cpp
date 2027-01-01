@@ -275,8 +275,8 @@ ThirdPersonState::ThirdPersonState(TESCamera* arCamera, uint32_t auiID)
 }   // namespace ns_ThirdPersonState_ctor
 
 // @f4 0x141251cc0  game/ai/camera/ThirdPersonState.cpp:975
-// src: REASONED copies the observed fields in order.
-void CopyDword28To0And2CTo4And30To8And34ToC(const uint32_t* src, uint32_t* arRotation) {
+// src: PDB 1.10.155 name ThirdPersonState::GetRotation; description (ours): copies the observed fields in order.
+void ThirdPersonState_GetRotation(const uint32_t* src, uint32_t* arRotation) {
     arRotation[0] = src[10];
     arRotation[1] = src[11];
     arRotation[2] = src[12];

@@ -1169,6 +1169,7 @@ void NiNode_PerformOp(NiNode* table, PerformOpFunc& arOperation)
 }   // namespace ns_NiNode_PerformOp
 
 // @f4 0x141b990f0  gamebryo/corelibs/nimain/NiNode.cpp:818
+// src: PDB 1.10.155 name NiNode::GetObjectByName.
 // One object searched by the fallback loop.  src: reasoned name
 class Searchable {
 public:
@@ -1236,7 +1237,7 @@ extern "C" void* NiAVObject_GetObjectByName(void* self, void* arg);
 
 // Returns the first lookup hit, or NULL when nothing matches.
 // src: reasoned name
-void* FindFirst(SearchOwner* self, void* arg)
+void* NiNode_GetObjectByName(SearchOwner* self, void* arg)
 {
     void* found = NiAVObject_GetObjectByName(self, arg);
     if (found != NULL)

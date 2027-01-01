@@ -1746,8 +1746,8 @@ struct Obj {
 void* bnet_impl_FixedVector_StaticBuffer_UgcComment(Obj* self, __int64 i) { return self + 0x20 + i * 0x4a0; }
 
 // @f4 0x1426b2420
-// src: REASONED returns the last slot address using external storage or the buffer embedded in the object.
-uintptr_t LastSlotAddressStride710(const uintptr_t* fields) {
+// src: PDB 1.10.155 name bnet::_impl::FixedVector::back; description (ours): returns the last slot address using external storage or the buffer embedded in the object.
+uintptr_t bnet_impl_FixedVector_Price_StdAllocator_Price_back(const uintptr_t* fields) {
     const uintptr_t offset = fields[3] * 0x710;
     const uintptr_t base = fields[0];
     if (base != fields[1]) {

@@ -5,6 +5,7 @@
 #include "types/hkClass.h"
 
 // @f4 0x1417fa130  Havok/common/serialize/util/hkStructureLayout.cpp:127
+// src: PDB 1.10.155 name computeMemberSize.
 // Havok: the size in bytes of one class member under a target platform's layout rules.
 
 
@@ -30,7 +31,7 @@ public:
 
 
 // src: a string in the executable ("structureLayout::getMemberSize()")
-int getMemberSize(const hkClassMember& member, const hkStructureLayout::LayoutRules& rules, hkClassMember::Type type)
+int computeMemberSize(const hkClassMember& member, const hkStructureLayout::LayoutRules& rules, hkClassMember::Type type)
 {
     int size = 0;
     switch (type) {
@@ -82,7 +83,7 @@ int getMemberSize(const hkClassMember& member, const hkStructureLayout::LayoutRu
             size *= member.getCstyleArraySize() ? member.getCstyleArraySize() : 1;
             break;
         case hkClassMember::TYPE_ZERO:
-            size = getMemberSize(member, rules, member.getSubType());
+            size = computeMemberSize(member, rules, member.getSubType());
             break;
         case hkClassMember::TYPE_HOMOGENEOUSARRAY:
             size = 2 * rules.m_bytesInPointer + sizeof(int);

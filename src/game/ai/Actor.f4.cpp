@@ -4609,7 +4609,7 @@ private:
 };
 uint32_t* AIProcess_GetCurrentFurnitureHandle(void* process, uint32_t* handle);
 void SetFlagAndCopyValue(void* process, unsigned char fromProximity, void* topicInfo);
-bool HasOptionalByteAt10Offset570(const unsigned char* const* process);
+bool AIProcess_GetGreetingFlag(const unsigned char* const* process);
 
 class AIProcess {
 public:
@@ -4764,7 +4764,7 @@ bool Actor::StartGreetingPlayer(TESTopicInfo* apTopicInfo, bool abActivated)
 
                 pCurrentProcess->ProcessGreet(this, apTopicInfo->pParentTopic, apTopicInfo, false, false, bque, false);
                 greetingPlayer = true;
-                if (HasOptionalByteAt10Offset570(reinterpret_cast<const unsigned char* const*>(pCurrentProcess))) {
+                if (AIProcess_GetGreetingFlag(reinterpret_cast<const unsigned char* const*>(pCurrentProcess))) {
                     if (!apTopicInfo->GetScene())
                         SetHasSpokenFlag(true);
                     pCurrentProcess->SetExclusiveTimer(2.0f);

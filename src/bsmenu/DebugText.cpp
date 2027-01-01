@@ -1360,8 +1360,8 @@ extern "C" void* NiTPointerListBase_RemoveTail_DFALL(NiTPointerListBase* self)
 }   // namespace ns_NiTPointerListBase_RemoveTail_DFALL
 
 // @f4 0x14211ccc0  bsmenu/DebugText.h:104
-// src: reasoned - assigns an indexed 32-bit slot after seventeen leading slots.
-void SetIndexedDword(unsigned int* values, int aeLoc, unsigned int aiLine)
+// src: PDB 1.10.155 name DebugText::SetCurrentLine; description (ours): assigns an indexed 32-bit slot after seventeen leading slots.
+void DebugText_SetCurrentLine(unsigned int* values, int aeLoc, unsigned int aiLine)
 {
     values[static_cast<__int64>(aeLoc) + 17] = aiLine;
 }

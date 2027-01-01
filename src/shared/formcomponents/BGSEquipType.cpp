@@ -103,6 +103,7 @@ void BGSEquipType::BGSEquipType_CopyComponent(BaseFormComponent* apCopyFC)
 }   // namespace ns_BGSEquipType_CopyComponent
 
 // @f4 0x14013f4c0  shared/formcomponents/BGSEquipType.cpp:131
+// src: PDB 1.10.155 name BGSEquipType::GetFormAsEquipType.
 struct Form_14013f4c0 {
     char unk00[0x1a];
     unsigned char cFormType;
@@ -113,7 +114,7 @@ extern "C" {
 }
 
 // src: PC_PDB_2019 0x14013f4c0
-void* fn_14013f4c0(Form_14013f4c0* f) {
+void* BGSEquipType_GetFormAsEquipType(Form_14013f4c0* f) {
     void* prettype = 0;
     if (f) {
         switch (f->cFormType) {

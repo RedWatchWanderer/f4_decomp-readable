@@ -554,9 +554,10 @@ uint32_t BSPlatform_GetBNetResult(uint64_t aeErrorCode) {
 }   // namespace ns_BSPlatform_GetBNetResult
 
 // @f4 0x14259f520  bsplatform/BSBDKHelpers.cpp:191
+// src: PDB 1.10.155 name BSPlatform::GetBNetExtServerStatus.
 // Returns 0 for 0, 1 for 1, and 2 for anything else.  src: reasoned name
 // What the values stand for is not known yet.
-int ClampToThreeStates(int aeStatus)
+int BSPlatform_GetBNetExtServerStatus(int aeStatus)
 {
     switch (aeStatus) {
     case bnet::Status::ExtServerStatusResult_StatusEntry_Value::Up:

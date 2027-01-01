@@ -1286,10 +1286,11 @@ int BSTArray_Add_SetCharRBLinVelCmd(Object* apArg1, SetCharRBLinVelCmd* aValue)
 }   // namespace ns_BSTArray_Add_SetCharRBLinVelCmd
 
 // @f4 0x141e1f9b0  bscore/BSTArray.inl:731
+// src: PDB 1.10.155 name BSTArray::AddUninitialized.
 extern const void* const BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
 // src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
-uint32_t AppendAlignedEntryOfSize40(uint8_t* fields) {
+uint32_t BSTArray_AddConstraintImmediateCmd_Allocator_AddUninitialized(uint8_t* fields) {
     uint32_t capacity = *reinterpret_cast<uint32_t*>(fields + 8);
     const void* callback[] = {BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable, fields};
     return reinterpret_cast<BSTArrayBase*>(fields + 0x10)->AddUninitialized(

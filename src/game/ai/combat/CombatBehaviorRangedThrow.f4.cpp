@@ -400,7 +400,7 @@ public:
 	float fTimeStamp;
 };
 
-float MapRangeClamped(float afValue, float afInMin, float afInMax, float afOutMin, float afOutMax);
+float CombatAIFormulas_Interpolate(float afValue, float afInMin, float afInMax, float afOutMin, float afOutMax);
 float CombatAIFormulas_CalcRangedThrowChance(Actor* apActor);
 
 class CombatProjectileAimController
@@ -430,7 +430,7 @@ float CombatBehaviorContextThrow::CalcThrowChance() const
 	float fbaseChance = CombatAIFormulas_CalcRangedThrowChance(spattacker);
 	float fTimeMult;
 	if (fLastThrowTimeStamp.fTimeStamp > -FLT_MAX)
-		fTimeMult = MapRangeClamped(AITimer_fTimer - fLastThrowTimeStamp.fTimeStamp, fCombatRangedThrowChanceMultTimeMin_uValue_str, fCombatRangedThrowChanceMultTimeMax_uValue_str, fCombatRangedThrowChanceMultMin_uValue_str, fCombatRangedThrowChanceMultMax_uValue_str);
+		fTimeMult = CombatAIFormulas_Interpolate(AITimer_fTimer - fLastThrowTimeStamp.fTimeStamp, fCombatRangedThrowChanceMultTimeMin_uValue_str, fCombatRangedThrowChanceMultTimeMax_uValue_str, fCombatRangedThrowChanceMultMin_uValue_str, fCombatRangedThrowChanceMultMax_uValue_str);
 	else
 		fTimeMult = fCombatRangedThrowChanceMultInitial_uValue_str;
 	fTimeMult *= fbaseChance;

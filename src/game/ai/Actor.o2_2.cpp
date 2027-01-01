@@ -746,11 +746,12 @@ int Actor_lambda_770c739d_helper_func_cdecl(void* apGeometry)
 }   // namespace ns_Actor_lambda_770c739d_helper_func_cdecl
 
 // @f4 0x140dca980  game/ai/Actor.cpp:23414
+// src: PDB 1.10.155 name UpdateFightReaction.
 extern int TESReactionForm_GetFactionCombatRelation(void* object, void* data);
 
 // src: reasoned name; resolves the lookup value for a selector, falling back to the selector itself.
 // The lookup operates on the field at offset 0x30 of the object.
-int ResolveSelectorValue(unsigned int selector, void* object, void* data)
+int UpdateFightReaction(unsigned int selector, void* object, void* data)
 {
     int etempReaction = TESReactionForm_GetFactionCombatRelation(&((unsigned char*)object)[0x30], data);
     switch (selector) {

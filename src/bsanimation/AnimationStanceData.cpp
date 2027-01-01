@@ -3618,13 +3618,14 @@ template class AnimationStanceFireLocationData<NiPoint3>;
 }   // namespace ns_AnimationStanceFireLocationData_NiPoint3_LoadBinary
 
 // @f4 0x1416b23a0  bsanimation/AnimationStanceData.cpp:148
+// src: PDB 1.10.155 name AnimationStanceNodeLocationData::LoadBinary.
 struct CountingRecordStream {
   void **vtable;
   uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // src: reasoned transfer of three consecutive 28-byte records.
-void TransferThreeRecords(void *records, CountingRecordStream *arStream) {
+void AnimationStanceNodeLocationData_AnimationBoneTransform_LoadBinary(void *records, CountingRecordStream *arStream) {
   uint8_t *record = static_cast<uint8_t *>(records);
   for (uint64_t remaining = 3; remaining != 0; --remaining) {
     typedef uint64_t (*Transfer)(CountingRecordStream *, void *, uint64_t);

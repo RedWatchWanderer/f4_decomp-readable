@@ -9987,8 +9987,8 @@ bool Cmd_GetIsClassDefault_Eval(ConditionCheckParams& arData, void* apParam1, vo
 }   // namespace ns_Script_GetIsClassDefaultConditionFunction
 
 // @f4 0x1404ce450  shared/tesforms/gameplay/TESConditionFunctions.cpp:5119
-// src: reasoned - clears the output integer and reports success.
-bool ClearOutputAndSucceed(const void*, const void*, const void*, unsigned int* afReturnValue)
+// src: PDB 1.10.155 name Script::GetIsMyClassDefaultConditionFunction; description (ours): clears the output integer and reports success.
+bool Script_GetIsMyClassDefaultConditionFunction(const void*, const void*, const void*, unsigned int* afReturnValue)
 {
     *afReturnValue = 0;
     return true;

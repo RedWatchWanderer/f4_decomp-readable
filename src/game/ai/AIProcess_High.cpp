@@ -3480,8 +3480,8 @@ void AIProcess::RunQueuedAnimationActionAndAdjustments(Actor& arActor) {
 }   // namespace ns_AIProcess_RunQueuedAnimationActionAndAdjustments
 
 // @f4 0x140e398c0  game/ai/AIProcess_High.cpp:3821
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset3F8(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetAwarePlayerTimer; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetAwarePlayerTimer(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[254];
@@ -5175,8 +5175,8 @@ void AIProcess_SetHeadTrackChangeTimer(Container* self, float value) {
 }
 
 // @f4 0x140e3a470  game/ai/AIProcess_High.cpp:4178
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset17C(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetActivationHeight; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetActivationHeight(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[95];
@@ -6680,8 +6680,8 @@ float AIProcess::AIProcess_GetBreathTimer() const
 }   // namespace ns_AIProcess_GetBreathTimer
 
 // @f4 0x140e3b300  game/ai/AIProcess_High.cpp:6519
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset570(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::GetGreetingFlag; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_GetGreetingFlag(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1392]) {
         return true;
@@ -15272,8 +15272,8 @@ void AIProcess::AIProcess_SetCurrentShoutVariation(uint32_t aeVariation)
 }   // namespace ns_AIProcess_SetCurrentShoutVariation
 
 // @f4 0x140e46f00  game/ai/AIProcess_High.cpp:9863
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset54(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::GetVoiceTimeElapsed; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_GetVoiceTimeElapsed(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[21];
@@ -15986,8 +15986,8 @@ Crime* AIProcess::AIProcess_GetCrimeReaction() const
 }   // namespace ns_AIProcess_GetCrimeReaction
 
 // @f4 0x140e47ab0  game/ai/AIProcess_High.cpp:10238
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt10Offset58C(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::GetFreezeGraphLocomotionChannel; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_GetFreezeGraphLocomotionChannel(const uint8_t* const* fields) {
     const uint8_t* values = fields[2];
     if (values && values[1420]) {
         return true;
@@ -17100,8 +17100,8 @@ void AIProcess::AIProcess_SetAnimationPitchMod(float afAnimationPitchMod)
 }   // namespace ns_AIProcess_SetAnimationPitchMod
 
 // @f4 0x140e484b0  game/ai/AIProcess_High.cpp:10580
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAt10Offset530(const float* const* pointers) {
+// src: PDB 1.10.155 name AIProcess::QAnimationRollMod; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float AIProcess_QAnimationRollMod(const float* const* pointers) {
     const float* values = pointers[2];
     if (values) {
         return values[332];

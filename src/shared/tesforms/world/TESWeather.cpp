@@ -995,8 +995,9 @@ bool TESWeather_lambda_217fefff_helper_func_cdecl(Record* const& aHandle)
 }   // namespace ns_TESWeather_lambda_217fefff_helper_func_cdecl
 
 // @f4 0x14048e170  shared/tesforms/world/TESWeather.cpp:386
+// src: PDB 1.10.155 name AverageData.
 // src: the weather loader fills intermediate time-of-day slots in cloud alpha rows.
-void BlendWeatherAlphaRows(float* apData, uint32_t auiNumRows, uint32_t auiNumColumns,
+void AverageData_float(float* apData, uint32_t auiNumRows, uint32_t auiNumColumns,
                            uint32_t auiDstCol, uint32_t auiSrcCol1, uint32_t auiSrcCol2) {
     for (uint32_t i = 0; i < auiNumRows; ++i, apData += auiNumColumns)
         apData[auiDstCol] = (apData[auiSrcCol1] + apData[auiSrcCol2]) * 0.5f;

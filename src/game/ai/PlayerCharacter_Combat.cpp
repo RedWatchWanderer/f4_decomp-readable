@@ -1829,8 +1829,8 @@ extern "C" void PlayerCharacter_AddLastOneHandItem(void* rcx, void* rdx)
 }
 
 // @f4 0x140effa80  game/ai/PlayerCharacter_Combat.cpp:1934
-// src: REASONED returns the address of the indexed entry in the referenced array.
-const uint64_t* GetQwordArrayEntryAtC98Stride28(const uint64_t* const* fields, uint32_t index) {
+// src: PDB 1.10.155 name PlayerCharacter::GetLastOneHandItem; description (ours): returns the address of the indexed entry in the referenced array.
+const uint64_t* PlayerCharacter_GetLastOneHandItem(const uint64_t* const* fields, uint32_t index) {
     return fields[403] + static_cast<size_t>(index) * 5;
 }
 

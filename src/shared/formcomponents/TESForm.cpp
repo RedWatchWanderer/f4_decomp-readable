@@ -3546,8 +3546,8 @@ bool TESForm::SetInGameFormFlags(uint16_t ausFlags, bool abBool)
 }   // namespace ns_TESForm_SetInGameFormFlags
 
 // @f4 0x1401547d0  shared/formcomponents/TESForm.cpp:3932
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskDwordAt14ByFFFFFF(const TESForm* fields) {
+// src: PDB 1.10.155 name TESForm::GetFormIDWithoutIndex; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t TESForm_GetFormIDWithoutIndex(const TESForm* fields) {
     return static_cast<uint32_t>(fields->iFormID) & 0xffffff;
 }
 

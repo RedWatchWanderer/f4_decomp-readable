@@ -659,7 +659,7 @@ extern void bnet_UgcContent_SetWeekDownloadCount(void* content, int weekDownload
 extern bool bnet_UgcContent_IsCreationClubContent(const void* content);
 extern void bnet_impl_FixedVector_push_back_VCCS(void* self, const bnet::VCCS::Price& value);
 extern void bnet_impl_FixedVector_reserve_VCCS(void* self, unsigned __int64 count);
-extern void* bnet_impl_FixedVector_back_Price(void* self);
+extern void* bnet_impl_FixedVector_Price_StdAllocator_Price_back(void* self);
 extern void bnet_VCCS_Price_dtor(void* self);
 
 namespace bnet
@@ -2056,7 +2056,7 @@ void bnet::UgcConverter::ConvertContent(const ElementNode* node, bool allowMissi
             if (bnet_ElementNode_GetNode(node, "price", reinterpret_cast<void**>(&priceNode)) == 0)
             {
                 bnet_impl_FixedVector_push_back_VCCS(&content.m_priceList, bnet_VCCS_Price_ctor_2());
-                bnet_VCCS_Converter_ConvertPrice(priceNode, bnet_impl_FixedVector_back_Price(&content.m_priceList), &error, &message);
+                bnet_VCCS_Converter_ConvertPrice(priceNode, bnet_impl_FixedVector_Price_StdAllocator_Price_back(&content.m_priceList), &error, &message);
                 if (error != BNetError_None)
                     return;
             }
@@ -2076,7 +2076,7 @@ void bnet::UgcConverter::ConvertContent(const ElementNode* node, bool allowMissi
             {
                 ElementNode* priceNode = *priceNodeIt;
                 bnet_impl_FixedVector_push_back_VCCS(&content.m_priceList, bnet_VCCS_Price_ctor_2());
-                bnet_VCCS_Converter_ConvertPrice(priceNode, bnet_impl_FixedVector_back_Price(&content.m_priceList), &error, &message);
+                bnet_VCCS_Converter_ConvertPrice(priceNode, bnet_impl_FixedVector_Price_StdAllocator_Price_back(&content.m_priceList), &error, &message);
                 if (error != BNetError_None)
                     return;
             }

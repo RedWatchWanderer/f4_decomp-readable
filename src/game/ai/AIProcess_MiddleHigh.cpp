@@ -11143,8 +11143,8 @@ void AIProcess::AIProcess_SetAlwaysHit(bool abAlwaysHit)
 }   // namespace ns_AIProcess_SetAlwaysHit
 
 // @f4 0x140e793a0  game/ai/AIProcess_MiddleHigh.cpp:6160
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt8Offset4A8(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name AIProcess::GetDoNoDamage; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool AIProcess_GetDoNoDamage(const uint8_t* const* fields) {
     const uint8_t* values = fields[1];
     if (values && values[1192]) {
         return true;

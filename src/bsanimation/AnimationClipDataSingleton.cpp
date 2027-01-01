@@ -69,8 +69,9 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 
 // @f4 0x14160e020  bsanimation/AnimationClipDataSingleton.cpp:92
+// src: PDB 1.10.155 name AnimationClipDataSingletonUtils::GetAnimationOffsetDataRelativePath.
 // Returns the string "Meshes\\AnimTextData\\AnimationOffsets".  src: STRING "Meshes\\AnimTextData\\AnimationOffsets"
-const char* GetMeshesAnimTextDataAnimationOffsetsPath()
+const char* AnimationClipDataSingletonUtils_GetAnimationOffsetDataRelativePath()
 {
     return "Meshes\\AnimTextData\\AnimationOffsets";
 }

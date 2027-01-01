@@ -257,7 +257,7 @@ extern SettingT<GameSettingCollection> fCombatPathingTunnelRestrictedSearchCost;
 extern SettingT<GameSettingCollection> fCombatPathingTunnelExitSearchCost;
 extern SettingT<GameSettingCollection> fCombatPathingTunnelSearchCurvedPathDistanceMin;
 
-float MapRangeClamped(float afValue, float afInMin, float afInMax, float afOutMin, float afOutMax);
+float CombatAIFormulas_Interpolate(float afValue, float afInMin, float afInMax, float afOutMin, float afOutMax);
 
 class BSPathingRequest {
 public:
@@ -332,7 +332,7 @@ float CombatTunnelPathController::CalculateTunnelCost(const CombatPathingRequest
     if (!(static_cast<uint8_t>(static_cast<unsigned int>(iFlags) >> 16) & 1) || fgoalDistanceSquared >= fCombatPathingTunnelSearchCurvedPathDistanceMin.uValue.f * fCombatPathingTunnelSearchCurvedPathDistanceMin.uValue.f) {
         int iSearchType = (iFlags >> CombatPathingRequest::kSearchTypeShift) & CombatPathingRequest::kSearchTypeMask;
         if (iSearchType == 1) {
-            fCost = MapRangeClamped(fgoalDistanceSquared,
+            fCost = CombatAIFormulas_Interpolate(fgoalDistanceSquared,
                                     fCombatPathingTunnelSearchCostDistanceMin.uValue.f *
                                         fCombatPathingTunnelSearchCostDistanceMin.uValue.f,
                                     fCombatPathingTunnelSearchCostDistanceMax.uValue.f *

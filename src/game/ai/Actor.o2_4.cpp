@@ -9062,8 +9062,8 @@ void SetDwordBitAt440Mask8(uint32_t* fields, bool abFlag) {
 }   // namespace ns_Actor_SetInDialoguewithPlayer
 
 // @f4 0x140df3610  game/ai/Actor.h:1607
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt2D0Mask40000(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Actor::SetInWater; description (ours): sets or clears one field bit according to the requested state.
+void Actor_SetInWater(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[180] |= 0x40000;
     } else {

@@ -944,7 +944,7 @@ namespace FilePathUtilities
 const char* AnimationSpeedInformationSingleton_GetAnimationSpeedInformationDataRelativePath(); // AnimationSpeedInformationSingleton::GetAnimationSpeedInformationDataRelativePath (src: PDB 1.10.155)
 const BSFixedString& AnimationSpeedInformationSingleton_AnimationSpeedInformationDBDataType(); // AnimationSpeedInformationSingleton::AnimationSpeedInformationDBDataType (src: PDB 1.10.155)
 const BSFixedString& AnimationClipDataSingletonUtils_GetSubgraphClipDataDBDataName(); // AnimationClipDataSingletonUtils::GetSubgraphClipDataDBDataName (src: PDB 1.10.155)
-const char* GetMeshesAnimTextDataAnimationOffsetsPath();
+const char* AnimationClipDataSingletonUtils_GetAnimationOffsetDataRelativePath();
 
 void SetRagdollInterfaceOnCharacter(hkbCharacter& aCharacter, hkbRagdollInterface* apRagdollInterface); // SetRagdollInterfaceOnCharacter (src: PDB 1.10.155)
 bool FindRootRagdollBoneChain(const hkaSkeletonMapper& aMapper, hkArray<short, hkContainerHeapAllocator>& aBoneChain); // FindRootRagdollBoneChain (src: PDB 1.10.155)
@@ -1277,7 +1277,7 @@ bool BShkbAnimationGraph::InitImpl(const char* apHavokProjectDataFilename)
                 if (bDemandLoaded)
                     initData.pHandleA->pushBack(handle);
                 FilePathUtilities::Join(
-                    GetMeshesAnimTextDataAnimationOffsetsPath(),
+                    AnimationClipDataSingletonUtils_GetAnimationOffsetDataRelativePath(),
                     identifierFilename.QString() ? identifierFilename.QString() : "",
                     filePath);
                 {

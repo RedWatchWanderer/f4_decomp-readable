@@ -573,11 +573,12 @@ void EffectSettingCollection_CreateDefaultEffects(void)
 }   // namespace ns_EffectSettingCollection_CreateDefaultEffects
 
 // @f4 0x140072ce0  shared/magic/EffectSettingCollection.cpp:32
+// src: PDB 1.10.155 name EffectSettingCollection::GetUsageMonitorEffectSetting.
 class EffectSetting;
 extern EffectSetting* pUsageMonitorEffectSetting;
 
 // src: reasoned name; returns the shared effect-setting reference.
-EffectSetting* GetSharedEffectSetting()
+EffectSetting* EffectSettingCollection_GetUsageMonitorEffectSetting()
 {
     return pUsageMonitorEffectSetting;
 }

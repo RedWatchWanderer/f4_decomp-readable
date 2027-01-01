@@ -7831,7 +7831,7 @@ struct Actor
     uint32_t uiFlags;
 };
 
-bool HasOptionalByteAt10Offset570(const uint8_t* const* bytes);
+bool AIProcess_GetGreetingFlag(const uint8_t* const* bytes);
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void* source, Actor** out);
 bool Actor_GetCommandState(Actor* object);
 int Actor_RequestDetectionLevel(Actor* object, void* key, uint32_t index);
@@ -7847,7 +7847,7 @@ bool CheckCanComment(void* ahHandle)
     bool result;
     if (object && object->pCurrentProcess && !object->IsDead(0) && !object->IsInCombat() && !Actor_GetCommandState(object)
         && object->kind.DoGetSitSleepState() != 7 && Actor_RequestDetectionLevel(object, pPlayer, DETECTION_PRIORITY_NORMAL) > 0
-        && !(bool)((object->m_uFlags >> 26) & 1) && !object->IsTalking() && !HasOptionalByteAt10Offset570(object->pCurrentProcess)
+        && !(bool)((object->m_uFlags >> 26) & 1) && !object->IsTalking() && !AIProcess_GetGreetingFlag(object->pCurrentProcess)
         && !Actor_ShouldSkipFallOutBehavior(object, FALLOUT_BEHAVIORS_REACTION_TO_PLAYER_ACTIONS) && (bool)((object->uiFlags >> 13) & 1))
         result = true;
     else

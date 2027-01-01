@@ -1276,7 +1276,7 @@ typedef void (*RecordFn)(const bnet::ElementNode* apNode, uint64_t* apRecord, ui
 void std_vector_reserve_Price(RecordArray* apArray, uint64_t auiCount);
 void bnet_impl_FixedVector_emplace_back_Price(RecordArray* apArray);
 void bnet_impl_detail_FixedString_format_512_0(void* apLog, const char* apFormat, const char* apA, const char* apB);
-uint64_t LastSlotAddressStride710(const uint64_t* apFirst);
+uint64_t bnet_impl_FixedVector_Price_StdAllocator_Price_back(const uint64_t* apFirst);
 
 bool bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_Price_8_bool(ParseContext* apCtx, const char* apName, RecordFn apFn, RecordArray* apArray, bool abQuiet)
 {
@@ -1292,7 +1292,7 @@ bool bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_Price_8_bool(ParseCont
         for (; ppIt != ppEnd; ++ppIt)
         {
             bnet_impl_FixedVector_emplace_back_Price(apArray);
-            apFn(*ppIt, (uint64_t*)LastSlotAddressStride710((const uint64_t*)apArray), apCtx->pErrorOut, apCtx->pLog);
+            apFn(*ppIt, (uint64_t*)bnet_impl_FixedVector_Price_StdAllocator_Price_back((const uint64_t*)apArray), apCtx->pErrorOut, apCtx->pLog);
             if (*apCtx->pErrorOut != 0)
                 return false;
         }

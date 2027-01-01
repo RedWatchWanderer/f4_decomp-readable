@@ -6702,9 +6702,10 @@ void ExtraCreatureAwakeSound::ExtraCreatureAwakeSound_LoadGame(BGSLoadFormBuffer
 }   // namespace ns_ExtraCreatureAwakeSound_LoadGame
 
 // @f4 0x1400bd260  shared/extradata/ExtraDataObjects.cpp:3075
+// src: PDB 1.10.155 name ExtraCreatureAwakeSound::CompareImpl.
 
 // src: reasoned name from the float tolerance and value comparison.
-bool DifferInFloatOrValue(const ExtraCreatureAwakeSound* left, const void* arCompare)
+bool ExtraCreatureAwakeSound_CompareImpl(const ExtraCreatureAwakeSound* left, const void* arCompare)
 {
     const ExtraCreatureAwakeSound* lhs = left;
     const uint8_t* rhs = static_cast<const uint8_t*>(arCompare);

@@ -4706,8 +4706,8 @@ extern "C" StatePtr* Scaleform_GFx_StateBagImpl_StatePtr_scalar_deleting_dtor(St
 }   // namespace ns_Scaleform_GFx_StateBagImpl_StatePtr_scalar_deleting_dtor
 
 // @f4 0x1420fb8e0  Scaleform/gfx/GFx_PlayerImpl.h:1187
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskDwordAt2F84By1(const layout::MovieImpl* fields) {
+// src: PDB 1.10.155 name Scaleform::GFx::MovieImpl::AcceptAnimMovesWith3D; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t Scaleform_GFx_MovieImpl_AcceptAnimMovesWith3D(const layout::MovieImpl* fields) {
     return static_cast<uint32_t>(fields->Flags2) & 0x1;
 }
 

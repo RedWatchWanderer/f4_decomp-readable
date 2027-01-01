@@ -1257,7 +1257,7 @@ enum PROCESS_TYPE { kInvalidProcess = -1, kHighProcess = 0, kMiddleHighProcess =
 class AIProcess;
 extern "C" TESPackage* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(AIProcess*); // src: reasoned middle-low package getter
 extern "C" float AIProcess_GetEssentialDownTimer(const AIProcess*); // src: reasoned essential-down timer getter
-bool HasOptionalByteAt10Offset570(const unsigned char* const*);
+bool AIProcess_GetGreetingFlag(const unsigned char* const*);
 bool HasOptionalByteAt10Offset579(const unsigned char* const*);
 bool HasOptionalDwordAt10Offset318(const unsigned int* const*);
 
@@ -1265,7 +1265,7 @@ class AIProcess {
 public:
     bool HasGreeting() const
     {
-        return HasOptionalByteAt10Offset570(reinterpret_cast<const unsigned char* const*>(this));
+        return AIProcess_GetGreetingFlag(reinterpret_cast<const unsigned char* const*>(this));
     }
     bool ShouldForceGreeting() const
     {

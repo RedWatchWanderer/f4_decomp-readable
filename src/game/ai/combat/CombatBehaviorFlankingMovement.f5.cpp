@@ -579,7 +579,7 @@ public:
     static bool CheckPathingLineOfSight(BSPathingLocation&, const NiPoint3&, BSPathingLocation&);
 };
 
-float MapRangeClamped(float, float, float, float, float);
+float CombatAIFormulas_Interpolate(float, float, float, float, float);
 
 class BSUtilities {
 public:
@@ -761,7 +761,7 @@ bool CombatPathingSearchPolicyDistract::GetNodeConnections(
                                   (clockwise ? -DEG_1_CombatBehaviorFlankingMovement : DEG_1_CombatBehaviorFlankingMovement) * rotateAngle, rotatedDirection, 2);
 
         float transverseWeight = angleTravelled / goalAngle * (rangeFraction < one ? rangeFraction : one);
-        const float minWeight = MapRangeClamped(rangeFraction, 1.0f - fCombatFlankingDirectionDistancePercentRange.uValue.f,
+        const float minWeight = CombatAIFormulas_Interpolate(rangeFraction, 1.0f - fCombatFlankingDirectionDistancePercentRange.uValue.f,
                                                 one, 0.0f, fCombatFlankingDirectionDistancePercentMult.uValue.f);
         if (transverseWeight <= minWeight)
             transverseWeight = minWeight;
@@ -807,7 +807,7 @@ bool CombatPathingSearchPolicyDistract::GetNodeConnections(
                 maxTurn = fCombatFlankingMaxTurnAngleStart.uValue.f;
             } else {
                 angleTravelled -= goalAngle;
-                maxTurn = MapRangeClamped(angleTravelled, 0.0f,
+                maxTurn = CombatAIFormulas_Interpolate(angleTravelled, 0.0f,
                                           fCombatFlankingMaxTurnAngleRange.uValue.f * DEG_1_CombatBehaviorFlankingMovement,
                                           fCombatFlankingMaxTurnAngleMin.uValue.f,
                                           fCombatFlankingMaxTurnAngleMax.uValue.f);

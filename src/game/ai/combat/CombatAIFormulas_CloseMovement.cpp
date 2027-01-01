@@ -659,14 +659,14 @@ struct Scaler {
 
 float Actor_GetDamagePerSecond(Scaler* self, Target* target);
 Context* BSTSingletonImplicit_ActorValue_QInstance();
-float MapRangeClamped(float value, float a, float b, float c, float d);
+float CombatAIFormulas_Interpolate(float value, float a, float b, float c, float d);
 
 float Scaler::CombatAIFormulas_CalcDistractChance(Target* target)
 {
     float fdps = Actor_GetDamagePerSecond(this, target);
     Context* ctx = BSTSingletonImplicit_ActorValue_QInstance();
     float value = target->source.GetValue(ctx->pHEALTH);
-    return MapRangeClamped(value / fdps, fCombatFlankingDistractTargetLifeTimeMin_uValue_str, fCombatFlankingDistractTargetLifeTimeMax_uValue_str, fCombatFlankingDistractChanceMin_uValue_str, fCombatFlankingDistractChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(value / fdps, fCombatFlankingDistractTargetLifeTimeMin_uValue_str, fCombatFlankingDistractTargetLifeTimeMax_uValue_str, fCombatFlankingDistractChanceMin_uValue_str, fCombatFlankingDistractChanceMax_uValue_str);
 }
 
 // @f4 0x14123c540  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:225

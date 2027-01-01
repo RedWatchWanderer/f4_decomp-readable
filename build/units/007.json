@@ -116804,7 +116804,7 @@
 },
 {
 "address":"0x141c4ece0",
-"symbol":"?AllocFloatElemArray@@YAPEAUElem@@I@Z",
+"symbol":"?NiLinFloatKey_CreateArray@@YAPEAUElem@@I@Z",
 "size":148
 },
 {
@@ -130129,7 +130129,7 @@
 },
 {
 "address":"0x141c50ec0",
-"symbol":"?ProcessElements@@YAXPEAXPEAPEAXI@Z",
+"symbol":"?NiStepFloatKey_SaveToStream@@YAXPEAXPEAPEAXI@Z",
 "size":69
 },
 {
@@ -136944,7 +136944,7 @@
 "functions":[
 {
 "address":"0x141c25d40",
-"symbol":"?CreateGuardedProperty@@YAPEAXPEAX0@Z",
+"symbol":"?NiVisController_CreateClone@@YAPEAXPEAX0@Z",
 "size":194
 },
 {

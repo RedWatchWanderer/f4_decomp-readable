@@ -38616,7 +38616,7 @@
 },
 {
 "address":"0x140effa80",
-"symbol":"?GetQwordArrayEntryAtC98Stride28@@YAPEB_KPEBQEB_KI@Z",
+"symbol":"?PlayerCharacter_GetLastOneHandItem@@YAPEB_KPEBQEB_KI@Z",
 "size":18
 },
 {
@@ -47559,6 +47559,7 @@
 "?AIProcess_GetClothExtraDataCache@ns_ProcessLists_lambda_8375d86d_operator_call@@YAPEAXPEAXPEAVActor@1@@Z":"0x140e79180",
 "?AIProcess_GetEssentialDownTimer@ns_ProcessLists_UpdateClothLOD@@YAMPEBVAIProcess@1@@Z":"0x140e2a1d0",
 "?AIProcess_GetFollowTarget@ns_ProcessLists_lambda_8375d86d_operator_call@@YAPEBIPEAXPEAI@Z":"0x140e2a270",
+"?AIProcess_GetGreetingFlag@ns_CheckCanComment@@YA_NPEBQEBE@Z":"0x140e3b300",
 "?AIProcess_GetIdleChatterTimer@ns_ProcessLists_PopIdleChatterActorList@@YAMPEAVAIProcess@@@Z":"0x140e49fe0",
 "?AIProcess_GetSoundDelay@ns_ProcessLists_PopIdleChatterActorList@@YAMPEAVAIProcess@@@Z":"0x140e3b340",
 "?AIProcess_InitActorAnimPose@ns_ProcessLists_Update3DAfterResting@@YAXPEAXPEAUActor@1@@Z":"0x140e28d10",
@@ -48037,7 +48038,6 @@
 "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@ns_RefrInteraction_SaveGame@@VHandleManager@2@@ns_RefrInteraction_SaveGame@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@ns_RefrInteraction_SaveGame@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VTESObjectREFR@ns_RefrInteraction_SaveGame@@@2@@Z":"0x14000ab60",
 "?GetTimingData@BSClothExtraData@ns_ProcessLists_UpdateClothLOD@@QEBAMXZ":"0x141da7980",
 "?GetYear@Calendar@ns_ProcessLists_ProcessInitPackageLocationsQueue@@QEBAIXZ":"0x140d1d9f0",
-"?HasOptionalByteAt10Offset570@ns_CheckCanComment@@YA_NPEBQEBE@Z":"0x140e3b300",
 "?IBSTCreator_IMovementParameters_vftable@ns_atexit_autoRegisterMovementParameters@@3DA":"0x142d47050",
 "?IBSTCreator_IMovementParameters_vftable@ns_atexit_autoRegisterMovementParametersFixed@@3DA":"0x142d47050",
 "?IMovementFormIDManager_vftable@ns_IMovementFormIDManager_scalar_deleting_dtor@@3PADA":"0x142d46848",
@@ -114182,7 +114182,7 @@
 "functions":[
 {
 "address":"0x140a3afa0",
-"symbol":"?GetMinutemenMarker@@YAAEAU_BSFixedStringCS_ctor_char@@XZ",
+"symbol":"?nsHUDMarkerData_QCSMinutemenMarker@@YAAEAU_BSFixedStringCS_ctor_char@@XZ",
 "size":81
 }
 ],

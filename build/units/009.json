@@ -5133,7 +5133,7 @@
 },
 {
 "address":"0x141de6f00",
-"symbol":"?target@@YAXPEAUhkbClipTrigger@@@Z",
+"symbol":"?hkbSenseHandleModifier_Range_dtor@@YAXPEAUhkbClipTrigger@@@Z",
 "size":98
 },
 {
@@ -110890,7 +110890,7 @@
 },
 {
 "address":"0x141e18b60",
-"symbol":"?InitializeFields0And8AndC@@YAPEAEPEAE@Z",
+"symbol":"?hclTriangleBuffer_ctor@@YAPEAEPEAE@Z",
 "size":16
 },
 {

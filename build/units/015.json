@@ -4062,7 +4062,7 @@
 },
 {
 "address":"0x142207a20",
-"symbol":"?target@@YAXPEAUArrData@@PEAX_K@Z",
+"symbol":"?Scaleform_ArrayDataBase_DepthToIndexMapElem_AllocatorLH_DepthToIndexMapElem_ResizeNoConstruct@@YAXPEAUArrData@@PEAX_K@Z",
 "size":82
 },
 {
@@ -28160,7 +28160,7 @@
 },
 {
 "address":"0x1420fb8e0",
-"symbol":"?MaskDwordAt2F84By1@@YAIPEBUMovieImpl@layout@@@Z",
+"symbol":"?Scaleform_GFx_MovieImpl_AcceptAnimMovesWith3D@@YAIPEBUMovieImpl@layout@@@Z",
 "size":10
 },
 {
@@ -37561,7 +37561,7 @@
 },
 {
 "address":"0x1422fc0c0",
-"symbol":"?target@@YAXPEAUArrData@@PEAX_K@Z",
+"symbol":"?Scaleform_ArrayDataBase_char_AllocatorGH_char_ResizeNoConstruct@@YAXPEAUArrData@@PEAX_K@Z",
 "size":82
 },
 {
@@ -103255,7 +103255,7 @@
 },
 {
 "address":"0x14213c480",
-"symbol":"?target@@YAXPEAUArrData@@PEAX_K@Z",
+"symbol":"?Scaleform_ArrayDataBase_unsigned_int64_AllocatorLH_unsigned_int64_ResizeNoConstruct@@YAXPEAUArrData@@PEAX_K@Z",
 "size":82
 },
 {
@@ -108791,7 +108791,7 @@
 },
 {
 "address":"0x14239aa00",
-"symbol":"?ReadSignedIndexQword@@YA_KPEB_KH@Z",
+"symbol":"?Scaleform_Render_RQCacheInterface_GetCache@@YA_KPEB_KH@Z",
 "size":8
 },
 {
@@ -111552,7 +111552,7 @@
 },
 {
 "address":"0x14242f170",
-"symbol":"?CopyPixel24To32@@YAXPEAEPEBE@Z",
+"symbol":"?Scaleform_Render_PixelFilterBoxRGBtoRGBA32@@YAXPEAEPEBE@Z",
 "size":24
 },
 {

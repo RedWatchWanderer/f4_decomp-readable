@@ -225,7 +225,7 @@ extern float fCombatCoverAttackStopChanceMin_uValue_str;
 extern float fCombatCoverAttackStopChanceMax_uValue_str;
 
 float LerpByFactor(float a, float b, float c);
-float MapRangeClamped(float value, float inLow, float inHigh, float outLow, float outHigh);
+float CombatAIFormulas_Interpolate(float value, float inLow, float inHigh, float outLow, float outHigh);
 
 struct Inner
 {
@@ -252,7 +252,7 @@ float Obj::CombatAIFormulas_CalcCoverAttackStopChance()
         float fhealthPercentage = Actor_GetHealthPercentage_float(this, CombatState_GetContinuousDamageTaken(pCombatController->pCombatState));
         float fthreshold = LerpByFactor(CombatAIFormulas_CalcDefensiveMult(this), fCombatCoverAttackStopHealthPercentageMax_uValue_str, fCombatCoverAttackStopHealthPercentageMin_uValue_str);
         if (fhealthPercentage > fthreshold)
-            return MapRangeClamped(fhealthPercentage, fthreshold, fCombatCoverAttackStopHealthPercentageMax_uValue_str, fCombatCoverAttackStopChanceMin_uValue_str, fCombatCoverAttackStopChanceMax_uValue_str);
+            return CombatAIFormulas_Interpolate(fhealthPercentage, fthreshold, fCombatCoverAttackStopHealthPercentageMax_uValue_str, fCombatCoverAttackStopChanceMin_uValue_str, fCombatCoverAttackStopChanceMax_uValue_str);
         return 0.0f;
     }
     return 0.0f;

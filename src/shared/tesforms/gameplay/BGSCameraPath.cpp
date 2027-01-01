@@ -1141,6 +1141,7 @@ bool BGSCameraPath::GetZoomShotList() const
 }   // namespace ns_BGSCameraPath_GetZoomShotList
 
 // @f4 0x1404a0410  shared/tesforms/gameplay/BGSCameraPath.cpp:678
+// src: PDB 1.10.155 name BGSCameraPath::SetZoomShotList.
 struct Record
 {
     unsigned __int64 field00, SourceFiles, field10, field18, Conditions, ShotList_m_item, ShotList_m_pkNext;
@@ -1148,7 +1149,7 @@ struct Record
 };
 
 // src: reasoned - clears flag bit zero and sets flag bit one.
-void SetSecondAndClearFirstFlag(Record* record)
+void BGSCameraPath_SetZoomShotList(Record* record)
 {
     record->data &= 0xfe;
     record->data |= 2;

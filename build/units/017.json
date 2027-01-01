@@ -123839,7 +123839,7 @@
 },
 {
 "address":"0x1402937a0",
-"symbol":"?ForwardNormalizedPoint@@YAXPEAXPEBUHomogeneousPoint@@_N2@Z",
+"symbol":"?TESRegionNoiseFunction_GetValue@@YAXPEAXPEBUHomogeneousPoint@@_N2@Z",
 "size":79
 }
 ],
@@ -166884,7 +166884,7 @@
 },
 {
 "address":"0x1405856a0",
-"symbol":"?GetOffset28IfWordAt20Equals1@@YAPEAGPEAUBGSRefAlias@layout@@@Z",
+"symbol":"?BGSRefAlias_QForcedFillData@@YAPEAGPEAUBGSRefAlias@layout@@@Z",
 "size":15
 },
 {
@@ -175179,7 +175179,7 @@
 },
 {
 "address":"0x1402c1900",
-"symbol":"?ScatterTable64_Remove_1402c1900@@YA_NPEAUScatterTable64@@PEAUScatterTableEntry64@@IPEB_K@Z",
+"symbol":"?BSTScatterTableKernel_TESTopic_ptr_BGSScene_ptr_ConditionalRemoveAt_AlwaysMatchFunctor@@YA_NPEAUScatterTable64@@PEAUScatterTableEntry64@@IPEB_K@Z",
 "size":194
 },
 {
@@ -175629,10 +175629,7 @@
 "?BSTScatterTableBase_dtor_BGSTypedKeywordValueArray@ns_atexit_BGSMod_Attachment_AllModAssociationsMap@@YAXPEAX@Z":"0x1402f5a10",
 "?BSTScatterTableBase_dtor_BSIAudioEffectParameters@ns_atexit_BSTSingletonImplicit_instance_BSIAudioEffectParameters@@YAXPEAX@Z":"0x1402ca7e0",
 "?BSTScatterTableBase_dtor_TESObjectMISC@ns_atexit_BGSMod_Attachment_AllLooseModMap@@YAXPEAX@Z":"0x1402f5ad0",
-"?BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene@@YAXPEAX0IPEA_KPEAPEAX@Z":"0x1402c1900",
 "?BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene@ns_BSTHashMapBase_Remove_TESTopic_BGSScene@@YAXPEAX0IPEA_KPEAPEAX@Z":"0x1402c1900",
-"?BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene@ns_BSTScatterTableBase_RemoveImpl_TESTopic_BGSScene@@YAXPEAUBSTScatterTableBase@1@PEAXIAEB_KPEA_K@Z":"0x1402c1900",
-"?BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene@ns_BSTScatterTableKernel_Remove_TESTopic_BGSScene@@YA_KPEAX0000@Z":"0x1402c1900",
 "?BSTScatterTableKernel_GetNewEntry_FinalizeDismembermentData@ns_BSTScatterTableKernel_SetAt_BSDismember_2@@YAPEAUScatterEntry@1@PEAUScatterTable@1@PEAU21@@Z":"0x1402bf190",
 "?BSTScatterTableKernel_GetNewEntry_TESTopic_BGSScene@@YAPEAUHashEntry@@PEAUHashTable@@PEAU1@@Z":"0x1402c2070",
 "?BSTScatterTableKernel_GetNewEntry_TESTopic_BGSScene@ns_BSTScatterTableKernel_SetAt_TESTopic_BGSScene_NoOpPreviousValueFunctor@@YAPEAUHashEntry@1@PEAUHashTable@1@PEAU21@@Z":"0x1402c2070",
@@ -175644,6 +175641,9 @@
 "?BSTScatterTableKernel_SetAt_TESTopic_BGSScene_BSTScatterTableHeapAllocator@ns_BSTScatterTableBase_Rehash_TESTopic_BGSScene@@YAXPEAUBSTScatterTableBase@1@PEAUBSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr@1@_K1@Z":"0x1402c2410",
 "?BSTScatterTableKernel_SetAt_TESTopic_BGSScene_NoOpPreviousValueFunctor@ns_BSTScatterTableBase_SetAtImpl_TESTopic_BGSScene_BSTScatterTableHeapAllocator@@YA_NPEAUBSTScatterTableBase@1@PEAXIPEB_K1PEAPEAX@Z":"0x1402c1af0",
 "?BSTScatterTableKernel_SetAt_TESTopic_BGSScene_NoOpPreviousValueFunctor@ns_BSTScatterTableBase_SetAtImpl_TESTopic_BGSScene_BSTScatterTableKernel@@YA_NPEAX0IPEB_K00@Z":"0x1402c1af0",
+"?BSTScatterTableKernel_TESTopic_ptr_BGSScene_ptr_ConditionalRemoveAt_AlwaysMatchFunctor@@YAXPEAX0IPEA_KPEAPEAX@Z":"0x1402c1900",
+"?BSTScatterTableKernel_TESTopic_ptr_BGSScene_ptr_ConditionalRemoveAt_AlwaysMatchFunctor@ns_BSTScatterTableBase_RemoveImpl_TESTopic_BGSScene@@YAXPEAUBSTScatterTableBase@1@PEAXIAEB_KPEA_K@Z":"0x1402c1900",
+"?BSTScatterTableKernel_TESTopic_ptr_BGSScene_ptr_ConditionalRemoveAt_AlwaysMatchFunctor@ns_BSTScatterTableKernel_Remove_TESTopic_BGSScene@@YA_KPEAX0000@Z":"0x1402c1900",
 "?BSTScatterTableKernel_dtor_BGSAddonNodeSoundHandleExtra@ns_atexit_AddonLoopingSoundMap@@YAXPEAX@Z":"0x1402e3780",
 "?BSTSingletonImplicit_QInstance_BGSSoundDescriptor@ns_init_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef@@YAPEAXXZ":"0x1402ccd30",
 "?BSTSingletonImplicit_QInstance_BGSSoundDescriptor@ns_init_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef@@YAPEAXXZ":"0x1402ccd30",
@@ -182775,7 +182775,7 @@
 },
 {
 "address":"0x14059d920",
-"symbol":"?ScatterTable64_Remove@@YA_NPEAUScatterTable64@@PEAUScatterTableEntry64@@IPEB_K@Z",
+"symbol":"?BSTScatterTableKernel_BGSSceneActionTimer_ptr_unsigned_short_ConditionalRemoveAt_AlwaysMatchFunctor@@YA_NPEAUScatterTable64@@PEAUScatterTableEntry64@@IPEB_K@Z",
 "size":194
 },
 {
@@ -183201,9 +183201,9 @@
 "?BSTScatterTableBase_dtor_BSAttachTechniques@ns_atexit_BSAttachTechniques_AttachTechniqueM_BGSBodyPart@@YAXPEAX@Z":"0x140173ae0",
 "?BSTScatterTableBase_dtor_SpellItem@ns_atexit_BGSRefAlias_AllSpellArraysMap@@YAXPEAX@Z":"0x140582950",
 "?BSTScatterTableBase_dtor_TESPackage@ns_atexit_BGSRefAlias_AllPackageArraysMap@@YAXPEAX@Z":"0x140582ad0",
-"?BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionTimer@LookupTable@ns_BSTHashMapBase_Remove_BGSSceneActionTimer@@QEAA_NPEAULookupEntry@2@IAEB_KPEA_N@Z":"0x14059d920",
-"?BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionTimer@ns_BSTScatterTableBase_RemoveImpl_BGSSceneActionTimer@@YA_NPEAUHashMap@@PEAXIPEAPEAXPEA_N@Z":"0x14059d920",
-"?BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionTimer@ns_BSTScatterTableKernel_Remove_BGSSceneActionTimer@@YA_KPEAX0000@Z":"0x14059d920",
+"?BSTScatterTableKernel_BGSSceneActionTimer_ptr_unsigned_short_ConditionalRemoveAt_AlwaysMatchFunctor@LookupTable@ns_BSTHashMapBase_Remove_BGSSceneActionTimer@@QEAA_NPEAULookupEntry@2@IAEB_KPEA_N@Z":"0x14059d920",
+"?BSTScatterTableKernel_BGSSceneActionTimer_ptr_unsigned_short_ConditionalRemoveAt_AlwaysMatchFunctor@ns_BSTScatterTableBase_RemoveImpl_BGSSceneActionTimer@@YA_NPEAUHashMap@@PEAXIPEAPEAXPEA_N@Z":"0x14059d920",
+"?BSTScatterTableKernel_BGSSceneActionTimer_ptr_unsigned_short_ConditionalRemoveAt_AlwaysMatchFunctor@ns_BSTScatterTableKernel_Remove_BGSSceneActionTimer@@YA_KPEAX0000@Z":"0x14059d920",
 "?BSTScatterTableKernel_NoOpFunctor_BGSSceneActionTimer@ns_BSTScatterTableBase_dtor_BGSSceneActionTimer@@YAXPEAUEntry@1@PEAPEAX@Z":"0x14059e690",
 "?BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_NoOpPreviousValueFunctor@ns_BGSSceneActionTimer_Load@@YA_NPEAXPEAUTimerStageEntry@1@IAEBQEBVBGSSceneActionTimer@1@AEBGAEAUNoOpPreviousValueFunctor@1@@Z":"0x14059db20",
 "?BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_NoOpPreviousValueFunctor@ns_BGSSceneActionTimer_Load@@YA_NPEAXPEAUTimerStageEntry@1@IAEBQEBVBGSSceneActionTimer@1@AEBGAEAUNoOpPreviousValueFunctor@@@Z":"0x14059db20",
@@ -226484,7 +226484,7 @@
 },
 {
 "address":"0x1404a0410",
-"symbol":"?SetSecondAndClearFirstFlag@@YAXPEAURecord@@@Z",
+"symbol":"?BGSCameraPath_SetZoomShotList@@YAXPEAURecord@@@Z",
 "size":9
 },
 {

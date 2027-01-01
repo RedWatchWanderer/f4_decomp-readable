@@ -45,11 +45,12 @@ uint32_t MagicSystem_GetShowMagicStats()
 }   // namespace ns_MagicSystem_GetShowMagicStats
 
 // @f4 0x14007b8c0  shared/magic/MagicSystem.cpp:292
+// src: PDB 1.10.155 name MagicSystem::GetMagicFailureSound.
 struct SharedMagicDefaults;
 extern SharedMagicDefaults* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
 // src: reasoned name; selects a default form by category and validates its form type.
-TESForm* SelectDefaultMagicForm(uint32_t category)
+TESForm* MagicSystem_GetMagicFailureSound(uint32_t category)
 {
     SharedMagicDefaults* defaults = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     TESForm* const* choices = reinterpret_cast<TESForm* const*>(reinterpret_cast<const uint8_t*>(defaults) + 0x590);

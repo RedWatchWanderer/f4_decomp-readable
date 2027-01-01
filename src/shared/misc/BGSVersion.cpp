@@ -14,8 +14,9 @@ const char* GetBuildMachine()
 }
 
 // @f4 0x1401bd4b0  shared/misc/BGSVersion.cpp:43
+// src: PDB 1.10.155 name BGSVersion::GetConfigName.
 // src: the BuildConfiguration string literal returned by this getter.
-const char* GetBuildConfiguration()
+const char* BGSVersion_GetConfigName()
 {
     return "\"Release Final\"";
 }

@@ -877,8 +877,8 @@ bool WritableTypeTable::QEmpty()
 }   // namespace ns_BSScript_Internal_WritableTypeTable_QEmpty
 
 // @f4 0x1427682c0  bssystem/bstpointerandflags.h:173
-// src: reasoned - tests an indexed bit in a 64-bit flag word.
-bool IsWideFlagSet(const unsigned __int64* flags, unsigned int index)
+// src: PDB 1.10.155 name BSTPointerAndFlags::QFlag; description (ours): tests an indexed bit in a 64-bit flag word.
+bool BSTPointerAndFlags_BSTSmartPointer_Object_QFlag(const unsigned __int64* flags, unsigned int index)
 {
     return (*flags & (1ULL << index)) != 0;
 }

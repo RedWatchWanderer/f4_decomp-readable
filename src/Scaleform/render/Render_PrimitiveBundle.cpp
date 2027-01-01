@@ -5105,8 +5105,8 @@ void **Scaleform_Render_MaskEffect_GetBoundsMatrix(MaskEffect* object, void **ou
 }   // namespace ns_Scaleform_Render_MaskEffect_GetBoundsMatrix
 
 // @f4 0x14239aa00  Scaleform/render/Render_Primitive.h:798
-// src: REASONED reads a 64-bit element at a signed index.
-uint64_t ReadSignedIndexQword(const uint64_t* values, int32_t index) {
+// src: PDB 1.10.155 name Scaleform::Render::RQCacheInterface::GetCache; description (ours): reads a 64-bit element at a signed index.
+uint64_t Scaleform_Render_RQCacheInterface_GetCache(const uint64_t* values, int32_t index) {
     return values[index];
 }
 

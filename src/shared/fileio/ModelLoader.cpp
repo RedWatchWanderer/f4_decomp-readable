@@ -11178,12 +11178,13 @@ int BSQueuedResourceCollection_DoGetBusyHandleCount_BSTextureDB_2(BSQueuedResour
 }   // namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSTextureDB_2
 
 // @f4 0x1400ee490  bsmain/BSTextureDB.h:289
+// src: PDB 1.10.155 name BSTextureDB::QueuedHandlesWithCallback::DoOnCollectionFinished.
 typedef void (*CompletionCallback)(void*);
 
 extern "C" void BSQueuedResourceCollectionBase_DoOnCollectionFinished(void* self);
 
 // src: reasoned name, performs the base operation and invokes the optional completion callback.
-void CompleteOperation(void* self)
+void BSTextureDB_QueuedHandlesWithCallback_DoOnCollectionFinished(void* self)
 {
     BSQueuedResourceCollectionBase_DoOnCollectionFinished(self);
 

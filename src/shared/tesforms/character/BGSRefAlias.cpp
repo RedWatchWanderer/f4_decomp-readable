@@ -6660,8 +6660,8 @@ int32_t BGSRefAlias_QForcedEventData_Value::BGSRefAlias_QForcedEventData() const
 }
 
 // @f4 0x1405856a0  shared/tesforms/character/BGSRefAlias.h:358
-// src: REASONED returns the field address only when the tag has the expected value.
-uint16_t* GetOffset28IfWordAt20Equals1(layout::BGSRefAlias* fields) {
+// src: PDB 1.10.155 name BGSRefAlias::QForcedFillData; description (ours): returns the field address only when the tag has the expected value.
+uint16_t* BGSRefAlias_QForcedFillData(layout::BGSRefAlias* fields) {
     if (fields->eFillType == 0x1) {
         return reinterpret_cast<uint16_t*>(&fields->FillData);
     }

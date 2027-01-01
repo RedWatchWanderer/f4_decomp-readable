@@ -35710,12 +35710,12 @@
 "??_C@_0ED@IPDCENDE@?$CFs?3?5?$CC?$CFs?$CC?3?5?$CC?$CFs?$CC?5could?5not?5be?5conv@":"0x143072600",
 "??_C@_0M@PGKAHIKA@ConvertEnum?$AA@":"0x1430725f0",
 "?LastSlotAddressStride298@ns_bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_Fulfillment_Item@@YA_KPEB_K@Z":"0x1426d2c50",
-"?LastSlotAddressStride710@ns_bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_Price_8_bool@@YA_KPEB_K@Z":"0x1426b2420",
 "?LastSlotAddressStride730@ns_bnet_ConversionUtil_ConvertArrayT_operator_call_Entitlements_Mapping_bool@@YA_KPEB_K@Z":"0x1426cfff0",
 "?_Reallocate@?$vector@HV?$StdAllocator@H@_impl@bnet@ns_bnet_ConversionUtil_ConvertArrayT_operator_call_int_8@@@std@@IEAAX_K@Z":"0x1425c2090",
 "?back@?$FixedVector@UUnknown_Item@bnet@ns_bnet_ConversionUtil_ConvertArrayT_operator_call_CMS_Message_5_2@@$04$00V?$StdAllocator@UUnknown_Item@bnet@ns_bnet_ConversionUtil_ConvertArrayT_operator_call_CMS_Message_5_2@@@_impl@23@@_impl@bnet@ns_bnet_ConversionUtil_ConvertArrayT_operator_call_CMS_Message_5_2@@QEAAPEAUUnknown_Item@34@XZ":"0x142694810",
 "?bnet_ElementNode_GetString@ns_bnet_ConversionUtil_ConvertEnumT_operator_call_EntitlementsType_Status_bool@@YAHPEBUJsonObject@1@PEBDPEAUEscapedStringView@1@@Z":"0x1426a0030",
 "?bnet_JsonSubString_GetSpecialChar@ns_bnet_ConversionUtil_ConvertEnumT_operator_call_EntitlementsType_Status_bool@@YADD@Z":"0x14260e980",
+"?bnet_impl_FixedVector_Price_StdAllocator_Price_back@ns_bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_Price_8_bool@@YA_KPEB_K@Z":"0x1426b2420",
 "?bnet_impl_FixedVector_back_AssociatedMedia@ns_bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_AssociatedMedia@@YAPEAUElement@1@PEAV?$FixedVector@UElement@ns_bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_AssociatedMedia@@$00$00V?$StdAllocator@UElement@ns_bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_AssociatedMedia@@@_impl@bnet@2@@_impl@bnet@1@@Z":"0x1426d2c20",
 "?bnet_impl_FixedVector_emplace_back_AssociatedMedia@ns_bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_AssociatedMedia@@YAXPEAV?$FixedVector@UElement@ns_bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_AssociatedMedia@@$00$00V?$StdAllocator@UElement@ns_bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_AssociatedMedia@@@_impl@bnet@2@@_impl@bnet@1@@Z":"0x1426d2f30",
 "?bnet_impl_FixedVector_emplace_back_Entitlements@ns_bnet_ConversionUtil_ConvertArrayT_operator_call_Entitlements_Mapping_bool@@YAXPEAURecordArray@1@@Z":"0x1426d0280",
@@ -68162,7 +68162,7 @@
 },
 {
 "address":"0x1426b2420",
-"symbol":"?LastSlotAddressStride710@@YA_KPEB_K@Z",
+"symbol":"?bnet_impl_FixedVector_Price_StdAllocator_Price_back@@YA_KPEB_K@Z",
 "size":40
 },
 {
@@ -107979,7 +107979,7 @@
 "functions":[
 {
 "address":"0x1426c6fc0",
-"symbol":"?HandleResponse@BNetHandler@@QEAA?AV?$UniquePtr@VBaseCallback@bnet@@@bnet@@PEAUBNetHttpResponse@@@Z",
+"symbol":"?ApplyResponse@BNetHandler@@QEAA?AV?$UniquePtr@VBaseCallback@bnet@@@bnet@@PEAUBNetHttpResponse@@@Z",
 "size":513
 }
 ],
@@ -121860,7 +121860,7 @@
 "?bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_dtor@ns_bnet_UgcConverter_ConvertContent@@YAXPEAX@Z":"0x1425909b0",
 "?bnet_impl_FixedString_operator_assign_512_0_2@ns_bnet_UgcConverter_ConvertContent@@YAXPEAXPEBD@Z":"0x142681fc0",
 "?bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10@PlatformFixedVector@_impl@bnet@ns_bnet_UgcConverter_ConvertContent@@QEAAX_K@Z":"0x142596240",
-"?bnet_impl_FixedVector_back_Price@ns_bnet_UgcConverter_ConvertContent@@YAPEAXPEAX@Z":"0x1426b2420",
+"?bnet_impl_FixedVector_Price_StdAllocator_Price_back@ns_bnet_UgcConverter_ConvertContent@@YAPEAXPEAX@Z":"0x1426b2420",
 "?bnet_impl_FixedVector_back_UgcAuthor@DynArray@ns_bnet_UgcConverter_ConvertAuthorArray@@QEAAAEAULocalFixedString@2@XZ":"0x1426b2450",
 "?bnet_impl_FixedVector_back_UgcComment@?$FixedVector@VUgcComment@bnet@ns_bnet_UgcConverter_ConvertCommentArray@@$0BE@$00V?$StdAllocator@VUgcComment@bnet@ns_bnet_UgcConverter_ConvertCommentArray@@@_impl@23@@_impl@bnet@ns_bnet_UgcConverter_ConvertCommentArray@@QEAAPEAVUgcComment@34@XZ":"0x1426b2480",
 "?bnet_impl_FixedVector_begin_ElementNode_32@ns_bnet_UgcConverter_ConvertContent@@YAPEAXPEAX@Z":"0x1426b25e0",
@@ -148572,7 +148572,7 @@
 "functions":[
 {
 "address":"0x14160e020",
-"symbol":"?GetMeshesAnimTextDataAnimationOffsetsPath@@YAPEBDXZ",
+"symbol":"?AnimationClipDataSingletonUtils_GetAnimationOffsetDataRelativePath@@YAPEBDXZ",
 "size":8
 },
 {
@@ -160134,7 +160134,7 @@
 },
 {
 "address":"0x1416b23a0",
-"symbol":"?TransferThreeRecords@@YAXPEAXPEAUCountingRecordStream@@@Z",
+"symbol":"?AnimationStanceNodeLocationData_AnimationBoneTransform_LoadBinary@@YAXPEAXPEAUCountingRecordStream@@@Z",
 "size":79
 },
 {
@@ -165452,6 +165452,7 @@
 "?AnimationArchiveNameS@ns_init_AnimationArchiveNameS@@3VSetting@1@A":"0x143828f30",
 "?AnimationArchiveNameS@ns_init_AnimationArchiveNameS@@3VSetting@@A":"0x143828f30",
 "?AnimationArchiveNameS_uValue_str@ns_AnimationFileListener_ProcessEvent@@3PEBDEB":"0x143828f38",
+"?AnimationClipDataSingletonUtils_GetAnimationOffsetDataRelativePath@ns_AnimationFileListener_ProcessEvent@@YAPEBDXZ":"0x14160e020",
 "?AnimationFileListener_ctor@@YAPEAUSingleton@@PEAUSingletonSource@@@Z":"0x1414aefb0",
 "?AnimationFileListener_ctor@ns_AnimationSystemUtils_BSAnimationInitSDM@@YAPEAUSingleton@1@PEAUSingletonSource@1@@Z":"0x1414aefb0",
 "?AnimationFileListener_ctor@ns_BSTSingletonSDMBase_InitSDM_AnimationFileListener@@YAPEAUSingleton@1@PEAUSingletonSource@1@@Z":"0x1414aefb0",
@@ -165892,7 +165893,6 @@
 "?FilePathUtilities_SplitExt@ns_AnimationFileListener_ProcessEvent@@YA_NPEBDAEAUBSStaticStringT@1@1@Z":"0x141b458a0",
 "?FilePathUtilities_SplitPath@ns_AnimationFileListener_ProcessEvent@@YA_NPEBDAEAUBSStaticStringT@1@1@Z":"0x141b457e0",
 "?GameScript_bScriptSoundsEnabled@ns_atexit_GameScript_bScriptSoundsEnabled@@3USetting@1@A":"0x143822a68",
-"?GetMeshesAnimTextDataAnimationOffsetsPath@ns_AnimationFileListener_ProcessEvent@@YAPEBDXZ":"0x14160e020",
 "?GetMeshesAnimTextDataAnimationStanceDataPath@ns_AnimationFileListener_ProcessEvent@@YAPEBDXZ":"0x1416ab5c0",
 "?GraphPhysicsStepListener_dtor@ns_atexit_s_stepListener@@YAXPEAX@Z":"0x141638540",
 "?HktExtensionSC@ns_atexit_HktExtensionSC@@3DA":"0x145adfac8",
@@ -172923,6 +172923,7 @@
 "??_C@_00CNPNBAHC@?$AA@":"0x142c4bb83",
 "??_C@_08MKDAAABO@?$CFllu?4txt?$AA@":"0x142cbc9e8",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z":"0x141b10d80",
+"?AnimationClipDataSingletonUtils_GetAnimationOffsetDataRelativePath@@YAPEBDXZ":"0x14160e020",
 "?AnimationClipDataSingletonUtils_GetSubgraphClipDataDBDataName@@YAAEBVBSFixedString@@XZ":"0x14160e040",
 "?AnimationClipDataSingletonUtils_GetSubgraphClipDataDBDataName@ns_BShkbAnimationGraph_InitImpl@@YAAEBVBSFixedString@1@XZ":"0x14160e040",
 "?AnimationSpeedInformationSingleton_AnimationSpeedInformationDBDataType@@YAAEBVBSFixedString@@XZ":"0x14164af00",
@@ -172949,7 +172950,6 @@
 "?FindRootRagdollBoneChain@ns_BShkbAnimationGraph_InitImpl@@YA_NAEBVhkaSkeletonMapper@1@AEAV?$hkArray@FUhkContainerHeapAllocator@@@@@Z":"0x141627ef0",
 "?FormatFixedString260@@YAHPEAVFixedStringBuffer260@@PEBDZZ":"0x140046b70",
 "?FormatFixedString260@ns_BShkbAnimationGraph_InitImpl@@YAHPEAVFixedStringBuffer260@1@PEBDZZ":"0x140046b70",
-"?GetMeshesAnimTextDataAnimationOffsetsPath@@YAPEBDXZ":"0x14160e020",
 "?GetMeshesAnimTextDataAnimationOffsetsPath@ns_BShkbAnimationGraph_InitImpl@@YAPEBDXZ":"0x14160e020",
 "?GetSpeedInformationForSubgraph@AnimationSpeedInformationSingleton@@YAPEBVAnimationSpeedInformation@@AEBUSubgraphIdentifier@@@Z":"0x14164af10",
 "?GetSpeedInformationForSubgraph@AnimationSpeedInformationSingleton@ns_BShkbAnimationGraph_InitImpl@@YAPEBVAnimationSpeedInformation@2@AEBUSubgraphIdentifier@2@@Z":"0x14164af10",

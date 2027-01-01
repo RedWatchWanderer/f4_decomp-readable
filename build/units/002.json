@@ -71249,7 +71249,7 @@
 },
 {
 "address":"0x14259f520",
-"symbol":"?ClampToThreeStates@@YAHH@Z",
+"symbol":"?BSPlatform_GetBNetExtServerStatus@@YAHH@Z",
 "size":23
 },
 {
@@ -150167,7 +150167,7 @@
 },
 {
 "address":"0x1427682c0",
-"symbol":"?IsWideFlagSet@@YA_NPEB_KI@Z",
+"symbol":"?BSTPointerAndFlags_BSTSmartPointer_Object_QFlag@@YA_NPEB_KI@Z",
 "size":14
 },
 {
@@ -228518,7 +228518,7 @@
 },
 {
 "address":"0x1427bcc90",
-"symbol":"?CombineDwordsWithByteShift@@YAIII@Z",
+"symbol":"?BSShaderProperty_MakePassState@@YAIII@Z",
 "size":8
 },
 {

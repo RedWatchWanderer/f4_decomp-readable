@@ -828,7 +828,7 @@ namespace BSRandom
     float Float(float afMin, float afMax);
 }
 
-float MapRangeClamped(float afValue, float afInMin, float afInMax, float afOutMin, float afOutMax);
+float CombatAIFormulas_Interpolate(float afValue, float afInMin, float afInMax, float afOutMin, float afOutMax);
 
 class CombatAIFormulas
 {
@@ -917,7 +917,7 @@ float CombatAIFormulas::CalcRangedGunBurstFireTime(Actor* apActor, Actor* apTarg
         * fCombatRangedGunBurstFireTimeMaxDistanceMult.uValue.f;
     if (fmaxDistance >= fCombatRangedGunBurstFireTimeMaxDistance.uValue.f)
         fmaxDistance = fCombatRangedGunBurstFireTimeMaxDistance.uValue.f;
-    float fmult = MapRangeClamped(fdistanceSquared, fminDistance * fminDistance,
+    float fmult = CombatAIFormulas_Interpolate(fdistanceSquared, fminDistance * fminDistance,
         fmaxDistance * fmaxDistance, fCombatRangedGunBurstFireTimeDistanceMult.uValue.f,
         -fCombatRangedGunBurstFireTimeDistanceMult.uValue.f);
 
@@ -1303,7 +1303,7 @@ namespace BSRandom {
 }
 
 float LerpByFactor(float factor, float max, float min);
-float MapRangeClamped(float value, float min, float max, float minResult, float maxResult);
+float CombatAIFormulas_Interpolate(float value, float min, float max, float minResult, float maxResult);
 
 extern const float TESObjectWEAP_fDefaultFireSeconds;
 
@@ -1396,7 +1396,7 @@ float CombatAIFormulas::CalcRangedGunCooldownTime(Actor* apActor, const BGSObjec
     float fmovementSpeedMult = 0.0f;
     if (fcurrentSpeed >= fCombatRangedGunMovementSpeedThreshold.uValue.f) {
         const float minMultiplier = fCombatRangedGunCooldownMovementSpeedMultMin.uValue.f;
-        const float maxMultiplier = MapRangeClamped(fcurrentSpeed, fCombatRangedGunMovementSpeedMin.uValue.f,
+        const float maxMultiplier = CombatAIFormulas_Interpolate(fcurrentSpeed, fCombatRangedGunMovementSpeedMin.uValue.f,
             fCombatRangedGunMovementSpeedMax.uValue.f, minMultiplier, fCombatRangedGunCooldownMovementSpeedMultMax.uValue.f);
         fmovementSpeedMult = BSRandom::Float(minMultiplier, maxMultiplier);
     }

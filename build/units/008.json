@@ -25189,7 +25189,7 @@
 },
 {
 "address":"0x141b990f0",
-"symbol":"?FindFirst@@YAPEAXPEAUSearchOwner@@PEAX@Z",
+"symbol":"?NiNode_GetObjectByName@@YAPEAXPEAUSearchOwner@@PEAX@Z",
 "size":112
 },
 {

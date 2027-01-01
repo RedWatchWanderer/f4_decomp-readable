@@ -10975,10 +10975,11 @@ uint32_t RandomDialogueStoryEventProcessor_ProcessEvent(uint64_t self, uint64_t 
 }
 
 // @f4 0x140e6d370  shared/ai/ActorValue.h:221
+// src: PDB 1.10.155 name ActorValue::QIDLE_CHATTER_TIME_MAX.
 extern const uint64_t* BSTSingletonImplicit_ActorValue_QInstance();
 
 // src: REASONED reads the requested slot from the shared object.
-uint64_t ReadSharedQwordSlotF0() {
+uint64_t ActorValue_QIDLE_CHATTER_TIME_MAX() {
     return BSTSingletonImplicit_ActorValue_QInstance()[30];
 }
 

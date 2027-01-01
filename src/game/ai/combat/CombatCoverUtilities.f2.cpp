@@ -1038,7 +1038,7 @@ public:
     static float CalculateCoverAttackOffset(const CombatCoverEdge& arCoverEdge, const CombatCoverEdgeSegment& arCoverEdgeSegment, const NiPoint3& arCoverLocation, float afCoverOffset, unsigned int auiDirection, float afActorAttackOffset, float afActorRadius, const NiPoint3& arTargetLocation);
 };
 
-float MapRangeClamped(float afValue, float afInMin, float afInMax, float afOutMin, float afOutMax);
+float CombatAIFormulas_Interpolate(float afValue, float afInMin, float afInMax, float afOutMin, float afOutMax);
 
 extern const float TWOPI_CombatCoverUtilities;  // TWOPI
 extern const float DEG_1_CombatCoverUtilities;  // DEG_1
@@ -1086,7 +1086,7 @@ float CombatCoverUtilities::CalculateCoverAttackOffset(const CombatCoverEdge& ar
         fAngle = fabsf(fAngle);
 
         float fMaxAngle = ((fSign > 0.0f) != (auiDirection == 0)) ? fCombatCoverAttackOffsetOuterAngle_uValue_str : fCombatCoverAttackOffsetInnerAngle_uValue_str;
-        fattackOffset = afCoverOffset - MapRangeClamped(fAngle, 0.0f, DEG_1_CombatCoverUtilities * fMaxAngle, 0.0f, afActorRadius) * fSign;
+        fattackOffset = afCoverOffset - CombatAIFormulas_Interpolate(fAngle, 0.0f, DEG_1_CombatCoverUtilities * fMaxAngle, 0.0f, afActorRadius) * fSign;
     }
     else
     {

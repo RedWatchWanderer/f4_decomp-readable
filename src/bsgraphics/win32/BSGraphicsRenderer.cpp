@@ -14610,6 +14610,7 @@ void BSGraphics::Renderer::SetContext(Context* apContext)
 }   // namespace ns_BSGraphics_Renderer_SetContext
 
 // @f4 0x141d14d00  bsgraphics/win32/BSGraphicsRenderer.cpp:7858
+// src: PDB 1.10.155 name BSGraphics::Renderer::SetSRGB.
 extern "C" {
     unsigned int BSGraphics_MakeSRGB(unsigned int fmt);
 }
@@ -14620,7 +14621,7 @@ struct FormatDesc {
 };
 
 // src: PC_PDB_2019 0x141d14d00
-void LocalFn(FormatDesc* desc, bool srgb) {
+void BSGraphics_Renderer_SetSRGB(FormatDesc* desc, bool srgb) {
     int fmt = desc->fmt;
     if (srgb) {
         fmt = (int)BSGraphics_MakeSRGB((unsigned int)fmt);

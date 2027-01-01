@@ -822,6 +822,7 @@ int BGSSceneActionConversationBase_lambda_e518e282_operator_call(TypeMatcher* ma
 }   // namespace ns_BGSSceneActionConversationBase_lambda_e518e282_operator_call
 
 // @f4 0x1402c1900  bscore/BSTScatterTable.h:606
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -839,7 +840,7 @@ struct ScatterTable64 {
 };
 
 // src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove_1402c1900(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+bool BSTScatterTableKernel_TESTopic_ptr_BGSScene_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
 {
     bool removed = false;
     if (entries) {
@@ -1535,23 +1536,23 @@ void BSTScatterTableBase_Rehash_TESTopic_BGSScene(BSTScatterTableBase* self)
 }   // namespace ns_BSTScatterTableBase_Rehash_TESTopic_BGSScene
 
 // @f4 0x1402c2380  bscore/bsthashmap.h:238
-void BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene(void* apThis, void* apA, unsigned int auiB, unsigned __int64* apC, void** apOut);
+void BSTScatterTableKernel_TESTopic_ptr_BGSScene_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(void* apThis, void* apA, unsigned int auiB, unsigned __int64* apC, void** apOut);
 
 void BSTHashMapBase_Remove_TESTopic_BGSScene(char* apThis, unsigned __int64* apKey)
 {
 	void* pOut;
 	char* pBase = apThis + 8;
-	BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene(pBase, *reinterpret_cast<void**>(pBase + 0x20), static_cast<unsigned int>(*apKey >> 3), apKey, &pOut);
+	BSTScatterTableKernel_TESTopic_ptr_BGSScene_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(pBase, *reinterpret_cast<void**>(pBase + 0x20), static_cast<unsigned int>(*apKey >> 3), apKey, &pOut);
 }
 
 // @f4 0x1402c23b0  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_TESTopic_BGSScene {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene(void* self, void* a, void* b, void* c, void* scratch);
+uintptr_t BSTScatterTableKernel_TESTopic_ptr_BGSScene_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_TESTopic_BGSScene(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene(self, apTable, auiHashValue, aKey, functor);
+    return BSTScatterTableKernel_TESTopic_ptr_BGSScene_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_TESTopic_BGSScene
 
@@ -1563,13 +1564,13 @@ struct BSTScatterTableBase
     void* pTable;
 };
 
-void BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene(BSTScatterTableBase* object, void* source, uint32_t index, const uint64_t& key, uint64_t* result);
+void BSTScatterTableKernel_TESTopic_ptr_BGSScene_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(BSTScatterTableBase* object, void* source, uint32_t index, const uint64_t& key, uint64_t* result);
 
 void BSTScatterTableBase_RemoveImpl_TESTopic_BGSScene(BSTScatterTableBase* object, const uint64_t& aKey)
 {
     uint32_t index = static_cast<uint32_t>(aKey >> 3);
     uint64_t result;
-    BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene(object, object->pTable, index, aKey, &result);
+    BSTScatterTableKernel_TESTopic_ptr_BGSScene_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(object, object->pTable, index, aKey, &result);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_TESTopic_BGSScene
 

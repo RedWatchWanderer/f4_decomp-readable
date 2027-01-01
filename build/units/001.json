@@ -27279,7 +27279,7 @@
 },
 {
 "address":"0x141d14d00",
-"symbol":"?LocalFn@@YAXPEAUFormatDesc@@_N@Z",
+"symbol":"?BSGraphics_Renderer_SetSRGB@@YAXPEAUFormatDesc@@_N@Z",
 "size":299
 },
 {
@@ -39908,7 +39908,7 @@
 },
 {
 "address":"0x141e1f9b0",
-"symbol":"?AppendAlignedEntryOfSize40@@YAIPEAE@Z",
+"symbol":"?BSTArray_AddConstraintImmediateCmd_Allocator_AddUninitialized@@YAIPEAE@Z",
 "size":50
 },
 {
@@ -137795,7 +137795,7 @@
 },
 {
 "address":"0x14211ccc0",
-"symbol":"?SetIndexedDword@@YAXPEAIHI@Z",
+"symbol":"?DebugText_SetCurrentLine@@YAXPEAIHI@Z",
 "size":9
 },
 {

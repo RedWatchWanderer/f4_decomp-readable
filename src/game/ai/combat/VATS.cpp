@@ -5188,7 +5188,7 @@ int32_t Find_BSTEventSink_VATSCommand(BSTArray_BSTEventSink_VATSCommand__ptr* ar
 
 // @f4 0x140fea270  bscore/bstarrayalg.h:226
 // Segmented dword array: blocks of 32 dwords, the next block's address stored right after the last slot.
-// src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
+// src: PDB 1.10.155 name Find; description (ours): layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct DwordBlock {
     uint32_t items[32];
     DwordBlock* next;
@@ -5229,7 +5229,7 @@ struct SegmentedDwordArray {
 };
 
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedDwordArray_IndexOf(SegmentedDwordArray* array, const uint32_t* value,
+int Find_BSPointerHandle_TESObjectREFR_ArrayEqualFunctor_BSPointerHandle_TESObjectREFR(SegmentedDwordArray* array, const uint32_t* value,
     const ArrayEqualFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >& arFunctor)
 {
     unsigned int iretIndex = 0;
