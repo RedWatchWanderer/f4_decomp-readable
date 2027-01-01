@@ -3156,15 +3156,13 @@ extern uint64_t Scaleform_UTF8Util_GetLength(uint64_t, uint64_t);
 uint64_t Scaleform_GFx_ASConstString_GetLength(ASConstString* self)
 {
   uint32_t value1;
-  layout::ASStringNode* value2;
   uint64_t length;
 
-  value2 = self->pNode;
-  value1 = value2->Size;
-  if ((static_cast<uint32_t>(value2->HashFlags) & 0x8000000) != 0) {
+  value1 = self->pNode->Size;
+  if ((static_cast<uint32_t>(self->pNode->HashFlags) & 0x8000000) != 0) {
     return (uint64_t)value1;
   }
-  length = Scaleform_UTF8Util_GetLength((uint64_t)(value2->pData), (uint64_t)((uint64_t)value1));
+  length = Scaleform_UTF8Util_GetLength((uint64_t)(self->pNode->pData), (uint64_t)((uint64_t)value1));
   if ((uint32_t)length == value1) {
     self->pNode->HashFlags = self->pNode->HashFlags | 0x8000000;
   }

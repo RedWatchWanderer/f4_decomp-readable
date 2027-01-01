@@ -6595,8 +6595,7 @@ void Context::shutdownRendering_NoLock()
                     value9 = (Object5*)cur->m10;
                     if (cur->m10 != 0)
                     {
-                        void* value5 = &cur->m10->m50;
-                        Object5* cur2 = (Object5*)value5;
+                        Object5* cur2 = (Object5*)&cur->m10->m50;
                         __int64 cur3 = 0x48;
                         do
                         {

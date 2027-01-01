@@ -2326,20 +2326,16 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_MatrixPoolImpl_MatrixPool_freeDataPage(uint64_t self, uint64_t page)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(page);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(page + 0x8);
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = value2;
+    *reinterpret_cast<uint64_t*>(value1 + 0x8) = *reinterpret_cast<const uint64_t*>(page + 0x8);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(page + 0x8);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(page);
-    *reinterpret_cast<uint64_t*>(value4) = value5;
+    *reinterpret_cast<uint64_t*>(value4) = *reinterpret_cast<const uint64_t*>(page);
     *reinterpret_cast<uint64_t*>(page) = 0xffffffffffffffffULL;
     *reinterpret_cast<uint64_t*>(page + 0x8) = 0xffffffffffffffffULL;
     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x80);
     *reinterpret_cast<uint64_t*>(self + 0x18) = (*reinterpret_cast<const uint64_t*>(self + 0x18) + 0xfffffffffffff020ULL);
     *reinterpret_cast<uint64_t*>(self + 0x20) = (*reinterpret_cast<const uint64_t*>(self + 0x20) - 1);
     if (!(value9 == 0)) {
-        const uint64_t value12 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value13 = *reinterpret_cast<const uint64_t*>(value12);
-        reinterpret_cast<MemoryHeap*>(value12)->Free(value9, value4);
+        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(value9, value4);
         *reinterpret_cast<uint64_t*>(self + 0x80) = page;
         return;
     }

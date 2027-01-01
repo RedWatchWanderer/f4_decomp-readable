@@ -39,8 +39,7 @@ struct Arg1
 void bnet_BasicSubString_char_CopyTo_bnet_JsonSubString(Object* apThis, Arg1* apArg1)
 {
 	unsigned __int64 v0 = apThis->u8;
-	unsigned __int64 v1 = apThis->u0;
-	apArg1->u0 = v1;
+	apArg1->u0 = apThis->u0;
 	apArg1->u8 = v0;
 }
 

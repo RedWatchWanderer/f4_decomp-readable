@@ -3327,28 +3327,19 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool_MetadataInfo(__int64 self, Cons
     struct { __int64 q[2]; } lframe;
 
     __int64 v1008;
-    ConstPool* v1010;
-    __int64 v1011;
     __int64 v1012;
     unsigned int v1017;
     __int64 v1026;
-    layout::Abc_StringView* v1027;
 
     __int64 v1029;
     __int64 v1043;
     __int64 v1044;
-    __int64 v1045;
     unsigned int v1050;
     __int64 v1059;
     bool v1060;
     __int64 v1061;
     __int64 v1062;
-    __int64 v1063;
-    __int64 v1064;
-    __int64 v1065;
 
-    __int64 v1093;
-    __int64 v1094;
     unsigned int v1099;
     __int64 v1109;
     __int64 v1110;
@@ -3359,20 +3350,17 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool_MetadataInfo(__int64 self, Cons
     v1008 = (__int64)((__int64)(self) + (__int64)8);
     MetadataInfo* v1009;
     v1009 = obj;
-    v1010 = cp;
-    v1011 = (__int64)(v1008);
     v1012 = (unsigned int)((unsigned int)0);
-    v1017 = (int)Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((__int64)(v1011));
+    v1017 = (int)Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((__int64)(v1008));
     __int64 v1028;
     if (v1017 == (unsigned int)0) {
         v1009->Name.pStr = reinterpret_cast<const char*>((__int64)(v1012));
         v1009->Name.Size = (__int64)(v1012);
     } else {
         v1026 = (unsigned int)(v1017);
-        v1027 = v1010->ConstStr.Data.Data;
         v1028 = (__int64)((__int64)&lframe);
         t3 = (__int64)(v1026 << (int)3);
-        v1029 = (__int64)(reinterpret_cast<__int64>(v1027) + t3);
+        v1029 = (__int64)(reinterpret_cast<__int64>(cp->ConstStr.Data.Data) + t3);
         Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr((__int64)(v1029), (__int64)(v1028));
         v1043 = lframe.q[0];
         v1044 = lframe.q[1];
@@ -3380,17 +3368,13 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool_MetadataInfo(__int64 self, Cons
         v1009->Name.pStr = reinterpret_cast<const char*>((__int64)(v1043));
         v1009->Name.Size = (__int64)(v1044);
     }
-    v1045 = (__int64)(v1008);
-    v1050 = (int)Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((__int64)(v1045));
+    v1050 = (int)Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((__int64)(v1008));
     v1059 = (__int64)(reinterpret_cast<__int64>(v1009) + (__int64)16);
     v1060 = true;
     v1062 = (unsigned int)(v1050);
     v1061 = (__int64)((int)(v1050));
     if ((unsigned __int64)(v1061) > (unsigned __int64)*(__int64*)((char*)(v1059) + 16)) {
-        v1063 = (__int64)(v1061);
-        v1064 = (__int64)(v1059);
-        v1065 = (__int64)(v1059);
-        Scaleform_ArrayDataBase_Reserve_Item((__int64)(v1065), (__int64)(v1064), (__int64)(v1063));
+        Scaleform_ArrayDataBase_Reserve_Item((__int64)(v1059), (__int64)(v1059), (__int64)(v1061));
     }
     __int64 pushDefault;
     if ((int)((unsigned int)(v1062)) > (int)0) {
@@ -3398,11 +3382,9 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool_MetadataInfo(__int64 self, Cons
         do {
             v1079 = (__int64)(v1059);
             pushDefault = (__int64)Scaleform_ArrayBase_PushDefault((__int64)(v1079));
-            v1093 = (__int64)(pushDefault);
             if (v1060) {
-                v1094 = (__int64)(v1008);
-                v1099 = (int)Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((__int64)(v1094));
-                *(int*)((char*)(v1093)) = (int)(v1099);
+                v1099 = (int)Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((__int64)(v1008));
+                *(int*)((char*)(pushDefault)) = (int)(v1099);
                 v1060 = true;
             } else {
                 v1060 = false;

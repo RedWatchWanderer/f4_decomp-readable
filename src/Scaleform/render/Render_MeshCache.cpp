@@ -3414,7 +3414,6 @@ void Scaleform_Render_MeshVertexOutput_SetIndices(uint64_t self, uint32_t fillIn
                 const uint64_t value711 = *reinterpret_cast<const uint64_t*>(self + 0x48);
                 const uint64_t value751 = *reinterpret_cast<const uint64_t*>(self + 0x8);
                 const uint64_t value791 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-                const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value751);
                 const uint64_t value861 = *reinterpret_cast<const uint64_t*>(self + 0x50);
                 const uint64_t value951 = *reinterpret_cast<const uint64_t*>(self + 0x28);
                 reinterpret_cast<MeshCache*>(value751)->SetLargeMeshIndices(value861, value791, indexOffset, indices, indexCount, value951, value711);
@@ -3508,18 +3507,15 @@ void Scaleform_Render_MeshCache_SetRQCacheInterface(MeshCache* self, layout::Ren
             return;
         }
         rqCaches->pCaches[0] = reinterpret_cast<layout::Render_CacheBase*>(self);
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult1 = reinterpret_cast<DispatchInterface_35*>(self)->AreBuffersLocked();
         if (static_cast<uint8_t>(callResult1) == 0) {
             return;
         }
-        layout::Render_RQCacheInterface* value6 = self->pRQCaches;
-        value6->LockFlags = (value6->LockFlags | 1);
+        self->pRQCaches->LockFlags = (self->pRQCaches->LockFlags | 1);
         return;
     }
     value1->LockFlags = (value1->LockFlags & 0xfffffffeu);
-    layout::Render_RQCacheInterface* value3 = self->pRQCaches;
-    value3->pCaches[0] = nullptr;
+    self->pRQCaches->pCaches[0] = nullptr;
     self->pRQCaches = rqCaches;
     if (rqCaches == 0) {
         return;
@@ -3529,8 +3525,7 @@ void Scaleform_Render_MeshCache_SetRQCacheInterface(MeshCache* self, layout::Ren
     if (static_cast<uint8_t>(callResult1) == 0) {
         return;
     }
-    layout::Render_RQCacheInterface* value9 = self->pRQCaches;
-    value9->LockFlags = (value9->LockFlags | 1);
+    self->pRQCaches->LockFlags = (self->pRQCaches->LockFlags | 1);
     return;
 }
 }   // namespace ns_Scaleform_Render_MeshCache_SetRQCacheInterface
@@ -3613,8 +3608,7 @@ void Scaleform_Render_MeshVertexOutput_SetVertices(uint64_t self, uint32_t fillI
         if (!(static_cast<int32_t>(value131) > static_cast<int32_t>(1))) {
             const uint8_t value281 = *reinterpret_cast<const uint8_t*>(self + 0x38);
             if (!((value281 & 1) != 0)) {
-                const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-                const uint32_t value381 = *reinterpret_cast<const uint32_t*>(value341);
+                const uint32_t value381 = *reinterpret_cast<const uint32_t*>(*reinterpret_cast<const uint64_t*>(self + 0x20));
                 const uint64_t value401 = *reinterpret_cast<const uint64_t*>(self + 0x8);
                 const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value401 + 0x68);
                 const uint64_t value661 = *reinterpret_cast<const uint64_t*>(self + 0x18);
@@ -3624,7 +3618,6 @@ void Scaleform_Render_MeshVertexOutput_SetVertices(uint64_t self, uint32_t fillI
                 const uint64_t value841 = *reinterpret_cast<const uint64_t*>(self + 0x40);
                 const uint64_t value881 = *reinterpret_cast<const uint64_t*>(self + 0x8);
                 const uint64_t value921 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-                const uint64_t value961 = *reinterpret_cast<const uint64_t*>(value881);
                 const uint64_t value991 = *reinterpret_cast<const uint64_t*>(self + 0x50);
                 const uint64_t value1081 = *reinterpret_cast<const uint64_t*>(self + 0x28);
                 reinterpret_cast<MeshCache*>(value881)->SetLargeMeshVertices(value991, value921, vertexOffset, vertices, vertexCount, value1081, value841);

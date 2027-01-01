@@ -277,9 +277,7 @@ void Scaleform_Render_ImageScanlineBufferImpl_dtor(uint64_t self)
     if (value1 == 0) {
         return;
     }
-    const uint64_t value2 = Scaleform_Memory_pGlobalHeap;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    reinterpret_cast<MemoryHeap*>(value2)->Free(value3);
+    reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(*reinterpret_cast<const uint64_t*>(self + 0x10));
     return;
 }
 }   // namespace ns_Scaleform_Render_ImageScanlineBufferImpl_dtor

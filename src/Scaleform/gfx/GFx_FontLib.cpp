@@ -1016,10 +1016,9 @@ void Scaleform_GFx_FontLibImpl_dtor(FontLibImpl* apArg1)
     {
         Scaleform_Memory_pGlobalHeap->Free(sub);
     }
-    unsigned __int64 value2 = apArg1->FontMovies_Data_Size;
     void* value4 = (uint8_t*)apArg1->FontMovies_Data_Data + (apArg1->FontMovies_Data_Size - 1) * 8;
     Object4* cur = (Object4*)value4;
-    for (unsigned __int64 cur2 = value2; (cur2) != 0; --cur2)
+    for (unsigned __int64 cur2 = apArg1->FontMovies_Data_Size; (cur2) != 0; --cur2)
     {
         if (cur->m0 != 0)
         {

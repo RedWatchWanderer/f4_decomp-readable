@@ -7567,8 +7567,7 @@ void Scaleform_GFx_DisplayObjectBase_SetFilters(void* apArg1, void* apArg2)
     void* result = Scaleform_GFx_DisplayObjectBase_GetRenderNode(apArg1);
     if (result != 0)
     {
-        void* result2 = Scaleform_GFx_DisplayObjectBase_GetRenderNode(apArg1);
-        Scaleform_Render_TreeNode_SetFilters(result2, apArg2);
+        Scaleform_Render_TreeNode_SetFilters(Scaleform_GFx_DisplayObjectBase_GetRenderNode(apArg1), apArg2);
     }
 }
 

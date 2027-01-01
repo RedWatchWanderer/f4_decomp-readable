@@ -471,8 +471,7 @@ uint8_t Scaleform_GFx_MovieImpl_SetControllerFocusGroup(layout::MovieImpl* self,
     if (!(static_cast<uint32_t>(controllerIdx) >= 16)) {
         if (!(static_cast<uint32_t>(focusGroupIndex) >= 16)) {
             *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(static_cast<uint32_t>(controllerIdx)) + reinterpret_cast<uint64_t>(self) + 0x2f54) = static_cast<uint8_t>(focusGroupIndex);
-            const uint32_t value2 = self->FocusGroupsCnt;
-            if (!(static_cast<uint32_t>(focusGroupIndex) < value2)) {
+            if (!(static_cast<uint32_t>(focusGroupIndex) < self->FocusGroupsCnt)) {
                 self->FocusGroupsCnt = static_cast<uint32_t>(focusGroupIndex + 0x1);
                 return 1;
             }
@@ -2331,8 +2330,7 @@ void Scaleform_GFx_MovieImpl_StopDrag(uint64_t self, uint64_t mouseIndex)
 // @f4 0x14210a830  Scaleform/gfx/GFx_PlayerImpl.cpp:2237
 void Scaleform_GFx_MovieImpl_StopDragCharacter(layout::MovieImpl* self, uint64_t ch)
 {
-    layout::InteractiveObject* value1 = self->CurrentDragStates[0].pCharacter;
-    if (!(reinterpret_cast<uint64_t>(value1) != ch)) {
+    if (!(reinterpret_cast<uint64_t>(self->CurrentDragStates[0].pCharacter) != ch)) {
         self->CurrentDragStates[0].MouseIndex = 0xffffffffu;
         self->CurrentDragStates[0].pCharacter = nullptr;
         self->CurrentDragStates[0].pTopmostEntity = nullptr;

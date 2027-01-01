@@ -3341,8 +3341,7 @@ void Scaleform_GFx_AS3_MovieRoot_ProcessLoadVarsMT(void* apArg1, Object* pentry,
         Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingBinary(pentry->m30);
     }
     Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteOpenEvent(pentry->m30);
-    unsigned int value15 = (unsigned int)fileLen;
-    Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteProgressEvent(pentry->m30, value15, value15);
+    Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteProgressEvent(pentry->m30, (unsigned int)fileLen, (unsigned int)fileLen);
     Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteCompleteEvent(pentry->m30);
 }
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_ProcessLoadVarsMT

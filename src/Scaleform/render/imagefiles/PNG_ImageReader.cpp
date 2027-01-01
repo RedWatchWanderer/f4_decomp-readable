@@ -191,13 +191,9 @@ uint64_t Scaleform_Render_PNG_MemoryBufferImage_dtor(uint64_t self)
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     const uint32_t atomicValue171 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value61 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
     if (!(atomicValue171 != 0)) {
-        const uint64_t value231 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value231);
-        reinterpret_cast<MemoryHeap*>(value231)->Free((value61 & 0xfffffffffffffffcULL));
+        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free((value61 & 0xfffffffffffffffcULL));
     }
-    const uint64_t value361 = Scaleform_Memory_pGlobalHeap;
-    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(self + 0x38);
-    reinterpret_cast<DispatchInterface_32*>(value361)->Free(value431);
+    reinterpret_cast<DispatchInterface_32*>(Scaleform_Memory_pGlobalHeap)->Free(*reinterpret_cast<const uint64_t*>(self + 0x38));
     return Scaleform_Render_Image_dtor(self);
 }
 }   // namespace ns_Scaleform_Render_PNG_MemoryBufferImage_dtor

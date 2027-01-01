@@ -908,13 +908,11 @@ int64_t Scaleform_StringLH_HashNode_ctor_Ptr_Render_Text_ImageDesc_NodeRef(Strin
 {
   int *value1;
   const layout::Ptr_ImageDesc* value2;
-  layout::Text_ImageDesc* value3;
 
   Scaleform_StringLH_CopyConstructHelper((uint64_t)(self), (uint64_t)(src->pFirst));
   value2 = src->pSecond;
-  value3 = value2->pObject;
-  if (value3 != 0) {
-    value1 = (int *)(reinterpret_cast<int64_t>(value3) + 8);
+  if (value2->pObject != 0) {
+    value1 = (int *)(reinterpret_cast<int64_t>(value2->pObject) + 8);
     *value1 = *value1 + 1;
   }
   self->Second.pObject = value2->pObject;
@@ -4272,8 +4270,7 @@ void TextField::ClearCompositionString()
             Scaleform_RefCountImpl_AddRef(result);
             Scaleform_GFx_Text_CompositionString_SetText(result, L"", -1);
         }
-        void* result4 = Scaleform_GFx_DisplayObjectBase_GetRenderNode(this);
-        Scaleform_Render_TreeText_NotifyLayoutChanged(result4);
+        Scaleform_Render_TreeText_NotifyLayoutChanged(Scaleform_GFx_DisplayObjectBase_GetRenderNode(this));
         if (result != 0)
         {
             Scaleform_RefCountImpl_Release(result);
@@ -4598,8 +4595,7 @@ void TextField::CreateCompositionString()
         Scaleform_GFx_Text_CompositionString_SetText(result, L"", -1);
         void* result4 = Scaleform_GFx_Text_EditorKit_GetCursorPos(pDocument->pEditorKit);
         Scaleform_GFx_Text_CompositionString_SetPosition(result, result4);
-        void* result6 = Scaleform_GFx_DisplayObjectBase_GetRenderNode(this);
-        Scaleform_Render_TreeText_NotifyLayoutChanged(result6);
+        Scaleform_Render_TreeText_NotifyLayoutChanged(Scaleform_GFx_DisplayObjectBase_GetRenderNode(this));
         if (result != 0)
         {
             Scaleform_RefCountImpl_Release(result);
@@ -7767,8 +7763,7 @@ void TextField::HighlightCompositionStringText(void* posInCompStr, void* len, in
         {
             Scaleform_RefCountImpl_AddRef(result);
             Scaleform_GFx_Text_CompositionString_HighlightText(result, posInCompStr, len, hcategory);
-            void* result4 = Scaleform_GFx_DisplayObjectBase_GetRenderNode(this);
-            Scaleform_Render_TreeText_NotifyLayoutChanged(result4);
+            Scaleform_Render_TreeText_NotifyLayoutChanged(Scaleform_GFx_DisplayObjectBase_GetRenderNode(this));
             Scaleform_RefCountImpl_Release(result);
         }
     }
@@ -11334,8 +11329,7 @@ void TextField::SetCompositionStringPosition(void* pos)
         {
             Scaleform_RefCountImpl_AddRef(result);
             Scaleform_GFx_Text_CompositionString_SetPosition(result, pos);
-            void* result4 = Scaleform_GFx_DisplayObjectBase_GetRenderNode(this);
-            Scaleform_Render_TreeText_NotifyLayoutChanged(result4);
+            Scaleform_Render_TreeText_NotifyLayoutChanged(Scaleform_GFx_DisplayObjectBase_GetRenderNode(this));
             Scaleform_RefCountImpl_Release(result);
         }
     }
@@ -11388,8 +11382,7 @@ void TextField::SetCompositionStringText(void* pstr, void* len)
         {
             Scaleform_RefCountImpl_AddRef(result);
             Scaleform_GFx_Text_CompositionString_SetText(result, pstr, len);
-            void* result4 = Scaleform_GFx_DisplayObjectBase_GetRenderNode(this);
-            Scaleform_Render_TreeText_NotifyLayoutChanged(result4);
+            Scaleform_Render_TreeText_NotifyLayoutChanged(Scaleform_GFx_DisplayObjectBase_GetRenderNode(this));
             Scaleform_RefCountImpl_Release(result);
         }
     }
@@ -11442,8 +11435,7 @@ void TextField::SetCursorInCompositionString(void* pos)
         {
             Scaleform_RefCountImpl_AddRef(result);
             Scaleform_GFx_Text_CompositionString_SetCursorPosition(result, pos);
-            void* result4 = Scaleform_GFx_DisplayObjectBase_GetRenderNode(this);
-            Scaleform_Render_TreeText_NotifyLayoutChanged(result4);
+            Scaleform_Render_TreeText_NotifyLayoutChanged(Scaleform_GFx_DisplayObjectBase_GetRenderNode(this));
             Scaleform_RefCountImpl_Release(result);
         }
     }
@@ -11775,8 +11767,7 @@ void Scaleform_Render_TreeText_NotifyLayoutChanged(void*);
 void Scaleform_GFx_TextField_SetRotation(TextField* apArg1, double rotation)
 {
     apArg1->Flags |= 0x2000;
-    void* temp1 = Scaleform_GFx_DisplayObjectBase_GetRenderNode(apArg1);
-    Scaleform_Render_TreeText_NotifyLayoutChanged(temp1);
+    Scaleform_Render_TreeText_NotifyLayoutChanged(Scaleform_GFx_DisplayObjectBase_GetRenderNode(apArg1));
     Scaleform_GFx_DisplayObjectBase_SetRotation(apArg1, rotation);
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetRotation

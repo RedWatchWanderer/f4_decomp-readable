@@ -2759,15 +2759,13 @@ void* Scaleform_GFx_DisplayList_UnloadDisplayObjectAtIndex(DisplayList*, void*, 
 bool DisplayList::RemoveDisplayObject(void* owner, void* ch)
 {
     void* value;
-    void* value2;
     __int64 cur = 0;
     Object2* cur2;
     void* result;
     if (DisplayObjectArray_Data_Size != 0)
     {
         value = DisplayObjectArray_Data_Size;
-        value2 = DisplayObjectArray_Data_Data;
-        cur2 = (Object2*)value2;
+        cur2 = (Object2*)DisplayObjectArray_Data_Data;
         do
         {
             if (cur2->m0 == ch)

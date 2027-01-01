@@ -152,18 +152,12 @@ void hkInspectProcess_init(__int64 self)
 {
     __int64 v1005;
     __int64 v1006;
-    unsigned int v1007;
     __int64 v1021;
-    unsigned char v1022;
     __int64 v1036;
-    __int64 v1037;
-    __int64 v1038;
     __int64 v1052;
-    __int64 v1053;
     __int64 v1054;
     __int64 get;
     __int64 v1068;
-    __int64 v1069;
     unsigned int v1083;
     __int64 v1084;
     unsigned int v1098;
@@ -173,50 +167,36 @@ void hkInspectProcess_init(__int64 self)
     unsigned int v1128;
     __int64 v1129;
     __int64 v1143;
-    unsigned int v1144;
     __int64 v1158;
     __int64 v1159;
     __int64 v1160;
-    __int64 v1161;
-    __int64 v1162;
     __int64 v1176;
     __int64 v1177;
-    __int64 v1178;
     __int64 v1191;
-    __int64 v1192;
     __int64 write64u;
     __int64 v1206;
     unsigned int v1207;
     __int64 v1208;
     unsigned __int64 v1209;
     __int64 v1210;
-    __int64 v1211;
-    __int64 v1212;
-    __int64 v1213;
     __int64 v1214;
     __int64 v_lh0;
     v1005 = (__int64)((__int64)(self));
     if ((__int64)*(__int64*)((char*)((__int64)(self)) + 64) != (__int64)0) {
         v1006 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 24));
-        v1007 = (unsigned int)((int)47);
-        hkOArchive_write32u((__int64)(v1006), (int)((int)(v1007)));
+        hkOArchive_write32u((__int64)(v1006), (int)((int)(47)));
         v1021 = (__int64)(*(__int64*)((char*)(v1005) + 24));
-        v1022 = (unsigned char)((unsigned char)32);
-        hkOArchive_write8u((__int64)(v1021), (unsigned char)(v1022));
+        hkOArchive_write8u((__int64)(v1021), (unsigned char)(32));
         v1036 = (__int64)((__int64)hkClassClass);
         if ((__int64)*(__int64*)((char*)(v1005) + 72) != (__int64)0) {
-            v1037 = (__int64)((__int64)hkStructureLayout_MsvcWin32LayoutRules);
-            v1038 = (__int64)((__int64)&v_lh0);
-            hkStructureLayout_ctor_LayoutRules((__int64)(v1038), (__int64)(v1037));
+            hkStructureLayout_ctor_LayoutRules((__int64)(&v_lh0), (__int64)(hkStructureLayout_MsvcWin32LayoutRules));
             v1052 = (__int64)(*(__int64*)((char*)(v1005) + 72));
-            v1053 = (__int64)((__int64)&v_lh0);
             v1054 = (__int64)(v1036);
-            get = (__int64)hkPlatformObjectWriter_Cache_get((__int64)(v1052), (__int64)(v1054), (__int64)(v1053));
+            get = (__int64)hkPlatformObjectWriter_Cache_get((__int64)(v1052), (__int64)(v1054), (__int64)(&v_lh0));
             v1036 = (__int64)(get);
         }
         v1068 = (__int64)(*(__int64*)((char*)(v1005) + 24));
-        v1069 = (__int64)(v1036);
-        hkOArchive_write64u((__int64)(v1068), (__int64)(v1069));
+        hkOArchive_write64u((__int64)(v1068), (__int64)(v1036));
         v1083 = (unsigned int)((unsigned char)(*(unsigned char*)hkStructureLayout_HostLayoutRules));
         v1084 = (__int64)(*(__int64*)((char*)(v1005) + 24));
         hkOArchive_write8u((__int64)(v1084), (int)((int)(v1083)));
@@ -230,24 +210,19 @@ void hkInspectProcess_init(__int64 self)
         v1129 = (__int64)(*(__int64*)((char*)(v1005) + 24));
         hkOArchive_write8u((__int64)(v1129), (int)((int)(v1128)));
         v1143 = (__int64)(*(__int64*)((char*)(v1005) + 24));
-        v1144 = (unsigned int)((int)4);
-        hkOArchive_write16u((__int64)(v1143), (int)((int)(v1144)));
+        hkOArchive_write16u((__int64)(v1143), (int)((int)(4)));
         v1158 = (__int64)((__int64)hkInspectProcess_s_specialClassClasses);
         v1159 = (__int64)((__int64)"!\"#$%");
         do {
             v1160 = (__int64)(*(__int64*)((char*)(v1158)));
             if ((__int64)*(__int64*)((char*)(v1005) + 72) != (__int64)0) {
-                v1161 = (__int64)((__int64)hkStructureLayout_MsvcWin32LayoutRules);
-                v1162 = (__int64)((__int64)&v_lh0);
-                hkStructureLayout_ctor_LayoutRules((__int64)(v1162), (__int64)(v1161));
+                hkStructureLayout_ctor_LayoutRules((__int64)(&v_lh0), (__int64)(hkStructureLayout_MsvcWin32LayoutRules));
                 v1176 = (__int64)(*(__int64*)((char*)(v1158)));
                 v1177 = (__int64)(*(__int64*)((char*)(v1005) + 72));
-                v1178 = (__int64)((__int64)&v_lh0);
-                v1160 = (__int64)hkPlatformObjectWriter_Cache_get((__int64)(v1177), (__int64)(v1176), (__int64)(v1178));
+                v1160 = (__int64)hkPlatformObjectWriter_Cache_get((__int64)(v1177), (__int64)(v1176), (__int64)(&v_lh0));
             }
             v1191 = (__int64)(*(__int64*)((char*)(v1005) + 24));
-            v1192 = (__int64)(v1160);
-            write64u = (__int64)hkOArchive_write64u((__int64)(v1191), (__int64)(v1192));
+            write64u = (__int64)hkOArchive_write64u((__int64)(v1191), (__int64)(v1160));
             v1158 = (__int64)(v1158 + (__int64)8);
         } while (v1158 < v1159);
         v1206 = (__int64)(*(__int64*)((char*)(v1005) + 64));
@@ -257,12 +232,9 @@ void hkInspectProcess_init(__int64 self)
             v1209 = (unsigned int)(v1207);
             do {
                 v1210 = (__int64)(*(__int64*)((char*)(v1206) + 64));
-                v1211 = (__int64)(v1208);
                 ObjectPair* pair = (ObjectPair*)((char*)(v1210) + v1209);
-                v1212 = pair->m2;
-                v1213 = pair->m1;
                 v1214 = pair->m0;
-                hkInspectProcess_addTopLevelObject((__int64)(v1211), (__int64)(v1214), (__int64)(v1213), (__int64)(v1212));
+                hkInspectProcess_addTopLevelObject((__int64)(v1208), (__int64)(v1214), (__int64)(pair->m1), (__int64)(pair->m2));
                 v1207 = (unsigned int)(v1207 + (unsigned int)1);
                 v1209 = (__int64)(v1209 + (__int64)24);
             } while ((int)(v1207) < (int)*(int*)((char*)(v1206) + 72));

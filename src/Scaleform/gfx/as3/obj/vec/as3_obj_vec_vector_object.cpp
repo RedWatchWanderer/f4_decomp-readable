@@ -9389,8 +9389,7 @@ void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
 void Scaleform_ArrayDH_dtor_ASStringNode(Scaleform_ArrayDH_Scaleform_Ptr_Scaleform_GFx_ASStringNode_2* apArg1)
 {
     unsigned __int64 value = apArg1->Data_Size;
-    void* value3 = (uint8_t*)apArg1->Data_Data + (apArg1->Data_Size - 1) * 8;
-    Object2* cur = (Object2*)value3;
+    Object2* cur = (Object2*)((uint8_t*)apArg1->Data_Data + (apArg1->Data_Size - 1) * 8);
     for (unsigned __int64 cur2 = value; (cur2) != 0; --cur2)
     {
         if (cur->m0 != 0)

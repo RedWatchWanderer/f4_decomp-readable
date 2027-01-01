@@ -847,16 +847,13 @@ uint64_t Scaleform_Render_Fence_Release(layout::Render_Fence*);
 
 layout::Ptr_Fence* Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_Render_TextMeshProvider(layout::Ptr_Fence* self, layout::Ptr_Fence* src)
 {
-    layout::Render_Fence* value101 = src->pObject;
-    if (!(value101 == 0)) {
-        value101->RefCount = (value101->RefCount + 1);
+    if (!(src->pObject == 0)) {
+        src->pObject->RefCount = (src->pObject->RefCount + 1);
     }
-    layout::Render_Fence* value281 = self->pObject;
-    if (!(value281 == 0)) {
-        Scaleform_Render_Fence_Release(value281);
+    if (!(self->pObject == 0)) {
+        Scaleform_Render_Fence_Release(self->pObject);
     }
-    layout::Render_Fence* value411 = src->pObject;
-    self->pObject = value411;
+    self->pObject = src->pObject;
     return self;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_Render_TextMeshProvider
@@ -3604,8 +3601,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshLayer(Scaleform_ArrayData
     if (!(newSize >= value1)) {
         const uint64_t value2 = reinterpret_cast<uint64_t>(self->Data);
         const uint64_t callResult1 = Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(((newSize << 6) + value2), (value1 - newSize));
-        const uint64_t value4 = self->Policy.Capacity;
-        if (!(newSize >= (value4 >> 1))) {
+        if (!(newSize >= (self->Policy.Capacity >> 1))) {
             Scaleform_ArrayDataBase_Reserve_TextMeshLayer(self, pheapAddr, newSize);
             self->Size = newSize;
             return;
@@ -3613,8 +3609,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshLayer(Scaleform_ArrayData
         self->Size = newSize;
         return;
     }
-    const uint64_t value2 = self->Policy.Capacity;
-    if (!(newSize <= value2)) {
+    if (!(newSize <= self->Policy.Capacity)) {
         const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_TextMeshLayer(self, pheapAddr, ((newSize >> 2) + newSize));
         self->Size = newSize;
         return;

@@ -7283,16 +7283,10 @@ struct OuterEdgeType { EdgeAAType* edge; };   // the members used here
 
 bool Scaleform_Render_Tessellator_cmpOuterEdges(OuterEdgeType* a, OuterEdgeType* b)
 {
-    EdgeAAType* value1 = a->edge;
-    EdgeAAType* value2 = b->edge;
-    MonoVertexType* value3 = value1->cntVer;
-    MonoVertexType* value4 = value2->cntVer;
-    if (value3 != value4) {
-        return reinterpret_cast<uint64_t>(value3) < reinterpret_cast<uint64_t>(value4);
+    if (a->edge->cntVer != b->edge->cntVer) {
+        return reinterpret_cast<uint64_t>(a->edge->cntVer) < reinterpret_cast<uint64_t>(b->edge->cntVer);
     }
-    MonoVertexType* value5 = value2->rayVer;
-    MonoVertexType* value6 = value1->rayVer;
-    return reinterpret_cast<uint64_t>(value6) < reinterpret_cast<uint64_t>(value5);
+    return reinterpret_cast<uint64_t>(a->edge->rayVer) < reinterpret_cast<uint64_t>(b->edge->rayVer);
 }
 }   // namespace ns_Scaleform_Render_Tessellator_cmpOuterEdges
 

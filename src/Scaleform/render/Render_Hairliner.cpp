@@ -1733,8 +1733,7 @@ struct Hairliner
 void Hairliner::SetToleranceParam(ToleranceParams* param)
 {
 	Epsilon = param->Epsilon;
-	unsigned int v0 = param->IntersectionEpsilon;
-	IntersectionEpsilon = v0;
+	IntersectionEpsilon = param->IntersectionEpsilon;
 }
 }   // namespace ns_Scaleform_Render_Hairliner_SetToleranceParam
 

@@ -342,21 +342,15 @@ void* hkServerDebugDisplayHandler_setGeometryTransparency(Object* apArg1, hkResu
 {
     StackObj40 tmp;
     void* result;
-    void* result2;
-    void* result3;
-    void* result4;
-    void* result5;
-    void* result6;
     hkBool* result7;
-    void* result8;
     result = EnterCriticalSection(((Object*)((uint8_t*)apArg1 - 0x18))->m20);
     if ((((Object*)((uint8_t*)apArg1 - 0x18))->m0) != 0)
     {
-        result2 = hkOArchive_write32u(((Object*)((uint8_t*)apArg1 - 0x18))->m0, 0x11);
-        result3 = hkOArchive_write8u(((Object*)((uint8_t*)apArg1 - 0x18))->m0, 0x1f);
-        result4 = hkOArchive_writeFloat32(((Object*)((uint8_t*)apArg1 - 0x18))->m0, alpha);
-        result5 = hkOArchive_write64u(((Object*)((uint8_t*)apArg1 - 0x18))->m0, id);
-        result6 = hkOArchive_write32(((Object*)((uint8_t*)apArg1 - 0x18))->m0, tag);
+        hkOArchive_write32u(((Object*)((uint8_t*)apArg1 - 0x18))->m0, 0x11);
+        hkOArchive_write8u(((Object*)((uint8_t*)apArg1 - 0x18))->m0, 0x1f);
+        hkOArchive_writeFloat32(((Object*)((uint8_t*)apArg1 - 0x18))->m0, alpha);
+        hkOArchive_write64u(((Object*)((uint8_t*)apArg1 - 0x18))->m0, id);
+        hkOArchive_write32(((Object*)((uint8_t*)apArg1 - 0x18))->m0, tag);
     }
     unsigned char value8;
     if ((((Object*)((uint8_t*)apArg1 - 0x18))->m0) != 0)
@@ -373,7 +367,7 @@ void* hkServerDebugDisplayHandler_setGeometryTransparency(Object* apArg1, hkResu
         L_8a: ;
         value8 = 0;
     }
-    result8 = LeaveCriticalSection(((Object*)((uint8_t*)apArg1 - 0x18))->m20);
+    LeaveCriticalSection(((Object*)((uint8_t*)apArg1 - 0x18))->m20);
     apArg2->m_enum = (value8 == 0);
     return apArg2;
 }

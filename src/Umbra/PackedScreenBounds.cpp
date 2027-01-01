@@ -31,6 +31,5 @@ void Umbra_PackedScreenBounds_set(Object* apThis, Arg1* apArg1)
 	apThis->u0 = (unsigned char)apArg1->u0;
 	apThis->u1 = (unsigned char)apArg1->u4;
 	apThis->u2 = (unsigned char)apArg1->u8;
-	unsigned char v0 = apArg1->uc;
-	apThis->u3 = (unsigned char)v0;
+	apThis->u3 = (unsigned char)apArg1->uc;
 }

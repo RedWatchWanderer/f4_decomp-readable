@@ -496,8 +496,7 @@ uint64_t Scaleform_MemoryHeapMH_GetFootprint(uint64_t self)
 {
     CriticalSectionGuard lockGuard(reinterpret_cast<CRITICAL_SECTION*>(self + 0x98));
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0xc8);
-    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(value291 + 0x230);
-    return value391;
+    return *reinterpret_cast<const uint64_t*>(value291 + 0x230);
 }
 
 // @f4 0x142039da0  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:1036

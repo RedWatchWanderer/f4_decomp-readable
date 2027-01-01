@@ -636,7 +636,6 @@ struct Type3_8
 void Scaleform_HashNode_operator_assign_GlyphParamHash(Object* apThis, Scaleform_HashNode_NodeRef* src)
 {
 	apThis->First = src->pFirst->u0;
-	Type3_8* v0 = src->pSecond;
 	apThis->Second = src->pSecond->u0;
 }
 }   // namespace ns_Scaleform_HashNode_operator_assign_GlyphParamHash
@@ -1738,11 +1737,10 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ListAllocBase_ClearAndRelease_GlyphSlot(Scaleform_ListAllocBase* apThis)
 {
-	Type1_0* v0 = apThis->FirstPage;
-	if (v0)
+	if (apThis->FirstPage)
 	{
 	Type1_0* v1;
-	v1 = v0;
+	v1 = apThis->FirstPage;
 	do
 	{
 	unsigned __int64 u33982 = v1->u3398;
@@ -2685,8 +2683,7 @@ void Scaleform_List2_PushFront(Scaleform_List2* self, layout::Render_GlyphSlot* 
     layout::Render_GlyphSlot* value1 = self->Root.pNextActive;
     p->pPrevActive = reinterpret_cast<layout::Render_GlyphSlot*>(self);
     p->pNextActive = value1;
-    layout::Render_GlyphSlot* value4 = self->Root.pNextActive;
-    value4->pPrevActive = p;
+    self->Root.pNextActive->pPrevActive = p;
     self->Root.pNextActive = p;
 }
 }   // namespace ns_Scaleform_List2_PushFront
@@ -2697,8 +2694,7 @@ void Scaleform_List_PushFront_GlyphSlot(uint64_t self, uint64_t p)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     *reinterpret_cast<uint64_t*>(p) = self;
     *reinterpret_cast<uint64_t*>(p + 0x8) = value1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    *reinterpret_cast<uint64_t*>(value4) = p;
+    *reinterpret_cast<uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8)) = p;
     *reinterpret_cast<uint64_t*>(self + 0x8) = p;
 }
 
@@ -2714,12 +2710,8 @@ void Scaleform_Hash_Remove_Render(void)
 // @f4 0x142474940  Scaleform/kernel/sf_list.h:419
 void Scaleform_List2_Remove_GlyphSlot_Active(layout::Render_GlyphSlot* p)
 {
-    layout::Render_GlyphSlot* value1 = p->pPrevActive;
-    layout::Render_GlyphSlot* value2 = p->pNextActive;
-    value1->pNextActive = value2;
-    layout::Render_GlyphSlot* value4 = p->pNextActive;
-    layout::Render_GlyphSlot* value5 = p->pPrevActive;
-    value4->pPrevActive = value5;
+    p->pPrevActive->pNextActive = p->pNextActive;
+    p->pNextActive->pPrevActive = p->pPrevActive;
 }
 
 // @f4 0x142474960  Scaleform/kernel/sf_list.h:419
@@ -2741,11 +2733,8 @@ void Scaleform_List2_Remove_GlyphSlot_Band(GlyphSlot* p)
 void Scaleform_List_Remove(uint64_t p)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(p);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(p + 0x8);
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = value2;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(p + 0x8);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(p);
-    *reinterpret_cast<uint64_t*>(value4) = value5;
+    *reinterpret_cast<uint64_t*>(value1 + 0x8) = *reinterpret_cast<const uint64_t*>(p + 0x8);
+    *reinterpret_cast<uint64_t*>(*reinterpret_cast<const uint64_t*>(p + 0x8)) = *reinterpret_cast<const uint64_t*>(p);
 }
 
 // @f4 0x1424749a0  Scaleform/kernel/sf_list.h:49
@@ -3087,9 +3076,8 @@ void* Scaleform_ListAllocBase_allocate_GlyphSlot(Scaleform_ListAllocBase* apArg1
         apArg1->NumElementsInPage = apArg1->NumElementsInPage + 1;
         return value2;
     }
-    void* value4 = apArg1->pHeapOrPtr;
     tmp = 0x4b;
-    Object4* result = (Object4*)(Scaleform_Memory_pGlobalHeap->AllocAutoHeap(value4, 0x33a0, &tmp));
+    Object4* result = (Object4*)(Scaleform_Memory_pGlobalHeap->AllocAutoHeap(apArg1->pHeapOrPtr, 0x33a0, &tmp));
     result->m3398 = 0;
     if (apArg1->LastPage != 0)
     {

@@ -252,9 +252,7 @@ uint64_t Scaleform_Render_GradientData_dtor(uint64_t self)
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_Render_GradientData_vftable);
     if (!(value61 == 0)) {
-        const uint64_t value281 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value351 = *reinterpret_cast<const uint64_t*>(value281);
-        reinterpret_cast<MemoryHeap*>(value281)->Free(value61);
+        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(value61);
     }
     return Scaleform_RefCountImplCore_dtor(self);
 }

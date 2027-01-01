@@ -48,8 +48,7 @@ unsigned char Scaleform_HashSetBase_GetAlt_MeshCacheItem(Scaleform_HashSetBase* 
 	{
 	if (pval)
 	{
-	unsigned __int64 v1 = r0 * 3;
-	pval->u0 = v0->a20[v1];
+	pval->u0 = v0->a20[r0 * 3];
 	}
 	return 1;
 	}

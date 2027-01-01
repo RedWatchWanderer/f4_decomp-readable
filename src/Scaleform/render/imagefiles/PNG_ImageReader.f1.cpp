@@ -56,8 +56,7 @@ void* Scaleform_Render_PNG_LibPNGInput_ctor(LibPNGInput* apArg1, File* pin)
         if (result2 != 0)
         {
             memset_2(&apArg1->m8, 0, 0x190);
-            void* result4 = pin->GetFilePath();
-            strcpy_s_2(&apArg1->m94, 0x100, result4);
+            strcpy_s_2(&apArg1->m94, 0x100, pin->GetFilePath());
             int result6 = pin->Read(pbSig, 8);
             if (result6 == 8)
             {

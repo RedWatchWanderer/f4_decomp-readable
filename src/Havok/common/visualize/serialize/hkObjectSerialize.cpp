@@ -41,8 +41,7 @@ void hkResource::getContents()
 {
     void* result = hkSingleton_hkBuiltinTypeRegistry_s_instance->getTypeInfoRegistry();
     Object3* value2 = m0;
-    void* result2 = hkReferencedObject_staticClass();
-    void* result3 = hkClass_getName(result2);
+    void* result3 = hkClass_getName(hkReferencedObject_staticClass());
     ((void (*)(void*, void*, void*))value2->m38)(this, result3, result);
 }
 }   // namespace ns_hkResource_getContents_hkReferencedObject

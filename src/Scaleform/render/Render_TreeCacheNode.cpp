@@ -540,8 +540,7 @@ uint64_t Scaleform_Render_FixedSizeArray_Scaleform_Render_Rect2F_dtor(uint64_t s
     if (value1 == (self + 0xf & 0xfffffffffffffff0ULL)) {
         return (self + 0xf & 0xfffffffffffffff0ULL);
     }
-    const uint64_t value3 = Scaleform_Memory_pGlobalHeap;
-    return reinterpret_cast<MemoryHeap*>(value3)->Free(value1);
+    return reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(value1);
 }
 }   // namespace ns_Scaleform_Render_FixedSizeArray_Scaleform_Render_Rect2F_dtor
 
@@ -1080,10 +1079,8 @@ void Scaleform_Render_TreeCacheRoot_Draw(__int64 obj)
     __int64 ptr2;
     __int64 ptr3;
     unsigned int value3;
-    __int64 ptr4;
     __int64 value4;
     int value5;
-    __int64 value6;
     __int64 ptr5;
     __int64 value7;
     __int64 ptr6;
@@ -1098,17 +1095,15 @@ void Scaleform_Render_TreeCacheRoot_Draw(__int64 obj)
     if (*(int*)ptr3 != 0) {
         if (*(int*)(ptr3 + 4) != 0) {
             value3 = *(int*)(ptr2 + 0xcc);
-            ptr4 = *(__int64*)(obj + 0x28);
             value4 = (__int64)&value5;
             value5 = value3;
-            Scaleform_Render_HAL_BeginDisplay(*(__int64*)(ptr4 + 0x50), value4, ptr3);
+            Scaleform_Render_HAL_BeginDisplay(*(__int64*)(*(__int64*)(obj + 0x28) + 0x50), value4, ptr3);
         }
     }
-    value6 = *(__int64*)(obj + 0x80);
     ptr5 = *(__int64*)(obj + 0x28);
     value7 = (__int64)&locals;
     ptr6 = *(__int64*)(ptr5 + 0x50);
-    locals.first = value6;
+    locals.first = *(__int64*)(obj + 0x80);
     locals.second = *(__int64*)(obj + 0x88);
     *(__int64*)ptr6;
     ((VObject*)ptr6)->DrawBundleEntries(value7, ptr5);
@@ -2040,7 +2035,6 @@ uint8_t Scaleform_Render_CacheEffectChain_GetRange(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     if (!(value1 == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
         reinterpret_cast<DispatchInterface_f*>(value1)->GetRange();
         return 1;
     }
@@ -2466,10 +2460,8 @@ public:
 void Scaleform_Render_TreeCacheNode_HandleRemoveNode(layout::Render_TreeCacheNode* self)
 {
     self->pRoot = nullptr;
-    layout::Render_TreeCacheNode* value81 = self->pMask;
-    if (!(value81 == 0)) {
-        const uint64_t value171 = *reinterpret_cast<const uint64_t*>(value81);
-        reinterpret_cast<DispatchInterface_14*>(value81)->HandleRemoveNode();
+    if (!(self->pMask == 0)) {
+        reinterpret_cast<DispatchInterface_14*>(self->pMask)->HandleRemoveNode();
     }
 }
 

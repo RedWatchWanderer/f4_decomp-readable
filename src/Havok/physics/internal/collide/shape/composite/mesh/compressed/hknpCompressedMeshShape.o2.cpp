@@ -3082,9 +3082,7 @@ void hkcdStaticMeshTree_BuildGeometryProvider_getVertices(uint64_t self, uint64_
         uint32_t value3;
     };
     LocalHelperState1 localState1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8));
     reinterpret_cast<DispatchInterface_1f*>(value2)->getIndices(ti, reinterpret_cast<uintptr_t>(&localState1), arg4);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint32_t value12 = localState1.value1;
@@ -3097,10 +3095,8 @@ void hkcdStaticMeshTree_BuildGeometryProvider_getVertices(uint64_t self, uint64_
     const uint32_t value13 = *reinterpret_cast<const uint32_t*>(value5 + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(value32))) * 4));
     localState1.value3 = value13;
     reinterpret_cast<DispatchInterface_56*>(self)->getVertex(value7, verticesOut, value5);
-    const uint32_t value23 = localState1.value2;
-    reinterpret_cast<DispatchInterface_67*>(self)->getVertex(value23, verticesOut + 0x10);
-    const uint32_t value33 = localState1.value3;
-    reinterpret_cast<DispatchInterface_78*>(self)->getVertex(value33, verticesOut + 0x20);
+    reinterpret_cast<DispatchInterface_67*>(self)->getVertex(localState1.value2, verticesOut + 0x10);
+    reinterpret_cast<DispatchInterface_78*>(self)->getVertex(localState1.value3, verticesOut + 0x20);
 }
 
 // @f4 0x1415e7650  Havok/common/base/container/pointermap/hkMap.h:125
@@ -3287,48 +3283,40 @@ extern __declspec(align(16)) __m128 hkcdStaticMeshTreeBase_VertexCODEC_invBitSca
 
 void hknpCompressedMeshShapeInternals_RayCastQueryBase_initialize(__int64 self, __int64 queryContext, __int64 query, __int64 targetShape, __int64 mesh, __int64 targetShapeInfo, __int64 targetShapeFilterData, __int64 collector)
 {
-    __int64 v1002;
-    __int64 v1003;
     __int64 v1004;
 
     unsigned int v1006;
     unsigned int v1012;
     __int64 v1013;
-    __int64 v1015;
-    __int64 v1016;
 
-    v1002 = (__int64)((__int64)(mesh));
     v1004 = (unsigned int)((unsigned int)0);
-    v1003 = (__int64)((__int64)(targetShapeInfo));
     __int64 v1005;
-    v1005 = (__int64)(*(__int64*)((char*)(v1003) + 40));
+    v1005 = (__int64)(*(__int64*)((char*)(targetShapeInfo) + 40));
     *(__int64*)((char*)((__int64)(self)) + 72) = (__int64)(v1004);
     *(__int64*)((char*)((__int64)(self)) + 80) = (__int64)(v1004);
     *(__int64*)((char*)((__int64)(self)) + 88) = (__int64)(v1004);
     *(__int64*)((char*)((__int64)(self)) + 96) = (__int64)(v1004);
     *(__int64*)((char*)((__int64)(self)) + 104) = (__int64)(v1004);
     *(__int64*)((char*)((__int64)(self)) + 112) = (__int64)(v1004);
-    *(__int64*)((char*)((__int64)(self)) + 64) = (__int64)(v1002);
+    *(__int64*)((char*)((__int64)(self)) + 64) = (__int64)(mesh);
     *(int*)((char*)((__int64)(self)) + 120) = (int)((unsigned int)(v1004));
     *(__int64*)((char*)((__int64)(self)) + 124) = (__int64)((__int64)(-1));
     v1006 = (unsigned int)((int)32);
     __m128 scale = (__m128)((__m128)(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64));
-    *(__m128*)((char*)((__int64)(self)) + 16) = _mm_sub_ps(*(__m128*)((char*)(v1002) + 32), *(__m128*)((char*)(v1002) + 16));
-    *(__m128*)((char*)((__int64)(self))) = *(__m128*)((char*)(v1002) + 16);
+    *(__m128*)((char*)((__int64)(self)) + 16) = _mm_sub_ps(*(__m128*)((char*)(mesh) + 32), *(__m128*)((char*)(mesh) + 16));
+    *(__m128*)((char*)((__int64)(self))) = *(__m128*)((char*)(mesh) + 16);
     *(__m128*)((char*)((__int64)(self)) + 16) = _mm_mul_ps(scale, *(__m128*)((char*)((__int64)(self)) + 16));
-    v1012 = (unsigned int)(v1006 - (unsigned int)*(int*)((char*)(v1002) + 52));
+    v1012 = (unsigned int)(v1006 - (unsigned int)*(int*)((char*)(mesh) + 52));
     *(__int64*)((char*)((__int64)(self)) + 152) = (__int64)(v1005);
     *(__int64*)((char*)((__int64)(self)) + 0xa0) = (__int64)((__int64)(queryContext));
     *(int*)((char*)((__int64)(self)) + 144) = (int)(v1012);
     *(__int64*)((char*)((__int64)(self)) + 168) = (__int64)((__int64)(query));
     *(__int64*)((char*)((__int64)(self)) + 176) = (__int64)((__int64)(targetShape));
     v1013 = (__int64)(*(__int64*)((char*)((__int64)(queryContext)) + 8));
-    *(__int64*)((char*)((__int64)(self)) + 192) = (__int64)(v1003);
+    *(__int64*)((char*)((__int64)(self)) + 192) = (__int64)(targetShapeInfo);
     *(__int64*)((char*)((__int64)(self)) + 184) = (__int64)(v1013);
-    v1015 = (__int64)((__int64)(targetShapeFilterData));
-    *(__int64*)((char*)((__int64)(self)) + 200) = (__int64)(v1015);
-    v1016 = (__int64)((__int64)(collector));
-    *(__int64*)((char*)((__int64)(self)) + 208) = (__int64)(v1016);
+    *(__int64*)((char*)((__int64)(self)) + 200) = (__int64)(targetShapeFilterData);
+    *(__int64*)((char*)((__int64)(self)) + 208) = (__int64)(collector);
     unsigned int v1017;
     v1017 = (unsigned int)(*(int*)((char*)((__int64)(query)) + 80));
     *(int*)((char*)((__int64)(self)) + 216) = (int)(v1017);

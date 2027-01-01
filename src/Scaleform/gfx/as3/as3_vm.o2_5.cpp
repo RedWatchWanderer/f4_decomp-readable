@@ -8370,8 +8370,7 @@ void* Scaleform_GFx_AS3_VM_MakeArray(Scaleform_GFx_AS3_VM* apArg1, Scaleform_Pic
     void* result = value->ITraits->pVM->MHeap->Alloc(value->ITraits->MemSize, &tmp);
     if (result != 0)
     {
-        void* result2 = Scaleform_GFx_AS3_Instances_fl_Array_ctor(result, value2);
-        apArg2->pV = result2;
+        apArg2->pV = Scaleform_GFx_AS3_Instances_fl_Array_ctor(result, value2);
         return apArg2;
     }
     apArg2->pV = 0;
@@ -14961,10 +14960,8 @@ void Scaleform_GFx_AS3_Stage_OnInsertionAsLevel(Stage* apArg1, int level)
         Object3* result = (Object3*)(Scaleform_Memory_pGlobalHeap->AllocAutoHeap(apArg1, 0xe0, &tmp));
         if (result != 0)
         {
-            void* value2 = apArg1->pASRoot;
-            void* value3 = apArg1->pDefImpl;
             tmp2 = 0;
-            Scaleform_GFx_InteractiveObject_ctor(result, value3, value2, 0, &tmp2);
+            Scaleform_GFx_InteractiveObject_ctor(result, apArg1->pDefImpl, apArg1->pASRoot, 0, &tmp2);
             result->m0 = Scaleform_GFx_AS3_FrameCounter_vftable_RefCountBaseWeakSupport;
             result->m18 = Scaleform_GFx_AS3_FrameCounter_vftable_LogBase;
             (&result->md8)[0] = 0;

@@ -688,11 +688,8 @@ void Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_PushBack(Lis
 void Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_Remove(uint64_t p)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(p);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(p + 0x8);
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = value2;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(p + 0x8);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(p);
-    *reinterpret_cast<uint64_t*>(value4) = value5;
+    *reinterpret_cast<uint64_t*>(value1 + 0x8) = *reinterpret_cast<const uint64_t*>(p + 0x8);
+    *reinterpret_cast<uint64_t*>(*reinterpret_cast<const uint64_t*>(p + 0x8)) = *reinterpret_cast<const uint64_t*>(p);
 }
 
 // @f4 0x14211e9c0  Scaleform/kernel/heapmh/HeapMH_Root.cpp:230

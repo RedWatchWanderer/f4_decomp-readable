@@ -142,66 +142,47 @@ __int64 Scaleform_Render_ImageFileHandlerRegistry_GetReader(__int64, int);
 void Scaleform_GFx_GFx_JpegTablesLoader(__int64 p, __int64 tagInfo)
 {
     __int64 v1004;
-    __int64 v1014;
     __int64 v1010;
     __int64 v1005;
-    __int64 v1006;
-    __int64 v1007;
-    unsigned int v1008;
     __int64 reader;
-    __int64 v1011;
     __int64 v1012;
-    __int64 v1013;
     __int64 v1016;
-    unsigned int v1017;
     __int64 v1018;
     unsigned int v1020;
     __int64 v1021;
     __int64 v1022;
     __int64 v1024;
     __int64 v1025;
-    __int64 v1023;
     __int64 v1026;
     __int64 v1028;
     __int64 v1027;
     unsigned int v1029;
     __int64 v1030;
-    __int64 v1031;
     __int64 v1032;
-    __int64 v1033;
-    __int64 v1034;
     __int64 v1036;
     __int64 v1035;
     v1004 = (__int64)(*(__int64*)((char*)((__int64)(p)) + 24));
-    v1014 = (__int64)((__int64)(tagInfo));
     v1010 = (__int64)((__int64)(p));
     v1005 = (__int64)(*(__int64*)((char*)(v1004) + 56));
     if (v1005 != (__int64)0) {
-        v1006 = (__int64)(v1005);
-        Scaleform_RefCountImpl_AddRef((__int64)(v1006));
-        v1007 = (__int64)(v1005 + (__int64)24);
-        v1008 = (unsigned int)((int)2);
-        reader = (__int64)Scaleform_Render_ImageFileHandlerRegistry_GetReader((__int64)(v1007), (int)((int)(v1008)));
+        Scaleform_RefCountImpl_AddRef((__int64)(v1005));
+        reader = (__int64)Scaleform_Render_ImageFileHandlerRegistry_GetReader((__int64)(v1005 + (__int64)24), (int)((int)(2)));
         if (reader == (__int64)0) {
-            v1011 = (__int64)(v1010 + (__int64)32);
             v1012 = (__int64)((__int64)"Jpeg System is not installed - can't load jpeg image data");
-            Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError((__int64)(v1011), (__int64)(v1012));
-            v1013 = (__int64)(v1005);
-            Scaleform_RefCountImpl_Release((__int64)(v1013));
+            Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError((__int64)(v1010 + (__int64)32), (__int64)(v1012));
+            Scaleform_RefCountImpl_Release((__int64)(v1005));
             return;
         }
-        if ((int)*(int*)((char*)(v1014) + 8) > (int)0) {
+        if ((int)*(int*)((char*)(tagInfo) + 8) > (int)0) {
             v1016 = (__int64)(*(__int64*)((char*)(v1010) + 56));
-            v1017 = (unsigned int)((unsigned int)0);
             v1018 = (__int64)(*(__int64*)((char*)(v1016) + 56));
-            v1020 = (unsigned int)(v1017 + (unsigned int)32);
-            v1021 = (__int64)((MemoryHeap*)(v1018))->Alloc((int)((int)(v1020)), (int)((int)(v1017)));
+            v1020 = (unsigned int)((unsigned int)((unsigned int)0) + (unsigned int)32);
+            v1021 = (__int64)((MemoryHeap*)(v1018))->Alloc((int)((int)(v1020)), (int)((int)(0)));
             if (v1021 != (__int64)0) {
                 v1022 = (__int64)(*(__int64*)((char*)(v1010) + 56));
-                v1024 = (__int64)(*(int*)((char*)(v1014) + 8));
+                v1024 = (__int64)(*(int*)((char*)(tagInfo) + 8));
                 v1025 = (__int64)(*(__int64*)((char*)(v1022) + 56));
-                v1023 = (__int64)(v1021);
-                v1026 = (__int64)Scaleform_Render_JPEG_TablesHeader_ctor((__int64)(v1023), (__int64)(v1025), (__int64)(v1024));
+                v1026 = (__int64)Scaleform_Render_JPEG_TablesHeader_ctor((__int64)(v1021), (__int64)(v1025), (__int64)(v1024));
                 v1028 = (__int64)(v1026);
             } else {
                 v1028 = (unsigned int)((unsigned int)0);
@@ -210,21 +191,18 @@ void Scaleform_GFx_GFx_JpegTablesLoader(__int64 p, __int64 tagInfo)
             if (v1027 == (__int64)0) {
                 v1027 = (__int64)(v1010 + (__int64)80);
             }
-            v1029 = (unsigned int)(*(int*)((char*)(v1014) + 8));
+            v1029 = (unsigned int)(*(int*)((char*)(tagInfo) + 8));
             v1030 = (__int64)(*(__int64*)((char*)(v1028) + 16));
             Scaleform_GFx_Stream_ReadToBuffer((__int64)(v1027), (__int64)(v1030), (int)((int)(v1029)));
-            v1031 = (__int64)(v1028);
-            Scaleform_RefCountImpl_AddRef((__int64)(v1031));
+            Scaleform_RefCountImpl_AddRef((__int64)(v1028));
             v1032 = (__int64)(*(__int64*)((char*)(v1010) + 864));
             if (v1032 != (__int64)0) {
                 if ((__int64)(v1028) & 1) { Scaleform_RefCountImpl_Release((__int64)(v1032)); } else { Scaleform_RefCountImpl_Release((__int64)(v1032)); }
             }
-            v1033 = (__int64)(v1028);
             *(__int64*)((char*)(v1010) + 864) = (__int64)(v1028);
-            Scaleform_RefCountImpl_Release((__int64)(v1033));
+            Scaleform_RefCountImpl_Release((__int64)(v1028));
         }
-        v1034 = (__int64)(v1005);
-        Scaleform_RefCountImpl_Release((__int64)(v1034));
+        Scaleform_RefCountImpl_Release((__int64)(v1005));
         return;
     }
     v1036 = (__int64)((__int64)"Image file handler registry is not installed - can't load jpeg image data");
@@ -1474,33 +1452,18 @@ void Scaleform_GFx_GFx_PlaceObject3Loader(__int64 p, const Scaleform::GFx::TagIn
     __int64 v1007;
     __int64 v1008;
     __int64 v1022;
-    __int64 v1023;
     __int64 computeDataSize;
-    __int64 v1037;
     __int64 v1038;
     unsigned char hasEventHandlers;
-    unsigned int v1052;
     __int64 v1053;
     __int64 v1054;
     __int64 v1055;
     __int64 v1056;
     __int64 v1057;
     __int64 v1062;
-    __int64 v1071;
-    __int64 v1072;
-    __int64 v1073;
     __int64 v1086;
-    __int64 v1088;
     __int64 v1091;
-    __int64 v1092;
-    __int64 v1105;
     unsigned int v1106;
-    __int64 v1107;
-    __int64 v1121;
-    __int64 v1135;
-    unsigned int v1136;
-    __int64 v1150;
-    __int64 v1151;
     unsigned char t7;
     v1006 = (__int64)((__int64)(p));
     v1007 = (__int64)((__int64)"  PlaceObject3Tag\n");
@@ -1510,12 +1473,9 @@ void Scaleform_GFx_GFx_PlaceObject3Loader(__int64 p, const Scaleform::GFx::TagIn
     if (v1022 == (__int64)0) {
         v1022 = (__int64)(v1006 + (__int64)80);
     }
-    v1023 = (__int64)(v1022);
-    computeDataSize = (__int64)Scaleform_GFx_PlaceObject3Tag_ComputeDataSize((__int64)(v1023));
-    v1037 = (__int64)(v1022);
+    computeDataSize = (__int64)Scaleform_GFx_PlaceObject3Tag_ComputeDataSize((__int64)(v1022));
     v1038 = (__int64)(computeDataSize);
-    hasEventHandlers = (unsigned char)Scaleform_GFx_PlaceObject2Tag_HasEventHandlers((__int64)(v1037));
-    v1052 = (unsigned int)(hasEventHandlers);
+    hasEventHandlers = (unsigned char)Scaleform_GFx_PlaceObject2Tag_HasEventHandlers((__int64)(v1022));
     if (hasEventHandlers != (unsigned char)0) {
         v1053 = (__int64)(*(__int64*)((char*)(v1006) + 56));
         v1038 = (__int64)(v1038 + (__int64)8);
@@ -1529,25 +1489,20 @@ void Scaleform_GFx_GFx_PlaceObject3Loader(__int64 p, const Scaleform::GFx::TagIn
                 v1062 = (__int64)Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError((__int64)(v1057), (__int64)(v1056));
                 goto LCopy;
             }
-            v1071 = (__int64)(*(__int64*)((char*)(v1055)));
-            v1072 = (__int64)(v1038);
-            v1073 = (__int64)(v1006);
-            v1062 = (__int64)((ASSupport*)(v1055))->AllocPlaceObject3Tag((__int64)(v1073), (__int64)(v1072));
+            v1062 = (__int64)((ASSupport*)(v1055))->AllocPlaceObject3Tag((__int64)(v1006), (__int64)(v1038));
             v1086 = (__int64)(v1062);
             goto LocalL;
         }
     }
     char* alloc = *(char**)((char*)(v1006) + 56);
-    v1088 = (__int64)(v1038 + (__int64)22);
     alloc = (char*)((char*)(alloc) + (__int64)16);
     __int64 available = (__int64)(*(__int64*)((char*)(alloc) + 8));
-    v1091 = (__int64)(v1088 & (__int64)(-8));
+    v1091 = (__int64)((__int64)(v1038 + (__int64)22) & (__int64)(-8));
     if ((unsigned __int64)(v1091) <= (unsigned __int64)(available)) {
         char* oldPtr = *(char**)((char*)(alloc));
         v1086 = (__int64)(oldPtr);
-        v1092 = (__int64)(available - v1091);
         v1062 = (__int64)(oldPtr + v1091);
-        *(__int64*)((char*)(alloc) + 8) = (__int64)(v1092);
+        *(__int64*)((char*)(alloc) + 8) = (__int64)(available - v1091);
         *(char**)((char*)(alloc)) = (char*)(v1062);
     } else {
         v1062 = (__int64)Scaleform_GFx_DataAllocator_OverflowAlloc((__int64)(alloc), (__int64)(v1091), (__int64)(available));
@@ -1558,21 +1513,14 @@ void Scaleform_GFx_GFx_PlaceObject3Loader(__int64 p, const Scaleform::GFx::TagIn
     *(__int64*)((char*)(v1086)) = (__int64)(v1062);
     LocalL:;
     if (v1086 != (__int64)0) {
-        v1105 = (__int64)(v1022);
-        if ((unsigned char)(v1052) != (unsigned char)0) {
+        if ((unsigned char)(hasEventHandlers) != (unsigned char)0) {
             v1106 = (unsigned int)((unsigned int)(v1038) + (unsigned int)(-8));
-            v1107 = (__int64)(v1086 + (__int64)16);
-            Scaleform_GFx_Stream_ReadToBuffer((__int64)(v1105), (__int64)(v1107), (int)((int)(v1106)));
-            v1121 = (__int64)(v1086 + (__int64)8);
-            Scaleform_GFx_PlaceObject2Tag_RestructureForEventHandlers((__int64)(v1121));
+            Scaleform_GFx_Stream_ReadToBuffer((__int64)(v1022), (__int64)(v1086 + (__int64)16), (int)((int)(v1106)));
+            Scaleform_GFx_PlaceObject2Tag_RestructureForEventHandlers((__int64)(v1086 + (__int64)8));
         } else {
-            v1135 = (__int64)(v1086 + (__int64)8);
-            v1136 = (unsigned int)((unsigned int)(v1038));
-            Scaleform_GFx_Stream_ReadToBuffer((__int64)(v1105), (__int64)(v1135), (int)((int)(v1136)));
+            Scaleform_GFx_Stream_ReadToBuffer((__int64)(v1022), (__int64)(v1086 + (__int64)8), (int)((int)(v1038)));
         }
-        v1150 = (__int64)(v1086);
-        v1151 = (__int64)(v1006);
-        v1062 = (__int64)Scaleform_GFx_LoadProcess_AddExecuteTag((__int64)(v1151), (__int64)(v1150));
+        v1062 = (__int64)Scaleform_GFx_LoadProcess_AddExecuteTag((__int64)(v1006), (__int64)(v1086));
     }
     LCopy:;
 }

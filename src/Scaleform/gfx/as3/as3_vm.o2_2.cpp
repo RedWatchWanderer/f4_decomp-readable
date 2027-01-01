@@ -5599,42 +5599,20 @@ void Scaleform_GFx_AS3_Traits_UpdateVT4IM(__int64, __int64, __int64, __int64, in
 
 void Scaleform_GFx_AS3_Traits_Add2VT_ASString(layout::AS3_Traits* self, __int64 mn_name, __int64 mn_ns, __int64 nsi, __int64 v, int bt)
 {
-    __int64 v1007;
-    __int64 v1008;
-    __int64 v1009;
-    layout::AS3_Traits* v1010;
-    __int64 v1011;
     __int64 v1012;
     __int64 v1026;
-    unsigned int v1027;
     __int64 v1028;
-    __int64 v1029;
-    __int64 v1030;
-    __int64 v1031;
-    layout::AS3_Traits* v1032;
-    __int64 v1033;
     __int64 v1034;
-    v1007 = (__int64)((__int64)(mn_ns));
-    v1008 = (__int64)((__int64)(mn_name));
-    v1009 = (__int64)((__int64)(mn_name));
-    v1010 = self;
     v1012 = (__int64)((__int64)(self) + (__int64)40);
     {
         int v_lh0;
-        v1011 = (__int64)((__int64)&v_lh0);
-        Scaleform_GFx_AS3_Slots_Add((__int64)(v1012), (__int64)(v1011), (__int64)(v1009));
+        Scaleform_GFx_AS3_Slots_Add((__int64)(v1012), (__int64)(&v_lh0), (__int64)(mn_name));
         v1026 = (unsigned int)(v_lh0);
     }
-    v1027 = (unsigned int)((int)(bt));
-    v1028 = (__int64)(v1026 - (__int64)v1010->FirstOwnSlotNum);
-    v1029 = (__int64)((__int64)(v));
-    v1030 = (__int64)(v1007);
-    v1031 = (__int64)(v1008);
-    v1032 = v1010;
-    v1033 = (__int64)(v1028 * (__int64)56);
-    v1034 = (__int64)(v1033 + (__int64)v1010->VArray.Data.Data);
-    Scaleform_GFx_AS3_Traits_UpdateVT4IM((__int64)(v1032), (__int64)(v1031), (__int64)(v1030), (__int64)(v1029), (int)((int)(v1027)));
-    Scaleform_GFx_AS3_Traits_Add2VT_SlotInfo_Value((__int64)(v1010), (__int64)(v1034 + 16), (__int64)(v), (int)((int)(v1027)));
+    v1028 = (__int64)(v1026 - (__int64)self->FirstOwnSlotNum);
+    v1034 = (__int64)((__int64)(v1028 * (__int64)56) + (__int64)self->VArray.Data.Data);
+    Scaleform_GFx_AS3_Traits_UpdateVT4IM((__int64)(self), (__int64)(mn_name), (__int64)(mn_ns), (__int64)(v), (int)((int)(bt)));
+    Scaleform_GFx_AS3_Traits_Add2VT_SlotInfo_Value((__int64)(self), (__int64)(v1034 + 16), (__int64)(v), (int)((int)(bt)));
 }
 
 // @f4 0x142079d70  Scaleform/gfx/as3/as3_vm.h:324
@@ -9612,9 +9590,8 @@ void Traits::Alloc()
 {
     int ainfo;
     Scaleform_GFx_AS3_VM* value = pVM;
-    int value2 = MemSize;
     ainfo = 0x151;
-    value->MHeap->vf10(value2, &ainfo);
+    value->MHeap->vf10(MemSize, &ainfo);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Traits_Alloc
 
@@ -17386,8 +17363,7 @@ void HeapLimit::Collect(MemoryHeap* heap)
         value5->PeakRootCount = 0;
         value5->MaxRootCount = value7;
     }
-    void* result4 = heap->GetFootprint();
-    LastCollectionFootprint = result4;
+    LastCollectionFootprint = heap->GetFootprint();
 }
 }   // namespace ns_Scaleform_GFx_AS3_MemoryContextImpl_HeapLimit_Collect
 

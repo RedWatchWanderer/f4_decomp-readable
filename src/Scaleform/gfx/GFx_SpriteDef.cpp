@@ -969,8 +969,7 @@ uint64_t Scaleform_GFx_TimelineIODef_scalar_deleting_dtor(uint64_t arg1, uint64_
     if ((static_cast<uint8_t>(arg2) & 1) == 0) {
         return arg1;
     }
-    const uint64_t value2 = Scaleform_Memory_pGlobalHeap;
-    reinterpret_cast<MemoryHeap*>(value2)->Free(arg1);
+    reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(arg1);
     return arg1;
 }
 }   // namespace ns_Scaleform_GFx_TimelineIODef_scalar_deleting_dtor
@@ -4286,14 +4285,11 @@ void Scaleform_GFx_TimelineSnapshot_RemoveAtIndex(uint64_t self, uint64_t idx)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (idx * 8));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
-    *reinterpret_cast<uint64_t*>(value3 + 0x8) = value4;
+    *reinterpret_cast<uint64_t*>(value3 + 0x8) = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value2);
-    *reinterpret_cast<uint64_t*>(value6) = value7;
+    *reinterpret_cast<uint64_t*>(value6) = *reinterpret_cast<const uint64_t*>(value2);
     Scaleform_ArrayBase_RemoveAt_TimelineSnapshot((self + 0x28), idx, value6);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    *reinterpret_cast<uint64_t*>(value2) = value10;
+    *reinterpret_cast<uint64_t*>(value2) = *reinterpret_cast<const uint64_t*>(self + 0x18);
     *reinterpret_cast<uint64_t*>(self + 0x18) = value2;
 }
 
@@ -4694,8 +4690,7 @@ public:
 void Scaleform_GFx_MovieImpl_SetBackgroundColorByTag(layout::MovieImpl* self, uint64_t color)
 {
     uint32_t outputValue1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(color);
-    outputValue1 = value1;
+    outputValue1 = *reinterpret_cast<const uint32_t*>(color);
     reinterpret_cast<DispatchInterface_17*>(self)->SetBackgroundColor(reinterpret_cast<uintptr_t>(&outputValue1));
     self->Flags = (self->Flags | 0x20000);
 }

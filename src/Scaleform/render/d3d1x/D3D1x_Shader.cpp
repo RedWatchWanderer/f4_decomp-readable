@@ -513,17 +513,12 @@ Block40_Scaleform_HashNode_ctor_D3D1x_Shader* Block40_Scaleform_HashNode_ctor_D3
 uint64_t Scaleform_HashNode_ctor_Render_SourceFormatHash_ResultFormat_FixedSizeHash_NodeRef(uint64_t self, uint64_t src)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(src);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-    *reinterpret_cast<uint64_t*>(self) = value2;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value4;
+    *reinterpret_cast<uint64_t*>(self) = *reinterpret_cast<const uint64_t*>(value1);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(src + 0x8);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = value7;
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value6 + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x18) = value9;
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value6 + 0x10);
-    *reinterpret_cast<uint64_t*>(self + 0x20) = value11;
+    *reinterpret_cast<uint64_t*>(self + 0x10) = *reinterpret_cast<const uint64_t*>(value6);
+    *reinterpret_cast<uint64_t*>(self + 0x18) = *reinterpret_cast<const uint64_t*>(value6 + 0x8);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = *reinterpret_cast<const uint64_t*>(value6 + 0x10);
     return self;
 }
 
@@ -2765,7 +2760,6 @@ void Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection(Pa
     Page* value1 = self->pLast;
     if (!(value1 != 0)) {
         const uint64_t value2 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
         const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value2)->AllocAutoHeap(reinterpret_cast<uint64_t>(self), 0x150, 0);
         self->pPages = reinterpret_cast<Page*>(callResult1);
         self->pLast = reinterpret_cast<Page*>(callResult1);
@@ -2774,17 +2768,13 @@ void Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection(Pa
         *reinterpret_cast<uint32_t*>(value8 + 0x8) = 0;
         return;
     }
-    const uint32_t value2 = value1->Count;
-    if (!((value2 + static_cast<uint32_t>(count)) <= 8)) {
+    if (!((value1->Count + static_cast<uint32_t>(count)) <= 8)) {
         const uint64_t value3 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
         const uint64_t callResult1 = reinterpret_cast<DispatchInterface_58*>(value3)->AllocAutoHeap(reinterpret_cast<uint64_t>(self), 0x150, 0);
         self->pLast = reinterpret_cast<Page*>(callResult1);
         value1->pNext = reinterpret_cast<Page*>(callResult1);
-        const uint64_t value8 = reinterpret_cast<uint64_t>(self->pLast);
-        *reinterpret_cast<uint64_t*>(value8) = static_cast<uint64_t>(0);
-        Page* value10 = self->pLast;
-        value10->Count = 0;
+        *reinterpret_cast<uint64_t*>(self->pLast) = static_cast<uint64_t>(0);
+        self->pLast->Count = 0;
         return;
     }
     return;

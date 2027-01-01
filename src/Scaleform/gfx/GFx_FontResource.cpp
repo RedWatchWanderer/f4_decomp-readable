@@ -3612,8 +3612,7 @@ uint64_t Scaleform_GFx_Resource_AddRef(uint64_t);
 
 uint64_t Scaleform_HashNode_ctor_GFx_FontResource(uint64_t self, uint64_t src)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(src);
-    *reinterpret_cast<uint32_t*>(self) = value1;
+    *reinterpret_cast<uint32_t*>(self) = *reinterpret_cast<const uint32_t*>(src);
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(src + 0x8);
     *reinterpret_cast<uint32_t*>(self + 0x8) = value3;
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(src + 0x10);
@@ -3636,8 +3635,7 @@ uint64_t Scaleform_GFx_Resource_AddRef(uint64_t, uint32_t, uint32_t);
 
 uint64_t Scaleform_HashNode_ctor_GFx_ResourceId_ResourcePtr_ImageResource_FixedSizeHash_NodeRef(layout::HashNode_ResourceId_ResourcePtr_ImageResource* self, NodeRef* src)
 {
-    const layout::ResourceId* value1 = src->pFirst;
-    const uint32_t value2 = value1->Id;
+    const uint32_t value2 = src->pFirst->Id;
     self->First.Id = value2;
     const layout::ResourcePtr_ImageResource* value4 = src->pSecond;
     const uint32_t value5 = value4->HType;
@@ -3661,8 +3659,7 @@ uint64_t Scaleform_GFx_Resource_AddRef(uint64_t);
 uint64_t Scaleform_HashsetCachedNodeEntry_ctor_ResourceId_ResourcePtr_ImageResource_int64(layout::HashsetCachedNodeEntry_HashNode_ResourceId* self, layout::HashNode_ResourceId_ResourcePtr_ImageResource* key, uint64_t next)
 {
     self->NextInChain = next;
-    const uint32_t value2 = key->First.Id;
-    self->Value.First.Id = value2;
+    self->Value.First.Id = key->First.Id;
     const uint32_t value4 = key->Second.HType;
     self->Value.Second.HType = value4;
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(key) + 0x10);
@@ -3686,8 +3683,7 @@ uint64_t Scaleform_GFx_Resource_AddRef(uint64_t, uint32_t, uint32_t);
 uint64_t Scaleform_HashsetCachedNodeEntry_ctor_ResourceId_ResourcePtr_ImageResource_NodeRef(layout::HashsetCachedNodeEntry_HashNode_ResourceId* self, NodeRef* keyRef, uint64_t next)
 {
     self->NextInChain = next;
-    const layout::ResourceId* value2 = keyRef->pFirst;
-    const uint32_t value3 = value2->Id;
+    const uint32_t value3 = keyRef->pFirst->Id;
     self->Value.First.Id = value3;
     const layout::ResourcePtr_ImageResource* value5 = keyRef->pSecond;
     const uint32_t value6 = value5->HType;
@@ -3712,10 +3708,8 @@ uint64_t Scaleform_HashsetCachedNodeEntry_ctor_GFx_ResourceId_ResourcePtr_ImageR
 {
     const uint64_t value1 = e->NextInChain;
     self->NextInChain = value1;
-    const uint64_t value3 = e->HashValue;
-    self->HashValue = value3;
-    const uint32_t value5 = e->Value.First.Id;
-    self->Value.First.Id = value5;
+    self->HashValue = e->HashValue;
+    self->Value.First.Id = e->Value.First.Id;
     const uint32_t value7 = e->Value.Second.HType;
     self->Value.Second.HType = value7;
     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(e) + 0x20);
@@ -4939,9 +4933,7 @@ uint64_t Scaleform_GFx_CompactedFont_dtor_ArrayUnsafeLH_POD(uint64_t self)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (!(value61 == 0)) {
-        const uint64_t value181 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value251 = *reinterpret_cast<const uint64_t*>(value181);
-        reinterpret_cast<MemoryHeap*>(value181)->Free(value61);
+        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(value61);
     }
     return Scaleform_RefCountNTSImplCore_dtor(self);
 }
@@ -5630,8 +5622,7 @@ void Scaleform_GFx_FontData_dtor(FontData* apArg1)
         apArg1->CodeTable = 0;
     }
     void* value14 = (uint8_t*)apArg1->Glyphs_Data_Data + (apArg1->Glyphs_Data_Size - 1) * 8;
-    unsigned __int64 value15 = apArg1->Glyphs_Data_Size;
-    unsigned __int64 cur6 = value15;
+    unsigned __int64 cur6 = apArg1->Glyphs_Data_Size;
     Object5* cur5 = (Object5*)value14;
     while ((cur6) != 0)
     {
@@ -5839,7 +5830,6 @@ uint64_t Scaleform_GFx_FontResource_dtor(uint64_t self)
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
         return reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     const uint64_t callResult1 = reinterpret_cast<KeyInterface*>(value2)->Release(value4);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x18);
@@ -6111,18 +6101,16 @@ Scaleform_GFx_ResourcePtr_Scaleform_GFx_ImageResource* Scaleform_GFx_ResourcePtr
 {
 	if (!other->HType)
 	{
-	unsigned __int64 v0 = other->u8;
-	if (v0)
+	if (other->u8)
 	{
-	Scaleform_GFx_Resource_AddRef(v0);
+	Scaleform_GFx_Resource_AddRef(other->u8);
 	}
 	}
 	if (!apThis->HType)
 	{
-	unsigned __int64 v1 = apThis->u8;
-	if (v1)
+	if (apThis->u8)
 	{
-	Scaleform_GFx_Resource_Release(v1);
+	Scaleform_GFx_Resource_Release(apThis->u8);
 	}
 	}
 	apThis->HType = other->HType;
@@ -6382,9 +6370,8 @@ uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
 void* Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_scalar_deleting_dtor(layout::Ptr_ShapeDataBase* arg1, uint32_t arg2)
 {
-    layout::ShapeDataBase* value131 = arg1->pObject;
-    if (!(value131 == 0)) {
-        Scaleform_RefCountImpl_Release(reinterpret_cast<uint64_t>(value131));
+    if (!(arg1->pObject == 0)) {
+        Scaleform_RefCountImpl_Release(reinterpret_cast<uint64_t>(arg1->pObject));
     }
     if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
         operator_delete_BGSAIWorldLocation(arg1);
@@ -7058,13 +7045,10 @@ void Scaleform_GFx_TextureGlyphData_AddTexture_ResourceHandle(uint64_t self, uin
     LocalHelperState2 localState2;
     pres.value1 = 0;
     pres.value2 = static_cast<uint64_t>(0);
-    const uint32_t value351 = rh->HType;
-    if (!(value351 != 0)) {
-        const uint64_t value401 = rh->pResource;
-        if (!(value401 == 0)) {
-            Scaleform_GFx_Resource_AddRef(value401);
-            const uint32_t value12 = pres.value1;
-            if (!(value12 != 0)) {
+    if (!(rh->HType != 0)) {
+        if (!(rh->pResource == 0)) {
+            Scaleform_GFx_Resource_AddRef(rh->pResource);
+            if (!(pres.value1 != 0)) {
                 const uint64_t value22 = pres.value2;
                 if (!(value22 == 0)) {
                     Scaleform_GFx_Resource_Release(value22);
@@ -7072,15 +7056,12 @@ void Scaleform_GFx_TextureGlyphData_AddTexture_ResourceHandle(uint64_t self, uin
             }
         }
     }
-    const uint32_t value761 = rh->HType;
-    pres.value1 = value761;
-    const uint64_t value911 = rh->pResource;
-    pres.value2 = value911;
+    pres.value1 = rh->HType;
+    pres.value2 = rh->pResource;
     localState2.value1 = textureId;
     localState2.value2 = reinterpret_cast<uintptr_t>(&pres);
     Scaleform_HashSetBase_Set_ResourcePtr(self + 0x38, self + 0x38, reinterpret_cast<uintptr_t>(&localState2));
-    const uint32_t value13 = pres.value1;
-    if (value13 != 0) {
+    if (pres.value1 != 0) {
         return;
     } else {
         const uint64_t value23 = pres.value2;
@@ -7119,8 +7100,7 @@ void Scaleform_GFx_TextureGlyphData_AddTexture_ImageResource(uint64_t self, uint
     localState2.value1 = textureId;
     localState2.value2 = reinterpret_cast<uintptr_t>(&localState1);
     Scaleform_HashSetBase_Set_ResourcePtr(self + 0x38, self + 0x38, reinterpret_cast<uintptr_t>(&localState2));
-    const uint32_t value12 = localState1.value1;
-    if (value12 != 0) {
+    if (localState1.value1 != 0) {
         return;
     } else {
         const uint64_t value22 = localState1.value2;
@@ -8128,8 +8108,7 @@ unsigned char Scaleform_Hash_Get_FontData(Scaleform_Hash* apThis, void*, Arg2* p
 	{
 	if (pvalue)
 	{
-	unsigned int v1 = v0->u4;
-	pvalue->u0 = v1;
+	pvalue->u0 = v0->u4;
 	}
 	return 1;
 	}
@@ -10014,9 +9993,8 @@ uint64_t Scaleform_GFx_GFxSystemFontResourceKey_GetHashCode(uint64_t self)
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>((value1 & 0xfffffffffffffffcULL));
     const uint64_t callResult1 = Scaleform_String_BernsteinHashFunctionCIS(((value1 & 0xfffffffffffffffcULL) + 12), (value2 & 0x7fffffffffffffffULL), 0x1505);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x20);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    return (((static_cast<uint64_t>(value5) ^ (value4 >> 7)) ^ value6) ^ callResult1);
+    return (((static_cast<uint64_t>(*reinterpret_cast<const uint32_t*>(self + 0x20)) ^ (value4 >> 7)) ^ value6) ^ callResult1);
 }
 
 // @f4 0x14230b840  Scaleform/gfx/GFx_FontResource.cpp:1765
@@ -10254,8 +10232,7 @@ float Scaleform_GFx_FontDataCompactedSwf_GetKerningAdjustment(uint64_t self)
 {
     const float callResult131 = Scaleform_GFx_CompactedFont_GetKerningAdjustment_ArrayPagedLH_POD((self + 0x60));
     const uint32_t value181 = *reinterpret_cast<const uint32_t*>(self + 0xa4);
-    const float value271 = 1024.0f;
-    return ((callResult131 * value271) / static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value181))));
+    return ((callResult131 * 1024.0f) / static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value181))));
 }
 
 // @f4 0x14230bc50  Scaleform/gfx/GFx_FontResource.h:673

@@ -6646,7 +6646,6 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_GetDynamicProperty(Dictiona
 {
     Object2* sub;
     Object2* value7;
-    void* value2;
     void* value3 = value;
     __int64 cur;
     Object4* cur2;
@@ -6654,10 +6653,9 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_GetDynamicProperty(Dictiona
     value7 = 0;
     if (sub->m0 != 0)
     {
-        value2 = &sub->m0->m10;
         value3 = sub->m0->m8;
         cur = 0;
-        cur2 = (Object4*)value2;
+        cur2 = (Object4*)&sub->m0->m10;
         do
         {
             if ((unsigned __int64)cur2->m0 != -2)
@@ -11349,8 +11347,7 @@ int Timer::reset()
         if (result != 0)
         {
             void* value2 = m28->m80->m2d0->m10;
-            int result2 = pCoreTimer->GetId();
-            Scaleform_GFx_MovieImpl_ClearIntervalTimer(value2, result2);
+            Scaleform_GFx_MovieImpl_ClearIntervalTimer(value2, pCoreTimer->GetId());
         }
     }
     if (pCoreTimer != 0)

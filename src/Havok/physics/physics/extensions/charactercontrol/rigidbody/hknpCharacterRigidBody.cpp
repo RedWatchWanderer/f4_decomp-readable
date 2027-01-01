@@ -1770,16 +1770,11 @@ extern "C" void hknpCharacterRigidBody_setPosition(hknpCharacterRigidBody* self,
     uint8_t* elem = base + (idx + idx * 8) * 0x10;
     hknpThreadSafetyCheck_releaseReadAccess(reinterpret_cast<uint8_t*>(sub) + 0x690);
     uint8_t transform[0x40];
-    __m128 v0 = _mm_load_ps(reinterpret_cast<const float*>(elem));
-    _mm_store_ps(reinterpret_cast<float*>(transform), v0);
-    __m128 v1 = _mm_load_ps(reinterpret_cast<const float*>(elem + 0x10));
-    _mm_store_ps(reinterpret_cast<float*>(transform + 0x10), v1);
-    __m128 v2 = _mm_load_ps(reinterpret_cast<const float*>(elem + 0x20));
-    _mm_store_ps(reinterpret_cast<float*>(transform + 0x20), v2);
-    __m128 v3 = _mm_load_ps(reinterpret_cast<const float*>(elem + 0x30));
-    _mm_store_ps(reinterpret_cast<float*>(transform + 0x30), v3);
-    __m128 v4 = _mm_load_ps(reinterpret_cast<const float*>(position));
-    _mm_store_ps(reinterpret_cast<float*>(transform + 0x30), v4);
+    _mm_store_ps(reinterpret_cast<float*>(transform), _mm_load_ps(reinterpret_cast<const float*>(elem)));
+    _mm_store_ps(reinterpret_cast<float*>(transform + 0x10), _mm_load_ps(reinterpret_cast<const float*>(elem + 0x10)));
+    _mm_store_ps(reinterpret_cast<float*>(transform + 0x20), _mm_load_ps(reinterpret_cast<const float*>(elem + 0x20)));
+    _mm_store_ps(reinterpret_cast<float*>(transform + 0x30), _mm_load_ps(reinterpret_cast<const float*>(elem + 0x30)));
+    _mm_store_ps(reinterpret_cast<float*>(transform + 0x30), _mm_load_ps(reinterpret_cast<const float*>(position)));
     hknpWorld_setBodyTransform(self->m_world, static_cast<uint32_t>(self->m_bodyId), transform, hknpActivationBehavior::ACTIVATE);
 }
 }   // namespace ns_hknpCharacterRigidBody_setPosition

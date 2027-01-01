@@ -12393,10 +12393,9 @@ Result0* Scaleform_Render_Text_TextFormat_GetFontHandle(unsigned __int64);
 unsigned char Scaleform_GFx_AS3_MovieRoot_UnloadMovie_TextFormatVisitor_Visit(Object* apThis, unsigned __int64 tf)
 {
 	Result0* fontHandle = Scaleform_Render_Text_TextFormat_GetFontHandle(tf);
-	Result0* v0 = fontHandle;
-	if (v0)
+	if (fontHandle)
 	{
-	if (v0->u38 == apThis->pDefImpl)
+	if (fontHandle->u38 == apThis->pDefImpl)
 	{
 	return 0;
 	}
@@ -14078,12 +14077,10 @@ void Scaleform_GFx_AS3_VM_exec_convert_d(VM* self)
     double outputValue2;
     layout::AS3_Value* value1 = self->OpStack.pCurrent;
     Scaleform_GFx_AS3_Value_Convert2NumberInline(value1, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue2));
-    const uint8_t value3 = outputValue1;
-    if (value3 == 0) {
+    if (outputValue1 == 0) {
         return;
     }
-    const double value4 = outputValue2;
-    Scaleform_GFx_AS3_Value_SetNumber(value1, value4);
+    Scaleform_GFx_AS3_Value_SetNumber(value1, outputValue2);
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_convert_d
 
@@ -19432,15 +19429,12 @@ void Scaleform_GFx_AS3_VM_exec_increment(uint64_t self)
     double outputValue2;
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x40);
     Scaleform_GFx_AS3_Value_Convert2NumberInline(value61, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue2));
-    const uint8_t value281 = outputValue1;
-    if (value281 == 0) {
+    if (outputValue1 == 0) {
         return;
     } else {
-        const double value351 = outputValue2;
-        Scaleform_GFx_AS3_Value_SetNumber(value61, value351);
+        Scaleform_GFx_AS3_Value_SetNumber(value61, outputValue2);
         const double value491 = *reinterpret_cast<const double*>(value61 + 0x10);
-        const double value541 = 1.0;
-        *reinterpret_cast<double*>(value61 + 0x10) = (value491 + value541);
+        *reinterpret_cast<double*>(value61 + 0x10) = (value491 + 1.0);
         return;
     }
 }
@@ -24964,7 +24958,6 @@ unsigned __int64 Scaleform_GFx_AS3_Value_Pick_AS3_All(void*, unsigned __int64);
 void VM::exec_setlocal1()
 {
 	unsigned __int64 u402 = Scaleform_GFx_AS3_Value_Pick_AS3_All(&RegisterFile_pRF->k20, OpStack_pCurrent);
-	unsigned __int64 v0 = u402;
 	OpStack_pCurrent = OpStack_pCurrent + 0xffffffffffffffe0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_setlocal1
@@ -25077,7 +25070,6 @@ unsigned __int64 Scaleform_GFx_AS3_Value_Pick_AS3_All(void*, unsigned __int64);
 void VM::exec_setlocal2()
 {
 	unsigned __int64 u402 = Scaleform_GFx_AS3_Value_Pick_AS3_All(&RegisterFile_pRF->k40, OpStack_pCurrent);
-	unsigned __int64 v0 = u402;
 	OpStack_pCurrent = OpStack_pCurrent + 0xffffffffffffffe0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_setlocal2
@@ -25168,7 +25160,6 @@ unsigned __int64 Scaleform_GFx_AS3_Value_Pick_AS3_All(void*, unsigned __int64);
 void VM::exec_setlocal3()
 {
 	unsigned __int64 u402 = Scaleform_GFx_AS3_Value_Pick_AS3_All(&RegisterFile_pRF->k60, OpStack_pCurrent);
-	unsigned __int64 v0 = u402;
 	OpStack_pCurrent = OpStack_pCurrent + 0xffffffffffffffe0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_setlocal3

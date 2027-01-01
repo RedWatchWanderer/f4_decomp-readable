@@ -356,20 +356,15 @@ void bnet_Logger_Log_bnet_BdkNetworkLogT_wchar_t(int, __int64, __int64);
 __int64 bnet_BaseFileDownloader_SubstractBytesRead(__int64 a0, __int64 a1)
 {
     __int64 v1002;
-    __int64 v1003;
     __int64 v1004;
     __int64 v1005;
-    __int64 v1006;
     __int64 v1007;
     __int64 v1008;
     __int64 v1009;
-    unsigned int v1010;
     __int64 v1024;
     __int64 v1025;
-    __int64 v1026;
     __int64 t12;
     v1002 = (__int64)((__int64)(*(__int64*)bnet_BaseFileDownloader_UNKNOWN_SIZE));
-    v1003 = (__int64)((__int64)(a0));
     if ((__int64)*(__int64*)((char*)((__int64)(a0)) + 928) != v1002) {
         v1004 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 920));
         if ((unsigned __int64)(v1004) < (unsigned __int64)((__int64)(a1))) {
@@ -379,22 +374,19 @@ __int64 bnet_BaseFileDownloader_SubstractBytesRead(__int64 a0, __int64 a1)
                         auto t2 = *(__int64*)((char*)((__int64)(a0)) + 360);
                         v1005 = (__int64)(t2);
                         auto t1 = *(__int64*)((char*)((__int64)(a0)) + 376);
-                        v1006 = (__int64)(t1);
-                        v1007 = (__int64)(v1006 - v1005);
+                        v1007 = (__int64)((__int64)(t1) - v1005);
                         v1008 = (__int64)(v1007 >> (__int64)1);
                         if (v1008 <= 0 && v1008 >= 0) {
                             v1005 = (__int64)((__int64)(a0) + (__int64)392);
                         }
                         v1009 = (__int64)((__int64)L"The file was bigger than the size returned by the server: %ls");
-                        v1010 = (unsigned int)((int)2);
-                        bnet_Logger_Log_bnet_BdkNetworkLogT_wchar_t((int)((int)(v1010)), (__int64)(v1009), (__int64)(v1005));
+                        bnet_Logger_Log_bnet_BdkNetworkLogT_wchar_t((int)((int)(2)), (__int64)(v1009), (__int64)(v1005));
                     }
                 }
             }
-            v1024 = (__int64)(*(__int64*)((char*)(v1003)));
+            v1024 = (__int64)(*(__int64*)((char*)(a0)));
             v1025 = (__int64)((__int64)562949953421313);
-            v1026 = (__int64)(v1003);
-            t12 = (__int64)((__int64 (*)(__int64, __int64))(*(__int64*)((char*)(v1024) + 32)))((__int64)(v1026), (__int64)(v1025));
+            t12 = (__int64)((__int64 (*)(__int64, __int64))(*(__int64*)((char*)(v1024) + 32)))((__int64)(a0), (__int64)(v1025));
             return (__int64)(t12);
         } else {
           v1002 = (__int64)(v1004 - (__int64)(a1));

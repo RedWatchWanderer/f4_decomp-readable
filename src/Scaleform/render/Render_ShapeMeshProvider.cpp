@@ -2203,8 +2203,7 @@ void ShapeMeshProvider::AttachShape(void* shape, void* shapeMorph)
             void* value6;
             if (result3 != 0)
             {
-                void* result4 = Scaleform_Render_MorphShapeData_ctor(result3, shapeMorph);
-                value6 = result4;
+                value6 = Scaleform_Render_MorphShapeData_ctor(result3, shapeMorph);
             }
             else
             {

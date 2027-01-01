@@ -437,9 +437,8 @@ bool ZlibDecodeRGBA(ZlibDecodeParams* params, Render::ImageData* pdest,
         }
         if (curRow == 2)
         {
-            Render::ImageScanlineBufferImpl* tmp0 = data.ScanlineWithAlphas[0];
             Render::ImageScanlineBufferImpl* tmp2 = data.ScanlineWithAlphas[2];
-            data.ScanlineWithAlphas[2] = tmp0;
+            data.ScanlineWithAlphas[2] = data.ScanlineWithAlphas[0];
             Render::ImageScanlineBufferImpl* tmp1 = data.ScanlineWithAlphas[1];
             data.ScanlineWithAlphas[1] = tmp2;
             data.ScanlineWithAlphas[0] = tmp1;

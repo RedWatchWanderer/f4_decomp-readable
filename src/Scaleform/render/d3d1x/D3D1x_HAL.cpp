@@ -2496,8 +2496,7 @@ void Scaleform_Render_HAL_dtor(HAL* apArg1)
     Scaleform_Memory_pGlobalHeap->Free(apArg1->m2d8);
     if (apArg1->m2b0 != 0)
     {
-        void* value2 = apArg1->m2b0;
-        Object3* cur = (Object3*)value2;
+        Object3* cur = (Object3*)apArg1->m2b0;
         void* value4;
         do
         {
@@ -13992,11 +13991,9 @@ unsigned __int64 HAL::setVertexArray(PrimitiveBatch* pbatch, Object* pmeshBase)
     void* pb;
     unsigned int offset;
     int value = pmeshBase->m68;
-    Object5* value2 = pmeshBase->m60;
-    ID3D11DeviceContext* value3 = this->pDeviceContext;
     pb = pmeshBase->m58->m40;
     offset = value;
-    value3->IASetIndexBuffer(value2->m40, 0 + 0x39, 0);
+    this->pDeviceContext->IASetIndexBuffer(pmeshBase->m60->m40, 0 + 0x39, 0);
     this->pDeviceContext->IASetVertexBuffers(0, 0 + 1, &pb, pbatch->pFormat, &offset);
     return pmeshBase->m78 >> 1;
 }

@@ -2487,8 +2487,7 @@ hkpPointToPathConstraintData* hkpConstraintDataUtils_copyAtoms_hkpPointToPathCon
     hkpPointToPathConstraintData* value5;
     if (result2 != 0)
     {
-        hkpPointToPathConstraintData* result3 = hkpPointToPathConstraintData_ctor(result2);
-        value5 = result3;
+        value5 = hkpPointToPathConstraintData_ctor(result2);
     }
     else
     {

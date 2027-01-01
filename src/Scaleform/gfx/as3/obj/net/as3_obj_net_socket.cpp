@@ -5933,7 +5933,6 @@ struct Scaleform_GFx_AS3_UnboxArgV1 *Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_
     const struct Scaleform_GFx_AS3_Value *argv,
     const struct Scaleform_GFx_AS3_DefArgs1_unsigned_long *da)
 {
-    const struct Scaleform_GFx_AS3_DefArgs1_unsigned_long *v6 = da;
     struct ASStringNode *p_EmptyStringNode;
     unsigned int argca;
 
@@ -5943,7 +5942,7 @@ struct Scaleform_GFx_AS3_UnboxArgV1 *Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_
     p_EmptyStringNode = (struct ASStringNode *)((char *)pStringManager + 0x40);
     pThis->pNode = p_EmptyStringNode;
     ++p_EmptyStringNode->RefCount;
-    pThis->a0 = v6->_0;
+    pThis->a0 = da->_0;
     if (argc != 0)
     {
         Scaleform_GFx_AS3_Value_Convert2UInt32((struct Scaleform_GFx_AS3_Value *)argv, (struct Scaleform_GFx_AS3_CheckResult *)&argca, &pThis->a0);
@@ -9099,14 +9098,13 @@ __int64 Scaleform_GFx_AS3_Instances_fl_net_URLRequest_ctor(__int64 obj)
     *(__int64*)(obj + 0x50) = 0;
     __int64 value = *(__int64*)((char*)*(__int64*)((char*)*(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80) + 0x10) + 0x208);
     layout::ASStringNode* ptr2 = Scaleform_GFx_ASStringManager_CreateStringNode_char(value, (__int64)"GET");
-    __int64 value2 = (__int64)&value3;
     *(__int64*)(obj + 0x68) = reinterpret_cast<__int64>(ptr2);
     ptr2->RefCount += 1;
     __int64 ptr3 = *(__int64*)((char*)*(__int64*)((char*)*(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80) + 0x10) + 0x208) + 64;
     *(__int64*)(obj + 0x70) = ptr3;
     *(int*)(ptr3 + 0x18) += 1;
     __int64 value4 = *(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80);
-    *(__int64*)(obj + 0x78) = *(__int64*)Scaleform_GFx_AS3_VM_MakeArray(value4, value2);
+    *(__int64*)(obj + 0x78) = *(__int64*)Scaleform_GFx_AS3_VM_MakeArray(value4, (__int64)&value3);
     return obj;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_ctor

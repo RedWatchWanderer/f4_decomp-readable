@@ -5231,14 +5231,12 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayObject(uint64_t, ui
 void Scaleform_ArrayBase_PushBack_WeakPtr(ArrayBase* self,layout::WeakPtr_DisplayObject* val)
 {
   uint64_t *value1;
-  layout::WeakPtrProxy* value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayObject((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
   value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + (static_cast<int64_t>(self->Data.Size) + -1) * 8);
   if (value1 != (uint64_t *)0x0) {
-    value2 = val->pProxy.pObject;
-    if (value2 != 0) {
-      value2->RefCount = value2->RefCount + 1;
+    if (val->pProxy.pObject != 0) {
+      val->pProxy.pObject->RefCount = val->pProxy.pObject->RefCount + 1;
     }
     *value1 = reinterpret_cast<uint64_t>(val->pProxy.pObject);
   }
@@ -6141,14 +6139,12 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayObject(uint64_t, ui
 void Scaleform_ArrayData_PushBack_WeakPtr(ArrayData* self,layout::WeakPtr_DisplayObject* val)
 {
   uint64_t *value1;
-  layout::WeakPtrProxy* value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayObject((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
   value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->Data) + (static_cast<int64_t>(self->Size) + -1) * 8);
   if (value1 != (uint64_t *)0x0) {
-    value2 = val->pProxy.pObject;
-    if (value2 != 0) {
-      value2->RefCount = value2->RefCount + 1;
+    if (val->pProxy.pObject != 0) {
+      val->pProxy.pObject->RefCount = val->pProxy.pObject->RefCount + 1;
     }
     *value1 = reinterpret_cast<uint64_t>(val->pProxy.pObject);
   }
@@ -14872,12 +14868,9 @@ void Scaleform_GFx_AS3_EventChains_RemoveFromChain(__int64 obj, int evtId, __int
     __int64 ptr;
     __int64 value3;
     __int64 value4;
-    __int64 value5;
-    __int64 value6;
     __int64 value7;
     __int64 ptr2;
     __int64 value8;
-    __int64 value9;
     __int64 value10;
     __int64 ptr3;
     __int64 ptr4;
@@ -14890,10 +14883,8 @@ void Scaleform_GFx_AS3_EventChains_RemoveFromChain(__int64 obj, int evtId, __int
     if (ptr != 0) {
         value3 = *(__int64*)(ptr + 8);
         value4 = evtId & value3;
-        value5 = ptr + 16;
-        value6 = value4;
         value7 = value4;
-        ptr2 = value5 + (value6 << 5);
+        ptr2 = (ptr + 16) + (value4 << 5);
         if (*(__int64*)ptr2 != -2 && (*(int*)(ptr2 + 8) & value3) == value4) {
             for (;;) {
                 value8 = *(int*)(ptr2 + 8);
@@ -14903,9 +14894,8 @@ void Scaleform_GFx_AS3_EventChains_RemoveFromChain(__int64 obj, int evtId, __int
                 ptr2 = ptr + 16 + (value7 << 5);
             }
             if (value7 >= 0) {
-                value9 = ptr + 24;
                 value10 = value7 << 5;
-                ptr3 = value9 + value10;
+                ptr3 = (ptr + 24) + value10;
                 if (ptr3 != 0) {
                     ptr4 = ptr3 + 8;
                     if (ptr4 != 0) {

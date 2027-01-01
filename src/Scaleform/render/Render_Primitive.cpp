@@ -1512,22 +1512,15 @@ struct PrimitiveHead
 
 __int64 Scaleform_Render_Primitive_ctor(__int64 self, __int64 phal, __int64 pfill)
 {
-    __int64 v1001;
-    __int64 v1002;
     __int64 v1003;
     __int64 v1004;
     unsigned int v1005;
     unsigned int v1006;
     unsigned int v1007;
-    unsigned char v1008;
     unsigned char v1009;
-    unsigned char v1010;
     __int64 v1011;
-    __int64 v1012;
-    v1001 = (__int64)((__int64)Scaleform_RefCountImplCore_vftable);
     ((PrimitiveHead*)self)->vptr = Scaleform_RefCountImplCore_vftable;
     *(__int64*)((char*)((__int64)(self)) + 24) = (__int64)((__int64)(phal));
-    v1002 = (__int64)((__int64)Scaleform_Render_Primitive_vftable_RefCountBase);
     ((PrimitiveHead*)self)->refCount = 1;
     ((PrimitiveHead*)self)->vptr = Scaleform_Render_Primitive_vftable_RefCountBase;
     v1003 = (__int64)((__int64)Scaleform_Render_Primitive_vftable_RenderQueueItem);
@@ -1543,22 +1536,19 @@ __int64 Scaleform_Render_Primitive_ctor(__int64 self, __int64 phal, __int64 pfil
     v1006 = (unsigned int)(v1005 + (unsigned int)(-5));
     if (v1006 <= (unsigned int)5) {
         v1007 = (unsigned int)(v1005 + (unsigned int)(-9));
-        v1008 = (unsigned char)(v1007 <= (unsigned int)1);
-        v1009 = (unsigned char)(v1008 + (unsigned char)1);
+        v1009 = (unsigned char)((unsigned char)(v1007 <= (unsigned int)1) + (unsigned char)1);
     } else {
         v1009 = (unsigned char)((unsigned char)0);
     }
     *(int*)Primitive_CreateCount = (int)((int)(*(int*)Primitive_CreateCount) + (int)1);
     *(int*)Primitive_Total = (int)((int)(*(int*)Primitive_Total) + (int)1);
-    v1010 = (unsigned char)(v1009 + (unsigned char)1);
-    *(unsigned char*)((char*)((__int64)(self)) + 56) = (unsigned char)(v1010);
+    *(unsigned char*)((char*)((__int64)(self)) + 56) = (unsigned char)(v1009 + (unsigned char)1);
     v1011 = (unsigned int)((unsigned int)0);
     *(__int64*)((char*)((__int64)(self)) + 64) = (__int64)(v1011);
     *(__int64*)((char*)((__int64)(self)) + 72) = (__int64)(v1011);
     *(__int64*)((char*)((__int64)(self)) + 80) = (__int64)(v1011);
     *(int*)((char*)((__int64)(self)) + 88) = (int)((unsigned int)(v1011));
-    v1012 = (__int64)((__int64)(self));
-    return (__int64)(v1012);
+    return (__int64)(self);
 }
 }   // namespace ns_Scaleform_Render_Primitive_ctor
 
@@ -2149,10 +2139,9 @@ ComplexMesh::~ComplexMesh()
     {
         Scaleform_Render_MeshCacheItem_NotifyMeshRelease(this->pCacheMeshItem, this);
     }
-    unsigned __int64 value4 = this->GradientImages_Data_Size;
     void* value6 = (uint8_t*)this->GradientImages_Data_Data + (this->GradientImages_Data_Size - 1) * 8;
     Object4* cur = (Object4*)value6;
-    for (unsigned __int64 cur2 = value4; (cur2) != 0; --cur2)
+    for (unsigned __int64 cur2 = this->GradientImages_Data_Size; (cur2) != 0; --cur2)
     {
         if (cur->m0 != 0)
         {
@@ -2651,13 +2640,12 @@ unsigned char Scaleform_Render_operator_eq_GradientImage(Scaleform_Render_Gradie
 	v2 = (Type1_0*)r0;
 	if ((unsigned char)r0)
 	{
-	Type1_0* v0 = key->pData;
 	float f402 = img->MorphRatio;
-	if (!v0->u28 || f402 == key->MorphRatio)
+	if (!key->pData->u28 || f402 == key->MorphRatio)
 	{
 	return 1;
 	}
-	v2 = v0;
+	v2 = key->pData;
 	}
 	return 0;
 }
@@ -4717,8 +4705,7 @@ void Scaleform_Render_MaskPrimitive_EmitToHAL(uint64_t self, uint64_t arg2, layo
     if (value1 != 0) {
         return;
     }
-    layout::Render_HAL* value2 = qp->pHAL;
-    reinterpret_cast<DispatchInterface_14*>(value2)->PushMask_BeginSubmit((self + 0xfffffffffffffff0ULL));
+    reinterpret_cast<DispatchInterface_14*>(qp->pHAL)->PushMask_BeginSubmit((self + 0xfffffffffffffff0ULL));
     return;
 }
 
@@ -5648,25 +5635,17 @@ unsigned char Scaleform_Render_Primitive_Insert(__int64 self, unsigned int index
     __int64 v1008;
     __int64 v1009;
     __int64 v1010;
-    __int64 v1011;
-    __int64 v1012;
     __int64 v1013;
     __int64 v1014;
     __int64 v1015;
     unsigned int v1016;
     __int64 v1021;
-    __int64 v1030;
     __int64 v1036;
-    __int64 v1045;
     __int64 v1046;
-    __int64 v1047;
     unsigned int v1048;
     unsigned int v1049;
     unsigned int v1050;
     __int64 v1051;
-    unsigned int v1052;
-    __int64 v1053;
-    __int64 v1054;
     unsigned int v1055;
     __int64 v1060;
     __int64 v1069;
@@ -5684,7 +5663,6 @@ unsigned char Scaleform_Render_Primitive_Insert(__int64 self, unsigned int index
     __int64 v1081;
     __int64 v1082;
     __int64 v1083;
-    __int64 v1084;
     __int64 v1098;
     __int64 v1099;
     __int64 v1100;
@@ -5696,16 +5674,12 @@ unsigned char Scaleform_Render_Primitive_Insert(__int64 self, unsigned int index
     v1008 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 48));
     v1009 = (__int64)((__int64)(self));
     v1010 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 24));
-    v1011 = (__int64)(*(__int64*)((char*)(v1010)));
-    v1012 = (__int64)((__int64)(m));
     v1013 = (__int64)((__int64)(pmesh));
     v1014 = (unsigned int)((unsigned int)(index));
     v1015 = (unsigned int)((unsigned int)0);
     v1016 = (unsigned int)((unsigned int)0);
     v1021 = (__int64)((HAL*)(v1010))->GetMeshCache();
-    v1030 = (__int64)(v1021 + (__int64)8);
-    v1036 = (__int64)(__int64)(&((Scaleform::Render::MeshCacheConfig *)v1030)->GetParams());
-    v1045 = (__int64)(v1036);
+    v1036 = (__int64)(__int64)(&((Scaleform::Render::MeshCacheConfig *)(v1021 + (__int64)8))->GetParams());
     LocalL:;
     if (v1016 == (unsigned int)(v1014)) {
         if (v1015 != (__int64)0) {
@@ -5717,11 +5691,8 @@ unsigned char Scaleform_Render_Primitive_Insert(__int64 self, unsigned int index
         v1046 = (__int64)(v1009 + (__int64)40);
         if (v1008 == v1046 || (int)*(int*)((char*)(v1008) + 40) != (int)3) {
             v1051 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
-            v1052 = (unsigned int)((unsigned int)0);
-            v1053 = (__int64)(v1009);
-            v1054 = (__int64)(*(__int64*)((char*)(v1051)));
-            v1055 = (unsigned int)(v1052 + (unsigned int)80);
-            v1060 = (__int64)((MemoryHeap*)(v1051))->AllocAutoHeap((__int64)(v1053), (int)((int)(v1055)), (int)((int)(v1052)));
+            v1055 = (unsigned int)((unsigned int)((unsigned int)0) + (unsigned int)80);
+            v1060 = (__int64)((MemoryHeap*)(v1051))->AllocAutoHeap((__int64)(v1009), (int)((int)(v1055)), (int)((int)(0)));
             *(__int64*)((char*)(v1060) + 32) = (__int64)((__int64)0);
             *(int*)((char*)(v1060) + 40) = (int)((int)3);
             *(__int64*)((char*)(v1060) + 48) = (__int64)((__int64)0);
@@ -5740,8 +5711,7 @@ unsigned char Scaleform_Render_Primitive_Insert(__int64 self, unsigned int index
             goto L14232d8c7;
         }
     }
-    v1047 = (__int64)(v1009 + (__int64)40);
-    if (v1008 == v1047) goto L14232d8c7;
+    if (v1008 == (__int64)(v1009 + (__int64)40)) goto L14232d8c7;
     v1048 = (unsigned int)(*(int*)((char*)(v1008) + 72));
     v1049 = (unsigned int)((unsigned int)(v1014));
     v1050 = (unsigned int)(v1049 - v1016);
@@ -5758,7 +5728,7 @@ unsigned char Scaleform_Render_Primitive_Insert(__int64 self, unsigned int index
         v1075 = (unsigned int)(v1016);
         v1076 = (__int64)(v1075 + v1075);
         if ((__int64)*(__int64*)((char*)(v1074) + (v1076)*8 + 8) == v1013) {
-            if (v1073 <= (unsigned int)*(int*)((char*)(v1045) + 48)) goto L14232d8c7;
+            if (v1073 <= (unsigned int)*(int*)((char*)(v1036) + 48)) goto L14232d8c7;
         }
     }
     Batch* batch = (Batch*)v1008;
@@ -5775,7 +5745,7 @@ unsigned char Scaleform_Render_Primitive_Insert(__int64 self, unsigned int index
         *(__int64*)((char*)(v1008) + 32) = (__int64)((__int64)0);
     }
     L14232d8c7:;
-    v1081 = (__int64)(*(__int64*)((char*)(v1012)));
+    v1081 = (__int64)(*(__int64*)((char*)(m)));
     v1082 = (__int64)((__int64)Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle);
     *(__int64*)((char*)((__int64)&e)) = (__int64)(v1081);
     if (v1081 != v1082) {
@@ -5783,8 +5753,7 @@ unsigned char Scaleform_Render_Primitive_Insert(__int64 self, unsigned int index
         *(int*)((char*)(v1083) + 8) += (int)1;
     }
     if (v1013 != (__int64)0) {
-        v1084 = (__int64)(v1013);
-        Scaleform_RefCountImpl_AddRef((__int64)(v1084));
+        Scaleform_RefCountImpl_AddRef((__int64)(v1013));
     }
     v1098 = (__int64)(v1009 + (__int64)64);
     v1099 = (__int64)((__int64)&e);
@@ -7482,8 +7451,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_Primitive(Scaleform_ArrayDataBase
     if (!(newSize >= value1)) {
         const uint64_t value2 = reinterpret_cast<uint64_t>(self->Data);
         const uint64_t callResult1 = Scaleform_ConstructorMov_DestructArray_Primitive(((newSize << 4) + value2), (value1 - newSize));
-        const uint64_t value4 = self->Policy.Capacity;
-        if (!(newSize >= (value4 >> 1))) {
+        if (!(newSize >= (self->Policy.Capacity >> 1))) {
             Scaleform_ArrayDataBase_Reserve_Primitive(self, pheapAddr, newSize);
             self->Size = newSize;
             return;
@@ -7491,8 +7459,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_Primitive(Scaleform_ArrayDataBase
         self->Size = newSize;
         return;
     }
-    const uint64_t value2 = self->Policy.Capacity;
-    if (!(newSize <= value2)) {
+    if (!(newSize <= self->Policy.Capacity)) {
         const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_Primitive(self, pheapAddr, ((newSize >> 2) + newSize));
         self->Size = newSize;
         return;

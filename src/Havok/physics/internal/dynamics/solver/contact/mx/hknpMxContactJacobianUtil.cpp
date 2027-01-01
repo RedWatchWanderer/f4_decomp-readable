@@ -67,14 +67,12 @@ void hkVector4f::unpackSecondInterleaved(const __m128& packedHalf8, __m128& v1)
 // @f4 0x141997cb0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactJacobianUtil.cpp:19
 void hknpMxContactJacobianUtil_disableContacts(int64_t mxJac,int mxIdx)
 {
-  int64_t value1;
 
-  value1 = (int64_t)mxIdx;
-  *(uint32_t *)(mxJac + 0x70 + value1 * 4) = 0;
-  *(uint32_t *)(mxJac + 0x90 + value1 * 4) = 0;
-  *(uint32_t *)(mxJac + 0xb0 + value1 * 4) = 0;
-  *(uint32_t *)(mxJac + 0xd0 + value1 * 4) = 0;
-  *(uint32_t *)(value1 * 0x70 + 0xfc + mxJac) = 0;
+  *(uint32_t *)(mxJac + 0x70 + (int64_t)mxIdx * 4) = 0;
+  *(uint32_t *)(mxJac + 0x90 + (int64_t)mxIdx * 4) = 0;
+  *(uint32_t *)(mxJac + 0xb0 + (int64_t)mxIdx * 4) = 0;
+  *(uint32_t *)(mxJac + 0xd0 + (int64_t)mxIdx * 4) = 0;
+  *(uint32_t *)((int64_t)mxIdx * 0x70 + 0xfc + mxJac) = 0;
   return;
 }
 

@@ -1019,10 +1019,9 @@ void Scaleform_AllocAddr_splitNode(AllocAddr*, unsigned __int64, unsigned __int6
 void AllocAddr::RemoveSegment(unsigned __int64 addr, unsigned __int64 size)
 {
 	unsigned __int64 k102 = Scaleform_RadixTree_FindLeEq_AllocAddrNode(&AddrTree);
-	unsigned __int64 v0 = k102;
-	Scaleform_RadixTreeMulti_Remove_AllocAddrNode(&SizeTree, v0);
-	Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_AddrAccessor(&AddrTree, v0);
-	Scaleform_AllocAddr_splitNode(this, v0, addr, size);
+	Scaleform_RadixTreeMulti_Remove_AllocAddrNode(&SizeTree, k102);
+	Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_AddrAccessor(&AddrTree, k102);
+	Scaleform_AllocAddr_splitNode(this, k102, addr, size);
 }
 }   // namespace ns_Scaleform_AllocAddr_RemoveSegment
 

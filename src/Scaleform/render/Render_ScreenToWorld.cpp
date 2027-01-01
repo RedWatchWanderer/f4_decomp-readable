@@ -286,9 +286,8 @@ void Scaleform_Render_ScreenToWorld_GetWorldPoint_Point(unsigned __int64 auiArg0
 {
 	Localm18 kLocalm18;
 	Scaleform_Render_ScreenToWorld_GetWorldPoint_Point3(auiArg0, &kLocalm18);
-	float v0 = kLocalm18.x;
 	float v1 = kLocalm18.y;
-	apArg1->x = v0;
+	apArg1->x = kLocalm18.x;
 	apArg1->y = v1;
 }
 

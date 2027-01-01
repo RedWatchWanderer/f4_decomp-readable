@@ -4019,20 +4019,16 @@ struct PathDataEncoder { Scaleform_ArrayPagedLH_POD_unsigned_char_12_256_261* Da
 
 void Scaleform_GFx_PathDataEncoder_UpdateUInt32fixlen(PathDataEncoder* self, uint32_t pos, uint32_t v)
 {
-    Scaleform_ArrayPagedLH_POD_unsigned_char_12_256_261* value1 = self->Data;
-    const uint64_t value2 = reinterpret_cast<uint64_t>(value1->Pages);
+    const uint64_t value2 = reinterpret_cast<uint64_t>(self->Data->Pages);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + ((static_cast<uint64_t>(pos) >> 12) * 8));
     *reinterpret_cast<uint8_t*>(static_cast<uint64_t>((pos & 0xfff)) + value3) = static_cast<uint8_t>(v);
-    Scaleform_ArrayPagedLH_POD_unsigned_char_12_256_261* value5 = self->Data;
-    const uint64_t value6 = reinterpret_cast<uint64_t>(value5->Pages);
+    const uint64_t value6 = reinterpret_cast<uint64_t>(self->Data->Pages);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6 + ((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint64_t>(pos) + 0x1)) >> 12) * 8));
     *reinterpret_cast<uint8_t*>(static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(pos) + 0x1) & 0xfff)) + value7) = static_cast<uint8_t>((v >> 8));
-    Scaleform_ArrayPagedLH_POD_unsigned_char_12_256_261* value9 = self->Data;
-    const uint64_t value10 = reinterpret_cast<uint64_t>(value9->Pages);
+    const uint64_t value10 = reinterpret_cast<uint64_t>(self->Data->Pages);
     const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value10 + ((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint64_t>(pos) + 0x2)) >> 12) * 8));
     *reinterpret_cast<uint8_t*>(static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(pos) + 0x2) & 0xfff)) + value11) = static_cast<uint8_t>((v >> 16));
-    Scaleform_ArrayPagedLH_POD_unsigned_char_12_256_261* value13 = self->Data;
-    const uint64_t value14 = reinterpret_cast<uint64_t>(value13->Pages);
+    const uint64_t value14 = reinterpret_cast<uint64_t>(self->Data->Pages);
     const uint64_t value15 = *reinterpret_cast<const uint64_t*>(value14 + ((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint64_t>(pos) + 0x3)) >> 12) * 8));
     *reinterpret_cast<uint8_t*>(static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(pos) + 0x3) & 0xfff)) + value15) = static_cast<uint8_t>((v >> 0x18));
     return;

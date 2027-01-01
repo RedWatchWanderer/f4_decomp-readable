@@ -8976,10 +8976,8 @@ void hknpDeactivationStepInfo::hknpDeactivationStepInfo_addActiveBodyPairs_hknpD
 {
     hkBlockStream_hknpCollisionPair_Reader reader;
     hkBlockStreamBase_Reader_setToStartOfStream(&reader);
-    void* value2;
-    value2 = reader.m_currentByteLocation;
     Object* cur;
-    cur = (Object*)value2;
+    cur = (Object*)reader.m_currentByteLocation;
     while (cur)
     {
         hkUnionFind_addEdge(this->m0, cur->m0, (&cur->m4)[0]);

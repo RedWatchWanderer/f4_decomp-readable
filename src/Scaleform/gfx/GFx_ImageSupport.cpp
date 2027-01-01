@@ -338,13 +338,9 @@ uint64_t Scaleform_Render_MemoryBufferImage_dtor(uint64_t self)
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     const uint32_t atomicValue171 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value61 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
     if (!(atomicValue171 != 0)) {
-        const uint64_t value231 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value231);
-        reinterpret_cast<MemoryHeap*>(value231)->Free((value61 & 0xfffffffffffffffcULL));
+        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free((value61 & 0xfffffffffffffffcULL));
     }
-    const uint64_t value361 = Scaleform_Memory_pGlobalHeap;
-    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(self + 0x38);
-    reinterpret_cast<DispatchInterface_32*>(value361)->Free(value431);
+    reinterpret_cast<DispatchInterface_32*>(Scaleform_Memory_pGlobalHeap)->Free(*reinterpret_cast<const uint64_t*>(self + 0x38));
     return Scaleform_Render_Image_dtor(self);
 }
 }   // namespace ns_Scaleform_Render_MemoryBufferImage_dtor
@@ -397,13 +393,9 @@ uint64_t Scaleform_GFx_MemoryBufferZlibImage_dtor(uint64_t self)
     const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     const uint32_t atomicValue311 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value231 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
     if (!(atomicValue311 != 0)) {
-        const uint64_t value371 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value371);
-        reinterpret_cast<MemoryHeap*>(value371)->Free((value231 & 0xfffffffffffffffcULL));
+        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free((value231 & 0xfffffffffffffffcULL));
     }
-    const uint64_t value501 = Scaleform_Memory_pGlobalHeap;
-    const uint64_t value571 = *reinterpret_cast<const uint64_t*>(self + 0x38);
-    reinterpret_cast<DispatchInterface_40*>(value501)->Free(value571);
+    reinterpret_cast<DispatchInterface_40*>(Scaleform_Memory_pGlobalHeap)->Free(*reinterpret_cast<const uint64_t*>(self + 0x38));
     return Scaleform_Render_Image_dtor(self);
 }
 }   // namespace ns_Scaleform_GFx_MemoryBufferZlibImage_dtor
@@ -533,18 +525,12 @@ uint64_t Scaleform_GFx_MemoryBufferZlibImage_scalar_deleting_dtor(uint64_t arg1,
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
     const uint32_t atomicValue371 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>((value291 & 0xfffffffffffffffcULL))->value));
     if (!(atomicValue371 != 0)) {
-        const uint64_t value431 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value431);
-        reinterpret_cast<MemoryHeap*>(value431)->Free((value291 & 0xfffffffffffffffcULL));
+        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free((value291 & 0xfffffffffffffffcULL));
     }
-    const uint64_t value561 = Scaleform_Memory_pGlobalHeap;
-    const uint64_t value631 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
-    reinterpret_cast<DispatchInterface_46*>(value561)->Free(value631);
+    reinterpret_cast<DispatchInterface_46*>(Scaleform_Memory_pGlobalHeap)->Free(*reinterpret_cast<const uint64_t*>(arg1 + 0x38));
     Scaleform_Render_Image_dtor(arg1);
     if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
-        const uint64_t value871 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value971 = *reinterpret_cast<const uint64_t*>(value871);
-        reinterpret_cast<DispatchInterface_64*>(value871)->Free(arg1);
+        reinterpret_cast<DispatchInterface_64*>(Scaleform_Memory_pGlobalHeap)->Free(arg1);
     }
     return arg1;
 }

@@ -202,8 +202,7 @@ void hkVisualDebugger::shutdown()
         unsigned char ostr[32];
         if (((int)(this->m_clients_m_size - 1)) >= 0)
         {
-            int value2 = this->m_clients_m_size - 1;
-            int cur = value2;
+            int cur = this->m_clients_m_size - 1;
             do
             {
                 hkVisualDebugger_writeStep(this, cur, 0.0f);

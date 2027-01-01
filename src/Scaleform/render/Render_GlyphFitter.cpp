@@ -664,8 +664,7 @@ uint64_t Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType(layout::Re
 void Scaleform_Render_ArrayPaged_PushBack_GlyphFitter_VertexType(layout::Render_ArrayPaged_VertexType* self, uint64_t val)
 {
     const uint64_t value151 = self->Size;
-    const uint64_t value291 = self->NumPages;
-    if (!((value151 >> 4) < value291)) {
+    if (!((value151 >> 4) < self->NumPages)) {
         Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType(self, (value151 >> 4));
     }
     const uint32_t value431 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(self) + 0x8);

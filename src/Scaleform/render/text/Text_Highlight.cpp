@@ -3106,8 +3106,7 @@ struct Color
 void HighlightInfo::SetUnderlineColor(Color* color)
 {
 	Flags = Flags | 0x20;
-	unsigned int v0 = color->u0;
-	UnderlineColor = v0;
+	UnderlineColor = color->u0;
 }
 }   // namespace ns_Scaleform_Render_Text_HighlightInfo_SetUnderlineColor
 

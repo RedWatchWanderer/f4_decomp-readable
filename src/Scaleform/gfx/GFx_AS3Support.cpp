@@ -1115,8 +1115,7 @@ void* Scaleform_GFx_AS3Support_CreateASIMEManager(void* apArg1, Scaleform_Ptr_Sc
     void* result = Scaleform_Memory_pGlobalHeap->Alloc(0xe0, 0);
     if (result != 0)
     {
-        void* result2 = Scaleform_GFx_AS3_IMEManager_ctor(result);
-        apArg2->pObject = result2;
+        apArg2->pObject = Scaleform_GFx_AS3_IMEManager_ctor(result);
         return apArg2;
     }
     apArg2->pObject = 0;

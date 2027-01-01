@@ -1357,10 +1357,8 @@ void Scaleform_GFx_Sprite_ExecuteImportedInitActions(__int64 value, __int64 psou
     __int64 ptr2;
     __int64 value4;
     unsigned int value5;
-    __int64 value6;
     __int64 ptr3;
     unsigned char flag;
-    __int64 value7;
     __int64 ptr = *(__int64*)((char*)*(__int64*)(psourceMovie + 0x38) + 0x18);
     __int64 index = 0;
     __int64 initActionListSize = Scaleform_GFx_MovieDataDef_LoadTaskData_GetInitActionListSize(*(__int64*)(ptr + 0x40));
@@ -1370,18 +1368,16 @@ void Scaleform_GFx_Sprite_ExecuteImportedInitActions(__int64 value, __int64 psou
             ptr2 = *(__int64*)ptr;
             value4 = (__int64)&actionsList;
             value5 = (unsigned int)index;
-            value6 = ptr;
             actionsList.first = 0;
             actionsList.second = (unsigned int)0;
-            if ((unsigned char)((Callback)*(__int64*)(ptr2 + 0x60))(value6, value4, (int)value5) != 0) {
+            if ((unsigned char)((Callback)*(__int64*)(ptr2 + 0x60))(ptr, value4, (int)value5) != 0) {
                 for (unsigned int index2 = 0; index2 < (unsigned int)actionsList.second; ++index2) {
                     ptr3 = *(__int64*)((char*)(__int64)actionsList.first + (__int64)index2 * 8);
                     flag = ((Callback2)*(__int64*)((char*)*(__int64*)ptr3 + 0x28))(ptr3);
-                    value7 = ptr3;
                     if (flag != 0) {
-                        Scaleform_GFx_GFxInitImportActions_ExecuteInContext(value7, value, psourceMovie, 1);
+                        Scaleform_GFx_GFxInitImportActions_ExecuteInContext(ptr3, value, psourceMovie, 1);
                     } else {
-                        ((Callback3)*(__int64*)((char*)*(__int64*)ptr3 + 0x10))(value7, value, 0);
+                        ((Callback3)*(__int64*)((char*)*(__int64*)ptr3 + 0x10))(ptr3, value, 0);
                     }
                 }
             }

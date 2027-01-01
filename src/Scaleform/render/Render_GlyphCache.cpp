@@ -1916,19 +1916,14 @@ struct GlyphTextureMapper {
 
 uint64_t Scaleform_Render_GlyphTextureMapper_dtor(const GlyphTextureMapper* typed1)
 {
-    const uint64_t value91 = typed1->pFill;
-    if (!(value91 == 0)) {
-        Scaleform_RefCountNTSImpl_Release(value91);
+    if (!(typed1->pFill == 0)) {
+        Scaleform_RefCountNTSImpl_Release(typed1->pFill);
     }
-    const uint64_t value231 = typed1->pTexImg;
-    if (!(value231 == 0)) {
-        const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value231);
-        reinterpret_cast<RefCountVImpl*>(value231)->Release();
+    if (!(typed1->pTexImg == 0)) {
+        reinterpret_cast<RefCountVImpl*>(typed1->pTexImg)->Release();
     }
-    const uint64_t value381 = typed1->pRawImg;
-    if (!(value381 == 0)) {
-        const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value381);
-        reinterpret_cast<DispatchInterface_32*>(value381)->Release();
+    if (!(typed1->pRawImg == 0)) {
+        reinterpret_cast<DispatchInterface_32*>(typed1->pRawImg)->Release();
     }
     const uint64_t callResult571 = Scaleform_Render_ImageData_freePlanes(reinterpret_cast<uintptr_t>(typed1) + 0x20);
     const uint64_t value621 = typed1->Data_pPalette;
@@ -1939,9 +1934,7 @@ uint64_t Scaleform_Render_GlyphTextureMapper_dtor(const GlyphTextureMapper* type
         if (atomicValue711 != 0) {
             return callResult571;
         } else {
-            const uint64_t value761 = Scaleform_Memory_pGlobalHeap;
-            const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value761);
-            return reinterpret_cast<MemoryHeap*>(value761)->Free(value621);
+            return reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(value621);
         }
     }
 }
@@ -7469,34 +7462,20 @@ uint64_t Scaleform_Render_GlyphCache_initialize(uint64_t);
 
 uint8_t Scaleform_Render_GlyphCache_SetParams(uint64_t self, uint64_t params)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(params);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(params + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0xc) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(params + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x10) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(params + 0xc);
-    *reinterpret_cast<uint32_t*>(self + 0x14) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(params + 0x10);
-    *reinterpret_cast<uint32_t*>(self + 0x18) = value9;
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(params + 0x14);
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = value11;
-    const uint32_t value13 = *reinterpret_cast<const uint32_t*>(params + 0x18);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value13;
-    const uint32_t value15 = *reinterpret_cast<const uint32_t*>(params + 0x1c);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = value15;
-    const uint32_t value17 = *reinterpret_cast<const uint32_t*>(params + 0x20);
-    *reinterpret_cast<uint32_t*>(self + 0x28) = value17;
-    const uint32_t value19 = *reinterpret_cast<const uint32_t*>(params + 0x24);
-    *reinterpret_cast<uint32_t*>(self + 0x2c) = value19;
-    const uint32_t value21 = *reinterpret_cast<const uint32_t*>(params + 0x28);
-    *reinterpret_cast<uint32_t*>(self + 0x30) = value21;
-    const uint32_t value23 = *reinterpret_cast<const uint32_t*>(params + 0x2c);
-    *reinterpret_cast<uint32_t*>(self + 0x34) = value23;
-    const uint32_t value25 = *reinterpret_cast<const uint32_t*>(params + 0x30);
-    *reinterpret_cast<uint32_t*>(self + 0x38) = value25;
-    const uint32_t value27 = *reinterpret_cast<const uint32_t*>(params + 0x34);
-    *reinterpret_cast<uint32_t*>(self + 0x3c) = value27;
+    *reinterpret_cast<uint32_t*>(self + 0x8) = *reinterpret_cast<const uint32_t*>(params);
+    *reinterpret_cast<uint32_t*>(self + 0xc) = *reinterpret_cast<const uint32_t*>(params + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0x10) = *reinterpret_cast<const uint32_t*>(params + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0x14) = *reinterpret_cast<const uint32_t*>(params + 0xc);
+    *reinterpret_cast<uint32_t*>(self + 0x18) = *reinterpret_cast<const uint32_t*>(params + 0x10);
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = *reinterpret_cast<const uint32_t*>(params + 0x14);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = *reinterpret_cast<const uint32_t*>(params + 0x18);
+    *reinterpret_cast<uint32_t*>(self + 0x24) = *reinterpret_cast<const uint32_t*>(params + 0x1c);
+    *reinterpret_cast<uint32_t*>(self + 0x28) = *reinterpret_cast<const uint32_t*>(params + 0x20);
+    *reinterpret_cast<uint32_t*>(self + 0x2c) = *reinterpret_cast<const uint32_t*>(params + 0x24);
+    *reinterpret_cast<uint32_t*>(self + 0x30) = *reinterpret_cast<const uint32_t*>(params + 0x28);
+    *reinterpret_cast<uint32_t*>(self + 0x34) = *reinterpret_cast<const uint32_t*>(params + 0x2c);
+    *reinterpret_cast<uint32_t*>(self + 0x38) = *reinterpret_cast<const uint32_t*>(params + 0x30);
+    *reinterpret_cast<uint32_t*>(self + 0x3c) = *reinterpret_cast<const uint32_t*>(params + 0x34);
     const uint64_t value29 = *reinterpret_cast<const uint64_t*>(self + 0x48);
     if (value29 == 0) {
         return 1;
@@ -8703,8 +8682,7 @@ uint64_t Scaleform_Render_GlyphCache_LogWarning(layout::Render_GlyphCache*, uint
 
 void Scaleform_Render_GlyphCache_cacheFullWarning(layout::Render_GlyphCache* self)
 {
-    const uint8_t value1 = self->RasterCacheWarning;
-    if (value1 == 0) {
+    if (self->RasterCacheWarning == 0) {
         return;
     }
     Scaleform_Render_GlyphCache_LogWarning(self, reinterpret_cast<uintptr_t>("Warning: Increase raster glyph cache capacity - see GlyphCacheParams"));
@@ -9351,8 +9329,7 @@ uint64_t Scaleform_Render_GlyphCache_LogWarning(layout::Render_GlyphCache*, uint
 
 void Scaleform_Render_GlyphCache_rasterTooBigWarning(layout::Render_GlyphCache* self)
 {
-    const uint8_t value1 = self->RasterTooBigWarning;
-    if (value1 == 0) {
+    if (self->RasterTooBigWarning == 0) {
         return;
     }
     Scaleform_Render_GlyphCache_LogWarning(self, reinterpret_cast<uintptr_t>("Warning: Raster glyph is too big - increase GlyphCacheParams.MaxSlotHeight"));

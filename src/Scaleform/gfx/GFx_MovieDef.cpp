@@ -72,11 +72,9 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDefImpl_BindTaskData_ctor(ObjectSlo
 
 int64_t * Scaleform_Ptr_Scaleform_Render_ShapeMeshProvider_ctor_GFx_MovieDef(layout::Ptr_ShapeMeshProvider* self,layout::Ptr_ShapeMeshProvider* src)
 {
-  layout::Render_ShapeMeshProvider* value1;
 
-  value1 = src->pObject;
-  if (value1 != 0) {
-    ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(value1) + 0x10))->AddRef();
+  if (src->pObject != 0) {
+    ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(src->pObject) + 0x10))->AddRef();
   }
   self->pObject = src->pObject;
   return reinterpret_cast<int64_t*>(self);
@@ -3568,12 +3566,10 @@ void* Scaleform_ArrayDataDH_ctor_MovieDataDef(Scaleform_ArrayDataDH* apArg1, Obj
 
 uint64_t * Scaleform_HashNode_ctor_GFx_MovieDef(layout::HashNode_ShapeMeshProvider* self,layout::HashNode_ShapeMeshProvider* src)
 {
-  layout::Render_ShapeMeshProvider* value1;
 
   self->First = src->First;
-  value1 = src->Second.pObject;
-  if (value1 != 0) {
-    ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(value1) + 0x10))->AddRef();
+  if (src->Second.pObject != 0) {
+    ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(src->Second.pObject) + 0x10))->AddRef();
   }
   self->Second.pObject = src->Second.pObject;
   return reinterpret_cast<uint64_t*>(self);
@@ -3584,13 +3580,11 @@ uint64_t * Scaleform_HashNode_ctor_GFx_MovieDef(layout::HashNode_ShapeMeshProvid
 uint64_t * Scaleform_HashNode_ctor_Render_ShapeMeshProvider_Ptr_FixedSizeHash_NodeRef(layout::HashNode_ShapeMeshProvider* self,layout::HashNode_NodeRef* src)
 {
   const layout::Ptr_ShapeMeshProvider* value1;
-  layout::Render_ShapeMeshProvider* value2;
 
   self->First = reinterpret_cast<layout::Render_ShapeMeshProvider*>(*(uint64_t *)src->pFirst);
   value1 = src->pSecond;
-  value2 = value1->pObject;
-  if (value2 != 0) {
-    ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(value2) + 0x10))->AddRef();
+  if (value1->pObject != 0) {
+    ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(value1->pObject) + 0x10))->AddRef();
   }
   self->Second.pObject = value1->pObject;
   return reinterpret_cast<uint64_t*>(self);
@@ -3791,13 +3785,11 @@ void* Scaleform_HashsetCachedEntry_ctor_String_NoCaseHashFunctor_int64(Object* a
 
 uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_Render_ShapeMeshProvider_Ptr_int64(layout::HashsetCachedNodeEntry_HashNode_ShapeMeshProvider* self,layout::HashNode_ShapeMeshProvider* key,uint64_t next)
 {
-  layout::Render_ShapeMeshProvider* value1;
 
   self->NextInChain = next;
   self->Value.First = key->First;
-  value1 = key->Second.pObject;
-  if (value1 != 0) {
-    ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(value1) + 0x10))->AddRef();
+  if (key->Second.pObject != 0) {
+    ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(key->Second.pObject) + 0x10))->AddRef();
   }
   self->Value.Second.pObject = key->Second.pObject;
   return reinterpret_cast<uint64_t*>(self);
@@ -3808,14 +3800,12 @@ uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_Render_ShapeMeshProvider_Ptr_in
 uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_Render_ShapeMeshProvider_Ptr_NodeRef(layout::HashsetCachedNodeEntry_HashNode_ShapeMeshProvider* self,layout::HashNode_NodeRef* keyRef,uint64_t next)
 {
   const layout::Ptr_ShapeMeshProvider* value1;
-  layout::Render_ShapeMeshProvider* value2;
 
   self->NextInChain = next;
   self->Value.First = reinterpret_cast<layout::Render_ShapeMeshProvider*>(*(uint64_t *)keyRef->pFirst);
   value1 = keyRef->pSecond;
-  value2 = value1->pObject;
-  if (value2 != 0) {
-    ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(value2) + 0x10))->AddRef();
+  if (value1->pObject != 0) {
+    ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(value1->pObject) + 0x10))->AddRef();
   }
   self->Value.Second.pObject = value1->pObject;
   return reinterpret_cast<uint64_t*>(self);
@@ -3826,14 +3816,12 @@ namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_Render_GFx_MovieDef 
 
 uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_Render_ShapeMeshProvider_Ptr_FixedSizeHash(layout::HashsetCachedNodeEntry_HashNode_ShapeMeshProvider* self,layout::HashsetCachedNodeEntry_HashNode_ShapeMeshProvider* e)
 {
-  layout::Render_ShapeMeshProvider* value1;
 
   self->NextInChain = e->NextInChain;
   self->HashValue = e->HashValue;
   self->Value.First = e->Value.First;
-  value1 = e->Value.Second.pObject;
-  if (value1 != 0) {
-    ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(value1) + 0x10))->AddRef();
+  if (e->Value.Second.pObject != 0) {
+    ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(e->Value.Second.pObject) + 0x10))->AddRef();
   }
   self->Value.Second.pObject = e->Value.Second.pObject;
   return reinterpret_cast<uint64_t*>(self);
@@ -6009,8 +5997,7 @@ void Scaleform_GFx_Resource_Release(void*);
 void Scaleform_ArrayDataBase_dtor_Ptr_MovieDefImpl_264(Scaleform_ArrayDataBase* apArg1)
 {
     unsigned __int64 value = apArg1->Size;
-    void* value3 = (uint8_t*)apArg1->Data + (apArg1->Size - 1) * 8;
-    Object2* cur = (Object2*)value3;
+    Object2* cur = (Object2*)((uint8_t*)apArg1->Data + (apArg1->Size - 1) * 8);
     for (unsigned __int64 cur2 = value; (cur2) != 0; --cur2)
     {
         if (cur->m0 != 0)
@@ -6101,8 +6088,7 @@ void Scaleform_GFx_Resource_Release(void*);
 void Scaleform_ArrayLH_dtor_MovieDefImpl(Scaleform_ArrayLH_Scaleform_Ptr_Scaleform_GFx_MovieDefImpl_264* apArg1)
 {
     unsigned __int64 value = apArg1->Data_Size;
-    void* value3 = (uint8_t*)apArg1->Data_Data + (apArg1->Data_Size - 1) * 8;
-    Object2* cur = (Object2*)value3;
+    Object2* cur = (Object2*)((uint8_t*)apArg1->Data_Data + (apArg1->Data_Size - 1) * 8);
     for (unsigned __int64 cur2 = value; (cur2) != 0; --cur2)
     {
         if (cur->m0 != 0)
@@ -7182,10 +7168,9 @@ void Scaleform_GFx_MovieDefImpl_BindTaskData_dtor(BindTaskData* apArg1)
         Scaleform_RefCountImpl_Release(apArg1->pBindUpdate);
     }
     Scaleform_HashSetBase_dtor_ShapeMeshProvider(&apArg1->md8);
-    unsigned __int64 value7 = apArg1->ResourceImports_Data_Size;
     void* value8 = (uint8_t*)apArg1->ResourceImports_Data_Data + (apArg1->ResourceImports_Data_Size - 1) * 8;
     Object3* cur = (Object3*)value8;
-    for (unsigned __int64 cur2 = value7; (cur2) != 0; --cur2)
+    for (unsigned __int64 cur2 = apArg1->ResourceImports_Data_Size; (cur2) != 0; --cur2)
     {
         if (cur->m0 != 0)
         {
@@ -7196,9 +7181,8 @@ void Scaleform_GFx_MovieDefImpl_BindTaskData_dtor(BindTaskData* apArg1)
     Scaleform_Memory_pGlobalHeap->Free(apArg1->ResourceImports_Data_Data);
     Scaleform_Lock_dtor(&apArg1->m98);
     void* value14 = (uint8_t*)apArg1->ImportSourceMovies_Data_Data + (apArg1->ImportSourceMovies_Data_Size - 1) * 8;
-    unsigned __int64 value15 = apArg1->ImportSourceMovies_Data_Size;
     Object5* cur3 = (Object5*)value14;
-    for (unsigned __int64 cur4 = value15; (cur4) != 0; --cur4)
+    for (unsigned __int64 cur4 = apArg1->ImportSourceMovies_Data_Size; (cur4) != 0; --cur4)
     {
         if (cur3->m0 != 0)
         {
@@ -11841,11 +11825,9 @@ typedef void (*Callback1V)(uint64_t);
 
 void Scaleform_HashsetCachedNodeEntry_Clear_ShapeMeshProvider(layout::HashsetCachedNodeEntry_HashNode_ShapeMeshProvider* self)
 {
-  layout::Render_ShapeMeshProvider* value1;
 
-  value1 = self->Value.Second.pObject;
-  if (value1 != 0) {
-    reinterpret_cast<Scaleform::Render::MeshProvider*>(reinterpret_cast<int64_t>(value1) + 0x10)->Release();
+  if (self->Value.Second.pObject != 0) {
+    reinterpret_cast<Scaleform::Render::MeshProvider*>(reinterpret_cast<int64_t>(self->Value.Second.pObject) + 0x10)->Release();
   }
   self->NextInChain = 0xfffffffffffffffe;
   return;
@@ -13173,11 +13155,9 @@ typedef void (*Callback1V)(uint64_t);
 
 void Scaleform_HashsetCachedNodeEntry_Free_ShapeMeshProvider(layout::HashsetCachedNodeEntry_HashNode_ShapeMeshProvider* self)
 {
-  layout::Render_ShapeMeshProvider* value1;
 
-  value1 = self->Value.Second.pObject;
-  if (value1 != 0) {
-    reinterpret_cast<Scaleform::Render::MeshProvider*>(reinterpret_cast<int64_t>(value1) + 0x10)->Release();
+  if (self->Value.Second.pObject != 0) {
+    reinterpret_cast<Scaleform::Render::MeshProvider*>(reinterpret_cast<int64_t>(self->Value.Second.pObject) + 0x10)->Release();
   }
   self->NextInChain = 0xfffffffffffffffe;
   return;
@@ -15613,8 +15593,7 @@ Scaleform_Render_Rect_float* MovieDataDef::Scaleform_GFx_MovieDataDef_GetFrameRe
 {
     LoadTaskData* __restrict value = this->pData;
     apArg2->m0 = this->pData->Header_FrameRect_x1 * 0.05f;
-    float value3 = value->Header_FrameRect_y1;
-    apArg2->m4 = 0.05f * value3;
+    apArg2->m4 = 0.05f * value->Header_FrameRect_y1;
     apArg2->m8 = (this->pData->Header_FrameRect_x2 * 0.05f);
     auto t1 = value->Header_FrameRect_y2;
     apArg2->mc = t1 * 0.05f;
