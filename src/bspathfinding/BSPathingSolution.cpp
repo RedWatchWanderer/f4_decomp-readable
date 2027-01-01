@@ -227,7 +227,7 @@ struct BSPathingStreamWrite
     virtual void Unk10();
     virtual void Unk18();
     virtual void WriteCount(uint32_t value);
-    virtual void WriteUInt(uint32_t value);
+    virtual void DoWrite(uint32_t value);
     virtual void Unk30();
     virtual void Unk38();
     virtual void Unk40();
@@ -287,8 +287,8 @@ struct BSPathingSolution
 void BSPathingSolution::BSPathingSolution_Write(BSPathingStreamWrite& arStream)
 {
     BSPathingStream_Trait_Write_BSVirtualPathingNode(&arStream, &header);
-    arStream.WriteUInt(iFirstLoadedVirtualNodeIndex);
-    arStream.WriteUInt(iLastLoadedVirtualNodeIndex);
+    arStream.DoWrite(iFirstLoadedVirtualNodeIndex);
+    arStream.DoWrite(iLastLoadedVirtualNodeIndex);
     uint32_t count = CurrentPathingNodes.iSize;
     arStream.WriteCount(count);
     for (uint32_t i = 0; i < count; ++i)
@@ -2193,7 +2193,7 @@ void BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112::Clear() {
 
 // @f4 0x1424a3040
 namespace ns_BSVirtualPathingNode_operator_assign {
-// A reference-counted engine object.  src: reasoned name
+// A reference-counted engine object.  src: PDB 1.10.155 (name)
 struct MovementMessage
 {
     virtual ~MovementMessage();
@@ -3484,7 +3484,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSPathingSolution()
 
 // @f4 0x142c02010
 namespace ns_atexit_autoRegisterBSPathingSolution {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterBSPathingSolution'
 
 extern char IBSTCreator_BSPathingSolution_vftable;
 extern void* autoRegisterBSPathingSolution;

@@ -8,7 +8,7 @@
 
 // @f4 0x141de1a60  Havok/behavior/behavior/classes/reflections/hkbDetectCloseToGroundModifierInternalStateReflection.cpp:66
 namespace ns_finishLoadedObjecthkbDetectCloseToGroundModifierInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbDetectCloseToGroundModifierInternalState_vftable;
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkbDetectCloseToGroundModifierInternalState(void* p)
 
 // @f4 0x141de1a80  Havok/behavior/behavior/classes/reflections/hkbDetectCloseToGroundModifierInternalStateReflection.cpp:72
 namespace ns_cleanupLoadedObjecthkbDetectCloseToGroundModifierInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbDetectCloseToGroundModifierInternalState;
 
@@ -106,7 +106,7 @@ void hkbDetectCloseToGroundModifierInternalState_operator_delete(GameObject* p, 
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbDetectCloseToGroundModifierInternalState_operator_delete
 

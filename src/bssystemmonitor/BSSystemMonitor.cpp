@@ -134,20 +134,20 @@ namespace ns_BSSystemMonitor_SetVersionString {
 struct BSSystemMonitor {
     char pad00[0x90];
     char name[1];  // 90
-    void SetVersionString();
+    void SetVersionString(const char* apVersionStringC);
 };
 struct Name {
     void* pData;
 };
-void* BSFixedString_ctor_char(Name* name);
+void* BSFixedString_ctor_char(Name* name, const char*);
 void BSFixedString_operator_assign_2(void* to, void* from);
 void BSFixedString_dtor(Name* name);
 
 // Assigns a freshly built name to the member at +0x90.
-void BSSystemMonitor::SetVersionString()
+void BSSystemMonitor::SetVersionString(const char* apVersionStringC)
 {
     Name name;
-    BSFixedString_operator_assign_2(this->name, BSFixedString_ctor_char(&name));
+    BSFixedString_operator_assign_2(this->name, BSFixedString_ctor_char(&name, apVersionStringC));
     BSFixedString_dtor(&name);
 }
 }   // namespace ns_BSSystemMonitor_SetVersionString
@@ -463,7 +463,7 @@ extern void MemoryManager_AutoScrapBuffer_dtor(MemoryManager_AutoScrapBuffer *);
 struct RecordQueue {
   BSSystemMonitorMessageMemOps_MemOp *QueueA[2048];
   char cursors[0x200];
-  BSSystemMonitorMessageMemOps_MemOp *BSTLocklessQueue_PtrMultiProdCons_Next_BSSystemMonitorMessageMemOps();
+  BSSystemMonitorMessageMemOps_MemOp *BSTLocklessQueue_PtrMultiProdCons_MemOp_2048_Next();
   void BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemMonitorMessageMemOps(BSSystemMonitorMessageMemOps_MemOp *);
 };
 struct BSSocketServer {
@@ -527,7 +527,7 @@ void BSSystemMonitor::DoMemOpsThreadProc() {
   while (running) {
     WaitForSingleObjectEx(available, timedWait ? 1000 : ~0ul,
                           false);
-    while (BSSystemMonitorMessageMemOps_MemOp *record = pending.BSTLocklessQueue_PtrMultiProdCons_Next_BSSystemMonitorMessageMemOps()) {
+    while (BSSystemMonitorMessageMemOps_MemOp *record = pending.BSTLocklessQueue_PtrMultiProdCons_MemOp_2048_Next()) {
       packet->records[packet->count] = *record;
       ++packet->count;
       recycled.BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemMonitorMessageMemOps(record);
@@ -2156,6 +2156,7 @@ struct BSSysMonFrameCaptured;
 template void BSTArray<BSTEventSink<BSSysMonFrameCaptured>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1429295e0  bscore/bstlocklessqueue.h:289
+// src: PDB 1.10.155 name BSTLocklessQueue::PtrMultiProdCons::Next.
 struct RingQueueCursor {
     __declspec(align(128)) volatile long sequence;
 };
@@ -2168,8 +2169,8 @@ struct PointerRingQueue {
     RingQueueCursor writeCompleted;
 };
 
-// src: reasoned name from claiming a readable ring slot and advancing the completed reads.
-void* PopPointerRingQueue(PointerRingQueue* queue)
+// description (ours): from claiming a readable ring slot and advancing the completed reads.
+void* BSTLocklessQueue_PtrMultiProdCons_MemOp_2048_Next(PointerRingQueue* queue)
 {
     const uint32_t slotMask = PointerRingQueue::capacity - 1;
     unsigned int i = queue->readClaimed.sequence;
@@ -2429,7 +2430,7 @@ void init_TimerAS()
 
 // @f4 0x142c0bc50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSSystemMonitor {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSSystemMonitor()
 {
@@ -2438,7 +2439,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSSystemMonit
 
 // @f4 0x142c0bc60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSSystemMonitor {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSSystemMonitor()
 {
@@ -2446,7 +2447,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSSystemMo
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSSystemMonitor
 
 // @f4 0x142c0bc70
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DefaultVersionStringC'
 
 extern char DefaultVersionStringC;
 void BSFixedString_dtor(void *object);
@@ -2455,7 +2456,7 @@ void atexit_DefaultVersionStringC() { BSFixedString_dtor(&DefaultVersionStringC)
 
 // @f4 0x142c0bc80
 namespace ns_atexit_FrameCapturedEventSource {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::FrameCapturedEventSource'
 
 extern char FrameCapturedEventSource;
 void BSTEventSource_BSSysMonFrameCaptured_dtor(void *object);
@@ -2465,7 +2466,7 @@ void atexit_FrameCapturedEventSource() { BSTEventSource_BSSysMonFrameCaptured_dt
 
 // @f4 0x142c0bc90
 namespace ns_atexit_MemOpsThreadNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MemOpsThreadNameC'
 
 extern char MemOpsThreadNameC;
 void BSFixedString_dtor(void *object);
@@ -2475,7 +2476,7 @@ void atexit_MemOpsThreadNameC() { BSFixedString_dtor(&MemOpsThreadNameC); }
 
 // @f4 0x142c0bca0
 namespace ns_atexit_SocketThreadNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::SocketThreadNameC'
 
 extern char SocketThreadNameC;
 void BSFixedString_dtor(void *object);

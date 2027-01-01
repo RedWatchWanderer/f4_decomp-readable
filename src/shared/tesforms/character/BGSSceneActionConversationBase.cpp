@@ -391,7 +391,7 @@ struct ArrayMember
     BSTArrayBase base;            // 0x10
 };
 
-// The object holding the array at 0x68.  src: reasoned name
+// The object holding the array at 0x68.  src: PDB 1.10.155 (name)
 struct BGSSceneActionConversationBase
 {
     char pad000[0x68];
@@ -454,7 +454,7 @@ public:
     DialogueTargetIDArray iHeadTrackTargetA; // 68 DTID
 };
 
-// src: reasoned name (vtable slot 5 of BGSSceneActionConversationBase: copies another action's data)
+// src: PDB 1.10.155 (name) (vtable slot 5 of BGSSceneActionConversationBase: copies another action's data)
 void BGSSceneActionConversationBase::Copy(const BGSSceneActionConversationBase& apCopy)
 {
     BGSSceneAction_Copy(apCopy);
@@ -1478,7 +1478,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionConversationBase() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionConversationBase() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1487,7 +1487,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSce
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionConversationBase);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionConversationBase);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionConversationBase
 
@@ -1495,8 +1495,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSce
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneActionConversationBase(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneActionConversationBase(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429bfee0  bsresource/bsresourcestreamer.h:162
@@ -1504,8 +1504,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSc
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionConversationBase;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionConversationBase(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionConversationBase);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionConversationBase(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionConversationBase);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionConversationBase
 
@@ -1513,8 +1513,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActi
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionConversationBase;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionConversationBase(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionConversationBase);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionConversationBase(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionConversationBase);
 }
 
 // @f4 0x1429bff00  bsresource/bsresourcestreamer.h:162
@@ -1522,8 +1522,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneAct
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionConversationBase;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionConversationBase(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionConversationBase);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionConversationBase(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionConversationBase);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionConversationBase
 
@@ -1531,8 +1531,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionConv
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionConversationBase;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionConversationBase(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionConversationBase);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionConversationBase(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionConversationBase);
 }
 
 // @f4 0x1429bff20  bscore/bscoremath.h:47
@@ -1568,10 +1568,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionConversationBase()
 extern float fHk2BSScaleSC_BGSSceneActionConversationBase;
 extern float fBS2HkScaleSC_BGSSceneActionConversationBase;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSSceneActionConversationBase()
+void init_bhkConvert_fBS2HkScaleSC_BGSSceneActionConversationBase()
 {
     fBS2HkScaleSC_BGSSceneActionConversationBase = 1.0f / fHk2BSScaleSC_BGSSceneActionConversationBase;
-    return 1.0f / fHk2BSScaleSC_BGSSceneActionConversationBase;
 }
 
 // @f4 0x1429bff90  bspathfinding/MovementDefines.h:247
@@ -1621,7 +1620,7 @@ extern "C" float vBS2HkScaleSC_BGSSceneActionConversationBase;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSSceneActionConversationBase;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSSceneActionConversationBase;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSSceneActionConversationBase()
 {
     float v = fBS2HkScaleSC_BGSSceneActionConversationBase;
@@ -1637,7 +1636,7 @@ extern "C" float vHk2BSScaleSC_BGSSceneActionConversationBase;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSSceneActionConversationBase;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSSceneActionConversationBase;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSSceneActionConversationBase()
 {
     float v = fHk2BSScaleSC_BGSSceneActionConversationBase;
@@ -1649,7 +1648,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSceneActionConversationBase()
 // @f4 0x142b620e0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1663,7 +1662,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142b62140
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionConversationBase()
 {
@@ -1671,7 +1670,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAct
 
 // @f4 0x142b62150
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionConversationBase {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionConversationBase()
 {
@@ -1679,7 +1678,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActi
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionConversationBase
 
 // @f4 0x142b62160
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionConversationBase()
 {
@@ -1687,7 +1686,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionCon
 
 // @f4 0x142b62170
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionConversationBase {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionConversationBase()
 {

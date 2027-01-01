@@ -693,7 +693,7 @@ struct NiBound {
 
 struct CullVtable {
     void* slots[31];
-    void (*accept)(void*, const NiBound&);
+    void (*TestBaseVisibility)(void*, const NiBound&);
 };
 
 // BSParabolicCullingProcess.  src: RTTI (class key ??_R0?AVBSParabolicCullingProcess@@@8,
@@ -718,7 +718,7 @@ void BSParabolicCullingProcess::Process(const BSOcclusionPlane* aPlane) {
     kbound.z = aPlane->position[2];
     kbound.radius = radius;
 
-    vtable->accept(this, kbound);
+    vtable->TestBaseVisibility(this, kbound);
 }
 }   // namespace ns_BSParabolicCullingProcess_TestBaseVisibility_BSOcclusionPlane
 
@@ -829,7 +829,7 @@ public:
 
 // src: RTTI (slot 29 of BSParabolicCullingProcess's vtable). Builds the argument
 // object's query block from the start point (slot 46) and hands it to the process's slot 31.
-void BSParabolicCullingProcess_TestBaseVisibility_BSMultiBound(BSParabolicCullingProcess* process, BSMultiBound& aBound)
+bool BSParabolicCullingProcess_TestBaseVisibility_BSMultiBound(BSParabolicCullingProcess* process, BSMultiBound& aBound)
 {
     NiBound kbound;
     kbound.unk0C = 0;
@@ -837,7 +837,7 @@ void BSParabolicCullingProcess_TestBaseVisibility_BSMultiBound(BSParabolicCullin
     kbound.m_kCenter.y = NiPoint3_ZERO.y;
     kbound.m_kCenter.z = NiPoint3_ZERO.z;
     aBound.spShape->GetNiBound(kbound);
-    process->TestBaseVisibility(kbound);
+    return process->TestBaseVisibility(kbound);
 }
 }   // namespace ns_BSParabolicCullingProcess_TestBaseVisibility_BSMultiBound
 

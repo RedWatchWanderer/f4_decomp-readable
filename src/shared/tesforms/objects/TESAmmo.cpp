@@ -1978,9 +1978,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -2002,13 +2002,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_2f1ad5b4(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = TESAmmo_lambda_2f1ad5b4_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -2029,9 +2029,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -2053,13 +2053,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_ad6e5855(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = TESAmmo_lambda_ad6e5855_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -2631,11 +2631,12 @@ void BSTArray_DestructItems_bhkUtilFunctions(BSTArray_bhkUtilFunctions_SystemInd
 }   // namespace ns_BSTArray_DestructItems_bhkUtilFunctions
 
 // @f4 0x14030e7b0  shared/formcomponents/TESForm.h:219
+// src: PDB 1.10.155 name ConcreteFormFactory::GetFormID.
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
 // src: TESAmmo factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-ENUM_FORM_ID GetTESAmmoFactoryFormID(const IFormFactory*)
+ENUM_FORM_ID ConcreteFormFactory_TESAmmo_GetFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x2c);
 }
@@ -2819,7 +2820,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmmo() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmmo() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2828,7 +2829,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmm
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmmo);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmmo);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmmo
 
@@ -2836,8 +2837,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmm
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESAmmo(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESAmmo(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429c3130  bsresource/bsresourcestreamer.h:162
@@ -2845,8 +2846,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAm
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo
 
@@ -2855,8 +2856,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmm
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo
 
@@ -2864,8 +2865,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo(void)
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo);
 }
 
 // @f4 0x1429c3160  shared/tesforms/objects/TESAmmo.cpp:49
@@ -2952,7 +2953,7 @@ void init_sAmmoFactory()
 // @f4 0x142b63ad0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2966,7 +2967,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142b63b30
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo()
 {
@@ -2974,7 +2975,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo()
 
 // @f4 0x142b63b40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo()
 {
@@ -2983,7 +2984,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo()
 
 // @f4 0x142b63b50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo()
 {
@@ -2992,7 +2993,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo()
 
 // @f4 0x142b63b60
 namespace ns_atexit_AmmoJunkJet_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'AmmoJunkJet_DO'
 
 extern char AmmoJunkJet_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3002,7 +3003,7 @@ void atexit_AmmoJunkJet_DO() { BGSDefaultObject_dtor(&AmmoJunkJet_DO); }
 
 // @f4 0x142b63b70
 namespace ns_atexit_AmmoSyringer_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'AmmoSyringer_DO'
 
 extern char AmmoSyringer_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3012,7 +3013,7 @@ void atexit_AmmoSyringer_DO() { BGSDefaultObject_dtor(&AmmoSyringer_DO); }
 
 // @f4 0x142b63b80
 namespace ns_atexit_NotJunkJetAmmo_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'NotJunkJetAmmo_DO'
 
 extern char NotJunkJetAmmo_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3022,7 +3023,7 @@ void atexit_NotJunkJetAmmo_DO() { BGSDefaultObject_dtor(&NotJunkJetAmmo_DO); }
 
 // @f4 0x142b63b90
 namespace ns_atexit_ObjectTypeSyringerAmmo_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ObjectTypeSyringerAmmo_DO'
 
 extern char ObjectTypeSyringerAmmo_DO;
 void BGSDefaultObject_dtor(void *object);

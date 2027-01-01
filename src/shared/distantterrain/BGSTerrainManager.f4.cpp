@@ -546,7 +546,7 @@ public:
 };
 
 struct ElementArray;
-void ReleaseAll(ElementArray *apArray) throw();
+void BGSTerrainUpdateManager_CancelAllUpdates(ElementArray *apArray) throw();
 extern ElementArray *BGSTerrainManager_pUpdateManager;
 
 template <unsigned int SIZE> struct LODBlock {
@@ -594,7 +594,7 @@ void BGSTerrainManager::UnloadAll(bool abUnloadStaticData, bool abShutdown) {
         eDataToUnload = (BGSTerrainNode::CONTENT_TYPE)0x6f;
     if (pRootNode)
         pRootNode->UnloadDataRecurse(eDataToUnload);
-    ReleaseAll(BGSTerrainManager_pUpdateManager);
+    BGSTerrainUpdateManager_CancelAllUpdates(BGSTerrainManager_pUpdateManager);
     BSTSingletonSDMBase_pinstanceS_BGSBtrDB->Reset();
     BSTSingletonSDMBase_pinstanceS_BGSBtoDB->Reset();
     BSTSingletonSDMBase_pinstanceS_BGSBttDB->Reset();
@@ -1044,7 +1044,7 @@ public:
     void* MapBlockHandle;                      // 0x28
     BGSTerrainNode* pChildren;                      // 0x30
     BGSTerrainNode* pParent;                      // 0x38
-    unsigned int uiNodeState;               // 0x40 src: reasoned name (state bits; 0x38000 keep the node in the fade list)
+    unsigned int uiNodeState;               // 0x40 src: PDB 1.10.155 (name) (state bits; 0x38000 keep the node in the fade list)
 };
 
 // The functor the terrain fade update hands to ConditionalRemove.  src: PC_PDB_2019 (<lambda_03b557a20f648fdc90a7d988c219609e>)

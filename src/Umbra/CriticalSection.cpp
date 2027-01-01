@@ -38,7 +38,7 @@ class CriticalSection
     Imp* m_imp;
 };
 
-// src: reasoned name (Umbra mutex-style wrapper: InitializeCriticalSection on memory from the Umbra allocator)
+// src: PDB 1.10.155 (name) (Umbra mutex-style wrapper: InitializeCriticalSection on memory from the Umbra allocator)
 CriticalSection::CriticalSection(Allocator* allocator) : m_allocator(allocator)
 {
     if (!m_allocator)

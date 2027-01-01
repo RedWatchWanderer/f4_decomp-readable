@@ -1068,7 +1068,7 @@ public:
     BSFixedString strAction;
 };
 
-// Scalar deleting destructor of a UI message data object that carries one string.  src: reasoned name
+// Scalar deleting destructor of a UI message data object that carries one string.  Original: LoadingMenuData::scalar deleting destructor. src: reasoned name
 StringUIMessageData* LoadingMenuData_scalar_deleting_dtor(StringUIMessageData* data, uint32_t flags)
 {
     data->StringUIMessageData::~StringUIMessageData();
@@ -1295,7 +1295,7 @@ void init_bhkConvert_vHk2BSScaleSC_UIMessageData()
 // @f4 0x142bf67c0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

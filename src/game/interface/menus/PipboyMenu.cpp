@@ -253,7 +253,7 @@ extern void* volatile BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 extern void* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 extern void* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
-extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
+extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern "C" bool TESObjectREFR_GetInterior(void*);
 void* BSTEventSource_MenuOpenCloseEvent_RegisterSink(void*, void*);
 void* HUDMode_QPipboy();

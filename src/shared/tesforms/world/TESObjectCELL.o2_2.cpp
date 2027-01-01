@@ -98,8 +98,8 @@ Position BSTObjectArena::BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaSc
 }   // namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_end
 
 // @f4 0x1403df220  bscore/BSTObjectArena.h:551
-// src: REASONED builds the current iterator state, following the next chunk when needed.
-uintptr_t* GetCurrentChunkIteratorAtBoundary200(const uintptr_t* fields, uintptr_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::end; description (ours): builds the current iterator state, following the next chunk when needed.
+uintptr_t* BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_end(const uintptr_t* fields, uintptr_t* result) {
     const uintptr_t chunk = fields[3];
     uintptr_t current = fields[5];
     if (chunk && current >= chunk + 0x200) {
@@ -134,8 +134,8 @@ struct Owner {
 uint64_t NiPointer_BSLeafAnimNode_getPtr(Owner* p) { return p->m_pObject; }
 
 // @f4 0x1403df280  Havok/common/base/types/hkPtrAndInt.inl:36
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint64_t MaskQwordAt0ByFFFFFFFFFFFFFFFC(const layout::hkPtrAndInt_hkSlot* fields) {
+// src: PDB 1.10.155 name hkPtrAndInt::getPtr; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint64_t hkPtrAndInt_hkSlot_unsigned_int_getPtr(const layout::hkPtrAndInt_hkSlot* fields) {
     return static_cast<uint64_t>(fields->m_ptrAndInt) & 0xfffffffffffffffc;
 }
 
@@ -408,7 +408,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -417,7 +417,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL
 
@@ -627,13 +627,13 @@ void atexit_TESObjectCELL_iHoursToClearCorpses();
 int atexit_atonexit(void (*callback)());
 
 // src: string iHoursToClearCorpses; registers the game setting and its exit handler.
-int RegisterIHoursToClearCorpses() {
+void RegisterIHoursToClearCorpses() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(TESObjectCELL_iHoursToClearCorpses);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_TESObjectCELL_iHoursToClearCorpses);
+    atexit_atonexit(atexit_TESObjectCELL_iHoursToClearCorpses);
 }
 }   // namespace ns_init_TESObjectCELL_iHoursToClearCorpses
 
@@ -653,13 +653,13 @@ void atexit_TESObjectCELL_iHoursToRespawnCell();
 int atexit_atonexit(void (*callback)());
 
 // src: string iHoursToRespawnCell; registers the game setting and its exit handler.
-int RegisterIHoursToRespawnCell() {
+void RegisterIHoursToRespawnCell() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(TESObjectCELL_iHoursToRespawnCell);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_TESObjectCELL_iHoursToRespawnCell);
+    atexit_atonexit(atexit_TESObjectCELL_iHoursToRespawnCell);
 }
 }   // namespace ns_init_TESObjectCELL_iHoursToRespawnCell
 
@@ -681,7 +681,7 @@ void SettingT_GameSettingCollection_InitCollection();
 void atexit_TESObjectCELL_iHoursToRespawnCellCleared();
 int atexit_atonexit(void (*cleanup)());
 
-int init_TESObjectCELL_iHoursToRespawnCellCleared()
+void init_TESObjectCELL_iHoursToRespawnCellCleared()
 {
     int32_t* context = &etMemContextS;
     int32_t previous = etMemContextS;
@@ -690,7 +690,7 @@ int init_TESObjectCELL_iHoursToRespawnCellCleared()
     SettingT_GameSettingCollection_pCollection->Add(&TESObjectCELL_iHoursToRespawnCellCleared);
     *context = previous;
 
-    return atexit_atonexit(atexit_TESObjectCELL_iHoursToRespawnCellCleared);
+    atexit_atonexit(atexit_TESObjectCELL_iHoursToRespawnCellCleared);
 }
 }   // namespace ns_init_TESObjectCELL_iHoursToRespawnCellCleared
 
@@ -710,13 +710,13 @@ void atexit_TESObjectCELL_sDefaultCellName();
 int atexit_atonexit(void (*callback)());
 
 // src: string sDefaultCellName; registers the game setting and its exit handler.
-int RegisterSDefaultCellName() {
+void RegisterSDefaultCellName() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(TESObjectCELL_sDefaultCellName);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_TESObjectCELL_sDefaultCellName);
+    atexit_atonexit(atexit_TESObjectCELL_sDefaultCellName);
 }
 }   // namespace ns_init_TESObjectCELL_sDefaultCellName
 
@@ -736,13 +736,13 @@ void atexit_TESObjectCELL_sDefaultInteriorCubeMapName();
 int atexit_atonexit(void (*callback)());
 
 // src: string sDefaultCubeMap; registers the game setting and its exit handler.
-int RegisterSDefaultCubeMap() {
+void RegisterSDefaultCubeMap() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(TESObjectCELL_sDefaultInteriorCubeMapName);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_TESObjectCELL_sDefaultInteriorCubeMapName);
+    atexit_atonexit(atexit_TESObjectCELL_sDefaultInteriorCubeMapName);
 }
 }   // namespace ns_init_TESObjectCELL_sDefaultInteriorCubeMapName
 
@@ -987,7 +987,7 @@ extern "C" float vBS2HkScaleSC_TESObjectCELL;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESObjectCELL;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESObjectCELL;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESObjectCELL()
 {
     float v = fBS2HkScaleSC_TESObjectCELL;
@@ -1003,7 +1003,7 @@ extern "C" float vHk2BSScaleSC_TESObjectCELL;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESObjectCELL;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESObjectCELL;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESObjectCELL()
 {
     float v = fHk2BSScaleSC_TESObjectCELL;
@@ -1014,7 +1014,7 @@ void init_bhkConvert_vHk2BSScaleSC_TESObjectCELL()
 
 // @f4 0x142b68fa0
 namespace ns_atexit_TESObjectCELL_AutoWaterListLock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'TESObjectCELL::AutoWaterListLock'
 
 void atexit_TESObjectCELL_AutoWaterListLock()
 {
@@ -1023,7 +1023,7 @@ void atexit_TESObjectCELL_AutoWaterListLock()
 
 // @f4 0x142b68fb0
 namespace ns_atexit_TESObjectCELL_AutoWaterReflectList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESObjectCELL::AutoWaterReflectList'
 
 extern char TESObjectCELL_AutoWaterReflectList;
 void BSSimpleList_dtor(void *object);
@@ -1034,7 +1034,7 @@ void atexit_TESObjectCELL_AutoWaterReflectList() { BSSimpleList_dtor(&TESObjectC
 // @f4 0x142b68fc0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1048,7 +1048,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142b69020
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCELL()
 {
@@ -1056,7 +1056,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCE
 
 // @f4 0x142b69030
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectCELL {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectCELL()
 {
@@ -1065,7 +1065,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESOb
 
 // @f4 0x142b69040
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectCELL {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectCELL()
 {
@@ -1074,7 +1074,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectCEL
 
 // @f4 0x142b69050
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectCELL {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::Data *,BSResource::En...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectCELL()
 {
@@ -1082,7 +1082,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectCELL
 
 // @f4 0x142b69060
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectCELL()
 {
@@ -1090,7 +1090,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectCELL()
 
 // @f4 0x142b69070
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESObjectCELL {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::St...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESObjectCELL()
 {
@@ -1099,7 +1099,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Mode
 
 // @f4 0x142b69080
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectCELL {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectCELL()
 {
@@ -1108,7 +1108,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectCELL(
 
 // @f4 0x142b69090
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectCELL {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectCELL()
 {
@@ -1394,7 +1394,7 @@ void atexit_CellDecalApplier()
 
 // @f4 0x142b69320
 namespace ns_atexit_EMSystemTurfLink_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::EMSystemTurfLink_DO'
 
 extern char EMSystemTurfLink_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -1404,7 +1404,7 @@ void atexit_EMSystemTurfLink_DO() { BGSDefaultObject_dtor(&EMSystemTurfLink_DO);
 
 // @f4 0x142b69330
 namespace ns_atexit_HoursToRespawnCellClearedMult_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::HoursToRespawnCellClearedMult_DO'
 
 extern char HoursToRespawnCellClearedMult_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -1414,7 +1414,7 @@ void atexit_HoursToRespawnCellClearedMult_DO() { BGSDefaultObject_dtor(&HoursToR
 
 // @f4 0x142b69340
 namespace ns_atexit_HoursToRespawnCellMult_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::HoursToRespawnCellMult_DO'
 
 extern char HoursToRespawnCellMult_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -1423,7 +1423,7 @@ void atexit_HoursToRespawnCellMult_DO() { BGSDefaultObject_dtor(&HoursToRespawnC
 }   // namespace ns_atexit_HoursToRespawnCellMult_DO
 
 // @f4 0x142b69350
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::Skip3DLoadOnVertibird_DO'
 
 extern char Skip3DLoadOnVertibird_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -1466,7 +1466,7 @@ void atexit_TESObjectCELL_EnumReferencesCloseToPointFromInterior_checkedcells()
 
 // @f4 0x142b694f0
 namespace ns_atexit_TESObjectCELL_Load3D_dynamicNode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESObjectCELL::Load3D::dynamicNode'
 
 extern char dynamicNode;
 void BSFixedString_dtor(void *object);
@@ -1476,7 +1476,7 @@ void atexit_TESObjectCELL_Load3D_dynamicNode() { BSFixedString_dtor(&dynamicNode
 
 // @f4 0x142b69680
 namespace ns_atexit_CELLJobs_PostRenderUpdateJob_maxStrC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CELLJobs::PostRenderUpdateJob::maxStrC'
 
 extern char maxStrC;
 void BSFixedString_dtor(void *object);
@@ -1486,7 +1486,7 @@ void atexit_CELLJobs_PostRenderUpdateJob_maxStrC() { BSFixedString_dtor(&maxStrC
 
 // @f4 0x142b69690
 namespace ns_atexit_CELLJobs_PostRenderUpdateJob_minStrC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CELLJobs::PostRenderUpdateJob::minStrC'
 
 extern char minStrC;
 void BSFixedString_dtor(void *object);
@@ -1495,7 +1495,7 @@ void atexit_CELLJobs_PostRenderUpdateJob_minStrC() { BSFixedString_dtor(&minStrC
 }   // namespace ns_atexit_CELLJobs_PostRenderUpdateJob_minStrC
 
 // @f4 0x142b696a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::pDrawName'
 
 extern char pDrawName;
 void BSFixedString_dtor(void *object);
@@ -1504,7 +1504,7 @@ void atexit_pDrawName() { BSFixedString_dtor(&pDrawName); }
 
 // @f4 0x142b696b0
 namespace ns_atexit_pMaxHeightPath {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::pMaxHeightPath'
 
 extern char pMaxHeightPath;
 void BSFixedString_dtor(void *object);
@@ -1514,7 +1514,7 @@ void atexit_pMaxHeightPath() { BSFixedString_dtor(&pMaxHeightPath); }
 
 // @f4 0x142b696c0
 namespace ns_atexit_pVisDataPath {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::pVisDataPath'
 
 extern char pVisDataPath;
 void BSFixedString_dtor(void *object);

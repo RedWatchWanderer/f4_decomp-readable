@@ -2614,7 +2614,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -2684,7 +2684,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -2789,7 +2789,7 @@ struct MovementStageDispatch
     void (*initialize)(MovementStage* stage);
     void (*start)(MovementStage* stage);
     void (*stop)(MovementStage* stage);
-    void (*setContext)(MovementStage* stage, MovementContext* context);
+    void (*RegisterWithController)(MovementStage* stage, MovementContext* context);
 };
 
 struct MovementStage
@@ -2806,7 +2806,7 @@ struct StageContextVisitor
 
 uint32_t StageContextVisitor::RegisterWithController_MovementAgent_operator_call(MovementStage* apItem)
 {
-    apItem->dispatch->setContext(apItem, rInterface);
+    apItem->dispatch->RegisterWithController(apItem, rInterface);
     return BSContainer::Continue;
 }
 
@@ -3374,7 +3374,7 @@ extern void VelocityObstacle_ObstacleMovingSphere_dtor(void* object);
 extern void MemoryManager_UpdateInitState(void* allocator, unsigned int* state);
 extern void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
-// src: reasoned name; invokes destruction and optionally frees the object.
+// Original: VelocityObstacle::ObstacleMovingSphere::scalar deleting destructor. src: reasoned name; invokes destruction and optionally frees the object.
 void* DestroyAndOptionallyFreeObject(void* object, unsigned int flags)
 {
     VelocityObstacle_ObstacleMovingSphere_dtor(object);
@@ -3396,7 +3396,7 @@ extern "C" void MemoryManager_Deallocate(void* a, void* b, int c);
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 
-// VelocityObstacle_ObstaclePolygon_scalar_deleting_dtor: staged object, name unknown.
+// Original: VelocityObstacle::ObstaclePolygon::scalar deleting destructor. VelocityObstacle_ObstaclePolygon_scalar_deleting_dtor: staged object.
 void* VelocityObstacle_ObstaclePolygon_scalar_deleting_dtor(void* thisPtr, int arg) {
     VelocityObstacle_ObstaclePolygon_dtor(thisPtr, arg);
     if (arg & 1) {
@@ -3898,7 +3898,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -3976,7 +3976,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -4428,8 +4428,8 @@ void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t aiDestIndex, uint32_t 
 }   // namespace ns_BSTArray_MoveItems_ActiveAgentSmartPtr
 
 // @f4 0x1424f2ad0  bscore/BSTArray.inl:1478
-// src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
-void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): chooses inline or heap data using the storage flag, then moves the requested elements.
+void BSTArray_ActiveArbiterSmartPtr_BSTSmallArrayHeapAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
     reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x8);
@@ -4982,7 +4982,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementControllerAI()
 
 // @f4 0x142c022f0
 namespace ns_atexit_IMovementMessageInterface_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementMessageInterface::TypeString'
 
 extern char IMovementMessageInterface_TypeString;
 void BSFixedString_dtor(void *object);
@@ -4992,7 +4992,7 @@ void atexit_IMovementMessageInterface_TypeString() { BSFixedString_dtor(&IMoveme
 
 // @f4 0x142c02300
 namespace ns_atexit_IMovementMotionDrivenControl_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementMotionDrivenControl::TypeString'
 
 extern char IMovementMotionDrivenControl_TypeString;
 void BSFixedString_dtor(void *object);
@@ -5002,7 +5002,7 @@ void atexit_IMovementMotionDrivenControl_TypeString() { BSFixedString_dtor(&IMov
 
 // @f4 0x142c02310
 namespace ns_atexit_IMovementQueryAnimDeltas_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementQueryAnimDeltas::TypeString'
 
 extern char IMovementQueryAnimDeltas_TypeString;
 void BSFixedString_dtor(void *object);
@@ -5012,7 +5012,7 @@ void atexit_IMovementQueryAnimDeltas_TypeString() { BSFixedString_dtor(&IMovemen
 
 // @f4 0x142c02320
 namespace ns_atexit_IMovementQueryDesiredDeltas_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementQueryDesiredDeltas::TypeString'
 
 extern char IMovementQueryDesiredDeltas_TypeString;
 void BSFixedString_dtor(void *object);
@@ -5022,7 +5022,7 @@ void atexit_IMovementQueryDesiredDeltas_TypeString() { BSFixedString_dtor(&IMove
 
 // @f4 0x142c02330
 namespace ns_atexit_IMovementSelectIdle_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementSelectIdle::TypeString'
 
 extern char IMovementSelectIdle_TypeString;
 void BSFixedString_dtor(void *object);
@@ -5032,7 +5032,7 @@ void atexit_IMovementSelectIdle_TypeString() { BSFixedString_dtor(&IMovementSele
 
 // @f4 0x142c02340
 namespace ns_atexit_IMovementSetTweener_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementSetTweener::TypeString'
 
 extern char IMovementSetTweener_TypeString;
 void BSFixedString_dtor(void *object);
@@ -5042,7 +5042,7 @@ void atexit_IMovementSetTweener_TypeString() { BSFixedString_dtor(&IMovementSetT
 
 // @f4 0x142c02350
 namespace ns_atexit_BSTSingletonImplicit_instance_MovementControllerNullDataTracker {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<MovementControllerNullDataTracker>::QInstance::instance'
 
 extern char IMovementControllerDataTracker_vftable;
 extern void* BSTSingletonImplicit_instance_MovementControllerNullDataTracker;

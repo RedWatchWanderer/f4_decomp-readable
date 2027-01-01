@@ -611,7 +611,7 @@ struct Object {
 };
 
 // BSScript_Object_TryLockForRunning: installs a value in an empty slot (taking a reference), or reports whether the slot already holds it
-// (plain or with the low tag bit).  src: reasoned name (placeholder kept)
+// (plain or with the low tag bit).  src: PDB 1.10.155 (name)
 bool Object::TryLockForRunning(Stack* apStack)
 {
     Stack* previous = (Stack*)_InterlockedCompareExchangePointer(&this->pLockStructure, apStack, 0);
@@ -2405,7 +2405,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObject()
 
 // @f4 0x142c071c0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BSScriptObject;
 void BSFixedString_dtor(void *object);
@@ -2415,7 +2415,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptObject() { BSFixedString
 
 // @f4 0x142c071d0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BSScriptObject;
 void BSFixedString_dtor(void *object);
@@ -2425,7 +2425,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptObject() { BSFixedString
 
 // @f4 0x142c071e0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BSScriptObject;
 void BSFixedString_dtor(void *object);
@@ -2435,7 +2435,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptObject() { BSFixedString_dt
 
 // @f4 0x142c071f0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BSScriptObject;
 void BSFixedString_dtor(void *object);
@@ -2445,7 +2445,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptObject() { BSFixedString_d
 
 // @f4 0x142c07200
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BSScriptObject;
 void BSFixedString_dtor(void *object);

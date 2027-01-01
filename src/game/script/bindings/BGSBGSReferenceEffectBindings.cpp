@@ -284,7 +284,7 @@ void* BSScript_TypeTraits_BGSReferenceEffect_ExtractFromVariable(const void* akV
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x3cu, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x3cu, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -293,7 +293,7 @@ void* BSScript_TypeTraits_BGSReferenceEffect_ExtractFromVariable(const void* akV
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x3cu, handle);
             }
         }
@@ -720,7 +720,7 @@ void init_ScriptShared_sUserFlagConditional_BGSBGSReferenceEffectBindings()
 // @f4 0x142bf8f20
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -735,7 +735,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf8fa0
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_BGSBGSReferenceEffectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_BGSBGSReferenceEffectBindings;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -745,7 +745,7 @@ void atexit_BSAttachTechniques_AttachTechniqueM_BGSBGSReferenceEffectBindings() 
 
 // @f4 0x142bf8fb0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSReferenceEffectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSReferenceEffectBindings;
 void BSFixedString_dtor(void *object);
@@ -755,7 +755,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSReferenceEffectBindings() 
 
 // @f4 0x142bf8fc0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSReferenceEffectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSReferenceEffectBindings;
 void BSFixedString_dtor(void *object);
@@ -765,7 +765,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSReferenceEffectBindings() 
 
 // @f4 0x142bf8fd0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSReferenceEffectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSReferenceEffectBindings;
 void BSFixedString_dtor(void *object);
@@ -775,7 +775,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSReferenceEffectBindings() { B
 
 // @f4 0x142bf8fe0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSReferenceEffectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSReferenceEffectBindings;
 void BSFixedString_dtor(void *object);
@@ -785,7 +785,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSReferenceEffectBindings() { 
 
 // @f4 0x142bf8ff0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSReferenceEffectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSReferenceEffectBindings;
 void BSFixedString_dtor(void *object);
@@ -795,7 +795,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSReferenceEffec
 
 // @f4 0x142bf9000
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSBGSReferenceEffectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSBGSReferenceEffectBindings;
 void BSFixedString_dtor(void *object);

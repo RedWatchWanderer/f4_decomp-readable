@@ -1940,16 +1940,16 @@ public:
     int unk0cc;
     NiPoint3 data_Location;  // 0xd0
 
-    void CombatUtilities_CalculateProjectileTrajectory_Projectile_2(NiPoint3* dir, float factor, NiPoint3* out);
+    bool CombatUtilities_CalculateProjectileTrajectory_Projectile_2(NiPoint3* dir, float factor, NiPoint3* out);
 };
 
 bool CombatUtilities_CalculateProjectileTrajectory(const NiPoint3* from, const NiPoint3* to, float scale, const NiPoint3* dir, float angle, NiPoint3* result);
 
-void Projectile::CombatUtilities_CalculateProjectileTrajectory_Projectile_2(NiPoint3* arLocation, float afHeading, NiPoint3* arTrajectoryLocation) {
+bool Projectile::CombatUtilities_CalculateProjectileTrajectory_Projectile_2(NiPoint3* arLocation, float afHeading, NiPoint3* arTrajectoryLocation) {
     NiPoint3 projectileVelocity;
     GetLinearVelocity(&projectileVelocity);
     float scale = GetGravity();
-    CombatUtilities_CalculateProjectileTrajectory(&data_Location, &projectileVelocity, scale, arLocation, afHeading, arTrajectoryLocation);
+    return CombatUtilities_CalculateProjectileTrajectory(&data_Location, &projectileVelocity, scale, arLocation, afHeading, arTrajectoryLocation);
 }
 }   // namespace ns_CombatUtilities_CalculateProjectileTrajectory_Projectile_2
 
@@ -2358,7 +2358,7 @@ struct Reference
 struct ActorDispatch
 {
     void* actorOperations[0x790 / sizeof(void*)];
-    PlayerTargeting* (*GetTargeting)(Actor* actor);
+    PlayerTargeting* (*GetCombatGroup)(Actor* actor);
 };
 
 struct Actor
@@ -2383,7 +2383,7 @@ bool Actor::CombatUtilities_IsActorFightingTarget(Reference* apTarget)
     bool bresult = false;
     if (this == TESObjectREFR_pPlayerRefr)
     {
-        PlayerTargeting* pcombatGroup = dispatch->GetTargeting(this);
+        PlayerTargeting* pcombatGroup = dispatch->GetCombatGroup(this);
         if (pcombatGroup && CombatGroup_IsTarget(pcombatGroup, apTarget) &&
             Actor_IsPointInAimCone(this, &apTarget->position, DEG_60_CombatUtilities))
         {
@@ -7526,7 +7526,7 @@ struct FindEdgePredicateB
     }
 };
 
-// src: reasoned name (pack has no decoration for 0x1410bce30)
+// src: PDB 1.10.155 (name) (pack has no decoration for 0x1410bce30)
 template <class T, class Functor, class Allocator, class V>
 unsigned int Find(const BSTArray<T, Allocator>& arArray, const V& arValue, unsigned int aiStartIndex, const Functor& arFunctor)
 {
@@ -7584,7 +7584,7 @@ struct FindEdgeFunctor
     }
 };
 
-// src: reasoned name (pack has no decoration for 0x1410bce30)
+// src: PDB 1.10.155 (name) (pack has no decoration for 0x1410bce30)
 template <class T, class Functor, class Allocator, class V>
 unsigned int Find(const BSTArray<T, Allocator>& arArray, const V& arValue, unsigned int aiStartIndex, const Functor& arFunctor)
 {
@@ -7990,7 +7990,7 @@ public:
     EquippedItemData* equipData;
 };
 
-// src: reasoned name (minimum and maximum distances calculated together)
+// src: PDB 1.10.155 (name) (minimum and maximum distances calculated together)
 class CombatRange {
 public:
     float fMinRange;
@@ -10096,7 +10096,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatUtilities()
 // @f4 0x142beb030
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -10111,7 +10111,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142beb090
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatUtilities()
 {
@@ -10119,7 +10119,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatUtili
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatUtilities
 
 // @f4 0x142beb0a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatUtilities()
 {
@@ -10127,7 +10127,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Comba
 
 // @f4 0x142beb0b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatUtilities()
 {
@@ -10136,7 +10136,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatUtilit
 
 // @f4 0x142beb0c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatUtilities()
 {
@@ -10145,7 +10145,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatUtilities()
 
 // @f4 0x142beb0d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatUtilities()
 {
@@ -10154,7 +10154,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatUtilitie
 
 // @f4 0x142beb0e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatUtilities()
 {

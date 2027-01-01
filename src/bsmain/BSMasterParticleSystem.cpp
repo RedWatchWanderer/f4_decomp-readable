@@ -68,7 +68,7 @@ public:
     virtual void Slot2();
     virtual void Slot3();
     virtual void Slot4();
-    virtual uint64_t Slot5(void*, int);
+    virtual uint64_t DoRead(void*, int);
 
     uint64_t m_uiAbsoluteCurrentPos;           // +0x08
 };
@@ -95,7 +95,7 @@ void Cls141cf9dc0::BSMasterParticleSystem_LoadBinary(P2_118* kStream)
 {
     NiNode_LoadBinary(this, kStream);
     Node118* n = kStream->m_pkIstr;
-    uint64_t v = n->Slot5(&usMaxEmitterObj, 2);
+    uint64_t v = n->DoRead(&usMaxEmitterObj, 2);
     n->m_uiAbsoluteCurrentPos += v;
     NiStream_ReadMultipleLinkIDs(kStream);
 }
@@ -605,9 +605,9 @@ struct RenderMethods {
   void *objectMethods[2];
   const NiRTTI *(*getType)(SceneObject *);
   void *sceneMethods[42];
-  void (*render)(SceneObject *, float, unsigned, void *);
+  void (*EmitParticles)(SceneObject *, float, unsigned, void *);
   void *extraMethods[3];
-  void (*select)(SceneObject *, SceneObject *);
+  void (*SetEmitterObj)(SceneObject *, SceneObject *);
 };
 struct SceneObject {
   RenderMethods *methods;
@@ -667,9 +667,9 @@ void BSMasterParticleSystem::BSMasterParticleSystem_EmitParticles(SceneObject *a
     if (pemitterObj->position.distanceSquared(BSShaderManager_spMainCamera->position) >
         100000000.0f)
       break;
-    apEmitter->methods->select(apEmitter, pemitterObj);
+    apEmitter->methods->SetEmitterObj(apEmitter, pemitterObj);
     apEmitter->scale = pemitterObj->scale;
-    apEmitter->methods->render(apEmitter, afTime, auiNumParticlesPerEmitter, apfAges);
+    apEmitter->methods->EmitParticles(apEmitter, afTime, auiNumParticlesPerEmitter, apfAges);
   }
 }
 }   // namespace ns_BSMasterParticleSystem_EmitParticles
@@ -1055,7 +1055,7 @@ bool BSMasterParticleSystem::BSMasterParticleSystem_ChildHasActiveParticles()
 }   // namespace ns_BSMasterParticleSystem_ChildHasActiveParticles
 
 // @f4 0x141cfab10  bsmain/BSMasterParticleSystem.cpp:451
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSMasterParticleSystem::Create
 void BSMasterParticleSystem_CreateObject();
 
 void CreateNS_BSMasterParticleSystem_Create(void)
@@ -1442,7 +1442,7 @@ uint32_t Flags::BSValueNode_GetUsePlayerAdjust() const
 
 // @f4 0x141cfb390  bsmain/BSPSysMultiTargetEmitterCtlr.h:52
 // BSPSysMultiTargetEmitterCtlr_QMaxEmitters: returns the 16-bit value at +0x88.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BSPSysMultiTargetEmitterCtlr {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08

@@ -975,7 +975,7 @@ OwnedRef** NiPointer_ActorKnowledge_operator_assign_DetectionManager(OwnedRef** 
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -992,7 +992,7 @@ OwnedRef** NiPointer_DetectionState_operator_assign_DetectionManager(OwnedRef** 
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -1898,7 +1898,7 @@ void BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator>::RemoveFast(unsi
 
 // @f4 0x140f61cf0  bscore/BSTArray.inl:1173
 namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_RemoveLast {
-// A reference-counted engine object with the count at +0x08.  src: reasoned name
+// A reference-counted engine object with the count at +0x08.  src: PDB 1.10.155 (name)
 struct NiRefObject
 {
     virtual void Unknown0();  // +0x00
@@ -2166,7 +2166,7 @@ void init_bhkConvert_vHk2BSScaleSC_DetectionManager()
 // @f4 0x142be6da0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2181,7 +2181,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be6e00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectionManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectionManager()
 {
@@ -2189,7 +2189,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectionMa
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectionManager
 
 // @f4 0x142be6e10
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectionManager()
 {
@@ -2197,7 +2197,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectionMan
 
 // @f4 0x142be6e20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DetectionManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DetectionManager()
 {
@@ -2206,7 +2206,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DetectionManager(
 
 // @f4 0x142be6e30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DetectionManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DetectionManager()
 {

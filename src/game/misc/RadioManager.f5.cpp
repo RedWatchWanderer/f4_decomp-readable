@@ -632,7 +632,7 @@ public:
 
 
 // src: PC_PDB_2019 (RADIO_DATA)
-// src: reasoned name (the members: the frequency first, the rest cleared on construction)
+// src: PDB 1.10.155 (name) (the members: the frequency first, the rest cleared on construction)
 struct RADIO_DATA
 {
     RADIO_DATA() : fRadioStation(0.0f), fMinWeakSignalRange(0.0f), fMaxWeakSignalRange(0), bIgnoreDistanceCheck(false) {}
@@ -835,7 +835,7 @@ public:
 
 
 // src: PC_PDB_2019 (RADIO_DATA)
-// src: reasoned name (the members: the frequency first, the rest cleared on construction)
+// src: PDB 1.10.155 (name) (the members: the frequency first, the rest cleared on construction)
 struct RADIO_DATA
 {
     RADIO_DATA() : fRadioStation(0.0f), fMinWeakSignalRange(0.0f), fMaxWeakSignalRange(0), bIgnoreDistanceCheck(false) {}

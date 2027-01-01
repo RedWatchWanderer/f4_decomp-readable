@@ -803,7 +803,7 @@ private:
     unsigned int uFlags;
 };
 
-bool EvaluateOptionalQueryCallback(CallbackQueryContext* context, CallbackQueryArgument* argument, float* result);
+bool ActorValueInfo_GetDerivedActorValue(CallbackQueryContext* context, CallbackQueryArgument* argument, float* result);
 
 class ActorValueStorage {
 public:
@@ -869,7 +869,7 @@ float Actor::GetBaseActorValue(const ActorValueInfo& info) const
             factorBaseClassRaceValue = GetActorBase()->GetActorValue(info);
         float fbaseValue = 0.0f;
         if (!info.HasImplicitBaseValue(fbaseValue) && (info.AllowsNPCBaseQuery() || this == TESObjectREFR_pPlayerRefr)) {
-            EvaluateOptionalQueryCallback(const_cast<ActorValueInfo*>(&info), const_cast<Actor*>(this), &fbaseValue);
+            ActorValueInfo_GetDerivedActorValue(const_cast<ActorValueInfo*>(&info), const_cast<Actor*>(this), &fbaseValue);
         }
         fresult = fbaseValue + factorBaseClassRaceValue;
         if (!pSaveLoadGame->IsLoading())
@@ -1441,11 +1441,11 @@ void Actor::ItemChargeModifiedCallback(Actor* apActor, ActorValueInfo const& arI
 // @f4 0x140df7d50  game/ai/Actor_ActorValueOwner.cpp:1399
 namespace ns_Actor_StaminaModifiedCallback {
 void Actor_NotifyOfActorValueChanged(void*, void*);
-void Actor_CheckActorValueDamaged_float(void*, void*);
+void Actor_CheckActorValueDamaged_float(void*, void*, float, float);
 
-void Actor_StaminaModifiedCallback(void* apActor, void* arInfo)
+void Actor_StaminaModifiedCallback(void* apActor, void* arInfo, float afOriginalValue, float afDelta, Actor*)
 {
-    Actor_CheckActorValueDamaged_float(apActor, arInfo);
+    Actor_CheckActorValueDamaged_float(apActor, arInfo, afOriginalValue, afDelta);
     Actor_NotifyOfActorValueChanged(apActor, arInfo);
 }
 }   // namespace ns_Actor_StaminaModifiedCallback
@@ -3091,7 +3091,7 @@ struct ActorValue { // src: PDB 1.10.155
 extern "C" {
 extern const unsigned char BGSActionData_vftable[];
 extern const unsigned char TESActionData_vftable[];
-extern const unsigned char FixedStrings_ActorMobilityNotFullyCrippled[];
+extern BSFixedString FixedStrings_ActorMobilityNotFullyCrippled;
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern BGSKeyword* MobilityInjuredRight_pForm;
@@ -3194,14 +3194,14 @@ SetMovementState:
             apActor->State.uFlags |= 0xE00000;
         }
         IAnimationGraphManagerHolder_SetGraphVariable_bool(&apActor->pAnimationGraphManagerHolder,
-                      (const BSFixedString*)FixedStrings_ActorMobilityNotFullyCrippled, false);
+                      &FixedStrings_ActorMobilityNotFullyCrippled, false);
     }
     else if (uiprevNumInjured == 2 && uicurrentNumInjured < 2)
     {
         if (apActor != TESObjectREFR_pPlayerRefr && Actor_IsKnockedDown(apActor))
             apActor->State.nKnockState = 0;
         IAnimationGraphManagerHolder_SetGraphVariable_bool(&apActor->pAnimationGraphManagerHolder,
-                      (const BSFixedString*)FixedStrings_ActorMobilityNotFullyCrippled, true);
+                      &FixedStrings_ActorMobilityNotFullyCrippled, true);
 
         Data actionData;
         actionData.fData = 0.0f;
@@ -4122,7 +4122,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_HoldWardSpellsActiveEffectVisitor()
 
 // @f4 0x140dfb120  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_HoldWardSpellsActiveEffectVisitor {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -4852,7 +4852,7 @@ struct Member {
     char unknown000[1];
 };
 
-// An object with a member at +0x40.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct ProcessLists {
     char unknown000[0x40];
     Member HighActorHandleArray;
@@ -5469,14 +5469,14 @@ struct Actor
 {
     uint8_t pad0[0x338];
     unsigned char m8; // +0x8
-    void GetBaseActorValueDirect();
+    void GetBaseActorValueDirect(const ActorValueInfo& arInfo, float& arResult);
 };
 
-void ActorValueStorage_GetBaseValueAt(void*);
+void ActorValueStorage_GetBaseValueAt(void*, const ActorValueInfo&, float&);
 
-void Actor::GetBaseActorValueDirect()
+void Actor::GetBaseActorValueDirect(const ActorValueInfo& arInfo, float& arResult)
 {
-    ActorValueStorage_GetBaseValueAt(&m8);
+    ActorValueStorage_GetBaseValueAt(&m8, arInfo, arResult);
 }
 }   // namespace ns_Actor_GetBaseActorValueDirect
 
@@ -5769,10 +5769,11 @@ uint64_t ReadSharedQwordSlot2C0() {
 }   // namespace ns_ActorValue_QRADS_RATE_MULT
 
 // @f4 0x140dfc3a0  shared/ai/ActorValue.h:248
+// src: PDB 1.10.155 name ActorValue::QRAD_HEALTH_MAX.
 extern const uint64_t* BSTSingletonImplicit_ActorValue_QInstance();
 
 // src: REASONED reads the requested slot from the shared object.
-uint64_t ReadSharedQwordSlot1C8() {
+uint64_t ActorValue_QRAD_HEALTH_MAX() {
     return BSTSingletonImplicit_ActorValue_QInstance()[57];
 }
 
@@ -5840,7 +5841,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 // @f4 0x142aa6a10  bscore/BSTScatterTable.h:163
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -6026,7 +6027,7 @@ void init_bhkConvert_vHk2BSScaleSC_Actor_ActorValueOwner()
 // @f4 0x142bde7c0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -6041,7 +6042,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bde820
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_ActorValueOwner {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_ActorValueOwner()
 {
@@ -6049,7 +6050,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_Actor
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_ActorValueOwner
 
 // @f4 0x142bde830
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_ActorValueOwner()
 {
@@ -6057,7 +6058,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_ActorV
 
 // @f4 0x142bde840
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor_ActorValueOwner {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor_ActorValueOwner()
 {
@@ -6066,7 +6067,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor_ActorValueO
 
 // @f4 0x142bde850
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Actor_ActorValueOwner {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Actor_ActorValueOwner()
 {
@@ -6075,7 +6076,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Actor_ActorValueOwne
 
 // @f4 0x142bde860
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_Actor_ActorValueOwner {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_Actor_ActorValueOwner;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);

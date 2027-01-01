@@ -40,6 +40,9 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 
+template <class T, class Allocator> class BSTArray;
+template <int V0> class BSTSmallArrayHeapAllocator;
+
 // @f4 0x141717820  bsanimation/BSUniqueBehaviorServer.cpp:159
 namespace ns_UniqueBehaviorServer_InitSDM {
 // The engine's thread-local guard word used during initialisation.
@@ -196,11 +199,11 @@ bool BSUniqueBehaviorServer_lambda_8a847760_helper_func_cdecl(ManagedObject* con
 }   // namespace ns_BSUniqueBehaviorServer_lambda_8a847760_helper_func_cdecl
 
 // @f4 0x141717b40  bscore/BSScrapArray.inl:84
-void BSTArray_LoadedBehavior_BSScrapArrayAllocator_ctor(void* apThis);
+void BSTArray_LoadedBehavior_BSScrapArrayAllocator_ctor(void* apThis, const BSTArray<LoadedBehavior,BSTSmallArrayHeapAllocator<8> >&);
 
-void* BSScrapArray_LoadedBehavior_ctor(void* apThis)
+void* BSScrapArray_LoadedBehavior_ctor(void* apThis, const BSTArray<LoadedBehavior,BSTSmallArrayHeapAllocator<8> >& aCopy)
 {
-	BSTArray_LoadedBehavior_BSScrapArrayAllocator_ctor(apThis);
+	BSTArray_LoadedBehavior_BSScrapArrayAllocator_ctor(apThis, aCopy);
 	return apThis;
 }
 
@@ -3892,7 +3895,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSUniqueBehaviorServer()
 
 // @f4 0x142bfc9b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSUniqueBehaviorServer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSUniqueBehaviorServer()
 {

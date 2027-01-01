@@ -802,11 +802,10 @@ struct vc0 {
 };
 
 
-void MovementAgentPathFollowerVirtual_IsMoving(__int64 self)
+bool MovementAgentPathFollowerVirtual_IsMoving(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->IsPathing();
-    return;
+    return ((vc0*)((__int64)(self)))->IsPathing();
 }
 
 // @f4 0x142542e60  bspathfinding/MovementAgentPathFollowerVirtual.cpp:609
@@ -1431,7 +1430,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementAgentPathFollowerVirtual(
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementAgentPathFollowerVirtual
 
 // @f4 0x142c03630
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementAgentPathFollowerVirtual'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementAgentPathFollowerVirtual;
@@ -1443,7 +1442,7 @@ void atexit_autoRegisterMovementAgentPathFollowerVirtual()
 
 // @f4 0x142c03640
 namespace ns_atexit_MovementAgentPathFollowerVirtual_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementAgentPathFollowerVirtual::QClassAgentType::typeString'
 
 extern char typeString_MovementAgentPathFollowerVirtual;
 void BSFixedString_dtor(void *object);

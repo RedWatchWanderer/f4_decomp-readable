@@ -687,7 +687,7 @@ template bool BSTDefaultScatterTable<Setting const*, void (__cdecl*)(Setting con
 
 // @f4 0x142bfe350
 namespace ns_atexit_SettingHandlerMap_anonymous_namespace_QSettingEventHandlers_mHandlers {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'SettingHandlerMap::(anonymous namespace)::QSettingEventHandlers::mHandlers'
 
 extern char mHandlers_at_8;
 void BSTScatterTableBase_dtor_Setting_BSTScatterTableHeapAllocator(void *object);

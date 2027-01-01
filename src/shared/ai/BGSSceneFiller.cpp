@@ -46,6 +46,7 @@ bool BGSSceneFiller_lambda_4b841932_operator_call(void* context, ManagedObject* 
 }
 
 // @f4 0x140029fb0  shared/ai/BGSSceneFiller.cpp:48
+// src: PDB 1.10.155 name BGSSceneFillerData::LoadGame.
 struct ActorRecordFields {
     uint32_t actorHandle;
     float LastOnScreenTime;
@@ -57,7 +58,7 @@ void AITimeStamp_LoadGame(float* angle, void* reader);
 void BGSLoadGameBuffer_LoadDataEndian(void* reader, void* destination, uint32_t size, uint32_t elementSize);
 
 // src: REASONED reads an actor handle, an angle and a trailing byte.
-void ReadActorRecordFields(ActorRecordFields* record, void* apLoadGameBuffer) {
+void BGSSceneFillerData_LoadGame(ActorRecordFields* record, void* apLoadGameBuffer) {
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &record->actorHandle);
     AITimeStamp_LoadGame(&record->LastOnScreenTime, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &record->flags, 1, 1);
@@ -527,7 +528,8 @@ float AITimeStamp_ElapsedTime(Object* apThis)
 }
 
 // @f4 0x14002a8a0  bscore/BSTArray.inl:865
-int64_t FUN_0(const int64_t* first, const int64_t* last)
+// src: PDB 1.10.155 name BSTArray::GetIndex.
+int64_t BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_GetIndex(const int64_t* first, const int64_t* last)
 {
     return (*last - *first) / 12;
 }
@@ -758,7 +760,7 @@ extern "C" float vBS2HkScaleSC_BGSSceneFiller;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSSceneFiller;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSSceneFiller;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSSceneFiller()
 {
     float v = fBS2HkScaleSC_BGSSceneFiller;
@@ -773,7 +775,7 @@ extern "C" float vHk2BSScaleSC_BGSSceneFiller;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSSceneFiller;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSSceneFiller;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSSceneFiller()
 {
     float v = fHk2BSScaleSC_BGSSceneFiller;
@@ -823,21 +825,21 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneFiller
 
 // @f4 0x142b524b0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneFiller()
 {
 }
 
 // @f4 0x142b524c0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneFiller()
 {
 }
 
 // @f4 0x142b524d0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneFiller()
 {

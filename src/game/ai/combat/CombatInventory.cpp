@@ -3724,7 +3724,7 @@ struct CombatInventoryResourceManager {
 
 struct Vtbl {
     uint8_t unk00[0x68];
-    bool (*unk68)(void* self, void* a, void* b);
+    bool (*GetResource)(void* self, void* a, void* b);
 };
 
 struct CombatInventoryItem {
@@ -3750,7 +3750,7 @@ extern "C" bool CombatInventoryResourceManager_CheckResource(CombatInventoryReso
     resource.pActorValue = nullptr;
     resource.fValue = 0.0f;
     void* rdx = *reinterpret_cast<void**>(rax);
-    if (vtbl->unk68(apItem, rdx, &resource)) {
+    if (vtbl->GetResource(apItem, rdx, &resource)) {
         CombatInventoryResourceManager_ActorValueEntry* entry = reinterpret_cast<CombatInventoryResourceManager_ActorValueEntry*>(CombatInventoryResourceManager_GetActorValueEntry(self, apItem, resource.pActorValue));
         float xmm2 = resource.fValue;
         float xmm1 = entry->fCurrentValue;
@@ -6719,7 +6719,7 @@ void MemoryManager_Deallocate(void* manager, void* block, bool unaligned);
 extern "C" long _InterlockedDecrement(long volatile* value);
 
 // An engine object with a reference count behind its vtable; the first virtual
-// slot destroys it.  src: reasoned name (the increment/decrement sites agree)
+// slot destroys it.  src: PDB 1.10.155 (name) (the increment/decrement sites agree)
 class TBO_InstanceData {
 public:
     virtual void Destroy(int dispose);   // +0x00
@@ -7123,7 +7123,7 @@ void BSCRC32_GenerateCRC(uint32_t* out, void* key, uint32_t seed, uint32_t flags
 bool BSTScatterTableKernel_SetAt_BGSObjectInstance_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(BSTScatterTableBase* self, void* entries, uint32_t hash, void* key, void* a, void* b);
 void BSTScatterTableBase_Rehash_BGSObjectInstance_BSTSetKeyValuePolicy(BSTScatterTableBase* self);
 
-void BSTScatterTableBase_SetAtImpl_BGSObjectInstance_BSTSetKeyValuePolicy_BSTScatterTableKernel(BSTScatterTableBase* self, void* aKey, void* aValue, void* arPreviousValue)
+bool BSTScatterTableBase_SetAtImpl_BGSObjectInstance_BSTSetKeyValuePolicy_BSTScatterTableKernel(BSTScatterTableBase* self, void* aKey, void* aValue, void* arPreviousValue)
 {
     uint32_t tmp;
     BSCRC32_GenerateCRC(&tmp, aKey, 0x10, 0);
@@ -7133,6 +7133,7 @@ void BSTScatterTableBase_SetAtImpl_BGSObjectInstance_BSTSetKeyValuePolicy_BSTSca
         BSTScatterTableBase_Rehash_BGSObjectInstance_BSTSetKeyValuePolicy(self);
         bresult = BSTScatterTableKernel_SetAt_BGSObjectInstance_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(self, self->pTable, hash, aKey, aValue, arPreviousValue);
     }
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSObjectInstance_BSTSetKeyValuePolicy_BSTScatterTableKernel
 
@@ -7507,11 +7508,11 @@ void* BSTArray_CombatEquippedItem_BSTArrayHeapAllocator_ctor(void* array)
 
 // @f4 0x141049980  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_BGSObjectInstance_unsigned_int_ctor {
-void BSTScatterTableBase_ctor_BGSObjectInstance(void* apThis);
+void BSTScatterTableBase_ctor_BGSObjectInstance(void* apThis, unsigned int);
 
-void* BSTDefaultScatterTable_BGSObjectInstance_unsigned_int_ctor(void* apThis)
+void* BSTDefaultScatterTable_BGSObjectInstance_unsigned_int_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BGSObjectInstance(apThis);
+	BSTScatterTableBase_ctor_BGSObjectInstance(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScatterTable_BGSObjectInstance_unsigned_int_ctor
@@ -7591,11 +7592,11 @@ Object* BSTHashMapBase_ctor_BGSObjectInstance(Object* object, Source* aRhs)
 
 // @f4 0x141049a80  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_BGSObjectInstance {
-void BSTScatterTableBase_ctor_BGSObjectInstance(void* apThis);
+void BSTScatterTableBase_ctor_BGSObjectInstance(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_BGSObjectInstance(void* apThis)
+void* BSTScatterTable_ctor_BGSObjectInstance(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BGSObjectInstance(apThis);
+	BSTScatterTableBase_ctor_BGSObjectInstance(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTScatterTable_ctor_BGSObjectInstance
@@ -7807,11 +7808,11 @@ Object* BSTScatterTableEntry_ctor_BGSObjectInstance_BSTSetKeyValuePolicy(Object*
 
 // @f4 0x141049da0  bscore/bstset.h:29
 namespace ns_BSTSetKeyValuePolicy_BGSObjectInstance_BGSObjectInstance_ctor {
-void BGSObjectInstance_ctor(void* apThis);
+void BGSObjectInstance_ctor(void* apThis, const BGSObjectInstance&);
 
-void* BSTSetKeyValuePolicy_BGSObjectInstance_BGSObjectInstance_ctor(void* apThis)
+void* BSTSetKeyValuePolicy_BGSObjectInstance_BGSObjectInstance_ctor(void* apThis, const BGSObjectInstance& arKey, const BGSObjectInstance&)
 {
-	BGSObjectInstance_ctor(apThis);
+	BGSObjectInstance_ctor(apThis, arKey);
 	return apThis;
 }
 }   // namespace ns_BSTSetKeyValuePolicy_BGSObjectInstance_BGSObjectInstance_ctor
@@ -8503,7 +8504,7 @@ void CombatSortedInventoryItemArray::CombatSortedInventoryItemArray_dtor()
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -8524,7 +8525,7 @@ RefCell42a* NiPointer_CombatInventoryItem_operator_assign(RefCell42a* self, RefC
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -10267,8 +10268,8 @@ float CombatEquipment::QEquipmentScore()
 }   // namespace ns_CombatEquipment_QEquipmentScore
 
 // @f4 0x14104c400  game/ai/combat/CombatInventory.h:115
-// src: REASONED tests whether any selected bits of the field are set.
-bool WordAt1E8HasMaskBits(const layout::CombatInventory* fields, uint16_t mask) {
+// src: PDB 1.10.155 name CombatInventory::QFlag; description (ours): tests whether any selected bits of the field are set.
+bool CombatInventory_QFlag(const layout::CombatInventory* fields, uint16_t mask) {
     return (static_cast<uint16_t>(fields->Flags.Flags) & mask) != 0;
 }
 
@@ -11445,7 +11446,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142bea570
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatInventory {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatInventory()
 {
@@ -11454,7 +11455,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatInven
 
 // @f4 0x142bea580
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatInventory {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatInventory()
 {
@@ -11463,7 +11464,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatInvent
 
 // @f4 0x142bea590
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventory {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventory()
 {
@@ -11471,7 +11472,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventory()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventory
 
 // @f4 0x142bea5a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatInventory()
 {

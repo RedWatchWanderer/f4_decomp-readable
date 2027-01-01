@@ -2662,7 +2662,7 @@ struct HALVTable {
  void* reserved0[60];
  ProfileEvent* (*GetEvent)(void*,unsigned int);
  void* reserved1[14];
- void (*DrawScreenQuad)(void*);
+ void (*drawScreenQuad)(void*);
 };
 inline ProfileEventScope::ProfileEventScope(void* hal,unsigned int type,String name) {
  event=(*static_cast<HALVTable**>(hal))->GetEvent(hal,type);
@@ -2709,7 +2709,7 @@ template<> void ShaderHAL<D3D1x::ShaderManager,D3D1x::ShaderInterface>::Drawable
  D3D1x::ShaderInterface* shader=reinterpret_cast<D3D1x::ShaderInterface*>(bytes+0x374c8);
  const VertexFormat* format=*reinterpret_cast<VertexFormat**>(bytes+0x38660);
  manager->SetDrawableCopyPixelsFill(tex,texgen,target->GetSize(),mvp,mergeAlpha,destAlpha,format,shader,0);
- (*reinterpret_cast<HALVTable**>(this))->DrawScreenQuad(this);
+ (*reinterpret_cast<HALVTable**>(this))->drawScreenQuad(this);
 }
 }
 }

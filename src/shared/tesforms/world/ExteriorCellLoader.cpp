@@ -971,11 +971,12 @@ bool ExteriorCellLoader::CellIsQueued(short aiCellX, short aiCellY) const
 }   // namespace ns_ExteriorCellLoader_CellIsQueued_short
 
 // @f4 0x140392250  shared/tesforms/world/ExteriorCellLoader.cpp:570
+// src: PDB 1.10.155 name ExteriorCellLoader::QueueCellLoad.
 extern void ExteriorCellLoader_QueueCellLoad(void *owner, uint32_t mode, void *object,
     uint16_t kind, uint16_t subtype, uint8_t options, uint32_t extra,
     bool immediate);
 // src: reasoned forwarding with the default mode, extra value and delivery option.
-void DispatchDefaultObjectRequest(void *owner, void *apWorld, uint16_t aiCellX,
+void ExteriorCellLoader_QueueCellLoad(void *owner, void *apWorld, uint16_t aiCellX,
                                   uint16_t aiCellY, uint8_t abFull3D) {
   ExteriorCellLoader_QueueCellLoad(owner, 0, apWorld, aiCellX, aiCellY, abFull3D, IO_TASK_PRIORITY_CRITICAL, false);
 }
@@ -1064,7 +1065,7 @@ struct ExteriorCellLoader
     void FinishLoadingAllQueuedCells();
 };
 
-// src: reasoned name — drains the queue until the two indices meet.
+// src: PDB 1.10.155 (name) — drains the queue until the two indices meet.
 void ExteriorCellLoader::FinishLoadingAllQueuedCells()
 {
     while ((QueuedCellMap_uiSize - QueuedCellMap_uiFree) != 0)
@@ -1777,14 +1778,14 @@ struct Record {
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(DispatchSink* sink, Record* record);
 
 bool ExteriorCellLoader_lambda_89844855_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_ModelDB;
     uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(&dispatcher->sink, record);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(&dispatcher->sink, record);
         record->Ctrl;
     }
     return true;
@@ -1795,7 +1796,7 @@ bool ExteriorCellLoader_lambda_89844855_operator_call(void* unused, Record** aHa
 namespace ns_ExteriorCellLoader_lambda_89844855_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 bool ExteriorCellLoader_lambda_89844855_helper_func_cdecl(ManagedObject* const& aHandle)
@@ -1804,7 +1805,7 @@ bool ExteriorCellLoader_lambda_89844855_helper_func_cdecl(ManagedObject* const& 
     ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
@@ -3295,7 +3296,7 @@ struct BSTObjectArena {
 };
 
 // Releases queued smart pointers and optionally frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -3813,7 +3814,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ExteriorCellLoader()
 // @f4 0x142b686a0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3828,7 +3829,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b68700
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExteriorCellLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExteriorCellLoader()
 {
@@ -3837,7 +3838,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExteriorCel
 
 // @f4 0x142b68710
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExteriorCellLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExteriorCellLoader()
 {
@@ -3846,7 +3847,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Exter
 
 // @f4 0x142b68720
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExteriorCellLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExteriorCellLoader()
 {
@@ -3854,7 +3855,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExteriorCell
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExteriorCellLoader
 
 // @f4 0x142b68730
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::Data *,BSResource::En...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_ExteriorCellLoader()
 {
@@ -3862,7 +3863,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data
 
 // @f4 0x142b68740
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_ExteriorCellLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::St...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_ExteriorCellLoader()
 {
@@ -3871,7 +3872,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Mode
 
 // @f4 0x142b68750
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExteriorCellLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExteriorCellLoader()
 {
@@ -3880,7 +3881,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExteriorCellLo
 
 // @f4 0x142b68760
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExteriorCellLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExteriorCellLoader()
 {

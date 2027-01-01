@@ -312,7 +312,7 @@ extern uint8_t  FixedStrings_strOpenString;
 extern uint8_t  FixedStrings_strCloseString;
 extern bool     bAnimateDoorPhysics_uValue_str;
 extern void*    pPlayer;
-extern void*    TaskQueueInterface_pInstance;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 struct RefPtr
@@ -1789,7 +1789,7 @@ BSAutoCloseController::~BSAutoCloseController()
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1810,7 +1810,7 @@ RefCell42a* NiPointer_NiTimeController_operator_assign(RefCell42a* self, RefCoun
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2182,7 +2182,7 @@ void* FixedStrings_QOpenString()
 }   // namespace ns_FixedStrings_QOpenString
 
 // @f4 0x140145300  shared/tesforms/objects/TESObjectDOOR.h:108
-// An object with packed flags at +0x130.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct TESObjectDOOR {
     char unknown000[0x130];
     uint8_t cFlags;
@@ -2764,7 +2764,7 @@ extern "C" float vBS2HkScaleSC_BGSOpenCloseForm;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSOpenCloseForm;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSOpenCloseForm;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSOpenCloseForm()
 {
     float v = fBS2HkScaleSC_BGSOpenCloseForm;
@@ -2780,7 +2780,7 @@ extern "C" float vHk2BSScaleSC_BGSOpenCloseForm;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSOpenCloseForm;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSOpenCloseForm;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSOpenCloseForm()
 {
     float v = fHk2BSScaleSC_BGSOpenCloseForm;
@@ -2792,7 +2792,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSOpenCloseForm()
 
 // @f4 0x142b573d0
 namespace ns_atexit_BGSOpenCloseForm_CloseStringSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSOpenCloseForm::CloseStringSC'
 
 extern char BGSOpenCloseForm_CloseStringSC;
 void BSFixedString_dtor(void *object);
@@ -2818,7 +2818,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -2835,7 +2835,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b57490
 namespace ns_atexit_BGSOpenCloseForm_OpenStringSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSOpenCloseForm::OpenStringSC'
 
 extern char BGSOpenCloseForm_OpenStringSC;
 void BSFixedString_dtor(void *object);
@@ -2844,7 +2844,7 @@ void atexit_BGSOpenCloseForm_OpenStringSC() { BSFixedString_dtor(&BGSOpenCloseFo
 }   // namespace ns_atexit_BGSOpenCloseForm_OpenStringSC
 
 // @f4 0x142b574a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'OpenCloseStringSC'
 
 extern char OpenCloseStringSC;
 void BSFixedString_dtor(void *object);
@@ -2853,7 +2853,7 @@ void atexit_OpenCloseStringSC() { BSFixedString_dtor(&OpenCloseStringSC); }
 
 // @f4 0x142b574b0
 namespace ns_atexit_QueuedStateChanges {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QueuedStateChanges'
 
 extern char QueuedStateChanges_at_8;
 void BSTScatterTableBase_dtor_TESObjectREFR_bool_BSTScatterTableHeapAllocator(void *object);
@@ -2863,7 +2863,7 @@ void atexit_QueuedStateChanges() { BSTScatterTableBase_dtor_TESObjectREFR_bool_B
 
 // @f4 0x142b57540
 namespace ns_atexit_sCloseEvent {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'sCloseEvent'
 
 extern char sCloseEvent;
 void BSFixedString_dtor(void *object);
@@ -2873,7 +2873,7 @@ void atexit_sCloseEvent() { BSFixedString_dtor(&sCloseEvent); }
 
 // @f4 0x142b57550
 namespace ns_atexit_sOpenEvent {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'sOpenEvent'
 
 extern char sOpenEvent;
 void BSFixedString_dtor(void *object);
@@ -2882,7 +2882,7 @@ void atexit_sOpenEvent() { BSFixedString_dtor(&sOpenEvent); }
 }   // namespace ns_atexit_sOpenEvent
 
 // @f4 0x142b57560
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'sStartCloseEvent'
 
 extern char sStartCloseEvent;
 void BSFixedString_dtor(void *object);
@@ -2891,7 +2891,7 @@ void atexit_sStartCloseEvent() { BSFixedString_dtor(&sStartCloseEvent); }
 
 // @f4 0x142b57570
 namespace ns_atexit_sStartOpenEvent {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'sStartOpenEvent'
 
 extern char sStartOpenEvent;
 void BSFixedString_dtor(void *object);

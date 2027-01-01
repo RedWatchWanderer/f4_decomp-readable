@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141dee2b0  Havok/physics/physics/classes/reflections/hknpTriangleShapeReflection.cpp:63
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hknpTriangleShape_ctor(void* apThis);
 
@@ -19,7 +19,7 @@ void finishLoadedObjecthknpTriangleShape(void* apThis)
 
 // @f4 0x141dee2d0  Havok/physics/physics/classes/reflections/hknpTriangleShapeReflection.cpp:69
 namespace ns_cleanupLoadedObjecthknpTriangleShape {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpTriangleShape;
 

@@ -3348,7 +3348,7 @@ struct MemoryHeap
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void* unk50(uint32_t kind, uint32_t param);
+    virtual void* Alloc(uint32_t kind, uint32_t param);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3369,7 +3369,7 @@ static inline void AssignRefField(void*& destField, void* const& incoming)
 
 LoadStates* LoadStates::CloneForImport()
 {
-    void* finder = Scaleform_Memory_pGlobalHeap->unk50(0x50, 0);
+    void* finder = Scaleform_Memory_pGlobalHeap->Alloc(0x50, 0);
     LoadStates* dest = 0;
     void* converted;
     if (finder)
@@ -3377,7 +3377,7 @@ LoadStates* LoadStates::CloneForImport()
     else
         converted = 0;
 
-    void* maker = Scaleform_Memory_pGlobalHeap->unk50(0x90, 0);
+    void* maker = Scaleform_Memory_pGlobalHeap->Alloc(0x90, 0);
     if (maker)
     {
         dest = (LoadStates*)Scaleform_GFx_LoadStates_ctor(maker);
@@ -3499,7 +3499,7 @@ void LoadProcess::CommitFrameTags() {
 struct ChildObject
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void AddRef();
 };
 
 struct MainObject
@@ -3526,7 +3526,7 @@ ChildObject* Scaleform_Render_WrapperImageSource_CreateCompatibleImage(MainObjec
 {
     if (object->unk58())
     {
-        object->pDelegate->unk08();
+        object->pDelegate->AddRef();
         return object->pDelegate;
     }
     return Scaleform_Render_ImageSource_CreateCompatibleImage(object, arg);
@@ -4596,7 +4596,7 @@ void init_Scaleform_GFx_static_inst()
 }
 
 // @f4 0x142c01720
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::GFx::ImageFileResourceCreator::CreateImageFileResourceData::inst'
 
 extern char Scaleform_GFx_ResourceData_DataInterface_vftable;
 extern void* inst_GFx_LoadProcess;
@@ -4607,7 +4607,7 @@ void atexit_Scaleform_GFx_ImageFileResourceCreator_CreateImageFileResourceData_i
 }
 
 // @f4 0x142c01730
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::GFx::ImageResourceCreator::CreateImageResourceData::inst'
 
 extern char Scaleform_GFx_ResourceData_DataInterface_vftable;
 extern void* inst_GFx_LoadProcess_2;
@@ -4618,7 +4618,7 @@ void atexit_Scaleform_GFx_ImageResourceCreator_CreateImageResourceData_inst()
 }
 
 // @f4 0x142c01740
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::GFx::SubImageResourceCreator::CreateSubImageResourceData::inst'
 
 extern char Scaleform_GFx_ResourceData_DataInterface_vftable;
 extern void* inst_GFx_LoadProcess_3;
@@ -4629,7 +4629,7 @@ void atexit_Scaleform_GFx_SubImageResourceCreator_CreateSubImageResourceData_ins
 }
 
 // @f4 0x142c01750
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::GFx::static_inst'
 
 extern char Scaleform_GFx_ResourceData_DataInterface_vftable;
 extern void* static_inst;

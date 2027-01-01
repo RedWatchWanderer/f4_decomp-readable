@@ -328,7 +328,7 @@ namespace ns_bhkNPCollisionObject_RemoveFromWorld {
 struct Part;
 void bhkPhysicsSystem_RemoveFromWorld(Part* part);
 
-// An object with an optional part at +0x20.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct bhkNPCollisionObject {
     char unknown000[0x20];
     Part* spSystem;
@@ -571,7 +571,7 @@ void* bhkPhysicsSystem_getWorld(Part* part)
 int bhkPhysicsSystem_getWorld(Part* part);
 #endif
 
-// An object with an optional part at +0x20.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct bhkNPCollisionObject {
     char unknown000[0x20];
     Part* spSystem;
@@ -610,7 +610,7 @@ void* bhkPhysicsSystem_accessWorld(Part* part)
 int bhkPhysicsSystem_accessWorld(Part* part);
 #endif
 
-// An object with an optional part at +0x20.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct bhkNPCollisionObject {
     char unknown000[0x20];
     Part* spSystem;
@@ -714,7 +714,7 @@ extern "C" void* bhkPhysicsSystem_accessWorld(void* context);
 // Applies the limit and callback to the object.  src: reasoned name
 extern "C" void hknpBSWorld_setBodyLinearVelocity(void* object, int value, void* callback);
 
-// The context: the object at 0x20 and a flag at 0x28.  src: reasoned name
+// The context: the object at 0x20 and a flag at 0x28.  src: PDB 1.10.155 (name)
 struct bhkNPCollisionObject {
     char pad00[0x20];
     void* spSystem;     // 0x20

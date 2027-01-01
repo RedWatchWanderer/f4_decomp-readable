@@ -669,7 +669,7 @@ struct Sky {
 extern "C" GlobalObject* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 extern "C" void Sky_ForceWeather(Sky* self, void* a2, bool a3, bool a4);
 
-// Attaches or clears the attachment flags.  src: reasoned name
+// Attaches or clears the attachment flags.  src: PDB 1.10.155 (name)
 void Sky::SetWeatherExternal(TESWeather* apWeather, bool abOverride, bool abAccelerate)
 {
     if (pCurrentWeather != NULL)
@@ -2054,7 +2054,7 @@ struct BSSimpleList_SkySound_ptr
     BSSimpleList_SkySound_ptr* m_pkNext;    // 0x08
 };
 
-// The object holding the list.  src: reasoned name
+// The object holding the list.  src: PDB 1.10.155 (name)
 struct Sky
 {
     char pad000[0x370];
@@ -2063,7 +2063,7 @@ struct Sky
 };
 
 // Applies every record in the list, stopping at the first empty node.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void Sky::StopPlayingAllWeatherSounds()
 {
     for (BSSimpleList_SkySound_ptr* pCurrentNode = pSkySoundList; pCurrentNode != NULL; pCurrentNode = pCurrentNode->m_pkNext)
@@ -4566,7 +4566,7 @@ OwnedRef** NiPointer_ReferenceEffect_operator_assign_Sky(OwnedRef** destination,
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -4578,7 +4578,7 @@ OwnedRef** NiPointer_ReferenceEffect_operator_assign_Sky(OwnedRef** destination,
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -4599,7 +4599,7 @@ RefCell42a* NiPointer_ReferenceEffect_operator_assign_Sky_2(RefCell42a* self, Re
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5332,14 +5332,14 @@ struct TESClimate
 {
     uint8_t pad0[0x50];
     unsigned char m50; // +0x50
-    void GetWeatherOfType();
+    void GetWeatherOfType(unsigned int auiFlagNum);
 };
 
-void TESWeatherList_GetWeatherOfType(void*);
+void TESWeatherList_GetWeatherOfType(void*, unsigned int);
 
-void TESClimate::GetWeatherOfType()
+void TESClimate::GetWeatherOfType(unsigned int auiFlagNum)
 {
-    TESWeatherList_GetWeatherOfType(&m50);
+    TESWeatherList_GetWeatherOfType(&m50, auiFlagNum);
 }
 }   // namespace ns_TESClimate_GetWeatherOfType
 
@@ -5540,7 +5540,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sky
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sky() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sky() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -5549,21 +5549,21 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sky() 
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sky);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sky);
 }
 
 // @f4 0x1429da5a0  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Sky(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Sky(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429da5b0  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -5579,8 +5579,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sky {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sky;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sky(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sky);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sky(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sky);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sky
 
@@ -5589,8 +5589,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sky;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sky(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sky);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sky(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sky);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sky
 
@@ -5599,8 +5599,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sky {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sky;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sky(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sky);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sky(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sky);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sky
 
@@ -5609,8 +5609,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sky {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sky;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sky(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sky);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sky(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sky);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sky
 
@@ -5619,8 +5619,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Sky {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Sky;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Sky(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Sky);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Sky(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Sky);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Sky
 
@@ -5665,8 +5665,8 @@ void InitGameSetting_fDaytimeColorExtension()
 extern uint8_t atexit_BSAttachTechniques_AttachTechniqueM_Sky;
 void* atexit_atonexit(void*);
 
-void* init_BSAttachTechniques_AttachTechniqueM_Sky(void) {
-    return atexit_atonexit(&atexit_BSAttachTechniques_AttachTechniqueM_Sky);
+void init_BSAttachTechniques_AttachTechniqueM_Sky(void) {
+    atexit_atonexit(&atexit_BSAttachTechniques_AttachTechniqueM_Sky);
 }
 
 // @f4 0x1429da6d0  bscore/bscoremath.h:47
@@ -5743,10 +5743,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_Sky {
 extern float fHk2BSScaleSC_Sky;
 extern float fBS2HkScaleSC_Sky;
 
-float init_bhkConvert_fBS2HkScaleSC_Sky()
+void init_bhkConvert_fBS2HkScaleSC_Sky()
 {
     fBS2HkScaleSC_Sky = 1.0f / fHk2BSScaleSC_Sky;
-    return 1.0f / fHk2BSScaleSC_Sky;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Sky
 
@@ -5754,10 +5753,9 @@ float init_bhkConvert_fBS2HkScaleSC_Sky()
 extern float fUnderwaterFullDepth_uValue_str;
 extern float fFullDepthReciprocal;
 
-float init_fFullDepthReciprocal()
+void init_fFullDepthReciprocal()
 {
     fFullDepthReciprocal = 1.0f / fUnderwaterFullDepth_uValue_str;
-    return 1.0f / fUnderwaterFullDepth_uValue_str;
 }
 
 // @f4 0x1429dad20  bspathfinding/MovementDefines.h:247
@@ -5887,7 +5885,7 @@ extern float vHk2BSScaleSC_Sky;
 extern float vHk2BSScaleSC_m128_f32_1_Sky;
 extern float vHk2BSScaleSC_m128_f32_2_Sky;
 
-// Copies the default value into the three components.  src: reasoned name
+// Copies the default value into the three components.  Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name
 void Globals_InitDefaultVector()
 {
     float value = fHk2BSScaleSC_Sky;
@@ -5900,7 +5898,7 @@ void Globals_InitDefaultVector()
 // @f4 0x142b70ac0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -5915,7 +5913,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b70b20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sky {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sky()
 {
@@ -5924,7 +5922,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sky()
 
 // @f4 0x142b70b30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sky {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sky()
 {
@@ -5932,7 +5930,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sky()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sky
 
 // @f4 0x142b70b40
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sky()
 {
@@ -5940,7 +5938,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sky()
 
 // @f4 0x142b70b50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sky {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sky()
 {
@@ -5949,7 +5947,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sky()
 
 // @f4 0x142b70b60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Sky {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Sky()
 {
@@ -5987,7 +5985,7 @@ void SettingDestructor_fDaytimeColorExtension()
 
 // @f4 0x142b70bb0
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_Sky {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_Sky;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -5997,7 +5995,7 @@ void atexit_BSAttachTechniques_AttachTechniqueM_Sky() { BSTScatterTableBase_dtor
 
 // @f4 0x142b70bc0
 namespace ns_atexit_VertibirdWeather_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'VertibirdWeather_DO'
 
 extern char VertibirdWeather_DO;
 void BGSDefaultObject_dtor(void *object);

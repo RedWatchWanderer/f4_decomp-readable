@@ -119,7 +119,7 @@ uint32_t BGSGameWarningsHandler_GameWarningsSink_ProcessEvent(char* self, char* 
 // @f4 0x142a9b040  Scaleform/src/kernel/sf_array.h:61
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -142,7 +142,7 @@ void RegisterExitDestructor_BGSGameWarningsHandler_GameWarningsSink()
 }
 
 // @f4 0x142bd7540
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSGameWarningsHandler::GWSInstance'
 
 extern char BSTEventSink_BSCoreMessage_Event_vftable;
 extern void* BGSGameWarningsHandler_GWSInstance;

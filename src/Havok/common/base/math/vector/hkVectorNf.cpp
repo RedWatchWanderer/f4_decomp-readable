@@ -410,11 +410,11 @@ void hkVectorNf::set(void* v, int size)
 // @f4 0x1419b91b0  Havok/common/base/math/vector/hkVectorNf.cpp:107
 namespace ns_hkVectorNf_setSizeAndZero {
 void hkVectorNf_setZero(void*);
-void hkVectorNf_setSize(void*);
+void hkVectorNf_setSize(void*, int);
 
-void hkVectorNf_setSizeAndZero(void* apArg1)
+void hkVectorNf_setSizeAndZero(void* apArg1, int size)
 {
-    hkVectorNf_setSize(apArg1);
+    hkVectorNf_setSize(apArg1, size);
     hkVectorNf_setZero(apArg1);
 }
 }   // namespace ns_hkVectorNf_setSizeAndZero

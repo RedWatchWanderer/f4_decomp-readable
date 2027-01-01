@@ -523,14 +523,14 @@ struct Scaleform_Render_ArrayPaged
     Cell** Pages;
 };
 
-void Scaleform_Render_ArrayPaged_allocPage_Rasterizer(Scaleform_Render_ArrayPaged* object, uint64_t blockIndex);
+void Scaleform_Render_ArrayPaged_Cell_allocPage(Scaleform_Render_ArrayPaged* object, uint64_t blockIndex);
 
 void Scaleform_Render_ArrayPaged_PushBack_Rasterizer(Scaleform_Render_ArrayPaged* object, const Cell* val)
 {
     uint64_t blockIndex = object->Size >> 4;
     if (blockIndex >= object->NumPages)
     {
-        Scaleform_Render_ArrayPaged_allocPage_Rasterizer(object, blockIndex);
+        Scaleform_Render_ArrayPaged_Cell_allocPage(object, blockIndex);
     }
     uint32_t slot = (uint32_t)object->Size & 0xf;
     Cell* block = object->Pages[blockIndex];
@@ -1182,6 +1182,7 @@ void Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_SortedY_Zero(Targe
 }
 
 // @f4 0x142452c60  Scaleform/render/render_containers.h:250
+// src: PDB 1.10.155 name Scaleform::Render::ArrayPaged::allocPage.
 namespace ns_InsertArenaPointerTableBlockOfSize100 {
 struct Cell;
 class LinearHeap;
@@ -1197,7 +1198,7 @@ struct Scaleform_Render_ArrayPaged   // the members used here
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSize100(Scaleform_Render_ArrayPaged* fields, size_t index) {
+void Scaleform_Render_ArrayPaged_Cell_allocPage(Scaleform_Render_ArrayPaged* fields, size_t index) {
     if (index >= fields->MaxPages) {
         if (fields->Pages) {
             void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 16 * fields->MaxPages);
@@ -1237,14 +1238,14 @@ struct Scaleform_Render_ArrayPaged
     Cell** Pages;
 };
 
-void Scaleform_Render_ArrayPaged_allocPage_Rasterizer(Scaleform_Render_ArrayPaged* object, uint64_t blockIndex);
+void Scaleform_Render_ArrayPaged_Cell_allocPage(Scaleform_Render_ArrayPaged* object, uint64_t blockIndex);
 
 Cell* Scaleform_Render_ArrayPaged_dataPtr_Rasterizer(Scaleform_Render_ArrayPaged* object)
 {
     uint64_t blockIndex = object->Size >> 4;
     if (blockIndex >= object->NumPages)
     {
-        Scaleform_Render_ArrayPaged_allocPage_Rasterizer(object, blockIndex);
+        Scaleform_Render_ArrayPaged_Cell_allocPage(object, blockIndex);
     }
     uint32_t slot = (uint32_t)object->Size & 0xf;
     Cell* block = object->Pages[blockIndex];

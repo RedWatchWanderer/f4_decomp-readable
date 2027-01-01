@@ -217,21 +217,21 @@ void Scaleform_Render_StateData_Interface_Value_AddRef()
 
 // @f4 0x1423264d0  Scaleform/render/Render_States.cpp:123
 class PinnedArrayAllocator;
-void Scaleform_Render_FilterSet_GetFilter(PinnedArrayAllocator* allocator);
+void Scaleform_Render_FilterSet_GetFilter(PinnedArrayAllocator* allocator, unsigned __int64);
 
 class PinnedArrayAllocatorFunctor
 {
 public:
-    void Scaleform_Render_FilterState_GetFilter();
+    void Scaleform_Render_FilterState_GetFilter(unsigned __int64 index);
 
 private:
     const void* vtable;
     PinnedArrayAllocator* allocator;
 };
 
-void PinnedArrayAllocatorFunctor::Scaleform_Render_FilterState_GetFilter()
+void PinnedArrayAllocatorFunctor::Scaleform_Render_FilterState_GetFilter(unsigned __int64 index)
 {
-    Scaleform_Render_FilterSet_GetFilter(allocator);
+    Scaleform_Render_FilterSet_GetFilter(allocator, index);
 }
 
 // @f4 0x1423264e0  Scaleform/render/Render_States.cpp:118
@@ -270,9 +270,10 @@ void Scaleform_Render_StateData_InitDefaultStates_ForceLink()
 }
 
 // @f4 0x142326520  Scaleform/render/Render_States.cpp:36
-// True for the values 2, 7, 13 and 14.  src: reasoned name
+// src: PDB 1.10.155 name Scaleform::Render::BlendState::IsTargetAllocationNeededForBlendMode.
+// True for the values 2, 7, 13 and 14.
 // What the values stand for is not known yet.
-bool IsInValueSet2_7_13_14(unsigned int value)
+bool Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode(unsigned int value)
 {
     switch (value) {
     case 2:
@@ -517,7 +518,7 @@ void init_Scaleform_Render_StateNone_InterfaceImpl()
 
 // @f4 0x142c01850
 namespace ns_atexit_Scaleform_Render_BlendState_InterfaceImpl {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::BlendState::InterfaceImpl'
 
 extern char Scaleform_Render_StateData_Interface_vftable;
 extern void* Scaleform_Render_BlendState_InterfaceImpl;
@@ -530,7 +531,7 @@ void atexit_Scaleform_Render_BlendState_InterfaceImpl()
 
 // @f4 0x142c01860
 namespace ns_atexit_Scaleform_Render_FilterState_InterfaceImpl {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::FilterState::InterfaceImpl'
 
 extern char Scaleform_Render_StateData_Interface_vftable;
 extern void* Scaleform_Render_FilterState_InterfaceImpl;
@@ -543,7 +544,7 @@ void atexit_Scaleform_Render_FilterState_InterfaceImpl()
 
 // @f4 0x142c01870
 namespace ns_atexit_Scaleform_Render_Internal_MaskOwnerState_InterfaceImpl {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::Internal_MaskOwnerState::InterfaceImpl'
 
 extern char Scaleform_Render_StateData_Interface_vftable;
 extern void* Scaleform_Render_Internal_MaskOwnerState_InterfaceImpl;
@@ -556,7 +557,7 @@ void atexit_Scaleform_Render_Internal_MaskOwnerState_InterfaceImpl()
 
 // @f4 0x142c01880
 namespace ns_atexit_Scaleform_Render_MaskNodeState_InterfaceImpl {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::MaskNodeState::InterfaceImpl'
 
 extern char Scaleform_Render_StateData_Interface_vftable;
 extern void* Scaleform_Render_MaskNodeState_InterfaceImpl;
@@ -569,7 +570,7 @@ void atexit_Scaleform_Render_MaskNodeState_InterfaceImpl()
 
 // @f4 0x142c01890
 namespace ns_atexit_Scaleform_Render_OrigNodeBoundsState_InterfaceImpl {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::OrigNodeBoundsState::InterfaceImpl'
 
 extern char Scaleform_Render_StateData_Interface_vftable;
 extern void* Scaleform_Render_OrigNodeBoundsState_InterfaceImpl;
@@ -582,7 +583,7 @@ void atexit_Scaleform_Render_OrigNodeBoundsState_InterfaceImpl()
 
 // @f4 0x142c018a0
 namespace ns_atexit_Scaleform_Render_OrigScale9ParentState_InterfaceImpl {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::OrigScale9ParentState::InterfaceImpl'
 
 extern char Scaleform_Render_StateData_Interface_vftable;
 extern void* Scaleform_Render_OrigScale9ParentState_InterfaceImpl;
@@ -595,7 +596,7 @@ void atexit_Scaleform_Render_OrigScale9ParentState_InterfaceImpl()
 
 // @f4 0x142c018b0
 namespace ns_atexit_Scaleform_Render_ProjectionMatrix3DState_InterfaceImpl {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::ProjectionMatrix3DState::InterfaceImpl'
 
 extern char Scaleform_Render_StateData_Interface_vftable;
 extern void* Scaleform_Render_ProjectionMatrix3DState_InterfaceImpl;
@@ -607,7 +608,7 @@ void atexit_Scaleform_Render_ProjectionMatrix3DState_InterfaceImpl()
 }   // namespace ns_atexit_Scaleform_Render_ProjectionMatrix3DState_InterfaceImpl
 
 // @f4 0x142c018c0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::Scale9State::InterfaceImpl'
 
 extern char Scaleform_Render_StateData_Interface_vftable;
 extern void* Scaleform_Render_Scale9State_InterfaceImpl;
@@ -619,7 +620,7 @@ void atexit_Scaleform_Render_Scale9State_InterfaceImpl()
 
 // @f4 0x142c018d0
 namespace ns_atexit_Scaleform_Render_UserDataState_InterfaceImpl {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::UserDataState::InterfaceImpl'
 
 extern char Scaleform_Render_StateData_Interface_vftable;
 extern void* Scaleform_Render_UserDataState_InterfaceImpl;
@@ -632,7 +633,7 @@ void atexit_Scaleform_Render_UserDataState_InterfaceImpl()
 
 // @f4 0x142c018e0
 namespace ns_atexit_Scaleform_Render_ViewMatrix3DState_InterfaceImpl {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::ViewMatrix3DState::InterfaceImpl'
 
 extern char Scaleform_Render_StateData_Interface_vftable;
 extern void* Scaleform_Render_ViewMatrix3DState_InterfaceImpl;
@@ -645,7 +646,7 @@ void atexit_Scaleform_Render_ViewMatrix3DState_InterfaceImpl()
 
 // @f4 0x142c018f0
 namespace ns_atexit_Scaleform_Render_StateNone_InterfaceImpl {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::StateNone_InterfaceImpl'
 
 extern char Scaleform_Render_StateData_Interface_vftable;
 extern void* Scaleform_Render_StateNone_InterfaceImpl;

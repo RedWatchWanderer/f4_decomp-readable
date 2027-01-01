@@ -12,7 +12,7 @@
 #include "shared/ASStringNode.h"
 
 // @f4 0x14222c460  Scaleform/gfx/as3/obj/events/as3_obj_events_timerevent.cpp:59
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl_events::TimerEvent::toString
 void Scaleform_GFx_AS3_Instances_fl_events_Event_toString();
 
 void Scaleform_GFx_AS3_Instances_fl_events_TimerEvent_toString(void)
@@ -583,7 +583,7 @@ typedef void (ScaleformInstance::*ScaleformInstanceMethod)(void* result);
 
 extern ScaleformInstanceMethod Scaleform_GFx_AS3_ThunkFunc0_Method_AppLifecycleEvent_Object;
 
-// src: reasoned name. Static initializer (CRT .CRT$XC table entry) of a member function pointer global.
+// Original: dynamic initializer for 'Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Instances::fl_events::AppLifecycleEvent,0,Scaleform::GFx::AS3::S...'. src: reasoned name. Static initializer (CRT .CRT$XC table entry) of a member function pointer global.
 void InitMethodPointer()
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_AppLifecycleEvent_Object = &ScaleformInstance::Scaleform_GFx_AS3_Instances_fl_events_AppLifecycleEvent_statusGet;
@@ -652,7 +652,7 @@ typedef void (ScaleformInstance::*ScaleformInstanceMethod)(void* result);
 
 extern ScaleformInstanceMethod Scaleform_GFx_AS3_ThunkFunc0_Method_ErrorEvent_long;
 
-// src: reasoned name. Static initializer (CRT .CRT$XC table entry) of a member function pointer global.
+// Original: dynamic initializer for 'Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Instances::fl_events::ErrorEvent,0,long>::Method'. src: reasoned name. Static initializer (CRT .CRT$XC table entry) of a member function pointer global.
 void InitMethodPointer()
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_ErrorEvent_long = &ScaleformInstance::Scaleform_GFx_AS3_Instances_fl_events_ErrorEvent_errorIDGet;
@@ -685,7 +685,7 @@ typedef void (ScaleformInstance::*ScaleformInstanceMethod)(void* result);
 
 extern ScaleformInstanceMethod Scaleform_GFx_AS3_ThunkFunc0_Method_Event_1;
 
-// src: reasoned name. Static initializer (CRT .CRT$XC table entry) of a member function pointer global.
+// Original: dynamic initializer for 'Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Instances::fl_events::Event,1,bool>::Method'. src: reasoned name. Static initializer (CRT .CRT$XC table entry) of a member function pointer global.
 void InitMethodPointer()
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Event_1 = &ScaleformInstance::Scaleform_GFx_AS3_Instances_fl_events_Event_cancelableGet;
@@ -718,7 +718,7 @@ typedef void (ScaleformInstance::*ScaleformInstanceMethod)(void* result);
 
 extern ScaleformInstanceMethod Scaleform_GFx_AS3_ThunkFunc0_Method_Event_2_Object;
 
-// src: reasoned name. Static initializer (CRT .CRT$XC table entry) of a member function pointer global.
+// Original: dynamic initializer for 'Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Instances::fl_events::Event,2,Scaleform::GFx::AS3::SPtr<Scalefor...'. src: reasoned name. Static initializer (CRT .CRT$XC table entry) of a member function pointer global.
 void InitMethodPointer()
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Event_2_Object = &ScaleformInstance::Scaleform_GFx_AS3_Instances_fl_events_Event_currentTargetGet;
@@ -751,7 +751,7 @@ typedef void (ScaleformInstance::*ScaleformInstanceMethod)(void* result);
 
 extern ScaleformInstanceMethod Scaleform_GFx_AS3_ThunkFunc0_Method_Event_3;
 
-// src: reasoned name. Static initializer (CRT .CRT$XC table entry) of a member function pointer global.
+// Original: dynamic initializer for 'Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Instances::fl_events::Event,3,unsigned long>::Method'. src: reasoned name. Static initializer (CRT .CRT$XC table entry) of a member function pointer global.
 void InitMethodPointer()
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Event_3 = &ScaleformInstance::Scaleform_GFx_AS3_Instances_fl_events_Event_eventPhaseGet;
@@ -784,7 +784,7 @@ typedef void (ScaleformInstance::*ScaleformInstanceMethod)(void* result);
 
 extern ScaleformInstanceMethod Scaleform_GFx_AS3_ThunkFunc0_Method_Event_4_Object;
 
-// src: reasoned name. Static initializer (CRT .CRT$XC table entry) of a member function pointer global.
+// Original: dynamic initializer for 'Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Instances::fl_events::Event,4,Scaleform::GFx::AS3::SPtr<Scalefor...'. src: reasoned name. Static initializer (CRT .CRT$XC table entry) of a member function pointer global.
 void InitMethodPointer()
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Event_4_Object = &ScaleformInstance::Scaleform_GFx_AS3_Instances_fl_events_Event_targetGet;
@@ -853,7 +853,7 @@ typedef void (ScaleformInstance::*ScaleformInstanceMethod)(void* result);
 
 extern ScaleformInstanceMethod Scaleform_GFx_AS3_ThunkFunc0_Method_Event_8;
 
-// src: reasoned name. Static initializer (CRT .CRT$XC table entry) of a member function pointer global.
+// Original: dynamic initializer for 'Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Instances::fl_events::Event,8,bool>::Method'. src: reasoned name. Static initializer (CRT .CRT$XC table entry) of a member function pointer global.
 void InitMethodPointer()
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Event_8 = &ScaleformInstance::Scaleform_GFx_AS3_Instances_fl_events_Event_isDefaultPrevented;
@@ -904,7 +904,7 @@ typedef void (ScaleformInstance::*ScaleformInstanceMethod)(void* result);
 
 extern ScaleformInstanceMethod Scaleform_GFx_AS3_ThunkFunc0_Method_Event_10;
 
-// src: reasoned name. Static initializer (CRT .CRT$XC table entry) of a member function pointer global.
+// Original: dynamic initializer for 'Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Instances::fl_events::Event,10,Scaleform::GFx::AS3::Value const...'. src: reasoned name. Static initializer (CRT .CRT$XC table entry) of a member function pointer global.
 void InitMethodPointer()
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Event_10 = &ScaleformInstance::Scaleform_GFx_AS3_Instances_fl_events_Event_stopImmediatePropagation;
@@ -937,7 +937,7 @@ typedef void (ScaleformInstance::*ScaleformInstanceMethod)(void* result);
 
 extern ScaleformInstanceMethod Scaleform_GFx_AS3_ThunkFunc0_Method_Event_0;
 
-// src: reasoned name. Static initializer (CRT .CRT$XC table entry) of a member function pointer global.
+// Original: dynamic initializer for 'Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Instances::fl_events::Event,0,bool>::Method'. src: reasoned name. Static initializer (CRT .CRT$XC table entry) of a member function pointer global.
 void InitMethodPointer()
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Event_0 = &ScaleformInstance::Scaleform_GFx_AS3_Instances_fl_events_Event_bubblesGet;
@@ -970,7 +970,7 @@ typedef void (ScaleformInstance::*ScaleformInstanceMethod)(void* result);
 
 extern ScaleformInstanceMethod Scaleform_GFx_AS3_ThunkFunc0_Method_Event_11;
 
-// src: reasoned name. Static initializer (CRT .CRT$XC table entry) of a member function pointer global.
+// Original: dynamic initializer for 'Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Instances::fl_events::Event,11,Scaleform::GFx::AS3::Value const...'. src: reasoned name. Static initializer (CRT .CRT$XC table entry) of a member function pointer global.
 void InitMethodPointer()
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Event_11 = &ScaleformInstance::Scaleform_GFx_AS3_Instances_fl_events_Event_stopPropagation;
@@ -1956,7 +1956,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_13() {
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_13
 
 // @f4 0x142b1c140  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:74
-// A callback entry: the function and the value pair it carries.  src: reasoned name
+// A callback entry: the function and the value pair it carries.  Original: dynamic initializer for 'Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Instances::fl_events::MouseEvent,15,double>::Method'. src: reasoned name
 struct CallbackEntry {
     void* fn;       // 0x00
     int32_t value;  // 0x08
@@ -2860,7 +2860,7 @@ extern DispatchEntry Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_1
 extern "C" void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_toString();
 
 // Initialize the dispatch slot for the TransformGestureEvent handler.
-// src: reasoned name - the installed function reads "TransformGestureEvent"
+// Original: dynamic initializer for 'Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Instances::fl_events::TransformGestureEvent,11,Scaleform::GFx::A...'. src: reasoned name - the installed function reads "TransformGestureEvent"
 void InitTransformGestureEventDispatchEntry()
 {
     DispatchEntry entry;

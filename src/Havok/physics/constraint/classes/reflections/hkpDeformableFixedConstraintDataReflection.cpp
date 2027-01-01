@@ -30,7 +30,7 @@ void finishLoadedObjecthkpDeformableFixedConstraintData(uint64_t *p)
 
 // @f4 0x141df1ed0  Havok/physics/constraint/classes/reflections/hkpDeformableFixedConstraintDataReflection.cpp:133
 namespace ns_cleanupLoadedObjecthkpDeformableFixedConstraintData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkpDeformableFixedConstraintData;
 
@@ -101,7 +101,7 @@ namespace ns_init_hkpDeformableFixedConstraintDataClass {
 // Builds the static hkClass descriptor for hkpDeformableFixedConstraintData: the
 // hkClass named by the string below, derived from hkpConstraintData, 0x170 bytes
 // large, with the single declared member "atoms".
-// src: string "hkpDeformableFixedConstraintData" in the executable (reasoned name).
+// Original: dynamic initializer for 'hkpDeformableFixedConstraintDataClass'. src: string "hkpDeformableFixedConstraintData" in the executable (reasoned name).
 
 struct hkClass;
 struct hkClassMember;

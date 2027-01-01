@@ -1832,7 +1832,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_5cc831d3()
 
 // @f4 0x140aac7b0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_5cc831d3 {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -3657,7 +3657,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
+// Original: PlayerRadiationDamageData::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
 // reference, written out). Drops the reference, deleting the object when it was the last, and returns the holder's
 // memory to the engine heap when bit 0 of flags is set.
 PlayerRadiationDamageData* PlayerRadiationDamageData_scalar_deleting_dtor(PlayerRadiationDamageData* holder, uint32_t flags)

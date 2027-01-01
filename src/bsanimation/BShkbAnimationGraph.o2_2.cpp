@@ -336,7 +336,7 @@ static inline BSTScatterTableEntry* AllocEntries(void* alloc, uint32_t n) {
 }
 
 // Doubles scatter table capacity, clears buckets, and re-inserts active entries.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTScatterTableBase::Rehash()
 {
     uint32_t uioldsize = uiSize;
@@ -462,7 +462,7 @@ static inline BSTScatterTableEntry* AllocEntries(void* alloc, uint32_t n) {
 }
 
 // Doubles scatter table capacity, clears buckets, and re-inserts active entries.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTScatterTableBase::Rehash()
 {
     uint32_t uioldsize = uiSize;
@@ -527,7 +527,7 @@ static inline BSTScatterTableEntry* AllocEntries(void* alloc, uint32_t n) {
 }
 
 // Doubles scatter table capacity, clears buckets, and re-inserts active entries.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTScatterTableBase::Rehash()
 {
     uint32_t uioldsize = uiSize;
@@ -3553,7 +3553,7 @@ extern "C" void hkStringPtr_dtor(void* element);
 struct AllocatorVtable
 {
     void* m_auSlots00[4];                                     // 0x00..0x1f
-    void (*m_vfunc20)(void* self, void* data, uint32_t bytes);  // 0x20
+    void (*bufFree)(void* self, void* data, uint32_t bytes);  // 0x20
 };
 
 // src: reasoned name
@@ -3562,7 +3562,7 @@ struct hkMemoryAllocator
     AllocatorVtable* m_pVtable;  // 0x00
 };
 
-// One 8-byte element.  src: reasoned name
+// One 8-byte element.  src: PDB 1.10.155 (name)
 struct hkStringPtr
 {
     uint64_t m_stringAndFlag;
@@ -3588,7 +3588,7 @@ void hkArrayBase_hkStringPtr_clearAndDeallocate(hkArrayBase_hkStringPtr* self, h
     if ((int32_t)capacity >= 0)
     {
         int numBytes = (capacity & 0x3fffffff) * 8;
-        alloc->m_pVtable->m_vfunc20(alloc, self->m_data, numBytes);
+        alloc->m_pVtable->bufFree(alloc, self->m_data, numBytes);
     }
 
     self->m_data = NULL;
@@ -5340,6 +5340,7 @@ void hkQueue_hkbEvent_setCapacity(hkQueue_hkbEvent* buffer, int n)
 }   // namespace ns_hkQueue_hkbEvent_setCapacity
 
 // @f4 0x14164aca0  Havok/behavior/behavior/character/hkbCharacter.inl:106
+// src: PDB 1.10.155 name hkbCharacter::setProjectData.
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -5358,14 +5359,14 @@ struct LocalHkRefPtr {
 
 // An object holding an hkRefPtr<T> at +0x88.  src: reasoned
 struct HavokReferenceOwner {
-    void SetReference(hkReferencedObject* projectData);
+    void setProjectData(hkReferencedObject* projectData);
 
     uint8_t unk000[0x88];
     LocalHkRefPtr m_projectData;
 };
 
-// src: reasoned name (replaces the held object)
-void HavokReferenceOwner::SetReference(hkReferencedObject* projectData)
+// description (ours): (replaces the held object)
+void HavokReferenceOwner::setProjectData(hkReferencedObject* projectData)
 {
     m_projectData = projectData;
 }
@@ -5716,7 +5717,7 @@ void init_bhkConvert_vBS2HkScaleSC_BShkbAnimationGraph()
 
 // @f4 0x142bfc0f0
 namespace ns_atexit_BShkbAnimationGraph_GraphTypeName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BShkbAnimationGraph::GraphTypeName'
 
 extern char BShkbAnimationGraph_GraphTypeName;
 void BSFixedString_dtor(void *object);
@@ -5726,7 +5727,7 @@ void atexit_BShkbAnimationGraph_GraphTypeName() { BSFixedString_dtor(&BShkbAnima
 
 // @f4 0x142bfc110
 namespace ns_atexit_NoMoreVariablesNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::NoMoreVariablesNameSC'
 
 extern char NoMoreVariablesNameSC;
 void BSFixedString_dtor(void *object);
@@ -5736,7 +5737,7 @@ void atexit_NoMoreVariablesNameSC() { BSFixedString_dtor(&NoMoreVariablesNameSC)
 
 // @f4 0x142bfc120
 namespace ns_atexit_BSAnimationGraphEventUtils_QStateEnterPayload_StateEnterPayloadNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAnimationGraphEventUtils::QStateEnterPayload::StateEnterPayloadNameSC'
 
 extern char StateEnterPayloadNameSC;
 void BSFixedString_dtor(void *object);
@@ -5746,7 +5747,7 @@ void atexit_BSAnimationGraphEventUtils_QStateEnterPayload_StateEnterPayloadNameS
 
 // @f4 0x142bfc130
 namespace ns_atexit_BSAnimationGraphEventUtils_QStateExitPayload_StateExitPayloadNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAnimationGraphEventUtils::QStateExitPayload::StateExitPayloadNameSC'
 
 extern char StateExitPayloadNameSC;
 void BSFixedString_dtor(void *object);
@@ -5756,7 +5757,7 @@ void atexit_BSAnimationGraphEventUtils_QStateExitPayload_StateExitPayloadNameSC(
 
 // @f4 0x142bfc140
 namespace ns_atexit_StateIDVariableNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::StateIDVariableNameSC'
 
 extern char StateIDVariableNameSC;
 void BSFixedString_dtor(void *object);
@@ -6014,7 +6015,7 @@ void atexit_fBoneLODDistanceScaleS()
 
 // @f4 0x142bfc450
 namespace ns_atexit_registerBShkbAnimationGraphLoadScrapper {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerBShkbAnimationGraphLoadScrapper'
 
 extern char BSAnimationGraphLoadScrapper_vftable;
 extern void* registerBShkbAnimationGraphLoadScrapper;
@@ -6027,7 +6028,7 @@ void atexit_registerBShkbAnimationGraphLoadScrapper()
 
 // @f4 0x142bfc460
 namespace ns_atexit_s_stepListener {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::s_stepListener'
 
 extern char s_stepListener;
 void GraphPhysicsStepListener_dtor(void *object);

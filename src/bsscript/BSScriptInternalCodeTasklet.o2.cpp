@@ -1788,7 +1788,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_df72233b_GetErrorMsg(Messag
 
 // @f4 0x142786e00  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e6f311dd_GetErrorMsg {
-// The interned string this unit builds and returns.  src: reasoned name (BSFixedString)
+// The interned string this unit builds and returns.  src: PDB 1.10.155 (name) (BSFixedString)
 struct BSFixedString {
     const char* pData;  // +0x00
 };
@@ -4569,7 +4569,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalCodeTa
 
 // @f4 0x142c07b10
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptInternalCodeTasklet {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BSScriptInternalCodeTasklet;
 void BSFixedString_dtor(void *object);
@@ -4579,7 +4579,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptInternalCodeTasklet() { 
 
 // @f4 0x142c07b20
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalCodeTasklet {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BSScriptInternalCodeTasklet;
 void BSFixedString_dtor(void *object);
@@ -4589,7 +4589,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalCodeTasklet() { 
 
 // @f4 0x142c07b30
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptInternalCodeTasklet {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BSScriptInternalCodeTasklet;
 void BSFixedString_dtor(void *object);
@@ -4599,7 +4599,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptInternalCodeTasklet() { BSF
 
 // @f4 0x142c07b40
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptInternalCodeTasklet {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BSScriptInternalCodeTasklet;
 void BSFixedString_dtor(void *object);
@@ -4609,7 +4609,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptInternalCodeTasklet() { BS
 
 // @f4 0x142c07b50
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalCodeTasklet {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BSScriptInternalCodeTasklet;
 void BSFixedString_dtor(void *object);

@@ -5924,15 +5924,20 @@ extern const void* const CombatPathBuilderT_vftable_CombatPathingGoalPolicyAvoid
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyAvoidThreat();
+    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyAvoidThreat(
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution);
 };
 // Base class constructor.
-void CombatPathBuilderOpen_ctor(CombatInventoryItem* item);
+void CombatPathBuilderOpen_ctor(CombatInventoryItem* item, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyAvoidThreat()
+CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyAvoidThreat(
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderOpen_ctor(this);
+    CombatPathBuilderOpen_ctor(this, arspRequest, arspSolution);
     vftable = CombatPathBuilderT_vftable_CombatPathingGoalPolicyAvoidThreat;
     return this;
 }
@@ -6396,7 +6401,7 @@ CombatPathingRequestGeneric* CombatPathingRequestGeneric_ctor_CombatBehaviorAvoi
 
 // @f4 0x1410e8750  game/ai/combat/CombatBlackboard.inl:580
 namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextAvoidThreat {
-// src: reasoned name. One field of a data layout: it constructs its part of the block (virtual slot 3).
+// src: PDB 1.10.155 (name). One field of a data layout: it constructs its part of the block (virtual slot 3).
 class CombatStaticBlackboardMemberBase {
 public:
     virtual void Unk00();
@@ -6613,7 +6618,7 @@ void CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextAvoidThreat(void* 
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
             ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            child->DestroyObject(static_cast<char*>(object) + child->offset);
         }
     }
 }
@@ -6948,7 +6953,7 @@ void CombatStaticBlackboard_dtor_CombatBehaviorContextAvoidThreat(void* object) 
     if (children->base.size != 0) {
         for (uint32_t i = 0; i < children->base.size; ++i) {
             ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[i];
-            pmember->Slot4(static_cast<char*>(object) + pmember->offset);
+            pmember->DestroyObject(static_cast<char*>(object) + pmember->offset);
         }
     }
 }
@@ -11034,7 +11039,7 @@ struct CombatPathingRequestGeneric {
     void CopyTo(CombatPathingRequestGeneric* out);
 };
 
-// CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyAvoidThreat: virtual function slot 2 of the generic combat pathing request with the
+// CombatPathingRequestGeneric::CopyTo: virtual function slot 2 of the generic combat pathing request with the
 // avoid-threat goal policy and the standard search policy (src: RTTI).
 void CombatPathingRequestGeneric::CopyTo(CombatPathingRequestGeneric* apRequest)
 {
@@ -16343,7 +16348,7 @@ struct Handler;
 
 struct HandlerVtable {
     void* slots[12];
-    void (*invoke)(Handler* handler, CombatPathingRequest** reference);
+    void (*DoWritePathingRequest)(Handler* handler, CombatPathingRequest** reference);
 };
 
 struct Handler {
@@ -16355,18 +16360,18 @@ struct Holder {
     CombatPathingRequest* reference;
 };
 
-void PathingStreamSaveGame_ctor(Handler* handler);
+void PathingStreamSaveGame_ctor(Handler* handler, BGSSaveGameBuffer*);
 void PathingStreamSaveGame_dtor(Handler* handler);
 
 // Builds a handler and invokes it with a counted reference to the holder's object.
-void CombatPathRequest_SaveGame_CombatPathingGoalPolicyAvoidThreat(Holder* holder)
+void CombatPathRequest_SaveGame_CombatPathingGoalPolicyAvoidThreat(Holder* holder, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     Handler stream;
-    PathingStreamSaveGame_ctor(&stream);
+    PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
-    stream.vtable->invoke(&stream, &reference);
+    stream.vtable->DoWritePathingRequest(&stream, &reference);
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
@@ -16665,7 +16670,7 @@ struct Entry;
 
 struct EntryVtable {
     void* slots_00[6];
-    void (*write)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
+    void (*SaveObject)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
 };
 
 struct Entry {
@@ -16700,7 +16705,7 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextAvoidThreat(Owner* own
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&pmember->field_08), 0);
         uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
         uint32_t iposition1 = apSaveGameBuffer->iBufferPosition;
-        pmember->vtable->write(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
+        pmember->vtable->SaveObject(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
         BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - iposition1, isizePosition);
     }
 }

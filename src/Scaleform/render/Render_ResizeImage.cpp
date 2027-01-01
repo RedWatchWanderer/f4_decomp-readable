@@ -566,8 +566,8 @@ void Scaleform_Render_PixelFilterBoxGray8(unsigned char* dest, const unsigned ch
 }
 
 // @f4 0x14242f130  Scaleform/render/Render_ResizeImage.cpp:108
-// src: reasoned name (copies a pixel of three bytes; passed to the image scaling loop)
-void CopyPixel24(uint8_t* destination, const uint8_t* source)
+// src: PDB 1.10.155 name Scaleform::Render::PixelFilterBoxRGB24; description (ours): (copies a pixel of three bytes; passed to the image scaling loop)
+void Scaleform_Render_PixelFilterBoxRGB24(uint8_t* destination, const uint8_t* source)
 {
     destination[0] = source[0];
     destination[1] = source[1];
@@ -575,8 +575,8 @@ void CopyPixel24(uint8_t* destination, const uint8_t* source)
 }
 
 // @f4 0x14242f150  Scaleform/render/Render_ResizeImage.cpp:116
-// src: reasoned name (copies a pixel of four bytes; passed to the image scaling loop)
-void CopyPixel32(uint8_t* destination, const uint8_t* source)
+// src: PDB 1.10.155 name Scaleform::Render::PixelFilterBoxRGBA32; description (ours): (copies a pixel of four bytes; passed to the image scaling loop)
+void Scaleform_Render_PixelFilterBoxRGBA32(uint8_t* destination, const uint8_t* source)
 {
     destination[0] = source[0];
     destination[1] = source[1];
@@ -585,8 +585,8 @@ void CopyPixel32(uint8_t* destination, const uint8_t* source)
 }
 
 // @f4 0x14242f170  Scaleform/render/Render_ResizeImage.cpp:126
-// src: reasoned name (copies a pixel of three bytes and makes it opaque; passed to the image scaling loop)
-void CopyPixel24To32(uint8_t* destination, const uint8_t* source)
+// src: PDB 1.10.155 name Scaleform::Render::PixelFilterBoxRGBtoRGBA32; description (ours): (copies a pixel of three bytes and makes it opaque; passed to the image scaling loop)
+void Scaleform_Render_PixelFilterBoxRGBtoRGBA32(uint8_t* destination, const uint8_t* source)
 {
     destination[0] = source[0];
     destination[1] = source[1];
@@ -763,7 +763,7 @@ void ArrayUnsafeBase<int, AllocatorGH<int, 2> >::Reserve(unsigned __int64 cap, u
 // @f4 0x14242f3a0  Scaleform/kernel/sf_arrayunsafe.h:122
 namespace ns_Scaleform_ArrayUnsafeBase_Resize_AllocatorGH {
 extern "C" {
-    void Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH(void* param1);
+    void Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH(void* param1, void*, unsigned __int64);
 }
 
 struct TargetObject {
@@ -771,11 +771,11 @@ struct TargetObject {
     void* unk_field_1;
 };
 
-void Scaleform_ArrayUnsafeBase_Resize_AllocatorGH(TargetObject* self, void* size) {
+void Scaleform_ArrayUnsafeBase_Resize_AllocatorGH(TargetObject* self, void* size, unsigned __int64 extraTail) {
     void* rdi = size;
     TargetObject* rbx = self;
 
-    Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH(rbx);
+    Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH(rbx, size, extraTail);
 
     rbx->unk_field_1 = rdi;
 }
@@ -784,7 +784,7 @@ void Scaleform_ArrayUnsafeBase_Resize_AllocatorGH(TargetObject* self, void* size
 // @f4 0x14242f3d0  Scaleform/kernel/sf_arrayunsafe.h:122
 namespace ns_Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Resize {
 extern "C" {
-    void Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Reserve(void* param1);
+    void Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Reserve(void* param1, void*, unsigned __int64);
 }
 
 struct TargetObject {
@@ -792,11 +792,11 @@ struct TargetObject {
     void* unk_field_1;
 };
 
-void Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Resize(TargetObject* self, void* size) {
+void Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Resize(TargetObject* self, void* size, unsigned __int64 extraTail) {
     void* rdi = size;
     TargetObject* rbx = self;
 
-    Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Reserve(rbx);
+    Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Reserve(rbx, size, extraTail);
 
     rbx->unk_field_1 = rdi;
 }
@@ -805,7 +805,7 @@ void Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Resize(Target
 // @f4 0x14242f400  Scaleform/kernel/sf_arrayunsafe.h:122
 namespace ns_Scaleform_ArrayUnsafeBase_int_Scaleform_AllocatorGH_int_2_Resize {
 extern "C" {
-    void Scaleform_ArrayUnsafeBase_int_Scaleform_AllocatorGH_int_2_Reserve(void* param1);
+    void Scaleform_ArrayUnsafeBase_int_Scaleform_AllocatorGH_int_2_Reserve(void* param1, void*, unsigned __int64);
 }
 
 struct TargetObject {
@@ -813,11 +813,11 @@ struct TargetObject {
     void* unk_field_1;
 };
 
-void Scaleform_ArrayUnsafeBase_int_Scaleform_AllocatorGH_int_2_Resize(TargetObject* self, void* size) {
+void Scaleform_ArrayUnsafeBase_int_Scaleform_AllocatorGH_int_2_Resize(TargetObject* self, void* size, unsigned __int64 extraTail) {
     void* rdi = size;
     TargetObject* rbx = self;
 
-    Scaleform_ArrayUnsafeBase_int_Scaleform_AllocatorGH_int_2_Reserve(rbx);
+    Scaleform_ArrayUnsafeBase_int_Scaleform_AllocatorGH_int_2_Reserve(rbx, size, extraTail);
 
     rbx->unk_field_1 = rdi;
 }

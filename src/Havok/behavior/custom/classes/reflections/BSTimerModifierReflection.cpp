@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141df2ba0  Havok/behavior/custom/classes/reflections/BSTimerModifierReflection.cpp:129
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void BSTimerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -15,7 +15,7 @@ void finishLoadedObjectBSTimerModifier(void* apThis)
 
 // @f4 0x141df2bc0  Havok/behavior/custom/classes/reflections/BSTimerModifierReflection.cpp:135
 namespace ns_cleanupLoadedObjectBSTimerModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct BSTimerModifier;
 

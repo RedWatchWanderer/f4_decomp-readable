@@ -13,7 +13,7 @@ public:
     virtual void InitializeAnimationGraphVariables(); virtual void SetupAnimEventSinks(); virtual void DoFailedToLoadGraph(); virtual void CreateAnimationChannels();
     virtual void PostCreateAnimationGraphManager(); virtual void PostChangeAnimationManager(); virtual void ShouldUpdateAnimation(); virtual void GetGraphVariableCacheSize();
     virtual void v16(); virtual void v17(); virtual void v18();
-    virtual bool GetGraphVariableFloat(const BSFixedString& asVariable, float& afOut) const;
+    virtual bool GetGraphVariableImpl(const BSFixedString& asVariable, float& afOut) const;
     bool SetGraphVariable(const BSFixedString& asVariable, float afValue);
 };
 
@@ -41,7 +41,7 @@ void LooksMenu::MoveAroundBody(float aDelta)
 {
     PlayerCharacter* player = LooksMenuUtils_pTarget1->formType == 0x41 ? LooksMenuUtils_pTarget1 : 0;
     float frotation;
-    player->animGraphHolder.GetGraphVariableFloat(BodyCameraRotationSC, frotation);
+    player->animGraphHolder.GetGraphVariableImpl(BodyCameraRotationSC, frotation);
     frotation += aDelta;
     if (frotation > 1.0f)
         frotation = 1.0f;

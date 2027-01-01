@@ -282,8 +282,8 @@ EQUIP_TYPE PowerArmorModMenu::GetInventoryEntryEquipState(const InventoryUserUII
 }   // namespace ns_PowerArmorModMenu_GetInventoryEntryEquipState
 
 // @f4 0x140ba2fb0  game/interface/menus/PowerArmorModMenu.cpp:78
-// src: REASONED sets the field to the observed constant.
-void SetByteAt2F0To0(layout::PowerArmorModMenu* fields) {
+// src: PDB 1.10.155 name PowerArmorModMenu::BuildCanceled; description (ours): sets the field to the observed constant.
+void PowerArmorModMenu_BuildCanceled(layout::PowerArmorModMenu* fields) {
     fields->bRepairing = false;
 }
 
@@ -663,7 +663,7 @@ public:
 
 extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern InventoryUserUIInterfaceEntry InventoryUserUIInterface_INVALID_ENTRY;
-void* GetIndexedStackNodeValue(const void* item, unsigned int index);
+void* BGSInventoryItem_GetExtraDataAt(const void* item, unsigned int index);
 bool IsEntry25ValueBelowThreshold(void* value);
 
 struct InventoryUIEntries {
@@ -709,8 +709,8 @@ bool PowerArmorModMenu::GetCanRepairSelectedItem()
     const InventoryUserUIInterfaceEntry* entry = &entries.GetEntry(GetSelectedIndex());
     const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry->hInvHandle);
     if (pitem) {
-        if (GetIndexedStackNodeValue(pitem, entry->usStackIndexA.GetData()[0])) {
-            if (IsEntry25ValueBelowThreshold(GetIndexedStackNodeValue(pitem, entry->usStackIndexA.GetData()[0])) && CheckRequirements(RepairData, true))
+        if (BGSInventoryItem_GetExtraDataAt(pitem, entry->usStackIndexA.GetData()[0])) {
+            if (IsEntry25ValueBelowThreshold(BGSInventoryItem_GetExtraDataAt(pitem, entry->usStackIndexA.GetData()[0])) && CheckRequirements(RepairData, true))
                 return true;
         }
     }
@@ -720,7 +720,7 @@ bool PowerArmorModMenu::GetCanRepairSelectedItem()
 
 // @f4 0x140ba34c0  game/interface/menus/PowerArmorModMenu.cpp:176
 namespace ns_PowerArmorModMenu_GetCurrent3D {
-// PowerArmorModMenu_GetCurrent3D: calls virtual function 140 of the object held at +0x2F8.
+// PowerArmorModMenu_GetCurrent3D: calls Get3D of the object held at +0x2F8.
 // src: reasoned (name unknown)
 class TESObjectREFR {
 public:
@@ -4623,7 +4623,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct PowerArmorModMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: PowerArmorModMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *PowerArmorModMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -4868,7 +4868,7 @@ void init_bhkConvert_vHk2BSScaleSC_PowerArmorModMenu()
 // @f4 0x142bcfb10
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

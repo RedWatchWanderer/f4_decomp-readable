@@ -52,7 +52,7 @@ struct BSPathingSpline
     void Interpolate(float t, NiPoint3* out) const;
 };
 
-// src: reasoned name — evaluates the curve at t and writes the point plus offset.
+// src: PDB 1.10.155 (name) — evaluates the curve at t and writes the point plus offset.
 void BSPathingSpline::Interpolate(float afParameter, NiPoint3* arOutPoint) const
 {
     float x = ((c3.x * afParameter + c2.x) * afParameter + c1.x) * afParameter;

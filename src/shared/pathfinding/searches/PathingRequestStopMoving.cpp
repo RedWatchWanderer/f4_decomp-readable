@@ -425,7 +425,7 @@ void init_autoRegisterPathingRequestStopMoving()
 
 // @f4 0x142bbe5e0
 namespace ns_atexit_autoRegisterPathingRequestStopMoving {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequestStopMoving'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequestStopMoving;

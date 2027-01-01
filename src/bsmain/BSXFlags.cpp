@@ -329,7 +329,7 @@ void init_BSXFlags_ms_RTTI()
 
 // @f4 0x142bfe4e0
 namespace ns_atexit_BSXFlags_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSXFlags::TagS'
 
 extern char BSXFlags_TagS;
 void BSFixedString_dtor(void *object);

@@ -2006,13 +2006,13 @@ void DrawWorld_DrawPointLight(BSLight* apLight, BSDFLightShader* apShader, BSRen
 
 // @f4 0x1428517c0  bsshader/DrawWorld.cpp:2000
 namespace ns_DrawWorld_DrawPointLightNoStencil {
-void BSDFLightShader_SetupPointLightGeometry(void* b, void* a, uint32_t id);
+void BSDFLightShader_SetupPointLightGeometry(void* b, void* a, uint32_t id, bool);
 void BSBatchRenderer_Draw(BSRenderPass* object);
 
 // Runs BSDFLightShader_SetupPointLightGeometry with the object's id, then BSBatchRenderer_Draw on the object.
-void DrawWorld_DrawPointLightNoStencil(void* apLight, void* apShader, BSRenderPass* arPass)
+void DrawWorld_DrawPointLightNoStencil(void* apLight, void* apShader, BSRenderPass* arPass, bool abSetupState)
 {
-    BSDFLightShader_SetupPointLightGeometry(apShader, apLight, arPass->uiPassEnum);
+    BSDFLightShader_SetupPointLightGeometry(apShader, apLight, arPass->uiPassEnum, abSetupState);
     BSBatchRenderer_Draw(arPass);
 }
 }   // namespace ns_DrawWorld_DrawPointLightNoStencil
@@ -4721,7 +4721,7 @@ void BSCullingGroup_operator_delete(void* ptr)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -4742,7 +4742,7 @@ RefCell42a* NiPointer_BSShadowFrustumLight_operator_assign(RefCell42a* self, Ref
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -6180,7 +6180,7 @@ void init_DrawWorld_spUnitBox()
 
 // @f4 0x142c095a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_DrawWorld {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_DrawWorld()
 {
@@ -6189,7 +6189,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_DrawWorld()
 
 // @f4 0x142c095b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_DrawWorld {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_DrawWorld()
 {
@@ -6259,7 +6259,7 @@ void atexit_DrawWorld_Additional1stPersonGeom()
 
 // @f4 0x142c097c0
 namespace ns_atexit_DrawWorld_decalBufferManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'DrawWorld::decalBufferManager'
 
 extern char DrawWorld_decalBufferManager;
 void BSDecalStructuredBufferManager_dtor(void *object);
@@ -6592,7 +6592,7 @@ extern void BSCullingGroup_Cleanup(void* object, bool releaseA, bool releaseB);
 extern void BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_dtor(void* member);
 extern void BSTObjectArena_dtor_CullingJob(void* member);
 
-// src: reasoned name (exit-time destructor of the global at 0x146723810: clears it, then its members in reverse)
+// Original: dynamic atexit destructor for 'DrawWorld::kUmbraCullingGroup'. src: reasoned name (exit-time destructor of the global at 0x146723810: clears it, then its members in reverse)
 void DestroyGlobal()
 {
     BSCullingGroup_Cleanup(DrawWorld_kUmbraCullingGroup, true, true);

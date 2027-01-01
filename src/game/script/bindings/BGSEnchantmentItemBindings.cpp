@@ -304,7 +304,7 @@ void* BSScript_TypeTraits_EnchantmentItem_ExtractFromVariable(const void* var, B
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(var)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x18u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x18u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -313,7 +313,7 @@ void* BSScript_TypeTraits_EnchantmentItem_ExtractFromVariable(const void* var, B
         void* obj2 = BSScript_Variable_AsObjectReference(var)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x18u, handle);
             }
         }
@@ -520,7 +520,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSEnchantmentItemBind
 
 // @f4 0x142bf95b0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSEnchantmentItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSEnchantmentItemBindings;
 void BSFixedString_dtor(void *object);
@@ -530,7 +530,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSEnchantmentItemBindings() { B
 
 // @f4 0x142bf95c0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSEnchantmentItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSEnchantmentItemBindings;
 void BSFixedString_dtor(void *object);
@@ -539,7 +539,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSEnchantmentItemBindings() { B
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSEnchantmentItemBindings
 
 // @f4 0x142bf95d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSEnchantmentItemBindings;
 void BSFixedString_dtor(void *object);
@@ -548,7 +548,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSEnchantmentItemBindings() { BSFi
 
 // @f4 0x142bf95e0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSEnchantmentItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSEnchantmentItemBindings;
 void BSFixedString_dtor(void *object);
@@ -558,7 +558,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSEnchantmentItemBindings() { BSF
 
 // @f4 0x142bf95f0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSEnchantmentItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSEnchantmentItemBindings;
 void BSFixedString_dtor(void *object);

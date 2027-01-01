@@ -899,7 +899,7 @@ struct MovementControllerNPC;
 // The exec state's virtual interface.  src: reasoned name
 struct ProcedureExecStateVtable {
     void* slot0;                                                  // +0x00
-    void (*slot1)(MovementControllerNPC*, void*, void*);             // +0x08
+    void (*RegisterInterface)(MovementControllerNPC*, void*, void*);             // +0x08
     void (*slot2)();                                              // +0x10
     void* (*slot3)(MovementControllerNPC*, void*);                   // +0x18
 };
@@ -942,7 +942,7 @@ void StartProcedure(MovementControllerNPC* self)
     void* context =
         BSTSingletonSDMBase_pinstanceS_PlayerControls != NULL ? (void*)(BSTSingletonSDMBase_pinstanceS_PlayerControls + 0x30) : NULL;
 
-    self->vtable->slot1(self, IMovementPlayerControls_TypeString, context);
+    self->vtable->RegisterInterface(self, IMovementPlayerControls_TypeString, context);
 }
 }   // namespace ns_MovementControllerNPC_OnMoveToHigh
 
@@ -2494,7 +2494,7 @@ struct MovementControllerNPC
     void DoSetNodeFollowing();
 };
 
-// src: reasoned name — enters the movement state when the update succeeds.
+// src: PDB 1.10.155 (name) — enters the movement state when the update succeeds.
 void MovementControllerNPC::DoSetNodeFollowing()
 {
     if (MovementControllerAI_ActivateSet(this, BSTSingletonExplicit_pInstanceS_ActiveSetForNodeFollowingActorDescription))
@@ -3257,8 +3257,8 @@ class MovementControllerStopPart {
 public:
     virtual void Slot00();
     virtual void RegisterInterface();  // slot 1
-    virtual void Slot02();  // slot 2
-    virtual void Slot03();  // slot 3
+    virtual void SetMotionDriven();  // slot 2
+    virtual void SetAnimationDrivenAllowRotation();  // slot 3
 };
 
 // src: RTTI (.?AVMovementControllerNPC@@); fields from this function
@@ -3281,7 +3281,7 @@ void MovementControllerNPC_PostUpdateSmallDelta(MovementControllerNPC* controlle
         controller->eQueuedChange = ::MovementControllerNPC::QMTC_NONE;
         break;
     case ::MovementControllerNPC::QMTC_MOTION_DRIVEN:
-        controller->part.Slot02();
+        controller->part.SetMotionDriven();
         controller->eQueuedChange = ::MovementControllerNPC::QMTC_NONE;
         break;
     case ::MovementControllerNPC::QMTC_ANIMATION_DRIVEN:
@@ -3289,7 +3289,7 @@ void MovementControllerNPC_PostUpdateSmallDelta(MovementControllerNPC* controlle
         controller->eQueuedChange = ::MovementControllerNPC::QMTC_NONE;
         break;
     case ::MovementControllerNPC::QMTC_ANIMATION_DRIVEN_ALLOW_ROTATION:
-        controller->part.Slot03();
+        controller->part.SetAnimationDrivenAllowRotation();
         controller->eQueuedChange = ::MovementControllerNPC::QMTC_NONE;
         break;
     default:
@@ -6173,7 +6173,7 @@ struct VTable {
     void* pTraits;
     void* VTMethods_Data_Data;
     void* VTMethods_Data_Size;
-    uint8_t (*func18)(void*);
+    uint8_t (*GetArbiterSaveType)(void*);
     void* unk20;
     void* unk28;
     void* unk30;
@@ -6183,7 +6183,7 @@ struct VTable {
     void* unk50;
     void* unk58;
     void* unk60;
-    void (*func68)(void*, void*);
+    void (*SaveGame)(void*, void*);
 };
 
 struct Obj {
@@ -6196,10 +6196,10 @@ struct Holder {
 
 extern "C" uint32_t SaveArbiter_operator_call(Holder* self, Obj* apArbiter)
 {
-    uint8_t result = apArbiter->vtable->func18(apArbiter);
+    uint8_t result = apArbiter->vtable->GetArbiterSaveType(apArbiter);
     Obj* obj = self->rWriteBuffer;
     obj->vtable->func40(obj, result);
-    apArbiter->vtable->func68(apArbiter, self->rWriteBuffer);
+    apArbiter->vtable->SaveGame(apArbiter, self->rWriteBuffer);
     return BSContainer::Continue;
 }
 }   // namespace ns_SaveArbiter_operator_call
@@ -6469,7 +6469,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name. An object seen only as the parts its destructor destroys.
+// src: PDB 1.10.155 (name). An object seen only as the parts its destructor destroys.
 struct IdleResultMovementData {
     char unk000[0xd0];
     char DynamicAnimationFilename[8];  // D0
@@ -6477,7 +6477,7 @@ struct IdleResultMovementData {
 
 void BSFixedString_dtor(void* part);  // destroys a member
 
-// src: reasoned name (a scalar deleting destructor, written out). Destroys the member at +0xd0,
+// Original: IdleResultMovementData::scalar deleting destructor. src: reasoned name (a scalar deleting destructor, written out). Destroys the member at +0xd0,
 // then returns the memory to the engine heap when bit 0 of flags is set.
 void* IdleResultMovementData_scalar_deleting_dtor(IdleResultMovementData* object, unsigned int flags)
 {
@@ -8296,7 +8296,7 @@ public:
 
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual bool ReadFloat(float& arVal);
     virtual void vfn_10();
     virtual void vfn_18();
@@ -8382,7 +8382,7 @@ namespace ns_OptWarpToMessage_Read {
 class BSPathingStreamRead
 {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual void ReadFloat(float& arValue);          // 0x08
     virtual void ReadInt8(int8_t& arValue);          // 0x10
     virtual void ReadInt16(int16_t& arValue);        // 0x18
@@ -9129,7 +9129,7 @@ struct BSPathingStreamWrite
     virtual void unk08(float value);
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(uint32_t value);
+    virtual void DoWrite(uint32_t value);
 };
 
 void BSPathingLocation_Write(Object* entry, BSPathingStreamWrite* writer);
@@ -9137,7 +9137,7 @@ void BSPathingLocation_Write(Object* entry, BSPathingStreamWrite* writer);
 bool BSPathingStream_Trait_Write_OptWarpToMessage_BSScrapArrayAllocator(BSPathingStreamWrite* arStream, BSTArray_OptWarpToMessage_BSScrapArrayAllocator* arVal)
 {
     uint32_t isize = arVal->iSize;
-    arStream->unk20(isize);
+    arStream->DoWrite(isize);
 
     for (uint32_t i = 0; i < isize; i++)
     {
@@ -9146,7 +9146,7 @@ bool BSPathingStream_Trait_Write_OptWarpToMessage_BSScrapArrayAllocator(BSPathin
         arStream->unk08(entry->x);
         arStream->unk08(entry->y);
         arStream->unk08(entry->z);
-        arStream->unk20(entry->w);
+        arStream->DoWrite(entry->w);
     }
 
     return true;
@@ -9234,7 +9234,7 @@ struct SaveEntries
 
 struct BSPathingStreamWrite
 {
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
     virtual void Begin();
     virtual void End();
     virtual void WriteByte(uint8_t value);
@@ -9635,7 +9635,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mov
 
 // @f4 0x142be50f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementControllerNPC {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementControllerNPC()
 {
@@ -9644,7 +9644,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementCon
 
 // @f4 0x142be5100
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementControllerNPC {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementControllerNPC()
 {
@@ -9652,7 +9652,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementCont
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementControllerNPC
 
 // @f4 0x142be5110
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MovementControllerNPC()
 {
@@ -9660,7 +9660,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MovementControlle
 
 // @f4 0x142be5120
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementControllerNPC {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementControllerNPC()
 {
@@ -9669,7 +9669,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementControllerNP
 
 // @f4 0x142be5130
 namespace ns_atexit_IMovementDirectControl_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementDirectControl::TypeString'
 
 extern char IMovementDirectControl_TypeString;
 void BSFixedString_dtor(void *object);
@@ -9679,7 +9679,7 @@ void atexit_IMovementDirectControl_TypeString() { BSFixedString_dtor(&IMovementD
 
 // @f4 0x142be5140
 namespace ns_atexit_IMovementPlannerDirectControl_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementPlannerDirectControl::TypeString'
 
 extern char IMovementPlannerDirectControl_TypeString;
 void BSFixedString_dtor(void *object);
@@ -9689,7 +9689,7 @@ void atexit_IMovementPlannerDirectControl_TypeString() { BSFixedString_dtor(&IMo
 
 // @f4 0x142be5150
 namespace ns_atexit_BSTSingletonImplicit_instance_MovementMessage {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<MovementMessage>,64,BSTSingletonImplicit> >::QInstanc...'
 
 extern char instance_at_8_MovementControllerNPC_2;
 void BSTScatterTableBase_dtor_MovementMessage(void *object);
@@ -9699,7 +9699,7 @@ void atexit_BSTSingletonImplicit_instance_MovementMessage() { BSTScatterTableBas
 
 // @f4 0x142be5160
 namespace ns_atexit_BSTSingletonImplicit_instance_MovementArbiter {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<MovementArbiter>,32,BSTSingletonImplicit> >::QInstan...'
 
 extern char instance_at_8_MovementControllerNPC;
 void BSTScatterTableBase_dtor_MovementArbiter(void *object);
@@ -9709,7 +9709,7 @@ void atexit_BSTSingletonImplicit_instance_MovementArbiter() { BSTScatterTableBas
 
 // @f4 0x142be5170
 namespace ns_atexit_IMovementSetSprinting_QClassType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementSetSprinting::QClassType::typeString'
 
 extern char IMovementSetSprinting_QClassType_typeString;
 void BSFixedString_dtor(void *object);

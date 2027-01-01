@@ -4002,7 +4002,7 @@ struct CritGuard {
 struct AllocVTable
 {
     void* pad[10];
-    void* (*allocate)(void* alloc, size_t size, unsigned int flags);
+    void* (*Alloc)(void* alloc, size_t size, unsigned int flags);
 };
 struct Allocator
 {
@@ -4030,7 +4030,7 @@ void LoaderImpl::RegisterLoadProcess(LoaderTask* ptask)
     CritGuard guard(&LoadProcessesLock);
 
     Allocator* alloc = Scaleform_Memory_pGlobalHeap;
-    LoadProcessNodeFull* raw = (LoadProcessNodeFull*)alloc->vtbl->allocate(alloc, 0x18, 0);
+    LoadProcessNodeFull* raw = (LoadProcessNodeFull*)alloc->vtbl->Alloc(alloc, 0x18, 0);
     LoadProcessNodeFull* node = raw;
     if (raw)
         raw->ptask = ptask;

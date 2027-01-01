@@ -2529,7 +2529,7 @@ public:
     virtual void GetSize();
     virtual void GetPosition();
     virtual void Seek();
-    virtual int32_t ReadByte(uint32_t count, uint8_t* value);
+    virtual int32_t Read(uint32_t count, uint8_t* value);
 };
 
 struct GameManager {
@@ -2557,7 +2557,7 @@ bool DisableFunctor::GameScript_DisableFunctor_LoadImpl(BSStorage* aStorage, voi
     uint8_t loadedValue = 0;
     bool loaded;
     uint8_t read;
-    if (GameScript_LoadObjectReferenceHandle(aStorage, &RefToDisable, arDataValid) && aStorage->ReadByte(1, &read) == 0) {
+    if (GameScript_LoadObjectReferenceHandle(aStorage, &RefToDisable, arDataValid) && aStorage->Read(1, &read) == 0) {
         loadedValue = read;
         loaded = true;
     } else {
@@ -4454,11 +4454,11 @@ extern "C" void BGSTESObjectREFRBindings_lambda_ad0c2d3e_operator_call(BGSTESObj
 // @f4 0x141402f40  game/script/bindings/BGSTESObjectREFRBindings.cpp:3739
 namespace ns_GameScript_mem_ObjectReference_AddTextReplacementData {
 struct Form;
-struct FormVtbl { void* pad[51]; __int64 (*Check)(Form*); };            // +0x198
+struct FormVtbl { void* pad[51]; __int64 (*IsReference)(Form*); };            // +0x198
 struct Form { const FormVtbl* vtbl; };
 
 struct Actor;
-struct ActorVtbl { void* pad[60]; void (*Handle)(Actor*, void*, int, int); };   // +0x1e0
+struct ActorVtbl { void* pad[60]; void (*PostCachedErrorToLogger)(Actor*, void*, int, int); };   // +0x1e0
 struct Actor { const ActorVtbl* vtbl; };
 
 struct Target { char pad[256]; __int64 data; };                            // +0x100
@@ -4510,7 +4510,7 @@ void GameScript_mem_ObjectReference_AddTextReplacementData(Actor* apVM, int auiS
 {
     Frame f;
     if (BSFixedString_QLength(arg1) && arg2) {
-        if (arg2->vtbl->Check(arg2) == 0) {
+        if (arg2->vtbl->IsReference(arg2) == 0) {
             BSFixedString_ctor_2(&f.d.scope, arg1);
             Target* target = apSelf->pRef;
             f.d.scope.form = arg2;
@@ -4542,7 +4542,7 @@ void GameScript_mem_ObjectReference_AddTextReplacementData(Actor* apVM, int auiS
     f.a.event.vtbl = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     f.a.event.vtbl2 = "Cannot add text replacement pair for missing data";
     BSFixedString_ctor(&f.a.scope);
-    apVM->vtbl->Handle(apVM, &f.a.event, auiStackID, 2);
+    apVM->vtbl->PostCachedErrorToLogger(apVM, &f.a.event, auiStackID, 2);
     BSFixedString_dtor(&f.a.scope);
     BSScript_ICachedErrorMessage_dtor(&f.a.event);
 }
@@ -4622,7 +4622,7 @@ public:
 	BSReadWriteLock ExtraRWLock;   // 20
 };
 
-BSExtraData* GetTextDisplayDataExtraData(const ExtraDataList* a_list) throw();
+BSExtraData* ExtraDataList_GetTextData(const ExtraDataList* a_list) throw();
 
 struct TextDisplaySource
 {
@@ -4633,7 +4633,7 @@ struct TextDisplaySource
 // src: reasoned - finds or adds the list's text display data and applies the source to it.
 void BGSTESObjectREFRBindings_lambda_d82ec403_operator_call(TextDisplaySource* a_source, ExtraDataList* arExtra)
 {
-	BSExtraData* data = GetTextDisplayDataExtraData(arExtra);
+	BSExtraData* data = ExtraDataList_GetTextData(arExtra);
 	if (!data) {
 		void* memory = MemoryManager::GetSingleton().Allocate(0x48, 0, false);
 		data = memory ? static_cast<ExtraTextDisplayData*>(memory)->ExtraTextDisplayData_ctor_ExtraDataList() : 0;
@@ -4785,7 +4785,7 @@ void mem_ObjectReference_FanMotorOn(BSScript::IVirtualMachine*, unsigned int, TE
 }   // namespace ns_GameScript_mem_ObjectReference_FanMotorOn
 
 // @f4 0x141403630  game/script/bindings/BGSTESObjectREFRBindings.cpp:3877
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_IsFanMotorOn
 
 void BGSMotorAction_IsOn(void*, void*, void*);
 
@@ -4828,7 +4828,7 @@ void GameScript_mem_ObjectReference_ConveyorBeltOn(void*, void*, void* apSelf, b
 }
 
 // @f4 0x1414036c0  game/script/bindings/BGSTESObjectREFRBindings.cpp:3919
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_IsConveyorBeltOn
 
 void BGSConveyorBelt_IsOn(void*, void*, void*);
 
@@ -4867,7 +4867,7 @@ struct BGSObjectInstance;
 
 extern "C" {
 BGSObjectInstance* TESObjectREFR_GetInventoryItem(const Actor* container, const TESBoundObject* object);
-bool BGSInventoryItem_IsEquipped_uint(const BGSObjectInstance* item, unsigned int index);
+bool BGSInventoryItem_IsEquipped(const BGSObjectInstance* item, unsigned int index);
 void BGSObjectInstance_ctor_TESForm(BGSObjectInstance* result, const TESBoundObject* object, TBO_InstanceData* instanceData);
 bool ActorEquipManager_UnequipObject(void* manager, Actor* actor, const BGSObjectInstance& object, unsigned int count,
                    const BGSEquipSlot* slot, unsigned int flags, bool a7, bool a8, bool a9, bool a10, void* a11);
@@ -4895,7 +4895,7 @@ struct BGSObjectInstance {
 
 struct ActorVTable {
     unsigned char reserved[0x390];
-    void (*setEquipStateLocked)(Actor* self, const TESBoundObject* object, bool locked);
+    void (*SetEquipStateLocked)(Actor* self, const TESBoundObject* object, bool locked);
 };
 
 struct Actor {
@@ -4911,13 +4911,13 @@ namespace {
 void PostModifyInventoryItemMod(Actor* apContainer, const TESBoundObject* apBoundObj, bool abEquipLocked)
 {
     BGSObjectInstance* item = TESObjectREFR_GetInventoryItem(apContainer, apBoundObj);
-    if (BGSInventoryItem_IsEquipped_uint(item, 0u))
+    if (BGSInventoryItem_IsEquipped(item, 0u))
     {
         Actor* pactor = (apContainer->cFormType == 0x41u) ? apContainer : nullptr;
         if (pactor != nullptr)
         {
             if (abEquipLocked)
-                pactor->vtable->setEquipStateLocked(pactor, apBoundObj, false);
+                pactor->vtable->SetEquipStateLocked(pactor, apBoundObj, false);
 
             BGSObjectInstance unequipped;
             BGSObjectInstance_ctor_TESForm(&unequipped, apBoundObj, nullptr);
@@ -4938,7 +4938,7 @@ void PostModifyInventoryItemMod(Actor* apContainer, const TESBoundObject* apBoun
                 data->vtable->destroy(data, 1);
 
             if (abEquipLocked)
-                pactor->vtable->setEquipStateLocked(pactor, apBoundObj, true);
+                pactor->vtable->SetEquipStateLocked(pactor, apBoundObj, true);
         }
     }
 }
@@ -5192,7 +5192,7 @@ bool GameScript_mem_ObjectReference_CanFastTravelToMarker(char* apVM, uint32_t a
 }   // namespace ns_GameScript_mem_ObjectReference_CanFastTravelToMarker
 
 // @f4 0x141403f90  game/script/bindings/BGSTESObjectREFRBindings.cpp:4202
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_CanProduceForWorkshop
 
 void Workshop_CanProduce(void*, void*, void*);
 
@@ -6892,7 +6892,7 @@ void BGSTESObjectREFRBindings_lambda_1bf5c43d_operator_call(lambda_1bf5c43d* sel
 }   // namespace ns_BGSTESObjectREFRBindings_lambda_1bf5c43d_operator_call
 
 // @f4 0x1414068e0  game/script/bindings/BGSTESObjectREFRBindings.cpp:5167
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_GetCurrentDestructionStage
 
 void BGSDestructibleObjectForm_CalcDestructionStage(void*, void*, void*);
 
@@ -7417,7 +7417,7 @@ ObjectReference* GameScript_mem_ObjectReference_GetNthLinkedRef(VirtualMachine* 
 }   // namespace ns_GameScript_mem_ObjectReference_GetNthLinkedRef
 
 // @f4 0x1414072f0  game/script/bindings/BGSTESObjectREFRBindings.cpp:5450
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_GetOpenState
 
 void BGSOpenCloseForm_GetOpenState(void*, void*, void*);
 
@@ -8426,7 +8426,7 @@ bool mem_ObjectReference_IsActivateChild(BSScript::IVirtualMachine*, unsigned in
 }   // namespace ns_GameScript_mem_ObjectReference_IsActivateChild
 
 // @f4 0x141408be0  game/script/bindings/BGSTESObjectREFRBindings.cpp:6181
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_IsActivationBlocked
 
 void TESObjectREFR_IsActivationBlocked(void*, void*, void*);
 
@@ -8721,7 +8721,7 @@ bool mem_ObjectReference_IsOwnedBy(BSScript::IVirtualMachine*, unsigned int, TES
 }   // namespace ns_GameScript_mem_ObjectReference_IsOwnedBy
 
 // @f4 0x141408f30  game/script/bindings/BGSTESObjectREFRBindings.cpp:6351
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_IsPowered
 
 void Workshop_IsPowered(void*, void*, void*);
 
@@ -9136,7 +9136,7 @@ struct ValueModifier {
     virtual void ClearDataComponent() {}
     virtual void InitComponent() {}
     virtual void Slot05() {}
-    virtual void Slot06(int mode, ActorValueInfo* actorValue, float amount) {}
+    virtual void ModActorValue(int mode, ActorValueInfo* actorValue, float amount) {}
 };
 
 struct TESObjectREFR {
@@ -9157,7 +9157,7 @@ void GameScript_mem_ObjectReference_ModValue(IVirtualMachine* apVM, unsigned int
     if (arg1 != nullptr) {
         bool scriptLocked = ((arg1->uFlags >> 3) & 1) != 0;
         if (!scriptLocked) {
-            apSelf->modifier.Slot06(0, arg1, arg2);
+            apSelf->modifier.ModActorValue(0, arg1, arg2);
             return;
         }
         GameScript_LogOPError(arg1, "cannot be modified in scripts", apVM, auiStackID);
@@ -9465,7 +9465,7 @@ void IAnimationGraphManagerHolder_GetAnimationGraphProjectName(const IAnimationG
 int BSScript_TypeInfo_GetRawType(const TypeInfo* info);
 void BSScript_Variable_Cleanup(Variable* variable);
 bool GameScript_AnimCallbackMgr_AddLatent(void* mgr, AnimEvent* event, IVirtualMachine* vm, uint32_t stackId);
-int BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* buf, const char* fmt, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* buf, const char* fmt, ...);
 void GameScript_LogFormError_TESForm(TESObjectREFR* self, const char* text, IVirtualMachine* vm, uint32_t stackId, int severity);
 
 bool GameScript_latentMem_ObjectReference_PlayAnimationAndWait(IVirtualMachine* apVM, uint32_t auiStackID, TESObjectREFR* self, const BSFixedString& arg1, const BSFixedString& arg2)
@@ -9500,7 +9500,7 @@ bool GameScript_latentMem_ObjectReference_PlayAnimationAndWait(IVirtualMachine* 
             warningString.size = 0;
             const char* a = BSFixedString_QString(&arg1);
             const char* b = BSFixedString_QString(&projectName);
-            BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&warningString, "the animation graph (%s) cannot currently process event \"%s\"", b, a);
+            BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&warningString, "the animation graph (%s) cannot currently process event \"%s\"", b, a);
             GameScript_LogFormError_TESForm(self, warningString.pString ? warningString.pString : "", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
             warningString.pString = 0;
             BSFixedString_dtor(&projectName);
@@ -10443,7 +10443,7 @@ void GameScript_mem_ObjectReference_RemoveModFromInventoryItem(unsigned __int64 
 }   // namespace ns_GameScript_mem_ObjectReference_RemoveModFromInventoryItem
 
 // @f4 0x14140db90  game/script/bindings/BGSTESObjectREFRBindings.cpp:7977
-// Same code as 0x1413b11e0 (matched). Original name unknown.
+// Same code as 0x1413b11e0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_Repair
 
 class TaskQueueInterface;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
@@ -11373,9 +11373,9 @@ struct CachedError {
 struct IVirtualMachine {
   struct Methods {
     void *beforeReturn[49];
-    void (*Return)(IVirtualMachine *, unsigned, const Variable &);
+    void (*ReturnFromLatent)(IVirtualMachine *, unsigned, const Variable &);
     void *beforeLog[10];
-    void (*Log)(IVirtualMachine *, const CachedError &, unsigned, int);
+    void (*PostCachedErrorToLogger)(IVirtualMachine *, const CachedError &, unsigned, int);
   } *methods;
   long uiRefCount;
 };
@@ -11474,7 +11474,7 @@ bool SetMotionType(BSScript::IVirtualMachine *apVM, unsigned auiStackID,
     error.methods = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     error.message = "Attempting to set an invalid motion type";
     BSFixedString_ctor(&error.cached);
-    apVM->methods->Log(apVM, error, auiStackID, 2);
+    apVM->methods->PostCachedErrorToLogger(apVM, error, auiStackID, 2);
     BSFixedString_dtor(&error.cached);
     BSScript_ICachedErrorMessage_dtor(&error);
     returnNone = true;
@@ -11487,7 +11487,7 @@ bool SetMotionType(BSScript::IVirtualMachine *apVM, unsigned auiStackID,
       new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
       atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
-    apVM->methods->Return(apVM, auiStackID, BSScript_Variable_QNoneValue_noneVar);
+    apVM->methods->ReturnFromLatent(apVM, auiStackID, BSScript_Variable_QNoneValue_noneVar);
   }
   return bret;
 }
@@ -12211,7 +12211,7 @@ void GameScript_BindTESObjectREFRTypeToScript(void** owner)
 }
 
 // @f4 0x141416250  game/script/bindings/BGSTESObjectREFRBindings.cpp:9304
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_GetCurrentLocation::ObjectReference_GetCurrentLocation
 
 void TESObjectREFR_GetCurrentLocation(void*, void*, void*);
 
@@ -12226,13 +12226,13 @@ struct Object;
 struct Operations
 {
     void* preceding[92];
-    void (*invoke)(Object*);
+    void (*GetCurrentScene)(Object*);
 };
 struct Object { Operations* operations; };
 
 void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetCurrentScene_ObjectReference_GetCurrentScene(void*, void*, Object* apSelf)
 {
-    apSelf->operations->invoke(apSelf);
+    apSelf->operations->GetCurrentScene(apSelf);
 }
 }   // namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetCurrentScene_ObjectReference_GetCurrentScene
 
@@ -12242,18 +12242,18 @@ struct Object;
 struct Operations
 {
     void* preceding[76];
-    void (*invoke)(Object*);
+    void (*GetEditorLocation)(Object*);
 };
 struct Object { Operations* operations; };
 
 void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetEditorLocation_ObjectReference_GetEditorLocation(void*, void*, Object* apSelf)
 {
-    apSelf->operations->invoke(apSelf);
+    apSelf->operations->GetEditorLocation(apSelf);
 }
 }   // namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetEditorLocation_ObjectReference_GetEditorLocation
 
 // @f4 0x1414162a0  game/script/bindings/BGSTESObjectREFRBindings.cpp:9308
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_GetEncounterZone::ObjectReference_GetEncounterZone
 
 void TESObjectREFR_GetEncounterZone(void*, void*, void*);
 
@@ -12263,7 +12263,7 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetEncounterZone_O
 }
 
 // @f4 0x1414162b0  game/script/bindings/BGSTESObjectREFRBindings.cpp:9312
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_GetInventoryValue::ObjectReference_GetInventoryValue
 
 void TESObjectREFR_GetInventoryValue(void*, void*, void*);
 
@@ -12273,7 +12273,7 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetInventoryValue_
 }
 
 // @f4 0x1414162c0  game/script/bindings/BGSTESObjectREFRBindings.cpp:9316
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_GetItemHealthPercent::ObjectReference_GetItemHealthPercent
 
 void TESObjectREFR_GetItemHealthPercent(void*, void*, void*);
 
@@ -12312,7 +12312,7 @@ unsigned __int64 GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetPar
 }   // namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetParentCell_ObjectReference_GetParentCell
 
 // @f4 0x141416300  game/script/bindings/BGSTESObjectREFRBindings.cpp:9339
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_GetScale::ObjectReference_GetScale
 
 void TESObjectREFR_GetScale(void*, void*, void*);
 
@@ -12322,7 +12322,7 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetScale_ObjectRef
 }
 
 // @f4 0x141416310  game/script/bindings/BGSTESObjectREFRBindings.cpp:9340
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_GetTriggerObjectCount::ObjectReference_GetTriggerObjectCount
 
 void TESObjectREFR_GetObjectsInZone(void*, void*, void*);
 
@@ -12332,7 +12332,7 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetTriggerObjectCo
 }
 
 // @f4 0x141416320  game/script/bindings/BGSTESObjectREFRBindings.cpp:9346
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_GetVoiceType::ObjectReference_GetVoiceType
 
 void TESObjectREFR_GetVoiceType(void*, void*, void*);
 
@@ -12344,7 +12344,7 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetVoiceType_Objec
 // @f4 0x141416330  game/script/bindings/BGSTESObjectREFRBindings.cpp:9348
 namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetWorldSpace_ObjectReference_GetWorldSpace {
 class TESObjectREFR;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_GetWorldSpace::ObjectReference_GetWorldSpace
 
 void TESObjectREFR_GetWorldSpace(void*, void*, void*);
 
@@ -12363,7 +12363,7 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_HasEffectKeyword_O
 }
 
 // @f4 0x141416360  game/script/bindings/BGSTESObjectREFRBindings.cpp:9363
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_IsCreated::ObjectReference_IsCreated
 
 void TESForm_IsCreated(void*, void*, void*);
 
@@ -12429,13 +12429,13 @@ struct Object;
 struct Operations
 {
     void* preceding[99];
-    void (*invoke)(Object*);
+    void (*PauseCurrentDialogue)(Object*);
 };
 struct Object { Operations* operations; };
 
 void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_PauseAudio_ObjectReference_PauseAudio(void*, void*, Object* apSelf)
 {
-    apSelf->operations->invoke(apSelf);
+    apSelf->operations->PauseCurrentDialogue(apSelf);
 }
 }   // namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_PauseAudio_ObjectReference_PauseAudio
 
@@ -12445,13 +12445,13 @@ struct Object;
 struct Operations
 {
     void* preceding[100];
-    void (*invoke)(Object*);
+    void (*ResumeCurrentDialogue)(Object*);
 };
 struct Object { Operations* operations; };
 
 void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_ResumeAudio_ObjectReference_ResumeAudio(void*, void*, Object* apSelf)
 {
-    apSelf->operations->invoke(apSelf);
+    apSelf->operations->ResumeCurrentDialogue(apSelf);
 }
 }   // namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_ResumeAudio_ObjectReference_ResumeAudio
 
@@ -13930,7 +13930,7 @@ struct SinkVTable {
     void* slot_20;
     void* slot_28;
     void* (*current)(IObjectHandlePolicy* self);
-    void* (*open)(IObjectHandlePolicy* self, uint32_t kind, void* context);
+    void* (*GetHandleForObject)(IObjectHandlePolicy* self, uint32_t kind, void* context);
 };
 struct IObjectHandlePolicy {
     SinkVTable* vtable;
@@ -13950,7 +13950,7 @@ struct SourceVTable {
     void* slot_48;
     void* slot_50;
     void* slot_58;
-    bool (*probe)(IVirtualMachine* self, void* payload, uint32_t* result);
+    bool (*GetTypeIDForScriptObject)(IVirtualMachine* self, void* payload, uint32_t* result);
     void* slot_0x68;
     void* slot_70;
     void* slot_78;
@@ -13991,7 +13991,7 @@ struct SourceVTable {
     void* slot_190;
     void* slot_198;
     void* slot_1a0;
-    void* (*target)(IVirtualMachine* self);
+    void* (*GetObjectBindPolicy)(IVirtualMachine* self);
 };
 struct IVirtualMachine {
     SourceVTable* vtable;
@@ -14008,10 +14008,10 @@ void BSScript_Internal_BindCObject_Actor_BGSTESObjectREFRBindings(BSTSmartPointe
         held = holder->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
-    if (arVM->vtable->probe(arVM, &held->sName, &value)) {
-        void* item = akHandlePolicy->vtable->open(akHandlePolicy, 0x41, akCObj);
+    if (arVM->vtable->GetTypeIDForScriptObject(arVM, &held->sName, &value)) {
+        void* item = akHandlePolicy->vtable->GetHandleForObject(akHandlePolicy, 0x41, akCObj);
         if (akHandlePolicy->vtable->accept(akHandlePolicy, value, item) || item == akHandlePolicy->vtable->current(akHandlePolicy)) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->target(arVM), holder, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->GetObjectBindPolicy(arVM), holder, item);
         }
     }
     if (held) {
@@ -14117,7 +14117,7 @@ class IObjectHandlePolicy {
 public:
     virtual ~IObjectHandlePolicy();
     virtual bool HandleIsType(uint32_t typeId, uint64_t handle);
-    virtual bool IsHandleObjectAvailable(uint64_t handle);
+    virtual bool GetHandleType(uint64_t handle, uint32_t& typeId);
     virtual bool Unk03();
     virtual bool Unk04();
     virtual bool Unk05();
@@ -18572,7 +18572,7 @@ void BGSListForm::ForEachInList(void* arFunc)
 
 // @f4 0x14141df50  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_4843f1a1 {
-// The inner object whose members are updated under a spin lock.  src: reasoned name
+// The inner object whose members are updated under a spin lock.  src: PDB 1.10.155 (name)
 struct BGSInventoryList
 {
     unsigned char unknown00[0x58];  // 0x00
@@ -19483,6 +19483,72 @@ void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* error);
 void BSFixedString_ctor(void** str);
 void BSFixedString_dtor(void** str);
 
+namespace BSScript {
+struct IVirtualMachine {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual void Unk3A();
+    virtual void Unk3B();
+    virtual void PostCachedErrorToLogger(CachedErrorMessage*, uint32_t, uint32_t);
+};
+}
+
 // src: reasoned name (wraps a plain-text message in a cached script error and reports it through virtual slot 60)
 void ReportScriptErrorText(ScriptErrorSink* sink, const char* aFunctorOrString, uint32_t aStackID,
                                     uint32_t aSeverity)
@@ -19492,7 +19558,7 @@ void ReportScriptErrorText(ScriptErrorSink* sink, const char* aFunctorOrString, 
     error.vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     error.capture = aFunctorOrString;
     BSFixedString_ctor(&error.message);
-    reinterpret_cast<ReportErrorFn>(sink->vtable[60])(sink, &error, aStackID, aSeverity);
+    reinterpret_cast<BSScript::IVirtualMachine*>(sink)->PostCachedErrorToLogger(&error, aStackID, aSeverity);
     BSFixedString_dtor(&error.message);
     BSScript_ICachedErrorMessage_dtor(&error);
 }
@@ -20110,9 +20176,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    NiAVObject* (*getOwner)(NiAVObject* self);
+    NiAVObject* (*IsNode)(NiAVObject* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(NiAVObject* self);
+    void* (*IsbhkNPCollisionObject)(NiAVObject* self);
 };
 
 struct NiAVObject {
@@ -20134,13 +20200,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_c823770f(NiAVObject* apAVObject
     int econtrol = 0;
     if (apAVObject) {
         NiAVObject* child = apAVObject->m_spCollisionObject;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             econtrol = BGSTESObjectREFRBindings_lambda_c823770f_operator_call(visitor, child);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            NiAVObject* owner = apAVObject->vtable->getOwner(apAVObject);
+            NiAVObject* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int icount = owner->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -20745,7 +20811,7 @@ struct ChangeTarget;
 struct ChangeDispatch
 {
     void* lifecycleAndQueryMethods[13];
-    void (*markChanged)(ChangeTarget*, uint32_t);
+    void (*AddChange)(ChangeTarget*, uint32_t);
 };
 
 struct ChangeTarget
@@ -20766,7 +20832,7 @@ void std_Callable_obj_lambda_c385c76f_0_ApplyX_void_ExtraDataList(EntryUpdate* u
     ExtraDataList_SetExtraFlag(_V0, 0x20, update->_Object_arg1);
     ChangeTarget* target = *update->_Object_apSelf;
     if (target)
-        return target->dispatch->markChanged(target, 0x80000000u);
+        return target->dispatch->AddChange(target, 0x80000000u);
 }
 }   // namespace ns_std_Callable_obj_lambda_c385c76f_0_ApplyX_void_ExtraDataList
 

@@ -46,6 +46,8 @@
 #include "layout/BShkbHkxDB_ProjectDBData.h"
 #include "BSTScatterTable.h"
 
+namespace BSResource { struct ID; }
+
 // @f4 0x1414a5c00  bsanimation/BShkbHkxDB.cpp:74
 struct Obj {
     void* m_value;
@@ -155,7 +157,7 @@ namespace ns_BShkbHkxDBUtils_IsHkxDerivativeDBData {
 // The table's second slot resolves the stored value.  src: reasoned name
 struct ResolverVTable {
     void* unknown00;
-    void* (*Resolve)(void* self);  // 0x08
+    void* (*GetDBDataTypeImpl)(void* self);  // 0x08
 };
 
 // The object that resolves a value.  src: reasoned name
@@ -173,7 +175,7 @@ extern "C" void* ProjecthkxDBDataName;
 // src: reasoned name
 bool Resolver_IsAccepted(Resolver* arDBData)
 {
-    void* rdataType = arDBData->vtable->Resolve(arDBData);
+    void* rdataType = arDBData->vtable->GetDBDataTypeImpl(arDBData);
     return *(void**)rdataType == hkxDBDataName
         || *(void**)rdataType == ProjecthkxDBDataName;
 }
@@ -2346,6 +2348,7 @@ bool ScatterTablea8b60::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixe
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB
 
 // @f4 0x1414a8cd0  bscore/BSTScatterTable.h:1058
+// src: PDB 1.10.155 name BSTScatterTableBase::SetAtImpl.
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(unsigned int* outSlot, void*, unsigned int);
 unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(void* self, void* list, unsigned int index, void* item, void* arg5, void* arg6);
@@ -2358,8 +2361,7 @@ struct EntryOwner
     void* pTable;
 };
 
-// src: reasoned name
-unsigned char ResolveEntryAndInvoke(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
+unsigned char BSTScatterTableBase_BSFixedString_IBSTCreator_ptr_BSAnimationDBData_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
 {
     unsigned int slot;
     unsigned int index;
@@ -2693,7 +2695,7 @@ void* BSTSmallArray_LoadedBehavior_1_ctor(void* apArg1)
 
 // @f4 0x1414a9440  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_BSAnimationDBData {
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
 struct Object
 {
@@ -2703,9 +2705,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_BSAnimationDBData(void* apArg1)
+void* BSResource_Entry_ctor_BSAnimationDBData(void* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;
@@ -3922,7 +3924,7 @@ void hkbBehaviorGraph_GlobalTransitionData_operator_delete(GameObject* p, uint64
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbBehaviorGraph_GlobalTransitionData_operator_delete
 
@@ -5203,11 +5205,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_BSAnimationDBData(void*);
+void BSTScatterTableBase_GetAtImpl_BSAnimationDBData(void*, const BSFixedString&, const IBSTCreator<BSAnimationDBData>*&);
 
-void BSTHashMapBase_GetAt_BSAnimationDBData(Object* apArg1)
+void BSTHashMapBase_GetAt_BSAnimationDBData(Object* apArg1, const BSFixedString& aKey, const IBSTCreator<BSAnimationDBData>*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_BSAnimationDBData(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_BSAnimationDBData(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSAnimationDBData
 
@@ -6241,7 +6243,7 @@ extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData;
 extern StreamRequest* BSTIntrusiveRBTree_Search_BSAnimationDBData(StreamRequest*, const StreamRequestKey&);
 extern void BSTIntrusiveRBTree_Remove_BSAnimationDBData(StreamRequest*);
 extern void BSTIntrusiveRBTree_Insert_BSAnimationDBData(StreamRequest**, StreamRequest*, StreamRequest**);
-extern StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BSAnimationDBData(IncomingQueue*);
+extern StreamRequest* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next(IncomingQueue*);
 extern void BSResource_Streamer_ReleaseRequestList_BSAnimationDBData(Streamer*, StreamRequest**);
 
 struct Streamer {
@@ -6329,7 +6331,7 @@ void BSResource_Streamer_Reschedule_BSAnimationDBData(Streamer* queue, unsigned 
             queue->insert(node);
             node = next;
         }
-        while (StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_Next_BSAnimationDBData(&queue->Queue_Queued)) {
+        while (StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next(&queue->Queue_Queued)) {
             _mm_mfence();
             if (entry->active()) {
                 unsigned priority = entry->priority();

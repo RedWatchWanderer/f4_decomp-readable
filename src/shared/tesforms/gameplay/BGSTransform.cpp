@@ -327,11 +327,12 @@ BGSTransform* ConcreteFormFactory<BGSTransform, static_cast<ENUM_FORM_ID>(7)>::D
 }   // namespace ns_ConcreteFormFactory_BGSTransform_7_Create
 
 // @f4 0x1402e1180  shared/formcomponents/TESForm.h:219
+// src: PDB 1.10.155 name ConcreteFormFactory::GetFormID.
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
 // src: BGSTransform factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-ENUM_FORM_ID GetBGSTransformFactoryFormID(const IFormFactory*)
+ENUM_FORM_ID ConcreteFormFactory_BGSTransform_GetFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x7);
 }
@@ -372,11 +373,12 @@ void* ConcreteObjectFormFactory_BGSTransform_7_112_4_GetObjectName(UnkObject* se
 }
 
 // @f4 0x1402e11c0  shared/formcomponents/TESForm.h:234
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectType.
 class IFormFactory;
 enum class OBJECT_TYPE;
 
 // src: BGSTransform factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_TYPE GetBGSTransformFactoryObjectType(const IFormFactory*)
+OBJECT_TYPE ConcreteObjectFormFactory_BGSTransform_GetObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x70);
 }

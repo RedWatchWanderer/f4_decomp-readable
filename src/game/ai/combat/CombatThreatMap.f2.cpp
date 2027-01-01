@@ -307,7 +307,7 @@ extern "C" float AITimer_fTimer;
 // Runs the final test on the object.  src: reasoned name
 extern "C" bool Actor_IsStartingMeleeAttack(void* aObject);
 
-// The owner.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct CombatThreatMelee
 {
     char pad000[0x4c];

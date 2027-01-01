@@ -328,7 +328,7 @@ struct FormMethods {
     void* baseMethods[18];
     void (*LoadGame)(TESForm*, BGSLoadFormBuffer*);
     void* otherMethods[39];
-    const char* (*GetEditorID)(TESForm*);
+    const char* (*GetFormEditorID)(TESForm*);
 };
 class TESFileArray;
 class TESForm {
@@ -407,7 +407,7 @@ bool BGSSaveLoadGame::LoadForm(TESForm* apForm, BGSLoadFormBuffer& arBuffer) {
             const char* currentName = formEnumString[apForm->cFormType].name;
             const char* savedName = eformType < 159 ? formEnumString[eformType].name : "";
             SaveGameWarning_char("(Load Error) Form '%s' (%08X) was saved with form type %s, but currently has form type %s.  Its loading will be skipped.",
-                apForm->methods->GetEditorID(apForm), iformID,
+                apForm->methods->GetFormEditorID(apForm), iformID,
                 savedName, currentName);
             BGSSaveLoadChangesMap_RemoveChanges(pChangesMap, iformID);
             return false;
@@ -433,7 +433,7 @@ bool BGSSaveLoadGame::LoadForm(TESForm* apForm, BGSLoadFormBuffer& arBuffer) {
             else if (pworld)
                 BGSSaveLoadReferencesMap_RemoveReference_NiPoint3(&ReferencesMap, pworld->iFormID, iformID, ref->location);
             else
-                SaveGameWarning_char("FORMS: No Worldspace or Cell could not be found while loading reference '%s' (%08X)", apForm->methods->GetEditorID(apForm), iformID);
+                SaveGameWarning_char("FORMS: No Worldspace or Cell could not be found while loading reference '%s' (%08X)", apForm->methods->GetFormEditorID(apForm), iformID);
             if (einitialDataType == 6)
                 BGSSaveLoadReferencesMap_RemoveMovedReference(&ReferencesMap, iformID);
         }
@@ -2545,7 +2545,7 @@ public:
     uint64_t SourceFiles;         // meaning unknown
     uint64_t uiUnknown10;        // meaning unknown
     uint16_t sInGameFormFlags;        // meaning unknown
-    uint8_t cFormType;           // name guessed
+    uint8_t cFormType;           // src: PDB 1.10.155 (name)
 };
 
 namespace {
@@ -5507,7 +5507,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSaveLoadGame()
 // @f4 0x142bd7f10
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -5522,7 +5522,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd7f70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadGame {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadGame()
 {
@@ -5531,7 +5531,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoad
 
 // @f4 0x142bd7f80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadGame {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadGame()
 {
@@ -5540,7 +5540,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSa
 
 // @f4 0x142bd7f90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadGame {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadGame()
 {
@@ -5549,7 +5549,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadG
 
 // @f4 0x142bd7fa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadGame {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadGame()
 {
@@ -5557,7 +5557,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadGam
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadGame
 
 // @f4 0x142bd7fb0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadGame()
 {
@@ -5565,7 +5565,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadGame()
 
 // @f4 0x142bd7fc0
 namespace ns_atexit_SaveLoadInitFormsLock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'SaveLoadInitFormsLock'
 
 void atexit_SaveLoadInitFormsLock()
 {
@@ -5574,7 +5574,7 @@ void atexit_SaveLoadInitFormsLock()
 
 // @f4 0x142bd7fd0
 namespace ns_atexit_UnknownGameVersionC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::UnknownGameVersionC'
 
 extern char UnknownGameVersionC;
 void BSFixedString_dtor(void *object);

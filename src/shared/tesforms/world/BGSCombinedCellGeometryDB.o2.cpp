@@ -578,7 +578,7 @@ namespace BGSCombinedCellGeometryDB
 }
 
 // BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits>* pinstanceS
-extern BGSCombinedCellGeometryDB::DB* BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
+extern BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
 
 // src: PC_PDB_2019 0x140371740
 // Answers whether the task is finished. In state 6 it cancels its entry at once. Otherwise it waits until no
@@ -1148,7 +1148,7 @@ extern "C" void BGSCombinedCellGeometryDB_LoadTask_ProcessTriShape(void* self, v
 
 struct VTable {
     uint64_t unk_field_1[10];
-    void* (__fastcall* func50)(void* self);
+    void* (__fastcall* IsTriShape)(void* self);
 };
 
 struct Obj {
@@ -1162,7 +1162,7 @@ extern "C" int BGSCombinedCellGeometryDB_LoadTask_UnpackVisit(Obj* self, void* a
     BSVisit::BSVisitControl eresult = BSVisit::Continue;
     if (self->eState != 6) {
         VTable* vtbl = *reinterpret_cast<VTable**>(apGeom);
-        void* ptri = vtbl->func50(apGeom);
+        void* ptri = vtbl->IsTriShape(apGeom);
         if (ptri != nullptr) {
             BGSCombinedCellGeometryDB_LoadTask_ProcessTriShape(self, ptri);
         }
@@ -1183,14 +1183,14 @@ struct Object
 	unsigned __int64 pLowest;
 };
 
-unsigned __int64 BSTIntrusiveRBTree_Iterate_Data(unsigned __int64);
+unsigned __int64 BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(unsigned __int64);
 void BSTIntrusiveRBTree_Remove_Data(unsigned __int64);
 
 void BSResource_Streamer_UnscheduleRequest_Data(Object* apThis, unsigned __int64 apReq)
 {
 	if (apReq == apThis->pLowest)
 	{
-	unsigned __int64 data = BSTIntrusiveRBTree_Iterate_Data(apReq);
+	unsigned __int64 data = BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(apReq);
 	apThis->pLowest = data;
 	}
 	BSTIntrusiveRBTree_Remove_Data(apReq);
@@ -1241,8 +1241,8 @@ uint64_t* BSTArray_begin_BSQueuedResourceCollection(BSTArray* object, uint64_t* 
 }   // namespace ns_BSTArray_begin_BSQueuedResourceCollection
 
 // @f4 0x140372540  bscore/BSTObjectArena.h:555
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary300(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_BSTTuple_CDXInfoKey_BSTObjectArenaScrapAlloc_begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];
@@ -1306,8 +1306,8 @@ extern "C" void** BSTArray_end_BSQueuedResourceCollection(BSTArray_end_BSQueuedR
 }
 
 // @f4 0x140372620  bscore/BSTObjectArena.h:551
-// src: REASONED builds the current iterator state, following the next chunk when needed.
-uintptr_t* GetCurrentChunkIteratorAtBoundary300(const uintptr_t* fields, uintptr_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::end; description (ours): builds the current iterator state, following the next chunk when needed.
+uintptr_t* BSTObjectArena_BSTTuple_CDXInfoKey_BSTObjectArenaScrapAlloc_end(const uintptr_t* fields, uintptr_t* result) {
     const uintptr_t chunk = fields[3];
     uintptr_t current = fields[5];
     if (chunk && current >= chunk + 0x300) {
@@ -1451,7 +1451,7 @@ void DestroyINISetting_bWarnFinishedCombinationNoCell_General()
 }   // namespace ns_atexit_BGSCombinedCellGeometryDB_bWarnFinishedCombinationNoCell
 
 // @f4 0x142b67eb0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTextureDB::TextureIDs>::QInstance::instance'
 
 extern char BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance_instance;
 void BSTextureDB_TextureIDs_dtor(void *object);

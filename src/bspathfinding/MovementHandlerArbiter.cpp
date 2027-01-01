@@ -2328,7 +2328,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerArbiter()
 
 // @f4 0x142c022a0
 namespace ns_atexit_IMovementHandlerAgent_StageString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementHandlerAgent::StageString'
 
 extern char IMovementHandlerAgent_StageString;
 void BSFixedString_dtor(void *object);
@@ -2338,7 +2338,7 @@ void atexit_IMovementHandlerAgent_StageString() { BSFixedString_dtor(&IMovementH
 
 // @f4 0x142c022b0
 namespace ns_atexit_autoRegisterMovementHandlerArbiter {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementHandlerArbiter'
 
 extern char IBSTCreator_MovementArbiter_vftable;
 extern void* autoRegisterMovementHandlerArbiter;
@@ -2351,7 +2351,7 @@ void atexit_autoRegisterMovementHandlerArbiter()
 
 // @f4 0x142c022c0
 namespace ns_atexit_BSTSingletonImplicit_instance_MovementHandlerOutputDataSmallDelta {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<MovementAgentNullTracker<IMovementHandlerAgent,MovementHandlerOutputDataSmallDelta> >::QInstance...'
 
 extern char IMovementAgentDataTracker_vftable_MovementHandlerOutputDataSmallDelta;
 extern void* BSTSingletonImplicit_instance_MovementHandlerOutputDataSmallDelta;
@@ -2364,7 +2364,7 @@ void atexit_BSTSingletonImplicit_instance_MovementHandlerOutputDataSmallDelta()
 
 // @f4 0x142c022d0
 namespace ns_atexit_BSTSingletonImplicit_instance_MovementHandlerUpdateDataSmallDelta {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<MovementAgentNullTracker<IMovementHandlerAgent,MovementHandlerUpdateDataSmallDelta> >::QInstance...'
 
 extern char IMovementAgentDataTracker_vftable_MovementHandlerUpdateDataSmallDelta;
 extern void* BSTSingletonImplicit_instance_MovementHandlerUpdateDataSmallDelta;
@@ -2377,7 +2377,7 @@ void atexit_BSTSingletonImplicit_instance_MovementHandlerUpdateDataSmallDelta()
 
 // @f4 0x142c022e0
 namespace ns_atexit_MovementHandlerArbiter_QClassArbiterType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementHandlerArbiter::QClassArbiterType::typeString'
 
 extern char typeString_MovementHandlerArbiter;
 void BSFixedString_dtor(void *object);

@@ -842,8 +842,8 @@ void* GradientData::GetRecords() {
 }   // namespace ns_Scaleform_Render_GradientData_GetRecords
 
 // @f4 0x142367de0  Scaleform/render/Render_Gradients.h:161
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDword38To0And3CTo4(const uint32_t* src, uint32_t* dest) {
+// src: PDB 1.10.155 name Scaleform::Render::GradientImage::GetSize; description (ours): copies the observed fields in order.
+uint32_t* Scaleform_Render_GradientImage_GetSize(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[14];
     dest[1] = src[15];
     return dest;
@@ -1867,7 +1867,7 @@ void Scaleform_Render_GradientRamp_blendColors(char *c,ColorType* c1,ColorType* 
 // @f4 0x142b317c0  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

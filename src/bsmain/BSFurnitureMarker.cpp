@@ -17,6 +17,7 @@
 #include "types/NiStream.h"
 #include "enums/FurnitureAnimationFilterTypes.h"
 #include "BSFixedString.h"
+#include "shared/NiBinaryStream.h"
 #include "BSTArray.inl"
 
 // @f4 0x141cc6620  bsmain/BSFurnitureMarker.cpp:31
@@ -150,22 +151,6 @@ struct BSFurnitureMarker {
     uint32_t AllowedAnimations;
 };
 
-struct NiBinaryStream {
-    virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void Seek() = 0;
-    virtual void GetPosition() = 0;
-    virtual void GetBufferInfo() = 0;
-    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream {
     uint8_t unk00[0x398];
     NiBinaryStream* m_pkIstr;
@@ -248,25 +233,6 @@ void BSFurnitureMarkerNode_RegisterStreamables(void)
 
 // @f4 0x141cc6b10  bsmain/BSFurnitureMarker.cpp:172
 namespace ns_BSFurnitureMarkerNode_SaveBinary {
-class NiBinaryStream {
-public:
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(const void* buffer, uint32_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // src: RTTI
 class NiStream {
 public:
@@ -699,7 +665,7 @@ extern "C" void init_BSFurnitureMarkerUtils_FurnitureAnimationFilterNames()
 
 // @f4 0x142bfe5d0
 namespace ns_atexit_BSFurnitureMarkerNode_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSFurnitureMarkerNode::TagS'
 
 extern char BSFurnitureMarkerNode_TagS;
 void BSFixedString_dtor(void *object);

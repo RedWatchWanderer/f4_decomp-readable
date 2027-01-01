@@ -1501,13 +1501,13 @@ uint64_t TESForm_SaveGame();
 uint64_t TESValueForm_SaveGame(uint64_t, uint64_t);
 uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
-uint64_t TESObjectBOOK_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
+void TESObjectBOOK_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
     TESForm_SaveGame();
-    const uint64_t callResult311 = TESValueForm_SaveGame(self + 0xc8, apSaveGameBuffer);
+    TESValueForm_SaveGame(self + 0xc8, apSaveGameBuffer);
     const uint8_t value361 = *reinterpret_cast<const uint8_t*>(apSaveGameBuffer + 0x1b);
     if ((value361 & 0x60) == 0) {
-        return callResult311;
+        return;
     } else {
         const uint8_t value471 = *reinterpret_cast<const uint8_t*>(self + 0x170);
         const uint32_t value541 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
@@ -1519,7 +1519,7 @@ uint64_t TESObjectBOOK_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
         const uint64_t value771 = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
         *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(value741) + value771) = static_cast<uint8_t>(static_cast<uint32_t>(value471));
         *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (value541 + 1);
-        return value771;
+        return;
     }
 }
 
@@ -1605,7 +1605,7 @@ enum COMPONENT_ID
     COMPONENT_ID_FEIM = 0x4d494546   // the featured item message
 };
 
-// src: reasoned name (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
+// src: PDB 1.10.155 (name) (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
 // Returns the component with the given id of a book, or null.
 BaseFormComponent* GetComponentsBOOK(TESForm* apForm, unsigned int auiType)
 {
@@ -2694,9 +2694,9 @@ bool OLD_DATA_IsFlagSet(OLD_DATA* flags, uint32_t aeFlag)
 }   // namespace ns_OLD_DATA_IsFlagSet
 
 // @f4 0x1403381a0  shared/tesforms/objects/TESObjectBOOK.h:134
-// src: reasoned — recognizes the three even operation codes at the start of the
+// src: PDB 1.10.155 name OBJ_BOOK::IsTeachingFlag; description (ours): — recognizes the three even operation codes at the start of the
 // range.
-bool IsInitialEvenOperation(uint32_t aeFlag) {
+bool OBJ_BOOK_IsTeachingFlag(uint32_t aeFlag) {
   bool bisTeachingFlag = false;
   switch (aeFlag) {
   case OBJ_BOOK::BOOKFLAG_ADVANCES_ACTOR_VALUE:
@@ -2956,10 +2956,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectBOOK {
 extern float fHk2BSScaleSC_TESObjectBOOK;
 extern float fBS2HkScaleSC_TESObjectBOOK;
 
-float init_bhkConvert_fBS2HkScaleSC_TESObjectBOOK()
+void init_bhkConvert_fBS2HkScaleSC_TESObjectBOOK()
 {
     fBS2HkScaleSC_TESObjectBOOK = 1.0f / fHk2BSScaleSC_TESObjectBOOK;
-    return 1.0f / fHk2BSScaleSC_TESObjectBOOK;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectBOOK
 
@@ -3019,7 +3018,7 @@ extern "C" float vBS2HkScaleSC_TESObjectBOOK;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESObjectBOOK;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESObjectBOOK;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESObjectBOOK()
 {
     float v = fBS2HkScaleSC_TESObjectBOOK;
@@ -3036,7 +3035,7 @@ extern "C" float vHk2BSScaleSC_TESObjectBOOK;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESObjectBOOK;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESObjectBOOK;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESObjectBOOK()
 {
     float v = fHk2BSScaleSC_TESObjectBOOK;
@@ -3065,7 +3064,7 @@ struct HandleTableEntry
 
 extern HandleTableEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
-// src: reasoned name (exit-time destructor: releases every object reference in the handle table, back to front)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (exit-time destructor: releases every object reference in the handle table, back to front)
 void ReleaseHandleTableReferences()
 {
     int i = 0x1fffff;

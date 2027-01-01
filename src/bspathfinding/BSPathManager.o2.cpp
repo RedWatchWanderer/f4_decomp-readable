@@ -28,6 +28,8 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 
+class BSPathingRequest;
+
 // @f4 0x1424a6aa0  bspathfinding/BSPathManager.cpp:900
 namespace ns_PathManagerMessage_ctor {
 struct PathManagerMessage;
@@ -189,7 +191,7 @@ void BSThread_SetThreadPriority(PathManagerImpl* self, int priority);
 
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* handle);
 
-// Starts the pathing server thread and resets its work state.  src: reasoned name
+// Starts the pathing server thread and resets its work state.  src: PDB 1.10.155 (name)
 bool PathManagerImpl::Initialize()
 {
     BSThread_Initialize(this, 0x10000, "Pathing Server");
@@ -233,6 +235,7 @@ extern "C" uint32_t PathManagerImpl_Release(PathManagerImpl* self)
 }   // namespace ns_PathManagerImpl_Release
 
 // @f4 0x1424a6e70  bspathfinding/BSPathManager.cpp:1510
+// src: PDB 1.10.155 name PathManagerImpl::SendMessageTo.
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t arg);
 void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(void* sub, void* arg);
@@ -261,12 +264,11 @@ struct LockedUpdater {
     BSSpinLock TaskletsCompleteQueueLock;
     uint8_t TaskletsCompleteQueue_pBuffer[8];
 
-    void UpdateMember(void* arg);
+    void SendMessageTo(void* arg);
 };
 
 // Acquires member spin-lock and updates subobject via BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add.
-// src: reasoned name
-void LockedUpdater::UpdateMember(void* arg) {
+void LockedUpdater::SendMessageTo(void* arg) {
     AutoLock guard(&TaskletsCompleteQueueLock);
     BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(TaskletsCompleteQueue_pBuffer, arg);
 }
@@ -413,8 +415,8 @@ class BSPathingRequest;
 template unsigned int BSTScatterTableDefaultHashPolicy<BSPathingRequest*>::Hash(BSPathingRequest* const&) const;
 
 // @f4 0x1424ab4f0  bscore/BSTArray.inl:1478
-// src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
-void MoveInlineArrayItemsOfSize18(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): chooses inline or heap data using the storage flag, then moves the requested elements.
+void BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
     reinterpret_cast<BSTArrayBase*>(array + 0x20)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x18);

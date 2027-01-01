@@ -106,7 +106,7 @@ void hkTrackerLayoutBlock_operator_new(void)
 
 // @f4 0x141ac15a0  Havok/common/base/memory/tracker/scancalculator/hkTrackerScanSnapshot.h:66
 namespace ns_hkTrackerScanSnapshot_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

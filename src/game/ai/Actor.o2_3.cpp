@@ -69,6 +69,9 @@
 #include "layout/NiPointer_Actor.h"
 #include "BSTArray.inl"
 
+template <class T> struct IBSTCreator;
+class BSPathingRequest;
+
 // @f4 0x140dde260  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_4f954974 {
 struct Node;
@@ -76,9 +79,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -100,13 +103,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_4f954974(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = Actor_lambda_4f954974_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -127,9 +130,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -151,13 +154,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_547add61(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = Actor_lambda_547add61_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -295,9 +298,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -319,13 +322,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_9e0ce77e(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = Actor_lambda_9e0ce77e_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -420,9 +423,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -444,13 +447,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_bfcd35c4(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = Actor_lambda_bfcd35c4_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -471,9 +474,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -495,13 +498,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_c16cb036(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = Actor_lambda_c16cb036_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -2158,11 +2161,11 @@ ActorPtrScrapArray* ActorPtrScrapArray::BSScrapArray(uint32_t auiReserveSize)
 
 // @f4 0x140ddfe20  bscore/BSScrapArray.inl:48
 namespace ns_BSScrapArray_TESBoundObject_ctor_Actor {
-void BSTArray_TESBoundObject_BSScrapArrayAllocator_ctor_uint(void* apThis);
+void BSTArray_TESBoundObject_BSScrapArrayAllocator_ctor_uint(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_TESBoundObject_ctor_uint(void* apThis)
+void* BSScrapArray_TESBoundObject_ctor_uint(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_TESBoundObject_BSScrapArrayAllocator_ctor_uint(apThis);
+	BSTArray_TESBoundObject_BSScrapArrayAllocator_ctor_uint(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_TESBoundObject_ctor_Actor
@@ -4883,15 +4886,15 @@ char* FindActorsToRespondToCrimeinHighListVisitor_ctor(char* self, char* arOutAc
 }   // namespace ns_FindActorsToRespondToCrimeinHighListVisitor_ctor
 
 // @f4 0x140de24b0  shared/misc/BGSInventoryInterface.h:48
-void InventoryInterface_Handle_ConstructHandle(char*, uint32_t*);
+void InventoryInterface_Handle_ConstructHandle(char*, uint32_t*, unsigned int);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* InventoryInterface_Handle_ctor_BSPointerHandle_TESObjectREFR(char* self, char* ahItemOwner)
+char* InventoryInterface_Handle_ctor_BSPointerHandle_TESObjectREFR(char* self, char* ahItemOwner, unsigned int auiInventoryIndex)
 {
     uint32_t out1;
     uint32_t value1 = *reinterpret_cast<uint32_t*>(ahItemOwner);
     out1 = value1;
-    InventoryInterface_Handle_ConstructHandle(self, &out1);
+    InventoryInterface_Handle_ConstructHandle(self, &out1, auiInventoryIndex);
     return self;
 }
 
@@ -6591,7 +6594,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -6747,7 +6750,7 @@ struct BSTObjectArena {
 };
 
 // Drains remaining uint32 items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         Page* cur = pHead;
@@ -7407,7 +7410,7 @@ BSTSmartPointer_bhkRagdollPenetrationUtil* BSTSmartPointer_bhkRagdollPenetration
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -7428,7 +7431,7 @@ RefCell42a* NiPointer_BSShaderTextureSet_operator_assign_Actor(RefCell42a* self,
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -12234,7 +12237,7 @@ template void BSTArray<TESPackage*, BSScrapArrayAllocator>::Clear(bool);
 // @f4 0x140de9550  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSPathingRequest {
 // A reference-counted object: vtable at +0x00, count at +0x08.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSPathingRequest {
     virtual void Delete(int freeMemory);
     long uiRefCount;   // +0x08
@@ -12366,7 +12369,7 @@ typedef void (*DeleteObjectFn)(void* object, int flags);
 extern "C" void BSScrapArrayAllocator_Deallocate(void* list);
 
 // Deletes every object the list still holds, then optionally releases the
-// storage and resets the count.  src: reasoned name
+// storage and resets the count.  src: PDB 1.10.155 (name)
 void BSTArray::Clear(bool abFreeMemory)
 {
     BSTTuple* entries = pBuffer;
@@ -12485,7 +12488,7 @@ void BSTArray_BGSObjectInstance_BSScrapArrayAllocator::BSTArray_BGSObjectInstanc
 
 // @f4 0x140de9820  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_Clear {
-// The reference type released through vtable slot 1.  src: reasoned name
+// The reference type released through vtable slot 1.  src: PDB 1.10.155 (name)
 class NiRefObject {
 public:
     virtual void Slot0();
@@ -12494,7 +12497,7 @@ public:
     long m_uiRefCount;  // +0x08
 };
 
-// The reference type deleted through vtable slot 0 with a flag.  src: reasoned name
+// The reference type deleted through vtable slot 0 with a flag.  src: PDB 1.10.155 (name)
 class TBO_InstanceData {
 public:
     virtual void DeleteThis(int32_t flags);  // vtable slot 0
@@ -12689,7 +12692,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining 16-byte items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -12855,7 +12858,7 @@ struct BSTObjectArena {
 };
 
 // Clears queued uint32 entries and optionally frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         Page* cur = pHead;
@@ -13825,11 +13828,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_BSPathingRequest_64(void*);
+void BSTScatterTableBase_GetAtImpl_BSPathingRequest_64(void*, const unsigned int&, const IBSTCreator<BSPathingRequest>*&);
 
-void BSTHashMapBase_GetAt_BSPathingRequest(Object* apArg1)
+void BSTHashMapBase_GetAt_BSPathingRequest(Object* apArg1, const unsigned int& aKey, const IBSTCreator<BSPathingRequest>*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_BSPathingRequest_64(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_BSPathingRequest_64(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSPathingRequest
 

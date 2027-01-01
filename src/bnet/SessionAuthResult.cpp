@@ -546,11 +546,12 @@ BufferView Buffer::bnet_SessionAuthResult_GetMasterAccountId() const
 }   // namespace ns_bnet_SessionAuthResult_GetMasterAccountId
 
 // @f4 0x1426c0050
+// src: PDB 1.10.155 name bnet::SessionAuthResult::GetSessionType.
 // src: PDB 1.10.155 0x1426c0050
 struct Src { char pad[0x930]; uint32_t value; uint8_t has; };
 
 struct Opt { volatile uint32_t value; uint8_t has; };
-Opt* bnet_NetworkLoop_GetThreadId(Src* src, Opt* out) {
+Opt* bnet_SessionAuthResult_GetSessionType(Src* src, Opt* out) {
     Opt tmp[2]; tmp[0].value = 0;
     out->has = src->has;
     if (src->has) out->value = src->value;

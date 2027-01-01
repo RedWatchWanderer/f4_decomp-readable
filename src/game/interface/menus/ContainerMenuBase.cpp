@@ -601,13 +601,13 @@ struct Visitor
     Closure* arFunctor;
 };
 
-struct Manager;
+struct TESContainer;
 
 extern TESObjectREFR* pPlayer;
 
-Manager* TESObjectREFR_HasContainer(TESObjectREFR* ref) throw();
+TESContainer* TESObjectREFR_HasContainer(TESObjectREFR* ref) throw();
 void* BGSInventoryItem_GetScratchItem() throw();
-void TESContainer_ForEachContainerObject_lambda_b3c08ac7(Manager* manager, Visitor* visitor) throw();
+void TESContainer_ForEachContainerObject_lambda_b3c08ac7(TESContainer* manager, Visitor* visitor) throw();
 
 bool ContainerMenuBase_GetPlayerOwnsItem(BGSInventoryItem* target)
 {
@@ -630,7 +630,7 @@ bool ContainerMenuBase_GetPlayerOwnsItem(BGSInventoryItem* target)
     }
     else
     {
-        Manager* manager = TESObjectREFR_HasContainer(player);
+        TESContainer* manager = TESObjectREFR_HasContainer(player);
         if (manager)
         {
             Visitor visitor = { BGSInventoryItem_GetScratchItem(), &closure };
@@ -3180,7 +3180,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ContainerMenuBase
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: ContainerMenuBase::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *ContainerMenuBase_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -3246,7 +3246,7 @@ template void BSTArray<TESBoundObject const*, BSTArrayHeapAllocator>::Clear(bool
 
 // @f4 0x140b10560  game/interface/Inventory3DManager.h:154
 namespace ns_Inventory3DManager_ClearInterface3DRenderer {
-// The object whose field at +0xc0 is assigned.  src: reasoned name
+// The object whose field at +0xc0 is assigned.  src: PDB 1.10.155 (name)
 struct Inventory3DManager {
     char pad00[0xc0];
     void* str3DRendererName;   // +0xc0
@@ -3264,7 +3264,7 @@ void BSFixedString_ctor_char(void* string, const char* text);
 void atexit_atonexit(void* destructor);
 void BSFixedString_operator_assign(void* destination, void* source);
 
-// Assigns the shared static name to the owner's field.  src: reasoned name
+// Assigns the shared static name to the owner's field.  src: PDB 1.10.155 (name)
 void Inventory3DManager::ClearInterface3DRenderer()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
@@ -3557,7 +3557,7 @@ void init_bhkConvert_vHk2BSScaleSC_ContainerMenuBase()
 // @f4 0x142bcbac0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3572,7 +3572,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bcbb80
 namespace ns_atexit_UserEvents_QRightStick_RightStickStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QRightStick::RightStickStr'
 
 extern char UserEvents_QRightStick_RightStickStr;
 void BSFixedString_dtor(void *object);
@@ -3582,7 +3582,7 @@ void atexit_UserEvents_QRightStick_RightStickStr() { BSFixedString_dtor(&UserEve
 
 // @f4 0x142bcbe50
 namespace ns_atexit_nsContainerMenuBase_strContainer3D {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsContainerMenuBase::strContainer3D'
 
 extern char strContainer3D;
 void BSFixedString_dtor(void *object);

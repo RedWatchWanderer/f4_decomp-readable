@@ -1039,12 +1039,13 @@ extern "C" void TESNPC_InstanceData_CreateKeywordData(InstanceData* self)
 }   // namespace ns_TESNPC_InstanceData_CreateKeywordData
 
 // @f4 0x1405b2a90  shared/tesforms/character/TESNPC.cpp:7536
+// src: PDB 1.10.155 name TESNPC::InstanceData::DeleteKeywordData.
 class NPCInstanceExtra {
 public:
   virtual ~NPCInstanceExtra();
 };
 // src: RTTI for TESNPC::InstanceData, reasoned owned extra-data cleanup.
-void ClearNPCInstanceExtra(void *instance) {
+void TESNPC_InstanceData_DeleteKeywordData(void *instance) {
   NPCInstanceExtra **extra = reinterpret_cast<NPCInstanceExtra **>(
       static_cast<uint8_t *>(instance) + 0x28);
   if (*extra)
@@ -1447,10 +1448,10 @@ bool TESNPC_HasKeyword(const TESNPC* self, const BGSKeyword* apKeyword, const TB
 
 // @f4 0x1405b2e90  shared/tesforms/character/TESNPC.cpp:7310
 // Looks up an entry in the member container at +0x60 and returns it, or null.
-// src: reasoned name
+// src: PDB 1.10.155 name TESNPC::GetSoundForTag.
 extern "C" void* BGSSoundTagComponent_LookupTag(void* container);
 
-// Dispatches the argument to the object's handler.  src: reasoned name
+// Dispatches the argument to the object's handler.
 extern "C" void TESRace_GetSoundForTag(void* object, void* argument);
 
 // The host: an entry table at +0x60 and the handler object at +0x1b8.
@@ -1462,8 +1463,7 @@ struct Host {
 };
 
 // Runs the handler stored on the host unless the table already has an entry.
-// src: reasoned name
-void Host_Dispatch(Host* self, void* argument)
+void TESNPC_GetSoundForTag(Host* self, void* argument)
 {
     if (BGSSoundTagComponent_LookupTag(self->m_table) != 0)
         return;
@@ -4368,7 +4368,7 @@ struct TESNPC
 {
 	char pad00[0x248];
 	HeadRelatedData* pHeadRelatedData;
-    HeadRelatedData* SetHairColor(unsigned __int64 auiArg1);
+    void SetHairColor(unsigned __int64 auiArg1);
 };
 
 struct HeadRelatedData
@@ -4387,7 +4387,7 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-HeadRelatedData* TESNPC::SetHairColor(unsigned __int64 apCol)
+void TESNPC::SetHairColor(unsigned __int64 apCol)
 {
 	if (!pHeadRelatedData)
 	{
@@ -4418,7 +4418,6 @@ HeadRelatedData* TESNPC::SetHairColor(unsigned __int64 apCol)
 	{
 	p2482->pHairColor = apCol;
 	}
-	return p2482;
 }
 }   // namespace ns_TESNPC_SetHairColor
 
@@ -4491,7 +4490,7 @@ const BGSColorForm* TESNPC::GetFacialHairColor() const
 // @f4 0x1405b51c0  shared/tesforms/character/TESNPC.cpp:457
 namespace ns_TESNPC_SetFacialHairColor {
 class BGSColorForm;
-// The object owning the lazily allocated record.  src: reasoned name
+// The object owning the lazily allocated record.  src: PDB 1.10.155 (name)
 struct TESNPC
 {
     uint8_t pad000[0x248];
@@ -4514,7 +4513,7 @@ extern "C" uint8_t MemoryManager_Instance_uiinitFence[];
 extern "C" void MemoryManager_UpdateInitState(void* heap, void* info);
 extern "C" void* MemoryManager_Allocate(void* heap, uint32_t size, uint32_t flags, uint32_t align);
 
-// Allocates the record on first use and stores the argument.  src: reasoned name
+// Allocates the record on first use and stores the argument.  src: PDB 1.10.155 (name)
 void TESNPC::SetFacialHairColor(BGSColorForm* apCol)
 {
     if (pHeadRelatedData == NULL && apCol != NULL)
@@ -5977,7 +5976,7 @@ public:
 };
 
 // src: reasoned; recognizes head parts with race defaults.
-bool IsSelectedValue(int type);
+bool BGSHeadPart_GetMustHeadPartBeUnique(int type);
 
 class TESNPC {
 public:
@@ -6010,7 +6009,7 @@ void TESNPC::RemoveInvalidHeadParts(bool, bool abReplaceWithDefaults, bool abAdd
 
         RemoveHeadPart(headPart, abAddRemoveExtraParts);
         --i;
-        if (abReplaceWithDefaults && pFormRace && IsSelectedValue(headPart->GetType())) {
+        if (abReplaceWithDefaults && pFormRace && BGSHeadPart_GetMustHeadPartBeUnique(headPart->GetType())) {
             BGSHeadPart::HeadPartType type = headPart->GetType();
             TESRace* npcRace = pFormRace;
             BGSHeadPart* defaultPart = npcRace->GetDefaultHeadPart(GetSex(), type);
@@ -7220,13 +7219,12 @@ uint64_t TESDataHandler_ForEachFormOfType_lambda_3e80dd2d(uint64_t, uint32_t, ui
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-uint64_t TESNPC_ApplyChangesToTemplatedNPCs(uint64_t self)
+void TESNPC_ApplyChangesToTemplatedNPCs(uint64_t self)
 {
     uint64_t outputValue1;
     outputValue1 = self;
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-    const uint64_t callResult1 = TESDataHandler_ForEachFormOfType_lambda_3e80dd2d(value2, NPC__ID, reinterpret_cast<uintptr_t>(&outputValue1));
-    return callResult1;
+    TESDataHandler_ForEachFormOfType_lambda_3e80dd2d(value2, NPC__ID, reinterpret_cast<uintptr_t>(&outputValue1));
 }
 }   // namespace ns_TESNPC_ApplyChangesToTemplatedNPCs
 
@@ -7568,7 +7566,7 @@ int32_t TESActorBase_GetSex(TESNPC* reference);                                 
 void BGSCharacterTint_Entries_SetEntryData(Entries* list, void* source, uint16_t unk1, float unk2, uint32_t unk3);  // fills the list
 void BGSCharacterTint_Entries_scalar_deleting_dtor(Entries* list, uint32_t flags);                                  // deletes the list
 
-// src: reasoned name (rebuilds a reference's list; the real name is not known yet).
+// src: PDB 1.10.155 (name) (rebuilds a reference's list).
 // When the owner has a holder for the reference's kind: makes the reference's list on first use, fills it from the
 // holder's first entry, and deletes it again when it stays empty.
 void TESNPC::SetTintingData(uint16_t ausID, float afValue, uint32_t auiColor)
@@ -9733,7 +9731,7 @@ struct InstanceData {
 
 struct Vtbl {
     uint8_t unk00[0x2b8];
-    void* (*fn2b8)(void* self);
+    void* (*GetBaseInstanceData)(void* self);
 };
 
 extern "C" void ModsXPOffset(InstanceData* arData, void* arMod, void* apObj, uint8_t acRank)
@@ -9741,10 +9739,10 @@ extern "C" void ModsXPOffset(InstanceData* arData, void* arMod, void* apObj, uin
     int16_t cx;
     if (apObj != nullptr) {
         Vtbl* vtbl = *reinterpret_cast<Vtbl**>(apObj);
-        void* r = vtbl->fn2b8(apObj);
+        void* r = vtbl->GetBaseInstanceData(apObj);
         if (r != nullptr) {
             Vtbl* vtbl2 = *reinterpret_cast<Vtbl**>(apObj);
-            void* r2 = vtbl2->fn2b8(apObj);
+            void* r2 = vtbl2->GetBaseInstanceData(apObj);
             cx = *reinterpret_cast<int16_t*>(reinterpret_cast<uint8_t*>(r2) + 0x34);
         } else {
             cx = 0;
@@ -10293,7 +10291,7 @@ struct EntryList
 Entry* TESActorBaseData_GetTemplateForm(TESNPC* part, int index) throw();
 bool TESActorBaseData_GetUsesTemplate(TESNPC* part) throw();
 Entry* TESNPC_GetDefaultNPC() throw();
-unsigned int ShiftRightWordAt16ByF(const unsigned short* word) throw();
+unsigned int TESActorBaseData_QCopiedTemplate(const unsigned short* word) throw();
 
 struct Closure
 {
@@ -10323,7 +10321,7 @@ Entry* Closure::TESNPC_lambda_7de9b697_operator_call(int aeFlag)
     }
     else
     {
-        uint8_t shifted = ShiftRightWordAt16ByF((const unsigned short*)&(*pactor)->part);
+        uint8_t shifted = TESActorBaseData_QCopiedTemplate((const unsigned short*)&(*pactor)->part);
         if (!shifted && TESActorBaseData_GetUsesTemplate(&(*pactor)->part))
             (*pactor)->part.Reset(0);
     }
@@ -11057,7 +11055,7 @@ struct Owner {
 
 extern "C" void BSVisit_TraverseScenegraphNodes_lambda_989850a1(Owner* self, uint32_t* value);
 
-// Looks up a value into a local scratch slot.  src: reasoned name
+// Looks up a value into a local scratch slot.  src: PDB 1.10.155 (name)
 void ResetFaceBones(Owner* apRoot)
 {
     uint32_t scaleBones;
@@ -12010,10 +12008,10 @@ ForEachResult LoadSkillFunctor::TESNPC_lambda_42c641d7_operator_call(ActorValueI
 
 // @f4 0x1405c3e20  shared/tesforms/world/TESObjectREFR.h:1072
 namespace ns_TESNPC_lambda_0af681fb_operator_call {
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
+extern "C" bool BGSInventoryItem_IsEquipped(void*, int);
 extern "C" int TESNPC_lambda_f273d939_operator_call(void*, void*);
 int TESNPC_lambda_0af681fb_operator_call(void** self, void* arItem) {
-    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+    if (BGSInventoryItem_IsEquipped(arItem, 0)) {
         return TESNPC_lambda_f273d939_operator_call(*self, arItem);
     }
     return BSContainer::Continue;
@@ -13864,11 +13862,11 @@ struct ElementList {
     Element* end() const { return base.size == 0 ? 0 : static_cast<Element*>(allocator.data) + base.size; }
 };
 
-extern bool BGSInventoryItem_IsEquipped_uint(Element* element, int flags);
+extern bool BGSInventoryItem_IsEquipped(Element* element, int flags);
 extern int TESNPC_lambda_f273d939_operator_call(void* context, Element* element);
 
 inline int Visit(Element* element, void** context) {
-    if (BGSInventoryItem_IsEquipped_uint(element, 0)) {
+    if (BGSInventoryItem_IsEquipped(element, 0)) {
         return TESNPC_lambda_f273d939_operator_call(*context, element);
     }
     return 1;
@@ -14914,7 +14912,7 @@ struct TESObjectREFR {
 
 struct EntryVisitor;
 
-bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
+bool BGSInventoryItem_IsEquipped(LocalEntry* entry, void* filter) throw();
 uint32_t TESNPC_lambda_f273d939_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
@@ -14928,7 +14926,7 @@ void EntryOwner_VisitEntries(TESObjectREFR* owner, EntryVisitor* arFunctor)
     it.p = list->Begin();
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
-        if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
+        if (BGSInventoryItem_IsEquipped(it.p, 0)) {
             if (TESNPC_lambda_f273d939_operator_call(arFunctor, it.p) != 1)
                 break;
         }
@@ -19116,7 +19114,7 @@ extern "C" int MakeFriendanEnemyofPlayerfunctor_operator_call(void* self, BGSRel
 
 // @f4 0x1405cd410  shared/tesforms/character/TESNPC.h:836
 namespace ns_TESNPCHelper_MergeHeadPartsFunctor_operator_call {
-bool IsSelectedValue(int value);
+bool BGSHeadPart_GetMustHeadPartBeUnique(int value);
 
 class BSScrapArrayOfPointers
 {
@@ -19150,7 +19148,7 @@ int TESNPCHelper_MergeHeadPartsFunctor::TESNPCHelper_MergeHeadPartsFunctor_opera
     if (part)
     {
         bool used = (*puiUsedFlags & (1 << part->index)) != 0;
-        bool bforceAllowed = !IsSelectedValue(part->index);
+        bool bforceAllowed = !BGSHeadPart_GetMustHeadPartBeUnique(part->index);
         if (!used || bforceAllowed)
         {
             pHeadPartA->AddUnique(apPart);

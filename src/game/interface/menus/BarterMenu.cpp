@@ -140,7 +140,7 @@ class RecordSource {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual ReportedRecord* GetRecord();  // 02 (reasoned name)
+    virtual ReportedRecord* QData();  // 02 (reasoned name)
 };
 
 // src: reasoned name. A 32-bit value handed back.
@@ -151,7 +151,7 @@ struct ReportedValue {
 // src: reasoned name (a getter returning a small struct). The value of the source's record.
 ReportedValue* OpenBarterMenuMessage_GetBarterRef(ReportedValue* result, RecordSource* source)
 {
-    result->iBits = source->GetRecord()->value;
+    result->iBits = source->QData()->value;
     return result;
 }
 
@@ -656,7 +656,7 @@ class ContainerMenuBase {
 protected:
   struct Methods {
     void *inherited[32];
-    void (*UpdateTentativeList)(ContainerMenuBase *, bool) throw();
+    void (*UpdateList)(ContainerMenuBase *, bool) throw();
   } *methods;
   char menuBase[0x18];
   Value MenuObj;
@@ -785,7 +785,7 @@ void BarterMenu::CompleteTrade() throw() {
   ObjectHandle hbarterContainer =
       BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateBarterContainer(spvendor.ptr);
   SetContainerRef(hbarterContainer);
-  methods->UpdateTentativeList(this, true);
+  methods->UpdateList(this, true);
   Scaleform_GFx_Value_ObjectInterface_Invoke(MenuObj.pObjectInterface, MenuObj.mValue.ptr, 0,
                 "InvalidateLists", 0, 0, MenuObj.IsDisplayObject());
   {
@@ -980,7 +980,7 @@ protected:
     void *inherited[30];
     void (*UpdateEncumbranceAndCaps)(ContainerMenuBase *, bool, bool) throw();
     void *listMethods[1];
-    void (*UpdateTentativeList)(ContainerMenuBase *, bool) throw();
+    void (*UpdateList)(ContainerMenuBase *, bool) throw();
   } *methods;
   char menuBase[0x18];
   Value MenuObj;
@@ -1037,7 +1037,7 @@ void BarterMenu::CompleteInvestment(unsigned aNumCaps) throw() {
     ObjectHandle hbarterContainer =
         BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateBarterContainer(spvendorActor.ptr);
     SetContainerRef(hbarterContainer);
-    methods->UpdateTentativeList(this, true);
+    methods->UpdateList(this, true);
     Scaleform_GFx_Value_ObjectInterface_Invoke(MenuObj.pObjectInterface, MenuObj.mValue.ptr, 0,
                   "InvalidateLists", 0, 0, MenuObj.IsDisplayObject());
     methods->UpdateEncumbranceAndCaps(this, false, false);
@@ -1171,7 +1171,7 @@ struct InventoryHandle;
 struct InventoryQueryInterface
 {
     void (*unused[27])();
-    const InventoryHandle* (*getItemByListIndex)(void* self, bool fromContainer, unsigned int itemId);
+    const InventoryHandle* (*GetInventoryItemByListIndex)(void* self, bool fromContainer, unsigned int itemId);
 };
 
 struct InventoryHandle
@@ -1210,7 +1210,7 @@ unsigned int BGSInventoryItem_GetInventoryValue_uint(void* item, unsigned int in
 unsigned int BarterMenu::BarterMenu_GetItemValue(int auiItemIndex, bool abFromContainer)
 {
     // BarterMenu::GetItemValue  // src: PDB 1.10.155
-    const InventoryHandle* handle = dispatch->getItemByListIndex(this, abFromContainer, auiItemIndex);
+    const InventoryHandle* handle = dispatch->GetInventoryItemByListIndex(this, abFromContainer, auiItemIndex);
     if (handle != nullptr)
     {
         void* apItem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, *handle);
@@ -5743,11 +5743,13 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_InventoryInterface_Handle
 // IsInSortedArray_TESBoundObject: 20 bytes.
 // Nullary predicate: reports whether the callee returns a value other than -1.
 
-int SortedFind_TESBoundObject();
+int SortedFind_TESBoundObject(const BSTArray<TESBoundObject const*,BSTArrayHeapAllocator>&, const TESBoundObject* const&,
+    const ArrayQuickSortFunctor<TESBoundObject const*>&);
 
-bool IsInSortedArray_TESBoundObject()
+bool IsInSortedArray_TESBoundObject(const BSTArray<TESBoundObject const*,BSTArrayHeapAllocator>& arArray, const TESBoundObject* const& arValue,
+    const ArrayQuickSortFunctor<TESBoundObject const*>& arFunctor)
 {
-    return SortedFind_TESBoundObject() != -1;
+    return SortedFind_TESBoundObject(arArray, arValue, arFunctor) != -1;
 }
 
 // @f4 0x140b01750  bscore/bstarrayalg.inl:394
@@ -6211,12 +6213,13 @@ template unsigned int SortedFind<const TESBoundObject*, ArrayQuickSortFunctor<co
 namespace ns_SortedInsert_TESBoundObject {
 class SortedArray;
 
-extern int32_t FindFirstGreaterEqualSorted_TESBoundObject(const SortedArray* entries, const uint64_t& entry);
+extern int32_t FindFirstGreaterEqualSorted_TESBoundObject(const SortedArray* entries, const uint64_t& entry,
+    const ArrayQuickSortFunctor<TESBoundObject const*>&);
 extern void BSTArray_TESBoundObject_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const uint64_t& entry);
 
-int32_t SortedInsert_TESBoundObject(SortedArray* arArray, const uint64_t& arValue)
+int32_t SortedInsert_TESBoundObject(SortedArray* arArray, const uint64_t& arValue, const ArrayQuickSortFunctor<TESBoundObject const*>& arFunctor)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_TESBoundObject(arArray, arValue);
+    const int32_t index = FindFirstGreaterEqualSorted_TESBoundObject(arArray, arValue, arFunctor);
     if (index != -1)
         BSTArray_TESBoundObject_BSTArrayHeapAllocator_Insert(arArray, index, arValue);
     return index;
@@ -6863,7 +6866,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: BarterMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *BarterMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -7539,12 +7542,12 @@ unsigned int Scaleform_GFx_Value_GetBool(UnkObject* self) {
 // @f4 0x140b039a0  shared/misc/BGSInventoryItem.h:234
 namespace ns_BGSInventoryItem_GetInventoryValue_ushort {
 // BGSInventoryItem_GetInventoryValue_uint: receives the forwarded first argument and the zero-extended second.
-int BGSInventoryItem_GetInventoryValue_uint(int a, unsigned int b);
+int BGSInventoryItem_GetInventoryValue_uint(int a, unsigned int b, bool);
 
 // BGSInventoryItem_GetInventoryValue_ushort: forwards its first argument unchanged, truncates its second
 // argument to an unsigned short, and tails into BGSInventoryItem_GetInventoryValue_uint.
-int BGSInventoryItem_GetInventoryValue_ushort(int a, int ausStackID) {
-    return BGSInventoryItem_GetInventoryValue_uint(a, (unsigned short)ausStackID);
+int BGSInventoryItem_GetInventoryValue_ushort(int a, int ausStackID, bool abScale) {
+    return BGSInventoryItem_GetInventoryValue_uint(a, (unsigned short)ausStackID, abScale);
 }
 }   // namespace ns_BGSInventoryItem_GetInventoryValue_ushort
 
@@ -7682,7 +7685,7 @@ struct Value
 };
 
 // Runs the operation with the state flag.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void Value::Invoke(void* name, void* presult, void* pargs, void* nargs)
 {
     bool flag = (Type & 0x8f) == 0xa;
@@ -7691,8 +7694,8 @@ void Value::Invoke(void* name, void* presult, void* pargs, void* nargs)
 }   // namespace ns_Scaleform_GFx_Value_Invoke_uint64
 
 // @f4 0x140b03d40  bscore/BSTArray.inl:1478
-// src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
-void MoveInlineArrayItemsOfSize2(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): chooses inline or heap data using the storage flag, then moves the requested elements.
+void BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
     reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x2);
@@ -7941,8 +7944,8 @@ void BSTScatterTableBase_Rehash_InventoryInterface(Table_BSTScatterTableBase_Reh
 template void BSTDefaultScatterTable<unsigned int, int>::TableBase::Rehash();
 
 // @f4 0x140b04360  bscore/BSTArray.inl:1040
-// src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
-void EraseOrderedInlineRangeOfItemSize2(uint8_t* fields, uint32_t first, uint32_t count) {
+// src: PDB 1.10.155 name BSTArray::Remove; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
+void BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_Remove(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t oldCount = entries->size;
     if (count == oldCount) {
@@ -8290,7 +8293,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 // @f4 0x142a82900  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -8513,7 +8516,7 @@ void init_bhkConvert_vHk2BSScaleSC_BarterMenu()
 // @f4 0x142bcb920
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -8527,7 +8530,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bcb980
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BarterMenu()
 {
@@ -8535,7 +8538,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BarterMenu(
 
 // @f4 0x142bcb990
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BarterMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BarterMenu()
 {
@@ -8544,7 +8547,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BarterMenu()
 
 // @f4 0x142bcb9a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BarterMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BarterMenu()
 {
@@ -8553,7 +8556,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BarterMenu()
 
 // @f4 0x142bcb9b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BarterMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BarterMenu()
 {
@@ -8562,7 +8565,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BarterMenu()
 
 // @f4 0x142bcb9c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BarterMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BarterMenu()
 {
@@ -8571,7 +8574,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BarterMenu()
 
 // @f4 0x142bcb9d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BarterMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BarterMenu()
 {
@@ -8580,7 +8583,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BarterMenu
 
 // @f4 0x142bcb9e0
 namespace ns_atexit_UserEvents_QCancel_CancelStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QCancel::CancelStr'
 
 extern char UserEvents_QCancel_CancelStr;
 void BSFixedString_dtor(void *object);
@@ -8590,7 +8593,7 @@ void atexit_UserEvents_QCancel_CancelStr() { BSFixedString_dtor(&UserEvents_QCan
 
 // @f4 0x142bcb9f0
 namespace ns_atexit_UserEvents_QL3_L3Str {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QL3::L3Str'
 
 extern char UserEvents_QL3_L3Str;
 void BSFixedString_dtor(void *object);
@@ -8599,7 +8602,7 @@ void atexit_UserEvents_QL3_L3Str() { BSFixedString_dtor(&UserEvents_QL3_L3Str); 
 }   // namespace ns_atexit_UserEvents_QL3_L3Str
 
 // @f4 0x142bcba00
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QR3::R3Str'
 
 extern char UserEvents_QR3_R3Str;
 void BSFixedString_dtor(void *object);
@@ -8608,7 +8611,7 @@ void atexit_UserEvents_QR3_R3Str() { BSFixedString_dtor(&UserEvents_QR3_R3Str); 
 
 // @f4 0x142bcba10
 namespace ns_atexit_UserEvents_QRShoulder_RShoulderStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QRShoulder::RShoulderStr'
 
 extern char UserEvents_QRShoulder_RShoulderStr;
 void BSFixedString_dtor(void *object);
@@ -8618,7 +8621,7 @@ void atexit_UserEvents_QRShoulder_RShoulderStr() { BSFixedString_dtor(&UserEvent
 
 // @f4 0x142bcba20
 namespace ns_atexit_UserEvents_QXButton_XButtonStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QXButton::XButtonStr'
 
 extern char UserEvents_QXButton_XButtonStr;
 void BSFixedString_dtor(void *object);
@@ -8628,7 +8631,7 @@ void atexit_UserEvents_QXButton_XButtonStr() { BSFixedString_dtor(&UserEvents_QX
 
 // @f4 0x142bcba30
 namespace ns_atexit_UserEvents_QYButton_YButtonStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QYButton::YButtonStr'
 
 extern char UserEvents_QYButton_YButtonStr;
 void BSFixedString_dtor(void *object);

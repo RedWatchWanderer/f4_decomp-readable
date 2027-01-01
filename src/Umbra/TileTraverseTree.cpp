@@ -12,12 +12,12 @@ namespace ns_Umbra_TileTraverseTree_init_Umbra_StartCellFinder {
 // src: PDB 1.10.155 ??$init@VStartCellFinder@Umbra@@@TileTraverseTree@Umbra@@QEAA_NAEBVTransformer@1@AEBVIntersectFilter@1@VStartCellFinder@1@M@Z
 // Class and callee names from the symbol map; member layouts are stand-ins built from the uses here.
 
-bool UmbraAABBOverlaps(const float* a, const float* b);
+bool Umbra_intersect(const float* a, const float* b);
 
 class UmbraQueryRunner
 {
 public:
-    bool QueryKDTree(unsigned int tile, unsigned int node);
+    bool processStartTile(unsigned int tile, unsigned int node);
 };
 
 namespace Umbra
@@ -416,7 +416,7 @@ namespace Umbra
             switch (filter.type)
             {
             case IntersectFilter::OVERLAP_AABB:
-                inside = UmbraAABBOverlaps(box.mn.v, filter.aabb);
+                inside = Umbra_intersect(box.mn.v, filter.aabb);
                 break;
             case IntersectFilter::OVERLAP_QUAD:
                 inside = intersect(box, *filter.quad);
@@ -438,7 +438,7 @@ namespace Umbra
 
             if (isLeaf && inside)
             {
-                if (finder.QueryKDTree(m_stack.getTop().index, node))
+                if (finder.processStartTile(m_stack.getTop().index, node))
                 {
                     for (int i = m_numPending; i != 0;)
                     {

@@ -28,6 +28,8 @@
 #include "layout/fl_display_Sprite.h"
 #include "layout/fl_geom_Vector3D.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+
 // @f4 0x142247e70  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:151
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_ctor {
 // src: PC_PDB_2019 0x142247e70
@@ -118,11 +120,11 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_StageDisplayState_ctor(StageDispl
 // @f4 0x142247f80  Scaleform/gfx/as3/obj/display/as3_obj_display_stagedisplaystate.cpp:38
 namespace ns_Scaleform_GFx_AS3_Classes_fl_display_StageDisplayState_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_display_StageDisplayState_vftable[];
-extern void Scaleform_GFx_AS3_Class_ctor(void);
+extern void Scaleform_GFx_AS3_Class_ctor(uint64_t *, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_display_StageDisplayState_ctor(uint64_t *self)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_display_StageDisplayState_ctor(uint64_t *self, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-  Scaleform_GFx_AS3_Class_ctor();
+  Scaleform_GFx_AS3_Class_ctor(self, t);
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_display_StageDisplayState_vftable);
   self[10] = (uint64_t)"fullScreen";
   self[0xb] = (uint64_t)"fullScreenInteractive";
@@ -154,11 +156,11 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_StageQuality_ctor(StageQuality* a
 // @f4 0x142248000  Scaleform/gfx/as3/obj/display/as3_obj_display_stagequality.cpp:39
 namespace ns_Scaleform_GFx_AS3_Classes_fl_display_StageQuality_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_display_StageQuality_vftable[];
-extern void Scaleform_GFx_AS3_Class_ctor(void);
+extern void Scaleform_GFx_AS3_Class_ctor(uint64_t *, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_display_StageQuality_ctor(uint64_t *self)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_display_StageQuality_ctor(uint64_t *self, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-  Scaleform_GFx_AS3_Class_ctor();
+  Scaleform_GFx_AS3_Class_ctor(self, t);
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_display_StageQuality_vftable);
   self[10] = reinterpret_cast<uint64_t>("best");
   self[0xb] = reinterpret_cast<uint64_t>("high");
@@ -191,11 +193,11 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_StageScaleMode_ctor(StageScaleMod
 // @f4 0x142248080  Scaleform/gfx/as3/obj/display/as3_obj_display_stagescalemode.cpp:39
 namespace ns_Scaleform_GFx_AS3_Classes_fl_display_StageScaleMode_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_display_StageScaleMode_vftable[];
-extern void Scaleform_GFx_AS3_Class_ctor(void);
+extern void Scaleform_GFx_AS3_Class_ctor(uint64_t *, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_display_StageScaleMode_ctor(uint64_t *self)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_display_StageScaleMode_ctor(uint64_t *self, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-  Scaleform_GFx_AS3_Class_ctor();
+  Scaleform_GFx_AS3_Class_ctor(self, t);
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_display_StageScaleMode_vftable);
   self[10] = (uint64_t)"exactFit";
   self[0xb] = (uint64_t)"noBorder";
@@ -6710,7 +6712,7 @@ struct RefCountVImpl
 struct GlobalVTable
 {
     char m_pad[0x60];
-    void (*m_method)(void* self, void* arg);
+    void (*Free)(void* self, void* arg);
 };
 
 struct GlobalObj
@@ -6749,7 +6751,7 @@ void* BitmapData::destroy(unsigned int flags)
     if (flags & 1)
     {
         GlobalObj* global = Scaleform_Memory_pGlobalHeap;
-        global->m_vtable->m_method(global, this);
+        global->m_vtable->Free(global, this);
     }
     return this;
 }
@@ -17083,9 +17085,10 @@ void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_long_AS3_Obj_Display_All
 
 // @f4 0x142254c20  Scaleform/kernel/sf_array.h:176
+// src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_double_AS3_Obj_Display_All(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_double_AllocatorDH_double_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
             Scaleform_ArrayDataBase_Reserve_double_AS3_Obj_Display_All(self, heap, newSize);
@@ -18787,12 +18790,14 @@ struct DisplayObject
     void* pObject; // +0x0
 };
 
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChild_SPtr(void*, DisplayObject*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChild_SPtr(void*, DisplayObject*,
+    Scaleform::GFx::AS3::Instances::fl_display::DisplayObject*);
 
-void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChild_AS3_Obj_Display_All(void* apArg1, DisplayObject* apArg2)
+void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChild_AS3_Obj_Display_All(void* apArg1, DisplayObject* apArg2,
+    Scaleform::GFx::AS3::Instances::fl_display::DisplayObject* child)
 {
     apArg2->pObject = 0;
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChild_SPtr(apArg1, apArg2);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChild_SPtr(apArg1, apArg2, child);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChild_AS3_Obj_Display_All

@@ -3273,7 +3273,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSTESObjectREFRBindings()
 // @f4 0x142bfa6f0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3379,7 +3379,7 @@ void ApplyHavokImpulseFunctorFactory_DestroyGlobal()
 
 // @f4 0x142bfa8b0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESObjectREFRBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESObjectREFRBindings;
 void BSFixedString_dtor(void *object);
@@ -3527,7 +3527,7 @@ void DropRefFunctorFactory_DestroyGlobal()
 
 // @f4 0x142bfa9e0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectREFRBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESObjectREFRBindings;
 void BSFixedString_dtor(void *object);
@@ -3731,7 +3731,7 @@ void ResetFunctorFactory_DestroyGlobal()
 
 // @f4 0x142bfaba0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESObjectREFRBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESObjectREFRBindings;
 void BSFixedString_dtor(void *object);
@@ -3833,7 +3833,7 @@ void SetScaleFunctorFactory_DestroyGlobal()
 
 // @f4 0x142bfac70
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectREFRBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESObjectREFRBindings;
 void BSFixedString_dtor(void *object);
@@ -3842,7 +3842,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectREFRBindings() { BSFix
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectREFRBindings
 
 // @f4 0x142bfac80
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESObjectREFRBindings;
 void BSFixedString_dtor(void *object);
@@ -3851,7 +3851,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectREFRBind
 
 // @f4 0x142bfac90
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSTESObjectREFRBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSTESObjectREFRBindings;
 void BSFixedString_dtor(void *object);

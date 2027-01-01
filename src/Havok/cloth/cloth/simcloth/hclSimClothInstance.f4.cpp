@@ -417,7 +417,7 @@ class hkMemoryAllocator {
 public:
     virtual ~hkMemoryAllocator();
     virtual void* BlockAlloc(int size);
-    virtual void BlockFree(void* p, int size);
+    virtual void blockFree(void* p, int size);
 };
 
 struct ThreadMemory {
@@ -528,7 +528,7 @@ hclSimClothInstance::~hclSimClothInstance()
     void* small = m_overriddenSimulationInfo;
     if (small) {
         ThreadMemory* tm = (ThreadMemory*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        tm->allocator->BlockFree(small, 0x20);
+        tm->allocator->blockFree(small, 0x20);
         m_overriddenSimulationInfo = 0;
     }
     RemoveReference(m_simClothData);

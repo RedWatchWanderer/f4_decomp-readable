@@ -38,6 +38,8 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 
+template <class T, class Allocator> class BSTArray;
+
 // @f4 0x1407d3150  shared/water/BGSWaterAudio.cpp:115
 namespace ns_BGSWaterAudio_ctor {
 struct TerrainManager;
@@ -1075,10 +1077,11 @@ uint32_t PointSmallArray::PushBack(const LocalNiPoint3& aValue)
 template unsigned int BSTArray<BSSoundHandle, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407d5860  bscore/BSTArray.inl:731
+// src: PDB 1.10.155 name BSTArray::AddUninitialized.
 extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108_vftable[];
 
 // src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
-uint32_t AppendInlineEntryOfSizeC(uint8_t* fields) {
+uint32_t BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_AddUninitialized(uint8_t* fields) {
     uint32_t capacity = *reinterpret_cast<uint32_t*>(fields) & 0x7fffffff;
     const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108_vftable, fields};
     return reinterpret_cast<BSTArrayBase*>(fields + 0x78)->AddUninitialized(
@@ -1238,8 +1241,8 @@ template bool BSTArray<BSSoundHandle, BSTArrayHeapAllocator>::InitialSetup(unsig
 }   // namespace ns_BSTArray_BSSoundHandle_BSTArrayHeapAllocator_InitialSetup
 
 // @f4 0x1407d5d50  bscore/BSTArray.inl:1478
-// src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
-void MoveInlineArrayItemsOfSizeC(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): chooses inline or heap data using the storage flag, then moves the requested elements.
+void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
     reinterpret_cast<BSTArrayBase*>(array + 0x78)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0xc);
@@ -1496,8 +1499,8 @@ PointIterator PointArray::RemoveFast(PointIterator aWhere)
 }   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_RemoveFast_BSTArrayIterator
 
 // @f4 0x1407d6230  bscore/BSTArray.inl:1146
-// src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
-void EraseInlineRangeByMovingTailOfItemSizeC(uint8_t* fields, uint32_t first, uint32_t count) {
+// src: PDB 1.10.155 name BSTArray::RemoveFast; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
+void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_RemoveFast(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x78);
     uint32_t oldCount = entries->size;
     uint32_t remaining = oldCount - first - count;
@@ -1559,8 +1562,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWa
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWaterAudio;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWaterAudio(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWaterAudio);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWaterAudio(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWaterAudio);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWaterAudio
 
@@ -1569,8 +1572,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWaterAudio;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWaterAudio(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWaterAudio);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWaterAudio(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWaterAudio);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWaterAudio
 
@@ -1579,8 +1582,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSWat
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSWaterAudio;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSWaterAudio(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSWaterAudio);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSWaterAudio(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSWaterAudio);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSWaterAudio
 
@@ -1588,8 +1591,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSWaterAudio
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWaterAudio;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWaterAudio(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWaterAudio);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWaterAudio(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWaterAudio);
 }
 
 // @f4 0x142a67f10  shared/water/BGSWaterAudio.cpp:70
@@ -1628,8 +1631,8 @@ void init_LastPosition()
 extern uint8_t atexit_PlacedWaterEmittersA;
 void* atexit_atonexit(void*);
 
-void* init_PlacedWaterEmittersA(void) {
-    return atexit_atonexit(&atexit_PlacedWaterEmittersA);
+void init_PlacedWaterEmittersA(void) {
+    atexit_atonexit(&atexit_PlacedWaterEmittersA);
 }
 
 // @f4 0x142a67f80  shared/water/BGSWaterAudio.cpp:73
@@ -1641,10 +1644,10 @@ void atexit_SoundNodeNameC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "SoundNode" string and schedules its release.  src: STRING "SoundNode"
-int init_SoundNodeNameC()
+void init_SoundNodeNameC()
 {
     BSFixedString_ctor_char(&SoundNodeNameC, "SoundNode");
-    return atexit_atonexit(atexit_SoundNodeNameC);
+    atexit_atonexit(atexit_SoundNodeNameC);
 }
 }   // namespace ns_init_SoundNodeNameC
 
@@ -1657,10 +1660,10 @@ void atexit_WaterPointsA();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_WaterPointsA()
+void init_WaterPointsA()
 {
     BSTArrayBase_ctor(&WaterPointsA_iSize);
-    return atexit_atonexit(atexit_WaterPointsA);
+    atexit_atonexit(atexit_WaterPointsA);
 }
 }   // namespace ns_init_WaterPointsA
 
@@ -1773,7 +1776,7 @@ void InitINISetting_uWaterAudioSamplePointsToUse_Audio()
 
 // @f4 0x142bbf2e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWaterAudio {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWaterAudio()
 {
@@ -1782,7 +1785,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWaterAud
 
 // @f4 0x142bbf2f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWaterAudio {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWaterAudio()
 {
@@ -1790,7 +1793,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWa
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWaterAudio
 
 // @f4 0x142bbf300
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSWaterAudio()
 {
@@ -1798,7 +1801,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSWaterAudi
 
 // @f4 0x142bbf310
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWaterAudio {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWaterAudio()
 {
@@ -1807,7 +1810,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWaterAudio(
 
 // @f4 0x142bbf320
 namespace ns_atexit_PlacedWaterEmittersA {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PlacedWaterEmittersA'
 
 extern char PlacedWaterEmittersA_at_8;
 void BSTScatterTableBase_dtor_NiNode_BSSoundHandle(void *object);
@@ -1817,7 +1820,7 @@ void atexit_PlacedWaterEmittersA() { BSTScatterTableBase_dtor_NiNode_BSSoundHand
 
 // @f4 0x142bbf330
 namespace ns_atexit_SoundNodeNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::SoundNodeNameC'
 
 extern char SoundNodeNameC;
 void BSFixedString_dtor(void *object);

@@ -4121,9 +4121,9 @@ float HeightFieldCaster::HeightFieldCaster_QCastLen()
 
 // @f4 0x140066de0  bscore/bsthashmap.h:216
 namespace ns_BSTHashMapBase_QContainsKey_TESObjectREFR_BSTScrapSet_Entry {
-extern "C" void BSTBTreePolicy_QContainsKeyImpl_TESObjectREFR(void* self);
+extern "C" void BSTBTreePolicy_QContainsKeyImpl_TESObjectREFR(void* self, TESObjectREFR* const&);
 // src: PC_PDB_2019 0x140066de0
-void BSTHashMapBase_QContainsKey_BSTBTreePolicy_BSTScrapSet(void* self) { BSTBTreePolicy_QContainsKeyImpl_TESObjectREFR(self); }
+void BSTHashMapBase_QContainsKey_BSTBTreePolicy_BSTScrapSet(void* self, TESObjectREFR* const& aKey) { BSTBTreePolicy_QContainsKeyImpl_TESObjectREFR(self, aKey); }
 }   // namespace ns_BSTHashMapBase_QContainsKey_TESObjectREFR_BSTScrapSet_Entry
 
 // @f4 0x140066df0  bscore/bstbtree.h:347
@@ -5831,8 +5831,8 @@ void Vector4::hkVector4f_setAdd(const Vector4& first, const Vector4& second)
 }
 
 // @f4 0x1400696e0  Havok/common/base/math/vector/sse/hkssevector4.inl:161
-// src: reasoned — component-wise multiplication followed by vector addition.
-void AddVectorProductSIMD(__m128* result, const __m128* base,
+// src: PDB 1.10.155 name hkVector4f::setAddMul; description (ours): — component-wise multiplication followed by vector addition.
+void hkVector4f_setAddMul(__m128* result, const __m128* base,
                           const __m128* left, const __m128* right)
 {
     *result = _mm_add_ps(_mm_mul_ps(*left, *right), *base);
@@ -5977,7 +5977,7 @@ extern "C" float vBS2HkScaleSC_HeightFieldCaster;
 extern "C" float vBS2HkScaleSC_m128_f32_1_HeightFieldCaster;
 extern "C" float vBS2HkScaleSC_m128_f32_2_HeightFieldCaster;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_HeightFieldCaster()
 {
     float v = fBS2HkScaleSC_HeightFieldCaster;
@@ -5993,7 +5993,7 @@ extern "C" float vHk2BSScaleSC_HeightFieldCaster;
 extern "C" float vHk2BSScaleSC_m128_f32_1_HeightFieldCaster;
 extern "C" float vHk2BSScaleSC_m128_f32_2_HeightFieldCaster;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_HeightFieldCaster()
 {
     float v = fHk2BSScaleSC_HeightFieldCaster;
@@ -6005,7 +6005,7 @@ void init_bhkConvert_vHk2BSScaleSC_HeightFieldCaster()
 
 // @f4 0x142b52a10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HeightFieldCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HeightFieldCaster()
 {
@@ -6014,7 +6014,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HeightField
 
 // @f4 0x142b52a20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HeightFieldCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HeightFieldCaster()
 {
@@ -6022,7 +6022,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Heigh
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HeightFieldCaster
 
 // @f4 0x142b52a30
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HeightFieldCaster()
 {
@@ -6030,7 +6030,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HeightFieldC
 
 // @f4 0x142b52a40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HeightFieldCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HeightFieldCaster()
 {
@@ -6039,7 +6039,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HeightFieldCas
 
 // @f4 0x142b52a50
 namespace ns_atexit_CellsWithHiRes {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CellsWithHiRes'
 
 extern char CellsWithHiRes_at_8;
 void BSTScatterTableBase_dtor_TESObjectCELL_BSTSetKeyValuePolicy(void *object);

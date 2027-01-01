@@ -37,7 +37,7 @@ void finishLoadedObjecthkpLimitedHingeConstraintData(uint64_t *p,uint32_t finish
 
 // @f4 0x141df23a0  Havok/physics/constraint/classes/reflections/hkpLimitedHingeConstraintDataReflection.cpp:155
 namespace ns_cleanupLoadedObjecthkpLimitedHingeConstraintData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkpLimitedHingeConstraintData;
 

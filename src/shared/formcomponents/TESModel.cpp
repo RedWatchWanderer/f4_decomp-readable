@@ -705,7 +705,7 @@ extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 extern "C" void MemoryManager_UpdateInitState(void* once, void* state);
 
 // The object the context caches, reference-counted at +0x30.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct IOTask
 {
     virtual ~IOTask();  // vtable slot 0
@@ -722,7 +722,7 @@ struct BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles
     int ePriority;           // +0x18
 };
 
-// The owner of the element data.  src: reasoned name
+// The owner of the element data.  src: PDB 1.10.155 (name)
 struct TESModel
 {
     char pad0[0x18];
@@ -742,7 +742,7 @@ struct Element12
 void BSMaterialDB_QueuedHandles_AddRequest(void* aObject, void* aElement, bool aFlag);
 
 // Builds one cached object for each entry and feeds it the element.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void TESModel::QueueMaterials(BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles* arQueuedTask)
 {
     for (unsigned int i = 0; i < NumMaterials; ++i)
@@ -1283,7 +1283,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESModel()
 
 // @f4 0x142b58140
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESModel()
 {
@@ -1292,7 +1292,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESModel()
 
 // @f4 0x142b58150
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESModel()
 {
@@ -1301,7 +1301,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESModel()
 
 // @f4 0x142b58160
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESModel()
 {

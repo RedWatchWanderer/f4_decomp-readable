@@ -1764,7 +1764,7 @@ void BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>::DestructItems(un
 
 // @f4 0x140d4ce70  bsaudio/bsaudiodefines.h:46
 
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched).
 
 void BSAudioCallbacks::DoNothingPostProcessFunc()
 {
@@ -9188,7 +9188,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Main {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)

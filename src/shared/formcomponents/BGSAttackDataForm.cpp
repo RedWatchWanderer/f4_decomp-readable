@@ -180,14 +180,14 @@ extern "C" void BGSAttackDataForm_Load(void* self, void* apOwner, void* apFile)
 
 // @f4 0x140138380  shared/formcomponents/BGSAttackDataForm.cpp:105
 namespace ns_BGSAttackDataForm_AllocateData {
-// A reference-counted object whose second virtual slot releases it.  src: reasoned name
+// A reference-counted object whose second virtual slot releases it.  src: PDB 1.10.155 (name)
 struct BGSAttackDataMap {
     virtual void slot0();
     virtual void DeleteThis();   // +0x08
     int32_t m_uiRefCount;         // +0x08
 };
 
-// The owner holding one reference-counted slot.  src: reasoned name
+// The owner holding one reference-counted slot.  src: PDB 1.10.155 (name)
 struct BGSAttackDataForm {
     char pad00[8];
     BGSAttackDataMap* spAttackDataMap;       // +0x08
@@ -201,7 +201,7 @@ extern "C" void MemoryManager_UpdateInitState(void* memoryManager, int32_t* stat
 extern "C" BGSAttackDataMap* BGSAttackDataMap_ctor(void* memory);
 
 // Creates the owner's object once and stores it with an added reference.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BGSAttackDataForm::AllocateData()
 {
     if (spAttackDataMap != NULL)
@@ -229,14 +229,14 @@ void BGSAttackDataForm::AllocateData()
 
 // @f4 0x140138410  shared/formcomponents/BGSAttackDataForm.cpp:113
 namespace ns_BGSAttackDataForm_SetAttackDataMap {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct BGSAttackDataMap {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x8.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSAttackDataForm {
     char unknown000[0x8];
     BGSAttackDataMap* spAttackDataMap;
@@ -384,7 +384,7 @@ OwnedRef** NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm(OwnedRef
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -396,7 +396,7 @@ OwnedRef** NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm(OwnedRef
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -417,7 +417,7 @@ RefCell42a* NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm_2(RefCe
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -564,7 +564,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSAttackDataForm()
 
 // @f4 0x142b570e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDataForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDataForm()
 {
@@ -572,7 +572,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDa
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDataForm
 
 // @f4 0x142b570f0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackDataForm()
 {
@@ -580,7 +580,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackDat
 
 // @f4 0x142b57100
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackDataForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackDataForm()
 {

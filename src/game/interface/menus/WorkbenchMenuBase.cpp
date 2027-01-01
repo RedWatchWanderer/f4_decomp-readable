@@ -368,7 +368,7 @@ struct InputEvent
 {
     virtual ~InputEvent();
     virtual bool HasUserEvent() const;
-    virtual const FixedString& GetUserEvent() const;
+    virtual const FixedString& QUserEvent() const;
 };
 
 struct InputHandler;
@@ -406,7 +406,7 @@ bool WorkbenchMenuBase_ShouldHandleEvent(WorkbenchMenuBase* menu, InputEvent* ap
     if (!menu->inputBlocked && !menu->inputSuspended)
     {
         const FixedString& rightStick = UserEvents_QRightStick();
-        const FixedString& userEvent = apEvent->GetUserEvent();
+        const FixedString& userEvent = apEvent->QUserEvent();
         if (userEvent.text == rightStick.text ||
             IMenu_ShouldHandleEvent(menu, apEvent) ||
             menu->inputHandler.CanProcess(apEvent))
@@ -2172,7 +2172,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct WorkbenchMenuBase
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: WorkbenchMenuBase::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *WorkbenchMenuBase_scalar_deleting_dtor(unsigned int flag);
 };
 

@@ -115,6 +115,8 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 
+class CombatTargetReservation;
+
 // @f4 0x141091de0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatTargetMap_lambda_3917b636_operator_call {
 // Opaque entry of the global handle store.
@@ -892,7 +894,7 @@ extern "C" char CombatTargetLocationSearchResult_vftable[];
 // The global live-object counter.  src: reasoned name
 extern "C" volatile long NiRefObject_ms_uiObjects;
 
-// The reference-counted argument.  src: reasoned name
+// The reference-counted argument.  src: PDB 1.10.155 (name)
 struct CombatTargetLocationSearch {
     uint8_t m_pad000[8];
     volatile long m_uiRefCount;   // +0x08
@@ -3378,12 +3380,13 @@ unsigned int SortedFind_unsigned_int_BSTArrayHeapAllocator(const RefArray& arArr
 namespace ns_SortedInsert_uint_ArrayQuickSortFunctor {
 class SortedArray;
 
-extern int32_t FindFirstGreaterEqualSorted_uint_ArrayQuickSortFunctor(const SortedArray* entries, const uint32_t& entry);
+extern int32_t FindFirstGreaterEqualSorted_uint_ArrayQuickSortFunctor(const SortedArray* entries, const uint32_t& entry,
+    const ArrayQuickSortFunctor<unsigned int>&);
 extern void BSTArray_unsigned_int_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const uint32_t& entry);
 
-int32_t SortedInsert_uint_ArrayQuickSortFunctor(SortedArray* arArray, const uint32_t& arValue)
+int32_t SortedInsert_uint_ArrayQuickSortFunctor(SortedArray* arArray, const uint32_t& arValue, const ArrayQuickSortFunctor<unsigned int>& arFunctor)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_uint_ArrayQuickSortFunctor(arArray, arValue);
+    const int32_t index = FindFirstGreaterEqualSorted_uint_ArrayQuickSortFunctor(arArray, arValue, arFunctor);
     if (index != -1)
         BSTArray_unsigned_int_BSTArrayHeapAllocator_Insert(arArray, index, arValue);
     return index;
@@ -3691,7 +3694,7 @@ Registrant* AutoRegisterCombatObject_CombatTargetLocationSearchResult_ctor(Regis
 
 // @f4 0x141098ef0  game/ai/combat/combatpathingrequestgeneric.h:98
 namespace ns_AutoRegisterCombatPathingRequestGeneric_ctor_CombatPathingGoalPolicyFindTargetLocation {
-extern int CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation();
+extern int CombatPathingRequestGeneric_GetClassType();
 extern void AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFindTargetLocation(void* subobject, int value);
 extern void AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFindTargetLocation(void* subobject, int value);
 extern void AutoRegisterCombatPathingRequestGenericPath_ctor_CombatPathingGoalPolicyFindTargetLocation(void* subobject);
@@ -3715,8 +3718,8 @@ struct MultiBaseObject {
 // Constructor of an object with several base sub-objects, each with its own vtable.
 MultiBaseObject* AutoRegisterCombatPathingRequestGeneric_ctor_CombatPathingGoalPolicyFindTargetLocation(MultiBaseObject* object)
 {
-    AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFindTargetLocation(&object->vtable0, CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation());
-    AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFindTargetLocation(&object->vtable1, CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation());
+    AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFindTargetLocation(&object->vtable0, CombatPathingRequestGeneric_GetClassType());
+    AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFindTargetLocation(&object->vtable1, CombatPathingRequestGeneric_GetClassType());
     AutoRegisterCombatPathingRequestGenericPath_ctor_CombatPathingGoalPolicyFindTargetLocation(&object->vtable2);
     object->vtable0 = &AutoRegisterCombatPathingRequestGeneric_vftable_17;
     object->vtable1 = &AutoRegisterCombatPathingRequestGeneric_vftable_18;
@@ -5036,14 +5039,16 @@ template CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation, CombatP
 // @f4 0x141099bc0  game/ai/combat/CombatTunnelPath.inl:96
 namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindTargetLocation {
 // Base constructor of the object.
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel(ConstructedObject* object);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel(ConstructedObject* object, CombatPathBuilder*,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&);
 
 extern const char CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyFindTargetLocation;
 
 // Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindTargetLocation(ConstructedObject* object)
+ConstructedObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindTargetLocation(ConstructedObject* object, CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest)
 {
-    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel(object);
+    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel(object, apBuilder, arspRequest);
     object->vtable = &CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyFindTargetLocation;
     return object;
 }
@@ -5056,15 +5061,20 @@ extern const void* const CombatPathBuilderT_vftable_CombatPathingGoalPolicyFindT
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindTargetLocation();
+    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindTargetLocation(
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution);
 };
 // Base class constructor.
-void CombatPathBuilderStandard_ctor(CombatInventoryItem* item);
+void CombatPathBuilderStandard_ctor(CombatInventoryItem* item, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindTargetLocation()
+CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindTargetLocation(
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderStandard_ctor(this);
+    CombatPathBuilderStandard_ctor(this, arspRequest, arspSolution);
     vftable = CombatPathBuilderT_vftable_CombatPathingGoalPolicyFindTargetLocation;
     return this;
 }
@@ -5506,11 +5516,11 @@ template struct CombatPathingRequestGeneric<CombatPathingGoalPolicyFindTargetLoc
 
 // @f4 0x14109a0f0  game/ai/combat/CombatTargetMap.h:183
 namespace ns_CombatTargetArc_ctor {
-void CombatTargetLocationAngle_ctor(CombatTargetArc* apThis);
+void CombatTargetLocationAngle_ctor(CombatTargetArc* apThis, float, float);
 
-CombatTargetArc* CombatTargetArc_ctor(CombatTargetArc* apThis)
+CombatTargetArc* CombatTargetArc_ctor(CombatTargetArc* apThis, float afAngle, float afWidth)
 {
-	CombatTargetLocationAngle_ctor(apThis);
+	CombatTargetLocationAngle_ctor(apThis, afAngle, afWidth);
 	apThis->pTargetLocation = 0;
 	return apThis;
 }
@@ -6428,7 +6438,7 @@ OwnedRef** NiPointer_CombatTargetLocation_operator_assign_CombatTargetMap(OwnedR
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -9381,7 +9391,7 @@ extern "C" float GetAngleDelta_BGSProcedureActivate(float f0, float a, float b);
 
 // The 0.5f scale.  src: literal
 
-// The interpolation object.  src: reasoned name
+// The interpolation object.  src: PDB 1.10.155 (name)
 struct CombatTargetLocationAngle {
     float fAngle;   // +0x00
     float fWidth;   // +0x04
@@ -9394,7 +9404,7 @@ inline float Abs(float value)
     return value < 0.0f ? -value : value;
 }
 
-// Compares the interpolated value against a scaled tolerance.  src: reasoned name
+// Compares the interpolated value against a scaled tolerance.  src: PDB 1.10.155 (name)
 bool CombatTargetLocationAngle::CheckAngle(float afAngle, float afAngleMult)
 {
     float v = GetAngleDelta_BGSProcedureActivate(fAngle, afAngle, afAngleMult);
@@ -10602,6 +10612,7 @@ uint32_t CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPath
 }   // namespace ns_CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
 // @f4 0x14109ea90  game/ai/combat/combatpathingrequestgeneric.h:72
+// src: PDB 1.10.155 name CombatPathingRequestGeneric::GetClassType.
 extern "C" {
     extern uint32_t CombatPathingRequestGeneric_local_static_guard_CombatPathingGoalPolicyFindTargetLocation;
     extern uint32_t CombatPathingRequestGeneric_uiclassType_CombatPathingGoalPolicyFindTargetLocation;
@@ -10646,8 +10657,7 @@ static __forceinline uint32_t CalcPairHash(uint64_t x) {
 }
 
 // Computes and caches the combined policy hash for CombatPathingGoalPolicyFindTargetLocation + CombatPathingSearchPolicyStandard.
-// src: reasoned name
-uint32_t GetPolicyHash() {
+uint32_t CombatPathingRequestGeneric_GetClassType() {
     if (!(CombatPathingRequestGeneric_local_static_guard_CombatPathingGoalPolicyFindTargetLocation & 1)) {
         CombatPathingRequestGeneric_local_static_guard_CombatPathingGoalPolicyFindTargetLocation |= 1;
         uint64_t comb = ((uint64_t)GetPolicy1() << 32) | GetPolicy2();
@@ -11269,11 +11279,11 @@ void* Policy::CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyFindTa
 
 // @f4 0x14109ff70  game/ai/combat/combatpathingrequestgeneric.h:71
 namespace ns_CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyFindTargetLocation {
-void CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation();
+void CombatPathingRequestGeneric_GetClassType();
 
 void CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyFindTargetLocation(void)
 {
-    CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation();
+    CombatPathingRequestGeneric_GetClassType();
     return;
 }
 }   // namespace ns_CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyFindTargetLocation
@@ -12510,7 +12520,7 @@ struct Handler;
 
 struct HandlerVtable {
     void* slots[12];
-    void (*invoke)(Handler* handler, CombatPathingRequest** reference);
+    void (*DoWritePathingRequest)(Handler* handler, CombatPathingRequest** reference);
 };
 
 struct Handler {
@@ -12522,18 +12532,18 @@ struct Holder {
     CombatPathingRequest* reference;
 };
 
-void PathingStreamSaveGame_ctor(Handler* handler);
+void PathingStreamSaveGame_ctor(Handler* handler, BGSSaveGameBuffer*);
 void PathingStreamSaveGame_dtor(Handler* handler);
 
 // Builds a handler and invokes it with a counted reference to the holder's object.
-void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindTargetLocation(Holder* holder)
+void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindTargetLocation(Holder* holder, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     Handler stream;
-    PathingStreamSaveGame_ctor(&stream);
+    PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
-    stream.vtable->invoke(&stream, &reference);
+    stream.vtable->DoWritePathingRequest(&stream, &reference);
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)

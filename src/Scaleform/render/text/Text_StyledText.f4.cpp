@@ -1311,7 +1311,7 @@ public:
     virtual void unknown038();
     virtual void unknown040();
     virtual void unknown048();
-    virtual void* unknown050(uint64_t size, uint32_t flags);
+    virtual void* Alloc(uint64_t size, uint32_t flags);
 };
 
 class Allocator
@@ -1334,7 +1334,7 @@ public:
 Scaleform::Render::Text::Paragraph* Scaleform_Render_Text_Allocator_AllocateParagraph_Paragraph(Scaleform::Render::Text::Allocator* allocator, const Scaleform::Render::Text::Paragraph& srcPara)
 {
     Scaleform::Render::Text::Heap* heap = allocator->pHeap;
-    void* memory = heap->unknown050(0x48, 0);
+    void* memory = heap->Alloc(0x48, 0);
     if (memory != NULL)
         return new (memory) Scaleform::Render::Text::Paragraph(srcPara, allocator);
     return NULL;

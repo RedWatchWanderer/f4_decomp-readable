@@ -47,6 +47,8 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 
+class NiControllerSequence;
+
 // @f4 0x140139240  shared/formcomponents/BGSDestructibleObjectForm.cpp:161
 namespace ns_DestructibleObjectStage_dtor {
 uint64_t BSFixedString_dtor(uint64_t);
@@ -804,9 +806,10 @@ uint32_t BGSDestructibleObjectForm_GetObjectHealth()
 }   // namespace ns_BGSDestructibleObjectForm_GetObjectHealth
 
 // @f4 0x14013a360  shared/formcomponents/BGSDestructibleObjectForm.cpp:229
+// src: PDB 1.10.155 name BGSDestructibleObjectForm::GetDestructionForm.
 
 // src: PC_PDB_2019 0x14013a360
-void* LocalFn(Form* f) {
+void* BGSDestructibleObjectForm_GetDestructionForm(Form* f) {
     void* pdestruct = 0;
     if (f) {
         switch (f->formType) {
@@ -1110,9 +1113,9 @@ struct NiAVObject;
 struct NiNode;
 struct ObjectMethods {
   void *lifetime[2];
-  const NiType *(*type)(NiAVObject *);
+  const NiType *(*GetRTTI)(NiAVObject *);
   void *asObject;
-  NiNode *(*asNode)(NiAVObject *);
+  NiNode *(*IsNode)(NiAVObject *);
 };
 struct NiTransform {
   float row[3][4];
@@ -1140,7 +1143,7 @@ struct NiNode : NiAVObject {
 struct TESObjectREFR;
 struct ReferenceMethods {
   void *baseMethods[182];
-  void *(*getWorldSpace)(TESObjectREFR *);
+  void *(*IsProjectile)(TESObjectREFR *);
 };
 class TESObjectCELL;
 struct TESObjectREFR {
@@ -1167,7 +1170,7 @@ unsigned BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes(BGSDestructibleOb
   if (!apRoot)
     return 0;
   unsigned uinumExplosions = 0;
-  const NiType *type = apRoot->methods->type(apRoot);
+  const NiType *type = apRoot->methods->GetRTTI(apRoot);
   bool matched = false;
   for (; type; type = type->base)
     if (type == &BSBlastNode_ms_RTTI) {
@@ -1177,7 +1180,7 @@ unsigned BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes(BGSDestructibleOb
   if (matched && apRoot->BSRangeNode_SetCurrent(static_cast<unsigned char>(aiStageIndex))) {
     ExplosionPlacement data(apExplosion, apRef);
     data.source = apRef;
-    data.world = apRef->methods->getWorldSpace(apRef);
+    data.world = apRef->methods->IsProjectile(apRef);
     data.cell = apRef->pParentCell;
     data.owner = apRef;
     data.position = apRoot->m_kWorld_m_Translate;
@@ -1185,7 +1188,7 @@ unsigned BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes(BGSDestructibleOb
     Explosion_SpawnExplosion(&data);
     uinumExplosions = 1;
   }
-  NiNode *pnode = apRoot->methods->asNode(apRoot);
+  NiNode *pnode = apRoot->methods->IsNode(apRoot);
   if (pnode && pnode->m_kName != FixedStrings_strRefAttachNode) {
     for (unsigned i = 0; i < pnode->m_kChildren_m_usSize; ++i)
       uinumExplosions += BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes(visitor, pnode->child(i), apExplosion, aiStageIndex, apRef);
@@ -1660,7 +1663,7 @@ extern "C" int32_t MemoryManager_Instance_uiinitFence;
 // Finishes the manager's one-time initialisation.  src: traced callee
 extern "C" void MemoryManager_UpdateInitState(void* heap, int32_t* state);
 
-// A pooled block header: a flag byte, then the payload pointer.  src: reasoned name
+// A pooled block header: a flag byte, then the payload pointer.  src: PDB 1.10.155 (name)
 struct DestructibleObjectData {
     char pad00[4];
     uint8_t cNumStages;     // +0x04
@@ -1668,7 +1671,7 @@ struct DestructibleObjectData {
     void* pStagesArray;    // +0x08
 };
 
-// The object whose pool block is released here.  src: reasoned name
+// The object whose pool block is released here.  src: PDB 1.10.155 (name)
 struct BGSDestructibleObjectForm {
     char pad00[8];
     DestructibleObjectData* pData;   // +0x08
@@ -1676,7 +1679,7 @@ struct BGSDestructibleObjectForm {
 };
 
 // Clears the block's flag, returns its payload to the heap manager and drops
-// the block pointer.  src: reasoned name
+// the block pointer.  src: PDB 1.10.155 (name)
 void BGSDestructibleObjectForm::ClearStages()
 {
     if (pData == NULL)
@@ -2219,9 +2222,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -2243,13 +2246,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_f9d1a160(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = BGSDestructibleObjectForm_lambda_f9d1a160_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -3500,7 +3503,7 @@ extern "C" float vBS2HkScaleSC_BGSDestructibleObjectForm;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSDestructibleObjectForm;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSDestructibleObjectForm;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSDestructibleObjectForm()
 {
     float v = fBS2HkScaleSC_BGSDestructibleObjectForm;
@@ -3516,7 +3519,7 @@ extern "C" float vHk2BSScaleSC_BGSDestructibleObjectForm;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSDestructibleObjectForm;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSDestructibleObjectForm;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSDestructibleObjectForm()
 {
     float v = fHk2BSScaleSC_BGSDestructibleObjectForm;
@@ -3544,7 +3547,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -3561,7 +3564,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b57200
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDestructibleObjectForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDestructibleObjectForm()
 {
@@ -3570,7 +3573,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDestruct
 
 // @f4 0x142b57210
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDestructibleObjectForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDestructibleObjectForm()
 {
@@ -3578,7 +3581,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDe
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDestructibleObjectForm
 
 // @f4 0x142b57220
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDestructibleObjectForm()
 {
@@ -3586,7 +3589,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDestructi
 
 // @f4 0x142b57230
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDestructibleObjectForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDestructibleObjectForm()
 {
@@ -3595,7 +3598,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDestructibl
 
 // @f4 0x142b57240
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDestructibleObjectForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDestructibleObjectForm()
 {
@@ -3611,7 +3614,7 @@ extern char NiTMapBase_vftable_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BS
 
 // Walks the bucket chains of a map and releases every entry through the
 // key and value cleanup slots, then clears the item count.
-// src: reasoned name (NiTMapBase entry clearing)
+// Original: dynamic atexit destructor for 'Destructible::QDestructibleObjects::DestructibleObjects'. src: reasoned name (NiTMapBase entry clearing)
 void NiTMapBase_RemoveAll_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(void* map);
 
 // Returns a block to the engine heap.  src: reasoned name

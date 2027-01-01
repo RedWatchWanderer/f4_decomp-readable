@@ -44,7 +44,7 @@ void finishLoadedObjecthclLocalRangeConstraintSet(hclLocalRangeConstraintSet* p)
 
 // @f4 0x141dfc020  Havok/cloth/cloth/classes/reflections/hclLocalRangeConstraintSetReflection.cpp:153
 namespace ns_cleanupLoadedObjecthclLocalRangeConstraintSet {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclLocalRangeConstraintSet;
 

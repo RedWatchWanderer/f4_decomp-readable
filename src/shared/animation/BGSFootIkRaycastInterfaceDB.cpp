@@ -3728,7 +3728,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bc27f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSFootIkRaycastInterfaceDB {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSFootIkRaycastInterfaceDB()
 {
@@ -3737,7 +3737,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSFootIkRa
 
 // @f4 0x142bc2800
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSFootIkRaycastInterfaceDB {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSFootIkRaycastInterfaceDB()
 {
@@ -3746,7 +3746,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSFootIkRay
 
 // @f4 0x142bc2810
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInterfaceDB {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInterfaceDB()
 {
@@ -3754,7 +3754,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInte
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x142bc2820
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::FootIKEnabledNameSC'
 
 extern char FootIKEnabledNameSC;
 void BSFixedString_dtor(void *object);
@@ -3763,7 +3763,7 @@ void atexit_FootIKEnabledNameSC() { BSFixedString_dtor(&FootIKEnabledNameSC); }
 
 // @f4 0x142bc2830
 namespace ns_atexit_IsSyncedNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::IsSyncedNameSC'
 
 extern char IsSyncedNameSC;
 void BSFixedString_dtor(void *object);
@@ -3773,7 +3773,7 @@ void atexit_IsSyncedNameSC() { BSFixedString_dtor(&IsSyncedNameSC); }
 
 // @f4 0x142bc2840
 namespace ns_atexit_LegCastResultsSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::LegCastResultsSC'
 
 extern char LegCastResultsSC;
 void BSFixedString_dtor(void *object);

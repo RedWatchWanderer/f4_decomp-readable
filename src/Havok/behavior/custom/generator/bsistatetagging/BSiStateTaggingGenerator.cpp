@@ -758,7 +758,7 @@ struct AllocVTable {
     void* (*BlockAlloc)(void*, int);                // +0x08
     void (*BlockFree)(void*, void*, int);           // +0x10
     void* (*BufAlloc)(void*, int);                  // +0x18
-    void (*BufFree)(void*, void*, int);             // +0x20
+    void (*bufFree)(void*, void*, int);             // +0x20
 };
 
 struct AllocObject {
@@ -785,7 +785,7 @@ void hkbNodeInfo_dtor(hkbNodeInfo* self) {
     int32_t count = self->m_activeChildren_m_capacityAndFlags;
     self->m_activeChildren_m_size = 0;
     if (count >= 0) {
-        hkContainerHeapAllocator_s_alloc.vtable->BufFree(&hkContainerHeapAllocator_s_alloc, self->m_activeChildren_m_data, (count & 0x3fffffff) * 24);
+        hkContainerHeapAllocator_s_alloc.vtable->bufFree(&hkContainerHeapAllocator_s_alloc, self->m_activeChildren_m_data, (count & 0x3fffffff) * 24);
     }
     self->m_activeChildren_m_data = nullptr;
     self->m_activeChildren_m_capacityAndFlags = 0x80000000;

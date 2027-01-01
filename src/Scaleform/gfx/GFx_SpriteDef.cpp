@@ -860,7 +860,7 @@ extern char Scaleform_GFx_Resource_vftable;
 
 struct AllocVtbl {
     void* reserved[12];
-    void (*deallocate)(void* self, void* ptr);
+    void (*Free)(void* self, void* ptr);
 };
 
 struct Allocator {
@@ -890,8 +890,8 @@ void Scaleform_GFx_SpriteDef_dtor(SpriteDef* self, unsigned int destructorFlags)
     for (; i < self->count; ++i) {
         Scaleform_GFx_TimelineDef_Frame_DestroyTags(&self->elements[i]);
     }
-    ((Allocator*)Scaleform_Memory_pGlobalHeap)->vtbl->deallocate(Scaleform_Memory_pGlobalHeap, self->spare);
-    ((Allocator*)Scaleform_Memory_pGlobalHeap)->vtbl->deallocate(Scaleform_Memory_pGlobalHeap, self->elements);
+    ((Allocator*)Scaleform_Memory_pGlobalHeap)->vtbl->Free(Scaleform_Memory_pGlobalHeap, self->spare);
+    ((Allocator*)Scaleform_Memory_pGlobalHeap)->vtbl->Free(Scaleform_Memory_pGlobalHeap, self->elements);
     Scaleform_HashSetBase_dtor_StringLH_HashNode_uint(&self->lock);
     self->vtable = &Scaleform_GFx_Resource_vftable;
 }
@@ -3735,7 +3735,7 @@ struct SpriteDef {
     MovieDataDef* pMovieDef;
 };
 
-void Scaleform_GFx_SpriteDef_GetSWFFlags(SpriteDef* self) { self->pMovieDef->GetSWFFlags(); }
+unsigned int Scaleform_GFx_SpriteDef_GetSWFFlags(SpriteDef* self) { return self->pMovieDef->GetSWFFlags(); }
 }   // namespace ns_Scaleform_GFx_SpriteDef_GetSWFFlags
 
 // @f4 0x142316830  Scaleform/kernel/sf_array.h:451
@@ -3775,7 +3775,7 @@ int Scaleform_GFx_SpriteDef_GetType(void* self) { return Scaleform::GFx::Charact
 
 // @f4 0x142316870  Scaleform/gfx/GFx_SpriteDef.h:114
 namespace ns_Scaleform_GFx_SpriteDef_GetVersion {
-// Scaleform_GFx_SpriteDef_GetVersion: calls virtual function 9 of the object held at +0x20.
+// Scaleform_GFx_SpriteDef_GetVersion: calls GetVersion of the object held at +0x20.
 // src: reasoned (name unknown)
 class MovieDataDef {
 public:
@@ -3814,8 +3814,8 @@ float Scaleform_GFx_SpriteDef_GetWidth()
 }
 
 // @f4 0x142316890  Scaleform/gfx/gfx_charposinfo.h:69
-// src: reasoned - extracts bit one from a 16-bit flag value.
-unsigned int GetWordSecondFlag(const unsigned short* flags)
+// src: PDB 1.10.155 name Scaleform::GFx::CharPosInfoFlags::HasCharacterId; description (ours): extracts bit one from a 16-bit flag value.
+unsigned int Scaleform_GFx_CharPosInfoFlags_HasCharacterId(const unsigned short* flags)
 {
     return (*flags >> 1) & 1;
 }
@@ -4107,6 +4107,7 @@ void Scaleform::GFx::RemoveObjectTag::Read(LoadProcess* p) {
 }   // namespace ns_Scaleform_GFx_RemoveObjectTag_Read
 
 // @f4 0x142316c30  Scaleform/gfx/GFx_SpriteDef.cpp:1540
+// src: PDB 1.10.155 name Scaleform::GFx::SetBackgroundColorTag::Read.
 // Three one-byte colour components, stored blue-first; the trace below names them
 // red-first.
 struct ColorBgr
@@ -4144,7 +4145,7 @@ void Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse(void* stream, cons
 // Hands the operation's colour to the owner's change sink and notes it on the owner's
 // trace stream.
 // src: STRING "  SetBackgroundColor: (%d %d %d)\n"
-void TraceSetBackgroundColor(ColorOperation* operation, StateOwner* owner)
+void Scaleform_GFx_SetBackgroundColorTag_Read(ColorOperation* operation, StateOwner* owner)
 {
     uint64_t* sink = owner->pAltStream;
     if (sink == 0) {
@@ -4687,7 +4688,7 @@ public:
     virtual void ReservedSlot29() = 0;
     virtual void ReservedSlot30() = 0;
     virtual void ReservedSlot31() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t SetBackgroundColor(uint64_t) = 0;
 };
 
 void Scaleform_GFx_MovieImpl_SetBackgroundColorByTag(layout::MovieImpl* self, uint64_t color)
@@ -4695,7 +4696,7 @@ void Scaleform_GFx_MovieImpl_SetBackgroundColorByTag(layout::MovieImpl* self, ui
     uint32_t outputValue1;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(color);
     outputValue1 = value1;
-    reinterpret_cast<DispatchInterface_17*>(self)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<DispatchInterface_17*>(self)->SetBackgroundColor(reinterpret_cast<uintptr_t>(&outputValue1));
     self->Flags = (self->Flags | 0x20000);
 }
 

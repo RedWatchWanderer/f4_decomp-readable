@@ -161,7 +161,7 @@ struct VTable
     void* VTMethods_Data_Data;
     void* VTMethods_Data_Size;
     void* VTMethods_Data_Policy_Capacity;
-    void (*getType)(void* self, Object* buffer, uint32_t flags);
+    void (*bufFree)(void* self, Object* buffer, uint32_t flags);
 };
 
 struct Dispatch
@@ -195,7 +195,7 @@ void hkResourceContainer::getPath(void* pathOut)
     if ((int32_t)flags >= 0)
     {
         VTable* vtable = hkContainerTempAllocator_s_alloc.vtable;
-        vtable->getType(&hkContainerTempAllocator_s_alloc, request.buffer, flags & 0x3fffffff);
+        vtable->bufFree(&hkContainerTempAllocator_s_alloc, request.buffer, flags & 0x3fffffff);
     }
 }
 }   // namespace ns_hkResourceContainer_getPath
@@ -1051,7 +1051,7 @@ void hkContainerResourceMap_dtor(uint64_t *self)
 
 // @f4 0x141ef9dd0  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:318
 namespace ns_hkMemoryResourceContainer_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1081,7 +1081,7 @@ void hkMemoryResourceContainer_operator_new(unsigned long long nbytes)
 
 // @f4 0x141ef9e00  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:243
 namespace ns_hkMemoryResourceHandle_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1138,7 +1138,7 @@ void hkMemoryResourceContainer_operator_delete(GameObject* object, uint64_t inde
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141ef9ee0  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:243
@@ -1153,7 +1153,7 @@ void hkMemoryResourceHandle_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141ef9f30  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:39
@@ -1168,7 +1168,7 @@ void hkResourceBase_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141ef9f80  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:132
@@ -1183,7 +1183,7 @@ void hkResourceContainer_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141ef9fd0  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:68
@@ -1198,7 +1198,7 @@ void hkResourceHandle_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141efa020  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:218
@@ -1280,7 +1280,7 @@ struct HandlerVtable
 {
     void* unk00;
     void* unk08;
-    void (*unk10)(void* context, void* resource, uint32_t size);
+    void (*blockFree)(void* context, void* resource, uint32_t size);
 };
 
 struct hkContainerResourceMap
@@ -1299,7 +1299,7 @@ void* hkContainerResourceMap_scalar_deleting_dtor(hkContainerResourceMap* resour
         ThreadContext* context = (ThreadContext*)tls;
         void* handler = context->handler;
         HandlerVtable* handlerVtable = *(HandlerVtable**)handler;
-        handlerVtable->unk10(handler, resourceMap, 0x20);
+        handlerVtable->blockFree(handler, resourceMap, 0x20);
     }
 
     return resourceMap;

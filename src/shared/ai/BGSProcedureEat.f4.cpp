@@ -133,7 +133,7 @@ public:
     AITargetContext(Actor* apActor, void* apTargetRef) : rUser(apActor), pQuest(apTargetRef) {}
 
     Actor* rUser;          // 00
-    void* pQuest;       // 08  src: reasoned name
+    void* pQuest;       // 08  src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 (PACK_TARG_TYPE; only the values used here)

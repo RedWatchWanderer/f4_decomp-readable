@@ -1241,7 +1241,7 @@ void ShadowSceneNode::UpdateLightHavokCaster(BSLight * apSSLight)
 
 // @f4 0x142810ce0  bsshader/ShadowSceneNode.cpp:2038
 namespace ns_ShadowSceneNode_UpdateQueuedDynamicLight {
-// Three single-precision components.  src: reasoned name
+// Three single-precision components.  src: PDB 1.10.155 (name)
 struct NiPoint3A {
     NiPoint3A() {}
     NiPoint3A(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -3881,7 +3881,7 @@ OwnedRef** NiPointer_BSMultiBoundRoom_operator_assign_ShadowSceneNode(OwnedRef**
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -4478,7 +4478,7 @@ void init_kTempFrustum()
 
 // @f4 0x142c08fa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ShadowSceneNode {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_ShadowSceneNode()
 {
@@ -4487,7 +4487,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_ShadowSceneNode()
 
 // @f4 0x142c08ff0
 namespace ns_atexit_kTempFrustum {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::kTempFrustum'
 
 extern char kTempFrustum;
 void BSCompoundFrustum_dtor(void *object);

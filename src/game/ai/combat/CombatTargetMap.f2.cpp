@@ -1929,7 +1929,7 @@ void CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_Comb
 
 // @f4 0x14109cad0  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
-struct LocalVt { void* f0; uint32_t (*GetType)(void*); };
+struct LocalVt { void* f0; uint32_t (*QNavmeshID)(void*); };
 struct Obj { LocalVt* vtbl; };
 struct BSFastNavmeshTriLocation { Obj* pNavMesh; uint16_t usTriangle; uint8_t pad0a[6]; NiPoint3 Location; };
 struct CombatNavmeshSearchNode {
@@ -1973,7 +1973,7 @@ void CombatNavmeshSearchT::InitStartNode(BSFastNavmeshTriLocation* arStartNode, 
     node.pNavMesh = obj; node.usTriangle = w;
     node.fDistance = 0.0f;
     node.Flags = fl;
-    uint32_t hi = obj->vtbl->GetType(obj);
+    uint32_t hi = obj->vtbl->QNavmeshID(obj);
     uint32_t p = hi << 16;
     float dy = y - this->Goal_Location.y;
     float dx = x - this->Goal_Location.x;
@@ -1987,7 +1987,7 @@ void CombatNavmeshSearchT::InitStartNode(BSFastNavmeshTriLocation* arStartNode, 
 
 // @f4 0x14109cc20  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard {
-struct LocalVt { void* f0; uint32_t (*GetType)(void*); };
+struct LocalVt { void* f0; uint32_t (*QNavmeshID)(void*); };
 struct Obj { LocalVt* vtbl; };
 struct BSFastNavmeshTriLocation { Obj* pNavMesh; uint16_t usTriangle; uint8_t pad0a[6]; NiPoint3 Location; };
 struct CombatNavmeshSearchNode {
@@ -2031,7 +2031,7 @@ void CombatNavmeshSearchT::InitStartNode(BSFastNavmeshTriLocation* arStartNode, 
     node.pNavMesh = obj; node.usTriangle = w;
     node.fDistance = 0.0f;
     node.Flags = fl;
-    uint32_t hi = obj->vtbl->GetType(obj);
+    uint32_t hi = obj->vtbl->QNavmeshID(obj);
     uint32_t p = hi << 16;
     float dy = y - this->Goal_Location.y;
     float dx = x - this->Goal_Location.x;

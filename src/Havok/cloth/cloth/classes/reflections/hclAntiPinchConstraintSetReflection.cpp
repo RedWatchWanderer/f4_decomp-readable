@@ -16,7 +16,7 @@ void cleanupLoadedObjecthclAntiPinchConstraintSetPerParticle()
 
 // @f4 0x141df3f40  Havok/cloth/cloth/classes/reflections/hclAntiPinchConstraintSetReflection.cpp:127
 namespace ns_cleanupLoadedObjecthclAntiPinchConstraintSet {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclAntiPinchConstraintSet;
 

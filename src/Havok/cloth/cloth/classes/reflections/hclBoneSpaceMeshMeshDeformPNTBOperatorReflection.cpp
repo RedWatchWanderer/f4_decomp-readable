@@ -39,7 +39,7 @@ void finishLoadedObjecthclBoneSpaceMeshMeshDeformPNTBOperator(ClothOperator* p)
 
 // @f4 0x141df6b10  Havok/cloth/cloth/classes/reflections/hclBoneSpaceMeshMeshDeformPNTBOperatorReflection.cpp:78
 namespace ns_cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNTBOperator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclBoneSpaceMeshMeshDeformPNTBOperator;
 

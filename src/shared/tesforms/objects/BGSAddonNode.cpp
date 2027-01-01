@@ -171,7 +171,7 @@ namespace BGSAudio
     BGSSoundDescriptorForm* GetSoundDescriptor(uint32_t formId);
 }
 
-void SetDwordBitAt10Mask8(uint32_t* object, bool value) throw();
+void TESForm_SetInitialized(uint32_t* object, bool value) throw();
 
 // src: RTTI (class name), virtual function slot 22
 class BGSAddonNode : public TESForm
@@ -210,7 +210,7 @@ void BGSAddonNode::InitItemImpl()
         AddCompileIndex(uitemp, GetFile(-1));
         pLight = dynamic_cast<TESObjectLIGH*>(GetFormByNumericID(uitemp));
     }
-    SetDwordBitAt10Mask8((uint32_t*)this, true);
+    TESForm_SetInitialized((uint32_t*)this, true);
 }
 }   // namespace ns_BGSAddonNode_InitItemImpl
 
@@ -2743,11 +2743,12 @@ void* ConcreteObjectFormFactory_BGSAddonNode_97_41_6_GetObjectName(ConcreteObjec
 }   // namespace ns_ConcreteObjectFormFactory_BGSAddonNode_97_41_6_GetObjectName
 
 // @f4 0x1402e40f0  shared/formcomponents/TESForm.h:234
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectType.
 class IFormFactory;
 enum class OBJECT_TYPE;
 
 // src: BGSAddonNode factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_TYPE GetBGSAddonNodeFactoryObjectType(const IFormFactory*)
+OBJECT_TYPE ConcreteObjectFormFactory_BGSAddonNode_GetObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x29);
 }
@@ -2833,7 +2834,7 @@ void BSTArray_InitialReserve_BGSAddonNodeSoundHandleExtra(void* self, uint32_t a
 
 // @f4 0x1402e4250  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSAddonNodeSoundHandleExtra {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSTScatterTableKernel<BSTScatterTableTraits<BGSAddonNodeSoundHandleExtra *,BSTSmartPointer<(anonymous namespace)::Add...
 
 void BSTScatterTableKernel_NoOpFunctor_BGSAddonNodeSoundHandleExtra()
 {

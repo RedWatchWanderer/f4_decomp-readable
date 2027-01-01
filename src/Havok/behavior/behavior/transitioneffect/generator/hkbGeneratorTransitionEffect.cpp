@@ -724,7 +724,7 @@ void hkbTransitionEffect_dtor(hkbTransitionEffect* apArg1)
 
 // @f4 0x1418d3ea0  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffect.h:24
 namespace ns_hkbGeneratorTransitionEffect_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -764,7 +764,7 @@ void hkbGeneratorTransitionEffect_operator_delete(GameObject* object, uint64_t i
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418d3f20  Havok/behavior/behavior/transitioneffect/hkbTransitionEffect.h:30
@@ -779,7 +779,7 @@ void hkbTransitionEffect_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418d3ff0

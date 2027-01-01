@@ -8,7 +8,7 @@
 
 // @f4 0x141de47c0  Havok/behavior/behavior/classes/reflections/hkbHandleReflection.cpp:138
 namespace ns_finishLoadedObjecthkbHandle {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbHandle_vftable;
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkbHandle(void* p)
 
 // @f4 0x141de47e0  Havok/behavior/behavior/classes/reflections/hkbHandleReflection.cpp:144
 namespace ns_cleanupLoadedObjecthkbHandle {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbHandle;
 

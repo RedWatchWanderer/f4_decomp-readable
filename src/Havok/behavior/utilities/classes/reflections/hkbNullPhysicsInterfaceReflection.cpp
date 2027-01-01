@@ -36,7 +36,7 @@ void finishLoadedObjecthkbNullPhysicsInterface(Object* p)
 
 // @f4 0x141dee7b0  Havok/behavior/utilities/classes/reflections/hkbNullPhysicsInterfaceReflection.cpp:68
 namespace ns_cleanupLoadedObjecthkbNullPhysicsInterface {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbNullPhysicsInterface;
 
@@ -129,7 +129,7 @@ void hkbNullPhysicsInterface_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141dee880

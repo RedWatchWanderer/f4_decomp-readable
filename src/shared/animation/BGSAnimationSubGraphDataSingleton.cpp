@@ -38,6 +38,8 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 
+template <class T0, class T1, unsigned int T2> class BSTObjectArena;
+
 // @f4 0x1400301a0  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:108
 namespace ns_BGSAnimationSubGraphDataSingleton_dtor {
 extern void* BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;
@@ -961,6 +963,7 @@ bool FUN_00000000(const void* arBaseKeywordA, const BSTSmallArray_BGSKeyword_ptr
 }   // namespace ns_SubGraphDataUtils_GetAllKeywordsMatch_BGSAnimationSubGraphDataSingleton
 
 // @f4 0x140031680  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:473
+// src: PDB 1.10.155 name SubGraphDataUtils::GetAllKeywordsMatch.
 struct MatchCandidate {
     virtual void Slot0() = 0;
     virtual bool Matches(const void* item, uint32_t flags) = 0;
@@ -981,7 +984,7 @@ struct MatchInput {
     uint32_t iSize;
 };
 
-bool FUN_0(const MatchCollection* self, const MatchInput* input)
+bool SubGraphDataUtils_GetAllKeywordsMatch(const MatchCollection* self, const MatchInput* input)
 {
     bool matched = true;
     for (uint32_t uitargetKeywordIndex = 0; uitargetKeywordIndex < input->iSize && matched; ++uitargetKeywordIndex) {
@@ -1950,22 +1953,24 @@ Unknown_Array* Unknown_Array::BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_c
 
 // @f4 0x140032ca0  bscore/BSTSmallArray.inl:183
 namespace ns_BSTSmallArray_BSFixedString_1_ctor_BSTObjectArenaScrapAlloc {
-void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_BSTObjectArenaScrapAlloc(void* apThis);
+void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_BSTObjectArenaScrapAlloc(void* apThis,
+    const BSTObjectArena<BSFixedString,BSTObjectArenaScrapAlloc,32>&);
 
-void* BSTSmallArray_BSFixedString_1_ctor_BSTObjectArenaScrapAlloc(void* apThis)
+void* BSTSmallArray_BSFixedString_1_ctor_BSTObjectArenaScrapAlloc(void* apThis, const BSTObjectArena<BSFixedString,BSTObjectArenaScrapAlloc,32>& aCopy)
 {
-	BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_BSTObjectArenaScrapAlloc(apThis);
+	BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_BSTObjectArenaScrapAlloc(apThis, aCopy);
 	return apThis;
 }
 }   // namespace ns_BSTSmallArray_BSFixedString_1_ctor_BSTObjectArenaScrapAlloc
 
 // @f4 0x140032e50  bscore/BSTSmallArray.inl:176
 namespace ns_BSTSmallArray_BGSKeyword_1_ctor_BSScrapArrayAllocator {
-void BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ctor_BSScrapArrayAllocator(void* apThis);
+void BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ctor_BSScrapArrayAllocator(void* apThis,
+    const BSTArray<BGSKeyword const*,BSScrapArrayAllocator>&);
 
-void* BSTSmallArray_BGSKeyword_1_ctor_BSScrapArrayAllocator(void* apThis)
+void* BSTSmallArray_BGSKeyword_1_ctor_BSScrapArrayAllocator(void* apThis, const BSTArray<BGSKeyword const*,BSScrapArrayAllocator>& aCopy)
 {
-	BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ctor_BSScrapArrayAllocator(apThis);
+	BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ctor_BSScrapArrayAllocator(apThis, aCopy);
 	return apThis;
 }
 }   // namespace ns_BSTSmallArray_BGSKeyword_1_ctor_BSScrapArrayAllocator
@@ -3577,14 +3582,14 @@ template bool BSTDefaultScatterTable<unsigned int, unsigned int>::TableKernel::A
 // @f4 0x140035500  shared/animation/BGSAnimationSubGraphDataSingleton.h:134
 namespace ns_IRaceSubGraphDataFunctor_operator_call {
 struct IRaceSubGraphDataFunctor {
-    virtual void s0();
+    virtual void ForEachOperator();
 };
 
 
 void IRaceSubGraphDataFunctor_operator_call(__int64 a0)
 {
     (*(__int64*)((char*)((__int64)(a0))));
-    ((IRaceSubGraphDataFunctor*)((__int64)(a0)))->s0();
+    ((IRaceSubGraphDataFunctor*)((__int64)(a0)))->ForEachOperator();
     return;
 }
 }   // namespace ns_IRaceSubGraphDataFunctor_operator_call
@@ -4035,6 +4040,7 @@ void BSTArray_RaceSubGraphData_BSTArrayHeapAllocator_DestructItems(BSTArray_Race
 }   // namespace ns_BSTArray_RaceSubGraphData_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140035e80  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:64
+// src: PDB 1.10.155 name RaceSubGraphData::ForEachData.
 struct BucketEntry {
     uint8_t storage[0x70];
 };
@@ -4051,7 +4057,7 @@ public:
 };
 
 // src: supplied Fallout 4 1.10.163 disassembly
-void VisitBuckets(Bucket* buckets, BucketVisitor* visitor)
+void RaceSubGraphData_ForEachData(Bucket* buckets, BucketVisitor* visitor)
 {
     int result = 1;
     for (uint32_t bucket = 0; bucket < 10 && result == 1; ++bucket) {
@@ -4410,6 +4416,7 @@ template BSTArrayIterator<const BGSKeyword*> BSTArray<const BGSKeyword*, BSScrap
 }   // namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_RemoveAt
 
 // @f4 0x140036680  bscore/BSTArray.inl:1076
+// src: PDB 1.10.155 name BSTArray::RemoveAt.
 typedef uint8_t ArrayElement[0x70];
 
 struct EraseArray {
@@ -4419,7 +4426,7 @@ struct EraseArray {
 
 extern "C" void BSTArray_SubGraphData_BSTArrayHeapAllocator_Remove(EraseArray* array, uint32_t index, uint32_t count);
 
-ArrayElement** BSTArray_SubGraphData_BSTArrayHeapAllocator_Remove_erase_iterator(EraseArray* array, ArrayElement** result,
+ArrayElement** BSTArray_SubGraphData_BSTArrayHeapAllocator_RemoveAt(EraseArray* array, ArrayElement** result,
                                            ArrayElement* const* position)
 {
     const uint32_t index = static_cast<uint32_t>(
@@ -4756,7 +4763,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAnimationSubGraphDataSingleton(
 
 // @f4 0x142b524f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimationSubGraphDataSingleton {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimationSubGraphDataSingleton()
 {
@@ -4765,7 +4772,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimatio
 
 // @f4 0x142b52500
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimationSubGraphDataSingleton {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimationSubGraphDataSingleton()
 {

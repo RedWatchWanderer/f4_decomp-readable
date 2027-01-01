@@ -41,23 +41,6 @@ namespace ns_NiPSysCylinderEmitter_LoadBinary {
 // NiPSysCylinderEmitter::LoadBinary (vtable slot 27): loads the base volume
 // emitter data, then the radius and height.
 
-struct NiBinaryStream
-{
-	virtual void v00();
-	virtual void v01();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream
 {
 	char pad000[0x200];
@@ -136,7 +119,7 @@ template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
     PairBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
+    input->Read(&value, sizeof(T));
 }
 
 template <class T>
@@ -263,7 +246,7 @@ NiPSysCylinderEmitter* NiPSysCylinderEmitter_ctor(NiPSysCylinderEmitter* self)
 }   // namespace ns_NiPSysCylinderEmitter_ctor
 
 // @f4 0x141c627f0  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:89
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysCylinderEmitter::Create
 void NiPSysCylinderEmitter_CreateObject();
 
 void CreateNS_NiPSysCylinderEmitter_Create(void)

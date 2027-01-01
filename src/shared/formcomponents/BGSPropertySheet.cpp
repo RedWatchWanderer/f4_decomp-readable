@@ -80,7 +80,7 @@ void BGSPropertySheet_ClearDataComponent(BGSPropertySheet* apArg1)
 }   // namespace ns_BGSPropertySheet_ClearDataComponent
 
 // @f4 0x140054dc0  shared/formcomponents/BGSPropertySheet.cpp:69
-struct V { char pad[8]; int (*fn)(void*); };
+struct V { char pad[8]; int (*GetFormComponentType)(void*); };
 struct Obj { V* vt; void* f8; };
 
 extern "C" void BGSTypedFormValuePair_Copy(void*, void*);
@@ -89,8 +89,8 @@ void BGSPropertySheet_CopyComponent_TESForm(Obj* a, Obj* apCopyFC)
 {
     if (!apCopyFC)
         return;
-    int x = apCopyFC->vt->fn(apCopyFC);
-    int y = a->vt->fn(a);
+    int x = apCopyFC->vt->GetFormComponentType(apCopyFC);
+    int y = a->vt->GetFormComponentType(a);
     if (x == y)
         BGSTypedFormValuePair_Copy((char*)a + 8, apCopyFC->f8);
 }

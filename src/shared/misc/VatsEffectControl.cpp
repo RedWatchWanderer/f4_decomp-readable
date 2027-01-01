@@ -684,12 +684,11 @@ void VatsEffectControl_ClearTargets(void)
 namespace ns_VatsEffectControl_FindAvailableParts {
 uint64_t BSVisit_TraverseScenegraphGeometries_lambda_ae99e279(uint64_t, uint64_t);
 
-uint64_t VatsEffectControl_FindAvailableParts(uint64_t auiParts_out, uint64_t apObject)
+void VatsEffectControl_FindAvailableParts(uint64_t auiParts_out, uint64_t apObject)
 {
     uint64_t outputValue1;
     outputValue1 = auiParts_out;
-    const uint64_t callResult1 = BSVisit_TraverseScenegraphGeometries_lambda_ae99e279(apObject, reinterpret_cast<uintptr_t>(&outputValue1));
-    return callResult1;
+    BSVisit_TraverseScenegraphGeometries_lambda_ae99e279(apObject, reinterpret_cast<uintptr_t>(&outputValue1));
 }
 }   // namespace ns_VatsEffectControl_FindAvailableParts
 
@@ -1480,8 +1479,8 @@ public:
     virtual void GetGroup();
     virtual void SetGroup();
     virtual void IsNiControllerManager();
-    virtual void BeginCamera(NiCamera* apCamera);
-    virtual void EndCamera();
+    virtual void StartAccumulating(NiCamera* apCamera);
+    virtual void FinishAccumulating();
 };
 
 extern int BSShaderManager_usRenderMode;
@@ -1499,9 +1498,9 @@ namespace
             NiAVObject* pObject = arTarget.Objects[i];
             NiNode* pNode;
             if (pObject->GetAppCulled() && (pNode = pObject->IsNode()) != 0 && (BSShaderManager_usRenderMode == 0x21 || BSShaderManager_usRenderMode == 0x23)) {
-                spAccumulator->BeginCamera(apCamera);
+                spAccumulator->StartAccumulating(apCamera);
                 RegisterRecurse_NiAVObject_bool(pNode, BSShaderManager_St_bEffectShaderVATSHighlight);
-                spAccumulator->EndCamera();
+                spAccumulator->FinishAccumulating();
             } else {
                 AccumulateSceneWithoutSkinnedDecals(apCamera, arTarget.Objects[i], arCuller);
             }
@@ -1697,7 +1696,7 @@ struct Shape;
 struct ShapeVtable
 {
     void (*baseMethods[59])();
-    const BSGeometrySegmentData* (*getShapeKeyTable)(const Shape* shape);
+    const BSGeometrySegmentData* (*GetSegmentData)(const Shape* shape);
 };
 
 struct Shape
@@ -1717,7 +1716,7 @@ uint32_t VatsEffectControl_lambda_9371c7c0_operator_call(const ShapeKeyVisitor* 
 {
     if (apGeometry)
     {
-        const BSGeometrySegmentData* table = apGeometry->vtable->getShapeKeyTable(apGeometry);
+        const BSGeometrySegmentData* table = apGeometry->vtable->GetSegmentData(apGeometry);
         if (table)
         {
             const uint32_t keyCount = table->bIgnoreSegments ? 1 : table->uiNumSegments;
@@ -3933,7 +3932,7 @@ OwnedRef** NiPointer_BSGeometrySegmentData_operator_assign_VatsEffectControl(Own
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -4861,7 +4860,7 @@ BSShaderAccumulator* BSShaderAccumulator::QBatchRenderer() { return (BSShaderAcc
 
 // @f4 0x1401ed420  shared/misc/OldScreenEffectControl.h:27
 namespace ns_OldScreenEffectControl_QBrightness {
-// OldScreenEffectControl_QBrightness: float getter at offset 0xc.
+// OldScreenEffectControl::QBrightness: float getter at offset 0xc.
 // src: reasoned â€” movss getter shape.
 struct OldScreenEffectControl {
     void* UVOffset;
@@ -4893,7 +4892,7 @@ void* Cls::BSTSmallArrayHeapAllocator_32_QBuffer()
 
 // @f4 0x1401ed450  shared/misc/OldScreenEffectControl.h:26
 namespace ns_OldScreenEffectControl_QBurstAmount {
-// OldScreenEffectControl_QBurstAmount: float getter at offset 8.
+// OldScreenEffectControl::QBurstAmount: float getter at offset 8.
 // src: reasoned â€” movss getter shape.
 struct OldScreenEffectControl {
     void* UVOffset;
@@ -5416,8 +5415,8 @@ namespace ns_init_VatsEffectControl_ScreenEffects {
 extern uint8_t VatsEffectControl_ScreenEffects;
 void* OldScreenEffectControl_ctor(void*);
 
-void* init_VatsEffectControl_ScreenEffects(void) {
-    return OldScreenEffectControl_ctor(&VatsEffectControl_ScreenEffects);
+void init_VatsEffectControl_ScreenEffects(void) {
+    OldScreenEffectControl_ctor(&VatsEffectControl_ScreenEffects);
 }
 }   // namespace ns_init_VatsEffectControl_ScreenEffects
 
@@ -5453,8 +5452,8 @@ namespace ns_init_spAccumulator {
 extern uint8_t atexit_spAccumulator;
 void* atexit_atonexit(void*);
 
-void* init_spAccumulator(void) {
-    return atexit_atonexit(&atexit_spAccumulator);
+void init_spAccumulator(void) {
+    atexit_atonexit(&atexit_spAccumulator);
 }
 }   // namespace ns_init_spAccumulator
 
@@ -5463,8 +5462,8 @@ namespace ns_init_spCustomCamera {
 extern uint8_t atexit_spCustomCamera;
 void* atexit_atonexit(void*);
 
-void* init_spCustomCamera(void) {
-    return atexit_atonexit(&atexit_spCustomCamera);
+void init_spCustomCamera(void) {
+    atexit_atonexit(&atexit_spCustomCamera);
 }
 }   // namespace ns_init_spCustomCamera
 
@@ -5795,7 +5794,7 @@ void atexit_spCustomCamera()
 
 // @f4 0x142b5e900
 namespace ns_atexit_strLimbNodeName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'strLimbNodeName'
 
 extern char strLimbNodeName;
 void BSFixedString_dtor(void *object);

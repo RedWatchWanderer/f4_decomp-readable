@@ -735,13 +735,13 @@ void* BGSMaterialType_GetMaterialFromID(unsigned int auiID)
 
 // @f4 0x1404b3600  shared/tesforms/gameplay/BGSMaterialType.cpp:247
 namespace ns_BGSMaterialType_GetColorByMaterial {
-uint64_t BGSMaterialType_GetMaterialFromID();
+uint64_t BGSMaterialType_GetMaterialFromID(unsigned int);
 
 extern unsigned char NiColor_WHITE[];
 
-uint64_t BGSMaterialType_GetColorByMaterial()
+uint64_t BGSMaterialType_GetColorByMaterial(unsigned int auiMaterialCRC)
 {
-    const uint64_t callResult1 = BGSMaterialType_GetMaterialFromID();
+    const uint64_t callResult1 = BGSMaterialType_GetMaterialFromID(auiMaterialCRC);
     if (!(callResult1 == 0)) {
         return (callResult1 + 0x6c);
     }
@@ -1114,11 +1114,12 @@ class BGSMaterialType;
 template BSTDefaultScatterTable<unsigned int, BGSMaterialType*>::TableEntry* BSTDefaultScatterTable<unsigned int, BGSMaterialType*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned int, BGSMaterialType*>::TableEntry*);
 
 // @f4 0x1404b4270  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSMaterialType factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSMaterialTypeFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSMaterialType_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x6);
 }
@@ -1318,7 +1319,7 @@ void init_sMaterialTypeFactory()
 }   // namespace ns_init_sMaterialTypeFactory
 
 // @f4 0x142b6bb70
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSMaterialType::MaterialIDMap'
 
 extern char BGSMaterialType_MaterialIDMap_at_8;
 void BSTScatterTableBase_dtor_uint_BGSMaterialType(void *object);

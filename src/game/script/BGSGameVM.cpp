@@ -1573,7 +1573,7 @@ struct IVMDebugInterface {
     virtual void GetStackFrame(int first, int second, int zero, BSFixedString* name);
 };
 
-// The owner of the handler.  src: reasoned name
+// The owner of the handler.  src: PDB 1.10.155 (name)
 struct GameVM {
     char pad00[0xC0];
     IVMDebugInterface* pDebugInterface;  // +0xC0
@@ -1592,7 +1592,7 @@ extern "C" void* BSFixedString_QEmptyString_empty;
 extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;
 
 // Fills the caller's name from the static "." and forwards the request to the
-// owner's handler.  src: reasoned name
+// owner's handler.  src: PDB 1.10.155 (name)
 void GameVM::GetStackFrame(unsigned int auiStackID, unsigned int auiFrame, BSFixedString* arsFrame)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
@@ -2015,7 +2015,7 @@ public:
 	virtual void V1();
 	virtual void V2();
 	virtual void StartMultiDispatch();
-	virtual unsigned __int64 V4();
+	virtual unsigned __int64 EndMultiDispatch();
 };
 
 class IVirtualMachine
@@ -2084,7 +2084,7 @@ unsigned __int64 GameVM::SendEventToObjectAndRelated(unsigned __int64 ahObject, 
 	v2 = sendEventToRelated;
 	if (v1)
 	{
-	unsigned __int64 r3 = v1->V4();
+	unsigned __int64 r3 = v1->EndMultiDispatch();
 	v2 = r3;
 	}
 	return v2;
@@ -4143,14 +4143,14 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_Calendar;
 
 // Milliseconds per second.  src: data in the executable (1000.0f)
 
-// The object holding the converted time.  src: reasoned name
+// The object holding the converted time.  src: PDB 1.10.155 (name)
 struct GameVM {
     uint8_t m_pad000[0x614];
     int32_t uiCurrentGameTime;   // +0x614
     void UpdateGameTimeImpl();
 };
 
-// Stores the current game time in milliseconds.  src: reasoned name
+// Stores the current game time in milliseconds.  src: PDB 1.10.155 (name)
 //
 // The conversion goes through int64_t so cl keeps the game's 64-bit
 // `cvttss2si rax, xmm0` and then stores the low dword.  Keeping the
@@ -4612,7 +4612,7 @@ struct EventCallbackAdapter
 };
 
 // Asks the held target, or answers false when there is none.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool EventCallbackAdapter::SaveImpl()
 {
     IEventCallback* target = m_pTarget;
@@ -6452,7 +6452,7 @@ void BSTCommonLLMessageQueue::BSTCommonLLMessageQueue_ForEach_BSTSmartPointer(Sa
 
 // @f4 0x14137a010  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_EffectEventRelayFunctor {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -6599,21 +6599,21 @@ struct ForEachReferenceFunc {
 struct TES {
     char pad[0x18];
     GridCellArray* pGridCellA;
-    int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
+    int ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell);
 };
 
 extern "C" void* tes;
-extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_d9281a0a(void* apGrid, ForEachReferenceFunc& arFunc);
+extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_d9281a0a(void* apGrid, ForEachReferenceFunc& arFunc, TESObjectCELL*);
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_d9281a0a(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
+int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell) {
     int iResult;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes + 0x58);
     if (pInterior) {
         iResult = TESObjectCELL_ForEachReference_lambda_d9281a0a(pInterior, arFunc);
     } else {
-        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_d9281a0a(pGridCellA, arFunc);
+        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_d9281a0a(pGridCellA, arFunc, apStartCell);
         if (iResult == 1) {
             TESObjectCELL* pSky = TES_GetSkyCell(this);
             if (pSky && pSky->cCellState == TESObjectCELL::CS_ATTACHED)

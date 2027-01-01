@@ -211,7 +211,7 @@ public:
 	virtual ~MovementControllerAI();
 	virtual void RegisterInterface();
 	virtual void Unk02();
-	virtual IMovementInterface* QueryMovementInterface(const BSFixedString& arName);
+	virtual IMovementInterface* GetInterface(const BSFixedString& arName);
 };
 
 class MovementControllerNPC : public MovementControllerAI
@@ -345,7 +345,7 @@ bool ActorMover::RequestRotateActor(NiPoint3 aTargetPoint, float afAngleToleranc
 			BSTSmartPointer<MovementControllerNPC> spController(pActor->QMovementControllerNPC());
 			if (spController)
 			{
-				IMovementSetGoal* psetGoal = static_cast<IMovementSetGoal*>(spController->QueryMovementInterface(IMovementSetGoal::TypeString));
+				IMovementSetGoal* psetGoal = static_cast<IMovementSetGoal*>(spController->GetInterface(IMovementSetGoal::TypeString));
 				if (psetGoal)
 					psetGoal->SetGoal(spRequest);
 			}

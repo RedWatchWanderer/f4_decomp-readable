@@ -99,7 +99,7 @@ struct NiAVObjectVTable
     void* pDestructor;                                                     // +0x000
     void (*DeleteThis)(NiAVObject* self) throw();                          // +0x008
     void* pUnused0010[2];                                                  // +0x010
-    NiNode* (*GetAsNode)(NiAVObject* self) throw();                                // +0x020
+    NiNode* (*IsNode)(NiAVObject* self) throw();                                // +0x020
     void* pUnused0028[0x28];                                               // +0x028
     void (*SetAppCulled)(NiAVObject* self, bool abCulled) throw();                 // +0x168
     void* pUnused0170[0xc];                                                // +0x170
@@ -399,13 +399,13 @@ void PlayerCharacter::DoShow1stPerson(bool abFirstPerson)
     NiNode* pAddonNode;
     if (abFirstPerson)
     {
-        TESObjectREFR_RemoveMasterParticleAddonNodes((*reinterpret_cast<NiAVObjectVTable**>(pThirdPerson3D))->GetAsNode(pThirdPerson3D));
-        pAddonNode = (*reinterpret_cast<NiAVObjectVTable**>(p1st3D))->GetAsNode(p1st3D);
+        TESObjectREFR_RemoveMasterParticleAddonNodes((*reinterpret_cast<NiAVObjectVTable**>(pThirdPerson3D))->IsNode(pThirdPerson3D));
+        pAddonNode = (*reinterpret_cast<NiAVObjectVTable**>(p1st3D))->IsNode(p1st3D);
     }
     else
     {
-        TESObjectREFR_RemoveMasterParticleAddonNodes((*reinterpret_cast<NiAVObjectVTable**>(p1st3D))->GetAsNode(p1st3D));
-        pAddonNode = (*reinterpret_cast<NiAVObjectVTable**>(pThirdPerson3D))->GetAsNode(pThirdPerson3D);
+        TESObjectREFR_RemoveMasterParticleAddonNodes((*reinterpret_cast<NiAVObjectVTable**>(p1st3D))->IsNode(p1st3D));
+        pAddonNode = (*reinterpret_cast<NiAVObjectVTable**>(pThirdPerson3D))->IsNode(pThirdPerson3D);
     }
     TESObjectREFR_AddMasterParticleAddonNodes(pAddonNode, false);
 

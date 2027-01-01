@@ -6,28 +6,10 @@
 #include "types/NiBoolKey.h"
 #include "types/NiStream.h"
 #include "types/NiRTTI.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c33500  gamebryo/corelibs/nianimation/NiBoolData.cpp:103
 namespace ns_NiBoolData_LoadBinary {
-class NiBinaryStream
-{
-public:
-    virtual void Slot00();
-    virtual void Slot08();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* pvBuffer, uint32_t uiBytes);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 class NiStream
 {
 public:
@@ -417,7 +399,7 @@ void NiBoolData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiB
 }   // namespace ns_NiBoolData_GetSequenceData
 
 // @f4 0x141c33ae0  gamebryo/corelibs/nianimation/NiBoolData.cpp:99
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiBoolData::Create
 void NiBoolData_CreateObject();
 
 void CreateNS_NiBoolData_Create(void)
@@ -462,7 +444,7 @@ OwnedRef** NiPointer_NiBoolData_operator_assign(OwnedRef** destination, OwnedRef
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

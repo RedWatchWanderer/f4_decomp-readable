@@ -2717,7 +2717,7 @@ extern "C" uint8_t BuildABot_bEnabled;
 extern "C" uint8_t BuildABot_InitializedAnimation;
 
 // The intrusively reference-counted object handed back by the query.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 class BSAnimationGraphManager {
 public:
     virtual void Delete(uint32_t uiFree);   // +0x00
@@ -8195,7 +8195,7 @@ struct BGSListForm {
 
 uint32_t BuildABot_lambda_7f379cf0_operator_call(WalkVisitor* visitor, WalkItem* item);  // visits one item; 0 stops the walk
 
-// src: reasoned name (one instance of a walk template). Hands each item to the visitor until it answers 0.
+// src: PDB 1.10.155 (name) (one instance of a walk template). Hands each item to the visitor until it answers 0.
 void BGSListForm::ForEachInList(WalkVisitor* arFunc)
 {
     WalkItem** it = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer;
@@ -8225,7 +8225,7 @@ struct BGSListForm {
 
 uint32_t BuildABot_lambda_c21c5f34_operator_call(WalkVisitor* visitor, WalkItem* item);  // visits one item; 0 stops the walk
 
-// src: reasoned name (one instance of a walk template). Hands each item to the visitor until it answers 0.
+// src: PDB 1.10.155 (name) (one instance of a walk template). Hands each item to the visitor until it answers 0.
 void BGSListForm::ForEachInList(WalkVisitor* arFunc)
 {
     WalkItem** it = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer;
@@ -8466,7 +8466,7 @@ struct BGSListForm {
 
 uint32_t BuildABot_lambda_f060e465_operator_call(WalkVisitor* visitor, WalkItem* item);  // visits one item; 0 stops the walk
 
-// src: reasoned name (one instance of a walk template). Hands each item to the visitor until it answers 0.
+// src: PDB 1.10.155 (name) (one instance of a walk template). Hands each item to the visitor until it answers 0.
 void BGSListForm::ForEachInList(WalkVisitor* arFunc)
 {
     WalkItem** it = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer;
@@ -8496,7 +8496,7 @@ struct BGSListForm {
 
 uint32_t BuildABot_lambda_f3564348_operator_call(WalkVisitor* visitor, WalkItem* item);  // visits one item; 0 stops the walk
 
-// src: reasoned name (one instance of a walk template). Hands each item to the visitor until it answers 0.
+// src: PDB 1.10.155 (name) (one instance of a walk template). Hands each item to the visitor until it answers 0.
 void BGSListForm::ForEachInList(WalkVisitor* arFunc)
 {
     WalkItem** it = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer;
@@ -10697,7 +10697,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
+// Original: NiPointer<BSFadeNode>::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
 // written out). Drops the reference, deleting the object when it was the last, and returns the holder's memory to
 // the engine heap when bit 0 of flags is set.
 NiPointer* NiPointer_BSFadeNode_scalar_deleting_dtor(NiPointer* holder, uint32_t flags)
@@ -11712,8 +11712,8 @@ Position BSTObjectArena::BSTObjectArena_End_BSConnectPoint() const
 }   // namespace ns_BSTObjectArena_End_BSConnectPoint
 
 // @f4 0x1409f4cf0  bscore/BSTObjectArena.h:535
-// src: REASONED builds the current iterator state, following the next chunk when needed.
-uintptr_t* GetCurrentChunkIteratorAtBoundary200(const uintptr_t* fields, uintptr_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::End; description (ours): builds the current iterator state, following the next chunk when needed.
+uintptr_t* BSTObjectArena_BSTTuple_Mod_ptr_BSTObjectArenaScrapAlloc_End(const uintptr_t* fields, uintptr_t* result) {
     const uintptr_t chunk = fields[3];
     uintptr_t pcurrPos = fields[5];
     if (chunk && pcurrPos >= chunk + 0x200) {
@@ -13365,7 +13365,7 @@ void init_bhkConvert_vHk2BSScaleSC_BuildABot()
 // @f4 0x142bc6dd0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -13380,7 +13380,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc6e70
 namespace ns_atexit_BuildABot_AnimLoadFormBuffer {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BuildABot::AnimLoadFormBuffer'
 
 extern char BuildABot_AnimLoadFormBuffer;
 void BGSLoadGameBuffer_dtor(void *object);
@@ -13389,7 +13389,7 @@ void atexit_BuildABot_AnimLoadFormBuffer() { BGSLoadGameBuffer_dtor(&BuildABot_A
 }   // namespace ns_atexit_BuildABot_AnimLoadFormBuffer
 
 // @f4 0x142bc6e80
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BuildABot::AssignedModToIndexMap'
 
 extern char BuildABot_AssignedModToIndexMap_at_8;
 void BSTScatterTableBase_dtor_uint_uchar(void *object);
@@ -13474,7 +13474,7 @@ void atexit_BuildABot_DirectionalExclusionA()
 
 // @f4 0x142bc6fb0
 namespace ns_atexit_BuildABot_EquipWeapFirstKeywords {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BuildABot::EquipWeapFirstKeywords'
 
 extern char BuildABot_EquipWeapFirstKeywords_at_8;
 void BSTScatterTableBase_dtor_BSTScatterTableTraits_BuildABot(void *object);
@@ -13484,7 +13484,7 @@ void atexit_BuildABot_EquipWeapFirstKeywords() { BSTScatterTableBase_dtor_BSTSca
 
 // @f4 0x142bc6fc0
 namespace ns_atexit_BuildABot_VATSHighlightUtils_FadedGeometrySet {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BuildABot::VATSHighlightUtils::FadedGeometrySet'
 
 extern char BuildABot_VATSHighlightUtils_FadedGeometrySet_at_8;
 void BSTScatterTableBase_dtor_NiPointer_BSGeometry(void *object);
@@ -13494,7 +13494,7 @@ void atexit_BuildABot_VATSHighlightUtils_FadedGeometrySet() { BSTScatterTableBas
 
 // @f4 0x142bc6fd0
 namespace ns_atexit_UserEvents_QLShoulder_LShoulderStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QLShoulder::LShoulderStr'
 
 extern char UserEvents_QLShoulder_LShoulderStr;
 void BSFixedString_dtor(void *object);
@@ -13504,7 +13504,7 @@ void atexit_UserEvents_QLShoulder_LShoulderStr() { BSFixedString_dtor(&UserEvent
 
 // @f4 0x142bc6fe0
 namespace ns_atexit_UserEvents_QLTrigger_LTriggerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QLTrigger::LTriggerStr'
 
 extern char UserEvents_QLTrigger_LTriggerStr;
 void BSFixedString_dtor(void *object);
@@ -13568,7 +13568,7 @@ void atexit_BuildABot_ModExclusionA()
 
 // @f4 0x142bc70b0
 namespace ns_atexit_BuildABot_ModFormToRaceFormMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BuildABot::ModFormToRaceFormMap'
 
 extern char BuildABot_ModFormToRaceFormMap_at_8;
 void BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(void *object);
@@ -13578,7 +13578,7 @@ void atexit_BuildABot_ModFormToRaceFormMap() { BSTScatterTableBase_dtor_BGSAnima
 
 // @f4 0x142bc70c0
 namespace ns_atexit_UserEvents_QRTrigger_RTriggerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QRTrigger::RTriggerStr'
 
 extern char UserEvents_QRTrigger_RTriggerStr;
 void BSFixedString_dtor(void *object);
@@ -13587,7 +13587,7 @@ void atexit_UserEvents_QRTrigger_RTriggerStr() { BSFixedString_dtor(&UserEvents_
 }   // namespace ns_atexit_UserEvents_QRTrigger_RTriggerStr
 
 // @f4 0x142bc70d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QRotateLeft::RotateLeftStr'
 
 extern char UserEvents_QRotateLeft_RotateLeftStr;
 void BSFixedString_dtor(void *object);
@@ -13596,7 +13596,7 @@ void atexit_UserEvents_QRotateLeft_RotateLeftStr() { BSFixedString_dtor(&UserEve
 
 // @f4 0x142bc70e0
 namespace ns_atexit_UserEvents_QRotateRight_RotateRightStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QRotateRight::RotateRightStr'
 
 extern char UserEvents_QRotateRight_RotateRightStr;
 void BSFixedString_dtor(void *object);
@@ -13606,7 +13606,7 @@ void atexit_UserEvents_QRotateRight_RotateRightStr() { BSFixedString_dtor(&UserE
 
 // @f4 0x142bc70f0
 namespace ns_atexit_BuildABot_SelectionDirectionalExcludedMods {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BuildABot::SelectionDirectionalExcludedMods'
 
 extern char BuildABot_SelectionDirectionalExcludedMods_at_8;
 void BSTScatterTableBase_dtor_BGSMod_Attachment_Mod_BSTSetKeyValuePolicy(void *object);
@@ -13616,7 +13616,7 @@ void atexit_BuildABot_SelectionDirectionalExcludedMods() { BSTScatterTableBase_d
 
 // @f4 0x142bc7100
 namespace ns_atexit_BuildABot_SelectionExcludedMods {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BuildABot::SelectionExcludedMods'
 
 extern char BuildABot_SelectionExcludedMods_at_8;
 void BSTScatterTableBase_dtor_BGSMod_Attachment_Mod_BSTSetKeyValuePolicy(void *object);

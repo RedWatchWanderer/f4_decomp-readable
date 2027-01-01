@@ -6,6 +6,7 @@
 #include <string.h>
 #include <new>
 #include "shared/Vector3.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141baac60  gamebryo/corelibs/nimain/NiPlane.cpp:21
 // src: PC_PDB_2019 0x141baac60
@@ -56,30 +57,13 @@ Vec4* NiPlane_ctor_NiPoint3(Vec4* result, const Vec4* kNormal, const Vec4* kPoin
 
 // @f4 0x141baae50  gamebryo/corelibs/nimain/NiPlane.cpp:53
 namespace ns_NiPlane_LoadBinary {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
-// The file's stream sits at +0x398.  src: reasoned name
+// The file's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
 };
 
-// A record with a 4-byte field at +0xc.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiPlane {
     char unknown000[0xc];
     uint32_t m_fConstant;
@@ -100,31 +84,13 @@ void NiPlane::NiPlane_LoadBinary(NiStream& stream)
 
 // @f4 0x141baaea0  gamebryo/corelibs/nimain/NiPlane.cpp:59
 namespace ns_NiPlane_SaveBinary {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
-// The file's stream sits at +0x3a0.  src: reasoned name
+// The file's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
 };
 
-// A record with a 4-byte field at +0xc.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiPlane {
     char unknown000[0xc];
     uint32_t m_fConstant;

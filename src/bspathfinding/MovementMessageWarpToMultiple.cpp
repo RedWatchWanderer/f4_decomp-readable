@@ -855,7 +855,7 @@ struct BSPathingStreamWrite;
 
 struct OwnerVtbl {
     void* pad000[4];                                    // +0x00 .. +0x1f
-    void (*reserve)(BSPathingStreamWrite* self, uint32_t count);       // +0x20
+    void (*DoWrite)(BSPathingStreamWrite* self, uint32_t count);       // +0x20
 };
 
 struct BSPathingStreamWrite {
@@ -874,7 +874,7 @@ struct BSTArray_MovementMessageWarpToLocation {
 bool BSPathingStream_Trait_Write_MovementMessageWarpToLocation(BSPathingStreamWrite* arStream, BSTArray_MovementMessageWarpToLocation* arVal)
 {
     uint32_t count = arVal->iSize;
-    arStream->vtable->reserve(arStream, count);
+    arStream->vtable->DoWrite(arStream, count);
 
     if (count) {
         uint64_t offset = 0;
@@ -926,7 +926,7 @@ void init_autoRegisterMovementMessageWarpToMultiple()
 
 // @f4 0x142c03180
 namespace ns_atexit_autoRegisterMovementMessageWarpToMultiple {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementMessageWarpToMultiple'
 
 extern char IBSTCreator_MovementMessage_vftable;
 extern void* autoRegisterMovementMessageWarpToMultiple;

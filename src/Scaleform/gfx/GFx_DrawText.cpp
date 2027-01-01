@@ -1375,7 +1375,7 @@ struct MemoryHeap
     virtual void vf4();
     virtual void vf8();
     virtual void vf9();
-    virtual void* vf10(unsigned int, int32_t);
+    virtual void* Alloc(unsigned int, int32_t);
 };
 
 struct Object3
@@ -1419,7 +1419,7 @@ void* Scaleform_Render_TreeText_GetDocView(void*);
 
 Object3* DrawTextManager::Scaleform_GFx_DrawTextManager_CreateText_char(void* putf8Str, void* __restrict viewRect, void* ptxtParams, unsigned int depth)
 {
-    void* result = pHeap->vf10(0x28, 0);
+    void* result = pHeap->Alloc(0x28, 0);
     Object3* value4;
     if (result != nullptr)
     {
@@ -1462,7 +1462,7 @@ struct MemoryHeap
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void* unk50(uint32_t size, uint32_t alignment);
+    virtual void* Alloc(uint32_t size, uint32_t alignment);
 };
 
 struct DrawTextManager
@@ -1479,7 +1479,7 @@ void Scaleform_GFx_DrawTextImpl_ctor(void* memory, DrawTextManager* object);
 
 void DrawTextManager::CreateText()
 {
-    void* memory = pHeap->unk50(0x28, 0);
+    void* memory = pHeap->Alloc(0x28, 0);
     if (memory != 0)
         Scaleform_GFx_DrawTextImpl_ctor(memory, this);
 }
@@ -3273,7 +3273,7 @@ struct DrawTextManager
 {
     uint8_t pad0[0x18];
     DrawTextManagerImpl* m18; // +0x18
-    void ShutdownRendering();
+    void ShutdownRendering(bool wait);
 };
 
 struct DrawTextManagerImpl
@@ -3282,11 +3282,11 @@ struct DrawTextManagerImpl
     unsigned char m70; // +0x70
 };
 
-void Scaleform_Render_ContextImpl_Context_Shutdown(void*);
+void Scaleform_Render_ContextImpl_Context_Shutdown(void*, bool);
 
-void DrawTextManager::ShutdownRendering()
+void DrawTextManager::ShutdownRendering(bool wait)
 {
-    Scaleform_Render_ContextImpl_Context_Shutdown(&m18->m70);
+    Scaleform_Render_ContextImpl_Context_Shutdown(&m18->m70, wait);
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_ShutdownRendering
 
@@ -3298,14 +3298,14 @@ struct DrawTextManagerImpl
 {
     uint8_t pad0[0x70];
     unsigned char m70; // +0x70
-    void ShutdownRendering();
+    void ShutdownRendering(bool wait);
 };
 
-void Scaleform_Render_ContextImpl_Context_Shutdown(void*);
+void Scaleform_Render_ContextImpl_Context_Shutdown(void*, bool);
 
-void DrawTextManagerImpl::ShutdownRendering()
+void DrawTextManagerImpl::ShutdownRendering(bool wait)
 {
-    Scaleform_Render_ContextImpl_Context_Shutdown(&m70);
+    Scaleform_Render_ContextImpl_Context_Shutdown(&m70, wait);
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManagerImpl_ShutdownRendering
 

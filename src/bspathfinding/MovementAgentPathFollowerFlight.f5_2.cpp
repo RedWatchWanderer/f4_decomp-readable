@@ -202,8 +202,8 @@ template<class T> struct Ref {
 class IMovementState;
 struct StateMethods {
     void *base[3];
-    void (*GetPosition)(IMovementState *,NiPoint3 &);
-    void (*GetRotation)(IMovementState *,NiPoint3 &);
+    void (*DoGetLocation)(IMovementState *,NiPoint3 &);
+    void (*DoGetEulerAngles)(IMovementState *,NiPoint3 &);
     void *movementQueries[13];
     void (*GetParameters)(IMovementState *,Ref<MovementParameters> &);
 };
@@ -287,8 +287,8 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(const Movement
     float fdelta=state->DenormalizeSpeed(spRequest->spDefaultParameters.ptr->GetMaxSpeed())*arUpdateData.fTimeDelta;
     if (fdelta>0 && uiCurPathNodeIndex<spPath->VirtualPathingNodes_iSize-1) {
         NiPoint3 loc,eulerAngles;
-        pMovementState->methods->GetPosition(pMovementState,loc);
-        pMovementState->methods->GetRotation(pMovementState,eulerAngles);
+        pMovementState->methods->DoGetLocation(pMovementState,loc);
+        pMovementState->methods->DoGetEulerAngles(pMovementState,eulerAngles);
         NiPoint3 dir=NiPoint3_ZERO;
         float length;
         do {

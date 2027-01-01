@@ -473,18 +473,35 @@ struct Scaleform_Render_ExecuteCommandsRTSceneManagement_CloseScene_Struct {
     uint8_t WasInScene;
 };
 
+namespace Scaleform {
+namespace Render {
+struct HAL {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void EndFrame();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void BeginScene();
+};
+}
+}
+
 extern "C" void Scaleform_Render_ExecuteCommandsRTSceneManagement_CloseScene(Scaleform_Render_ExecuteCommandsRTSceneManagement_CloseScene_Struct* self)
 {
     if (self->SceneHandled != 0) {
         if (self->WasInFrame == 0) {
             void* obj = self->hal;
             void** vtable = *reinterpret_cast<void***>(obj);
-            reinterpret_cast<void(*)(void*)>(vtable[6])(obj);
+            reinterpret_cast<Scaleform::Render::HAL*>(obj)->EndFrame();
         }
         if (self->WasInScene != 0) {
             void* obj = self->hal;
             void** vtable = *reinterpret_cast<void***>(obj);
-            reinterpret_cast<void(*)(void*)>(vtable[9])(obj);
+            reinterpret_cast<Scaleform::Render::HAL*>(obj)->BeginScene();
         }
     }
 }
@@ -1942,7 +1959,7 @@ struct MemoryHeap
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual Object7* vf14(DICommandQueue*, int, void*);
+    virtual Object7* AllocAutoHeap(DICommandQueue*, int, void*);
 };
 
 struct Object7
@@ -1988,7 +2005,7 @@ void* DICommandQueue::allocPage()
     else
     {
         tmp = 2;
-        Object7* result = (Object7*)(Scaleform_Memory_pGlobalHeap->vf14(this, 0x208, &tmp));
+        Object7* result = (Object7*)(Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, 0x208, &tmp));
         if (result != 0)
         {
             result->m200 = 0;
@@ -2443,7 +2460,7 @@ void DICommandQueue::popCommandSet(DICommandSet* cmdSet, DICommandSetType type)
 // @f4 0x142b36530  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

@@ -1673,7 +1673,7 @@ struct CombatBehaviorAccessors
 void CombatBehaviorThread_SetFailed(CombatContext* context, bool flag);
 void CombatBehaviorThread_Ascend(CombatContext* context);
 
-// A combat state machine; state 6 ends it, 1..4 are running.  src: reasoned name
+// A combat state machine; state 6 ends it, 1..4 are running.  src: PDB 1.10.155 (name)
 class CombatPath {
 public:
     virtual void Unknown00();
@@ -1690,7 +1690,7 @@ public:
     bool IsRunning() const { return eState >= 1 && eState <= 4; }
 };
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct CombatBehaviorFollowPath {
     CombatPath* spPath;
 
@@ -1769,7 +1769,7 @@ void CombatBehaviorFollowPath::LoadGame(void* apLoadGameBuffer)
 // @f4 0x14116eaf0  game/ai/combat/CombatBehaviorMisc.cpp:592
 namespace ns_CombatBehaviorReturnToCombatArea_dtor {
 // A reference-counted object: refcount at 0x08, deletion through the second
-// virtual slot.  src: reasoned name
+// virtual slot.  src: PDB 1.10.155 (name)
 struct NiRefObject
 {
     virtual ~NiRefObject();
@@ -1934,7 +1934,7 @@ struct CombatBehaviorAccessors
 void CombatBehaviorThread_SetFailed(CombatContext* context, bool flag);
 void CombatBehaviorThread_Ascend(CombatContext* context);
 
-// A combat state machine; state 6 ends it, 1..4 are running.  src: reasoned name
+// A combat state machine; state 6 ends it, 1..4 are running.  src: PDB 1.10.155 (name)
 class CombatPath {
 public:
     virtual void Unknown00();
@@ -1951,7 +1951,7 @@ public:
     bool IsRunning() const { return eState >= 1 && eState <= 4; }
 };
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct CombatBehaviorFindValidLocation {
     CombatPath* spPath;
 
@@ -4144,7 +4144,7 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorRetu
 
 // @f4 0x141171bc0  game/ai/combat/CombatBehaviorStack.inl:138
 namespace ns_CombatBehaviorStack_Deallocate_CombatUnreachableTargetAddedEvent {
-// src: reasoned name. A byte stack of fixed-size entries: the block and the byte offset past the top entry.
+// src: PDB 1.10.155 (name). A byte stack of fixed-size entries: the block and the byte offset past the top entry.
 struct CombatBehaviorStack {
     char* pBuffer;      // 00
     uint32_t uiBufferSize;  // 08
@@ -4154,7 +4154,7 @@ struct CombatBehaviorStack {
 
 void CombatBehaviorWaitForEvent_scalar_deleting_dtor(void* entry, uint32_t unk);  // destroys one 0x8-byte entry
 
-// src: reasoned name (one instance of a template). Destroys the top 0x8-byte entry and pops it.
+// src: PDB 1.10.155 (name) (one instance of a template). Destroys the top 0x8-byte entry and pops it.
 void CombatBehaviorStack::Deallocate()
 {
     CombatBehaviorWaitForEvent_scalar_deleting_dtor(pBuffer + (uiSize - 0x8), 0);
@@ -4171,7 +4171,7 @@ struct StackElement {
     void CombatBehaviorCheckUnreachableTarget_dtor();
 };
 
-// src: reasoned name. A byte stack: the block at +0 and the used size in bytes at +0xc.
+// src: PDB 1.10.155 (name). A byte stack: the block at +0 and the used size in bytes at +0xc.
 struct CombatBehaviorStack {
     char* pBuffer;     // 00
     uint32_t uiBufferSize;  // 08
@@ -4179,7 +4179,7 @@ struct CombatBehaviorStack {
     void Deallocate();
 };
 
-// src: reasoned name (one instance of a stack pop template). Destroys the top 0x50-byte element and pops it.
+// src: PDB 1.10.155 (name) (one instance of a stack pop template). Destroys the top 0x50-byte element and pops it.
 void CombatBehaviorStack::Deallocate()
 {
     reinterpret_cast<StackElement*>(pBuffer + (uiSize - 0x50))->CombatBehaviorCheckUnreachableTarget_dtor();
@@ -7648,6 +7648,18 @@ struct Sub {
     uint8_t unk1c;
 };
 
+struct CombatPathingRequest {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual bool SetupSearch(void*);
+};
+
 extern "C" Cls* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyReturnToCombatArea_CombatPathingSearchPolicyTunnel(Cls* self)
 {
     CombatNavmeshSearch_ctor(self);
@@ -7662,8 +7674,7 @@ extern "C" Cls* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyReturnToCombatA
     rdi->unk10 = 0x10000;
     void* p170 = self->spRequest;
     self->vtable = &CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyReturnToCombatArea;
-    void** vtbl = *reinterpret_cast<void***>(p170);
-    bool ok = reinterpret_cast<bool(*)(void*, void*)>(vtbl[8])(p170, self);
+    bool ok = reinterpret_cast<CombatPathingRequest*>(p170)->SetupSearch(self);
     if (!ok) {
         self->eState = 2;
     }
@@ -7737,15 +7748,20 @@ extern const void* const CombatPathBuilderT_vftable_CombatPathingGoalPolicyFindV
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindValidLocation();
+    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindValidLocation(
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution);
 };
 // Base class constructor.
-void CombatPathBuilderOpen_ctor(CombatInventoryItem* item);
+void CombatPathBuilderOpen_ctor(CombatInventoryItem* item, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindValidLocation()
+CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindValidLocation(
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderOpen_ctor(this);
+    CombatPathBuilderOpen_ctor(this, arspRequest, arspSolution);
     vftable = CombatPathBuilderT_vftable_CombatPathingGoalPolicyFindValidLocation;
     return this;
 }
@@ -7759,15 +7775,20 @@ extern const void* const CombatPathBuilderT_vftable_CombatPathingGoalPolicyRetur
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyReturnToCombatArea();
+    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyReturnToCombatArea(
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution);
 };
 // Base class constructor.
-void CombatPathBuilderOpen_ctor(CombatInventoryItem* item);
+void CombatPathBuilderOpen_ctor(CombatInventoryItem* item, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyReturnToCombatArea()
+CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyReturnToCombatArea(
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderOpen_ctor(this);
+    CombatPathBuilderOpen_ctor(this, arspRequest, arspSolution);
     vftable = CombatPathBuilderT_vftable_CombatPathingGoalPolicyReturnToCombatArea;
     return this;
 }
@@ -10456,7 +10477,7 @@ OwnedRef** NiPointer_CombatArea_operator_assign_CombatBehaviorMisc(OwnedRef** de
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -17666,7 +17687,7 @@ void AutoSetCurrentCombatBehaviorThread_dtor(ObjectCallGuard* guard);           
 void* CombatPtr_GetObjectA(void* owner);                          // the object to call
 void CombatBehaviorCheckUnreachableTarget_ProcessEvent(void* object, void* argument);                // the call made under the guard
 
-// src: reasoned name. An owner whose first word is guarded during the call.
+// src: PDB 1.10.155 (name). An owner whose first word is guarded during the call.
 struct CombatPtr {
     void* pPointer;  // 00
 };

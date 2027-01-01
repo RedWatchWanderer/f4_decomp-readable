@@ -1698,7 +1698,7 @@ OwnedRef** NiPointer_NiSkinData_operator_assign_NiSkinInstance(OwnedRef** destin
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -1711,7 +1711,7 @@ namespace ns_NiPointer_NiSkinData_operator_assign_NiSkinInstance_2 {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1732,7 +1732,7 @@ NiPointer_NiSkinData* NiPointer_NiSkinData_operator_assign_NiSkinInstance_2(NiPo
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1752,7 +1752,7 @@ OwnedRef** NiPointer_NiSkinPartition_operator_assign_NiSkinInstance(OwnedRef** d
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -1765,7 +1765,7 @@ namespace ns_NiPointer_NiSkinPartition_operator_assign_NiSkinInstance_2 {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1786,7 +1786,7 @@ NiPointer_NiSkinPartition* NiPointer_NiSkinPartition_operator_assign_NiSkinInsta
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

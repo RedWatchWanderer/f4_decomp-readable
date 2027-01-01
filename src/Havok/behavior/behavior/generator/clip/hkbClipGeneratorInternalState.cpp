@@ -196,7 +196,7 @@ void hkbClipGeneratorInternalState_dtor(hkbClipGeneratorInternalState* buffer)
 
 // @f4 0x1419ac650  Havok/behavior/behavior/generator/clip/hkbClipGeneratorInternalState.h:24
 namespace ns_hkbClipGeneratorInternalState_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -236,7 +236,7 @@ void hkbClipGeneratorInternalState_operator_delete(GameObject* object, uint64_t 
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1419ac6d0  Havok/common/base/container/array/hkarray.inl:583

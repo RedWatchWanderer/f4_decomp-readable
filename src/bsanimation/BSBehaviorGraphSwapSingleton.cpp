@@ -4254,7 +4254,7 @@ struct LocalHkRefPtr {
     hkReferencedObject* object;
 };
 
-// src: reasoned name (drops the reference and clears the pointer)
+// Original: hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>::scalar deleting destructor. src: reasoned name (drops the reference and clears the pointer)
 LocalHkRefPtr& LocalHkRefPtr::Clear()
 {
     if (object)
@@ -6546,9 +6546,10 @@ int DoNothingProcessPolicy_GlobalTransitionDataQueuePolicy_QueueSize()
 }   // namespace ns_DoNothingProcessPolicy_GlobalTransitionDataQueuePolicy_QueueSize
 
 // @f4 0x1416fbd20  bssystem/BSTSmartPointer.h:509
+// src: PDB 1.10.155 name BSTSmartPointerHavokRefCount::Release.
 
-// src: reasoned name (drops one reference of a Havok object, if any)
-void RemoveHavokReference(hkReferencedObject* apPtr)
+// description (ours): (drops one reference of a Havok object, if any)
+void BSTSmartPointerHavokRefCount_hkbAnimationBindingWithTriggers_Release(hkReferencedObject* apPtr)
 {
     if (apPtr)
         apPtr->removeReference();

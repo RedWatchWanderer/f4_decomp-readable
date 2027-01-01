@@ -7297,7 +7297,7 @@ int hkbInternal_hks_stringChangeCase(void* apArg1, void* apArg2)
 
 // @f4 0x141a41580  Havok/script/vm/virtualmachine/lib/lib-string.cpp:718
 namespace ns_hkbInternal_hks_toUpperWrapper {
-// Same code as 0x140011710 (matched). Original name unknown.
+// Same code as 0x140011710 (matched). Original: hkbInternal::hks::toUpperWrapper
 extern void (*imp_toupper)(void);
 
 void hkbInternal_hks_toUpperWrapper(void)
@@ -9000,7 +9000,7 @@ void hkbInternal_hksI_openlib(lua_State *s, const char *libname, const luaL_Reg 
 }   // namespace ns_hkbInternal_hksI_openlib
 
 // @f4 0x141a42f50  Havok/script/vm/virtualmachine/vm-core.cpp:117
-// Same code as 0x141b15ec0 (matched). Original name unknown.
+// Same code as 0x141b15ec0 (matched). Original: hkbInternal::hksDefaultLogger
 
 void hkbInternal_hksDefaultLogger(void* context, const char* format, ...)
 {
@@ -9134,7 +9134,7 @@ int hkbInternal::hksDefaultPanic(lua_State* s)
 }   // namespace ns_hkbInternal_hksDefaultPanic
 
 // @f4 0x141a43180  Havok/script/vm/virtualmachine/vm-core.cpp:317
-// Same code as 0x1428ca780 (matched). Original name unknown.
+// Same code as 0x1428ca780 (matched). Original: hkbInternal::hks_identity_map
 
 int hkbInternal_hks_identity_map(int handle, int value)
 {
@@ -9143,7 +9143,7 @@ int hkbInternal_hks_identity_map(int handle, int value)
 }
 
 // @f4 0x141a43190  Havok/script/vm/virtualmachine/vm-core.cpp:401
-// Same code as 0x142302720 (matched). Original name unknown.
+// Same code as 0x142302720 (matched). Original: hkbInternal::gcDisabledPolicy
 int hkbInternal_gcDisabledPolicy(void* self) { return 1; }
 
 // @f4 0x141a431e0  Havok/script/vm/virtualmachine/vm-core.cpp:1256

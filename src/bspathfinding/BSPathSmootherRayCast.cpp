@@ -413,21 +413,22 @@ struct SearchRange {
 class PathSmootherActorWidthCast
 {
 public:
-    bool PathSmootherActorWidthCast_CheckSegmentAgainstNavMesh(void* first, void* second);
+    bool PathSmootherActorWidthCast_CheckSegmentAgainstNavMesh(void* first, void* second, BSFastNavmeshEdgeLocation& arReturnLocation);
 
     void* vtable;
     EdgeFilterFunctor shared;
 };
 
-bool BSNavmeshRaycast_Cast_EdgeFilterFunctor(SearchRange* range, void* result, EdgeFilterFunctor* shared) throw();
+bool BSNavmeshRaycast_Cast_EdgeFilterFunctor(SearchRange* range, void* result, EdgeFilterFunctor* shared, BSFastNavmeshEdgeLocation&) throw();
 
 // src: reasoned name
-bool PathSmootherActorWidthCast::PathSmootherActorWidthCast_CheckSegmentAgainstNavMesh(void* arStartLocation, void* arEndLocation)
+bool PathSmootherActorWidthCast::PathSmootherActorWidthCast_CheckSegmentAgainstNavMesh(void* arStartLocation, void* arEndLocation,
+    BSFastNavmeshEdgeLocation& arReturnLocation)
 {
     SearchRange rayCast = {arStartLocation, arEndLocation};
     EdgeFilterFunctor edgeFunctor(shared.object, shared.ucTraversalFlags, shared.IgnoreLocks);
     void* findMatchingEdgeFunctor;
-    return BSNavmeshRaycast_Cast_EdgeFilterFunctor(&rayCast, &findMatchingEdgeFunctor, &edgeFunctor);
+    return BSNavmeshRaycast_Cast_EdgeFilterFunctor(&rayCast, &findMatchingEdgeFunctor, &edgeFunctor, arReturnLocation);
 }
 }   // namespace ns_PathSmootherActorWidthCast_CheckSegmentAgainstNavMesh
 

@@ -72,8 +72,9 @@
 #include "BSTHashMap.h"
 
 // @f4 0x14160e020  bsanimation/AnimationClipDataSingleton.cpp:92
+// src: PDB 1.10.155 name AnimationClipDataSingletonUtils::GetAnimationOffsetDataRelativePath.
 // Returns the string "Meshes\\AnimTextData\\AnimationOffsets".  src: STRING "Meshes\\AnimTextData\\AnimationOffsets"
-const char* GetMeshesAnimTextDataAnimationOffsetsPath()
+const char* AnimationClipDataSingletonUtils_GetAnimationOffsetDataRelativePath()
 {
     return "Meshes\\AnimTextData\\AnimationOffsets";
 }
@@ -261,7 +262,7 @@ public:
 };
 
 // src: symbol map
-int FormatFixedString260(BSStaticStringT_260* out, const char* format, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* out, const char* format, ...);
 // Join a directory and a file name into a path.
 void FilePathUtilities_Join(const char* directory, const char* fileName, BSStaticStringT_260* path);
 // Load the file at the path into the output.
@@ -274,7 +275,7 @@ void AnimationClipDataSingleton_QueueSubgraphAndOffsetData(AnimationClipDataSing
 {
     BSStaticStringT_260 identifierFilename;
     BSStaticStringT_260 filePath;
-    FormatFixedString260(&identifierFilename, "%llu.txt", arIdentifierC->ulIdentifier);
+    BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&identifierFilename, "%llu.txt", arIdentifierC->ulIdentifier);
     FilePathUtilities_Join("Meshes\\AnimTextData\\AnimationOffsets", identifierFilename.c_str(), &filePath);
     BShkbHkxDB_QueuedHandles_AddRequest(arQueuedHandles, filePath.c_str(), NULL, SubgraphClipDataDBDataNameSC);
 }
@@ -2837,7 +2838,7 @@ void BSTScatterTableBase_KillTable_SubgraphIdentifier_SubgraphClipData_BSContain
 
 // @f4 0x141614160  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_LoadedGraphData_BSContainer {
-// The engine's fixed string (only its destructor is needed here).  src: reasoned name
+// The engine's fixed string (only its destructor is needed here).  src: PDB 1.10.155 (name)
 class BSFixedString
 {
 public:
@@ -4241,11 +4242,11 @@ RecordArray* BSTArray_ctor_BSTSmartPointer_BoundAnimationData(RecordArray* self)
 
 // @f4 0x1416156b0  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_BSFixedString_BSTTuple_float_bool_ctor {
-void BSTScatterTableBase_ctor_BSTTuple_float(void* apThis);
+void BSTScatterTableBase_ctor_BSTTuple_float(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_BSFixedString_BSTTuple_float_bool_ctor(void* apThis)
+void* BSTDefaultScrapScatterTable_BSFixedString_BSTTuple_float_bool_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSTTuple_float(apThis);
+	BSTScatterTableBase_ctor_BSTTuple_float(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_BSFixedString_BSTTuple_float_bool_ctor
@@ -7401,7 +7402,7 @@ void init_registerASubgraphAndOffsetDBData(void)
 
 // @f4 0x142bfc0b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationClipDataSingleton {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationClipDataSingleton()
 {
@@ -7410,7 +7411,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationClipDataSingleton()
 
 // @f4 0x142bfc0c0
 namespace ns_atexit_SingleAnimationFilenameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::SingleAnimationFilenameSC'
 
 extern char SingleAnimationFilenameSC;
 void BSFixedString_dtor(void *object);
@@ -7420,7 +7421,7 @@ void atexit_SingleAnimationFilenameSC() { BSFixedString_dtor(&SingleAnimationFil
 
 // @f4 0x142bfc0d0
 namespace ns_atexit_SubgraphClipDataDBDataNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::SubgraphClipDataDBDataNameSC'
 
 extern char SubgraphClipDataDBDataNameSC;
 void BSFixedString_dtor(void *object);
@@ -7430,7 +7431,7 @@ void atexit_SubgraphClipDataDBDataNameSC() { BSFixedString_dtor(&SubgraphClipDat
 
 // @f4 0x142bfc0e0
 namespace ns_atexit_registerASubgraphAndOffsetDBData {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerASubgraphAndOffsetDBData'
 
 extern char IBSTCreator_BSAnimationDBData_vftable;
 extern void* registerASubgraphAndOffsetDBData;

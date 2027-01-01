@@ -177,13 +177,13 @@ struct Owner {
     ArrayHolder* rRadioStations;
 };
 
-uint32_t ReadValue28(const ObjectWithValue28* obj);
+uint32_t PipboyArray_GetSize(const ObjectWithValue28* obj);
 uint32_t PipboyValue_GetId(void* item);
 
 void* PipboyRadioData_GetRadioStation(Owner* self, uint32_t key)
 {
     void* result = 0;
-    for (uint32_t i = 0; i < ReadValue28((const ObjectWithValue28*)self->rRadioStations); ++i)
+    for (uint32_t i = 0; i < PipboyArray_GetSize((const ObjectWithValue28*)self->rRadioStations); ++i)
     {
         void* item = self->rRadioStations->Elements_pBuffer[i];
         uint32_t v = PipboyValue_GetId(item);
@@ -745,7 +745,7 @@ void init_PipboyRadioData_StationNameKeySC()
 
 // @f4 0x142bd4620
 namespace ns_atexit_PipboyRadioData_StationActiveKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyRadioData::StationActiveKeySC'
 
 extern char PipboyRadioData_StationActiveKeySC;
 void BSFixedString_dtor(void *object);
@@ -754,7 +754,7 @@ void atexit_PipboyRadioData_StationActiveKeySC() { BSFixedString_dtor(&PipboyRad
 }   // namespace ns_atexit_PipboyRadioData_StationActiveKeySC
 
 // @f4 0x142bd4630
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyRadioData::StationFrequencyKeySC'
 
 extern char PipboyRadioData_StationFrequencyKeySC;
 void BSFixedString_dtor(void *object);
@@ -763,7 +763,7 @@ void atexit_PipboyRadioData_StationFrequencyKeySC() { BSFixedString_dtor(&Pipboy
 
 // @f4 0x142bd4640
 namespace ns_atexit_PipboyRadioData_StationInRangeKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyRadioData::StationInRangeKeySC'
 
 extern char PipboyRadioData_StationInRangeKeySC;
 void BSFixedString_dtor(void *object);
@@ -773,7 +773,7 @@ void atexit_PipboyRadioData_StationInRangeKeySC() { BSFixedString_dtor(&PipboyRa
 
 // @f4 0x142bd4650
 namespace ns_atexit_PipboyRadioData_StationNameKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyRadioData::StationNameKeySC'
 
 extern char PipboyRadioData_StationNameKeySC;
 void BSFixedString_dtor(void *object);

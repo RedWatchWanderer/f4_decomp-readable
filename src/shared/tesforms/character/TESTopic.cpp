@@ -1313,7 +1313,7 @@ struct TESTopic_ResetTopics_Sub {
     virtual void TESTopic_ResetTopics_vf38();
     virtual void TESTopic_ResetTopics_vf39();
     virtual void TESTopic_ResetTopics_vf40();
-    virtual void TESTopic_ResetTopics_vf41(uint32_t arg);
+    virtual void SetAltered(uint32_t arg);
 };
 
 struct TESTopic_ResetTopics_Obj {
@@ -1330,7 +1330,7 @@ extern "C" void TESTopic_ResetTopics(TESTopic_ResetTopics_Obj* self)
     self->m_uiPriorityAndJournalIndex &= 0xFF000000U;
     for (uint32_t i = 0; i < self->uiNumTopicInfos; ++i) {
         TESTopic_ResetTopics_Sub* item = self->pTopicInfosA[i];
-        item->TESTopic_ResetTopics_vf41(0);
+        item->SetAltered(0);
     }
 }
 
@@ -1506,7 +1506,7 @@ struct TESTopic {
 
 void TESTopic_Compact(TESTopic* owner, void* unk);   // prepares the list
 
-// src: reasoned name (inserts into the owner's list; the real name is not known yet).
+// src: PDB 1.10.155 (name) (inserts into the owner's list).
 // Inserts the item at the index (at most the end), moving the later items up; a full list is regrown to twice its
 // capacity (at least 2) first.
 void TESTopic::InsertTopicInfoAt(uint32_t auiIndex, TESTopicInfo* apInfo)
@@ -1628,7 +1628,7 @@ extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char*
 
 struct Vtbl {
     uint8_t unk00[0x1d0];
-    const char* (__fastcall* getName)(void* self);
+    const char* (__fastcall* GetFormEditorID)(void* self);
 };
 
 struct Obj {
@@ -1637,8 +1637,8 @@ struct Obj {
 
 extern "C" int QuickSortTopicCompare(Obj* apForm1, Obj* apForm2)
 {
-    const char* a = apForm2->vtable->getName(apForm2);
-    const char* b = apForm1->vtable->getName(apForm1);
+    const char* a = apForm2->vtable->GetFormEditorID(apForm2);
+    const char* b = apForm1->vtable->GetFormEditorID(apForm1);
     return _stricmp(b, a);
 }
 }   // namespace ns_QuickSortTopicCompare
@@ -2670,9 +2670,9 @@ struct TESTopic
 
 int BSFixedString_QLength(void*);
 
-void TESTopic_GetFormEditorIDLength(TESTopic* apArg1)
+unsigned int TESTopic_GetFormEditorIDLength(TESTopic* apArg1)
 {
-    BSFixedString_QLength(&apArg1->cFormEditorID);
+    return BSFixedString_QLength(&apArg1->cFormEditorID);
 }
 }   // namespace ns_TESTopic_GetFormEditorIDLength
 
@@ -3089,11 +3089,11 @@ template const unsigned int& BSTScatterTableDefaultKVStorage<TESTopic*, unsigned
 template const unsigned int& BSTScatterTableEntry<TESTopic*, unsigned int, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x14061e660  bscore/BSRandom.h:66
-void BSRandom_UnsignedInt_uint_2();
+void BSRandom_UnsignedInt_uint_2(unsigned int, unsigned int);
 
-void RandomUnsignedInt(void)
+void RandomUnsignedInt(unsigned int aiMin, unsigned int aiMax)
 {
-    BSRandom_UnsignedInt_uint_2();
+    BSRandom_UnsignedInt_uint_2(aiMin, aiMax);
     return;
 }
 
@@ -3351,8 +3351,8 @@ namespace ns_init_TESTopic_AllTopicInSceneMap {
 extern uint8_t atexit_TESTopic_AllTopicInSceneMap;
 void* atexit_atonexit(void*);
 
-void* init_TESTopic_AllTopicInSceneMap(void) {
-    return atexit_atonexit(&atexit_TESTopic_AllTopicInSceneMap);
+void init_TESTopic_AllTopicInSceneMap(void) {
+    atexit_atonexit(&atexit_TESTopic_AllTopicInSceneMap);
 }
 }   // namespace ns_init_TESTopic_AllTopicInSceneMap
 
@@ -3363,7 +3363,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTopic() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTopic() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3372,7 +3372,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTop
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTopic);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTopic);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTopic
 
@@ -3381,8 +3381,8 @@ namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManag
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESTopic(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESTopic(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESTopic
 
@@ -3391,8 +3391,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTo
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopic;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopic(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopic);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopic(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopic);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopic
 
@@ -3401,8 +3401,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTopic;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTopic(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTopic);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTopic(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTopic);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTopic
 
@@ -3411,8 +3411,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTop
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopic;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopic(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopic);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopic(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopic);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopic
 
@@ -3421,8 +3421,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic
 
@@ -3431,8 +3431,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic
 
@@ -3471,8 +3471,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESTopic()
 extern uint8_t atexit_OldFileFormIDMap;
 void* atexit_atonexit(void*);
 
-void* init_OldFileFormIDMap(void) {
-    return atexit_atonexit(&atexit_OldFileFormIDMap);
+void init_OldFileFormIDMap(void) {
+    atexit_atonexit(&atexit_OldFileFormIDMap);
 }
 
 // @f4 0x1429d8550  shared/tesforms/character/TESTopic.cpp:68
@@ -3504,10 +3504,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESTopic {
 extern float fHk2BSScaleSC_TESTopic;
 extern float fBS2HkScaleSC_TESTopic;
 
-float init_bhkConvert_fBS2HkScaleSC_TESTopic()
+void init_bhkConvert_fBS2HkScaleSC_TESTopic()
 {
     fBS2HkScaleSC_TESTopic = 1.0f / fHk2BSScaleSC_TESTopic;
-    return 1.0f / fHk2BSScaleSC_TESTopic;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESTopic
 
@@ -3560,13 +3559,13 @@ void atexit_sDefaultPlayerAddressDisplayMiss();
 int atexit_atonexit(void (*callback)());
 
 // src: string sDefaultPlayerAddressDisplayMiss; registers the game setting and its exit handler.
-int RegisterSDefaultPlayerAddressDisplayMiss() {
+void RegisterSDefaultPlayerAddressDisplayMiss() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sDefaultPlayerAddressDisplayMiss);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sDefaultPlayerAddressDisplayMiss);
+    atexit_atonexit(atexit_sDefaultPlayerAddressDisplayMiss);
 }
 }   // namespace ns_init_sDefaultPlayerAddressDisplayMiss
 
@@ -3586,13 +3585,13 @@ void atexit_sDefaultPlayerAddressDisplayMr();
 int atexit_atonexit(void (*callback)());
 
 // src: string sDefaultPlayerAddressDisplayMr; registers the game setting and its exit handler.
-int RegisterSDefaultPlayerAddressDisplayMr() {
+void RegisterSDefaultPlayerAddressDisplayMr() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sDefaultPlayerAddressDisplayMr);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sDefaultPlayerAddressDisplayMr);
+    atexit_atonexit(atexit_sDefaultPlayerAddressDisplayMr);
 }
 }   // namespace ns_init_sDefaultPlayerAddressDisplayMr
 
@@ -3617,14 +3616,14 @@ void SettingT_GameSettingCollection_InitCollection();
 void atexit_sDefaultPlayerAddressFileMiss();
 int atexit_atonexit(void (*a_function)());
 
-int init_sDefaultPlayerAddressFileMiss()
+void init_sDefaultPlayerAddressFileMiss()
 {
     unsigned int saved = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sDefaultPlayerAddressFileMiss);
     etMemContextS = saved;
-    return atexit_atonexit(atexit_sDefaultPlayerAddressFileMiss);
+    atexit_atonexit(atexit_sDefaultPlayerAddressFileMiss);
 }
 }   // namespace ns_init_sDefaultPlayerAddressFileMiss
 
@@ -3644,13 +3643,13 @@ void atexit_sDefaultPlayerAddressFileMr();
 int atexit_atonexit(void (*callback)());
 
 // src: string sDefaultPlayerAddressFileMr; registers the game setting and its exit handler.
-int RegisterSDefaultPlayerAddressFileMr() {
+void RegisterSDefaultPlayerAddressFileMr() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sDefaultPlayerAddressFileMr);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sDefaultPlayerAddressFileMr);
+    atexit_atonexit(atexit_sDefaultPlayerAddressFileMr);
 }
 }   // namespace ns_init_sDefaultPlayerAddressFileMr
 
@@ -3700,7 +3699,7 @@ void init_bhkConvert_vHk2BSScaleSC_TESTopic()
 
 // @f4 0x142b6f960
 namespace ns_atexit_TESTopic_AllTopicInSceneMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTopic::AllTopicInSceneMap'
 
 extern char TESTopic_AllTopicInSceneMap_at_8;
 void BSTScatterTableBase_dtor_TESTopic_BGSScene(void *object);
@@ -3711,7 +3710,7 @@ void atexit_TESTopic_AllTopicInSceneMap() { BSTScatterTableBase_dtor_TESTopic_BG
 // @f4 0x142b6f970
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3726,7 +3725,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6f9d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopic()
 {
@@ -3735,7 +3734,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopic()
 
 // @f4 0x142b6f9e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTopic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTopic()
 {
@@ -3744,7 +3743,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTo
 
 // @f4 0x142b6f9f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopic()
 {
@@ -3753,7 +3752,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopic()
 
 // @f4 0x142b6fa00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic()
 {
@@ -3762,7 +3761,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic()
 
 // @f4 0x142b6fa10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic()
 {
@@ -3771,7 +3770,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic()
 
 // @f4 0x142b6fa20
 namespace ns_atexit_OldFileFormIDMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'OldFileFormIDMap'
 
 extern char OldFileFormIDMap_at_8;
 void BSTScatterTableBase_dtor_TESTopic_uint(void *object);

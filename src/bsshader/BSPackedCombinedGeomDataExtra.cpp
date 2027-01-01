@@ -66,19 +66,6 @@ void BSPackedCombinedGeomDataExtra_RegisterStreamables(void)
 
 // @f4 0x1428430a0  bsshader/BSPackedCombinedGeomDataExtra.cpp:1366
 namespace ns_BSPackedCombinedGeomDataExtra_SaveBinary {
-// src: PC_PDB_2019 0x1428430a0
-class NiBinaryStream {
-public:
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5();
-    virtual unsigned __int64 DoWrite(const void* p, unsigned __int64 n);
-    unsigned __int64 m_uiAbsoluteCurrentPos;
-    unsigned __int64 Write(const void* apBuffer, unsigned __int64 auiBytes)
-    {
-        const unsigned __int64 uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 class NiStream {
 public:
     char pad[0x3a0];
@@ -1363,7 +1350,7 @@ unsigned lambda_68707ef3a63e0fe12189b6cce3aa0a0d::operator()(
 
 // @f4 0x1428473d0  bsshader/BSPackedCombinedGeomDataExtra.cpp:1361
 namespace ns_CreateNS_BSPackedCombinedGeomDataExtra_Create {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSPackedCombinedGeomDataExtra::Create
 void BSPackedCombinedGeomDataExtra_CreateObject();
 
 void CreateNS_BSPackedCombinedGeomDataExtra_Create(void)
@@ -1515,7 +1502,7 @@ bool BSPackedCombinedGeomDataExtra_lambda_ca936b57_operator_call(Object* object,
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_ca936b57_operator_call
 
 // @f4 0x1428476c0  bsshader/BSPackedCombinedGeomDataExtra.cpp:1637
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSPackedCombinedSharedGeomDataExtra::Create
 void BSPackedCombinedSharedGeomDataExtra_CreateObject();
 
 void CreateNS_BSPackedCombinedSharedGeomDataExtra_Create(void)
@@ -1732,11 +1719,11 @@ bool BSPackedCombinedGeomDataExtra_lambda_992ea5f0_operator_call(int64_t* self, 
 
 // @f4 0x142847c40  bscore/BSScrapArray.inl:62
 namespace ns_BSScrapArray_bool_ctor_BSPackedCombinedGeomDataExtra {
-void BSTArray_bool_BSScrapArrayAllocator_ctor_BSPackedCombinedGeomDataExtra(void* apThis);
+void BSTArray_bool_BSScrapArrayAllocator_ctor_BSPackedCombinedGeomDataExtra(void* apThis, unsigned int, unsigned int, bool);
 
-void* BSScrapArray_bool_ctor_BSPackedCombinedGeomDataExtra(void* apThis)
+void* BSScrapArray_bool_ctor_BSPackedCombinedGeomDataExtra(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize, bool aP0)
 {
-	BSTArray_bool_BSScrapArrayAllocator_ctor_BSPackedCombinedGeomDataExtra(apThis);
+	BSTArray_bool_BSScrapArrayAllocator_ctor_BSPackedCombinedGeomDataExtra(apThis, auiReserveSize, auiInitialSize, aP0);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_bool_ctor_BSPackedCombinedGeomDataExtra
@@ -2946,7 +2933,7 @@ void MemoryManager_Deallocate(void* pool, void* block, int flags);
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
-// src: reasoned name (scalar deleting destructor of a pooled array)
+// Original: BSTArray<BSPackedCombinedGeomDataExtra::GeomData,BSTAlignedHeapArrayAllocator<16>::Allocator>::scalar deleting destru.... src: reasoned name (scalar deleting destructor of a pooled array)
 PooledArray* DestroyPooledArray(PooledArray* array, uint32_t flags)
 {
     if (array->allocator.pBuffer) {
@@ -3342,7 +3329,7 @@ void init_BSPackedCombinedSharedGeomDataExtra_ms_RTTI()
 
 // @f4 0x142c09560
 namespace ns_atexit_BSPackedCombinedGeomDataExtra_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSPackedCombinedGeomDataExtra::TagS'
 
 extern char BSPackedCombinedGeomDataExtra_TagS;
 void BSFixedString_dtor(void *object);

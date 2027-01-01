@@ -335,10 +335,11 @@ bool Iter::DialogueItem_FirstResponse() {
 }
 
 // @f4 0x140ca0bd0  game/dialogue/DialogueItem.cpp:151
+// src: PDB 1.10.155 name DialogueItem::NextResponse.
 // name: cursor advance
 
-// src: reasoned name (advances a cursor field while it is below a count field, returning whether it did)
-bool TryAdvanceIndex(void* self)
+// description (ours): (advances a cursor field while it is below a count field, returning whether it did)
+bool DialogueItem_NextResponse(void* self)
 {
     uint32_t index = *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 0x38);
     uint32_t count = *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 0x10);
@@ -1169,7 +1170,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DialogueItem()
 // @f4 0x142bd7190
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1184,7 +1185,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd71f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueItem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueItem()
 {
@@ -1193,7 +1194,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueIte
 
 // @f4 0x142bd7200
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueItem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueItem()
 {

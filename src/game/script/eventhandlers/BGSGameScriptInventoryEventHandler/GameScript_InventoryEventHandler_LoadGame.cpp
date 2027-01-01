@@ -64,7 +64,7 @@ class IVMSaveLoadInterface {
 public:
     struct Methods {
         void *preceding[11];
-        bool (*ResolveObject)(const IVMSaveLoadInterface *, unsigned long long, ObjectPtr &);
+        bool (*GetObjectBySaveHandle)(const IVMSaveLoadInterface *, unsigned long long, ObjectPtr &);
     } *methods;
 };
 
@@ -218,7 +218,7 @@ bool InventoryEventHandler::LoadGame(const BSScript::IVMSaveLoadInterface &aSave
             FilterPtr spnewFilter(filter);
             retVal = filter->Load(aStorage, aLoadVersion);
             if (retVal && !filter->Filters.set.empty()) {
-                if (aSaveLoadInterface.methods->ResolveObject(&aSaveLoadInterface, objectID, spobject)) {
+                if (aSaveLoadInterface.methods->GetObjectBySaveHandle(&aSaveLoadInterface, objectID, spobject)) {
                     InventoryFilters.kernel.set(spobject, spnewFilter);
                 } else {
                     arDataValid = false;

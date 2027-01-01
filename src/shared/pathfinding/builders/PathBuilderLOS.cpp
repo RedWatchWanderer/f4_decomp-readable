@@ -232,11 +232,12 @@ struct BSFastNavmeshEdgeHandle {
 template bool BSTArray<ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialSetup::BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::InitialSetup(unsigned int, unsigned int);
 
 // @f4 0x1407a5b90  bscore/BSTArray.inl:1495
+// src: PDB 1.10.155 name BSTArray::InitialSetup.
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
 
 // src: REASONED resets the count and reserves at least the new count before restoring it on success.
-void ResetAndReserveHeapArrayFor20ByteEntries(uint8_t* fields, uint32_t minimum, uint32_t count) {
+void BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_InitialSetup(uint8_t* fields, uint32_t minimum, uint32_t count) {
     uint32_t capacity = minimum > count ? minimum : count;
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     entries->size = 0;
@@ -313,7 +314,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathBuilderLOS()
 
 // @f4 0x142bbe7f0
 namespace ns_atexit_PathBuilderLOS_autoRegisterPathBuilderLOSPath {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'PathBuilderLOS::autoRegisterPathBuilderLOSPath'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* PathBuilderLOS_autoRegisterPathBuilderLOSPath;

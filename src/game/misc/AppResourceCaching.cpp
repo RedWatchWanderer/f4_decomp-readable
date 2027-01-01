@@ -33,6 +33,9 @@
 #include "BSTEventSource.inl"
 #include "BSFixedString.h"
 
+class BSFixedString;
+namespace BSResource { class Location; }
+
 // @f4 0x140d0cbb0  game/misc/AppResourceCaching.cpp:478
 // Does nothing (an empty override or callback).
 void AppResourceCaching_CacheESMOp_NotifyCached()
@@ -776,14 +779,14 @@ void* BSTSmallArray_BSTTuple_BSFixedString_BSResource_LooseFileLocation_4_ctor(v
 // @f4 0x140d0de40  game/misc/AppResourceCaching.cpp:104
 namespace ns_AppResourceCaching_CacheESMOp_ctor {
 // Base constructor of the object.
-void BSResource_CacheDrive_Op_ctor(ConstructedObject* object);
+void BSResource_CacheDrive_Op_ctor(ConstructedObject* object, const BSFixedString&, BSResource::Location&);
 
 extern const char AppResourceCaching_CacheESMOp_vftable;
 
 // Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* AppResourceCaching_CacheESMOp_ctor(ConstructedObject* object)
+ConstructedObject* AppResourceCaching_CacheESMOp_ctor(ConstructedObject* object, const BSFixedString& arPath, BSResource::Location& arSource)
 {
-    BSResource_CacheDrive_Op_ctor(object);
+    BSResource_CacheDrive_Op_ctor(object, arPath, arSource);
     object->vtable = &AppResourceCaching_CacheESMOp_vftable;
     return object;
 }
@@ -3664,7 +3667,7 @@ void init_AppResourceCaching_FullDir()
 
 // @f4 0x142bd8c40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AppResourceCaching {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_AppResourceCaching()
 {

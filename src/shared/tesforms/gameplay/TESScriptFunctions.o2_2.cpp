@@ -431,7 +431,7 @@ public:
     void BSTArray_ForEach_GatherDataFunctor(EntryKeyVisitor& visitor) throw();  // the same walk with a key-matching visitor
 };
 
-// src: reasoned name. An object that keeps an entry array behind a reader/writer lock; its callers reach it
+// src: PDB 1.10.155 (name). An object that keeps an entry array behind a reader/writer lock; its callers reach it
 // through a pointer at +0xf8 of their owner.
 class BGSInventoryList {
 public:
@@ -498,7 +498,7 @@ public:
 };
 
 // BGSInventoryItem::IsEquipped (bound in the shared symbol map under another name)
-bool BGSInventoryItem_IsEquipped_uint(const BGSInventoryItem* apItem, unsigned int auiStack);
+bool BGSInventoryItem_IsEquipped(const BGSInventoryItem* apItem, unsigned int auiStack);
 
 // src: PC_PDB_2019 (class and field names)
 class GatherDataFunctor {
@@ -508,7 +508,7 @@ public:
         BSContainer::ForEachResult result = BSContainer::Continue;
         if (arItem.pObject == pObj) {
             bHasObject = true;
-            bObjectIsEquipped = BGSInventoryItem_IsEquipped_uint(&arItem, 0);
+            bObjectIsEquipped = BGSInventoryItem_IsEquipped(&arItem, 0);
             usCount = static_cast<unsigned short>(arItem.SumStackCounts());
             result = BSContainer::Stop;
         }
@@ -571,7 +571,7 @@ public:
     void BSTArray_ForEach_GatherDataFunctor(EntryKeyVisitor& visitor) throw();  // the same walk with a key-matching visitor
 };
 
-// src: reasoned name. An object that keeps an entry array behind a reader/writer lock; its callers reach it
+// src: PDB 1.10.155 (name). An object that keeps an entry array behind a reader/writer lock; its callers reach it
 // through a pointer at +0xf8 of their owner.
 class BGSInventoryList {
 public:
@@ -745,7 +745,7 @@ struct GatherDataFunctor
     uint16_t usCount;
 };
 
-bool BGSInventoryItem_IsEquipped_uint(const BGSInventoryItem* item, uint32_t stackIndex);
+bool BGSInventoryItem_IsEquipped(const BGSInventoryItem* item, uint32_t stackIndex);
 uint32_t BGSInventoryItem_SumStackCounts(const BGSInventoryItem* item);
 
 enum VisitResult
@@ -768,7 +768,7 @@ struct InventoryVisitor
         if (current->pObject == result->pObj)
         {
             result->bHasObject = true;
-            result->bObjectIsEquipped = BGSInventoryItem_IsEquipped_uint(current, 0);
+            result->bObjectIsEquipped = BGSInventoryItem_IsEquipped(current, 0);
             result->usCount = static_cast<uint16_t>(BGSInventoryItem_SumStackCounts(current));
             status = Stop;
         }
@@ -1016,7 +1016,7 @@ public:
     TESForm** Items() const { return static_cast<TESForm**>(data); }
 };
 
-// src: reasoned name. An object with a form list at +0x20.
+// src: PDB 1.10.155 (name). An object with a form list at +0x20.
 class BGSListForm {
 public:
     void BGSListForm_ForEachInList_AddToContainerFunctor(AddToContainerFunctor& request);
@@ -1250,9 +1250,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -1274,13 +1274,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_059e7a10(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = TESScriptFunctions_lambda_059e7a10_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -2121,17 +2121,17 @@ BSContainer::ForEachResult DisplayInventoryFunctor::operator()(const ExtraDataLi
 
 // @f4 0x140516430  shared/tesforms/gameplay/TESScriptFunctions.cpp:11704
 namespace ns_GatherDataFunctor_operator_call {
-// src: reasoned name. An entry keyed by its first field, followed by a chain of nodes.
+// src: PDB 1.10.155 (name). An entry keyed by its first field, followed by a chain of nodes.
 class BGSInventoryItem {
 public:
-    uint8_t BGSInventoryItem_IsEquipped_uint(uint32_t index) const;  // a byte of the index-th node of the chain
+    uint8_t BGSInventoryItem_IsEquipped(uint32_t index) const;  // a byte of the index-th node of the chain
     uint32_t BGSInventoryItem_SumStackCounts() const;               // the sum of the chain's counts
 
     void* pObject;    // 00
     void* spStackData;  // 08
 };
 
-// src: reasoned name. A visitor that looks for the entry with its key and records what it found.
+// src: PDB 1.10.155 (name). A visitor that looks for the entry with its key and records what it found.
 class GatherDataFunctor {
 public:
     uint32_t GatherDataFunctor_operator_call(BGSInventoryItem* entry);
@@ -2148,7 +2148,7 @@ uint32_t GatherDataFunctor::GatherDataFunctor_operator_call(BGSInventoryItem* ar
 {
     if (arItem->pObject == pObj) {
         bHasObject = true;
-        bObjectIsEquipped = arItem->BGSInventoryItem_IsEquipped_uint(0);
+        bObjectIsEquipped = arItem->BGSInventoryItem_IsEquipped(0);
         usCount = static_cast<uint16_t>(arItem->BGSInventoryItem_SumStackCounts());
         return BSContainer::Stop;
     }
@@ -2520,7 +2520,7 @@ template bool BSTArray<TESForm*, BSTArrayHeapAllocator>::InitialReserve(unsigned
 // @f4 0x140516f50  shared/ai/ActorValue.h:222
 namespace ns_ActorValue_QIGNORE_CRIPPLED_LIMBS {
 // ActorValue_QIGNORE_CRIPPLED_LIMBS: the pointer at +0xF8 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -2959,7 +2959,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScriptFunctions() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScriptFunctions() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2968,7 +2968,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScr
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScriptFunctions);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScriptFunctions);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScriptFunctions
 
@@ -2984,7 +2984,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 // @f4 0x1429d19e0  bscore/BSTScatterTable.h:163
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -3372,7 +3372,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 
 // @f4 0x142b6c700
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptFunctions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptFunctions()
 {
@@ -3380,7 +3380,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptFu
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptFunctions
 
 // @f4 0x142b6c710
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptFunctions()
 {
@@ -3388,7 +3388,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESSc
 
 // @f4 0x142b6c720
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptFunctions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptFunctions()
 {
@@ -3397,7 +3397,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptFun
 
 // @f4 0x142b6c730
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESScriptFunctions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESScriptFunctions()
 {
@@ -3406,7 +3406,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESScriptFunction
 
 // @f4 0x142b6c740
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESScriptFunctions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESScriptFunctions()
 {
@@ -3414,7 +3414,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESScriptFunction
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESScriptFunctions
 
 // @f4 0x142b6c750
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptFunctions()
 {
@@ -3422,7 +3422,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptFunct
 
 // @f4 0x142b6c760
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESScriptFunctions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESScriptFunctions()
 {
@@ -3431,7 +3431,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESScriptFunc
 
 // @f4 0x142b6c770
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESScriptFunctions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESScriptFunctions()
 {
@@ -3440,7 +3440,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESScriptF
 
 // @f4 0x142b6c780
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_TESScriptFunctions {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_TESScriptFunctions;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -3500,7 +3500,7 @@ void atexit_ScriptUtil_pEnableLayer()
 
 // @f4 0x142b6c850
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_TESScriptFunctions {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_TESScriptFunctions;
 void BSFixedString_dtor(void *object);
@@ -3510,7 +3510,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_TESScriptFunctions() { BSFixedSt
 
 // @f4 0x142b6c860
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_TESScriptFunctions {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_TESScriptFunctions;
 void BSFixedString_dtor(void *object);
@@ -3520,7 +3520,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_TESScriptFunctions() { BSFixedSt
 
 // @f4 0x142b6c870
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_TESScriptFunctions {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_TESScriptFunctions;
 void BSFixedString_dtor(void *object);
@@ -3529,7 +3529,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_TESScriptFunctions() { BSFixedStrin
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_TESScriptFunctions
 
 // @f4 0x142b6c880
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_TESScriptFunctions;
 void BSFixedString_dtor(void *object);
@@ -3538,7 +3538,7 @@ void atexit_BSScript_Constants_sStateVarNameC_TESScriptFunctions() { BSFixedStri
 
 // @f4 0x142b6c890
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESScriptFunctions {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_TESScriptFunctions;
 void BSFixedString_dtor(void *object);

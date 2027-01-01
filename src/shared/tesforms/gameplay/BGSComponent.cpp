@@ -86,8 +86,8 @@ uint64_t BGSComponent_ctor(uint64_t self)
 }   // namespace ns_BGSComponent_ctor
 
 // @f4 0x1402cd480  shared/tesforms/gameplay/BGSComponent.cpp:54
-// src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFields98AndA0(uint8_t* fields) {
+// src: PDB 1.10.155 name BGSComponent::InitializeData; description (ours): initializes the selected object fields to their observed default values.
+void BGSComponent_InitializeData(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 152) = 0;
     *reinterpret_cast<uint64_t*>(fields + 160) = 0;
 }
@@ -1000,10 +1000,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSComponent {
 extern float fHk2BSScaleSC_BGSComponent;
 extern float fBS2HkScaleSC_BGSComponent;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSComponent()
+void init_bhkConvert_fBS2HkScaleSC_BGSComponent()
 {
     fBS2HkScaleSC_BGSComponent = 1.0f / fHk2BSScaleSC_BGSComponent;
-    return 1.0f / fHk2BSScaleSC_BGSComponent;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSComponent
 
@@ -1061,7 +1060,7 @@ extern "C" float vBS2HkScaleSC_BGSComponent;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSComponent;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSComponent;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSComponent()
 {
     float v = fBS2HkScaleSC_BGSComponent;
@@ -1078,7 +1077,7 @@ extern "C" float vHk2BSScaleSC_BGSComponent;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSComponent;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSComponent;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSComponent()
 {
     float v = fHk2BSScaleSC_BGSComponent;
@@ -1091,7 +1090,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSComponent()
 // @f4 0x142b62450
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

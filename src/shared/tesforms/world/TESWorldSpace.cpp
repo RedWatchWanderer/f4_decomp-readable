@@ -465,8 +465,8 @@ extern uint32_t formEnumString_63_iFormString;
 extern uint32_t formEnumString_77_iFormString;
 }
 
-unsigned int PackCellBlockCoordinates(int aiX, int aiY);
-unsigned int PackCellSubBlockCoordinates(int aiX, int aiY);
+unsigned int TESObjectCELL_CalcExtGroupBlockKey(int aiX, int aiY);
+unsigned int TESObjectCELL_CalcExtGroupSubBlockKey(int aiX, int aiY);
 
 struct FileBlock64 {
     uint64_t Q0;
@@ -564,8 +564,8 @@ bool TESWorldSpace::FindCellInFile(TESFile* apFile, int aiX, int aiY) {
     }
 
     bool bFound = false;
-    uint32_t iblockkey = PackCellBlockCoordinates(aiX, aiY);
-    uint32_t isubblockkey = PackCellSubBlockCoordinates(aiX, aiY);
+    uint32_t iblockkey = TESObjectCELL_CalcExtGroupBlockKey(aiX, aiY);
+    uint32_t isubblockkey = TESObjectCELL_CalcExtGroupSubBlockKey(aiX, aiY);
 
     if (apFile != NULL && apFile->FindForm(this)) {
         apFile->NextForm(true);
@@ -1141,8 +1141,8 @@ bool TESWorldSpace::CantTravelFrom() const
 }   // namespace ns_TESWorldSpace_CantTravelFrom
 
 // @f4 0x140493180  shared/tesforms/world/TESWorldSpace.cpp:2399
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt88Mask2(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESWorldSpace::SetCantTravelFrom; description (ours): sets or clears one field bit according to the requested state.
+void TESWorldSpace_SetCantTravelFrom(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[136] |= 0x2;
     } else {
@@ -1201,8 +1201,8 @@ bool TESWorldSpace::TESWorldSpace_PlayerFollowersCantWarpHere() const
 }   // namespace ns_TESWorldSpace_PlayerFollowersCantWarpHere
 
 // @f4 0x1404931e0  shared/tesforms/world/TESWorldSpace.cpp:2420
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt8CMask1(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESWorldSpace::SetPlayerFollowersCantWarpHere; description (ours): sets or clears one field bit according to the requested state.
+void TESWorldSpace_SetPlayerFollowersCantWarpHere(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[140] |= 0x1;
     } else {
@@ -1367,8 +1367,8 @@ bool TESWorldSpace::GetNoLODWater() const
 }   // namespace ns_TESWorldSpace_GetNoLODWater
 
 // @f4 0x1404932d0  shared/tesforms/world/TESWorldSpace.cpp:2502
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt88Mask8(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESWorldSpace::SetNoLODWater; description (ours): sets or clears one field bit according to the requested state.
+void TESWorldSpace_SetNoLODWater(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[136] |= 0x8;
     } else {
@@ -1378,7 +1378,7 @@ void SetByteBitAt88Mask8(uint8_t* fields, bool enabled) {
 
 // @f4 0x1404932f0  shared/tesforms/world/TESWorldSpace.cpp:2512
 namespace ns_TESWorldSpace_GetNoLand {
-// An object with packed flags at +0x88.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct TESWorldSpace {
     char unknown000[0x88];
     uint8_t cFlags;
@@ -1394,8 +1394,8 @@ uint32_t TESWorldSpace::TESWorldSpace_GetNoLand() const
 }   // namespace ns_TESWorldSpace_GetNoLand
 
 // @f4 0x140493310  shared/tesforms/world/TESWorldSpace.cpp:2519
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt88Mask10(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESWorldSpace::SetNoLand; description (ours): sets or clears one field bit according to the requested state.
+void TESWorldSpace_SetNoLand(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[136] |= 0x10;
     } else {
@@ -1405,7 +1405,7 @@ void SetByteBitAt88Mask10(uint8_t* fields, bool enabled) {
 
 // @f4 0x140493330  shared/tesforms/world/TESWorldSpace.cpp:2529
 namespace ns_TESWorldSpace_GetNoSky {
-// An object with packed flags at +0x88.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct TESWorldSpace {
     char unknown000[0x88];
     uint8_t cFlags;
@@ -1421,8 +1421,8 @@ uint32_t TESWorldSpace::TESWorldSpace_GetNoSky() const
 }   // namespace ns_TESWorldSpace_GetNoSky
 
 // @f4 0x140493350  shared/tesforms/world/TESWorldSpace.cpp:2536
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt88Mask20(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESWorldSpace::SetNoSky; description (ours): sets or clears one field bit according to the requested state.
+void TESWorldSpace_SetNoSky(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[136] |= 0x20;
     } else {
@@ -1431,14 +1431,14 @@ void SetByteBitAt88Mask20(uint8_t* fields, bool enabled) {
 }
 
 // @f4 0x140493370  shared/tesforms/world/TESWorldSpace.cpp:2546
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t ShiftRightByteAt88By7(const layout::TESWorldSpace* fields) {
+// src: PDB 1.10.155 name TESWorldSpace::GetNoGrass; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t TESWorldSpace_GetNoGrass(const layout::TESWorldSpace* fields) {
     return static_cast<uint32_t>(fields->cFlags) >> 0x7;
 }
 
 // @f4 0x140493390  shared/tesforms/world/TESWorldSpace.cpp:2553
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt88Mask80(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESWorldSpace::SetNoGrass; description (ours): sets or clears one field bit according to the requested state.
+void TESWorldSpace_SetNoGrass(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[136] |= 0x80;
     } else {
@@ -2384,15 +2384,14 @@ namespace ns_TESWorldSpace_UpdateLargeRefData {
 uint64_t BGSLargeRefData_ClearAllOverlapData(uint64_t);
 uint64_t TESWorldSpace_ForEachCell_ForEachReferenceFunc_LargeRefDataUpdateFunc(uint64_t, uint64_t, uint32_t);
 
-uint64_t TESWorldSpace_UpdateLargeRefData(uint64_t self)
+void TESWorldSpace_UpdateLargeRefData(uint64_t self)
 {
     uint64_t outputValue1;
     uint64_t outputValue2;
     BGSLargeRefData_ClearAllOverlapData(self + 0x258);
     outputValue2 = reinterpret_cast<uintptr_t>(&outputValue1);
     outputValue1 = self + 0x258;
-    const uint64_t callResult2 = TESWorldSpace_ForEachCell_ForEachReferenceFunc_LargeRefDataUpdateFunc(self, reinterpret_cast<uintptr_t>(&outputValue2), 0);
-    return callResult2;
+    TESWorldSpace_ForEachCell_ForEachReferenceFunc_LargeRefDataUpdateFunc(self, reinterpret_cast<uintptr_t>(&outputValue2), 0);
 }
 }   // namespace ns_TESWorldSpace_UpdateLargeRefData
 
@@ -2773,7 +2772,7 @@ struct Manager {
 
 struct DispatchTable {
     char pad[0x208];
-    void (*dispatch)(Manager* manager, int code, void* item);
+    void (*SetAt)(Manager* manager, int code, void* item);
 };
 
 extern "C" Manager* BSShaderManager_St;
@@ -2791,12 +2790,12 @@ void TESWorldSpace::AttachPortalGraph()
     void* a = spMultiboundNode;
     if (a) {
         Manager* manager = BSShaderManager_St;
-        manager->table->dispatch(manager, 8, a);
+        manager->table->SetAt(manager, 8, a);
     }
     void* b = spPortalSharedNode;
     if (b) {
         Manager* manager = BSShaderManager_St;
-        manager->table->dispatch(manager, 9, b);
+        manager->table->SetAt(manager, 9, b);
     }
 }
 }   // namespace ns_TESWorldSpace_AttachPortalGraph
@@ -2812,17 +2811,82 @@ struct TESWorldSpace {
     NiNode* spPortalSharedNode;
 };
 
+struct ShadowSceneNode {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual void Unk3A();
+    virtual void Unk3B();
+    virtual void Unk3C();
+    virtual void DetachChild(void*);
+};
+
 extern "C" void TESWorldSpace_DetachPortalGraph(TESWorldSpace* self)
 {
     if (self->spMultiboundNode != nullptr) {
         void* obj = BSShaderManager_St;
         void** vtable = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<void(*)(void*, void*)>(vtable[0x1e8 / 8])(obj, self->spMultiboundNode);
+        reinterpret_cast<ShadowSceneNode*>(obj)->DetachChild(self->spMultiboundNode);
     }
     if (self->spPortalSharedNode != nullptr) {
         void* obj = BSShaderManager_St;
         void** vtable = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<void(*)(void*, void*)>(vtable[0x1e8 / 8])(obj, self->spPortalSharedNode);
+        reinterpret_cast<ShadowSceneNode*>(obj)->DetachChild(self->spPortalSharedNode);
     }
 }
 }   // namespace ns_TESWorldSpace_DetachPortalGraph
@@ -2959,6 +3023,7 @@ void TESWorldSpace_FindClosestLandingZones(void*, NiPoint3* arLocation, Arg2* ar
 }   // namespace ns_TESWorldSpace_FindClosestLandingZones
 
 // @f4 0x140495920  shared/tesforms/world/TESWorldSpace.cpp:3560
+// src: PDB 1.10.155 name TESWorldSpace::FindClosestPerch.
 struct __declspec(align(16)) QueryPoint4 {
   float x;
   float y;
@@ -2971,7 +3036,7 @@ struct PositionQuery {
 };
 extern void TESWorldSpace_ForEachPerch_FindClosestPerchFunctor(void *owner, PositionQuery *query);
 // src: reasoned — resolves a result from a position and the shared query scale.
-void *QueryResultAtPosition(void *owner, const float *arLocation) {
+void *TESWorldSpace_FindClosestPerch(void *owner, const float *arLocation) {
   PositionQuery functor = {{arLocation[0], arLocation[1], arLocation[2], FLT_MAX},
                          0};
   TESWorldSpace_ForEachPerch_FindClosestPerchFunctor(owner, &functor);
@@ -4720,14 +4785,14 @@ struct Record {
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(DispatchSink* sink, Record* record);
 
 bool TESWorldSpace_lambda_5f31e5a4_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_ModelDB;
     uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(&dispatcher->sink, record);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(&dispatcher->sink, record);
         record->Ctrl;
     }
     return true;
@@ -4738,7 +4803,7 @@ bool TESWorldSpace_lambda_5f31e5a4_operator_call(void* unused, Record** aHandle)
 namespace ns_TESWorldSpace_lambda_5f31e5a4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 bool TESWorldSpace_lambda_5f31e5a4_helper_func_cdecl(ManagedObject* const& aHandle)
@@ -4747,7 +4812,7 @@ bool TESWorldSpace_lambda_5f31e5a4_helper_func_cdecl(ManagedObject* const& aHand
     ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
@@ -7799,7 +7864,7 @@ struct Part {
     Member member;
 };
 
-// An object with an optional part at +0x2c8.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct TESWorldSpace {
     char unknown000[0x2c8];
     Part* pMaxHeightData;
@@ -8501,10 +8566,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESWorldSpace {
 extern float fHk2BSScaleSC_TESWorldSpace;
 extern float fBS2HkScaleSC_TESWorldSpace;
 
-float init_bhkConvert_fBS2HkScaleSC_TESWorldSpace()
+void init_bhkConvert_fBS2HkScaleSC_TESWorldSpace()
 {
     fBS2HkScaleSC_TESWorldSpace = 1.0f / fHk2BSScaleSC_TESWorldSpace;
-    return 1.0f / fHk2BSScaleSC_TESWorldSpace;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESWorldSpace
 
@@ -8601,13 +8665,13 @@ void atexit_uDefaultLevelZone01max();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone01max; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone01max() {
+void RegisteruDefaultLevelZone01max() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone01max);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone01max);
+    atexit_atonexit(atexit_uDefaultLevelZone01max);
 }
 }   // namespace ns_init_uDefaultLevelZone01max
 
@@ -8627,15 +8691,15 @@ void SettingT_GameSettingCollection_InitCollection();
 void atexit_uDefaultLevelZone01min();
 int atexit_atonexit(void (*func)());
 
-// src: reasoned name (static initializer: registers an entry under a scoped thread context, then queues its cleanup)
-int RegisterStaticEntry()
+// Original: dynamic initializer for '(anonymous namespace)::uDefaultLevelZone01min'. src: reasoned name (static initializer: registers an entry under a scoped thread context, then queues its cleanup)
+void RegisterStaticEntry()
 {
     uint32_t savedContext = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone01min);
     etMemContextS = savedContext;
-    return atexit_atonexit(atexit_uDefaultLevelZone01min);
+    atexit_atonexit(atexit_uDefaultLevelZone01min);
 }
 }   // namespace ns_init_uDefaultLevelZone01min
 
@@ -8655,13 +8719,13 @@ void atexit_uDefaultLevelZone02max();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone02max; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone02max() {
+void RegisteruDefaultLevelZone02max() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone02max);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone02max);
+    atexit_atonexit(atexit_uDefaultLevelZone02max);
 }
 }   // namespace ns_init_uDefaultLevelZone02max
 
@@ -8681,13 +8745,13 @@ void atexit_uDefaultLevelZone02min();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone02min; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone02min() {
+void RegisteruDefaultLevelZone02min() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone02min);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone02min);
+    atexit_atonexit(atexit_uDefaultLevelZone02min);
 }
 }   // namespace ns_init_uDefaultLevelZone02min
 
@@ -8707,13 +8771,13 @@ void atexit_uDefaultLevelZone03max();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone03max; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone03max() {
+void RegisteruDefaultLevelZone03max() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone03max);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone03max);
+    atexit_atonexit(atexit_uDefaultLevelZone03max);
 }
 }   // namespace ns_init_uDefaultLevelZone03max
 
@@ -8733,13 +8797,13 @@ void atexit_uDefaultLevelZone03min();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone03min; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone03min() {
+void RegisteruDefaultLevelZone03min() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone03min);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone03min);
+    atexit_atonexit(atexit_uDefaultLevelZone03min);
 }
 }   // namespace ns_init_uDefaultLevelZone03min
 
@@ -8759,13 +8823,13 @@ void atexit_uDefaultLevelZone04max();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone04max; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone04max() {
+void RegisteruDefaultLevelZone04max() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone04max);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone04max);
+    atexit_atonexit(atexit_uDefaultLevelZone04max);
 }
 }   // namespace ns_init_uDefaultLevelZone04max
 
@@ -8785,13 +8849,13 @@ void atexit_uDefaultLevelZone04min();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone04min; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone04min() {
+void RegisteruDefaultLevelZone04min() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone04min);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone04min);
+    atexit_atonexit(atexit_uDefaultLevelZone04min);
 }
 }   // namespace ns_init_uDefaultLevelZone04min
 
@@ -8858,13 +8922,13 @@ void atexit_uDefaultLevelZone05min();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone05min; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone05min() {
+void RegisteruDefaultLevelZone05min() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone05min);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone05min);
+    atexit_atonexit(atexit_uDefaultLevelZone05min);
 }
 }   // namespace ns_init_uDefaultLevelZone05min
 
@@ -8884,13 +8948,13 @@ void atexit_uDefaultLevelZone06max();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone06max; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone06max() {
+void RegisteruDefaultLevelZone06max() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone06max);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone06max);
+    atexit_atonexit(atexit_uDefaultLevelZone06max);
 }
 }   // namespace ns_init_uDefaultLevelZone06max
 
@@ -8910,13 +8974,13 @@ void atexit_uDefaultLevelZone06min();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone06min; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone06min() {
+void RegisteruDefaultLevelZone06min() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone06min);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone06min);
+    atexit_atonexit(atexit_uDefaultLevelZone06min);
 }
 }   // namespace ns_init_uDefaultLevelZone06min
 
@@ -8936,13 +9000,13 @@ void atexit_uDefaultLevelZone07max();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone07max; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone07max() {
+void RegisteruDefaultLevelZone07max() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone07max);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone07max);
+    atexit_atonexit(atexit_uDefaultLevelZone07max);
 }
 }   // namespace ns_init_uDefaultLevelZone07max
 
@@ -8962,13 +9026,13 @@ void atexit_uDefaultLevelZone07min();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone07min; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone07min() {
+void RegisteruDefaultLevelZone07min() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone07min);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone07min);
+    atexit_atonexit(atexit_uDefaultLevelZone07min);
 }
 }   // namespace ns_init_uDefaultLevelZone07min
 
@@ -8988,13 +9052,13 @@ void atexit_uDefaultLevelZone08max();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone08max; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone08max() {
+void RegisteruDefaultLevelZone08max() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone08max);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone08max);
+    atexit_atonexit(atexit_uDefaultLevelZone08max);
 }
 }   // namespace ns_init_uDefaultLevelZone08max
 
@@ -9014,13 +9078,13 @@ void atexit_uDefaultLevelZone08min();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone08min; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone08min() {
+void RegisteruDefaultLevelZone08min() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone08min);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone08min);
+    atexit_atonexit(atexit_uDefaultLevelZone08min);
 }
 }   // namespace ns_init_uDefaultLevelZone08min
 
@@ -9040,13 +9104,13 @@ void atexit_uDefaultLevelZone09max();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone09max; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone09max() {
+void RegisteruDefaultLevelZone09max() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone09max);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone09max);
+    atexit_atonexit(atexit_uDefaultLevelZone09max);
 }
 }   // namespace ns_init_uDefaultLevelZone09max
 
@@ -9081,7 +9145,7 @@ extern "C" float vBS2HkScaleSC_TESWorldSpace;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESWorldSpace;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESWorldSpace;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESWorldSpace()
 {
     float v = fBS2HkScaleSC_TESWorldSpace;
@@ -9098,7 +9162,7 @@ extern "C" float vHk2BSScaleSC_TESWorldSpace;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESWorldSpace;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESWorldSpace;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESWorldSpace()
 {
     float v = fHk2BSScaleSC_TESWorldSpace;
@@ -9111,7 +9175,7 @@ void init_bhkConvert_vHk2BSScaleSC_TESWorldSpace()
 // @f4 0x142b6adb0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -9126,7 +9190,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6ae80
 namespace ns_atexit_WorldSpaceDLC03_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorldSpaceDLC03_DO'
 
 extern char WorldSpaceDLC03_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -9279,7 +9343,7 @@ void DestroyINISetting_bExternalLODDataFiles_General()
 }   // namespace ns_atexit_bExternalLODDataFiles
 
 // @f4 0x142b6afd0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESWorldSpace::GetMapNameForLocation::lastMapName'
 
 extern char lastMapName;
 void BSFixedStringCS_dtor(void *object);
@@ -9288,7 +9352,7 @@ void atexit_TESWorldSpace_GetMapNameForLocation_lastMapName() { BSFixedStringCS_
 
 // @f4 0x142b6afe0
 namespace ns_atexit_pLowDrawName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::pLowDrawName'
 
 extern char pLowDrawName;
 void BSFixedString_dtor(void *object);
@@ -9298,7 +9362,7 @@ void atexit_pLowDrawName() { BSFixedString_dtor(&pLowDrawName); }
 
 // @f4 0x142b6aff0
 namespace ns_atexit_pLowMaxHeightPath {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::pLowMaxHeightPath'
 
 extern char pLowMaxHeightPath;
 void BSFixedString_dtor(void *object);

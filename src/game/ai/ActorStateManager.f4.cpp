@@ -353,7 +353,7 @@ public:
     AIProcess *currentProcess;
 };
 class PlayerCharacter : public Actor {};
-extern PlayerCharacter *TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
 class CombatFormulas {
 public:

@@ -172,7 +172,7 @@ SoundManager* BSAudioManager_QInstance();
 bool BSAudioManager_GetSoundHandle(SoundManager* manager, SoundHandle* handle, BSISoundDescriptor* descriptor,
     float volume, uint32_t flags, const ExtraResolutionData* parameter);
 
-bool BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(SoundHandle* arhOutput, BGSSoundDescriptorForm* arDescriptor, float afDist,
+void BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(SoundHandle* arhOutput, BGSSoundDescriptorForm* arDescriptor, float afDist,
     uint32_t auiFlags, const BGSObjectInstanceT_TESObjectWEAP& weapon)
 {
     const WeaponInstance* instance = weapon.spInstanceData;
@@ -183,7 +183,7 @@ bool BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(SoundHandle* arhOutput, BGSS
 
     const ExtraResolutionData resData = { uiAutoWeaponSoundDefKey, &rate };
     BSISoundDescriptor* descriptor = arDescriptor ? &arDescriptor->descriptor : 0;
-    return BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), arhOutput, descriptor, afDist, auiFlags, &resData);
+    BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), arhOutput, descriptor, afDist, auiFlags, &resData);
 }
 }   // namespace ns_BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle
 
@@ -432,7 +432,7 @@ struct BSScrapArray_BSISoundDescriptor_Resolution {
 // The sound definition's virtual table; slot 1 starts the sound.  src: reasoned name
 struct SoundDefVTable {
     void* m_pad000;
-    bool (*m_pMethod1)(void* self, void* a2, float a3, void* a4);   // +0x08
+    bool (*DoResolve)(void* self, void* a2, float a3, void* a4);   // +0x08
 };
 
 // The sound definition.  src: RTTI (BGSStandardSoundDef)
@@ -446,7 +446,7 @@ bool BGSStandardSoundDef_DoMultiResolve(BGSAutoWeaponSoundDef* self, BSScrapArra
     BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_SetSize(arResolutionA, 1);
 
     void* field8 = arResolutionA->pBuffer;
-    return self->m_pVTable->m_pMethod1(self, field8, 0.0f, apData);
+    return self->m_pVTable->DoResolve(self, field8, 0.0f, apData);
 }
 }   // namespace ns_BGSAutoWeaponSoundDef_DoMultiResolve
 
@@ -2208,7 +2208,7 @@ void BSTScatterTableBase_Rehash_BGSSoundDescriptor(Registry* registry);
 int atexit_atonexit(void* function);
 
 // Registers a creator with the factory manager during static initialisation.
-int init_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef() {
+void init_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef() {
     if (uiAutoWeaponSoundDefKey == 0) {
         BSCRC32_GenerateCRC_char_ForceCaseMode(&uiAutoWeaponSoundDefKey, "BGSAutoWeaponSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
     }
@@ -2226,13 +2226,13 @@ int init_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef() {
         }
     }
     registerBGSSoundDescriptorCompound = &AutoRegisterCreator_vftable_BGSAutoWeaponSoundDef;
-    return atexit_atonexit(&atexit_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef);
+    atexit_atonexit(&atexit_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef);
 }
 }   // namespace ns_init_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef
 
 // @f4 0x142b62430
 namespace ns_atexit_BSTSingletonImplicit_instance_BGSSoundDescriptor {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BGSSoundDescriptor>,8,BSTSingletonImplicit> >::QInsta...'
 
 extern char instance_at_8_BGSAutoWeaponSoundDef;
 void BSTScatterTableBase_dtor_BGSSoundDescriptor(void *object);
@@ -2242,7 +2242,7 @@ void atexit_BSTSingletonImplicit_instance_BGSSoundDescriptor() { BSTScatterTable
 
 // @f4 0x142b62440
 namespace ns_atexit_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerBGSSoundDescriptorCompound'
 
 extern char IBSTCreator_BGSSoundDescriptor_vftable;
 extern void* registerBGSSoundDescriptorCompound;

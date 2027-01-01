@@ -107,7 +107,7 @@ public:
     BSFixedString CustomRendererName;  // +0x10
 };
 
-// src: reasoned name (event sink slot). Turns the menu's render target on or off to follow whether the menu is open.
+// src: PDB 1.10.155 (name) (event sink slot). Turns the menu's render target on or off to follow whether the menu is open.
 int FlatScreenModel::ProcessEvent(const void* event, void* source)
 {
     UIRenderTarget* prenderer = Interface3D_Renderer_GetByName(CustomRendererName);
@@ -607,7 +607,7 @@ template void BSTEventSource<UIAdvanceMenusFunctionCompleteEvent>::UnregisterSin
 // @f4 0x142a77850  Scaleform/src/kernel/sf_array.h:61
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)

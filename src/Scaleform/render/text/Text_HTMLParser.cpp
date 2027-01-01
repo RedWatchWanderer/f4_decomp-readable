@@ -878,7 +878,7 @@ struct MemoryHeap
     virtual void unknown038();
     virtual void unknown040();
     virtual void unknown048();
-    virtual void* unknown050(uint64_t size, uint32_t flags);
+    virtual void* Alloc(uint64_t size, uint32_t flags);
     virtual void* Realloc(void* oldPointer, uint64_t size);
 };
 
@@ -902,7 +902,7 @@ void Scaleform_Render_Text_SGMLParser_wchar_t_AppendCharToBuf(Scaleform_Render_T
         uint64_t newCapacity = capacity + 6;
         buffer->BufSize = newCapacity;
         if (!data)
-            buffer->pBuffer = static_cast<uint16_t*>(buffer->pHeap->unknown050(newCapacity * 2, 0));
+            buffer->pBuffer = static_cast<uint16_t*>(buffer->pHeap->Alloc(newCapacity * 2, 0));
         else
             buffer->pBuffer = static_cast<uint16_t*>(Scaleform_Memory_pGlobalHeap->Realloc(data, newCapacity * 2));
     }
@@ -2186,7 +2186,8 @@ struct Scaleform_Render_Text_SGMLCharIter_wchar_t {
 void Scaleform_Render_Text_SGMLCharIter_wchar_t_DecodeEscapedChar(Scaleform_Render_Text_SGMLCharIter_wchar_t* c);
 
 struct Reader_Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement;
-void Scaleform_Render_Text_SGMLParser_wchar_t_ParseName(Reader_Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement* r);
+void Scaleform_Render_Text_SGMLParser_wchar_t_ParseName(Reader_Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement* r, const wchar_t**,
+    unsigned __int64*);
 
 struct Reader_Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement {
     void* unk00;
@@ -2194,13 +2195,14 @@ struct Reader_Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement {
     uint32_t unk0c;
     Scaleform_Render_Text_SGMLCharIter_wchar_t cursor;
 
-    bool Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement();
+    bool Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement(const wchar_t** ppelemName, unsigned __int64* pelemLen);
 };
 
-bool Reader_Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement::Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement()
+bool Reader_Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement::Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement(
+    const wchar_t** ppelemName, unsigned __int64* pelemLen)
 {
     if (state == 4) {
-        Scaleform_Render_Text_SGMLParser_wchar_t_ParseName(this);
+        Scaleform_Render_Text_SGMLParser_wchar_t_ParseName(this, ppelemName, pelemLen);
         if (cursor.CurChar == 0x3e) {
             Scaleform_Render_Text_SGMLCharIter_wchar_t* c = &cursor;
             state = 0x8004;

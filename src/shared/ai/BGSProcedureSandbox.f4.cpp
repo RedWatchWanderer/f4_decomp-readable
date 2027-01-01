@@ -1740,7 +1740,7 @@ public:
   virtual void GetPathingOrientAtEndTolerance();
   virtual void GetWorldLocation();
   virtual void IsSpherical();
-  virtual ObjectRefHandle GetRefHandle() const;
+  virtual ObjectRefHandle GetAsRef() const;
 };
 class BGSAIWorldLocationPrimitive : public IAIWorldLocation {
 public:
@@ -1780,7 +1780,7 @@ protected:
 bool BGSProcedureSandboxExecState::MoveToNextLocation(Actor &arActor) {
   bool bmove = false;
   if (bMightHaveNextLocation && pLocation) {
-    BSPointerHandleSmartPointer<TESObjectREFR> sploc(pLocation->GetRefHandle());
+    BSPointerHandleSmartPointer<TESObjectREFR> sploc(pLocation->GetAsRef());
     if (sploc) {
       if (!(NextTimeToChangeLocations.fTimeStamp - AITimer_fTimer > 0)) {
         TESObjectREFR *pNext = sploc->pExtraList->GetLinkedRef(0, true);
@@ -2126,8 +2126,8 @@ namespace BGSSandbox {
 }
 class SandBoxTarget {
 public:
-    ObjectRefHandle hTarget; // name inferred
-    BGSSandbox::PROCEDURE eProcedure; // name inferred
+    ObjectRefHandle hTarget; // src: PDB 1.10.155 (name)
+    BGSSandbox::PROCEDURE eProcedure; // src: PDB 1.10.155 (name)
     int iBaseScore; // meaning unknown
     unsigned int iFurnitureIndex; // meaning unknown
     unsigned int iCachedScore; // meaning unknown

@@ -685,9 +685,9 @@ struct SubgraphIdentifier; // src: PDB 1.10.155
 extern SubgraphIdentifier *SubgraphIdentifier_ctor_uint64(void *a1, int a2); // src: PDB 1.10.155
 extern unsigned char EmptyIdentifierSC_PipboyLogData[];
 
-SubgraphIdentifier *init_SubgraphDataUtils_EmptyIdentifierSC_PipboyLogData(void) // src: PDB 1.10.155
+void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyLogData(void) // src: PDB 1.10.155
 {
-    return SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_PipboyLogData, 0);
+    SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_PipboyLogData, 0);
 }
 
 // @f4 0x142a8fc90  bshavok/bhkconvert.h:58
@@ -735,7 +735,7 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyLogData()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyLogData
 
 // @f4 0x142bd2af0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyLogData()
 {
@@ -743,7 +743,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyLogDa
 
 // @f4 0x142bd2b00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyLogData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyLogData()
 {
@@ -752,7 +752,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyLogDat
 
 // @f4 0x142bd2b10
 namespace ns_atexit_PipboyLogData_StatArrayKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyLogData::StatArrayKeySC'
 
 extern char PipboyLogData_StatArrayKeySC;
 void BSFixedString_dtor(void *object);
@@ -762,7 +762,7 @@ void atexit_PipboyLogData_StatArrayKeySC() { BSFixedString_dtor(&PipboyLogData_S
 
 // @f4 0x142bd2b20
 namespace ns_atexit_PipboyLogData_StatNameKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyLogData::StatNameKeySC'
 
 extern char PipboyLogData_StatNameKeySC;
 void BSFixedString_dtor(void *object);
@@ -771,7 +771,7 @@ void atexit_PipboyLogData_StatNameKeySC() { BSFixedString_dtor(&PipboyLogData_St
 }   // namespace ns_atexit_PipboyLogData_StatNameKeySC
 
 // @f4 0x142bd2b30
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyLogData::StatShowIfZeroKeySC'
 
 extern char PipboyLogData_StatShowIfZeroKeySC;
 void BSFixedString_dtor(void *object);
@@ -780,7 +780,7 @@ void atexit_PipboyLogData_StatShowIfZeroKeySC() { BSFixedString_dtor(&PipboyLogD
 
 // @f4 0x142bd2b40
 namespace ns_atexit_PipboyLogData_StatTypeNameKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyLogData::StatTypeNameKeySC'
 
 extern char PipboyLogData_StatTypeNameKeySC;
 void BSFixedString_dtor(void *object);
@@ -790,7 +790,7 @@ void atexit_PipboyLogData_StatTypeNameKeySC() { BSFixedString_dtor(&PipboyLogDat
 
 // @f4 0x142bd2b50
 namespace ns_atexit_PipboyLogData_StatValueKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyLogData::StatValueKeySC'
 
 extern char PipboyLogData_StatValueKeySC;
 void BSFixedString_dtor(void *object);

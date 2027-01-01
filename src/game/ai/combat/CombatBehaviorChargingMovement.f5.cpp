@@ -393,8 +393,8 @@ class CombatBehaviorThread
 public:
     struct ObjectPtr
     {
-        CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackIndex;   // name inferred
+        CombatBehaviorThread* pThread;  // src: PDB 1.10.155 (name)
+        unsigned int uiStackIndex;   // src: PDB 1.10.155 (name)
     };
     enum STATUS : int;
     enum STATE : int;
@@ -870,7 +870,7 @@ public:
 class CombatBehaviorStack
 {
 public:
-    char* pBuffer;  // name inferred
+    char* pBuffer;  // src: PDB 1.10.155 (name)
     unsigned uiBufferSize;  // name inferred from buffer growth
     unsigned uiSize;  // name inferred from stack allocation
 };
@@ -893,8 +893,8 @@ class CombatBehaviorThread
 public:
     struct ObjectPtr
     {
-        CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackIndex;   // name inferred
+        CombatBehaviorThread* pThread;  // src: PDB 1.10.155 (name)
+        unsigned int uiStackIndex;   // src: PDB 1.10.155 (name)
     };
     enum STATUS : int;
     enum STATE : int;
@@ -1387,7 +1387,7 @@ public:
 class CombatBehaviorStack
 {
 public:
-    char* pBuffer;  // name inferred
+    char* pBuffer;  // src: PDB 1.10.155 (name)
     unsigned uiBufferSize;  // name inferred from buffer growth
     unsigned uiSize;  // name inferred from stack allocation
 };
@@ -1410,8 +1410,8 @@ class CombatBehaviorThread
 public:
     struct ObjectPtr
     {
-        CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackIndex;   // name inferred
+        CombatBehaviorThread* pThread;  // src: PDB 1.10.155 (name)
+        unsigned int uiStackIndex;   // src: PDB 1.10.155 (name)
     };
     enum STATUS : int;
     enum STATE : int;
@@ -2104,7 +2104,7 @@ public:
     virtual void Unk_014();
     virtual void SetAccelerationDecelerationMult();
     virtual void GetPathRequest();
-    virtual const BSPathingRequest* QPathingRequest() const;
+    virtual const BSPathingRequest* GetRequest() const;
 
     unsigned int hActor;                                // +0x010
     unsigned int eState;                                     // +0x014
@@ -2402,7 +2402,7 @@ void CombatBehaviorSideswipe::Update()
         }
 
         spSearchData = 0;
-        const BGSWorldLocation kDestination(spPath->QPathingRequest()->kDestination);
+        const BGSWorldLocation kDestination(spPath->GetRequest()->kDestination);
         CombatBehaviorAccessors::GetCombatState()->ModifyUnreachableTargetDistance(
             0, kDestination, spTargetLocationSearch->fMaxDistance, true);
         CombatBehaviorThread* const pThread = CombatBehaviorController_pCurrentThread;

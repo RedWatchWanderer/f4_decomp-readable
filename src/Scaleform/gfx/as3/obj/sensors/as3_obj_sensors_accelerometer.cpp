@@ -14,6 +14,8 @@
 #include "shared/ResultValue.h"
 #include "shared/Scaleform_GFx_AS3_ThunkFunc.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
 
 // @f4 0x1424184f0  Scaleform/gfx/as3/as3_marshalling.h:2626
@@ -152,15 +154,15 @@ extern const void* const Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_vfta
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(this);
+    Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_vftable;
     return this;
 }
@@ -440,7 +442,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_sensors::Accelerometer::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -752,7 +754,7 @@ struct Accelerometer {
     void setRequestedUpdateInterval(double unused, double number);
 };
 
-// Converts a double to the owner's number slot and forwards it.  src: reasoned name
+// Converts a double to the owner's number slot and forwards it.  src: PDB 1.10.155 (name)
 void Accelerometer::setRequestedUpdateInterval(double result, double number)
 {
     Value value;
@@ -784,7 +786,7 @@ void Accelerometer::setRequestedUpdateInterval(double result, double number)
 // @f4 0x142b37cf0  Scaleform/kernel/sf_hash.h:1209
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

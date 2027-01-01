@@ -1666,7 +1666,7 @@ namespace ns_Scaleform_GFx_GFx_GenerateFontBitmaps {
 // The engine's generic allocator singleton.  src: reasoned name
 struct AllocatorVtbl {
     void* entries[10];                                                  // 0x00..0x48
-    void* (__fastcall* allocate)(void* self, uint32_t size, uint32_t align);  // 0x50
+    void* (__fastcall* Alloc)(void* self, uint32_t size, uint32_t align);  // 0x50
 };
 
 struct Allocator {
@@ -1693,7 +1693,7 @@ void Scaleform_GFx_GFx_GenerateFontBitmaps(void* params, void* fonts, void* pima
         return;
 
     Allocator* allocator = Scaleform_Memory_pGlobalHeap;
-    void* request = allocator->vtbl->allocate(allocator, 0x408, 0);
+    void* request = allocator->vtbl->Alloc(allocator, 0x408, 0);
     if (request != NULL)
         request = Scaleform_GFx_FontGlyphPacker_ctor(request, params, pimageCreator, plog, pidGenerator, fontHeap, threadedLoading);
     else
@@ -3330,7 +3330,7 @@ void SelfSet::setRawCapacity(void* pheapAddr, size_t newSize) {
 // @f4 0x142b31a80  Scaleform/kernel/sf_hash.h:1244
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

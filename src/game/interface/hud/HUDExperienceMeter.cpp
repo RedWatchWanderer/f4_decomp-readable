@@ -959,7 +959,7 @@ void MemoryManager_Deallocate(void* pool, void* block, int flags);
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
-// src: reasoned name (scalar deleting destructor: runs the destructor, then returns the block to the pool)
+// Original: HUDExperienceMeter::scalar deleting destructor. src: reasoned name (scalar deleting destructor: runs the destructor, then returns the block to the pool)
 void* PooledObject_DeletingDestructor(void* object, unsigned int flags)
 {
     HUDExperienceMeter_dtor(object);

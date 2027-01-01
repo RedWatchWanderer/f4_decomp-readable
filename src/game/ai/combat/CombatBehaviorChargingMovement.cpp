@@ -128,6 +128,8 @@
 #include "shared/BSTTuple.h"
 #include "BSTScatterTable.h"
 
+class BSPathingSolution;
+
 template <class L, class R> struct ArrayEqualFunctor;
 
 // @f4 0x140845f20  bsmain/BSQueuedResourceCollection.h:216
@@ -197,7 +199,7 @@ extern "C" float AITimer_fTimer;
 // Finds the entry for a key, appending one when missing.  src: reasoned name
 extern "C" int32_t BSTArray_Add_CombatProblematicTargets(CombatProblematicTargets* self, const int32_t* key);
 
-// Accumulates delta into the value of the entry for key.  src: reasoned name
+// Accumulates delta into the value of the entry for key.  src: PDB 1.10.155 (name)
 void CombatProblematicTargets::Add(const layout::BSPointerHandle_TESObjectREFR* ahTarget, float delta)
 {
     uint32_t count = Targets_iSize;
@@ -1119,7 +1121,7 @@ bool CombatBehaviorContextChargingMovement::CheckDisengage() const
 namespace ns_CombatBehaviorContextChargingMovement_QCanStartSideswipe {
 extern float AITimer_fTimer;  // the current game time, in seconds
 
-// src: reasoned name. A timed object with its end time at +0x3c.
+// src: PDB 1.10.155 (name). A timed object with its end time at +0x3c.
 struct CombatBehaviorContextChargingMovement {
     char unk00[0x3c];
     float AllowSideswipe;  // 3C
@@ -1128,7 +1130,7 @@ struct CombatBehaviorContextChargingMovement {
 
 bool CombatBehaviorContextChargingMovement_QCanSideswipe(CombatBehaviorContextChargingMovement* check);  // the check
 
-// src: reasoned name. Whether the time is up and the check passes.
+// src: PDB 1.10.155 (name). Whether the time is up and the check passes.
 bool CombatBehaviorContextChargingMovement::QCanStartSideswipe()
 {
     return !(AllowSideswipe - AITimer_fTimer > 0.0f) && CombatBehaviorContextChargingMovement_QCanSideswipe(this);
@@ -1648,7 +1650,7 @@ extern float fCombatChargingProblematicTargetIgnoreSeconds_uValue_str;  // the r
 
 void CombatProblematicTargets_Add(void* tracker, const uint32_t* value, float rate);  // feeds the tracker
 
-// src: reasoned name. Feeds a copy of the value to the tracker at the usual rate and clears the pending flag.
+// src: PDB 1.10.155 (name). Feeds a copy of the value to the tracker at the usual rate and clears the pending flag.
 void CombatBehaviorContextChargingMovement::AddProblematicFlipThrowTarget(const layout::BSPointerHandle_TESObjectREFR* ahRef)
 {
     uint32_t copy = ahRef->iBits;
@@ -3267,7 +3269,7 @@ public:
 class CombatBehaviorStack
 {
 public:
-    char* pBuffer;  // name inferred
+    char* pBuffer;  // src: PDB 1.10.155 (name)
     unsigned uiBufferSize;  // name inferred from buffer growth
     unsigned uiSize;  // name inferred from stack allocation
 };
@@ -3290,8 +3292,8 @@ class CombatBehaviorThread
 public:
     struct ObjectPtr
     {
-        CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackIndex;   // name inferred
+        CombatBehaviorThread* pThread;  // src: PDB 1.10.155 (name)
+        unsigned int uiStackIndex;   // src: PDB 1.10.155 (name)
     };
     enum STATUS : int;
     enum STATE : int;
@@ -4856,7 +4858,7 @@ struct CombatPathingGoalPolicyCharge {
 void CombatPathingGoalPolicyFindTargetLocation_SaveGame(CombatPathingGoalPolicyCharge* record);  // the first step
 void CombatObjectT_Save_CombatObject(void* target, void* value);  // the call
 
-// src: reasoned name. Runs the first step, then calls 0x14108bbf0 on the target with the value at +0x30.
+// src: PDB 1.10.155 (name). Runs the first step, then calls 0x14108bbf0 on the target with the value at +0x30.
 void CombatPathingGoalPolicyCharge::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatPathingGoalPolicyFindTargetLocation_SaveGame(this);
@@ -5611,7 +5613,7 @@ extern "C" void CombatPathingSearchPolicyWithdraw_SaveGame(CombatPathingSearchPo
 // @f4 0x140853770  game/ai/combat/CombatBehaviorChargingMovement.cpp:1897
 namespace ns_CombatPathingSearchPolicyWithdraw_LoadGame {
 class BGSLoadGameBuffer;
-// src: reasoned name. An object with a 4-byte value at +0x18 that is written out.
+// src: PDB 1.10.155 (name). An object with a 4-byte value at +0x18 that is written out.
 struct CombatPathingSearchPolicyWithdraw {
     char unk00[0x18];
     uint32_t fGoalDirection;  // 18
@@ -5621,7 +5623,7 @@ struct CombatPathingSearchPolicyWithdraw {
 void CombatPathingSearchPolicyStandard_LoadGame(CombatPathingSearchPolicyWithdraw* object);  // the first step
 void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* data, uint32_t size, uint32_t count);  // writes the data
 
-// src: reasoned name (one instance of a save template). Runs the first step, then writes the 4-byte value.
+// src: PDB 1.10.155 (name) (one instance of a save template). Runs the first step, then writes the 4-byte value.
 void CombatPathingSearchPolicyWithdraw::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatPathingSearchPolicyStandard_LoadGame(this);
@@ -9349,6 +9351,16 @@ void CombatPathingSearchPolicyCharge_ctor(SearchData* searchData, const void* se
 void* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyCharge(void* actor, CombatPathRequestGeneric* request, void* destination, __int64 params);
 void BSTScatterTableBase_dtor_BSTTuple_uchar(NodeMap* nodeMap);
 
+struct CombatChargingSearchData {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
+struct CombatTargetLocationSearch {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 // src: PDB 1.10.155 -- CombatPathUtilities::CreateGenericPath<CombatPathingGoalPolicyCharge,CombatPathingSearchPolicyCharge,CombatPathDestinationActor>
 void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyCharge(void* apActor, const CombatPathingGoalPolicyCharge* arGoalPolicy,
                     const void* arSearchPolicy, void* arDestination, __int64 aParameters)
@@ -9379,13 +9391,13 @@ void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyCharge(void* 
     RefCounted* p;
     p = request.SearchData.spSearchData;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
-        ((void(*)(RefCounted*))p->vtable[1])(p);
+        reinterpret_cast<CombatChargingSearchData*>(p)->DeleteThis();
     p = request.SearchData.spTargetLocationSearch;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
-        ((void(*)(RefCounted*))p->vtable[1])(p);
+        reinterpret_cast<CombatTargetLocationSearch*>(p)->DeleteThis();
     p = request.GoalData.spSearchData;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
-        ((void(*)(RefCounted*))p->vtable[1])(p);
+        reinterpret_cast<CombatChargingSearchData*>(p)->DeleteThis();
     p = request.GoalData.spTargetLocationSearch;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
         ((void(*)(RefCounted*))p->vtable[1])(p);
@@ -10644,7 +10656,7 @@ struct StackElement {
     void CombatBehaviorAdvance_dtor();
 };
 
-// src: reasoned name. A byte stack: the block at +0 and the used size in bytes at +0xc.
+// src: PDB 1.10.155 (name). A byte stack: the block at +0 and the used size in bytes at +0xc.
 struct CombatBehaviorStack {
     char* pBuffer;     // 00
     uint32_t uiBufferSize;  // 08
@@ -10652,7 +10664,7 @@ struct CombatBehaviorStack {
     void Deallocate();
 };
 
-// src: reasoned name (one instance of a stack pop template). Destroys the top 0x20-byte element and pops it.
+// src: PDB 1.10.155 (name) (one instance of a stack pop template). Destroys the top 0x20-byte element and pops it.
 void CombatBehaviorStack::Deallocate()
 {
     reinterpret_cast<StackElement*>(pBuffer + (uiSize - 0x20))->CombatBehaviorAdvance_dtor();
@@ -10705,7 +10717,7 @@ struct StackElement {
     void CombatBehaviorChargePast_dtor();
 };
 
-// src: reasoned name. A byte stack: the block at +0 and the used size in bytes at +0xc.
+// src: PDB 1.10.155 (name). A byte stack: the block at +0 and the used size in bytes at +0xc.
 struct CombatBehaviorStack {
     char* pBuffer;     // 00
     uint32_t uiBufferSize;  // 08
@@ -10713,7 +10725,7 @@ struct CombatBehaviorStack {
     void Deallocate();
 };
 
-// src: reasoned name (one instance of a stack pop template). Destroys the top 0x40-byte element and pops it.
+// src: PDB 1.10.155 (name) (one instance of a stack pop template). Destroys the top 0x40-byte element and pops it.
 void CombatBehaviorStack::Deallocate()
 {
     reinterpret_cast<StackElement*>(pBuffer + (uiSize - 0x40))->CombatBehaviorChargePast_dtor();
@@ -10777,7 +10789,7 @@ extern "C" void CombatBehaviorStack_Deallocate_CombatBehaviorContextChargingMove
 
 // @f4 0x140858b30  game/ai/combat/CombatBehaviorStack.inl:138
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorFallback {
-// src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
+// src: PDB 1.10.155 (name). A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -10786,7 +10798,7 @@ public:
     long m_uiRefCount;  // 08
 };
 
-// src: reasoned name. A byte stack of fixed-size entries: the block and the byte offset past the top entry.
+// src: PDB 1.10.155 (name). A byte stack of fixed-size entries: the block and the byte offset past the top entry.
 struct CombatBehaviorStack {
     char* pBuffer;      // 00
     uint32_t uiBufferSize;  // 08
@@ -10808,7 +10820,7 @@ struct ObjectStackEntry {
     NiRefObject* object;  // 00
 };
 
-// src: reasoned name (one instance of a template). Destroys the top 0x18-byte entry, which releases the object it
+// src: PDB 1.10.155 (name) (one instance of a template). Destroys the top 0x18-byte entry, which releases the object it
 // holds, then pops it.
 void CombatBehaviorStack::Deallocate()
 {
@@ -10826,7 +10838,7 @@ struct StackElement {
     void CombatBehaviorFlipDynamicObject_dtor();
 };
 
-// src: reasoned name. A byte stack: the block at +0 and the used size in bytes at +0xc.
+// src: PDB 1.10.155 (name). A byte stack: the block at +0 and the used size in bytes at +0xc.
 struct CombatBehaviorStack {
     char* pBuffer;     // 00
     uint32_t uiBufferSize;  // 08
@@ -10834,7 +10846,7 @@ struct CombatBehaviorStack {
     void Deallocate();
 };
 
-// src: reasoned name (one instance of a stack pop template). Destroys the top 0x40-byte element and pops it.
+// src: PDB 1.10.155 (name) (one instance of a stack pop template). Destroys the top 0x40-byte element and pops it.
 void CombatBehaviorStack::Deallocate()
 {
     reinterpret_cast<StackElement*>(pBuffer + (uiSize - 0x40))->CombatBehaviorFlipDynamicObject_dtor();
@@ -10851,7 +10863,7 @@ struct StackElement {
     void CombatBehaviorAdvance_dtor();
 };
 
-// src: reasoned name. A byte stack: the block at +0 and the used size in bytes at +0xc.
+// src: PDB 1.10.155 (name). A byte stack: the block at +0 and the used size in bytes at +0xc.
 struct CombatBehaviorStack {
     char* pBuffer;     // 00
     uint32_t uiBufferSize;  // 08
@@ -10859,7 +10871,7 @@ struct CombatBehaviorStack {
     void Deallocate();
 };
 
-// src: reasoned name (one instance of a stack pop template). Destroys the top 0x20-byte element and pops it.
+// src: PDB 1.10.155 (name) (one instance of a stack pop template). Destroys the top 0x20-byte element and pops it.
 void CombatBehaviorStack::Deallocate()
 {
     reinterpret_cast<StackElement*>(pBuffer + (uiSize - 0x20))->CombatBehaviorAdvance_dtor();
@@ -10876,7 +10888,7 @@ struct StackElement {
     void CombatBehaviorSideswipe_dtor();
 };
 
-// src: reasoned name. A byte stack: the block at +0 and the used size in bytes at +0xc.
+// src: PDB 1.10.155 (name). A byte stack: the block at +0 and the used size in bytes at +0xc.
 struct CombatBehaviorStack {
     char* pBuffer;     // 00
     uint32_t uiBufferSize;  // 08
@@ -10884,7 +10896,7 @@ struct CombatBehaviorStack {
     void Deallocate();
 };
 
-// src: reasoned name (one instance of a stack pop template). Destroys the top 0x38-byte element and pops it.
+// src: PDB 1.10.155 (name) (one instance of a stack pop template). Destroys the top 0x38-byte element and pops it.
 void CombatBehaviorStack::Deallocate()
 {
     reinterpret_cast<StackElement*>(pBuffer + (uiSize - 0x38))->CombatBehaviorSideswipe_dtor();
@@ -10901,7 +10913,7 @@ struct StackElement {
     void CombatBehaviorSprintAway_dtor();
 };
 
-// src: reasoned name. A byte stack: the block at +0 and the used size in bytes at +0xc.
+// src: PDB 1.10.155 (name). A byte stack: the block at +0 and the used size in bytes at +0xc.
 struct CombatBehaviorStack {
     char* pBuffer;     // 00
     uint32_t uiBufferSize;  // 08
@@ -10909,7 +10921,7 @@ struct CombatBehaviorStack {
     void Deallocate();
 };
 
-// src: reasoned name (one instance of a stack pop template). Destroys the top 0x18-byte element and pops it.
+// src: PDB 1.10.155 (name) (one instance of a stack pop template). Destroys the top 0x18-byte element and pops it.
 void CombatBehaviorStack::Deallocate()
 {
     reinterpret_cast<StackElement*>(pBuffer + (uiSize - 0x18))->CombatBehaviorSprintAway_dtor();
@@ -10919,7 +10931,7 @@ void CombatBehaviorStack::Deallocate()
 
 // @f4 0x140858c70  game/ai/combat/CombatBehaviorStack.inl:138
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorSurround {
-// src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
+// src: PDB 1.10.155 (name). A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -10928,7 +10940,7 @@ public:
     long m_uiRefCount;  // 08
 };
 
-// src: reasoned name. A byte stack of fixed-size entries: the block and the byte offset past the top entry.
+// src: PDB 1.10.155 (name). A byte stack of fixed-size entries: the block and the byte offset past the top entry.
 struct CombatBehaviorStack {
     char* pBuffer;      // 00
     uint32_t uiBufferSize;  // 08
@@ -10950,7 +10962,7 @@ struct ObjectStackEntry {
     NiRefObject* object;  // 00
 };
 
-// src: reasoned name (one instance of a template). Destroys the top 0x8-byte entry, which releases the object it
+// src: PDB 1.10.155 (name) (one instance of a template). Destroys the top 0x8-byte entry, which releases the object it
 // holds, then pops it.
 void CombatBehaviorStack::Deallocate()
 {
@@ -10968,7 +10980,7 @@ struct StackElement {
     void CombatBehaviorWithdraw_dtor();
 };
 
-// src: reasoned name. A byte stack: the block at +0 and the used size in bytes at +0xc.
+// src: PDB 1.10.155 (name). A byte stack: the block at +0 and the used size in bytes at +0xc.
 struct CombatBehaviorStack {
     char* pBuffer;     // 00
     uint32_t uiBufferSize;  // 08
@@ -10976,7 +10988,7 @@ struct CombatBehaviorStack {
     void Deallocate();
 };
 
-// src: reasoned name (one instance of a stack pop template). Destroys the top 0x30-byte element and pops it.
+// src: PDB 1.10.155 (name) (one instance of a stack pop template). Destroys the top 0x30-byte element and pops it.
 void CombatBehaviorStack::Deallocate()
 {
     reinterpret_cast<StackElement*>(pBuffer + (uiSize - 0x30))->CombatBehaviorWithdraw_dtor();
@@ -11035,6 +11047,7 @@ Object* CombatBehaviorTree_ExecuteFunction_CombatBehaviorContextChargingMovement
 }   // namespace ns_CombatBehaviorTree_ExecuteFunction_float
 
 // @f4 0x140858d60  game/ai/combat/CombatBehaviorTree.inl:169
+// src: PDB 1.10.155 name CombatBehaviorTree::ExecuteFunction.
 extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -11056,13 +11069,12 @@ struct Src {
     uint64_t a;
     uint64_t b;
 
-    // src: reasoned name
-    void* CreateClone();
+    void* ExecuteFunction();
 };
 
 
 // Allocates a 0x38-byte object, runs base ctor, sets vtable, and copies pair fields.
-void* Src::CreateClone()
+void* Src::ExecuteFunction()
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -13414,6 +13426,7 @@ class CombatDelegateBase;
 template bool BSTDefaultScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2>*>::TableBase::SetAtImpl(const unsigned int&, BSTSmallArray<CombatDelegateBase, 2>* const&, BSTDefaultScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2>*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14085b4c0  bscore/BSTScatterTable.h:1058
+// src: PDB 1.10.155 name BSTScatterTableBase::SetAtImpl.
 extern "C" {
 void BSCRC32_GenerateCRC_2(unsigned int* outSlot, unsigned int, unsigned int);
 unsigned char BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(void* self, void* list, unsigned int index, void* item, void* arg5, void* arg6);
@@ -13426,8 +13439,7 @@ struct EntryOwner
     void* pTable;
 };
 
-// src: reasoned name
-unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, void* arg4)
+unsigned char BSTScatterTableBase_unsigned_int_IBSTCreator_ptr_CombatObjectBase_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, void** item, void* arg3, void* arg4)
 {
     unsigned int slot;
     unsigned int index;
@@ -17719,12 +17731,14 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyWithdraw_CombatPathingSea
 // @f4 0x14085edc0  game/ai/combat/CombatTunnelPath.inl:96
 extern char CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyCharge;
 
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel(VtableObject* object);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel(VtableObject* object, CombatPathBuilder*,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&);
 
 // Initializes the base part, then stores this type's vtable.
-VtableObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyCharge(VtableObject* object)
+VtableObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyCharge(VtableObject* object, CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest)
 {
-    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel(object);
+    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel(object, apBuilder, arspRequest);
     object->vtable = &CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyCharge;
     return object;
 }
@@ -17747,12 +17761,15 @@ VtableObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyWithdraw(Vta
 // @f4 0x14085ee50  game/ai/combat/CombatPathBuilder.h:175
 extern char CombatPathBuilderT_vftable_CombatPathingGoalPolicyWithdraw;
 
-void CombatPathBuilderOpen_ctor(VtableObject* object);
+void CombatPathBuilderOpen_ctor(VtableObject* object, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
 // Initializes the base part, then stores this type's vtable.
-VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyWithdraw(VtableObject* object)
+VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyWithdraw(VtableObject* object,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderOpen_ctor(object);
+    CombatPathBuilderOpen_ctor(object, arspRequest, arspSolution);
     object->vtable = &CombatPathBuilderT_vftable_CombatPathingGoalPolicyWithdraw;
     return object;
 }
@@ -17760,12 +17777,15 @@ VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyWithdraw(VtableObje
 // @f4 0x14085ee80  game/ai/combat/CombatPathBuilder.h:175
 extern char CombatPathBuilderT_vftable_CombatPathingGoalPolicyCharge;
 
-void CombatPathBuilderStandard_ctor(VtableObject* object);
+void CombatPathBuilderStandard_ctor(VtableObject* object, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
 // Initializes the base part, then stores this type's vtable.
-VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyCharge(VtableObject* object)
+VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyCharge(VtableObject* object,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderStandard_ctor(object);
+    CombatPathBuilderStandard_ctor(object, arspRequest, arspSolution);
     object->vtable = &CombatPathBuilderT_vftable_CombatPathingGoalPolicyCharge;
     return object;
 }

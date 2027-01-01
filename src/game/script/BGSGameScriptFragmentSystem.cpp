@@ -5039,7 +5039,7 @@ void GameScript_FragmentSystem_PackageFragments_dtor(GameScript_FragmentSystem_P
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-// src: reasoned name from dropping shared script storage and optionally freeing its owner.
+// Original: BSTScatterTableEntry<unsigned int,BSTSmartPointer<GameScript::FragmentSystem::PackageFragments,BSTSmartPointerIntrusi.... src: reasoned name from dropping shared script storage and optionally freeing its owner.
 BSTScatterTableEntry* DestroySharedScriptStorageOwner(BSTScatterTableEntry* owner, uint32_t flags)
 {
     GameScript_FragmentSystem_PackageFragments* storage = owner->Value;
@@ -7068,7 +7068,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptFragmentS
 
 // @f4 0x142bf6ee0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptFragmentSystem;
 void BSFixedString_dtor(void *object);
@@ -7078,7 +7078,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem() { 
 
 // @f4 0x142bf6ef0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptFragmentSystem {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptFragmentSystem;
 void BSFixedString_dtor(void *object);
@@ -7088,7 +7088,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptFragmentSystem() { 
 
 // @f4 0x142bf6f00
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentSystem {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSGameScriptFragmentSystem;
 void BSFixedString_dtor(void *object);
@@ -7098,7 +7098,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentSystem() { BSF
 
 // @f4 0x142bf6f10
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptFragmentSystem {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSGameScriptFragmentSystem;
 void BSFixedString_dtor(void *object);
@@ -7108,7 +7108,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptFragmentSystem() { BS
 
 // @f4 0x142bf6f20
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptFragmentSystem {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptFragmentSystem;
 void BSFixedString_dtor(void *object);

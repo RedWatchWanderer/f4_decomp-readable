@@ -369,15 +369,14 @@ uint64_t* CopyEntriesBackward(const uint64_t* _First, const uint64_t* _Last, uin
 namespace ns_std_Pop_heap_char_NVFlex_printTimerInfo_6_compCharStar {
 uint64_t std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t, uint32_t, uint64_t, uint64_t, uint8_t);
 
-uint64_t std_Pop_heap_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t _First, uint64_t _Last, uint64_t _Pred)
+void std_Pop_heap_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t _First, uint64_t _Last, uint64_t _Pred)
 {
     uint64_t outputValue1;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(_Last - 0x8);
     outputValue1 = value1;
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(_First);
     *reinterpret_cast<uint64_t*>(_Last - 0x8) = value3;
-    const uint64_t callResult1 = std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(_First, 0, static_cast<uint64_t>((static_cast<int64_t>(((_Last - _First) - 8)) >> 3)), reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint8_t>(_Pred));
-    return callResult1;
+    std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(_First, 0, static_cast<uint64_t>((static_cast<int64_t>(((_Last - _First) - 8)) >> 3)), reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint8_t>(_Pred));
 }
 }   // namespace ns_std_Pop_heap_char_NVFlex_printTimerInfo_6_compCharStar
 
@@ -480,8 +479,9 @@ void std_Sort_char_int64_NVFlex_printTimerInfo_6_compCharStar(const char** _Firs
 }   // namespace ns_std_Sort_char_int64_NVFlex_printTimerInfo_6_compCharStar
 
 // @f4 0x1402722d0  VC/vector:1557
+// src: PDB 1.10.155 name std::vector::_Umove.
 // src: moves a range of eight-byte entries and returns the end of the destination range.
-uint64_t* CopyEntryRange(void*, const uint64_t* first, const uint64_t* last, uint64_t* destination)
+uint64_t* std_vector_char_ptr_allocator_char_ptr_Umove_char_ptr_ptr(void*, const uint64_t* first, const uint64_t* last, uint64_t* destination)
 {
     size_t count = last - first;
     uint64_t* copied = static_cast<uint64_t*>(memmove(destination, first, count * sizeof(*first)));
@@ -1594,8 +1594,9 @@ extern "C" void std_vector_char_std_allocator_char_Tidy_Timer(std_vector_char_pt
 }   // namespace ns_std_vector_char_std_allocator_char_Tidy_Timer
 
 // @f4 0x140273890  VC/vector:1666
+// src: PDB 1.10.155 name std::vector::_Xlen.
 // src: the executable passes "vector<T> too long" to the Visual C++ runtime.
-void ReportVectorLengthError()
+void std_vector_char_ptr_allocator_char_ptr_Xlen()
 {
     std::_Xlength_error("vector<T> too long");
 }
@@ -2576,8 +2577,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Timer
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Timer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Timer(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Timer);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Timer(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Timer);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Timer
 
@@ -2586,8 +2587,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Timer 
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Timer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Timer(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Timer);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Timer(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Timer);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Timer
 
@@ -2831,7 +2832,7 @@ namespace NVFlex {
 
 // @f4 0x142b613c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Timer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Timer()
 {
@@ -2840,7 +2841,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Timer()
 
 // @f4 0x142b613d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Timer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Timer()
 {

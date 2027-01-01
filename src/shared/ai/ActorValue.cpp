@@ -1812,11 +1812,12 @@ bool ActorValueInfo_HasImplicitBaseValue(ActorFlags* actor, float* out)
 }
 
 // @f4 0x14069f790  shared/ai/ActorValue.cpp:387
+// src: PDB 1.10.155 name ActorValueInfo::GetDerivedActorValue.
 class CallbackQueryArgument;
 class CallbackQueryContext;
 
-// src: reasoned name from evaluating the optional callback and writing its float result.
-bool EvaluateOptionalQueryCallback(CallbackQueryContext* context, CallbackQueryArgument* argument, float* output)
+// description (ours): from evaluating the optional callback and writing its float result.
+bool ActorValueInfo_GetDerivedActorValue(CallbackQueryContext* context, CallbackQueryArgument* argument, float* output)
 {
     bool evaluated = false;
     *output = 0.0f;
@@ -4441,7 +4442,7 @@ void init_bhkConvert_vHk2BSScaleSC_ActorValue()
 // @f4 0x142bb8090
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

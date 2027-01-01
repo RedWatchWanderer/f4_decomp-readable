@@ -179,7 +179,7 @@ void* PathingRequestFlyAction_operator_assign(void* apOut, Virtual3* arRequest)
 // @f4 0x1407931d0  shared/pathfinding/searches/PathingRequestFlyAction.cpp:60
 uint64_t PathingRequestFly_CopyTo(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t PathingRequestFlyAction_CopyTo(uint64_t self, uint64_t apDest, uint64_t arg3, uint64_t arg4)
+void PathingRequestFlyAction_CopyTo(uint64_t self, uint64_t apDest, uint64_t arg3, uint64_t arg4)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x160);
     *reinterpret_cast<uint32_t*>(apDest + 0x160) = value1;
@@ -201,7 +201,7 @@ uint64_t PathingRequestFlyAction_CopyTo(uint64_t self, uint64_t apDest, uint64_t
     *reinterpret_cast<uint8_t*>(apDest + 0x190) = static_cast<uint8_t>(static_cast<uint32_t>(value17));
     const uint32_t value19 = *reinterpret_cast<const uint32_t*>(self + 0x194);
     *reinterpret_cast<uint32_t*>(apDest + 0x194) = value19;
-    return PathingRequestFly_CopyTo(self, apDest, arg3, arg4);
+    PathingRequestFly_CopyTo(self, apDest, arg3, arg4);
 }
 
 // @f4 0x140793260  shared/pathfinding/searches/PathingRequestFlyAction.cpp:75
@@ -335,7 +335,7 @@ public:
   virtual void ReadFloat(float &) = 0;
   virtual void ReadDouble(double &) = 0;
   virtual void ReadInt(int &) = 0;
-  virtual void ReadUnsigned(unsigned &) = 0;
+  virtual void DoRead(unsigned &) = 0;
   virtual void ReadShort(short &) = 0;
   virtual void ReadUShort(unsigned short &) = 0;
   virtual void ReadChar(char &) = 0;
@@ -387,7 +387,7 @@ static inline const TESIdleForm *AsIdle(TESForm *apForm) {
 void PathingRequestFlyAction::Read(BSPathingStreamRead &arStream) {
   PathingRequestFly::Read(arStream);
   unsigned uivalue = 0;
-  arStream.ReadUnsigned(uivalue);
+  arStream.DoRead(uivalue);
   eActionType = static_cast<DEFAULT_OBJECT>(uivalue);
   bool bhasTarget = false;
   arStream.ReadBool(bhasTarget);
@@ -418,7 +418,7 @@ void PathingRequestFlyAction::Read(BSPathingStreamRead &arStream) {
     pFormActionFailed = AsIdle(TESForm::GetFormByNumericID(formID));
   }
   arStream.ReadBool(bDisableCollisionChecks);
-  arStream.ReadUnsigned(uiTargetCollisionGroup);
+  arStream.DoRead(uiTargetCollisionGroup);
 }
 }   // namespace ns_PathingRequestFlyAction_Read
 
@@ -949,7 +949,7 @@ void init_autoRegisterPathingRequestFlyAction()
 // @f4 0x142bbe440
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -964,7 +964,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bbe4c0
 namespace ns_atexit_autoRegisterPathingRequestFlyAction {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequestFlyAction'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequestFlyAction;

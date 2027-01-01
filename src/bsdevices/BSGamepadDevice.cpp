@@ -104,8 +104,9 @@ void NormalizeThumbstick(GamepadDevice* device, int aiXHardware, int aiYHardware
 }   // namespace ns_BSGamepadDevice_NormalizeThumbstickValue
 
 // @f4 0x141b2e5a0  bsdevices/BSGamepadDevice.cpp:58
-// Maps value from the range [inMin, inMax] onto [outMin, outMax] linearly.  src: reasoned name
-float RemapRange(float outMin, float outMax, float inMin, float inMax, float value)
+// src: PDB 1.10.155 name BSGamepadDevice::FLerp.
+// Maps value from the range [inMin, inMax] onto [outMin, outMax] linearly.
+float BSGamepadDevice_FLerp(float outMin, float outMax, float inMin, float inMax, float value)
 {
     return (value - inMin) / (inMax - inMin) * (outMax - outMin) + outMin;
 }
@@ -448,7 +449,7 @@ void BSGamepadDevice_SetDeviceLight(BSGamepadDevice*)
 
 // @f4 0x141b2eff0  bsdevices/BSGamepadDevice.h:35
 
-// src: reasoned; stores the two values (the first at +8, the second at +4). Name unknown.
+// src: reasoned; stores the two values (the first at +8, the second at +4).
 void ThumbstickDirectionHandler::SetRepeatRates(float afShortRepeatRate, float afLongRepeatRate)
 {
     fShortRepeatRate = afShortRepeatRate;

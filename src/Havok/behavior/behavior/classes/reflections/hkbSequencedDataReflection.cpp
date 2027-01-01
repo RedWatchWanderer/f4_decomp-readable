@@ -58,9 +58,10 @@ void* getVtablehkbBoolVariableSequencedData()
 }   // namespace ns_getVtablehkbBoolVariableSequencedData
 
 // @f4 0x1419cc0c0  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:324
+// src: PDB 1.10.155 name finishLoadedObjecthkbEventSequencedDataSequencedEvent.
 // Nothing to unload for a sequenced event.
 // src: PC_PDB_2019 0x1419cc0c0
-void cleanupLoadedObjecthkbEventSequencedDataSequencedEvent()
+void finishLoadedObjecthkbEventSequencedDataSequencedEvent()
 {
 }
 
@@ -823,7 +824,7 @@ void hkbEventSequencedData_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbEventSequencedData_operator_delete
 
@@ -840,7 +841,7 @@ void hkbIntVariableSequencedData_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbIntVariableSequencedData_operator_delete
 
@@ -857,7 +858,7 @@ void hkbRealVariableSequencedData_operator_delete(GameObject* p, uint64_t nbytes
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbRealVariableSequencedData_operator_delete
 
@@ -1351,7 +1352,7 @@ struct hkCustomAttributes;
 
 extern const unsigned char hkbIntVariableSequencedDataClass_Members[];
 extern const unsigned char hkbIntVariableSequencedData_Default[];
-extern unsigned char hkbIntVariableSequencedDataClass[];
+extern hkClass hkbIntVariableSequencedDataClass;
 extern unsigned char hkbSequencedDataClass[];
 
 // hkClass::hkClass  // src: PDB 1.10.155
@@ -1375,7 +1376,7 @@ extern "C" hkClass* hkClass_ctor(
 void init_hkbIntVariableSequencedDataClass()
 {
     hkClass_ctor(
-        (hkClass*)hkbIntVariableSequencedDataClass,
+        &hkbIntVariableSequencedDataClass,
         "hkbIntVariableSequencedData",
         (const hkClass*)hkbSequencedDataClass,
         40,

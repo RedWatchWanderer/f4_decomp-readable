@@ -1112,11 +1112,12 @@ void* ConcreteObjectFormFactory_GetObjectName_BGSSoundCategorySnapshot(ConcreteO
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectName_BGSSoundCategorySnapshot
 
 // @f4 0x1402da7d0  shared/formcomponents/TESForm.h:234
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectType.
 class IFormFactory;
 enum class OBJECT_TYPE;
 
 // src: BGSSoundCategorySnapshot factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_TYPE GetBGSSoundCategorySnapshotFactoryObjectType(const IFormFactory*)
+OBJECT_TYPE ConcreteObjectFormFactory_BGSSoundCategorySnapshot_GetObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x79);
 }

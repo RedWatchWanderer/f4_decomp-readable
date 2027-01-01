@@ -158,14 +158,14 @@ void BSPortalGraphEntry_dtor(BSPortalGraphEntry* apArg1)
 
 // @f4 0x141cbbe70  bsmain/BSPortalGraph.cpp:178
 namespace ns_BSPortalGraphEntry_SetRoomRoot {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct BSMultiBoundRoom {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x30.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSPortalGraphEntry {
     char unknown000[0x30];
     BSMultiBoundRoom* spMultiBoundRoomRoot;
@@ -861,7 +861,7 @@ inline NiTListItem_BSOcclusionShape_ptr* Find(NiTListItem_BSOcclusionShape_ptr**
     return NULL;
 }
 
-// Finds the entry whose key matches and removes it.  src: reasoned name
+// Finds the entry whose key matches and removes it.  src: PDB 1.10.155 (name)
 void BSPortalGraph::RemoveOccluder(BSOcclusionShape* apOccluder)
 {
     if (apOccluder != NULL)
@@ -2454,7 +2454,7 @@ void init_kAlwaysQueueCrit()
 
 // @f4 0x142bfe510
 namespace ns_atexit_kAlwaysQueueCrit {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::kAlwaysQueueCrit'
 
 void atexit_kAlwaysQueueCrit()
 {

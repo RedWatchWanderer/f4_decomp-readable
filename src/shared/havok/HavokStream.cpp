@@ -1183,7 +1183,7 @@ class hkMemoryAllocator
 public:
     virtual ~hkMemoryAllocator();
     virtual void* BlockAlloc(int32_t bytes);
-    virtual void BlockFree(void* block, int32_t bytes);
+    virtual void blockFree(void* block, int32_t bytes);
 };
 
 struct StackAllocator
@@ -1213,7 +1213,7 @@ void hkError_operator_delete(AllocatedBlock* p, size_t nbytes)
     if (size != 0xffffu)
         nbytes = size;
     MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    return router->heap->BlockFree(p, static_cast<int32_t>(nbytes));
+    return router->heap->blockFree(p, static_cast<int32_t>(nbytes));
 }
 }   // namespace ns_hkError_operator_delete
 
@@ -1605,7 +1605,7 @@ struct hkMemoryRouter {
     hkMemoryAllocator* m_heap;
 };
 
-// src: reasoned name (scalar deleting destructor of a Havok referenced object freed to the thread's heap with its
+// Original: HavokStreambufFactory::scalar deleting destructor. src: reasoned name (scalar deleting destructor of a Havok referenced object freed to the thread's heap with its
 // recorded size)
 hkReferencedObject* hkReferencedObject_ScalarDeletingDestructor(hkReferencedObject* object, unsigned int flags)
 {
@@ -1929,6 +1929,7 @@ void RagdollFurnitureModifierSingleton::KillSDM()
 }
 
 // @f4 0x1406352c0  Havok/common/base/container/array/hkarray.inl:169
+// src: PDB 1.10.155 name hkArrayBase::_clearAndDeallocate.
 struct SixteenByteElementBuffer
 {
     void* m_data;
@@ -1945,8 +1946,8 @@ struct BufferMemoryAllocator
     virtual void bufFree(void* data, unsigned int bytes);
 };
 
-// src: reasoned name; clears a buffer and frees owned storage containing sixteen-byte elements.
-void ClearAndFreeSixteenByteElementBuffer(
+// description (ours): clears a buffer and frees owned storage containing sixteen-byte elements.
+void hkArrayBase_hkFileLine_clearAndDeallocate(
     SixteenByteElementBuffer* buffer, BufferMemoryAllocator* alloc)
 {
     buffer->m_size = 0;
@@ -3078,7 +3079,7 @@ void init_bhkConvert_vHk2BSScaleSC_HavokStream()
 // @f4 0x142b70250
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3093,7 +3094,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b702b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HavokStream {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HavokStream()
 {
@@ -3102,7 +3103,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HavokStream
 
 // @f4 0x142b702c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HavokStream {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HavokStream()
 {
@@ -3111,7 +3112,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Havok
 
 // @f4 0x142b702d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HavokStream {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HavokStream()
 {
@@ -3120,7 +3121,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HavokStream(
 
 // @f4 0x142b702e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HavokStream {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HavokStream()
 {
@@ -3129,7 +3130,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HavokStream()
 
 // @f4 0x142b702f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HavokStream {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HavokStream()
 {
@@ -3138,7 +3139,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HavokStream()
 
 // @f4 0x142b70300
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HavokStream {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HavokStream()
 {

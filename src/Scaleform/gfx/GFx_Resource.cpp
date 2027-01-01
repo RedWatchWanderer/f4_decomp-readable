@@ -1151,7 +1151,7 @@ struct ResourceKey;
 struct KeyInterface
 {
     virtual void vf0();
-    virtual void vf1(void*, void*);
+    virtual void AddRef(void*, void*);
 };
 
 struct ResourceKey
@@ -1165,7 +1165,7 @@ void* Scaleform_GFx_ResourceKey_ctor_KeyInterface(ResourceKey* apArg1, KeyInterf
 {
     if (pki != 0)
     {
-        pki->vf1(hk, hk);
+        pki->AddRef(hk, hk);
     }
     apArg1->hKeyData = hk;
     apArg1->pKeyInterface = pki;
@@ -4161,7 +4161,7 @@ void TargetHashSet::setRawCapacity(void* pheapAddr, uint64_t newSize)
 namespace ns_Scaleform_HashSetBase_setRawCapacity_ResourceWeakLib {
 namespace Scaleform {
 
-// src: reasoned name (Scaleform Kernel AllocInfo; release build keeps only the stat id)
+// src: PDB 1.10.155 (name) (Scaleform Kernel AllocInfo; release build keeps only the stat id)
 struct AllocInfo
 {
     unsigned StatId;

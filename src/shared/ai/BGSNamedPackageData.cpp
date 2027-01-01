@@ -767,7 +767,7 @@ inline BSTScatterTableEntry_BSFixedString_IBSTCreator_IPackageData__ptr* Factory
     return result;
 }
 
-// src: reasoned name (loads an owner's objects; the real name is not known yet).
+// src: PDB 1.10.155 (name) (loads an owner's objects).
 // Reads the object count, then for each a type byte and a factory name: makes the object with that factory, loads
 // it, and either replaces the owner's object of the same type (deleting the old one) or adds it.
 void BGSPackageDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -2260,7 +2260,7 @@ void Array::BSTArray_SetAllocSize_BGSPackageDataNameMap(uint32_t aiAllocSize)
 }   // namespace ns_BSTArray_SetAllocSize_BGSPackageDataNameMap
 
 // @f4 0x142bb8420
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<IPackageData>,256,BSTSingletonImplicit> >::QInstance...'
 
 extern char instance_at_8_BGSNamedPackageData;
 void BSTScatterTableBase_dtor_IPackageData(void *object);

@@ -209,8 +209,9 @@ const char* TESTexture_GetAsNormalFile_2(BSStringT_char_1* aOutFilename, const c
 }   // namespace ns_TESTexture_GetAsNormalFile_BSStringT_1_DynamicMemoryManagementPol_2
 
 // @f4 0x1401693d0  shared/formcomponents/TESTexture.cpp:179
+// src: PDB 1.10.155 name TESTexture::GetAsNormalFile.
 // src: replaces the final extension with the texture suffix "_n.dds".
-void BuildNormalMapPath(const char* apTextureName, char* apNormalTextureName)
+void TESTexture_GetAsNormalFile(const char* apTextureName, char* apNormalTextureName)
 {
     const size_t pathCapacity = 260;
     strcpy_s(apNormalTextureName, pathCapacity, apTextureName);
@@ -258,8 +259,9 @@ const char* TESTexture_NormalFileToRegularFile(BSStringT_char_1& aOutFilename, c
 }   // namespace ns_TESTexture_NormalFileToRegularFile
 
 // @f4 0x140169500  shared/formcomponents/TESTexture.cpp:243
+// src: PDB 1.10.155 name TESTexture::GetAsSkinFile.
 // src: replaces the final extension with the texture suffix "_sk.dds".
-void BuildSkTexturePath(const char* apTextureName, char* apSkinTextureName)
+void TESTexture_GetAsSkinFile(const char* apTextureName, char* apSkinTextureName)
 {
     const size_t pathCapacity = 260;
     strcpy_s(apSkinTextureName, pathCapacity, apTextureName);
@@ -391,10 +393,11 @@ uint64_t TESTexture_GetMessageIconName(uint64_t apObj, uint64_t apRef)
 }   // namespace ns_TESTexture_GetMessageIconName
 
 // @f4 0x140169770  shared/formcomponents/TESTexture.cpp:284
+// src: PDB 1.10.155 name TESTexture::GetDefaultPath.
 class TESTexture;
 
 // src: CommonLibF4 TESTexture::GetDefaultPath and the TESTexture vtable.
-const char* GetTextureDefaultPath(const TESTexture*)
+const char* TESTexture_GetDefaultPath(const TESTexture*)
 {
     return "Textures\\";
 }
@@ -560,7 +563,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESTexture()
 
 // @f4 0x142b584b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTexture {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTexture()
 {
@@ -569,7 +572,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTexture(
 
 // @f4 0x142b584c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTexture {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTexture()
 {

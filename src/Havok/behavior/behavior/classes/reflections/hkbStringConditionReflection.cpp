@@ -157,7 +157,7 @@ void hkbStringCondition_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141de77f0
@@ -203,7 +203,7 @@ void* hkbStringCondition_scalar_deleting_dtor(hkbStringCondition* object, unsign
 }   // namespace ns_hkbStringCondition_scalar_deleting_dtor
 
 // @f4 0x142affce0  Havok/behavior/behavior/classes/reflections/hkbStringConditionReflection.cpp:67
-// The static class-info object this initialiser fills in.  src: reasoned name
+// The static class-info object this initialiser fills in.  Original: dynamic initializer for 'hkbStringConditionClass'. src: reasoned name
 extern "C" uint8_t hkbStringConditionClass[];
 
 // The class's single member descriptor ("conditionString").  src: reasoned name

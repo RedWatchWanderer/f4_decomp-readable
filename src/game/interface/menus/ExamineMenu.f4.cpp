@@ -3932,11 +3932,11 @@ namespace Property {
 class BridgeI {
 public:
   struct Methods {
-    unsigned (*GetCount)(const BridgeI *);
+    unsigned (*GetPropertyCount)(const BridgeI *);
     void *slots1And2[2];
     const char *(*GetName)(const BridgeI *, unsigned);
     void *slot4;
-    float (*GetScale)(const BridgeI *, unsigned);
+    float (*GetPropertyDisplayScale)(const BridgeI *, unsigned);
     void *slots6Through9[4];
     bool (*GetValue)(const BridgeI *, unsigned, TBO_InstanceData *,
                      BGSMod_Filter_Value &);
@@ -3993,7 +3993,7 @@ void ExamineMenu::CreatePropertyModList(BGSObjectInstanceExtra *pmodextra,
   } else if (pmodextra) {
     BSTSmartPointer_TBO_InstanceData spdata;
     BGSObjectInstanceExtra_CreateBaseInstanceData(pmodextra, apObject, spdata);
-    unsigned uicount = pbridge->methods->GetCount(pbridge);
+    unsigned uicount = pbridge->methods->GetPropertyCount(pbridge);
     for (unsigned i = 0; i < uicount; ++i) {
       BGSMod_Filter_Value kvalue;
       kvalue.eOP = 0xff;
@@ -4007,7 +4007,7 @@ void ExamineMenu::CreatePropertyModList(BGSObjectInstanceExtra *pmodextra,
       modInfo.Second.fMultBy = FLT_MAX;
       modInfo.Second.bMult = false;
       modInfo.First.Set(methods->GetName(pbridge, i), 0);
-      float fscale = pbridge->methods->GetScale(pbridge, i);
+      float fscale = pbridge->methods->GetPropertyDisplayScale(pbridge, i);
       int type = kvalue.eOP;
       switch (type) {
       case 0:
@@ -7286,7 +7286,7 @@ struct RecipeSearch {
 class ExamineMenu {
   struct Methods {
     void *earlier[38];
-    void *(*getWeapon)(ExamineMenu *);
+    void *(*GetObjectInstanceExtra)(ExamineMenu *);
   };
   Methods *methods;
   char menu[0x3d0 - 8];
@@ -7319,7 +7319,7 @@ protected:
 void ExamineMenu::BuildWeaponScrappingArray() {
   ScrapArray localscrapA;
   Collector addtolocalscrapfunc = {localscrapA};
-  if (void *pmodextra = methods->getWeapon(this)) {
+  if (void *pmodextra = methods->GetObjectInstanceExtra(this)) {
     RecipeVisitor recipe = {addtolocalscrapfunc};
     bool done = false;
     StackVisitor stack = {done, recipe};
@@ -12882,7 +12882,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 // @f4 0x140b2c230  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_ddde4887 {
 
-struct Manager;
+struct TESContainer;
 struct Inner {
     char pad_00[0x20];
 };
@@ -12904,9 +12904,9 @@ struct TESObjectREFR {
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ddde4887(Inner* target, void* value);
-Manager* TESObjectREFR_HasContainer();
+TESContainer* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
-void TESContainer_ForEachContainerObject_lambda_673420cd(Manager* manager, Pair* pair);
+void TESContainer_ForEachContainerObject_lambda_673420cd(TESContainer* manager, Pair* pair);
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
@@ -12927,7 +12927,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ddde4887(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
+        TESContainer* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
@@ -13449,7 +13449,7 @@ struct QuickContainerGroupedStack
     BSTArray<uint16_t, BSTSmallArrayHeapAllocator<8> > aStackIDs;
 };
 
-// The owner the grouping lambda asks whether a stack belongs in the list (virtual slot 53).
+// The owner the grouping lambda asks whether a stack belongs in the list (virtual slot 53, original GetIsValidInventoryItem).
 class ExamineMenu
 {
 public:
@@ -13506,7 +13506,7 @@ public:
     virtual void GetCanRepairSelectedItem();
     virtual void GetCurrent3D();
     virtual void GetCurrent3DLoaded();
-    virtual bool ShouldShowStack(const BGSInventoryItem& arItem, uint16_t auiStackIndex);
+    virtual bool GetIsValidInventoryItem(const BGSInventoryItem& arItem, uint16_t auiStackIndex);
 };
 
 // The stack-grouping lambda that asks the captured owner about each ungrouped stack.
@@ -13533,7 +13533,7 @@ struct lambda_14f0d974ff2cefe4bb17e6eb6a976d0d
         if (!bFound)
         {
             uint16_t uiIndex = rStackIndex;
-            if (rpOwner->ShouldShowStack(rItem, uiIndex))
+            if (rpOwner->GetIsValidInventoryItem(rItem, uiIndex))
             {
                 QuickContainerGroupedStack kEntry;
                 kEntry.pStack = &arStack;

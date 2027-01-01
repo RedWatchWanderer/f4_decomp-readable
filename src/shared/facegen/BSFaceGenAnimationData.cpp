@@ -1368,7 +1368,7 @@ void init_bhkConvert_vHk2BSScaleSC_BSFaceGenAnimationData()
 // @f4 0x142bb61b0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2279,7 +2279,7 @@ void DestroyGameSetting_sDefaultEmotionalState()
 }   // namespace ns_atexit_sNeutralEmotionalState
 
 // @f4 0x142bb6e90
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSFaceGenAnimationData::Tag::tag'
 
 extern char tag_BSFaceGenAnimationData;
 void BSFixedString_dtor(void *object);

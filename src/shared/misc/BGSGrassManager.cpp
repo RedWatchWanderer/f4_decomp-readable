@@ -61,6 +61,8 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 
+namespace BSResource { struct ID; }
+
 // @f4 0x14018f7d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGrassManager_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -284,7 +286,7 @@ class TESWorldSpace {
 public:
   struct Methods {
     void *formMethods[58];
-    const char *(*editorID)(TESWorldSpace *);
+    const char *(*GetFormEditorID)(TESWorldSpace *);
   } *methods;
 };
 class TESObjectCELL {
@@ -340,7 +342,7 @@ bool BGSGrassManager::AddCellGrassFromFile(TESObjectCELL &arCell) throw() {
   char pfilename[260];
   TESWorldSpace *world = arCell.world();
   BSsprintf_char_uint64(pfilename, sizeof(pfilename), "Grass\\%sx%04dy%04d.gid",
-                world->methods->editorID(world), icellx, icelly);
+                world->methods->GetFormEditorID(world), icellx, icelly);
   BSIStream is(pfilename, 0, false);
   if (is.traits.bValid) {
     bret = true;
@@ -1424,11 +1426,11 @@ struct Object
     uint32_t unknown028;
 };
 
-void BSResource_EntryBase_ctor_BSResourceEntryDB(Object* object);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(Object* object, const BSResource::ID&);
 
-Object* BSResource_Entry_ctor_NiPointer_NiNode_BSModelDB(Object* object)
+Object* BSResource_Entry_ctor_NiPointer_NiNode_BSModelDB(Object* object, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(object);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(object, arNameID);
     object->unknown018 = 0;
     object->unknown020 = 0;
     object->unknown028 = 0;
@@ -2062,7 +2064,7 @@ namespace ns_NiPointer_BSInstanceTriShape_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -2083,7 +2085,7 @@ NiPointer_BSInstanceTriShape* NiPointer_BSInstanceTriShape_operator_assign(NiPoi
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2099,7 +2101,7 @@ namespace ns_NiPointer_NiProperty_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -2120,7 +2122,7 @@ NiPointer_NiProperty* NiPointer_NiProperty_operator_assign(NiPointer_NiProperty*
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2977,6 +2979,7 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl_NiNode(void* a_map, const ID* a
 }   // namespace ns_BSResource_REntryCache_AcquireIfExistImpl_NiNode
 
 // @f4 0x140196130  bsresource/bsresourceentrycache.h:92
+// src: PDB 1.10.155 name BSResource::REntryCache::AcquireReadCtrl.
 
 extern "C" {
 extern void (__stdcall *imp_Sleep)(uint32_t ms);
@@ -2985,12 +2988,11 @@ extern void (__stdcall *imp_Sleep)(uint32_t ms);
 struct SpinRWLock {
     VolInt lock;
 
-    void LockRead(uint32_t& arSleeper);
+    void AcquireReadCtrl(uint32_t& arSleeper);
 };
 
 // Acquires a shared reader lock with spin-and-sleep backoff while an exclusive writer holds bit 31.
-// src: reasoned name
-void SpinRWLock::LockRead(uint32_t& arSleeper) {
+void SpinRWLock::AcquireReadCtrl(uint32_t& arSleeper) {
     unsigned int oldCount = lock.v & 0x7FFFFFFF;
     VolInt expected(oldCount);
     VolInt desired(oldCount + 1);
@@ -3721,8 +3723,8 @@ extern "C" void BSResource_Location_DoUnmount(BSResource::Location*)
 }   // namespace ns_BSResource_Location_DoUnmount
 
 // @f4 0x140196e40  bscore/BSTObjectArena.h:535
-// src: REASONED builds the current iterator state, following the next chunk when needed.
-uintptr_t* GetCurrentChunkIteratorAtBoundary400(const uintptr_t* fields, uintptr_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::End; description (ours): builds the current iterator state, following the next chunk when needed.
+uintptr_t* BSTObjectArena_Entry_ptr_NiPointer_NiNode_BSTObjectArenaScrapAlloc_End(const uintptr_t* fields, uintptr_t* result) {
     const uintptr_t chunk = fields[3];
     uintptr_t pcurrPos = fields[5];
     if (chunk && pcurrPos >= chunk + 0x400) {
@@ -4706,7 +4708,7 @@ void BSLightingShaderProperty::SetDiffuseTexture(NiTexture* apTexture)
 
 // @f4 0x1401989b0  bsshader/shaders/BSLightingShaderProperty.h:576
 namespace ns_BSLightingShaderProperty_SetEmitColor {
-// An object with a position pointer at +0xb8.  src: reasoned name
+// An object with a position pointer at +0xb8.  src: PDB 1.10.155 (name)
 struct BSLightingShaderProperty {
     char unknown000[0xb8];
     NiPoint3* pEmitColor;
@@ -4779,7 +4781,7 @@ template void BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableKernel:
 
 // @f4 0x140198a60  gamebryo/corelibs/nimain/NiAVObject.inl:234
 // An object with a position vector at 0x60.
-// src: reasoned name
+// src: PDB 1.10.155 name NiAVObject::SetTranslate.
 struct PositionedObject {
     uint8_t pad00[0x60];
     float x;  // 0x60
@@ -4788,8 +4790,7 @@ struct PositionedObject {
 };
 
 // Stores the position of the object.
-// src: reasoned name
-void PositionedObject_SetPosition(PositionedObject* self, float x, float y, float z)
+void NiAVObject_SetTranslate(PositionedObject* self, float x, float y, float z)
 {
     self->x = x;
     self->y = y;
@@ -4972,7 +4973,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGrassManager(void) 
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGrassManager
 
 // @f4 0x1429ae3b0  shared/misc/BGSGrassManager.cpp:90
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::CellGrassDir'. src: reasoned name
 
 extern unsigned char CellGrassDir[];
 void* BSResource_ID_ctor_char_BSResourceID(void*, void*);
@@ -5040,7 +5041,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -5057,7 +5058,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b58f70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGrassManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGrassManager()
 {
@@ -5066,7 +5067,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGrassMan
 
 // @f4 0x142b58f80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSGrassManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSGrassManager()
 {
@@ -5075,7 +5076,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSGr
 
 // @f4 0x142b58f90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGrassManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGrassManager()
 {
@@ -5084,7 +5085,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGrassMana
 
 // @f4 0x142b58fa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSGrassManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSGrassManager()
 {
@@ -5093,7 +5094,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSGrassManager()
 
 // @f4 0x142b58fb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSGrassManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSGrassManager()
 {
@@ -5102,7 +5103,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSGrassManage
 
 // @f4 0x142b58fc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGrassManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGrassManager()
 {
@@ -5110,7 +5111,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGrassManager()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGrassManager
 
 // @f4 0x142b59110
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::BGSGrassManagerDemandGrassModel::cellGrassArgs'
 
 void atexit_anonymous_namespace_BGSGrassManagerDemandGrassModel_cellGrassArgs()
 {

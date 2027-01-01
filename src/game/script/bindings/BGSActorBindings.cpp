@@ -617,6 +617,84 @@ struct ErrorReporter {
     void** vtable;
 };
 
+struct TESFullName {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual const char* GetFullName();
+};
+
+namespace BSScript {
+struct IVirtualMachine {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual void Unk3A();
+    virtual void Unk3B();
+    virtual void PostCachedErrorToLogger(ErrorImpl*, int, int);
+};
+}
+
 void GameScript_mem_Actor_AddPerk(ErrorReporter* apVM, int auiStackID, void* apSelf, Perk* arg1, bool arg2)
 {
     if (arg1) {
@@ -625,7 +703,7 @@ void GameScript_mem_Actor_AddPerk(ErrorReporter* apVM, int auiStackID, void* apS
             void** vtable = arg1->name.vtable;
             const char* format = sPerkAdded_uValue_str;
             char buffer[0x400];
-            const char* value = ((const char* (*)(PerkName*))vtable[8])(&arg1->name);
+            const char* value = reinterpret_cast<TESFullName*>(&arg1->name)->GetFullName();
             BSsprintf_char_uint64(buffer, sizeof(buffer), format, value);
             bool enabled = true;
             SendHUDMessage_ShowHUDMessage(buffer, 0, enabled, enabled);
@@ -638,7 +716,7 @@ void GameScript_mem_Actor_AddPerk(ErrorReporter* apVM, int auiStackID, void* apS
         ErrorStorage storage;
         BSFixedString_ctor(&storage);
         void** vtable = apVM->vtable;
-        ((void (*)(ErrorReporter*, ErrorImpl*, int, int))vtable[0x1e0 / 8])(apVM, &error, auiStackID, 2);
+        reinterpret_cast<BSScript::IVirtualMachine*>(apVM)->PostCachedErrorToLogger(&error, auiStackID, 2);
         BSFixedString_dtor(&storage);
         BSScript_ICachedErrorMessage_dtor(&error);
     }
@@ -1056,7 +1134,7 @@ void GameScript_mem_Actor_ClearExpressionOverride(unsigned __int64 apVM, unsigne
 
 // @f4 0x141387f10  game/script/bindings/BGSActorBindings.cpp:811
 namespace ns_GameScript_mem_Actor_ClearExtraArrows {
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_Actor_ClearExtraArrows
 
 void Actor_RemoveExtraArrows3D(void*, void*, void*);
 
@@ -1251,7 +1329,7 @@ typedef void (*ReportError)(ScriptLog*, CachedErrorMessage*, uint32_t, uint32_t)
 struct ScriptLogDispatch
 {
     void* inheritedSlots[60];
-    ReportError reportError;
+    ReportError PostCachedErrorToLogger;
 };
 
 struct ScriptLog
@@ -1289,7 +1367,7 @@ void GameScript_mem_Actor_UnequipSpell(ScriptLog* apVM, uint32_t auiStackID, Act
         message.dispatchTable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message.text = "Cannot unequip a None spell";
         BSFixedString_ctor(&message.cachedText);
-        apVM->dispatchTable->reportError(apVM, &message, auiStackID, errorSeverity);
+        apVM->dispatchTable->PostCachedErrorToLogger(apVM, &message, auiStackID, errorSeverity);
         BSFixedString_dtor(&message.cachedText);
         BSScript_ICachedErrorMessage_dtor(&message);
     }
@@ -1372,7 +1450,7 @@ uint32_t ScriptValueCollector::BGSActorBindings_lambda_55c84e4c_operator_call(Sc
 
 // @f4 0x1413889a0  game/script/bindings/BGSActorBindings.cpp:1071
 namespace ns_GameScript_mem_Actor_GetCombatState {
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_Actor_GetCombatState
 
 void Actor_GetCombatState(void*, void*, void*);
 
@@ -1446,7 +1524,7 @@ int64_t GameScript_mem_Actor_GetCurrentPackage(uint64_t apVM,uint64_t auiStackID
 // @f4 0x141388a80  game/script/bindings/BGSActorBindings.cpp:1114
 namespace ns_GameScript_mem_Actor_GetDialogueTarget {
 // The reference header every resolved form carries at +0x20; the low ten bits of
-// the count decide when the object is released.  src: reasoned name
+// the count decide when the object is released.  src: PDB 1.10.155 (name)
 struct NiRefObject
 {
     virtual void Unknown00();
@@ -1768,7 +1846,7 @@ void *GameScript_mem_Actor_GetKiller(void *apVM, void *auiStackID, void *obj) {
 // @f4 0x141388f10  game/script/bindings/BGSActorBindings.cpp:1258
 namespace ns_GameScript_mem_Actor_GetForcedLandingMarker {
 // The header at +0x20 of a form reference: its second virtual slot deletes
-// the object.  src: reasoned name
+// the object.  src: PDB 1.10.155 (name)
 struct NiRefObject {
     virtual void Unknown00();
     virtual void DeleteThis();
@@ -1787,7 +1865,7 @@ struct FormRef {
     NiRefObject header;  // +0x20
 };
 
-// An object that owns a form handle.  src: reasoned name
+// An object that owns a form handle.  src: PDB 1.10.155 (name)
 struct Actor {
     char pad00[0x100];  // +0x00
     void* spExtraList;       // +0x100
@@ -1933,7 +2011,7 @@ bool GameScript_mem_Actor_IsAlarmed(void*, uint32_t, Actor* apSelf)
 
 // @f4 0x141389300  game/script/bindings/BGSActorBindings.cpp:1420
 namespace ns_GameScript_mem_Actor_IsAllowedToFly {
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_Actor_IsAllowedToFly
 
 void Actor_CanFly(void*, void*, void*);
 
@@ -2693,7 +2771,7 @@ struct SitStateVtable {
     void* slot108;
     void* slot110;
     void* slot118;
-    unsigned int(__fastcall* GetSitState)(void*);
+    unsigned int(__fastcall* DoGetSitSleepState)(void*);
 };
 
 struct ActorStateView {
@@ -2703,7 +2781,7 @@ struct ActorStateView {
 unsigned int mem_Actor_GetSitState(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf) // src: PC_PDB_2019 0x141389840
 {
     ActorStateView* stateView = reinterpret_cast<ActorStateView*>(reinterpret_cast<char*>(apSelf) + 0x128);
-    int sitState = static_cast<int>(stateView->vtable->GetSitState(stateView));
+    int sitState = static_cast<int>(stateView->vtable->DoGetSitSleepState(stateView));
 
     unsigned int result = 0;
     switch (sitState) {
@@ -2735,7 +2813,7 @@ namespace ns_GameScript_mem_Actor_GetSleepState {
 struct VT
 {
     char pad000[0x120];
-    int (*m_pVf120)(void* aObj);   // 0x120
+    int (*DoGetSitSleepState)(void* aObj);   // 0x120
 };
 
 // The queried object.  src: reasoned name
@@ -2749,7 +2827,7 @@ struct Obj
 int GameScript_mem_Actor_GetSleepState(void* apVM, void* auiStackID, char* apSelf, void* a4)
 {
     Obj* o = (Obj*)(apSelf + 0x128);
-    int r = o->m_pVtable->m_pVf120(o);
+    int r = o->m_pVtable->DoGetSitSleepState(o);
 
     switch (r)
     {
@@ -3065,7 +3143,7 @@ bool PlayIdleWithTarget(BSScript::IVirtualMachine* apVM, unsigned int auiStackID
 
 // @f4 0x14138a250  game/script/bindings/BGSActorBindings.cpp:1953
 namespace ns_GameScript_mem_Actor_PlaySubGraphAnimation {
-// src: reasoned name; reference-counted object returned by event target resolution.
+// src: PDB 1.10.155 (name); reference-counted object returned by event target resolution.
 struct BSAnimationGraphManager {
     virtual ~BSAnimationGraphManager();
     long uiRefCount;
@@ -3948,11 +4026,206 @@ namespace ns_GameScript_mem_Actor_SetRestrained {
 extern void Actor_SetRestrained(void* self, bool flag);
 extern void Actor_ClearPath(void* self);
 
+struct Actor {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual void Unk3A();
+    virtual void Unk3B();
+    virtual void Unk3C();
+    virtual void Unk3D();
+    virtual void Unk3E();
+    virtual void Unk3F();
+    virtual void Unk40();
+    virtual void Unk41();
+    virtual void Unk42();
+    virtual void Unk43();
+    virtual void Unk44();
+    virtual void Unk45();
+    virtual void Unk46();
+    virtual void Unk47();
+    virtual void Unk48();
+    virtual void Unk49();
+    virtual void Unk4A();
+    virtual void Unk4B();
+    virtual void Unk4C();
+    virtual void Unk4D();
+    virtual void Unk4E();
+    virtual void Unk4F();
+    virtual void Unk50();
+    virtual void Unk51();
+    virtual void Unk52();
+    virtual void Unk53();
+    virtual void Unk54();
+    virtual void Unk55();
+    virtual void Unk56();
+    virtual void Unk57();
+    virtual void Unk58();
+    virtual void Unk59();
+    virtual void Unk5A();
+    virtual void Unk5B();
+    virtual void Unk5C();
+    virtual void Unk5D();
+    virtual void Unk5E();
+    virtual void Unk5F();
+    virtual void Unk60();
+    virtual void Unk61();
+    virtual void Unk62();
+    virtual void Unk63();
+    virtual void Unk64();
+    virtual void Unk65();
+    virtual void Unk66();
+    virtual void Unk67();
+    virtual void Unk68();
+    virtual void Unk69();
+    virtual void Unk6A();
+    virtual void Unk6B();
+    virtual void Unk6C();
+    virtual void Unk6D();
+    virtual void Unk6E();
+    virtual void Unk6F();
+    virtual void Unk70();
+    virtual void Unk71();
+    virtual void Unk72();
+    virtual void Unk73();
+    virtual void Unk74();
+    virtual void Unk75();
+    virtual void Unk76();
+    virtual void Unk77();
+    virtual void Unk78();
+    virtual void Unk79();
+    virtual void Unk7A();
+    virtual void Unk7B();
+    virtual void Unk7C();
+    virtual void Unk7D();
+    virtual void Unk7E();
+    virtual void Unk7F();
+    virtual void Unk80();
+    virtual void Unk81();
+    virtual void Unk82();
+    virtual void Unk83();
+    virtual void Unk84();
+    virtual void Unk85();
+    virtual void Unk86();
+    virtual void Unk87();
+    virtual void Unk88();
+    virtual void Unk89();
+    virtual void Unk8A();
+    virtual void Unk8B();
+    virtual void Unk8C();
+    virtual void Unk8D();
+    virtual void Unk8E();
+    virtual void Unk8F();
+    virtual void Unk90();
+    virtual void Unk91();
+    virtual void Unk92();
+    virtual void Unk93();
+    virtual void Unk94();
+    virtual void Unk95();
+    virtual void Unk96();
+    virtual void Unk97();
+    virtual void Unk98();
+    virtual void Unk99();
+    virtual void Unk9A();
+    virtual void Unk9B();
+    virtual void Unk9C();
+    virtual void Unk9D();
+    virtual void Unk9E();
+    virtual void Unk9F();
+    virtual void UnkA0();
+    virtual void UnkA1();
+    virtual void UnkA2();
+    virtual void UnkA3();
+    virtual void UnkA4();
+    virtual void UnkA5();
+    virtual void UnkA6();
+    virtual void UnkA7();
+    virtual void UnkA8();
+    virtual void UnkA9();
+    virtual void UnkAA();
+    virtual void UnkAB();
+    virtual void UnkAC();
+    virtual void UnkAD();
+    virtual void UnkAE();
+    virtual void UnkAF();
+    virtual void UnkB0();
+    virtual void UnkB1();
+    virtual void UnkB2();
+    virtual void UnkB3();
+    virtual void UnkB4();
+    virtual void UnkB5();
+    virtual void UnkB6();
+    virtual void UnkB7();
+    virtual void UnkB8();
+    virtual void UnkB9();
+    virtual void UnkBA();
+    virtual void UnkBB();
+    virtual void UnkBC();
+    virtual void UnkBD();
+    virtual void UnkBE();
+    virtual void UnkBF();
+    virtual bool IsDead(uint32_t);
+};
+
 bool GameScript_mem_Actor_SetRestrained(void*, uint32_t, void* apSelf, bool arg1)
 {
     typedef bool (*SlotFn)(void*, uint32_t);
-    void* const* vtable = *reinterpret_cast<void* const* const*>(apSelf);
-    bool retVal = !reinterpret_cast<SlotFn>(vtable[192])(apSelf, 0);
+    bool retVal = !reinterpret_cast<Actor*>(apSelf)->IsDead(0);
     if (retVal) {
         Actor_SetRestrained(apSelf, arg1);
         if (arg1) {
@@ -4081,7 +4354,7 @@ struct Actor {
 };
 
 
-void SetTargetHandler(HandlerOwner* owner, void* target);
+void AIProcess_SetCurrentProcessIdle(HandlerOwner* owner, void* target);
 void Actor_SetUnconscious(Actor* actor, bool value);
 void Actor_ClearPath(Actor* actor);
 void AIProcess_SetIdleTimer(void* handler, float value);
@@ -4094,7 +4367,7 @@ bool GameScript_mem_Actor_SetUnconscious(VirtualMachine* apVM, unsigned int auiS
         if (arg1) {
             reinterpret_cast<void (*)(Actor*)>(apSelf->vtable[256])(apSelf);
             if ((apSelf->flags_130 & 0x1e0000) != 0x60000 && apSelf->pCurrentProcess != 0) {
-                SetTargetHandler(reinterpret_cast<HandlerOwner*>(apSelf->pCurrentProcess), 0);
+                AIProcess_SetCurrentProcessIdle(reinterpret_cast<HandlerOwner*>(apSelf->pCurrentProcess), 0);
             }
             Actor_SetUnconscious(apSelf, true);
             Actor_ClearPath(apSelf);
@@ -4103,7 +4376,7 @@ bool GameScript_mem_Actor_SetUnconscious(VirtualMachine* apVM, unsigned int auiS
             }
         } else {
             if ((apSelf->flags_130 & 0x1e0000) == 0x60000 && apSelf->pCurrentProcess != 0) {
-                SetTargetHandler(reinterpret_cast<HandlerOwner*>(apSelf->pCurrentProcess), 0);
+                AIProcess_SetCurrentProcessIdle(reinterpret_cast<HandlerOwner*>(apSelf->pCurrentProcess), 0);
             }
             Actor_SetUnconscious(apSelf, false);
         }
@@ -4144,7 +4417,7 @@ void GameScript_mem_Actor_SetOverrideVoiceType(void* apVM, void* auiStackID, cha
 
 // @f4 0x14138b680  game/script/bindings/BGSActorBindings.cpp:2625
 namespace ns_GameScript_mem_Actor_ShowBarterMenu {
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_Actor_ShowBarterMenu
 
 void BarterMenu_OpenBarterMenu(void*, void*, void*);
 
@@ -4391,7 +4664,7 @@ bool TrapSoul(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf, Actor* ar
 
 // @f4 0x14138bfa0  game/script/bindings/BGSActorBindings.cpp:2894
 namespace ns_GameScript_mem_Actor_UnequipAll {
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_Actor_UnequipAll
 
 void Actor_UnequipAll(void*, void*, void*);
 
@@ -6161,7 +6434,7 @@ void GameScript_BindActorToScript_mem_Actor_AllowBleedoutDialogue_Actor_AllowBle
 // @f4 0x141390ec0  game/script/bindings/BGSActorBindings.cpp:3257
 namespace ns_GameScript_BindActorToScript_mem_Actor_CanFlyHere_Actor_CanFlyHere {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_CanFlyHere::Actor_CanFlyHere
 
 void Actor_CanFlyHere(void*, void*, void*);
 
@@ -6174,7 +6447,7 @@ void GameScript_BindActorToScript_mem_Actor_CanFlyHere_Actor_CanFlyHere(void* ap
 // @f4 0x141390ed0  game/script/bindings/BGSActorBindings.cpp:3266
 namespace ns_GameScript_BindActorToScript_mem_Actor_Dismount_Actor_Dismount {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_Dismount::Actor_Dismount
 
 void Actor_InitiateDismountPackage(void*, void*, void*);
 
@@ -6253,7 +6526,7 @@ void EnableAI(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf, bool arg1
 // @f4 0x141390f40  game/script/bindings/BGSActorBindings.cpp:3276
 namespace ns_GameScript_BindActorToScript_mem_Actor_GetBribeAmount_Actor_GetBribeAmount {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_GetBribeAmount::Actor_GetBribeAmount
 
 void Actor_CalculateBribeAmount(void*, void*, void*);
 
@@ -6266,7 +6539,7 @@ void GameScript_BindActorToScript_mem_Actor_GetBribeAmount_Actor_GetBribeAmount(
 // @f4 0x141390f50  game/script/bindings/BGSActorBindings.cpp:3277
 namespace ns_GameScript_BindActorToScript_mem_Actor_GetCrimeFaction_Actor_GetCrimeFaction {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_GetCrimeFaction::Actor_GetCrimeFaction
 
 void Actor_GetCrimeTrackingFaction(void*, void*, void*);
 
@@ -6331,7 +6604,7 @@ unsigned GameScript_BindActorToScript_mem_Actor_GetFlyingState_Actor_GetFlyingSt
 // @f4 0x141390fc0  game/script/bindings/BGSActorBindings.cpp:3289
 namespace ns_GameScript_BindActorToScript_mem_Actor_GetGoldAmount_Actor_GetGoldAmount {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_GetGoldAmount::Actor_GetGoldAmount
 
 void TESObjectREFR_GetGoldAmount(void*, void*, void*);
 
@@ -6357,7 +6630,7 @@ uint32_t GameScript_BindActorToScript_mem_Actor_GetLevel_Actor_GetLevel(ScriptVM
 // @f4 0x141390ff0  game/script/bindings/BGSActorBindings.cpp:3295
 namespace ns_GameScript_BindActorToScript_mem_Actor_GetLightLevel_Actor_GetLightLevel {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_GetLightLevel::Actor_GetLightLevel
 
 void Actor_CalculateNormalizedLightLevel(void*, void*, void*);
 
@@ -6411,7 +6684,7 @@ bool IsAIEnabled(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf)
 // @f4 0x141391050  game/script/bindings/BGSActorBindings.cpp:3313
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsAlerted_Actor_IsAlerted {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsAlerted::Actor_IsAlerted
 
 void Actor_GetAlert(void*, void*, void*);
 
@@ -6424,7 +6697,7 @@ void GameScript_BindActorToScript_mem_Actor_IsAlerted_Actor_IsAlerted(void* apAr
 // @f4 0x141391060  game/script/bindings/BGSActorBindings.cpp:3316
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsArrestingTarget_Actor_IsArrestingTarget {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsArrestingTarget::Actor_IsArrestingTarget
 
 void Actor_IsArrestingActor(void*, void*, void*);
 
@@ -6437,7 +6710,7 @@ void GameScript_BindActorToScript_mem_Actor_IsArrestingTarget_Actor_IsArrestingT
 // @f4 0x141391070  game/script/bindings/BGSActorBindings.cpp:3317
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsBeingRidden_Actor_IsBeingRidden {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsBeingRidden::Actor_IsBeingRidden
 
 void Actor_IsBeingRidden(void*, void*, void*);
 
@@ -6468,7 +6741,7 @@ bool IsBeingRiddenBy(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf, Ac
 // @f4 0x1413910a0  game/script/bindings/BGSActorBindings.cpp:3320
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsBribed_Actor_IsBribed {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsBribed::Actor_IsBribed
 
 void Actor_GetBribedbyPlayer(void*, void*, void*);
 
@@ -6592,7 +6865,7 @@ unsigned char GameScript_BindActorToScript_mem_Actor_IsCommandedActor_Actor_IsCo
 // @f4 0x1413910f0  game/script/bindings/BGSActorBindings.cpp:3326
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsDoingFavor_Actor_IsDoingFavor {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsDoingFavor::Actor_IsDoingFavor
 
 void Actor_GetCommandState(void*, void*, void*);
 
@@ -6637,7 +6910,7 @@ bool GameScript_BindActorToScript_mem_Actor_IsFlying_Actor_IsFlying(void* apArg1
 // @f4 0x141391140  game/script/bindings/BGSActorBindings.cpp:3330
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsGhost_Actor_IsGhost {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsGhost::Actor_IsGhost
 
 void Actor_GetGhost(void*, void*, void*);
 
@@ -6685,13 +6958,13 @@ struct Object;
 struct Operations
 {
     void* preceding[254];
-    void (*invoke)(Object*);
+    void (*IsInCombat)(Object*);
 };
 struct Object { Operations* operations; };
 
 void GameScript_BindActorToScript_mem_Actor_IsInCombat_Actor_IsInCombat(void*, void*, Object* apSelf)
 {
-    apSelf->operations->invoke(apSelf);
+    apSelf->operations->IsInCombat(apSelf);
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsInCombat_Actor_IsInCombat
 
@@ -6985,7 +7258,7 @@ bool GameScript_BindActorToScript_mem_Actor_IsInIronSights_Actor_IsInIronSights(
 // @f4 0x1413911f0  game/script/bindings/BGSActorBindings.cpp:3336
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsInKillMove_Actor_IsInKillMove {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsInKillMove::Actor_IsInKillMove
 
 void Actor_InKillMove(void*, void*, void*);
 
@@ -7012,7 +7285,7 @@ unsigned GameScript_BindActorToScript_mem_Actor_IsInScene_Actor_IsInScene(void*,
 // @f4 0x141391220  game/script/bindings/BGSActorBindings.cpp:3338
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsIntimidated_Actor_IsIntimidated {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsIntimidated::Actor_IsIntimidated
 
 void Actor_GetIntimidatedbyPlayer(void*, void*, void*);
 
@@ -7025,7 +7298,7 @@ void GameScript_BindActorToScript_mem_Actor_IsIntimidated_Actor_IsIntimidated(vo
 // @f4 0x141391230  game/script/bindings/BGSActorBindings.cpp:3339
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsOnMount_Actor_IsOnMount {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsOnMount::Actor_IsOnMount
 
 void Actor_IsOnMount(void*, void*, void*);
 
@@ -7038,7 +7311,7 @@ void GameScript_BindActorToScript_mem_Actor_IsOnMount_Actor_IsOnMount(void* apAr
 // @f4 0x141391240  game/script/bindings/BGSActorBindings.cpp:3340
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsOverEncumbered_Actor_IsOverEncumbered {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsOverEncumbered::Actor_IsOverEncumbered
 
 void Actor_IsOverEncumbered(void*, void*, void*);
 
@@ -7065,7 +7338,7 @@ unsigned GameScript_BindActorToScript_mem_Actor_IsPlayerTeammate_Actor_IsPlayerT
 // @f4 0x141391270  game/script/bindings/BGSActorBindings.cpp:3343
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsRunning_Actor_IsRunning {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsRunning::Actor_IsRunning
 
 void Actor_IsRunning(void*, void*, void*);
 
@@ -7183,13 +7456,13 @@ struct Object;
 struct Operations
 {
     void* preceding[78];
-    void (*invoke)(Object*);
+    void (*IsTalking)(Object*);
 };
 struct Object { Operations* operations; };
 
 void GameScript_BindActorToScript_mem_Actor_IsTalking_Actor_IsTalking(void*, void*, Object* apSelf)
 {
-    apSelf->operations->invoke(apSelf);
+    apSelf->operations->IsTalking(apSelf);
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsTalking_Actor_IsTalking
 
@@ -7261,7 +7534,7 @@ void RemoveFromFaction(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf, 
 // @f4 0x1413913c0  game/script/bindings/BGSActorBindings.cpp:3366
 namespace ns_GameScript_BindActorToScript_mem_Actor_ResetHealthAndLimbs_Actor_ResetHealthAndLimbs {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_ResetHealthAndLimbs::Actor_ResetHealthAndLimbs
 
 void Actor_RestoreFullHealthAndConditions(void*, void*, void*);
 
@@ -7291,11 +7564,11 @@ void SetAlert(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf, bool arg1
 
 // @f4 0x1413913f0  game/script/bindings/BGSActorBindings.cpp:3373
 namespace ns_GameScript_BindActorToScript_mem_Actor_SetAttackActorOnSight_Actor_SetAttackActorOnSight {
-void SetDwordBitAt43CMask8000(unsigned*, bool);
+void Actor_SetAttackOnSight(unsigned*, bool);
 
 void GameScript_BindActorToScript_mem_Actor_SetAttackActorOnSight_Actor_SetAttackActorOnSight(void*, void*, unsigned* apSelf, bool arg1)
 {
-    SetDwordBitAt43CMask8000(apSelf, arg1);
+    Actor_SetAttackOnSight(apSelf, arg1);
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_SetAttackActorOnSight_Actor_SetAttackActorOnSight
 
@@ -7474,7 +7747,7 @@ void SetPlayerTeammate(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf, 
 // @f4 0x141391570  game/script/bindings/BGSActorBindings.cpp:3422
 namespace ns_GameScript_BindActorToScript_mem_Actor_WillIntimidateSucceed_Actor_WillIntimidateSucceed {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_WillIntimidateSucceed::Actor_WillIntimidateSucceed
 
 void Actor_CalculateIntimidateSuccess(void*, void*, void*);
 
@@ -7487,7 +7760,7 @@ void GameScript_BindActorToScript_mem_Actor_WillIntimidateSucceed_Actor_WillInti
 // @f4 0x141391580  game/script/bindings/BGSActorBindings.cpp:3429
 namespace ns_GameScript_BindActorToScript_mem_Actor_DogDropItems_Actor_DogDropItems {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_DogDropItems::Actor_DogDropItems
 
 void Actor_DropDogItems(void*, void*, void*);
 
@@ -8442,7 +8715,7 @@ struct SinkVTable {
     void* slot_20;
     void* slot_28;
     void* (*current)(IObjectHandlePolicy* self);
-    void* (*open)(IObjectHandlePolicy* self, uint32_t kind, void* context);
+    void* (*GetHandleForObject)(IObjectHandlePolicy* self, uint32_t kind, void* context);
 };
 struct IObjectHandlePolicy {
     SinkVTable* vtable;
@@ -8462,7 +8735,7 @@ struct SourceVTable {
     void* slot_48;
     void* slot_50;
     void* slot_58;
-    bool (*probe)(IVirtualMachine* self, void* payload, uint32_t* result);
+    bool (*GetTypeIDForScriptObject)(IVirtualMachine* self, void* payload, uint32_t* result);
     void* slot_0x68;
     void* slot_70;
     void* slot_78;
@@ -8503,7 +8776,7 @@ struct SourceVTable {
     void* slot_190;
     void* slot_198;
     void* slot_1a0;
-    void* (*target)(IVirtualMachine* self);
+    void* (*GetObjectBindPolicy)(IVirtualMachine* self);
 };
 struct IVirtualMachine {
     SourceVTable* vtable;
@@ -8520,10 +8793,10 @@ void BSScript_Internal_BindCObject_Actor_BGSActorBindings(BSTSmartPointer_BSScri
         held = holder->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
-    if (arVM->vtable->probe(arVM, &held->sName, &value)) {
-        void* item = akHandlePolicy->vtable->open(akHandlePolicy, 0x41, akCObj);
+    if (arVM->vtable->GetTypeIDForScriptObject(arVM, &held->sName, &value)) {
+        void* item = akHandlePolicy->vtable->GetHandleForObject(akHandlePolicy, 0x41, akCObj);
         if (akHandlePolicy->vtable->accept(akHandlePolicy, value, item) || item == akHandlePolicy->vtable->current(akHandlePolicy)) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->target(arVM), holder, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->GetObjectBindPolicy(arVM), holder, item);
         }
     }
     if (held) {
@@ -9341,7 +9614,7 @@ public:
     virtual void LoadObjectBound();
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform();
-    virtual bool Check170();
+    virtual bool IsBoundObject();
 };
 
 extern "C" bool TESObjectREFR_WearingObject(void* a, Actor* b, int c);
@@ -9369,7 +9642,7 @@ public:
 void BGSListForm::Visit(Ctx* arFunc)
 {
     for (Actor* actor : ArrayOfForms) {
-        if (actor->Check170()) {
+        if (actor->IsBoundObject()) {
             if (TESObjectREFR_WearingObject(*arFunc->apSelf, actor, 0)) {
                 *arFunc->bretVal = 1;
                 break;
@@ -9587,7 +9860,7 @@ typedef void (*ReportError)(IVirtualMachine*, CachedErrorMessage*, uint32_t, uin
 struct ScriptLogDispatch
 {
     void* inheritedSlots[60];
-    ReportError reportError;
+    ReportError PostCachedErrorToLogger;
 };
 
 struct IVirtualMachine
@@ -9609,7 +9882,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
     message.dispatchTable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     message.text = aFunctorOrString;
     BSFixedString_ctor(&message.cachedText);
-    dispatchTable->reportError(this, &message, aStackID, aSeverity);
+    dispatchTable->PostCachedErrorToLogger(this, &message, aStackID, aSeverity);
     BSFixedString_dtor(&message.cachedText);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -16854,7 +17127,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x6u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x6u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -16863,7 +17136,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x6u, handle);
             }
         }
@@ -16890,7 +17163,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x7fu, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x7fu, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -16899,7 +17172,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x7fu, handle);
             }
         }
@@ -16926,7 +17199,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0xfu, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0xfu, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -16935,7 +17208,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0xfu, handle);
             }
         }
@@ -16962,7 +17235,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x4u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x4u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -16971,7 +17244,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x4u, handle);
             }
         }
@@ -16998,7 +17271,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x80u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x80u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17007,7 +17280,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x80u, handle);
             }
         }
@@ -17034,7 +17307,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x5fu, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x5fu, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17043,7 +17316,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x5fu, handle);
             }
         }
@@ -17070,7 +17343,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x9u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x9u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17079,7 +17352,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x9u, handle);
             }
         }
@@ -17163,7 +17436,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x15u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x15u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17172,7 +17445,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x15u, handle);
             }
         }
@@ -17199,7 +17472,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x19u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x19u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17208,7 +17481,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x19u, handle);
             }
         }
@@ -17235,7 +17508,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x53u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x53u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17244,7 +17517,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x53u, handle);
             }
         }
@@ -17271,7 +17544,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0xeu, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0xeu, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17280,7 +17553,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0xeu, handle);
             }
         }
@@ -17517,7 +17790,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x11u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x11u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -17526,7 +17799,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x11u, handle);
             }
         }

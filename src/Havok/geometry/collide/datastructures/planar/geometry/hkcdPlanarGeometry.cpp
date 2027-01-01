@@ -2080,7 +2080,7 @@ void hkcdPlanarGeometryPredicates_OrientationCacheBase_12_operator_new(void)
 
 // @f4 0x141f175d0  Havok/geometry/collide/datastructures/planar/geometry/hkcdPlanarGeometry.h:35
 namespace ns_hkcdPlanarGeometry_VertexStorage_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2120,7 +2120,7 @@ void hkcdPlanarGeometry_VertexStorage_operator_delete(GameObject* object, uint64
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141f17650  Havok/geometry/collide/datastructures/planar/geometry/hkcdPlanarGeometry.h:22
@@ -2136,7 +2136,7 @@ void hkcdPlanarGeometry_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkcdPlanarGeometry_operator_delete
 

@@ -381,7 +381,7 @@ struct EffectArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 struct FormDispatch {
     void (*other[65])();
-    void (*setFormID)(TESForm*, unsigned, bool);
+    void (*SetFormID)(TESForm*, unsigned, bool);
 };
 class TESForm {
 public:
@@ -525,7 +525,7 @@ void BGSCreatedObjectManager::LoadPotion(BGSLoadGameBuffer* apLoadGameBuffer, bo
     }
     BGSSaveLoadGame_ClearChanges(pSaveLoadGame, iid);
     AlchemyItem* potion = MagicItemCreationHelpers_CreateNewPotion(effectdataA, abPoison);
-    potion->methods->setFormID(potion, iid, true);
+    potion->methods->SetFormID(potion, iid, true);
     remember(potion, uiusecount, abPoison);
 }
 }   // namespace ns_BGSCreatedObjectManager_LoadPotion

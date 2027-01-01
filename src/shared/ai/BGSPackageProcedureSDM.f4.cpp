@@ -205,14 +205,14 @@ struct ObjectRefHandle {
 
 
 // Clears a record.  src: reasoned
-BGSTopicSubtypeUnion* ClearRecordFields(BGSTopicSubtypeUnion* record);
+BGSTopicSubtypeUnion* BGSTopicSubtypeUnion_ctor(BGSTopicSubtypeUnion* record);
 
 // What the dialogue procedure keeps while it runs.  src: RTTI (vtable name); layout src: reasoned
 class BGSProcedureDialogueExecState : public IProcedureTreeExecState {
 public:
     BGSProcedureDialogueExecState() : state(0)
     {
-        ClearRecordFields(&topic);
+        BGSTopicSubtypeUnion_ctor(&topic);
         done = false;
     }
     ~BGSProcedureDialogueExecState();

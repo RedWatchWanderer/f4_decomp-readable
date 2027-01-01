@@ -107,15 +107,15 @@ extern const void* const NiPSysEmitterPlanarAngleCtlr_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysEmitterPlanarAngleCtlr_ctor_char();
+    CombatInventoryItem* NiPSysEmitterPlanarAngleCtlr_ctor_char(const char* pcModifierName);
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item);
+void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item, const char*);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysEmitterPlanarAngleCtlr_ctor_char()
+CombatInventoryItem* CombatInventoryItem::NiPSysEmitterPlanarAngleCtlr_ctor_char(const char* pcModifierName)
 {
-    NiPSysModifierFloatCtlr_ctor_char(this);
+    NiPSysModifierFloatCtlr_ctor_char(this, pcModifierName);
     vftable = NiPSysEmitterPlanarAngleCtlr_vftable;
     return this;
 }

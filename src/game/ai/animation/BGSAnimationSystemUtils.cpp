@@ -3912,7 +3912,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) { pCurrHeadPos->~Item(); Page* cur = pHead; ++pCurrHeadPos; if (pCurrHeadPos >= &cur->cBuffer[32]) PopFrontPage(cur, cur->pNext); --Size; }
     while (pHead != NULL) { PopFrontPage(pHead, pHead->pNext); }
@@ -4694,7 +4694,7 @@ void* BSTObjectDictionary_scalar_deleting_dtor_IHandlerFunctor(Object* apArg1, i
 
 // @f4 0x140f98240
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSResponse {
-// A reference-counted object whose first vtable slot releases it.  src: reasoned name
+// A reference-counted object whose first vtable slot releases it.  Original: BSTScatterTableEntry<BSFixedString,BSTSmartPointer<BSResponse<BSFixedString,Actor,BSFixedString,DoNothingUnhandledPol.... src: reasoned name
 struct BSResponse {
     virtual ~BSResponse();
     long uiRefCount;      // 0x08
@@ -4908,7 +4908,7 @@ extern unsigned char MemoryManager_Instance_cbuffer;
 extern void AnimationGraph_dtor(void* object);
 extern void MemoryManager_UpdateInitState(void*, unsigned int*);
 extern void MemoryManager_Deallocate(void*, void*, bool);
-// src: reasoned name; destructor clears a singleton and optionally frees its allocation.
+// Original: AnimationGraph::scalar deleting destructor. src: reasoned name; destructor clears a singleton and optionally frees its allocation.
 void* DeleteSingletonOwner(void* object, unsigned int flags)
 {
     AnimationGraph_dtor(object);
@@ -5072,7 +5072,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and recycles or frees active pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) { pCurrHeadPos->~Item(); ++pCurrHeadPos; if (pCurrHeadPos >= &pHead->cBuffer[32]) PopFront(abFreeMemory); --Size; }
     while (pHead != NULL) { PopFront(abFreeMemory); }
@@ -6585,7 +6585,7 @@ extern "C" void BSRagdollDriverInterface_KillSDM()
 
 // @f4 0x140f99a60  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSResponse {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,BSTSmartPointer<BSResponse<BSFixedString,Actor,BSFixedStrin...
 
 void BSTScatterTableKernel_NoOpFunctor_BSResponse()
 {
@@ -7296,7 +7296,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142be7e90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimationSystemUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimationSystemUtils()
 {
@@ -7305,7 +7305,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimatio
 
 // @f4 0x142be7ea0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimationSystemUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimationSystemUtils()
 {
@@ -7314,7 +7314,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimation
 
 // @f4 0x142be7eb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAnimationSystemUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAnimationSystemUtils()
 {
@@ -7323,7 +7323,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAnimationSyste
 
 // @f4 0x142be7ec0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAnimationSystemUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAnimationSystemUtils()
 {
@@ -7375,7 +7375,7 @@ void DestroyINISetting_bUseContoursToControlSpeeds_Animation()
 
 // @f4 0x142be7f50
 namespace ns_atexit_BGSAnimationSystemUtils_InitializeActorInstant_randomClipStartTimePercentageSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSAnimationSystemUtils::InitializeActorInstant::randomClipStartTimePercentageSC'
 
 extern char randomClipStartTimePercentageSC;
 void BSFixedString_dtor(void *object);

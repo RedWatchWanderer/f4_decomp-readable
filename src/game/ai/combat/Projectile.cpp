@@ -962,13 +962,13 @@ struct Manager {
     char member[1];  // 58
     void AddWobbleControl(Projectile* argument);
 };
-void BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Add_Projectile(void* member, void* argument);
+void BSTArray_WobbleControl_BSTArrayHeapAllocator_Add_Projectile_ptr(void* member, void* argument);
 
-// Calls BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Add_Projectile on the member at +0x58 when an argument is given.
+// Calls BSTArray_WobbleControl_BSTArrayHeapAllocator_Add_Projectile_ptr on the member at +0x58 when an argument is given.
 void Manager::AddWobbleControl(Projectile* apProjectile)
 {
     if (apProjectile) {
-        BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Add_Projectile(member, apProjectile);
+        BSTArray_WobbleControl_BSTArrayHeapAllocator_Add_Projectile_ptr(member, apProjectile);
     }
 }
 }   // namespace ns_Projectile_Manager_AddWobbleControl
@@ -2122,7 +2122,7 @@ void Projectile::PostLoad3D(NiAVObject* ap3D)
 namespace ns_Projectile_UpdateInstant {
 struct Vtable {
     void* pad0[219];
-    void (*unk6d8)(void* self);
+    void (*RunTargetPick)(void* self);
 };
 
 struct Projectile {
@@ -2134,7 +2134,7 @@ struct Projectile {
 
 void Projectile::UpdateInstant() {
     if (flag & 1)
-        vtable->unk6d8(this);
+        vtable->RunTargetPick(this);
 }
 }   // namespace ns_Projectile_UpdateInstant
 
@@ -4056,7 +4056,7 @@ public:
     virtual void ReservedSlot37() = 0;
     virtual void ReservedSlot38() = 0;
     virtual void ReservedSlot39() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t SetSceneGraphObject() = 0;
 };
 uint64_t bhkWorld_EnableCollision(uint64_t, uint32_t, uint8_t, uint32_t);
 uint64_t bhkWorld_SetMotion(uint64_t, uint32_t, uint8_t, uint32_t, uint8_t);
@@ -4064,7 +4064,7 @@ uint64_t bhkWorld_SetMotion(uint64_t, uint32_t, uint8_t, uint32_t, uint8_t);
 void Projectile_HandleNew3D(layout::Projectile* self, uint64_t ap3D)
 {
     bhkNPCollisionObject* value1 = self->spCollisionObject.m_pObject;
-    reinterpret_cast<DispatchInterface_13*>(value1)->Invoke();
+    reinterpret_cast<DispatchInterface_13*>(value1)->SetSceneGraphObject();
     bhkWorld_EnableCollision(ap3D, 0, 1, 0);
     bhkWorld_SetMotion(ap3D, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2), 1, 0, 1);
 }
@@ -4145,8 +4145,8 @@ bool Projectile::Projectile_ShouldBeRemoved()
 }   // namespace ns_Projectile_ShouldBeRemoved
 
 // @f4 0x140fd0d10  game/ai/combat/Projectile.cpp:4898
-// src: REASONED copies the observed fields in order.
-void CopyDword18CTo0And190To4And194To8(const uint32_t* src, uint32_t* dest) {
+// src: PDB 1.10.155 name Projectile::GetLinearVelocity; description (ours): copies the observed fields in order.
+void Projectile_GetLinearVelocity(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[99];
     dest[1] = src[100];
     dest[2] = src[101];
@@ -5905,7 +5905,7 @@ struct Projectile {
     bool Check3DLoaded();
 };
 
-// Tells whether the object's sound should start now.  src: reasoned name
+// Tells whether the object's sound should start now.  src: PDB 1.10.155 (name)
 bool Projectile::Check3DLoaded()
 {
     uint8_t bit8 = (uint8_t)(uiFlags >> 8) & 1;
@@ -8055,7 +8055,7 @@ extern unsigned int iProjectileMaxRefCount_uValue_str;
 
 struct ProjectileVTable {
     char pad[0x6e8];
-    bool (*isAvailable)(void* self);
+    bool (*ShouldBeLimited)(void* self);
 };
 
 struct RefObjVTable {
@@ -8114,7 +8114,7 @@ int Projectile_lambda_8640bcf2_operator_call(LambdaCtx* self, Projectile** arPro
             (((unsigned char)(projectile->uiFlags.value >> 25) & 1) && (projectile->ImpactsA_iSize == 0 || ((unsigned char)(projectile->uiFlags.value >> 22) & 1)))) {
             Projectile_Manager_DeleteProjectile(mgr, projectile);
             *arRemove = true;
-        } else if (projectile->vtable->isAvailable(projectile)) {
+        } else if (projectile->vtable->ShouldBeLimited(projectile)) {
             BSTArray_Add_Projectile(&self->__this->LimitedA_pBuffer, arProjectile);
             if (self->__this->LimitedA_iSize > iProjectileMaxRefCount_uValue_str) {
                 Projectile* front = (Projectile*)self->__this->LimitedA_pBuffer[0];
@@ -8694,9 +8694,9 @@ struct ObjectVTable {
     void* unk330;
     void* unk338;
     void* unk340;
-    int (*fn348)(void*);   // 0x348
+    int (*GetCastingType)(void*);   // 0x348
     void* unk350;          // 0x350
-    int (*fn358)(void*);   // 0x358
+    int (*GetDelivery)(void*);   // 0x358
 };
 
 struct Object {
@@ -8712,8 +8712,8 @@ struct Pair {
 int Projectile_lambda_00d81bc3_operator_call(Pair* self, Object* apEnch)
 {
     if (apEnch != 0) {
-        if (apEnch->vtable->fn348(apEnch) == 1) {
-            if (apEnch->vtable->fn358(apEnch) == 1) {
+        if (apEnch->vtable->GetCastingType(apEnch) == 1) {
+            if (apEnch->vtable->GetDelivery(apEnch) == 1) {
                 TESObjectREFR_QuickRelease_MagicItem(*self->spshooter, apEnch, *self->pcollideeActor, 0);
             }
         }
@@ -9174,10 +9174,11 @@ uint32_t Projectile_lambda_05db31bb_operator_call(Functor* self, Form** arEquipp
 }   // namespace ns_Projectile_lambda_05db31bb_operator_call
 
 // @f4 0x140fdaf60  bscore/BSTArray.inl:629
+// src: PDB 1.10.155 name BSTArray::Add.
 extern void BSTArray_ConstructItems_WobbleControl(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
-uint32_t InsertHeapArrayValueOfSize40(uint8_t* fields, const void* value) {
+uint32_t BSTArray_WobbleControl_BSTArrayHeapAllocator_Add_Projectile_ptr(uint8_t* fields, const void* value) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
@@ -10312,9 +10313,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -10336,13 +10337,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_198dabe5(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = Projectile_lambda_198dabe5_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -10363,9 +10364,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -10387,13 +10388,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_3951ba7e(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = Projectile_lambda_3951ba7e_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -11018,7 +11019,7 @@ void ProjectileArray::BSTArray_dtor_BSPointerHandleSmartPointer_Projectile()
 // @f4 0x140fdd0d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_dtor {
 // An intrusively reference-counted object; slot 1 is the deleting virtual.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiRefObject {
     virtual void Unknown00();
     virtual void DeleteThis();
@@ -13098,7 +13099,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pro
 
 // @f4 0x142be8c10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Projectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Projectile()
 {
@@ -13107,7 +13108,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Projectile(
 
 // @f4 0x142be8c20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Projectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Projectile()
 {
@@ -13116,7 +13117,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Proje
 
 // @f4 0x142be8c30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Projectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Projectile()
 {
@@ -13125,7 +13126,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Projectile()
 
 // @f4 0x142be8c40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Projectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Projectile()
 {
@@ -13134,7 +13135,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Projectile()
 
 // @f4 0x142be8c50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Projectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Projectile()
 {
@@ -13143,7 +13144,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Projectile()
 
 // @f4 0x142be8c60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Projectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Projectile()
 {
@@ -13403,7 +13404,7 @@ void atexit_Projectile_spPreCachedShape3S()
 
 // @f4 0x142be8eb0
 namespace ns_atexit_ProjectilePowerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ProjectilePowerStr'
 
 extern char ProjectilePowerStr;
 void BSFixedString_dtor(void *object);
@@ -13413,7 +13414,7 @@ void atexit_ProjectilePowerStr() { BSFixedString_dtor(&ProjectilePowerStr); }
 
 // @f4 0x142be8ec0
 namespace ns_atexit_ProjectilePowerStrFloat {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ProjectilePowerStrFloat'
 
 extern char ProjectilePowerStrFloat;
 void BSFixedString_dtor(void *object);

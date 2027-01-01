@@ -284,7 +284,7 @@ class IMovementState
     virtual void DoGetMovementPitch();
     virtual void DoGetLookingHeight();
     virtual void DoGetPathingRadius();
-    virtual void GetMovementParameters(BSTSmartPointer<MovementParameters, BSTSmartPointerIntrusiveRefCount>& arspParameters) const;
+    virtual void DoMakeDefaultMovementParameters(BSTSmartPointer<MovementParameters, BSTSmartPointerIntrusiveRefCount>& arspParameters) const;
 };
 
 class IMovementFormIDObject
@@ -472,7 +472,7 @@ void MovementAgentPathFollowerStandard::SetNewPath(
         if (!spRequest->spMovementParameters)
         {
             BSTSmartPointer<MovementParameters, BSTSmartPointerIntrusiveRefCount> spmovementParameters;
-            pMovementController->GetMovementParameters(spmovementParameters);
+            pMovementController->DoMakeDefaultMovementParameters(spmovementParameters);
             spRequest->spMovementParameters = spmovementParameters;
         }
 
@@ -910,7 +910,7 @@ struct IMovementState {
     virtual void unresolved_vfunc_28();
     virtual void unresolved_vfunc_29();
     virtual void unresolved_vfunc_30();
-    virtual bool IsSprinting() const; // +0xf8
+    virtual bool DoGetSprinting() const; // +0xf8
 };
 
 struct BSPathingFaceTarget {
@@ -1199,10 +1199,10 @@ bool MovementAgentPathFollowerStandard::PickPathEndIdle() {
             spRequest->spDefaultParameters ? spRequest->spDefaultParameters
                                            : GetState().DoGetDefaultMovementParameters();
         float fspeedToRequestFromC = MovementUtils::DenormalizeSpeed(pParams->GetSpeed(), idleSelectionData.Speeds,
-                                                              GetState().IsSprinting());
+                                                              GetState().DoGetSprinting());
         // Q14: direct .pPtr avoids hoisting the smart-pointer operator->() call ahead of GetState().IsSprinting().
         float fspeedAtGoalC = MovementUtils::DenormalizeSpeed(spRequest.pPtr->Goal.fNormalizedSpeedAtGoal,
-                                                             idleSelectionData.Speeds, GetState().IsSprinting());
+                                                             idleSelectionData.Speeds, GetState().DoGetSprinting());
         const IMovementParameters *pAccelParams =
             spRequest->spDefaultParameters ? spRequest->spDefaultParameters
                                            : GetState().DoGetDefaultMovementParameters();
@@ -1377,14 +1377,14 @@ static __forceinline void normalize(NiPoint3A &direction) {
 // The state dispatch uses point outputs and Boolean queries in slots 3, 4, 9, 22 and 24.
 struct MovementStateMethods {
     void *identity[3];
-    void (*getLocation)(IMovementState *, NiPoint3 &);
-    void (*getEulerAngles)(IMovementState *, NiPoint3 &);
+    void (*DoGetLocation)(IMovementState *, NiPoint3 &);
+    void (*DoGetEulerAngles)(IMovementState *, NiPoint3 &);
     void *speeds[4];
-    void (*getMovementRotation)(IMovementState *, NiPoint3 &);
+    void (*DoGetMovementRotation)(IMovementState *, NiPoint3 &);
     void *dimensions[12];
-    bool (*useVelocityObstacles)(IMovementState *);
+    bool (*DoGetUseVelocityObstacles)(IMovementState *);
     void *collisionFilter;
-    bool (*canRotate)(IMovementState *);
+    bool (*DoCanRotate)(IMovementState *);
 };
 static inline const MovementStateMethods *stateMethods(IMovementState *state) {
     return *reinterpret_cast<const MovementStateMethods *const *>(state);
@@ -1431,7 +1431,7 @@ struct IMovementControllerRegisterInterface {
 struct IMovementParameters {
     struct Methods {
         void *destructor;
-        float (*normalizedSpeed)(IMovementParameters *);
+        float (*GetMaxSpeed)(IMovementParameters *);
     } *methods;
 };
 struct BSPathingRequest {
@@ -1481,18 +1481,18 @@ bool MovementAgentPathFollowerStandard::ShouldRotateTowardsMovementVector(
     bool rotate = false;
     IMovementMotionDrivenControl *control = query<IMovementMotionDrivenControl>(IMovementMotionDrivenControl_TypeString);
     bool allowed = !control || control->allowRotation();
-    if (spPath && stateMethods(pMovementState)->canRotate(pMovementState) && allowed) {
+    if (spPath && stateMethods(pMovementState)->DoCanRotate(pMovementState) && allowed) {
         bool canStrafe = IMovementState_CanStrafe(pMovementState);
         IMovementQueryState *pqueryState = query<IMovementQueryState>(IMovementQueryState_TypeString);
         bool faceTarget = pqueryState && pqueryState->faceTarget()->HasFaceTarget();
         bool bhasSpeedC = IMovementState_RequestedMoving(pMovementState);
         __declspec(align(16)) NiPoint3A location(NiPoint3::ZERO);
-        stateMethods(pMovementState)->getLocation(pMovementState, location);
+        stateMethods(pMovementState)->DoGetLocation(pMovementState, location);
         __declspec(align(16)) NiPoint3A movementRotation(NiPoint3::ZERO);
-        stateMethods(pMovementState)->getEulerAngles(pMovementState, movementRotation);
+        stateMethods(pMovementState)->DoGetEulerAngles(pMovementState, movementRotation);
         if (bhasSpeedC) {
             __declspec(align(16)) NiPoint3A movementVector;
-            stateMethods(pMovementState)->getMovementRotation(pMovementState, movementVector);
+            stateMethods(pMovementState)->DoGetMovementRotation(pMovementState, movementVector);
             movementRotation = _mm_add_ps(_mm_load_ps(&movementRotation.x), _mm_load_ps(&movementVector.x));
         }
         __declspec(align(16)) NiPoint3A pathDirection(NiPoint3::ZERO);
@@ -1512,7 +1512,7 @@ bool MovementAgentPathFollowerStandard::ShouldRotateTowardsMovementVector(
             else if (fdeltaAngle < -pi)
                 fdeltaAngle = fmodf(fdeltaAngle - (-pi), 2 * pi) + pi;
             rotate = fabsf(fdeltaAngle) >= (bhasSpeedC ? MaxAngleToConsiderFacingPathWhileMovingSC : fMaxAngleToConsiderForwardC_MovementAgentPathFollowerStandard) && (!canStrafe || !faceTarget);
-            if (rotate && spRequest && stateMethods(pMovementState)->useVelocityObstacles(pMovementState)) {
+            if (rotate && spRequest && stateMethods(pMovementState)->DoGetUseVelocityObstacles(pMovementState)) {
                 IMovementQueryActorAvoidance *queryObstacles = query<IMovementQueryActorAvoidance>(IMovementQueryActorAvoidance_TypeString);
                 if (queryObstacles) {
                     BSTObjectArena sphereObstacles;
@@ -1520,7 +1520,7 @@ bool MovementAgentPathFollowerStandard::ShouldRotateTowardsMovementVector(
                         normalize(pathDirection);
                         IMovementParameters *params = spRequest->spDefaultParameters;
                         IMovementState *state = pMovementState;
-                        float speed = IMovementState_DenormalizeSpeed(state, params->methods->normalizedSpeed(params));
+                        float speed = IMovementState_DenormalizeSpeed(state, params->methods->GetMaxSpeed(params));
                         pathDirection = _mm_mul_ps(pathDirection, _mm_set1_ps(speed));
                         float fminTOI = FLT_MAX;
                         rotate = MovementPlannerArbiter_CheckVelocityAgainstMovingSpheres(sphereObstacles, location, pathDirection, false, fminTOI) ||

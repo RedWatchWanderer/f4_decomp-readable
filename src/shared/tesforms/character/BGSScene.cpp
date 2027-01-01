@@ -1593,7 +1593,7 @@ struct IdArray
 };
 
 // The object this function belongs to: two inline id arrays and the pointer to
-// the shared owner that holds the live ones.  src: reasoned name
+// the shared owner that holds the live ones.  src: PDB 1.10.155 (name)
 struct BGSScene
 {
     uint8_t pad00[0x48];  // 0x00
@@ -1612,7 +1612,7 @@ extern "C" IdArray* BGSScene_GetActorProgressionFlags(void* owner);
 
 // Finds the key's position in the id array, then reads the two flag bits that
 // belong to the slot and returns 1 for the first set bit, 2 for the second, or
-// 0 when neither is set.  src: reasoned name
+// 0 when neither is set.  src: PDB 1.10.155 (name)
 uint32_t BGSScene::GetSceneProgressionType(uint32_t aiAliasID, uint32_t aeAction)
 {
     void* owner = pTemplateScene;
@@ -2357,7 +2357,7 @@ bool BGSScene::CanActorsRunScene() {
 // @f4 0x14058d740  shared/tesforms/character/BGSScene.cpp:1442
 uint64_t BSTArray_ForEach_CalculateActorScenePackageFunctor(uint64_t, uint64_t);
 
-uint64_t BGSScene_CheckforScenePackage(uint64_t self, uint64_t apActor)
+void BGSScene_CheckforScenePackage(uint64_t self, uint64_t apActor)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -2366,8 +2366,7 @@ uint64_t BGSScene_CheckforScenePackage(uint64_t self, uint64_t apActor)
     LocalHelperState1 localState1;
     localState1.value2 = apActor;
     localState1.value1 = self;
-    const uint64_t callResult1 = BSTArray_ForEach_CalculateActorScenePackageFunctor((self + 0x90), reinterpret_cast<uintptr_t>(&localState1));
-    return callResult1;
+    BSTArray_ForEach_CalculateActorScenePackageFunctor((self + 0x90), reinterpret_cast<uintptr_t>(&localState1));
 }
 
 // @f4 0x14058d770  shared/tesforms/character/BGSScene.cpp:1451
@@ -2518,7 +2517,7 @@ struct BGSScene_SetCurrentActionCompleteFunctor {
 extern "C" int32_t BGSScene_SetCurrentActionCompleteFunctor_operator_call(BGSScene_SetCurrentActionCompleteFunctor* pContext, void* pElement);
 
 // Visits the elements until one of them stops the walk.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BGSScene::SetCurrentActionComplete(TESObjectREFR* apRef, int32_t aeType)
 {
     BGSScene_SetCurrentActionCompleteFunctor func;
@@ -2608,11 +2607,11 @@ float BGSScene_GetSceneActionPercent(void* object)
 
 // @f4 0x14058e530  shared/tesforms/character/BGSScene.cpp:2852
 namespace ns_BGSScene_ScriptCallback {
-uint64_t TESForm_GetFormByNumericID();
+uint64_t TESForm_GetFormByNumericID(unsigned int);
 
-void BGSScene_ScriptCallback()
+void BGSScene_ScriptCallback(unsigned int auiSceneId)
 {
-    const uint64_t callResult1 = TESForm_GetFormByNumericID();
+    const uint64_t callResult1 = TESForm_GetFormByNumericID(auiSceneId);
     if (callResult1 == 0) {
         return;
     }
@@ -5328,7 +5327,7 @@ struct RefBlock;
 struct RefBlockVtable
 {
     void* m_pUnused;
-    void (*m_pDeleteThis)(RefBlock* self);  // src: PDB 1.10.155
+    void (*DeleteThis)(RefBlock* self);  // src: PDB 1.10.155
 };
 
 struct RefBlock
@@ -5375,7 +5374,7 @@ int BGSScene_lambda_ed088ae5_operator_call(ClosestActorFunctor* self, unsigned i
             }
             RefBlock* ref = reinterpret_cast<RefBlock*>(reinterpret_cast<char*>(target) + 0x20);
             if ((_InterlockedDecrement(&ref->m_iRefCount) & 0x3FF) == 0)
-                ref->m_pVtable->m_pDeleteThis(ref);
+                ref->m_pVtable->DeleteThis(ref);
         }
     }
     return BSContainer::Continue;
@@ -8523,14 +8522,14 @@ uint32_t BGSScene::BGSScene_QGamePause() const
 }   // namespace ns_BGSScene_QGamePause
 
 // @f4 0x140595cb0  shared/tesforms/character/TESQuest.h:329
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t ShiftRightWordAtF4ByF(const layout::TESQuest* fields) {
+// src: PDB 1.10.155 name TESQuest::QHasDialogueData; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t TESQuest_QHasDialogueData(const layout::TESQuest* fields) {
     return static_cast<uint32_t>(fields->data.usFlags) >> 0xf;
 }
 
 // @f4 0x140595cc0  shared/tesforms/character/BGSSceneAction.h:134
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskDwordAt18By3FFFFFFF(const uint32_t* fields) {
+// src: PDB 1.10.155 name BGSSceneAction::QID; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t BGSSceneAction_QID(const uint32_t* fields) {
     return static_cast<uint32_t>(fields[6]) & 0x3fffffff;
 }
 
@@ -9412,8 +9411,8 @@ namespace ns_init_BGSScene_AllKeywordDataMap {
 extern uint8_t atexit_BGSScene_AllKeywordDataMap;
 void* atexit_atonexit(void*);
 
-void* init_BGSScene_AllKeywordDataMap(void) {
-    return atexit_atonexit(&atexit_BGSScene_AllKeywordDataMap);
+void init_BGSScene_AllKeywordDataMap(void) {
+    atexit_atonexit(&atexit_BGSScene_AllKeywordDataMap);
 }
 }   // namespace ns_init_BGSScene_AllKeywordDataMap
 
@@ -9422,8 +9421,8 @@ namespace ns_init_BGSScene_AllQuestStageDataMap {
 extern uint8_t atexit_BGSScene_AllQuestStageDataMap;
 void* atexit_atonexit(void*);
 
-void* init_BGSScene_AllQuestStageDataMap(void) {
-    return atexit_atonexit(&atexit_BGSScene_AllQuestStageDataMap);
+void init_BGSScene_AllQuestStageDataMap(void) {
+    atexit_atonexit(&atexit_BGSScene_AllQuestStageDataMap);
 }
 }   // namespace ns_init_BGSScene_AllQuestStageDataMap
 
@@ -9432,8 +9431,8 @@ namespace ns_init_BGSScene_DialogueCameraDistanceOverrideMap {
 extern uint8_t atexit_BGSScene_DialogueCameraDistanceOverrideMap;
 void* atexit_atonexit(void*);
 
-void* init_BGSScene_DialogueCameraDistanceOverrideMap(void) {
-    return atexit_atonexit(&atexit_BGSScene_DialogueCameraDistanceOverrideMap);
+void init_BGSScene_DialogueCameraDistanceOverrideMap(void) {
+    atexit_atonexit(&atexit_BGSScene_DialogueCameraDistanceOverrideMap);
 }
 }   // namespace ns_init_BGSScene_DialogueCameraDistanceOverrideMap
 
@@ -9444,7 +9443,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScene() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScene() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -9453,7 +9452,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSce
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScene);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScene);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScene
 
@@ -9461,8 +9460,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSce
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSScene(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSScene(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429d4bd0  bscore/bstsingleton.h:138
@@ -9502,8 +9501,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSc
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScene;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScene(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScene);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScene(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScene);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScene
 
@@ -9512,8 +9511,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSScene;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSScene(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSScene);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSScene(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSScene);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSScene
 
@@ -9522,8 +9521,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSce
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScene;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScene(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScene);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScene(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScene);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScene
 
@@ -9531,8 +9530,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScene(void
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSScene;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSScene(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSScene);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSScene(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSScene);
 }
 
 // @f4 0x1429d4c60  bsresource/bsresourcestreamer.h:162
@@ -9540,8 +9539,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSScene
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSScene;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSScene(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSScene);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSScene(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSScene);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSScene
 
@@ -9550,8 +9549,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScene {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScene;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScene(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScene);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScene(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScene);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScene
 
@@ -9560,8 +9559,8 @@ namespace ns_init_BGSScene_PlayerDialogueDistanceOverrideMap {
 extern uint8_t atexit_BGSScene_PlayerDialogueDistanceOverrideMap;
 void* atexit_atonexit(void*);
 
-void* init_BGSScene_PlayerDialogueDistanceOverrideMap(void) {
-    return atexit_atonexit(&atexit_BGSScene_PlayerDialogueDistanceOverrideMap);
+void init_BGSScene_PlayerDialogueDistanceOverrideMap(void) {
+    atexit_atonexit(&atexit_BGSScene_PlayerDialogueDistanceOverrideMap);
 }
 }   // namespace ns_init_BGSScene_PlayerDialogueDistanceOverrideMap
 
@@ -9570,8 +9569,8 @@ namespace ns_init_BGSScene_PlayerDialogueFOVOverrideMap {
 extern uint8_t atexit_BGSScene_PlayerDialogueFOVOverrideMap;
 void* atexit_atonexit(void*);
 
-void* init_BGSScene_PlayerDialogueFOVOverrideMap(void) {
-    return atexit_atonexit(&atexit_BGSScene_PlayerDialogueFOVOverrideMap);
+void init_BGSScene_PlayerDialogueFOVOverrideMap(void) {
+    atexit_atonexit(&atexit_BGSScene_PlayerDialogueFOVOverrideMap);
 }
 }   // namespace ns_init_BGSScene_PlayerDialogueFOVOverrideMap
 
@@ -9627,10 +9626,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSScene {
 extern float fHk2BSScaleSC_BGSScene;
 extern float fBS2HkScaleSC_BGSScene;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSScene()
+void init_bhkConvert_fBS2HkScaleSC_BGSScene()
 {
     fBS2HkScaleSC_BGSScene = 1.0f / fHk2BSScaleSC_BGSScene;
-    return 1.0f / fHk2BSScaleSC_BGSScene;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSScene
 
@@ -9749,7 +9747,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSScene()
 
 // @f4 0x142b6dcc0
 namespace ns_atexit_BGSScene_AllKeywordDataMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSScene::AllKeywordDataMap'
 
 extern char BGSScene_AllKeywordDataMap_at_8;
 void BSTScatterTableBase_dtor_BGSScene_BGSKeywordForm(void *object);
@@ -9759,7 +9757,7 @@ void atexit_BGSScene_AllKeywordDataMap() { BSTScatterTableBase_dtor_BGSScene_BGS
 
 // @f4 0x142b6dcd0
 namespace ns_atexit_BGSScene_AllQuestStageDataMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSScene::AllQuestStageDataMap'
 
 extern char BGSScene_AllQuestStageDataMap_at_8;
 void BSTScatterTableBase_dtor_BGSScene_SCENE_QUESTSTAGEDATA(void *object);
@@ -9769,7 +9767,7 @@ void atexit_BGSScene_AllQuestStageDataMap() { BSTScatterTableBase_dtor_BGSScene_
 
 // @f4 0x142b6dce0
 namespace ns_atexit_BGSScene_DialogueCameraDistanceOverrideMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSScene::DialogueCameraDistanceOverrideMap'
 
 extern char BGSScene_DialogueCameraDistanceOverrideMap_at_8;
 void BSTScatterTableBase_dtor_BGSScene_float_BSTScatterTableHeapAllocator(void *object);
@@ -9780,7 +9778,7 @@ void atexit_BGSScene_DialogueCameraDistanceOverrideMap() { BSTScatterTableBase_d
 // @f4 0x142b6dcf0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -9795,7 +9793,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6dd50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScene {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScene()
 {
@@ -9804,7 +9802,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScene()
 
 // @f4 0x142b6dd60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSScene {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSScene()
 {
@@ -9813,7 +9811,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSc
 
 // @f4 0x142b6dd70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScene {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScene()
 {
@@ -9822,7 +9820,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScene()
 
 // @f4 0x142b6dd80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSScene {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSScene()
 {
@@ -9831,7 +9829,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSScene()
 
 // @f4 0x142b6dd90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSScene {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSScene()
 {
@@ -9840,7 +9838,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSScene()
 
 // @f4 0x142b6dda0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScene {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScene()
 {
@@ -9849,7 +9847,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScene()
 
 // @f4 0x142b6ddb0
 namespace ns_atexit_BGSScene_PlayerDialogueDistanceOverrideMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSScene::PlayerDialogueDistanceOverrideMap'
 
 extern char BGSScene_PlayerDialogueDistanceOverrideMap_at_8;
 void BSTScatterTableBase_dtor_BGSScene_float_BSTScatterTableHeapAllocator(void *object);
@@ -9859,7 +9857,7 @@ void atexit_BGSScene_PlayerDialogueDistanceOverrideMap() { BSTScatterTableBase_d
 
 // @f4 0x142b6ddc0
 namespace ns_atexit_BGSScene_PlayerDialogueFOVOverrideMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSScene::PlayerDialogueFOVOverrideMap'
 
 extern char BGSScene_PlayerDialogueFOVOverrideMap_at_8;
 void BSTScatterTableBase_dtor_BGSScene_float_BSTScatterTableHeapAllocator(void *object);
@@ -9869,7 +9867,7 @@ void atexit_BGSScene_PlayerDialogueFOVOverrideMap() { BSTScatterTableBase_dtor_B
 
 // @f4 0x142b6ddd0
 namespace ns_atexit_SceneResultsCallBack_sCallbackTypeC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::SceneResultsCallBack::sCallbackTypeC'
 
 extern char SceneResultsCallBack_sCallbackTypeC;
 void BSFixedString_dtor(void *object);

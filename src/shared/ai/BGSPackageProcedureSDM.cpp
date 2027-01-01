@@ -5109,7 +5109,7 @@ void MemoryManager_Deallocate(void* pool, void* block, int flags);
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
-// src: reasoned name (an exec-state creator scalar deleting destructor; the base IBSTCreator destructor is inline)
+// Original: AutoRegisterCreator<BGSProcedureEatExecState,BGSProcedureTreeExecStateFactory>::scalar deleting destructor. src: reasoned name (an exec-state creator scalar deleting destructor; the base IBSTCreator destructor is inline)
 IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureEatExecState(IBSTCreator<IProcedureTreeExecState>* creator, uint32_t flags)
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
@@ -10282,7 +10282,7 @@ void BGSProcedureDoneExecState::CleanUp()
 // @f4 0x1406bd210  shared/ai/BGSProcedureTree.h:236
 struct VirtualObject {
   virtual void Unknown00();
-  virtual void Unknown08();
+  virtual void CleanUp();
 };
 
 struct Holder {
@@ -10293,7 +10293,7 @@ struct Holder {
 void BGSProcedureTreeOneChildExecState_CleanUp(Holder *holder) {
   VirtualObject *object = holder->object;
   if (object) {
-    object->Unknown08();
+    object->CleanUp();
   }
 }
 

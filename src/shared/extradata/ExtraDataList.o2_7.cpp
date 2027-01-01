@@ -228,8 +228,8 @@ class TESTopic;
 class DialogueItem;
 struct ExtraSayToTopicInfo : BSExtraData
 {
-    TESTopic* pTopic;               // 18 src: reasoned name
-    DialogueItem* pItem;           // 20 src: reasoned name
+    TESTopic* pTopic;               // 18 src: PDB 1.10.155 (name)
+    DialogueItem* pItem;           // 20 src: PDB 1.10.155 (name)
 };
 
 // The extra data of type 0x32 (active effects).  src: reasoned name (layout from the code)

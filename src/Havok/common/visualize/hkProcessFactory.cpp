@@ -292,7 +292,7 @@ template hkArray<hkProcessFactory::ProcessIdPair, hkContainerHeapAllocator>::~hk
 
 // @f4 0x1419d13d0  Havok/common/visualize/hkProcessFactory.h:28
 namespace ns_hkProcessFactory_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -368,7 +368,7 @@ void hkProcessFactory_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkProcessFactory_operator_delete
 

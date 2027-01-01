@@ -547,20 +547,20 @@ const BSFixedString& FffTriFileDataS::GetSMName(unsigned int auiIndex) const
 }   // namespace ns_FffTriFileDataS_GetSMName
 
 // @f4 0x1429359e0  bscore/BSScrapArray.inl:48
-void BSTArray_char_BSScrapArrayAllocator_ctor_TriFileIO(void* apThis);
+void BSTArray_char_BSScrapArrayAllocator_ctor_TriFileIO(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_char_ctor_TriFileIO(void* apThis)
+void* BSScrapArray_char_ctor_TriFileIO(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_char_BSScrapArrayAllocator_ctor_TriFileIO(apThis);
+	BSTArray_char_BSScrapArrayAllocator_ctor_TriFileIO(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 
 // @f4 0x142935a00  bscore/BSScrapArray.inl:48
-void BSTArray_ShortVert_BSScrapArrayAllocator_ctor(void* apThis);
+void BSTArray_ShortVert_BSScrapArrayAllocator_ctor(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_ShortVert_ctor(void* apThis)
+void* BSScrapArray_ShortVert_ctor(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_ShortVert_BSScrapArrayAllocator_ctor(apThis);
+	BSTArray_ShortVert_BSScrapArrayAllocator_ctor(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 
@@ -1183,6 +1183,7 @@ template bool BSTArray<ShortVert, BSScrapArrayAllocator>::InitialSetup(unsigned 
 template bool BSTArray<short, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1429365b0  bscore/BSTArray.inl:380
+// src: PDB 1.10.155 name BSTArray::SetSize.
 extern "C" bool BSScrapArrayAllocator_Allocate(void* self, uint32_t count, uint32_t elementSize);
 extern "C" bool BSScrapArrayAllocator_Reallocate(void* self, uint32_t count, uint32_t oldCount,
                               uint32_t unused4, uint32_t unused5, uint32_t elementSize);
@@ -1223,8 +1224,7 @@ static inline void ZeroElements(Element* item, uint32_t difference)
 }
 
 // Resizes the array to the requested element count, clearing the new elements.
-// src: reasoned name
-bool SetElementCount(ElementArray* self, uint32_t count)
+bool BSTArray_FR2Vect3TC_float_BSScrapArrayAllocator_SetSize(ElementArray* self, uint32_t count)
 {
     bool bres = true;
     if (count == 0) {
@@ -1491,7 +1491,7 @@ void init_DEG_90_TriFileIO()
 }
 
 // @f4 0x142c0bee0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Generic_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Generic_object;
@@ -1502,7 +1502,7 @@ void atexit_std_Error_objects_int_Generic_object_TriFileIO()
 }
 
 // @f4 0x142c0bef0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Iostream_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Iostream_object;
@@ -1513,7 +1513,7 @@ void atexit_std_Error_objects_int_Iostream_object_TriFileIO()
 }
 
 // @f4 0x142c0bf00
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_System_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_System_object;

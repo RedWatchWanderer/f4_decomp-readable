@@ -27,6 +27,9 @@
 #include "BSScrapArray.inl"
 #include "BSTScatterTable.h"
 
+template <class T, class Allocator> class BSTArray;
+class BGSCollisionLayer;
+
 // @f4 0x1404a6c00  shared/tesforms/gameplay/BGSCollisionLayer.cpp:35
 namespace ns_BGSCollisionLayer_ctor {
 extern "C" void* BGSCollisionLayer_vftable_TESForm;
@@ -629,11 +632,11 @@ const BGSCollisionLayer* BGSCollisionLayer::GetCollisionLayerFromIndex(unsigned 
 }   // namespace ns_BGSCollisionLayer_GetCollisionLayerFromIndex
 
 // @f4 0x1404a7390  bscore/BSScrapArray.inl:84
-void BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_ctor(void* apThis);
+void BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_ctor(void* apThis, const BSTArray<BGSCollisionLayer*,BSTArrayHeapAllocator>&);
 
-void* BSScrapArray_BGSCollisionLayer_ctor(void* apThis)
+void* BSScrapArray_BGSCollisionLayer_ctor(void* apThis, const BSTArray<BGSCollisionLayer*,BSTArrayHeapAllocator>& aCopy)
 {
-	BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_ctor(apThis);
+	BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_ctor(apThis, aCopy);
 	return apThis;
 }
 
@@ -1111,11 +1114,12 @@ class BGSCollisionLayer;
 template BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableEntry* BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableEntry*);
 
 // @f4 0x1404a8260  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSCollisionLayer factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSCollisionLayerFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSCollisionLayer_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
 }
@@ -1241,7 +1245,7 @@ void init_sCollisionLayerFactory()
 
 // @f4 0x142b6b830
 namespace ns_atexit_CollisionLayerMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CollisionLayerMap'
 
 extern char CollisionLayerMap_at_8;
 void BSTScatterTableBase_dtor_BGSCollisionLayer(void *object);

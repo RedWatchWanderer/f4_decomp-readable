@@ -906,7 +906,7 @@ public:
     virtual int GetFullNameLength();
 };
 
-bool ByteAt28HasMaskBitsWith27(const unsigned char* p);
+bool TESObjectLAND_IsLandAltered(const unsigned char* p);
 bool TESWorldSpace_CantTravelFrom(void* world);
 bool TESWorldSpace_GetCantWaitHere(void* world);
 void* ExtraDataList_GetExtraData(void* extraList, unsigned char type);
@@ -947,7 +947,7 @@ bool TESObjectCELL::TESObjectCELL_IsDefault()
     if (ReferencesA_iSize != 0)
         goto fail;
     if (pCellLand) {
-        if (ByteAt28HasMaskBitsWith27(pCellLand))
+        if (TESObjectLAND_IsLandAltered(pCellLand))
             goto fail;
     }
     bool b = false;
@@ -1189,7 +1189,7 @@ __int64 TESObjectCELL_QueueAttachChild(__int64, __int64, int);
 __int64 TESWorldSpace_GetPortalGraph(__int64);
 __int64 BSPortalGraph_DetachAlwaysRenderChild(__int64, __int64);
 
-__int64 AttachToStaticOrActorNode(TESObjectCELL* apCell, TESObjectREFR* apRef, NiAVObject* apChild)
+void AttachToStaticOrActorNode(TESObjectCELL* apCell, TESObjectREFR* apRef, NiAVObject* apChild)
 {
     layout::LOADED_CELL_DATA* v1004;
     layout::NiNode* poldParentNode;
@@ -1281,7 +1281,6 @@ __int64 AttachToStaticOrActorNode(TESObjectCELL* apCell, TESObjectREFR* apRef, N
         v1015 = (__int64)BSPortalGraph_DetachAlwaysRenderChild((__int64)(v1045), (__int64)(v1044));
     }
     L1403c8bb4:;
-    return (__int64)(v1015);
 }
 
 // @f4 0x1403d6950  shared/tesforms/world/TESObjectCELL.cpp:7152

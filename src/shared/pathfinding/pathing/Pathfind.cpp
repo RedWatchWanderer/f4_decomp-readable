@@ -789,7 +789,7 @@ struct LookupKey {
     uint32_t second;  // 0x04
 };
 
-// The object that supplies the first key half at 0x14.  src: reasoned name
+// The object that supplies the first key half at 0x14.  src: PDB 1.10.155 (name)
 struct TESWorldSpace {
     char pad00[0x14];
     uint32_t iFormID;  // 0x14
@@ -1742,7 +1742,7 @@ extern "C" bool BSPathingLocation_ResolveNavMeshInfo(void* object);
 extern "C" bool Pathing_CheckNavmeshesConnected(void* owner, void* first, void* second);
 
 // The state object whose first field at +0x10 is used.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSPathingLocation {
     char pad0[0x10];
     void* pNavMesh;  // +0x10
@@ -1853,7 +1853,7 @@ float Pathing_GetExteriorCellWidth()
 
 // @f4 0x14076c070  shared/pathfinding/pathing/Pathfind.cpp:1974
 namespace ns_Pathing_GetPathingCell_TESObjectREFR {
-// Pathing_GetPathingCell_TESObjectREFR: 186 bytes.
+// Pathing::GetPathingCell: 186 bytes.
 // Real name (PC_PDB_2019): Pathing::GetPathingCell
 // Declaration: bool Pathing::GetPathingCell(TESObjectREFR const* apRef, BSTSmartPointer<BSPathingCell,BSTSmartPointerIntrusiveRefCount>& aspRetCell)
 // Decorated: ?GetPathingCell@Pathing@@QEAA_NPEBVTESObjectREFR@@AEAV?$BSTSmartPointer@VBSPathingCell@@UBSTSmartPointerIntrusiveRefCount@@@@@Z
@@ -3580,7 +3580,7 @@ uint32_t Find_PathingCell(const BSTArray* arArray, const PathingCellInfo* arValu
 
 // @f4 0x14076e270  bscore/bstarrayalg.h:226
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
-// src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
+// src: PDB 1.10.155 name Find; description (ours): layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct PointerBlock {
     void* items[32];
     PointerBlock* next;
@@ -3620,8 +3620,8 @@ struct SegmentedPointerArray {
     }
 };
 
-// src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value,
+// description (ours): (index of the element equal to *value in read order, -1 when absent)
+int Find_BSTSmartPointer_BSNavmesh_ArrayEqualFunctor_BSTSmartPointer_BSNavmesh(SegmentedPointerArray* array, void* const* value,
     const ArrayEqualFunctor<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount> >& arFunctor)
 {
     unsigned int iretIndex = 0;
@@ -5465,12 +5465,13 @@ uint32_t SortedFind_BSNavmeshInfo_BSScrapArrayAllocator(BSTArray_BSNavmeshInfo_p
 namespace ns_SortedInsert_BSNavmeshInfo {
 class SortedArray;
 
-extern int32_t FindFirstGreaterEqualSorted_BSNavmeshInfo(const SortedArray* entries, const uint64_t& entry);
+extern int32_t FindFirstGreaterEqualSorted_BSNavmeshInfo(const SortedArray* entries, const uint64_t& entry,
+    const ArrayQuickSortFunctor<BSNavmeshInfo const*>&);
 extern void BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Insert(SortedArray* entries, uint32_t index, const uint64_t& entry);
 
-int32_t SortedInsert_BSNavmeshInfo(SortedArray* arArray, const uint64_t& arValue)
+int32_t SortedInsert_BSNavmeshInfo(SortedArray* arArray, const uint64_t& arValue, const ArrayQuickSortFunctor<BSNavmeshInfo const*>& arFunctor)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_BSNavmeshInfo(arArray, arValue);
+    const int32_t index = FindFirstGreaterEqualSorted_BSNavmeshInfo(arArray, arValue, arFunctor);
     if (index != -1)
         BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Insert(arArray, index, arValue);
     return index;
@@ -5600,11 +5601,11 @@ BSPathfindingTemporary_PathingRequestSafeStraightLine* BSPathfindingTemporary_Pa
 }   // namespace ns_BSPathfindingTemporary_PathingRequestSafeStraightLine_ctor
 
 // @f4 0x140772240  bscore/BSScrapArray.inl:48
-void BSTArray_float_BSScrapArrayAllocator_ctor_Pathfind(void* apThis);
+void BSTArray_float_BSScrapArrayAllocator_ctor_Pathfind(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_float_ctor_Pathfind(void* apThis)
+void* BSScrapArray_float_ctor_Pathfind(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_float_BSScrapArrayAllocator_ctor_Pathfind(apThis);
+	BSTArray_float_BSScrapArrayAllocator_ctor_Pathfind(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 
@@ -5672,11 +5673,11 @@ BSScrapArray_BSFastNavmeshEdgeHandle* BSScrapArray_BSFastNavmeshEdgeHandle::BSSc
 }   // namespace ns_BSScrapArray_BSFastNavmeshEdgeHandle_ctor_Pathfind
 
 // @f4 0x1407722e0  bscore/BSScrapArray.inl:48
-void BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_uint(void* apThis);
+void BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_uint(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_BSFastNavmeshTriLocation_ctor_uint(void* apThis)
+void* BSScrapArray_BSFastNavmeshTriLocation_ctor_uint(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_uint(apThis);
+	BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_uint(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 
@@ -7638,7 +7639,7 @@ static inline BSTScatterTableEntry* AllocEntries(void* alloc, uint32_t n) {
 }
 
 // Doubles scatter table capacity, clears buckets, and re-inserts active entries.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTScatterTableBase::Rehash()
 {
     uint32_t uioldsize = uiSize;
@@ -8076,7 +8077,7 @@ void init_bhkConvert_vHk2BSScaleSC_Pathfind()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pathfind {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -8092,7 +8093,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bbdfc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Pathfind {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Pathfind()
 {
@@ -8101,7 +8102,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Pathfind()
 
 // @f4 0x142bbdfd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Pathfind {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Pathfind()
 {
@@ -8110,7 +8111,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Pathf
 
 // @f4 0x142bbdfe0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Pathfind {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Pathfind()
 {
@@ -8119,7 +8120,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Pathfind()
 
 // @f4 0x142bbdff0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Pathfind {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Pathfind()
 {
@@ -8128,7 +8129,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Pathfind()
 
 // @f4 0x142bbe000
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Pathfind {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Pathfind()
 {
@@ -8137,7 +8138,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Pathfind()
 
 // @f4 0x142bbe010
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Pathfind {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Pathfind()
 {

@@ -490,32 +490,11 @@ void BSGeometrySegmentData_RegisterStreamables(void)
 
 // @f4 0x141b9c260  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:604
 namespace ns_BSGeometrySegmentData_SaveBinary {
-// BSGeometrySegmentData_SaveBinary: 357 bytes, BSGeometrySegmentData, virtual function slot 30.
+// BSGeometrySegmentData::SaveBinary: 357 bytes, BSGeometrySegmentData, virtual function slot 30.
 // Real name (PC_PDB_2019): BSGeometrySegmentData::SaveBinary
 // src: PC_PDB_2019 0x141b9c260
 
 class NiStream;
-
-// The byte sink a NiStream writes through. The game calls its Write virtual at
-// vtable offset 0x30 and accumulates the returned byte count in a 64-bit field
-// at +0x8.
-struct NiBinaryStream {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Unused4();
-    virtual void Unused5();
-    virtual uint64_t DoWrite(const void* pvData, uint32_t uiSize);  // +0x30
-
-    uint64_t m_uiAbsoluteCurrentPos;  // +0x8
-    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 class NiStream {
 public:
@@ -964,9 +943,9 @@ struct Segment {
 struct BSGeometrySegmentSharedData {
     uint64_t unk00;
     uint64_t SSFFileName_pData;
-    uint32_t uiNumSegments;  // src: reasoned name
-    uint32_t uiTotalNumSegments;          // src: reasoned name
-    uint32_t* pSegmentStarts;    // src: reasoned name
+    uint32_t uiNumSegments;  // src: PDB 1.10.155 (name)
+    uint32_t uiTotalNumSegments;          // src: PDB 1.10.155 (name)
+    uint32_t* pSegmentStarts;    // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 (class name)
@@ -980,12 +959,12 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    BSGeometrySegmentSharedData* spSharedData;  // src: reasoned name
-    Segment* pSegments;              // src: reasoned name
+    BSGeometrySegmentSharedData* spSharedData;  // src: PDB 1.10.155 (name)
+    Segment* pSegments;              // src: PDB 1.10.155 (name)
     uint64_t pSegmentDrawData;
     uint32_t uiNumDraws;
-    uint32_t uiNumSegments;  // src: reasoned name
-    uint32_t uiTotalNumSegments;          // src: reasoned name
+    uint32_t uiNumSegments;  // src: PDB 1.10.155 (name)
+    uint32_t uiTotalNumSegments;          // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x141b9cba0
@@ -1117,7 +1096,7 @@ struct PerSegmentSharedData {
 };
 
 // The per-object index: a name-to-slot map and the entries it names.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSGeometrySegmentSharedData {
     char pad00[0x18];
     uint32_t* pSegmentStarts;       // +0x18
@@ -1132,7 +1111,7 @@ struct Segment {
     uint32_t extra;        // +0x10
 };
 
-// The stream object this lookup runs on.  src: reasoned name
+// The stream object this lookup runs on.  src: PDB 1.10.155 (name)
 struct BSGeometrySegmentData {
     char pad00[0x10];
     BSGeometrySegmentSharedData* spSharedData;      // +0x10
@@ -1155,7 +1134,7 @@ extern "C" uint32_t* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_1
 
 // Looks the argument's name up among the object's entries, from the object's
 // starting slot to the end of its range, and records the relative slot in a
-// freshly allocated record.  src: reasoned name
+// freshly allocated record.  src: PDB 1.10.155 (name)
 void BSGeometrySegmentData::GetSubSegmentIndicesForBone(uint32_t index, void* arBoneName, void* arOutSubSegmentIndices)
 {
     const void* name = BSFixedString_QString(arBoneName);
@@ -2017,8 +1996,8 @@ class BSGeometrySegmentSharedData
 public:
     virtual ~BSGeometrySegmentSharedData();
     uint32_t uiRefCount;
-    uint32_t uiNumSegments;      // not read here; name guessed
-    uint32_t* pSegmentStarts;    // not read here; name guessed
+    uint32_t uiNumSegments;      // not read here; src: PDB 1.10.155 (name)
+    uint32_t* pSegmentStarts;    // not read here; src: PDB 1.10.155 (name)
     uint32_t* pSegmentMap;
 };
 
@@ -2677,7 +2656,7 @@ struct BSGeometrySegmentData {
     void ClearDrawData();
 };
 
-// src: reasoned; clears every bucket and the element count. Name unknown.
+// src: reasoned; clears every bucket and the element count.
 void BSGeometrySegmentData::ClearDrawData()
 {
     memset(pSegmentDrawData, 0, (unsigned long long)uiTotalNumSegments * 8);
@@ -2768,7 +2747,7 @@ inline void BSGeometrySegmentData::MergeOverlappingDraws()
     }
 }
 
-// src: reasoned name (adds a triangle range to the draw list)
+// src: PDB 1.10.155 (name) (adds a triangle range to the draw list)
 void BSGeometrySegmentData::AddRangeToDrawData(uint32_t auiStartIndex, uint32_t auiNumPrimitives)
 {
     const uint32_t uinewStartPrimitive = auiStartIndex / 3;
@@ -4443,7 +4422,7 @@ struct NiStream
 void NiStreamSaveBinary_unsigned_short(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 2);
+    uint64_t value = vo->DoWrite(context, 2);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveBinary_unsigned_short_BSGeometrySegmentData
@@ -4911,8 +4890,8 @@ extern "C" void* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32
 }   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve
 
 // @f4 0x141ba0690  bscore/BSTObjectArena.h:555
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];
@@ -4987,7 +4966,7 @@ void init_BSGeometrySegmentData_ms_RTTI()
 
 // @f4 0x142bfdfd0
 namespace ns_atexit_BSGeometrySegmentFlagData_SegmentBoneDefaultC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSGeometrySegmentFlagData::SegmentBoneDefaultC'
 
 extern char BSGeometrySegmentFlagData_SegmentBoneDefaultC;
 void BSFixedString_dtor(void *object);
@@ -4997,7 +4976,7 @@ void atexit_BSGeometrySegmentFlagData_SegmentBoneDefaultC() { BSFixedString_dtor
 
 // @f4 0x142bfdfe0
 namespace ns_atexit_BSGeometrySegmentFlagData_SegmentBoneDisabledC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSGeometrySegmentFlagData::SegmentBoneDisabledC'
 
 extern char BSGeometrySegmentFlagData_SegmentBoneDisabledC;
 void BSFixedString_dtor(void *object);

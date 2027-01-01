@@ -275,6 +275,7 @@ uint32_t FloatToBits(float value)
 }
 
 // @f4 0x14291dac0
+// src: PDB 1.10.155 name getClipMask.
 // Umbra float vector and axis-aligned box.
 struct UmbraVec3
 {
@@ -291,8 +292,8 @@ inline int SignBit(const float& value, int mask)
     return (*reinterpret_cast<const int*>(&value) >> 31) & mask;
 }
 
-// src: reasoned name (sets one bit for each box plane the point lies outside of)
-int UmbraAABB_ComputeOutcode(const UmbraAABB& box, const UmbraVec3& p)
+// description (ours): (sets one bit for each box plane the point lies outside of)
+int getClipMask(const UmbraAABB& box, const UmbraVec3& p)
 {
     float maxX = box.mx.x - p.x;
     float maxY = box.mx.y - p.y;

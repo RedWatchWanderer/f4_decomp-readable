@@ -476,6 +476,7 @@ bool BSTScatterTableKernel::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BS
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok
 
 // @f4 0x141dbb4d0  bscore/BSTScatterTable.h:1058
+// src: PDB 1.10.155 name BSTScatterTableBase::SetAtImpl.
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(unsigned int* outSlot, void*, unsigned int);
 unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok(void* self, void* list, unsigned int index, void* item, void* arg5, void* arg6);
@@ -488,8 +489,7 @@ struct EntryOwner
     void* pTable;
 };
 
-// src: reasoned name
-unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, void* arg4)
+unsigned char BSTScatterTableBase_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, void** item, void* arg3, void* arg4)
 {
     unsigned int slot;
     unsigned int index;
@@ -1604,7 +1604,7 @@ void atexit_HavokThreadMemorySink_HavokThreadMemoryMap()
 
 // @f4 0x142c00460
 namespace ns_atexit_HavokThreadMemorySink_MapLock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::HavokThreadMemorySink::MapLock'
 
 void atexit_HavokThreadMemorySink_MapLock()
 {
@@ -1613,7 +1613,7 @@ void atexit_HavokThreadMemorySink_MapLock()
 
 // @f4 0x142c00470
 namespace ns_atexit_HavokStackThreadNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::HavokStackThreadNameSC'
 
 extern char HavokStackThreadNameSC;
 void BSFixedString_dtor(void *object);

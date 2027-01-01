@@ -414,7 +414,7 @@ struct Value
     void* mValue;          // 0x10
 };
 
-// The object being reset.  src: reasoned name
+// The object being reset.  src: PDB 1.10.155 (name)
 struct PipboyMapMenu
 {
     char pad000[0x30];
@@ -423,7 +423,7 @@ struct PipboyMapMenu
 };
 
 // Releases the sub-record's object and marks the sub-record ready.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void PipboyMapMenu::ClearMapPageObj()
 {
     Value* sub = &MapPageObj;
@@ -3735,7 +3735,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 // @f4 0x142a87130  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -3950,7 +3950,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 
 // @f4 0x142bce700
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyMapMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyMapMenu()
 {
@@ -3959,7 +3959,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyMapMe
 
 // @f4 0x142bce710
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PipboyMapMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PipboyMapMenu()
 {
@@ -3968,7 +3968,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Pipbo
 
 // @f4 0x142bce720
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyMapMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyMapMenu()
 {
@@ -3977,7 +3977,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyMapMen
 
 // @f4 0x142bce730
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyMapMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyMapMenu()
 {
@@ -3985,7 +3985,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyMapMenu()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyMapMenu
 
 // @f4 0x142bce740
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PipboyMapMenu()
 {
@@ -3993,7 +3993,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PipboyMapMenu(
 
 // @f4 0x142bce750
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyMapMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyMapMenu()
 {
@@ -4110,7 +4110,7 @@ void atexit_LocalMapRendered_anonymous_namespace_QEventSource_evtSource()
 
 // @f4 0x142bcecb0
 namespace ns_atexit_nsPipboy_LocalMap_RenderLocalMap_localMapTextureID {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsPipboy_LocalMap::RenderLocalMap::localMapTextureID'
 
 extern char localMapTextureID;
 void BSFixedString_dtor(void *object);
@@ -4120,7 +4120,7 @@ void atexit_nsPipboy_LocalMap_RenderLocalMap_localMapTextureID() { BSFixedString
 
 // @f4 0x142bced00
 namespace ns_atexit_PipboyMapMenu_InitMapTextures_worldMapTextureID {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapMenu::InitMapTextures::worldMapTextureID'
 
 extern char worldMapTextureID;
 void BSFixedString_dtor(void *object);

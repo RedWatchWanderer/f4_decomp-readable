@@ -15,6 +15,9 @@
 #include "layout/Text_ParagraphFormat.h"
 #include "layout/Text_TextFormat.h"
 
+namespace Scaleform { namespace Render { namespace Text { class ParagraphFormat; } } }
+namespace Scaleform { namespace Render { namespace Text { class TextFormat; } } }
+
 // @f4 0x14226dc40  Scaleform/kernel/sf_hash.h:283
 extern void Scaleform_HashSetBase_add_ParagraphFormat(uint64_t, uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash(uint64_t);
@@ -59,11 +62,11 @@ struct Object
     Data* unknown000;
 };
 
-int64_t Scaleform_HashSetBase_findIndex_ParagraphFormat();
+int64_t Scaleform_HashSetBase_findIndex_ParagraphFormat(Object*, const Scaleform::Render::Text::ParagraphFormat* const&);
 
-void* Scaleform_HashSetBase_Get_ParagraphFormat(Object* object)
+void* Scaleform_HashSetBase_Get_ParagraphFormat(Object* object, const Scaleform::Render::Text::ParagraphFormat* const& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndex_ParagraphFormat();
+    int64_t index = Scaleform_HashSetBase_findIndex_ParagraphFormat(object, key);
     if (index >= 0)
         return &object->unknown000->unknown020[index];
     return nullptr;
@@ -88,11 +91,11 @@ struct Object
     Data* unknown000;
 };
 
-int64_t Scaleform_HashSetBase_findIndex_TextFormat();
+int64_t Scaleform_HashSetBase_findIndex_TextFormat(Object*, const Scaleform::Render::Text::TextFormat* const&);
 
-void* Scaleform_HashSetBase_Get_TextFormat(Object* object)
+void* Scaleform_HashSetBase_Get_TextFormat(Object* object, const Scaleform::Render::Text::TextFormat* const& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndex_TextFormat();
+    int64_t index = Scaleform_HashSetBase_findIndex_TextFormat(object, key);
     if (index >= 0)
         return &object->unknown000->unknown020[index];
     return nullptr;
@@ -1329,7 +1332,7 @@ struct MemoryHeap {
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual uint32_t* unk50(size_t size, uint32_t flags);
+    virtual uint32_t* Alloc(size_t size, uint32_t flags);
     virtual void unk58();
     virtual void Free(void* ptr);
 };
@@ -1348,7 +1351,7 @@ void ParagraphFormat::AllocTabStops(uint32_t num)
     (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(this->pTabStops);
     this->pTabStops = 0;
 
-    uint32_t* data = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk50((size_t)(num + 1) * 4, 0);
+    uint32_t* data = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Alloc((size_t)(num + 1) * 4, 0);
     this->pTabStops = data;
     *data = num;
 }

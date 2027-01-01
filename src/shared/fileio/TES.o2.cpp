@@ -403,7 +403,7 @@ void __fastcall BSResource_Streamer_ConsumeToSchedule_BSShaderData(void* streame
 BSResource::StreamRequest* __fastcall BSResource_Streamer_TableFind_BSShaderData(void* streamer, const BSResource::Entry* entry);
 void* __fastcall BSFixedString_operator_assign(void* dst, const void* src);
 BSResource::StreamRequest* __fastcall BSTIntrusiveRBTree_Iterate_BSShaderData(BSResource::StreamRequest* node);
-void __fastcall BSTIntrusiveRBTree_Remove_BSShaderData(BSResource::StreamRequest* node);
+void __fastcall BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(BSResource::StreamRequest* node);
 void __fastcall BSResource_Streamer_ReleaseRequestList_BSShaderData(void* streamer, BSResource::StreamRequest*& arpDeadHead);
 }
 
@@ -444,7 +444,7 @@ Entry* Streamer::PopMatchingEntry(const Entry* apEntry, CArgs& arArgsResult) {
             if (preq == pLowest) {
                 pLowest = BSTIntrusiveRBTree_Iterate_BSShaderData(preq);
             }
-            BSTIntrusiveRBTree_Remove_BSShaderData(preq);
+            BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(preq);
             StreamRequest** ppSlot = preq->ppTableSlot;
             *ppSlot = pTombstone;
             StreamRequest* pOld = pdead;
@@ -1243,6 +1243,7 @@ class TESActorBase;
 template void BSTArray<BSTTuple<TESActorBase*,unsigned short>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x14010c950  bscore/bstintrusiverbtree.h:204
+// src: PDB 1.10.155 name BSTIntrusiveRBTree::Remove.
 struct TaggedRBNode {
     uint64_t KeyHigh;
     uint64_t KeyLow;
@@ -1285,8 +1286,8 @@ struct TaggedRBNode {
 extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSShaderData_BSMaterialDB_8192_LeftRight(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
 extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSShaderData_BSMaterialDB_8192_RightLeft(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
 
-// src: reasoned name (intrusive red-black tree node unlink with bit-0 color tag)
-void UnlinkTaggedRBNode(TaggedRBNode* node) {
+// description (ours): (intrusive red-black tree node unlink with bit-0 color tag)
+void BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(TaggedRBNode* node) {
     bool isBlack = node->IsBlack();
     TaggedRBNode** rootPtr = node->ppRoot;
     TaggedRBNode* x;
@@ -1633,7 +1634,7 @@ struct AutoLightLock {
 extern "C" {
 BSResource::StreamRequest* __fastcall BSResource_Streamer_TableFind_BSShaderData(void* streamer, const BSResource::Entry* entry);
 BSResource::StreamRequest* __fastcall BSTIntrusiveRBTree_Iterate_BSShaderData(BSResource::StreamRequest* node);
-void __fastcall BSTIntrusiveRBTree_Remove_BSShaderData(BSResource::StreamRequest* node);
+void __fastcall BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(BSResource::StreamRequest* node);
 void __fastcall BSResource_Streamer_ScheduleRequest_BSShaderData(void* streamer, BSResource::StreamRequest* req);
 BSResource::StreamRequest* __fastcall BSTLocklessQueue_PtrMultiProdCons_Next_BSShaderData(void* queue);
 void __fastcall BSResource_Streamer_TableInsert_BSShaderData(void* streamer, BSResource::StreamRequest* req);
@@ -1672,7 +1673,7 @@ void Streamer::RescheduleEntry(Entry* apEntry, uint32_t aNew) {
                 if (pReq == pLowest) {
                     pLowest = BSTIntrusiveRBTree_Iterate_BSShaderData(pReq);
                 }
-                BSTIntrusiveRBTree_Remove_BSShaderData(pReq);
+                BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(pReq);
                 pReq->KeyHigh = (static_cast<uint64_t>(aNew) << 32) | static_cast<uint32_t>(pReq->KeyHigh);
                 BSResource_Streamer_ScheduleRequest_BSShaderData(this, pReq);
             }
@@ -1767,7 +1768,7 @@ BSResource::StreamRequest* __fastcall BSResource_Streamer_TableFind_NiTexture(vo
 BSResource::StreamRequest* __fastcall BSTIntrusiveRBTree_Iterate_NiTexture(BSResource::StreamRequest* node);
 void __fastcall BSTIntrusiveRBTree_Remove_NiTexture(BSResource::StreamRequest* node);
 void __fastcall BSResource_Streamer_ScheduleRequest_NiTexture(void* streamer, BSResource::StreamRequest* req);
-BSResource::StreamRequest* __fastcall BSTLocklessQueue_PtrMultiProdCons_Next_NiTexture(void* queue);
+BSResource::StreamRequest* __fastcall BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_2(void* queue);
 void __fastcall BSResource_Streamer_TableInsert_NiTexture(void* streamer, BSResource::StreamRequest* req);
 void __fastcall BSResource_Streamer_ReleaseRequestList_NiTexture(void* streamer, BSResource::StreamRequest*& deadHead);
 }
@@ -1809,7 +1810,7 @@ void Streamer::RescheduleEntry(Entry* apEntry, uint32_t aNew) {
                 BSResource_Streamer_ScheduleRequest_NiTexture(this, pReq);
             }
         } else {
-            for (StreamRequest* pQReq = BSTLocklessQueue_PtrMultiProdCons_Next_NiTexture(kQueue); pQReq != 0; pQReq = BSTLocklessQueue_PtrMultiProdCons_Next_NiTexture(kQueue)) {
+            for (StreamRequest* pQReq = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_2(kQueue); pQReq != 0; pQReq = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_2(kQueue)) {
                 _mm_mfence();
                 if (IsPending(pQReq->pEntry)) {
                     if (pQReq->pEntry == apEntry) {
@@ -2329,7 +2330,7 @@ struct Object
 };
 
 unsigned __int64 BSTIntrusiveRBTree_Iterate_BSShaderData(unsigned __int64);
-void BSTIntrusiveRBTree_Remove_BSShaderData(unsigned __int64);
+void BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(unsigned __int64);
 
 void BSResource_Streamer_UnscheduleRequest_BSShaderData(Object* apThis, unsigned __int64 apReq)
 {
@@ -2338,7 +2339,7 @@ void BSResource_Streamer_UnscheduleRequest_BSShaderData(Object* apThis, unsigned
 	unsigned __int64 bSShaderData = BSTIntrusiveRBTree_Iterate_BSShaderData(apReq);
 	apThis->pLowest = bSShaderData;
 	}
-	BSTIntrusiveRBTree_Remove_BSShaderData(apReq);
+	BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(apReq);
 }
 }   // namespace ns_BSResource_Streamer_UnscheduleRequest_BSShaderData
 
@@ -2374,7 +2375,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TES {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -2785,7 +2786,7 @@ extern "C" float vBS2HkScaleSC_TES;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TES;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TES;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TES()
 {
     float v = fBS2HkScaleSC_TES;
@@ -2801,7 +2802,7 @@ extern "C" float vHk2BSScaleSC_TES;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TES;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TES;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TES()
 {
     float v = fHk2BSScaleSC_TES;
@@ -2840,7 +2841,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 
 // @f4 0x142b55520
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TES {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TES()
 {
@@ -2848,7 +2849,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TES()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TES
 
 // @f4 0x142b55530
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *,BSResource::EntryDBTrait...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_TES()
 {
@@ -2856,7 +2857,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_TES()
 
 // @f4 0x142b55540
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_TES {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *,BSResource::EntryDBTraits<...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_TES()
 {
@@ -2864,7 +2865,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_TES()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_TES
 
 // @f4 0x142b55550
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *,BSResource::EntryDBTraits<BGSB...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_TES()
 {
@@ -2872,7 +2873,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_TES()
 
 // @f4 0x142b55560
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TES {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TES()
 {
@@ -2880,7 +2881,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TES()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TES
 
 // @f4 0x142b55570
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TES()
 {
@@ -2888,7 +2889,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TES()
 
 // @f4 0x142b55580
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TES {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TES()
 {
@@ -2896,7 +2897,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TES()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TES
 
 // @f4 0x142b55590
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::Data *,BSResource::En...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TES()
 {
@@ -2904,7 +2905,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data
 
 // @f4 0x142b555a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TES {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TES()
 {
@@ -2912,7 +2913,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TES()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TES
 
 // @f4 0x142b555b0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::St...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TES()
 {
@@ -2920,7 +2921,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Mode
 
 // @f4 0x142b555c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_TES {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_TES()
 {
@@ -2928,7 +2929,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedV
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_TES
 
 // @f4 0x142b555d0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::FG::CoordData,BSTSm...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TES()
 {
@@ -2936,7 +2937,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG
 
 // @f4 0x142b555e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TES {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData,BSTSma...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TES()
 {
@@ -2944,7 +2945,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TR
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TES
 
 // @f4 0x142b555f0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TES()
 {
@@ -2952,7 +2953,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TES()
 
 // @f4 0x142b55600
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TES {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TES()
 {
@@ -3009,7 +3010,7 @@ void DestroyINISetting_bSelectivePurgeUnusedOnFastTravel_BackgroundLoad()
 
 // @f4 0x142b55650
 namespace ns_atexit_LoadedQueuedRefArray {
-// src: reasoned name. A global BSTArray of objects whose elements need destroying.
+// Original: dynamic atexit destructor for '(anonymous namespace)::LoadedQueuedRefArray'. src: reasoned name. A global BSTArray of objects whose elements need destroying.
 struct GlobalArray {
     BSTArrayHeapAllocator allocator;  // 00
     BSTArrayBase base;                // 10
@@ -3034,7 +3035,7 @@ void atexit_LoadedQueuedRefArray()
 
 // @f4 0x142b556b0
 namespace ns_atexit_PreloadedExtCellA {
-// src: reasoned name. A global BSTArray of objects whose elements need destroying.
+// Original: dynamic atexit destructor for '(anonymous namespace)::PreloadedExtCellA'. src: reasoned name. A global BSTArray of objects whose elements need destroying.
 struct GlobalArray {
     BSTArrayHeapAllocator allocator;  // 00
     BSTArrayBase base;                // 10
@@ -3059,7 +3060,7 @@ void atexit_PreloadedExtCellA()
 
 // @f4 0x142b55710
 namespace ns_atexit_TransitionCellA {
-// src: reasoned name. A global BSTArray of objects whose elements need destroying.
+// Original: dynamic atexit destructor for '(anonymous namespace)::TransitionCellA'. src: reasoned name. A global BSTArray of objects whose elements need destroying.
 struct GlobalArray {
     BSTArrayHeapAllocator allocator;  // 00
     BSTArrayBase base;                // 10
@@ -3208,7 +3209,7 @@ void DestroyINISetting_uExterior_Cell_Buffer_General()
 }   // namespace ns_atexit_iExteriorBufferSize
 
 // @f4 0x142b56170
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<CellAttachDetachEventSource::CellAttachDetachEventSourceSingleton>::QInstance::instance'
 
 extern char BSTSingletonImplicit_instance_CellAttachDetachEventSource;
 void BSTEventSource_CellAttachDetachEvent_dtor(void *object);

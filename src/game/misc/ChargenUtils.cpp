@@ -84,6 +84,8 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 
+namespace BSResource { struct ID; }
+
 template <class L, class R> struct ArrayEqualFunctor;
 namespace BGSCharacterTint { namespace Template { class Group; } }
 
@@ -1744,7 +1746,7 @@ struct Object4
 };
 
 unsigned char BGSHeadPart_GetMustHeadPartBeUnique(int);
-void* TESNPC_SetHairColor(void*, void*);
+void TESNPC_SetHairColor(void*, void*);
 void* TESNPC_SetFaceDetails(void*, void*);
 void* BGSChargenUtils_SetHeadPart(BGSChargenUtils*, int, int);
 int BSRandom_UnsignedInt_uint_2(int, int);
@@ -4766,7 +4768,7 @@ extern "C" void* BGSCharacterTint_Entries_GetEntryByID(void* pTable, uint16_t ui
 
 // The scale applied to the looked-up byte.  src: reasoned name
 
-// Returns the element's scaled value or its virtual fallback.  src: reasoned name
+// Returns the element's scaled value or its virtual fallback.  src: PDB 1.10.155 (name)
 float BGSChargenUtils::GetFacePartCustomizationEntryValue(uint32_t auiGroupIndex, uint32_t auiEntryIndex)
 {
     if (auiGroupIndex >= FacePartCustomizationGroupEntriesA_iSize ||
@@ -7782,7 +7784,7 @@ struct BSResource_REntryCache {
     uint32_t MaxActive;
     uint32_t Misses;
 
-    void LockRead(SpinWait& arWait)
+    void AcquireReadCtrl(SpinWait& arWait)
     {
         long iCurrent = Ctrl.value & 0x7fffffff;
         for (;;) {
@@ -7824,7 +7826,7 @@ TextureEntry* BSResource_REntryCache::BSResource_REntryCache_Acquire_NiTexture_B
     TextureEntry* pEntry = 0;
     SpinWait kWait = { 0 };
     do {
-        LockRead(kWait);
+        AcquireReadCtrl(kWait);
         TextureEntry** ppresult = BSResource_REntryCache_Search_NiTexture(this, arID, &BSResource_REntryCache_deadbeef_NiTexture);
         uint32_t uiTombstone = 0;
         if (ppresult) {
@@ -10210,7 +10212,7 @@ void* BSTObjectArena_ctor_NiTexture(void* apArg1)
 
 // @f4 0x140cb69f0  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_NiPointer_NiTexture_BSTextureDB {
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
 struct Object
 {
@@ -10220,9 +10222,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_NiPointer_NiTexture_BSTextureDB(void* apArg1)
+void* BSResource_Entry_ctor_NiPointer_NiTexture_BSTextureDB(void* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;
@@ -11034,7 +11036,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -11060,7 +11062,7 @@ struct BSResource_REntryCache {
 };
 
 void BSResource_REntryCache::WithReadLock(void* arID) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_AcquireIfExistImpl_NiTexture(this, arID);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -12416,6 +12418,7 @@ bool NiAVObject::BSTObjectArena_QEmpty_NiTexture()
 }   // namespace ns_BSTObjectArena_QEmpty_NiTexture
 
 // @f4 0x140cb9f10  shared/tesforms/character/BGSCharacterTint.h:446
+// src: PDB 1.10.155 name BGSCharacterTint::Template::Group::QEntryCount.
 struct ObjectWithValue20 {
   void *Name;
   void *unk08;
@@ -12424,8 +12427,8 @@ struct ObjectWithValue20 {
   uint32_t EntriesA_iSize;
 };
 
-// src: reasoned name: reads the 32-bit value at offset 0x20.
-uint32_t ReadValue20(const ObjectWithValue20 *object) {
+// description (ours): reads the 32-bit value at offset 0x20.
+uint32_t BGSCharacterTint_Template_Group_QEntryCount(const ObjectWithValue20 *object) {
   return object->EntriesA_iSize;
 }
 
@@ -12576,7 +12579,7 @@ void BGSCharacterTint_Template_Group_QName(void)
 // @f4 0x140cba050  shared/tesforms/gameplay/BGSColorForm.h:54
 namespace ns_BGSColorForm_QPlayable {
 // BGSColorForm_QPlayable: the lowest bit of the flags at +0x40.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BGSColorForm {
     uint64_t unk00;  // 00
     uint64_t SourceFiles;  // 08
@@ -12598,8 +12601,8 @@ uint32_t BGSColorForm::BGSColorForm_QPlayable()
 }   // namespace ns_BGSColorForm_QPlayable
 
 // @f4 0x140cba060  shared/tesforms/character/BGSCharacterMorph.h:64
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskByteAt18By1(const uint8_t* fields) {
+// src: PDB 1.10.155 name BGSCharacterMorph::Preset::QPlayable; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t BGSCharacterMorph_Preset_QPlayable(const uint8_t* fields) {
     return static_cast<uint32_t>(fields[24]) & 0x1;
 }
 
@@ -13738,7 +13741,7 @@ void init_bhkConvert_vHk2BSScaleSC_ChargenUtils()
 // @f4 0x142bd7550
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -13753,7 +13756,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd75b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ChargenUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ChargenUtils()
 {
@@ -13762,7 +13765,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ChargenUtil
 
 // @f4 0x142bd75c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ChargenUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ChargenUtils()
 {
@@ -13771,7 +13774,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ChargenUtils
 
 // @f4 0x142bd75d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ChargenUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ChargenUtils()
 {
@@ -13780,7 +13783,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ChargenUtils()
 
 // @f4 0x142bd75e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ChargenUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ChargenUtils()
 {

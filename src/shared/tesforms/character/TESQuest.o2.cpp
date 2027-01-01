@@ -2605,7 +2605,7 @@ struct AliasVtable {
     void* unk00;
     void* unk08;
     void* unk10;
-    Validated* (*unk18)(BGSBaseAlias* alias);
+    Validated* (*QType)(BGSBaseAlias* alias);
 };
 
 struct BGSBaseAlias {
@@ -2638,8 +2638,8 @@ extern uint32_t hPlayer;
 
 void* BGSRefAlias_QDisplayName(BGSBaseAlias* alias);
 bool ResolveHandle(const uint32_t* handle, BSPointerHandleSmartPointer& out);
-BSExtraData* GetTextDisplayDataExtraData(const ExtraDataList* list);
-void AssignStaticFixedString(void* data);
+BSExtraData* ExtraDataList_GetTextData(const ExtraDataList* list);
+void ExtraTextDisplayData_ClearCachedName(void* data);
 
 struct TextDataClearFunc {
     int operator()(BGSBaseAlias* apAlias);
@@ -2650,9 +2650,9 @@ int TextDataClearFunc::operator()(BGSBaseAlias* apAlias)
     if (apAlias == 0)
         return 1;
 
-    Validated* validated = apAlias->vtable->unk18(apAlias);
+    Validated* validated = apAlias->vtable->QType(apAlias);
     if (validated->unk00 != BGSRefAlias_Type) {
-        validated = apAlias->vtable->unk18(apAlias);
+        validated = apAlias->vtable->QType(apAlias);
         if (validated->unk00 != BGSRefAlias_CollType)
             return 1;
     }
@@ -2691,9 +2691,9 @@ int TextDataClearFunc::operator()(BGSBaseAlias* apAlias)
     if (found == 0)
         return 1;
 
-    BSExtraData* textData = GetTextDisplayDataExtraData(found->spExtraList);
+    BSExtraData* textData = ExtraDataList_GetTextData(found->spExtraList);
     if (textData != 0)
-        AssignStaticFixedString(textData);
+        ExtraTextDisplayData_ClearCachedName(textData);
 
     BSHandleRefObject* counter = &found->counter;
     long remaining = _InterlockedExchangeAdd(&counter->m_uiRefCount, -1) - 1;
@@ -3110,7 +3110,7 @@ void MemoryManager_Deallocate(void* pool, void* block, int flags);
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
-// src: reasoned name (scalar deleting destructor of a pooled object with an empty destructor)
+// Original: BSTScrapSet<TESQuest const *>::Entry::scalar deleting destructor. src: reasoned name (scalar deleting destructor of a pooled object with an empty destructor)
 void* PooledObject_DeletingDestructor(void* object, unsigned int flags)
 {
     if (flags & 1) {
@@ -3607,10 +3607,11 @@ uint32_t Anonymous_namespace_UNLOADED_NPC_DATAArray::AddUninitialized()
 }   // namespace ns_BSTArray_UNLOADED_NPC_DATA_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x1405f20f0  bscore/BSTArray.inl:731
+// src: PDB 1.10.155 name BSTArray::AddUninitialized.
 extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable[];
 
 // src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
-uint32_t AppendInlineEntryOfSize4(uint8_t* fields) {
+uint32_t BSTArray_BSPointerHandle_TESObjectREFR_BSTSmallArrayHeapAllocator_AddUninitialized(uint8_t* fields) {
     uint32_t capacity = *reinterpret_cast<uint32_t*>(fields) & 0x7fffffff;
     const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable, fields};
     return reinterpret_cast<BSTArrayBase*>(fields + 0x10)->AddUninitialized(
@@ -5916,7 +5917,7 @@ struct VTable {
     void* pTraits;
     void* VTMethods_Data_Data;
     void* VTMethods_Data_Size;
-    void* (*getType)(void*);
+    void* (*QType)(void*);
 };
 
 struct BGSBaseAlias {
@@ -5927,7 +5928,7 @@ extern "C" void* BGSLocAlias_IsLocAlias_TESQuest(BGSBaseAlias* apBase)
 {
     void* pretalias = nullptr;
     if (apBase != nullptr) {
-        void* type = apBase->vtable->getType(apBase);
+        void* type = apBase->vtable->QType(apBase);
         if (*reinterpret_cast<void**>(type) == BGSLocAlias_Type) {
             pretalias = apBase;
         }
@@ -5944,7 +5945,7 @@ struct VTable {
     void* pTraits;
     void* VTMethods_Data_Data;
     void* VTMethods_Data_Size;
-    void* (*getType)(void*);
+    void* (*QType)(void*);
 };
 
 struct BGSBaseAlias {
@@ -5955,7 +5956,7 @@ extern "C" void* BGSRefCollectionAlias_IsRefCollectionAlias_TESQuest(BGSBaseAlia
 {
     void* pretalias = nullptr;
     if (apBase != nullptr) {
-        void* type = apBase->vtable->getType(apBase);
+        void* type = apBase->vtable->QType(apBase);
         if (*reinterpret_cast<void**>(type) == BGSRefAlias_CollType) {
             pretalias = apBase;
         }
@@ -6642,8 +6643,8 @@ unsigned int BSTSmallArrayHeapAllocator_4_QAllocSize(const unsigned int* value)
 }
 
 // @f4 0x1405f56b0  shared/tesforms/character/BGSBaseAlias.h:98
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskWordAt1EBy1(const uint16_t* fields) {
+// src: PDB 1.10.155 name BGSBaseAlias::QAllowCleared; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t BGSBaseAlias_QAllowCleared(const uint16_t* fields) {
     return static_cast<uint32_t>(fields[15]) & 0x1;
 }
 
@@ -7055,7 +7056,7 @@ struct TESForm;
 struct TESObjectREFR;
 struct FormMethods {
     void* baseMethods[51];
-    TESObjectREFR* (*AsReference)(TESForm*);
+    TESObjectREFR* (*IsReference)(TESForm*);
 };
 struct TESForm {
     const FormMethods* methods;
@@ -7092,7 +7093,7 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formId);
 void CheckRefAgainstConditionsFunc::CheckRefAgainstConditionsFunc_ReGetTimedOutRef(NiPointer_TESObjectREFR& arspOutRef)
 {
     TESForm* form = TESForm_GetFormByNumericID(uiTimeOutID);
-    TESObjectREFR* resolved = form ? form->methods->AsReference(form) : 0;
+    TESObjectREFR* resolved = form ? form->methods->IsReference(form) : 0;
     arspOutRef.Reset(resolved);
     pTimeOutRef = arspOutRef.m_pObject;
 }
@@ -7288,7 +7289,7 @@ struct TESQuest {
 };
 
 // Checks one element and decrements the counter by the result.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 //
 // Returning the same bool that is subtracted keeps the result in eax for the
 // return and makes cl zero-extend it into edx for the subtraction.
@@ -7445,8 +7446,8 @@ void BSTArray_UNLOADED_NPC_DATA_BSTArrayHeapAllocator_RemoveFast(void* storage, 
 }
 
 // @f4 0x1405f6e40  bscore/BSTArray.inl:1146
-// src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
-void EraseInlineRangeByMovingTailOfItemSize4(uint8_t* fields, uint32_t first, uint32_t count) {
+// src: PDB 1.10.155 name BSTArray::RemoveFast; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
+void BSTArray_BSPointerHandle_TESObjectREFR_BSTSmallArrayHeapAllocator_RemoveFast(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t oldCount = entries->size;
     uint32_t remaining = oldCount - first - count;
@@ -7957,8 +7958,8 @@ void Unk_Array::BSTBTreePolicy_Node_SetLeftEntryNode_TESQuest(uint32_t index, ui
 }
 
 // @f4 0x1405f7ce0  shared/tesforms/world/TESObjectREFR.h:1867
-// src: REASONED copies the observed fields in order.
-void CopyDword0ToD0And4ToD4And8ToD8(uint32_t* dest, const uint32_t* src) {
+// src: PDB 1.10.155 name TESObjectREFR::SetLocationOnReferenceSimple; description (ours): copies the observed fields in order.
+void TESObjectREFR_SetLocationOnReferenceSimple(uint32_t* dest, const uint32_t* src) {
     dest[52] = src[0];
     dest[53] = src[1];
     dest[54] = src[2];
@@ -8462,7 +8463,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQuest() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQuest() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -8471,7 +8472,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQue
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQuest);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQuest);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQuest
 
@@ -8480,15 +8481,15 @@ namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManag
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESQuest(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESQuest(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESQuest
 
 // @f4 0x1429d7070  bscore/BSTScatterTable.h:163
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -8504,8 +8505,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQu
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuest;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuest(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuest);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuest(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuest);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuest
 
@@ -8513,8 +8514,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuest(voi
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESQuest;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESQuest(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESQuest);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESQuest(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESQuest);
 }
 
 // @f4 0x1429d70e0  bsresource/bsresourcestreamer.h:162
@@ -8522,8 +8523,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQue
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuest;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuest(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuest);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuest(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuest);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuest
 
@@ -8532,8 +8533,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESQuest {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESQuest;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESQuest(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESQuest);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESQuest(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESQuest);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESQuest
 
@@ -8542,8 +8543,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESQuest
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESQuest;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESQuest(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESQuest);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESQuest(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESQuest);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESQuest
 
@@ -8552,8 +8553,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuest {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuest;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuest(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuest);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuest(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuest);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuest
 
@@ -8562,8 +8563,8 @@ namespace ns_init_TESQuest_ReservedFormMap {
 extern uint8_t atexit_TESQuest_ReservedFormMap;
 void* atexit_atonexit(void*);
 
-void* init_TESQuest_ReservedFormMap(void) {
-    return atexit_atonexit(&atexit_TESQuest_ReservedFormMap);
+void init_TESQuest_ReservedFormMap(void) {
+    atexit_atonexit(&atexit_TESQuest_ReservedFormMap);
 }
 }   // namespace ns_init_TESQuest_ReservedFormMap
 
@@ -8583,8 +8584,8 @@ namespace ns_init_TESQuest_pLocationsTestCharacter {
 extern uint8_t atexit_TESQuest_pLocationsTestCharacter;
 void* atexit_atonexit(void*);
 
-void* init_TESQuest_pLocationsTestCharacter(void) {
-    return atexit_atonexit(&atexit_TESQuest_pLocationsTestCharacter);
+void init_TESQuest_pLocationsTestCharacter(void) {
+    atexit_atonexit(&atexit_TESQuest_pLocationsTestCharacter);
 }
 }   // namespace ns_init_TESQuest_pLocationsTestCharacter
 
@@ -8593,8 +8594,8 @@ namespace ns_init_AliasAccessLock {
 extern uint8_t AliasAccessLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_AliasAccessLock(void) {
-    return BSReadWriteLock_ctor(&AliasAccessLock);
+void init_AliasAccessLock(void) {
+    BSReadWriteLock_ctor(&AliasAccessLock);
 }
 }   // namespace ns_init_AliasAccessLock
 
@@ -8720,8 +8721,8 @@ void anonymous_namespace_dynamic_initializer_for_LocalStateData()
 extern uint8_t atexit_PartialQuestDataFileMap;
 void* atexit_atonexit(void*);
 
-void* init_PartialQuestDataFileMap(void) {
-    return atexit_atonexit(&atexit_PartialQuestDataFileMap);
+void init_PartialQuestDataFileMap(void) {
+    atexit_atonexit(&atexit_PartialQuestDataFileMap);
 }
 
 // @f4 0x1429d7310  shared/tesforms/character/TESQuest.cpp:2576
@@ -8777,10 +8778,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESQuest {
 extern float fHk2BSScaleSC_TESQuest;
 extern float fBS2HkScaleSC_TESQuest;
 
-float init_bhkConvert_fBS2HkScaleSC_TESQuest()
+void init_bhkConvert_fBS2HkScaleSC_TESQuest()
 {
     fBS2HkScaleSC_TESQuest = 1.0f / fHk2BSScaleSC_TESQuest;
-    return 1.0f / fHk2BSScaleSC_TESQuest;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESQuest
 
@@ -8847,7 +8847,7 @@ void init_sQuestFactory()
 // @f4 0x1429d74e0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESQuest {
 // Fills a three-float global (x, y, z) with one value from another global.
-// src: reasoned name unknown; kept as the placeholder.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name: a placeholder.
 
 extern float fBS2HkScaleSC_TESQuest;
 extern float vBS2HkScaleSC_TESQuest;
@@ -8882,7 +8882,7 @@ void init_bhkConvert_vHk2BSScaleSC_TESQuest()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQuest {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -8898,7 +8898,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6eea0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuest()
 {
@@ -8907,7 +8907,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuest()
 
 // @f4 0x142b6eeb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESQuest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESQuest()
 {
@@ -8916,7 +8916,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESQu
 
 // @f4 0x142b6eec0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuest()
 {
@@ -8925,7 +8925,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuest()
 
 // @f4 0x142b6eed0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESQuest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESQuest()
 {
@@ -8934,7 +8934,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESQuest()
 
 // @f4 0x142b6eee0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESQuest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESQuest()
 {
@@ -8943,7 +8943,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESQuest()
 
 // @f4 0x142b6eef0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuest()
 {
@@ -8951,7 +8951,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuest()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuest
 
 // @f4 0x142b6ef00
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESQuest::ReservedFormMap'
 
 extern char TESQuest_ReservedFormMap_at_8;
 void BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(void *object);
@@ -9009,7 +9009,7 @@ void atexit_ConditionCacheA()
 
 // @f4 0x142b6efa0
 namespace ns_atexit_HelloTopicSubtypeKeyword_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HelloTopicSubtypeKeyword_DO'
 
 extern char HelloTopicSubtypeKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -9019,7 +9019,7 @@ void atexit_HelloTopicSubtypeKeyword_DO() { BGSDefaultObject_dtor(&HelloTopicSub
 
 // @f4 0x142b6efb0
 namespace ns_atexit_IdleSubtypeKeyword_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IdleSubtypeKeyword_DO'
 
 extern char IdleSubtypeKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -9029,7 +9029,7 @@ void atexit_IdleSubtypeKeyword_DO() { BGSDefaultObject_dtor(&IdleSubtypeKeyword_
 
 // @f4 0x142b6efc0
 namespace ns_atexit_LocalStateData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::LocalStateData'
 
 extern char LocalStateData;
 void FindRefConditionalStateData_dtor(void *object);
@@ -9039,7 +9039,7 @@ void atexit_LocalStateData() { FindRefConditionalStateData_dtor(&LocalStateData)
 
 // @f4 0x142b6efd0
 namespace ns_atexit_PartialQuestDataFileMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PartialQuestDataFileMap'
 
 extern char PartialQuestDataFileMap_at_8;
 void BSTScatterTableBase_dtor_TESQuest_TESFile(void *object);
@@ -9049,7 +9049,7 @@ void atexit_PartialQuestDataFileMap() { BSTScatterTableBase_dtor_TESQuest_TESFil
 
 // @f4 0x142b6efe0
 namespace ns_atexit_TimedStateData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::TimedStateData'
 
 extern char TimedStateData;
 void FindRefConditionalStateData_dtor(void *object);

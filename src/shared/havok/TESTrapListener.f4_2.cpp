@@ -255,7 +255,7 @@ namespace TESObjectREFR_Events
 
 extern BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator> ActiveTriggers_ActiveTriggersA;
 extern BSSpinLock ActiveTriggers_TriggerDataLock;
-extern Actor* TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern SettingT<INISettingCollection> fTriggerEventDelayMS;
 

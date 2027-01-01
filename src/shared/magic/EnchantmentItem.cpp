@@ -109,7 +109,7 @@ class MagicItem;
 struct MagicItemVtbl
 {
     void* unk000[0x338 / 8];
-    int (*vf338)(const MagicItem* item);
+    int (*GetSpellType)(const MagicItem* item);
     void* unk340;
     int (*vf348)(const MagicItem* item);
     void* unk350;
@@ -140,7 +140,7 @@ bool EnchantmentItem_IsValidEnchantForObject(const MagicItem* item, TESForm* apO
             break;
         case 0x2b:
             if (pobject->unk2cf == 8)
-                bresult = item->vtbl->vf338(item) == 0xc;
+                bresult = item->vtbl->GetSpellType(item) == 0xc;
             else
                 bresult = HasUnitMagicItemModes(item);
             break;
@@ -706,9 +706,9 @@ public:
     virtual void GetBlockBashData();
     virtual void DeleteBlockBashData();
     virtual void CreateBlockBashData();
-    virtual BSTArray<EnchantmentItem*>* GetEnchantments();
-    virtual void ClearEnchantments();
-    virtual void CreateEnchantments();
+    virtual BSTArray<EnchantmentItem*>* GetEnchantmentArray();
+    virtual void DeleteEnchantmentArray();
+    virtual void CreateEnchantmentArray();
 };
 
 namespace BGSMod {
@@ -774,13 +774,13 @@ void EnchantmentItem::ModEnchantments(TBO_InstanceData& arData, const BGSMod::Pr
 
     EnchantmentItem* enchantment = reinterpret_cast<EnchantmentItem*>(form);
     const AutoMemContext memoryContext(kEnchantmentMemoryContext);
-    BSTArray<EnchantmentItem*>* penchantments = arData.GetEnchantments();
+    BSTArray<EnchantmentItem*>* penchantments = arData.GetEnchantmentArray();
     if (!penchantments) {
         if (arMod.eOp == Mod::kRemove)
             goto restoreMemoryContext;
 
-        arData.CreateEnchantments();
-        penchantments = arData.GetEnchantments();
+        arData.CreateEnchantmentArray();
+        penchantments = arData.GetEnchantmentArray();
         if (!penchantments)
             goto restoreMemoryContext;
     }
@@ -840,7 +840,7 @@ void EnchantmentItem::ModEnchantments(TBO_InstanceData& arData, const BGSMod::Pr
     }
 
     if (!penchantments->size)
-        arData.ClearEnchantments();
+        arData.DeleteEnchantmentArray();
 
 restoreMemoryContext:
     memoryContext.Restore();
@@ -1645,12 +1645,13 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::GetFormName()
 }   // namespace ns_ConcreteFormFactory_EnchantmentItem_24_GetFormName
 
 // @f4 0x140074b70  bscore/BSTArray.inl:865
+// src: PDB 1.10.155 name BSTArray::GetIndex.
 struct PointerIterator {
     void** position;
 };
 
-// src: reasoned name; counts pointer elements between two iterators.
-int64_t DistanceBetweenPointerIterators(const PointerIterator* first, const PointerIterator* last)
+// description (ours): counts pointer elements between two iterators.
+int64_t BSTArray_EnchantmentItem_ptr_BSTArrayHeapAllocator_GetIndex(const PointerIterator* first, const PointerIterator* last)
 {
     return last->position - first->position;
 }
@@ -2152,7 +2153,7 @@ void init_sEnchantmentFactory()
 
 // @f4 0x142b53110
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnchantmentItem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnchantmentItem()
 {
@@ -2160,7 +2161,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Enchantment
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnchantmentItem
 
 // @f4 0x142b53120
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnchantmentItem()
 {

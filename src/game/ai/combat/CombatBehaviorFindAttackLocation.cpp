@@ -440,7 +440,7 @@ struct AimQuery {
 struct CombatActor {
   struct Methods {
     void *objectMethods[0x898 / 8];
-    NiPoint3 *(*getPoint)(CombatActor *, NiPoint3 *, unsigned);
+    NiPoint3 *(*CalculateLOSLocation)(CombatActor *, NiPoint3 *, unsigned);
   } *methods;
   char form[0x18];
   NiRefObject references;
@@ -549,7 +549,7 @@ void CombatPathingGoalPolicyFindAttackLocation::Setup(CombatNavmeshSearch *apSea
       CombatActor *actor = spAttacker.actor;
       NiPoint3 point;
       LOSLocationOffset =
-          *actor->methods->getPoint(actor, &point, true) - actor->position;
+          *actor->methods->CalculateLOSLocation(actor, &point, true) - actor->position;
     }
   }
 }
@@ -1635,7 +1635,7 @@ RecordHandle CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorFin
 
 // @f4 0x14110a7b0  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorSetBlackboardData {
-// A growable buffer with its used size at +0x0c.  src: reasoned name
+// A growable buffer with its used size at +0x0c.  src: PDB 1.10.155 (name)
 struct CombatBehaviorStack {
     char unknown000[0xc];
     uint32_t uiSize;
@@ -2221,7 +2221,7 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeCreateContextNode<CombatBehav
 
 // @f4 0x14110b2d0  game/ai/combat/CombatPathUtilities.inl:19
 namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFindAttackLocation {
-// A reference-counted object (count at +8).  src: reasoned name
+// A reference-counted object (count at +8).  src: PDB 1.10.155 (name)
 struct CombatPathingRequest {
     virtual void DeleteThis(uint32_t flags);
     volatile long uiRefCount;
@@ -4550,15 +4550,18 @@ extern const void* const CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPoli
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindAttackLocation();
+    CombatInventoryItem* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindAttackLocation(CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest);
 };
 // Base class constructor.
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyTunnel(CombatInventoryItem* item);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyTunnel(CombatInventoryItem* item, CombatPathBuilder*,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindAttackLocation()
+CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindAttackLocation(CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest)
 {
-    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyTunnel(this);
+    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyTunnel(this, apBuilder, arspRequest);
     vftable = CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyFindAttackLocation;
     return this;
 }
@@ -4567,11 +4570,14 @@ CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatP
 // @f4 0x14110d400  game/ai/combat/CombatPathBuilder.h:175
 namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindAttackLocation {
 extern const char CombatPathBuilderT_vftable_CombatPathingGoalPolicyFindAttackLocation[];
-void CombatPathBuilderOpen_ctor(DispatchObject* self);
+void CombatPathBuilderOpen_ctor(DispatchObject* self, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
-DispatchObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindAttackLocation(DispatchObject* self)
+DispatchObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindAttackLocation(DispatchObject* self,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderOpen_ctor(self);
+    CombatPathBuilderOpen_ctor(self, arspRequest, arspSolution);
     self->dispatch = CombatPathBuilderT_vftable_CombatPathingGoalPolicyFindAttackLocation;
     return self;
 }
@@ -5984,7 +5990,7 @@ void CombatBehaviorContext_CombatBehaviorContextFindAttackLocation_dtor(void* ob
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
             ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            child->DestroyObject(static_cast<char*>(object) + child->offset);
         }
     }
 }
@@ -6005,7 +6011,7 @@ void CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextFindAttackLocation
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
             ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            child->DestroyObject(static_cast<char*>(object) + child->offset);
         }
     }
 }
@@ -6350,7 +6356,7 @@ void CombatPathT::CombatPathT_dtor_CombatPath_CombatPathingGoalPolicyFindAttackL
 // @f4 0x14110e7c0
 namespace ns_CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicyFindAttackLocation {
 // CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicyFindAttackLocation: runs CombatPathingGoalPolicyFindAttackLocation_dtor on its part at +0x168, then CombatPathingRequest_dtor on itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct CombatPathingGoalPolicyFindAttackLocation {
     uint64_t pSearch;  // 00
 
@@ -6431,7 +6437,7 @@ void CombatStaticBlackboard_dtor_CombatBehaviorContextFindAttackLocation(void* o
     if (children->base.size != 0) {
         for (uint32_t i = 0; i < children->base.size; ++i) {
             ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[i];
-            pmember->Slot4(static_cast<char*>(object) + pmember->offset);
+            pmember->DestroyObject(static_cast<char*>(object) + pmember->offset);
         }
     }
 }
@@ -6479,7 +6485,7 @@ void CombatBehaviorContextFindAttackLocation_dtor(void* object) {
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
             ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            child->DestroyObject(static_cast<char*>(object) + child->offset);
         }
     }
 }
@@ -6675,7 +6681,7 @@ OwnedRef** NiPointer_CombatAimController_operator_assign_CombatBehaviorFindAttac
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -11227,12 +11233,13 @@ uint32_t CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindAtt
 }   // namespace ns_CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindAttackLocation
 
 // @f4 0x141112b70  game/ai/combat/CombatBehaviorFindAttackLocation.h:75
+// src: PDB 1.10.155 name CombatPathingGoalPolicyFindAttackLocation::GetClassType.
 extern unsigned int CombatPathingGoalPolicyFindAttackLocation_GetClassType_local_static_guard;
 extern unsigned int CombatPathingGoalPolicyFindAttackLocation_GetClassType_uiclassType;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* crc, const char* text, int mode, unsigned int seed);
 
 // src: string (CRC32 of "CombatPathingGoalPolicyFindAttackLocation", cached in a function-local static)
-unsigned int GetTypeCRC_CombatPathingGoalPolicyFindAttackLocation()
+unsigned int CombatPathingGoalPolicyFindAttackLocation_GetClassType()
 {
     if (!(CombatPathingGoalPolicyFindAttackLocation_GetClassType_local_static_guard & 1))
     {
@@ -12286,7 +12293,7 @@ struct BSPathingRequest {
 struct PathingStreamLoadGame {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(PathingStreamLoadGame*, long**);
+        void (*DoReadPathingSolution)(PathingStreamLoadGame*, long**);
     };
     Vtbl* vtbl;
     uint64_t apLoadGameBuffer;
@@ -12389,7 +12396,7 @@ void CombatPathT::UpdatePath(void* apLoadGameBuffer) {
         PathingStreamLoadGame stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = fn90();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -12432,7 +12439,7 @@ struct BSPathingRequest {
 struct PathingStreamLoadGame {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(PathingStreamLoadGame*, long**);
+        void (*DoReadPathingSolution)(PathingStreamLoadGame*, long**);
     };
     Vtbl* vtbl;
     uint64_t apLoadGameBuffer;
@@ -12528,7 +12535,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         PathingStreamLoadGame stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = fn90();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -12571,7 +12578,7 @@ struct BSPathingRequest {
 struct PathingStreamLoadGame {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(PathingStreamLoadGame*, long**);
+        void (*DoReadPathingSolution)(PathingStreamLoadGame*, long**);
     };
     Vtbl* vtbl;
     uint64_t apLoadGameBuffer;
@@ -12663,7 +12670,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         PathingStreamLoadGame stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = fn90();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -12706,7 +12713,7 @@ struct BSPathingRequest {
 struct PathingStreamLoadGame {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(PathingStreamLoadGame*, long**);
+        void (*DoReadPathingSolution)(PathingStreamLoadGame*, long**);
     };
     Vtbl* vtbl;
     uint64_t apLoadGameBuffer;
@@ -12791,7 +12798,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         PathingStreamLoadGame stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = fn90();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -13470,7 +13477,7 @@ struct Handler;
 
 struct HandlerVtable {
     void* slots[12];
-    void (*invoke)(Handler* handler, CombatPathingRequest** reference);
+    void (*DoWritePathingRequest)(Handler* handler, CombatPathingRequest** reference);
 };
 
 struct Handler {
@@ -13482,18 +13489,18 @@ struct Holder {
     CombatPathingRequest* reference;
 };
 
-void PathingStreamSaveGame_ctor(Handler* handler);
+void PathingStreamSaveGame_ctor(Handler* handler, BGSSaveGameBuffer*);
 void PathingStreamSaveGame_dtor(Handler* handler);
 
 // Builds a handler and invokes it with a counted reference to the holder's object.
-void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindAttackLocation(Holder* holder)
+void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindAttackLocation(Holder* holder, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     Handler stream;
-    PathingStreamSaveGame_ctor(&stream);
+    PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
-    stream.vtable->invoke(&stream, &reference);
+    stream.vtable->DoWritePathingRequest(&stream, &reference);
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
@@ -13854,7 +13861,7 @@ struct Entry;
 
 struct EntryVtable {
     void* slots_00[6];
-    void (*write)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
+    void (*SaveObject)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
 };
 
 struct Entry {
@@ -13889,7 +13896,7 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextFindAttackLocation(Own
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&pmember->field_08), 0);
         uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
         uint32_t iposition1 = apSaveGameBuffer->iBufferPosition;
-        pmember->vtable->write(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
+        pmember->vtable->SaveObject(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
         BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - iposition1, isizePosition);
     }
 }

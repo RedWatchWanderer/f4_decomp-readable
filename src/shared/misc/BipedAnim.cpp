@@ -1280,7 +1280,7 @@ struct BipedAnim {
 
 bool IAnimationGraphManagerHolder_SetGraphVariable_float(void* target, void* argument, float value);
 
-// BipedAnim_SetBipObjectGraphVar_float: forwards to the target of an indexed entry, or fails when there is none.  src: reasoned name (placeholder kept)
+// BipedAnim::SetBipObjectGraphVar: forwards to the target of an indexed entry, or fails when there is none.  src: PDB 1.10.155 (name)
 bool BipedAnim::SetBipObjectGraphVar(int aeBipedObject, void* arVariable, float afValue)
 {
     BIPOBJECT* pbipObj = &entries[aeBipedObject];
@@ -2357,7 +2357,7 @@ class NiAVObject;
 extern "C" void BSVisit_TraverseScenegraphGeometries_lambda_79cae000(void* aObject, int** aValue);
 
 // Forwards the parameter by address to the callee.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BipedAnim::HideHeadTri(NiAVObject* apObj, int aeBipedObject)
 {
     int* pCount = &aeBipedObject;
@@ -2875,7 +2875,7 @@ unsigned int BipedAnim_lambda_61e0ec46_operator_call(Object* apThis, unsigned __
 namespace ns_BipedAnim_lambda_bf3ef7aa_operator_call {
 struct Vtbl {
     uint64_t unk_field_1[8];
-    void* (__fastcall* func40)(void*);
+    void* (__fastcall* IsGeometry)(void*);
 };
 
 struct Obj {
@@ -2889,7 +2889,7 @@ struct Result {
 
 extern "C" bool BipedAnim_lambda_bf3ef7aa_operator_call(uint8_t** out, Obj* apObject)
 {
-    Result* pgeom = static_cast<Result*>(apObject->vtable->func40(apObject));
+    Result* pgeom = static_cast<Result*>(apObject->vtable->IsGeometry(apObject));
     if (pgeom != nullptr) {
         uint8_t* p = *out;
         *p = (pgeom->unk140 != 0) ? 1 : 0;
@@ -3022,7 +3022,7 @@ bool BipedAnim_lambda_9ebca2b1_operator_call(const uint32_t& key, void* const& a
 
 // @f4 0x1401c5830  bsmain/BSQueuedResourceCollection.h:234
 namespace ns_BipedAnim_lambda_7e5edb20_helper_func_cdecl {
-// Same code as 0x141a02b80 (matched). Original name unknown.
+// Same code as 0x141a02b80 (matched). Original: <lambda>::<helper_func_cdecl>
 
 bool BipedAnim_lambda_7e5edb20_helper_func_cdecl()
 {
@@ -4761,9 +4761,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -4785,13 +4785,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_1de7ca08(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = BipedAnim_lambda_1de7ca08_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -5211,7 +5211,7 @@ OwnedRef** NiPointer_ModelReferenceEffect_operator_assign_BipedAnim(OwnedRef** d
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -5224,7 +5224,7 @@ namespace ns_NiPointer_ModelReferenceEffect_operator_assign_BipedAnim_2 {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -5245,7 +5245,7 @@ NiPointer_ModelReferenceEffect* NiPointer_ModelReferenceEffect_operator_assign_B
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5266,7 +5266,7 @@ OwnedRef** NiPointer_NiNode_operator_assign_BipedAnim(OwnedRef** destination, Ow
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -5280,7 +5280,7 @@ namespace ns_NiPointer_NiObject_operator_assign_BipedAnim {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -5301,7 +5301,7 @@ NiPointer_NiObject* NiPointer_NiObject_operator_assign_BipedAnim(NiPointer_NiObj
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5322,7 +5322,7 @@ OwnedRef** NiPointer_NiTexture_operator_assign_BipedAnim(OwnedRef** destination,
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -6545,7 +6545,7 @@ extern "C" float vBS2HkScaleSC_BipedAnim;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BipedAnim;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BipedAnim;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BipedAnim()
 {
     float v = fBS2HkScaleSC_BipedAnim;
@@ -6561,7 +6561,7 @@ extern "C" float vHk2BSScaleSC_BipedAnim;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BipedAnim;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BipedAnim;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BipedAnim()
 {
     float v = fHk2BSScaleSC_BipedAnim;
@@ -6588,7 +6588,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -6605,7 +6605,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b59a70
 namespace ns_atexit_AmmoWornKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'AmmoWornKeyword'
 
 extern char AmmoWornKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -6615,7 +6615,7 @@ void atexit_AmmoWornKeyword() { BGSDefaultObject_dtor(&AmmoWornKeyword); }
 
 // @f4 0x142b59a80
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_BipedAnim {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_BipedAnim;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -6625,7 +6625,7 @@ void atexit_BSAttachTechniques_AttachTechniqueM_BipedAnim() { BSTScatterTableBas
 
 // @f4 0x142b59a90
 namespace ns_atexit_SkipSegmentChecksKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'SkipSegmentChecksKeyword'
 
 extern char SkipSegmentChecksKeyword;
 void BGSDefaultObject_dtor(void *object);

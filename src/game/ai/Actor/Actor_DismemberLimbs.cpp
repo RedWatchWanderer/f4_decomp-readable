@@ -60,7 +60,7 @@ struct ReferenceMethods {
     void *modelMethods[5];
     TESRace *(*GetRace)(Actor *);
     void *raceMethods[34];
-    Explosion *(*AsExplosion)(TESObjectREFR *);
+    Explosion *(*IsExplosion)(TESObjectREFR *);
 };
 
 static inline const ReferenceMethods *Methods(const TESObjectREFR *ref) {
@@ -240,7 +240,7 @@ struct ExplodeLimbs {
           bbloodymess(bloodyMess), dismemberBodyPart(applyPart) {}
 };
 
-extern Actor *TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern BGSBodyPartData *BGSBodyPartData_pPlayerBodyPartData;
 extern BGSBodyPartData *BGSBodyPartData_pDefaultBodyPartData;
 extern bool bDisableAllGore_uValue_str;
@@ -299,7 +299,7 @@ void DismemberLimbs(Actor *self, const HitData &arData, const BGSObjectInstance 
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(arData.GetAggressor(), spaggressor);
     NiPointer<TESObjectREFR> spsourceRef;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(arData.GetSourceRef(), spsourceRef);
-    Explosion *pexplosion = spsourceRef ? Methods(spsourceRef)->AsExplosion(spsourceRef) : 0;
+    Explosion *pexplosion = spsourceRef ? Methods(spsourceRef)->IsExplosion(spsourceRef) : 0;
     bool bbloodymess =
         abForceBloodyMess || (spaggressor && spaggressor->GetActorValue(GetBloodyMessValue()) > 0.0f);
     bool bexplosionhit = arData.IsExplosionHit();

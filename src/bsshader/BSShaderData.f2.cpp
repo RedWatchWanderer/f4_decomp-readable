@@ -336,7 +336,7 @@ struct BSEffectShaderProperty {
 struct BSShaderTextureSet;
 struct EffectTextureSetMethods {
   void (*propertyMethods[41])();
-  const char *(*texturePath)(BSShaderTextureSet *, unsigned);
+  const char *(*GetTextureFilename)(BSShaderTextureSet *, unsigned);
 };
 struct BSShaderTextureSet {
   EffectTextureSetMethods *methods;
@@ -344,7 +344,7 @@ struct BSShaderTextureSet {
 struct EffectModifier;
 struct EffectModifierMethods {
   void (*propertyMethods[43])();
-  void (*apply)(EffectModifier *, BSEffectShaderProperty *);
+  void (*SetTarget)(EffectModifier *, BSEffectShaderProperty *);
 };
 struct EffectModifier {
   EffectModifierMethods *methods;
@@ -383,7 +383,7 @@ void BSShaderData::SetupEffectShaderProperty(BSEffectShaderProperty *pShaderProp
       MaterialString path;
       const MaterialString *text = BSFixedString_ctor_char(
           &path,
-          spTextureSet->methods->texturePath(spTextureSet, 0));
+          spTextureSet->methods->GetTextureFilename(spTextureSet, 0));
       BSFixedString_operator_assign(&pShaderProp->pMaterial->diffuse, text);
       BSFixedString_dtor(&path);
     }
@@ -391,7 +391,7 @@ void BSShaderData::SetupEffectShaderProperty(BSEffectShaderProperty *pShaderProp
       MaterialString path;
       const MaterialString *text = BSFixedString_ctor_char(
           &path,
-          spTextureSet->methods->texturePath(spTextureSet, 1));
+          spTextureSet->methods->GetTextureFilename(spTextureSet, 1));
       BSFixedString_operator_assign(&pShaderProp->pMaterial->grayscale, text);
       BSFixedString_dtor(&path);
     }
@@ -399,7 +399,7 @@ void BSShaderData::SetupEffectShaderProperty(BSEffectShaderProperty *pShaderProp
       MaterialString path;
       const MaterialString *text = BSFixedString_ctor_char(
           &path,
-          spTextureSet->methods->texturePath(spTextureSet, 2));
+          spTextureSet->methods->GetTextureFilename(spTextureSet, 2));
       BSFixedString_operator_assign(&pShaderProp->pMaterial->environment, text);
       BSFixedString_dtor(&path);
     }
@@ -407,7 +407,7 @@ void BSShaderData::SetupEffectShaderProperty(BSEffectShaderProperty *pShaderProp
       MaterialString path;
       const MaterialString *text = BSFixedString_ctor_char(
           &path,
-          spTextureSet->methods->texturePath(spTextureSet, 3));
+          spTextureSet->methods->GetTextureFilename(spTextureSet, 3));
       BSFixedString_operator_assign(&pShaderProp->pMaterial->normal, text);
       BSFixedString_dtor(&path);
     }
@@ -415,7 +415,7 @@ void BSShaderData::SetupEffectShaderProperty(BSEffectShaderProperty *pShaderProp
       MaterialString path;
       const MaterialString *text = BSFixedString_ctor_char(
           &path,
-          spTextureSet->methods->texturePath(spTextureSet, 4));
+          spTextureSet->methods->GetTextureFilename(spTextureSet, 4));
       BSFixedString_operator_assign(&pShaderProp->pMaterial->environmentMask, text);
       BSFixedString_dtor(&path);
     }
@@ -434,11 +434,11 @@ void BSShaderData::SetupEffectShaderProperty(BSEffectShaderProperty *pShaderProp
                                              : fEnvironmentMappingMaskScale;
   for (unsigned int i = 0; i < pEffectFloatControllerA.size; ++i) {
     EffectModifier *modifier = pEffectFloatControllerA[i];
-    modifier->methods->apply(modifier, pShaderProp);
+    modifier->methods->SetTarget(modifier, pShaderProp);
   }
   for (unsigned int i = 0; i < pEffectColorControllerA.size; ++i) {
     EffectModifier *modifier = pEffectColorControllerA[i];
-    modifier->methods->apply(modifier, pShaderProp);
+    modifier->methods->SetTarget(modifier, pShaderProp);
   }
   EffectMaterial *material = pShaderProp->pMaterial;
   const NiPoint2 &offset = this->UVoffset;
@@ -565,7 +565,7 @@ struct FloatSink {
     float value;      // +0xa0
 };
 
-// The object that owns a value sink.  src: reasoned name
+// The object that owns a value sink.  src: PDB 1.10.155 (name)
 struct BSLightingShaderProperty {
     char pad00[0x58];
     FloatSink* pMaterial;  // +0x58
@@ -573,7 +573,7 @@ struct BSLightingShaderProperty {
 };
 
 // Stores the value in the sink unless it still holds the ignored value.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSLightingShaderProperty::SetWetnessControl_EnvMapScale(float afWetnessControl_EnvMapScale)
 {
     if (afWetnessControl_EnvMapScale == -1.0f)

@@ -505,7 +505,7 @@ extern "C" void* IMovementQueryPathingState_TypeString;
 
 struct VTable {
     void* pTraits;
-    void (*func08)(void* self, void* key, void* out);
+    void (*RegisterInterface)(void* self, void* key, void* out);
 };
 
 struct MovementPathManagerArbiter {
@@ -524,9 +524,9 @@ extern "C" void MovementPathManagerArbiter_RegisterWithController(MovementPathMa
 {
     self->pRegisterInterface = arRegisterInterface;
     VTable* vtable = *reinterpret_cast<VTable**>(arRegisterInterface);
-    vtable->func08(arRegisterInterface, &IMovementSetGoal_TypeString, &self->unk18);
+    vtable->RegisterInterface(arRegisterInterface, &IMovementSetGoal_TypeString, &self->unk18);
     VTable* vtable2 = *reinterpret_cast<VTable**>(arRegisterInterface);
-    vtable2->func08(arRegisterInterface, &IMovementQueryPathingState_TypeString, &self->unk20);
+    vtable2->RegisterInterface(arRegisterInterface, &IMovementQueryPathingState_TypeString, &self->unk20);
 }
 }   // namespace ns_MovementPathManagerArbiter_RegisterWithController
 
@@ -735,7 +735,7 @@ public:
     BSReadWriteLock Lock;
 };
 
-// src: reasoned name (MovementPathManagerArbiter virtual slot 16; removes the agent's entry from the list)
+// src: PDB 1.10.155 (name) (MovementPathManagerArbiter virtual slot 16; removes the agent's entry from the list)
 bool MovementPathManagerArbiter::RemoveAgent(MovementAgent* const& aspAgent) throw()
 {
     BSWriteLocker locker(&Lock);
@@ -808,7 +808,7 @@ public:
     virtual void OnDeactivated() = 0;
     virtual void OnRequestChanged() = 0;
     virtual void OnPathUpdated() = 0;
-    virtual void ApplyRequestRestrictions(BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> const& arspRequest) = 0;
+    virtual void AddRestrictionsForRepath(BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> const& arspRequest) = 0;
 };
 
 class MovementPathManagerArbiter {
@@ -832,7 +832,7 @@ void MovementPathManagerArbiter::SetRequestRestrictions(BSTSmartPointer<BSPathin
 
     for (uint32_t i = 0; i < agentCount; ++i) {
         IMovementPathManagerAgent* pAgent = pAgents[i];
-        pAgent->ApplyRequestRestrictions(arspRequest);
+        pAgent->AddRestrictionsForRepath(arspRequest);
     }
 }
 }   // namespace ns_MovementPathManagerArbiter_SetRequestRestrictions
@@ -1654,7 +1654,7 @@ struct IMovementPathManagerAgent {
     virtual void s0();
     virtual void s1();
     virtual void s2();
-    virtual void s3(__int64, __int64);
+    virtual void PathManagerUpdate(__int64, __int64);
 };
 struct vc1 {
     virtual void s0();
@@ -1794,7 +1794,7 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
             v1074 = (__int64)(*(__int64*)((char*)(v1071)));
             v1075 = (__int64)(v1069 + v1072);
             v1076 = (__int64)(v1071);
-            ((IMovementPathManagerAgent*)(v1076))->s3((__int64)(v1073), (__int64)(v1075));
+            ((IMovementPathManagerAgent*)(v1076))->PathManagerUpdate((__int64)(v1073), (__int64)(v1075));
             v1090 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
             v1091 = (__int64)((__int64)&v_lh0);
             v1092 = (unsigned int)(*(int*)((char*)(v1072) + v1090));
@@ -3615,7 +3615,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementPathManagerArbiter()
 
 // @f4 0x142c02740
 namespace ns_atexit_IMovementPathManagerAgent_StageString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementPathManagerAgent::StageString'
 
 extern char IMovementPathManagerAgent_StageString;
 void BSFixedString_dtor(void *object);
@@ -3625,7 +3625,7 @@ void atexit_IMovementPathManagerAgent_StageString() { BSFixedString_dtor(&IMovem
 
 // @f4 0x142c02750
 namespace ns_atexit_IMovementQueryPathingState_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementQueryPathingState::TypeString'
 
 extern char IMovementQueryPathingState_TypeString;
 void BSFixedString_dtor(void *object);
@@ -3635,7 +3635,7 @@ void atexit_IMovementQueryPathingState_TypeString() { BSFixedString_dtor(&IMovem
 
 // @f4 0x142c02760
 namespace ns_atexit_IMovementSetGoal_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementSetGoal::TypeString'
 
 extern char IMovementSetGoal_TypeString;
 void BSFixedString_dtor(void *object);
@@ -3644,7 +3644,7 @@ void atexit_IMovementSetGoal_TypeString() { BSFixedString_dtor(&IMovementSetGoal
 }   // namespace ns_atexit_IMovementSetGoal_TypeString
 
 // @f4 0x142c02770
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathManagerArbiter'
 
 extern char IBSTCreator_MovementArbiter_vftable;
 extern void* autoRegisterPathManagerArbiter;
@@ -3656,7 +3656,7 @@ void atexit_autoRegisterPathManagerArbiter()
 
 // @f4 0x142c02780
 namespace ns_atexit_BSTSingletonImplicit_instance_MovementPathManagerNullTracker {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<MovementPathManagerNullTracker>::QInstance::instance'
 
 extern char IMovementAgentDataTracker_vftable_IMovementPathManagerAgent;
 extern void* BSTSingletonImplicit_MovementPathManagerNullTracker_QInstance_instance;
@@ -3669,7 +3669,7 @@ void atexit_BSTSingletonImplicit_instance_MovementPathManagerNullTracker()
 
 // @f4 0x142c02790
 namespace ns_atexit_MovementPathManagerArbiter_QClassArbiterType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementPathManagerArbiter::QClassArbiterType::typeString'
 
 extern char typeString_MovementPathManagerArbiter;
 void BSFixedString_dtor(void *object);

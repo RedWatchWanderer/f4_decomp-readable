@@ -613,7 +613,7 @@ void hknpActionManagerEx::onBodyDestroyed(hknpWorld* world, hknpBodyId bodyId)
 }   // namespace ns_hknpActionManagerEx_onBodyDestroyed
 
 // @f4 0x1414d5950  Havok/physics/physics/extensions/actions/hknpActionManager.cpp:172
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: (anonymous namespace)::hknpActionManagerEx::onWorldDestroyed
 void hknpActionManagerEx_unsubscribeFromWorld();
 
 void hknpActionManagerEx_onWorldDestroyed(void)
@@ -829,7 +829,7 @@ extern unsigned hkMemoryRouter_s_memoryRouter;              // hkMemoryRouter::s
 struct AllocatorVtable
 {
     void* reserved;
-    void* (__fastcall* allocate)(void* allocator, unsigned __int64 size);
+    void* (__fastcall* blockAlloc)(void* allocator, unsigned __int64 size);
 };
 
 struct Allocator
@@ -855,7 +855,7 @@ void* hkSignal2_subscribe_hknpStepInput_hknpActionManagerEx(hkSignal2_hknpWorld_
     (void)name;
     void** router = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Allocator* allocator = (Allocator*)router[11];
-    void* memory = allocator->vtable->allocate(allocator, 32);
+    void* memory = allocator->vtable->blockAlloc(allocator, 32);
     SignalSlot* slot = (SignalSlot*)memory;
     if (slot != nullptr)
     {
@@ -934,7 +934,7 @@ extern unsigned hkMemoryRouter_s_memoryRouter;              // hkMemoryRouter::s
 struct AllocatorVtable
 {
     void* reserved;
-    void* (__fastcall* allocate)(void* allocator, unsigned __int64 size);
+    void* (__fastcall* blockAlloc)(void* allocator, unsigned __int64 size);
 };
 
 struct Allocator
@@ -960,7 +960,7 @@ void* hkSignal2_subscribe_hknpBodyId_hknpActionManagerEx(hkSignal2_hknpWorld_ptr
     (void)name;
     void** router = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Allocator* allocator = (Allocator*)router[11];
-    void* memory = allocator->vtable->allocate(allocator, 32);
+    void* memory = allocator->vtable->blockAlloc(allocator, 32);
     SignalSlot* slot = (SignalSlot*)memory;
     if (slot != nullptr)
     {
@@ -1557,7 +1557,7 @@ struct LocalHkRefPtr {
     hkReferencedObject* object;
 };
 
-// src: reasoned name (drops the reference and clears the pointer)
+// Original: hkRefPtr<hknpAction>::scalar deleting destructor. src: reasoned name (drops the reference and clears the pointer)
 LocalHkRefPtr& LocalHkRefPtr::Clear()
 {
     if (object)
@@ -1930,7 +1930,7 @@ struct hknpWorld
 };
 
 // Rebuilds the sub-object and returns the masked flags.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 unsigned int hknpWorld::getBodyCapacity()
 {
     struct SubHandle { void* m_pSub; };

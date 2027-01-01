@@ -165,7 +165,7 @@ struct MotionSource;
 struct MotionSourceDispatch
 {
     void (*inheritedMethods[45])();
-    void (*refresh)(MotionSource* source);
+    void (*ResolveAddedParticles)(MotionSource* source);
 };
 
 struct MotionSource
@@ -180,7 +180,7 @@ struct MotionSource
 
 bool NiPSysPositionModifier_Update(void*, float time, MotionSource* source, Vector3* positions)
 {
-    source->dispatch->refresh(source);
+    source->dispatch->ResolveAddedParticles(source);
     MotionSample* pkParticles = source->samples;
     for (uint16_t us = 0; us < source->count; ++us)
     {
@@ -213,7 +213,7 @@ DispatchObject* NiPSysPositionModifier_ctor(DispatchObject* self)
 }
 
 // @f4 0x141c77030  gamebryo/corelibs/niparticle/NiPSysPositionModifier.cpp:81
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysPositionModifier::Create
 void NiPSysPositionModifier_CreateObject();
 
 void CreateNS_NiPSysPositionModifier_Create(void)

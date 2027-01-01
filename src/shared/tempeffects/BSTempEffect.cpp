@@ -1165,7 +1165,7 @@ void memset_2(__int64 dst, int src, int len);  // memset_0
 __int64 atexit_atonexit(__int64 func);  // atexit
 void atexit_sWeaponBloodTempEffectFactory(void);  // dynamic atexit destructor for sWeaponBloodTempEffectFactory // src: PDB 1.10.155
 
-__int64 init_sWeaponBloodTempEffectFactory(void)
+void init_sWeaponBloodTempEffectFactory(void)
 {
     if (!bTempEffectFactoriesInitialized)
     {
@@ -1173,7 +1173,7 @@ __int64 init_sWeaponBloodTempEffectFactory(void)
         bTempEffectFactoriesInitialized = 1;
     }
     pTempEffectFactoriesA_1 = (__int64)sWeaponBloodTempEffectFactory;
-    return atexit_atonexit((__int64)atexit_sWeaponBloodTempEffectFactory);
+    atexit_atonexit((__int64)atexit_sWeaponBloodTempEffectFactory);
 }
 }   // namespace ns_init_sWeaponBloodTempEffectFactory
 
@@ -1229,7 +1229,7 @@ extern unsigned __int64 pTempEffectFactoriesA_4;
 void memset_2(__int64, int, int);
 
 // dynamic atexit destructor for sParticleTempEffectFactory // src: PDB 1.10.155
-const void* atexit_sParticleTempEffectFactory()
+void atexit_sParticleTempEffectFactory()
 {
     if (!bTempEffectFactoriesInitialized)
     {
@@ -1238,7 +1238,6 @@ const void* atexit_sParticleTempEffectFactory()
     }
     pTempEffectFactoriesA_4 = 0;
     sParticleTempEffectFactory = (unsigned __int64)ITempEffectFactory_vftable;
-    return ITempEffectFactory_vftable;
 }
 }   // namespace ns_atexit_sParticleTempEffectFactory
 

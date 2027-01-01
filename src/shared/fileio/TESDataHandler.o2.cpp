@@ -1027,15 +1027,15 @@ bool TESFileArray::IsInArray() {
 
 // @f4 0x140129820  shared/formcomponents/TESFileContainer.h:111
 namespace ns_TESFileContainer_IsInArray {
-extern uint32_t TESFileArray_IndexInArray(void *object);
+extern uint32_t TESFileArray_IndexInArray(void *object, TESFile*);
 
 // src: reasoned test for a changed cached identifier on an optional object.
-bool HasChangedObjectIdentifier(void *const *capture) {
+bool HasChangedObjectIdentifier(void *const *capture, TESFile* apFile) {
   void *object = *capture;
   if (object) {
     uint32_t previous = *reinterpret_cast<const uint32_t *>(
         static_cast<const uint8_t *>(object) + 8);
-    return TESFileArray_IndexInArray(object) != previous;
+    return TESFileArray_IndexInArray(object, apFile) != previous;
   }
   return false;
 }
@@ -1084,14 +1084,14 @@ bool TESFileCollection::IsInCollection(TESFile* apFile) const
 namespace ns_TESForm_IsInFile {
 struct VersionedEntry;
 struct VersionedOwner;
-extern uint32_t TESFileArray_IndexInArray(VersionedEntry* entry);
+extern uint32_t TESFileArray_IndexInArray(VersionedEntry* entry, TESFile*);
 
-bool TESForm_IsInFile(const VersionedOwner* owner)
+bool TESForm_IsInFile(const VersionedOwner* owner, TESFile* apFile)
 {
     VersionedEntry* entry = *reinterpret_cast<VersionedEntry* const*>(reinterpret_cast<const uint8_t*>(owner) + 8);
     if (entry) {
         uint32_t stored = ((TESFileArray*)entry)->uiNumElements;
-        return TESFileArray_IndexInArray(entry) != stored;
+        return TESFileArray_IndexInArray(entry, apFile) != stored;
     }
     return false;
 }
@@ -3727,7 +3727,7 @@ extern "C" float vBS2HkScaleSC_TESDataHandler;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESDataHandler;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESDataHandler;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESDataHandler()
 {
     float v = fBS2HkScaleSC_TESDataHandler;
@@ -3744,7 +3744,7 @@ extern "C" float vHk2BSScaleSC_TESDataHandler;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESDataHandler;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESDataHandler;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESDataHandler()
 {
     float v = fHk2BSScaleSC_TESDataHandler;
@@ -3772,7 +3772,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -3789,7 +3789,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b56890
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESDataHandler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESDataHandler()
 {
@@ -3798,7 +3798,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESDataHand
 
 // @f4 0x142b568a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESDataHandler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESDataHandler()
 {
@@ -3807,7 +3807,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESDa
 
 // @f4 0x142b568b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESDataHandler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESDataHandler()
 {
@@ -3815,7 +3815,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESDataHandl
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESDataHandler
 
 // @f4 0x142b568c0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::Data *,BSResource::En...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESDataHandler()
 {
@@ -3823,7 +3823,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data
 
 // @f4 0x142b568d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESDataHandler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESDataHandler()
 {
@@ -3832,7 +3832,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESDataHandler()
 
 // @f4 0x142b568e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESDataHandler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::St...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESDataHandler()
 {
@@ -3841,7 +3841,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Mode
 
 // @f4 0x142b568f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESDataHandler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESDataHandler()
 {
@@ -3850,7 +3850,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESDataHandler
 
 // @f4 0x142b56900
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESDataHandler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESDataHandler()
 {
@@ -3905,7 +3905,7 @@ void atexit_InitJL_spInitJL()
 
 // @f4 0x142b569a0
 namespace ns_atexit_ChemlabMenuCraftingLoopSound_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ChemlabMenuCraftingLoopSound_DO'
 
 extern char ChemlabMenuCraftingLoopSound_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3915,7 +3915,7 @@ void atexit_ChemlabMenuCraftingLoopSound_DO() { BGSDefaultObject_dtor(&ChemlabMe
 
 // @f4 0x142b569b0
 namespace ns_atexit_CookingMenuCraftingLoopSound_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CookingMenuCraftingLoopSound_DO'
 
 extern char CookingMenuCraftingLoopSound_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3924,7 +3924,7 @@ void atexit_CookingMenuCraftingLoopSound_DO() { BGSDefaultObject_dtor(&CookingMe
 }   // namespace ns_atexit_CookingMenuCraftingLoopSound_DO
 
 // @f4 0x142b569c0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ExamineMenuCraftingLoopSound_DO'
 
 extern char ExamineMenuCraftingLoopSound_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3933,7 +3933,7 @@ void atexit_ExamineMenuCraftingLoopSound_DO() { BGSDefaultObject_dtor(&ExamineMe
 
 // @f4 0x142b569d0
 namespace ns_atexit_RegisteredPluginArchiveLock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::RegisteredPluginArchiveLock'
 
 void atexit_RegisteredPluginArchiveLock()
 {
@@ -3956,7 +3956,7 @@ void atexit_RegisteredPluginArchiveStreams()
 
 // @f4 0x142b56a10
 namespace ns_atexit_RegistryClearListener {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::RegistryClearListener'
 
 extern char BSTEventSink_BSResource_Archive2_ClearRegistryEvent_vftable;
 extern void* RegistryClearListener;
@@ -3969,7 +3969,7 @@ void atexit_RegistryClearListener()
 
 // @f4 0x142b56a20
 namespace ns_atexit_StartsEnabledQuestsMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::StartsEnabledQuestsMap'
 
 extern char StartsEnabledQuestsMap_at_8;
 void BSTScatterTableBase_dtor_uint_bool(void *object);
@@ -3979,7 +3979,7 @@ void atexit_StartsEnabledQuestsMap() { BSTScatterTableBase_dtor_uint_bool(&Start
 
 // @f4 0x142b56a30
 namespace ns_atexit_VendorKeywordLinkedRefFormList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'VendorKeywordLinkedRefFormList'
 
 extern char VendorKeywordLinkedRefFormList;
 void BGSDefaultObject_dtor(void *object);
@@ -4037,7 +4037,7 @@ void DestroyINISetting_bSkipAnimationTextExport_Animation()
 
 // @f4 0x142b56dc0
 namespace ns_atexit_BSTSingletonImplicit_instance_BGSObjectVisibilityManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BGSObjectVisibilityManager>::QInstance::instance'
 
 extern char BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance_instance;
 void BGSObjectVisibilityManager_dtor(void *object);
@@ -4047,7 +4047,7 @@ void atexit_BSTSingletonImplicit_instance_BGSObjectVisibilityManager() { BGSObje
 
 // @f4 0x142b56dd0
 namespace ns_atexit_BSTSingletonImplicit_instance_NavMeshObstacleCoverManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<NavMeshObstacleCoverManager>::QInstance::instance'
 
 extern char BSTSingletonImplicit_NavMeshObstacleCoverManager_QInstance_instance;
 void NavMeshObstacleCoverManager_dtor(void *object);
@@ -4056,7 +4056,7 @@ void atexit_BSTSingletonImplicit_instance_NavMeshObstacleCoverManager() { NavMes
 }   // namespace ns_atexit_BSTSingletonImplicit_instance_NavMeshObstacleCoverManager
 
 // @f4 0x142b56de0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_TESDataHandler;
 void BSFixedString_dtor(void *object);
@@ -4065,7 +4065,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_TESDataHandler() { BSFixedString
 
 // @f4 0x142b56e30
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_TESDataHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_TESDataHandler;
 void BSFixedString_dtor(void *object);
@@ -4075,7 +4075,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_TESDataHandler() { BSFixedString
 
 // @f4 0x142b56f80
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_TESDataHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_TESDataHandler;
 void BSFixedString_dtor(void *object);
@@ -4085,7 +4085,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_TESDataHandler() { BSFixedString_dt
 
 // @f4 0x142b56f90
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_TESDataHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_TESDataHandler;
 void BSFixedString_dtor(void *object);
@@ -4095,7 +4095,7 @@ void atexit_BSScript_Constants_sStateVarNameC_TESDataHandler() { BSFixedString_d
 
 // @f4 0x142b56fa0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESDataHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_TESDataHandler;
 void BSFixedString_dtor(void *object);

@@ -7,7 +7,7 @@
 
 // @f4 0x1419b3fa0  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphDataReflection.cpp:79
 namespace ns_finishLoadedObjecthkbBehaviorGraphData {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbBehaviorGraphData_vftable;
 
@@ -22,7 +22,7 @@ void finishLoadedObjecthkbBehaviorGraphData(void* p)
 
 // @f4 0x1419b3fc0  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphDataReflection.cpp:85
 namespace ns_cleanupLoadedObjecthkbBehaviorGraphData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbBehaviorGraphData;
 

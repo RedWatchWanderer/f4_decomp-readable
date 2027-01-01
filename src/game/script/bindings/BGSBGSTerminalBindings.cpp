@@ -441,7 +441,7 @@ void* BSScript_TypeTraits_BGSTerminal_ExtractFromVariable(const void* akVar, BSS
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x37u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x37u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -450,7 +450,7 @@ void* BSScript_TypeTraits_BGSTerminal_ExtractFromVariable(const void* akVar, BSS
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x37u, handle);
             }
         }
@@ -670,7 +670,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSTerminalBindings
 // @f4 0x142bf91d0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -685,7 +685,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf9290
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSTerminalBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSTerminalBindings;
 void BSFixedString_dtor(void *object);
@@ -695,7 +695,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSTerminalBindings() { BSFix
 
 // @f4 0x142bf92a0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSTerminalBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSTerminalBindings;
 void BSFixedString_dtor(void *object);
@@ -705,7 +705,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSTerminalBindings() { BSFix
 
 // @f4 0x142bf92b0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSTerminalBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSTerminalBindings;
 void BSFixedString_dtor(void *object);
@@ -715,7 +715,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSTerminalBindings() { BSFixedS
 
 // @f4 0x142bf92c0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSTerminalBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSTerminalBindings;
 void BSFixedString_dtor(void *object);
@@ -725,7 +725,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSTerminalBindings() { BSFixed
 
 // @f4 0x142bf92d0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSTerminalBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSTerminalBindings;
 void BSFixedString_dtor(void *object);

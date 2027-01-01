@@ -1810,9 +1810,9 @@ bool Umbra_intersect_Sphere_Triangle(const Sphere3& sphere, const Triangle3& tri
 }   // namespace ns_Umbra_intersect_Sphere_Triangle
 
 // @f4 0x14291e940
-// src: reasoned name (Umbra visibility library): true when two axis-aligned boxes,
+// src: PDB 1.10.155 name Umbra::intersect; description (ours): (Umbra visibility library): true when two axis-aligned boxes,
 // each stored as {min.x, min.y, min.z, max.x, max.y, max.z}, overlap or touch.
-bool UmbraAABBOverlaps(const float* boxA, const float* boxB)
+bool Umbra_intersect(const float* boxA, const float* boxB)
 {
     if (boxA[0] <= boxB[3] && boxA[1] <= boxB[4] && boxA[2] <= boxB[5] &&
         boxB[0] <= boxA[3] && boxB[1] <= boxA[4] && boxB[2] <= boxA[5]) {

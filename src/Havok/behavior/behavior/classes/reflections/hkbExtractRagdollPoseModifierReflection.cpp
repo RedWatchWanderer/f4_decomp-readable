@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141de3520  Havok/behavior/behavior/classes/reflections/hkbExtractRagdollPoseModifierReflection.cpp:148
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbExtractRagdollPoseModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -19,7 +19,7 @@ void finishLoadedObjecthkbExtractRagdollPoseModifier(void* apThis)
 
 // @f4 0x141de3540  Havok/behavior/behavior/classes/reflections/hkbExtractRagdollPoseModifierReflection.cpp:154
 namespace ns_cleanupLoadedObjecthkbExtractRagdollPoseModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbExtractRagdollPoseModifier;
 

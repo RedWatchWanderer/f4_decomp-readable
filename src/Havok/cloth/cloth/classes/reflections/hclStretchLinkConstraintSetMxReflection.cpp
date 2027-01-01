@@ -60,7 +60,7 @@ void finishLoadedObjecthclStretchLinkConstraintSetMx(hclStretchLinkConstraintSet
 
 // @f4 0x141e03330  Havok/cloth/cloth/classes/reflections/hclStretchLinkConstraintSetMxReflection.cpp:174
 namespace ns_cleanupLoadedObjecthclStretchLinkConstraintSetMx {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclStretchLinkConstraintSetMx;
 

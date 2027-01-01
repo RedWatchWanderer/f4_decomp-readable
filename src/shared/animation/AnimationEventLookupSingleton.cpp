@@ -56,12 +56,12 @@ void* ImportantEventData_ctor_AnimationEventLookupSingleton(ImportantEventData* 
 
 // @f4 0x14002ad00  shared/animation/AnimationEventLookupSingleton.cpp:92
 namespace ns_ImportantEventData_ctor_char {
-void BSFixedString_ctor_char(void*);
+void BSFixedString_ctor_char(void*, const char*);
 void BSTArrayBase_ctor(void*);
 
-void* ImportantEventData_ctor_char(void* self)
+void* ImportantEventData_ctor_char(void* self, const char* apEventName)
 {
-    BSFixedString_ctor_char(self);
+    BSFixedString_ctor_char(self, apEventName);
     *(uint32_t*)((char*)self + 8) = 0x80000000;
     BSTArrayBase_ctor((char*)self + 0x18);
     *(char *)&((fields::ImportantEventData *)self)->bMotionDriven = 0;
@@ -228,8 +228,9 @@ void AnimationEventLookupSingleton_ForEachImportantEventData(void* arRootBehavio
 }   // namespace ns_AnimationEventLookupSingleton_ForEachImportantEventData
 
 // @f4 0x14002af00  shared/animation/AnimationEventLookupSingleton.cpp:153
+// src: PDB 1.10.155 name AnimationEventLookupSingleton::GetDataRelativePathForFiles.
 // src: the AnimEventInfoDirectory string literal returned by this getter.
-const char* GetAnimEventInfoDirectory()
+const char* AnimationEventLookupSingleton_GetDataRelativePathForFiles()
 {
     return "Meshes/AnimTextData/AnimEventInfo/";
 }
@@ -4396,7 +4397,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AnimationEventLookupSingleton()
 
 // @f4 0x142b524e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationEventLookupSingleton {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationEventLookupSingleton()
 {

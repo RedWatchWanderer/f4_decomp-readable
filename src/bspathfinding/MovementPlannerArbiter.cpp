@@ -432,7 +432,7 @@ public:
     virtual void Unk00();
     virtual void GetPlannerAgentType();
     virtual void UpdateSmallDelta();
-    virtual void Plan(void* input);     // 0x18
+    virtual void UpdateLargeDelta(void* input);     // 0x18
 };
 
 struct BSTArray_IMovementPlannerAgent_ptr
@@ -472,7 +472,7 @@ void MovementPlannerArbiter::MovementPlannerArbiter_UpdateLargeDelta(MovementUpd
         IMovementPlannerAgent** it = pAgentsA.begin();
         IMovementPlannerAgent** last = pAgentsA.end();
         for (; it != last; ++it)
-            (*it)->Plan(arUpdateData.data);
+            (*it)->UpdateLargeDelta(arUpdateData.data);
     }
 }
 }   // namespace ns_MovementPlannerArbiter_UpdateLargeDelta
@@ -617,14 +617,14 @@ void MovementPlannerArbiter_RemoveAllAgents(MovementPlannerArbiter* self) { if (
 
 // @f4 0x14253b600  bspathfinding/MovementPlannerArbiter.cpp:236
 // Intrusive-refcounted object: vtable at +0x00, atomic refcount at +0x08.
-// src: reasoned name (refcount slot at +0x08 and virtual release at slot 0 in the setter).
+// src: PDB 1.10.155 name MovementPlannerArbiter::SetTranslationArbitration; description (ours): (refcount slot at +0x08 and virtual release at slot 0 in the setter).
 struct RefCountedObject
 {
     virtual ~RefCountedObject();   // vtable slot 0
     volatile long refCount;                    // +0x08
 };
 
-// Owner of the intrusive pointer at +0x30.  src: reasoned name (MovementPlannerArbiter, virtual slot 1).
+// Owner of the intrusive pointer at +0x30.  description (ours): (MovementPlannerArbiter, virtual slot 1).
 struct LocalMovementPlannerArbiter
 {
     void* m_standin00;
@@ -636,11 +636,11 @@ struct LocalMovementPlannerArbiter
     RefCountedObject* m_currentPlan;   // +0x30
 
     // Installs a new intrusive-refcounted plan, releasing the previous one.
-    // src: reasoned name (MovementPlannerArbiter virtual function slot 1).
-    void SetCurrentPlan(RefCountedObject*& a_plan);
+    // description (ours): (MovementPlannerArbiter virtual function slot 1).
+    void SetTranslationArbitration(RefCountedObject*& a_plan);
 };
 
-void LocalMovementPlannerArbiter::SetCurrentPlan(RefCountedObject*& a_plan)
+void LocalMovementPlannerArbiter::SetTranslationArbitration(RefCountedObject*& a_plan)
 {
     RefCountedObject* pNew = a_plan;
     RefCountedObject* pOld = m_currentPlan;
@@ -2504,8 +2504,8 @@ uint32_t AppendAlignedScrapEntryOfSize80(uint8_t* fields) {
 }   // namespace ns_BSTArray_AddUninitialized_MovementPlannerAgentReturnDataSmallDelta
 
 // @f4 0x14253e770  bscore/BSTObjectArena.h:554
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary380(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::Begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_ObstacleMovingSphere_BSTObjectArenaScrapAlloc_Begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];
@@ -3423,7 +3423,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementPlannerArbiter()
 
 // @f4 0x142c032d0
 namespace ns_atexit_IMovementPlannerAgent_StageString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementPlannerAgent::StageString'
 
 extern char IMovementPlannerAgent_StageString;
 void BSFixedString_dtor(void *object);
@@ -3433,7 +3433,7 @@ void atexit_IMovementPlannerAgent_StageString() { BSFixedString_dtor(&IMovementP
 
 // @f4 0x142c032e0
 namespace ns_atexit_IMovementPlannerSetArbitration_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementPlannerSetArbitration::TypeString'
 
 extern char IMovementPlannerSetArbitration_TypeString;
 void BSFixedString_dtor(void *object);
@@ -3442,7 +3442,7 @@ void atexit_IMovementPlannerSetArbitration_TypeString() { BSFixedString_dtor(&IM
 }   // namespace ns_atexit_IMovementPlannerSetArbitration_TypeString
 
 // @f4 0x142c032f0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementPlannerArbiter'
 
 extern char IBSTCreator_MovementArbiter_vftable;
 extern void* autoRegisterMovementPlannerArbiter;
@@ -3454,7 +3454,7 @@ void atexit_autoRegisterMovementPlannerArbiter()
 
 // @f4 0x142c03400
 namespace ns_atexit_BSTSingletonImplicit_instance_IMovementPlannerAgent {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<MovementAgentNullTracker<IMovementPlannerAgent,MovementPlannerAgentReturnDataSmallDelta> >::QIns...'
 
 extern char IMovementAgentDataTracker_vftable_IMovementPlannerAgent;
 extern void* BSTSingletonImplicit_instance_IMovementPlannerAgent;
@@ -3467,7 +3467,7 @@ void atexit_BSTSingletonImplicit_instance_IMovementPlannerAgent()
 
 // @f4 0x142c03410
 namespace ns_atexit_MovementPlannerArbiter_QClassArbiterType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementPlannerArbiter::QClassArbiterType::typeString'
 
 extern char typeString_MovementPlannerArbiter;
 void BSFixedString_dtor(void *object);

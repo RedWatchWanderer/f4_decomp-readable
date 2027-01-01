@@ -11,7 +11,7 @@
 
 // @f4 0x1419b5d90  Havok/behavior/behavior/classes/reflections/hkbMirroredSkeletonInfoReflection.cpp:96
 namespace ns_finishLoadedObjecthkbMirroredSkeletonInfo {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbMirroredSkeletonInfo_vftable;
 
@@ -26,7 +26,7 @@ void finishLoadedObjecthkbMirroredSkeletonInfo(void* p)
 
 // @f4 0x1419b5db0  Havok/behavior/behavior/classes/reflections/hkbMirroredSkeletonInfoReflection.cpp:102
 namespace ns_cleanupLoadedObjecthkbMirroredSkeletonInfo {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbMirroredSkeletonInfo;
 
@@ -132,7 +132,7 @@ void hkbMirroredSkeletonInfo_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbMirroredSkeletonInfo_operator_delete
 
@@ -166,7 +166,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbMirroredSkeletonInfo_scalar_deleting_dtor
 
 // @f4 0x142ae5770  Havok/behavior/behavior/classes/reflections/hkbMirroredSkeletonInfoReflection.cpp:86
-// Havok type-info registration for hkbMirroredSkeletonInfo.  src: reasoned name (the
+// Havok type-info registration for hkbMirroredSkeletonInfo.  Original: dynamic initializer for 'hkbMirroredSkeletonInfoClass'. src: reasoned name (the
 // binary has hkxSparselyAnimatedBool_Register; this fills the same kind of info record).
 extern void* hkbMirroredSkeletonInfoClass;
 extern void* hkReferencedObjectClass;

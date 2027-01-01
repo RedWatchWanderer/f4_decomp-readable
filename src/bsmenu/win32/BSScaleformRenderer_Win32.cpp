@@ -1188,7 +1188,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Free(uint64_t) = 0;
 };
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
@@ -1205,7 +1205,7 @@ uint64_t Scaleform_Render_ImageData_dtor(layout::Render_ImageData* self)
         return callResult1;
     }
     const uint64_t value4 = Scaleform_Memory_pGlobalHeap;
-    return reinterpret_cast<MemoryHeap*>(value4)->Invoke(reinterpret_cast<uint64_t>(value2));
+    return reinterpret_cast<MemoryHeap*>(value4)->Free(reinterpret_cast<uint64_t>(value2));
 }
 }   // namespace ns_Scaleform_Render_ImageData_dtor
 
@@ -2300,7 +2300,7 @@ void BSScaleformTextureManager_unmapTexture(void* self, void* ptexture, bool app
 // @f4 0x142b14f60  Scaleform/src/kernel/sf_array.h:100
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)

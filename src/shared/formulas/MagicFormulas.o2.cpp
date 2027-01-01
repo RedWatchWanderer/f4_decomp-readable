@@ -551,7 +551,7 @@ bool MagicFormulas_lambda_a2b01954_helper_func_cdecl(ManagedObject* const& objec
 // @f4 0x140666440  shared/ai/ActorValue.h:270
 namespace ns_ActorValue_QWARD_POWER {
 // ActorValue_QWARD_POWER: the pointer at +0x270 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -826,7 +826,7 @@ void init_bhkConvert_vHk2BSScaleSC_MagicFormulas()
 // @f4 0x142ba66f0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -841,7 +841,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142ba6750
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicFormulas {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicFormulas()
 {
@@ -850,7 +850,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicFormul
 
 // @f4 0x142ba6760
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicFormulas {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicFormulas()
 {
@@ -858,7 +858,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicFormula
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicFormulas
 
 // @f4 0x142ba6770
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicFormulas()
 {
@@ -866,7 +866,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicFormulas()
 
 // @f4 0x142ba6780
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicFormulas {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicFormulas()
 {
@@ -875,7 +875,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicFormulas()
 
 // @f4 0x142ba6790
 namespace ns_atexit_VANSpellObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'VANSpellObject'
 
 extern char VANSpellObject;
 void BGSDefaultObject_dtor(void *object);

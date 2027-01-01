@@ -23,7 +23,7 @@ void finishLoadedObjecthkbModifier(uint64_t *p)
 
 // @f4 0x1419cefb0  Havok/behavior/behavior/classes/reflections/hkbModifierReflection.cpp:105
 namespace ns_cleanupLoadedObjecthkbModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbModifier;
 

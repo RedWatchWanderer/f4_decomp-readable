@@ -265,7 +265,7 @@ public:
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:
     virtual ~BSNavmesh();
-    virtual uint32_t GetNavmeshID() const;
+    virtual uint32_t QNavmeshID() const;
 };
 
 struct BSTSmartPointerIntrusiveRefCount {};
@@ -347,7 +347,7 @@ bool BSPathingLOSMap::GetNavMeshAndTriangleForIndex(uint32_t aiIndex, BSTSmartPo
     uint32_t prevOffset = 0;
     uint32_t inavmeshIndex = 0;
     for (; inavmeshIndex < NavMeshes_iSize; ++inavmeshIndex) {
-        uint32_t navId = NavMeshes_pBuffer[inavmeshIndex]->GetNavmeshID();
+        uint32_t navId = NavMeshes_pBuffer[inavmeshIndex]->QNavmeshID();
         uint32_t startOffset = 0;
         if (!m_offsets.GetAt(navId, startOffset)) {
             return false;

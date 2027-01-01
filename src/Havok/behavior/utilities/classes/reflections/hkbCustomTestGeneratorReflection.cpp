@@ -10,7 +10,7 @@
 
 // @f4 0x141dedf30  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:110
 namespace ns_finishLoadedObjecthkbCustomTestGenerator {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbCustomTestGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkbCustomTestGenerator(void* p)
 
 // @f4 0x141dedf50  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:116
 namespace ns_cleanupLoadedObjecthkbCustomTestGenerator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbCustomTestGenerator;
 
@@ -52,7 +52,7 @@ uint64_t getVtablehkbCustomTestGenerator()
 
 // @f4 0x141dedf90  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:793
 namespace ns_finishLoadedObjecthkbCustomTestGeneratorAnnotatedTypes {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbCustomTestGeneratorAnnotatedTypes_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -65,7 +65,7 @@ void finishLoadedObjecthkbCustomTestGeneratorAnnotatedTypes(void* p)
 
 // @f4 0x141dedfb0  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:799
 namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorAnnotatedTypes {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbCustomTestGeneratorAnnotatedTypes;
 
@@ -322,7 +322,7 @@ void* getVtablehkbCustomTestGeneratorAnnotatedTypes()
 }   // namespace ns_getVtablehkbCustomTestGeneratorAnnotatedTypes
 
 // @f4 0x141dedff0  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:986
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbCustomTestGeneratorBoneTypes_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -334,7 +334,7 @@ void finishLoadedObjecthkbCustomTestGeneratorBoneTypes(void* apThis)
 
 // @f4 0x141dee010  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:992
 namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorBoneTypes {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbCustomTestGeneratorBoneTypes;
 
@@ -363,7 +363,7 @@ void* getVtablehkbCustomTestGeneratorBoneTypes()
 
 // @f4 0x141dee050  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1434
 namespace ns_finishLoadedObjecthkbCustomTestGeneratorComplexTypes {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbCustomTestGeneratorComplexTypes_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -376,7 +376,7 @@ void finishLoadedObjecthkbCustomTestGeneratorComplexTypes(void* p)
 
 // @f4 0x141dee070  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1440
 namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorComplexTypes {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbCustomTestGeneratorComplexTypes;
 
@@ -404,7 +404,7 @@ void* getVtablehkbCustomTestGeneratorComplexTypes()
 }   // namespace ns_getVtablehkbCustomTestGeneratorComplexTypes
 
 // @f4 0x141dee0b0  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1538
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbCustomTestGeneratorHiddenTypes_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -416,7 +416,7 @@ void finishLoadedObjecthkbCustomTestGeneratorHiddenTypes(void* apThis)
 
 // @f4 0x141dee0d0  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1544
 namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorHiddenTypes {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbCustomTestGeneratorHiddenTypes;
 
@@ -462,7 +462,7 @@ void *getVtablehkbCustomTestGeneratorHiddenTypes()
 
 // @f4 0x141dee110  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1628
 namespace ns_finishLoadedObjecthkbCustomTestGeneratorNestedTypes {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbCustomTestGeneratorNestedTypes_ctor(void* apThis);
 
@@ -475,7 +475,7 @@ void finishLoadedObjecthkbCustomTestGeneratorNestedTypes(void* p)
 
 // @f4 0x141dee130  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1634
 namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorNestedTypes {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbCustomTestGeneratorNestedTypes;
 
@@ -504,7 +504,7 @@ void* getVtablehkbCustomTestGeneratorNestedTypes()
 
 // @f4 0x141dee170  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1970
 namespace ns_finishLoadedObjecthkbCustomTestGeneratorNestedTypesBase {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbCustomTestGeneratorNestedTypesBase_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -517,7 +517,7 @@ void finishLoadedObjecthkbCustomTestGeneratorNestedTypesBase(void* p)
 
 // @f4 0x141dee190  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1976
 namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorNestedTypesBase {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbCustomTestGeneratorNestedTypesBase;
 
@@ -544,7 +544,7 @@ void* getVtablehkbCustomTestGeneratorNestedTypesBase()
 
 // @f4 0x141dee1d0  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:2429
 namespace ns_finishLoadedObjecthkbCustomTestGeneratorSimpleTypes {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbCustomTestGeneratorSimpleTypes_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -557,7 +557,7 @@ void finishLoadedObjecthkbCustomTestGeneratorSimpleTypes(void* p)
 
 // @f4 0x141dee1f0  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:2435
 namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorSimpleTypes {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbCustomTestGeneratorSimpleTypes;
 

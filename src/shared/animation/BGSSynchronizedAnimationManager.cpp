@@ -1637,7 +1637,7 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_SynchronizedAnimationSingleton
 class ISynchronizedAnimationSingleton;
 extern ISynchronizedAnimationSingleton* ISynchronizedAnimationSingleton_pInstance;        // a pointer cleared with it
 
-// src: reasoned name (one instance of a lazy-static teardown, the partner of the initializer that fills
+// src: PDB 1.10.155 (name) (one instance of a lazy-static teardown, the partner of the initializer that fills
 // BSTSingletonSDMBase_pinstanceS_SynchronizedAnimationSingleton). Clears the companion pointer, then destroys the cached result (without freeing it) and forgets it.
 void SynchronizedAnimationSingleton::KillSDM()
 {
@@ -2399,7 +2399,7 @@ struct StreamVTable
 {
     void (*reserved0)(void*);
     void (*reserved1)(void*);
-    void (*release)(void*);
+    void (*DoClose)(void*);
 };
 
 struct BSResource_Stream
@@ -2445,7 +2445,7 @@ int BGSSynchronizedAnimationManager_lambda_7be37b06_operator_call(Holder* holder
             oldFlags = syncData->uiFlags;
             newFlags = oldFlags & (long)0xfffffff1;
         } while (_InterlockedCompareExchange(&syncData->uiFlags, newFlags, oldFlags) != oldFlags);
-        syncData->vtable->release(syncData);
+        syncData->vtable->DoClose(syncData);
         BSResourceNiBinaryStream_dtor(&lframe);
     }
     return BSContainer::Continue;
@@ -5088,7 +5088,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and releases active and free-list pages to the pool allocator.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) { pCurrHeadPos->~Item(); Page* cur = pHead; ++pCurrHeadPos; if (pCurrHeadPos >= &cur->cBuffer[32]) PopFrontPage(cur, cur->pNext); --Size; }
     while (pHead != NULL) { PopFrontPage(pHead, pHead->pNext); }
@@ -5724,7 +5724,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
+// Original: BSTSmartPointer<BGSSynchronizedAnimationInstance,BSTSmartPointerIntrusiveRefCount>::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
 // reference, written out). Drops the reference, deleting the object when it was the last, and returns the holder's
 // memory to the engine heap when bit 0 of flags is set.
 BSTSmartPointer_BGSSynchronizedAnimationInstance* BSTSmartPointer_scalar_deleting_dtor_BGSSynchronizedAnimationInstance(BSTSmartPointer_BGSSynchronizedAnimationInstance* holder, uint32_t flags)
@@ -5750,7 +5750,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name. An object seen only as the parts its destructor destroys.
+// Original: BSTTuple<SubgraphIdentifier,BGSSynchronizedAnimationManager::SceneEventData>::scalar deleting destructor. src: reasoned name. An object seen only as the parts its destructor destroys.
 struct DeletedObject {
     char unk000[0x58];
     char Second_BehaviorGraphName[8];  // 58
@@ -5782,7 +5782,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 void BSFixedString_dtor(void* string);  // BSFixedString's destructor (releases the handle)
 
-// src: reasoned name. A heap object holding BSFixedStrings at +0 and +0x58.
+// Original: BSTTuple<BSFixedString,BGSSynchronizedAnimationManager::SceneEventData>::scalar deleting destructor. src: reasoned name. A heap object holding BSFixedStrings at +0 and +0x58.
 struct BSTTuple {
     void* First;          // 00 (a BSFixedString)
     char unk08[0x50];
@@ -6703,7 +6703,7 @@ struct BSTObjectArena {
 
 // Destructs every queued item, then unlinks every remaining page and, when
 // freePages is set, returns the whole free list to the pool.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory)
 {
     while (Size != 0) {
@@ -7981,7 +7981,7 @@ struct SyncAnimArray : public BSTArrayHeapAllocator, public BSTArrayBase
 };
 
 // Removes a run of elements beginning at the given index.  // src: PDB 1.10.155
-void BSTArray_RemoveFast_BSTSmartPointer_BGSSynchronizedAnimationInstance(void* self, uint32_t index, uint32_t count);
+void RemoveFast(void* self, uint32_t index, uint32_t count);
 
 // Remove the element at aWhere and return an iterator for the next element.  // src: PC_PDB_2019 0x14081afd0
 BSTArrayIterator<SyncAnimationRef>* BSTArray_RemoveFast_BGSSynchronizedAnimationInstance_BSTArrayIterator(SyncAnimArray* arr,
@@ -7991,7 +7991,7 @@ BSTArrayIterator<SyncAnimationRef>* BSTArray_RemoveFast_BGSSynchronizedAnimation
     SyncAnimationRef* items = (SyncAnimationRef*)arr->data;
     ArrayIndex index = ((__int64)aWhere.pCurrent - (__int64)items) >> 3;
 
-    BSTArray_RemoveFast_BSTSmartPointer_BGSSynchronizedAnimationInstance(arr, (uint32_t)index, 1);
+    RemoveFast(arr, (uint32_t)index, 1);
 
     if (arr->size == 0)
         result->pCurrent = nullptr;
@@ -8002,6 +8002,7 @@ BSTArrayIterator<SyncAnimationRef>* BSTArray_RemoveFast_BGSSynchronizedAnimation
 }   // namespace ns_BSTArray_RemoveFast_BSTSmartPointer_BGSSynchronizedAnimationInstance_BSTSmartPointerIntrusiveRefCount_BSTArrayIterator
 
 // @f4 0x14081b040  bscore/BSTArray.inl:1146
+// src: PDB 1.10.155 name BSTArray::RemoveFast.
 struct Ref {
     void* vtbl;
     volatile long uiRefCount;
@@ -8027,11 +8028,10 @@ struct Arr {
     uint32_t cap;
     uint32_t size;
 
-    // src: reasoned name
-    void __fastcall RemoveRange(uint32_t idx, uint32_t count);
+    void __fastcall RemoveFast(uint32_t idx, uint32_t count);
 };
 
-void __fastcall Arr::RemoveRange(uint32_t idx, uint32_t count) {
+void __fastcall Arr::RemoveFast(uint32_t idx, uint32_t count) {
     uint32_t tail = size - idx - count;
     uint32_t moveCnt = count;
     if (tail < count) {
@@ -9044,7 +9044,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bc28c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSynchronizedAnimationManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSynchronizedAnimationManager()
 {
@@ -9053,7 +9053,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSynchron
 
 // @f4 0x142bc28d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSynchronizedAnimationManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSynchronizedAnimationManager()
 {
@@ -9062,7 +9062,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSy
 
 // @f4 0x142bc28e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSynchronizedAnimationManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSynchronizedAnimationManager()
 {
@@ -9071,7 +9071,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSynchroni
 
 // @f4 0x142bc28f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSynchronizedAnimationManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSynchronizedAnimationManager()
 {
@@ -9080,7 +9080,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSynchronizedAn
 
 // @f4 0x142bc2900
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSynchronizedAnimationManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSynchronizedAnimationManager()
 {
@@ -9089,7 +9089,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSynchronize
 
 // @f4 0x142bc2910
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSynchronizedAnimationManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSynchronizedAnimationManager()
 {
@@ -9136,7 +9136,7 @@ void atexit_DeferredSceneRemovalA() {
 
 // @f4 0x142bc29a0
 namespace ns_atexit_SyncAnimData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'SyncAnimData'
 
 extern char SyncAnimData_at_8;
 void BSTScatterTableBase_dtor_SubgraphIdentifier_SyncData(void *object);
@@ -9146,7 +9146,7 @@ void atexit_SyncAnimData() { BSTScatterTableBase_dtor_SubgraphIdentifier_SyncDat
 
 // @f4 0x142bc29b0
 namespace ns_atexit_SyncDataA {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'SyncDataA'
 
 extern char SyncDataA_at_8;
 void BSTScatterTableBase_dtor_uint_SyncData(void *object);

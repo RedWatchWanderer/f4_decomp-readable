@@ -3233,6 +3233,11 @@ struct Inner {
     uint32_t unk68;
 };
 
+struct NiControllerSequence {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" void* NiControllerManager_FindControllerSequence(NiControllerManager* self, NiInterpolator* apInterpolator, bool abActiveOnly)
 {
     for (uint32_t n = 0; n < self->m_kSequenceArray_m_usSize; ++n) {
@@ -3261,7 +3266,7 @@ extern "C" void* NiControllerManager_FindControllerSequence(NiControllerManager*
                                 long old = _InterlockedDecrement(&rc->refCount);
                                 if (old == 0) {
                                     void** vtbl = *reinterpret_cast<void***>(rbx);
-                                    reinterpret_cast<void(*)(void*)>(vtbl[1])(rbx);
+                                    reinterpret_cast<NiControllerSequence*>(rbx)->DeleteThis();
                                 }
                                 return rbx;
                             }
@@ -3274,7 +3279,7 @@ extern "C" void* NiControllerManager_FindControllerSequence(NiControllerManager*
             long old = _InterlockedDecrement(&rc->refCount);
             if (old == 0) {
                 void** vtbl = *reinterpret_cast<void***>(rbx);
-                reinterpret_cast<void(*)(void*)>(vtbl[1])(rbx);
+                reinterpret_cast<NiControllerSequence*>(rbx)->DeleteThis();
             }
         }
     }
@@ -3671,7 +3676,7 @@ bool NiControllerManager_TargetIsRequiredType(const NiControllerManager* object)
 namespace ns_NiControllerManager_CreateTempBlendSequence {
 struct NiRefObject {
     virtual void s0();
-    virtual void s1(__int64);
+    virtual void DeleteThis(__int64);
 };
 struct IntHolder {
     volatile int value;
@@ -3854,7 +3859,7 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
                 t41 = (int)_InterlockedDecrement((long*)(t39));
                 if (t41 == (int)0) {
                     v1123 = (__int64)(*(__int64*)((char*)(v1122)));
-                    ((NiRefObject*)(v1122))->s1((__int64)(v1120));
+                    ((NiRefObject*)(v1122))->DeleteThis((__int64)(v1120));
                 }
             }
         }
@@ -3906,7 +3911,7 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
 }   // namespace ns_NiControllerManager_CreateTempBlendSequence
 
 // @f4 0x141c0fbf0  gamebryo/corelibs/nianimation/NiControllerManager.cpp:1003
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiControllerManager::Create
 void NiControllerManager_CreateObject();
 
 void CreateNS_NiControllerManager_Create(void)
@@ -4141,7 +4146,7 @@ OwnedRef** NiPointer_NiControllerSequence_operator_assign_NiControllerManager(Ow
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -4153,7 +4158,7 @@ OwnedRef** NiPointer_NiControllerSequence_operator_assign_NiControllerManager(Ow
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -4174,7 +4179,7 @@ RefCell42a* NiPointer_NiControllerSequence_operator_assign_NiControllerManager_2
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5133,8 +5138,8 @@ void NiQuatTransform_SetTranslate(Value* destination, const Value* kTranslate)
 }   // namespace ns_NiQuatTransform_SetTranslate
 
 // @f4 0x141c11ca0  gamebryo/corelibs/nianimation/NiQuatTransform.inl:145
-// src: reasoned - initializes the float to its lowest finite value unless preservation is requested.
-void InitializeLowestFloat(NiQuatTransform* value, bool bValid)
+// src: PDB 1.10.155 name NiQuatTransform::SetTranslateValid; description (ours): initializes the float to its lowest finite value unless preservation is requested.
+void NiQuatTransform_SetTranslateValid(NiQuatTransform* value, bool bValid)
 {
     if (!bValid)
         value->m_kTranslate.x = -FLT_MAX;

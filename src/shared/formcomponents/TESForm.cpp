@@ -268,7 +268,7 @@ namespace ns_IFormFactory_FindObjectTypeFactory {
 struct ObjectTypeFinder {
     struct Vtable {
         void* slot0;                                                    // 0x00
-        int32_t (*visit)(ObjectTypeFinder* finder, void* object);       // 0x08
+        int32_t (*VisitFactory)(ObjectTypeFinder* finder, void* object);       // 0x08
     };
     Vtable* vtable;   // 0x00
     int32_t eType;     // 0x08
@@ -296,7 +296,7 @@ void* ObjectType_FindByType(int32_t aeType)
                     break;
                 void* object = pFormFactoriesA[i];
                 if (object != 0)
-                    status = kfinder.vtable->visit(&kfinder, object);
+                    status = kfinder.vtable->VisitFactory(&kfinder, object);
             }
         }
         result = kfinder.pFactory;
@@ -1821,6 +1821,7 @@ TESFile* TESForm::GetFile(int32_t aiIndex)
 }   // namespace ns_TESForm_GetFile
 
 // @f4 0x1401536c0  shared/formcomponents/TESForm.cpp:2105
+// src: PDB 1.10.155 name TESForm::GetRevertFile.
 // name: TESForm vtable slot 23 (12 form classes); last entry of the file array at +8
 
 struct PointerArray {
@@ -1833,8 +1834,8 @@ struct PointerArrayHolder {
     PointerArray* SourceFiles;
 };
 
-// src: reasoned name (returns the last element of the holder's array, or null when empty)
-void* TESForm_GetLastSourceFile(PointerArrayHolder* holder)
+// description (ours): (returns the last element of the holder's array, or null when empty)
+void* TESForm_GetRevertFile(PointerArrayHolder* holder)
 {
     PointerArray* array = holder->SourceFiles;
     if (array && array->uiNumElements > 0) {
@@ -2432,8 +2433,8 @@ void TESForm::IsCreated()
 }   // namespace ns_TESForm_IsCreated
 
 // @f4 0x140153ce0  shared/formcomponents/TESForm.cpp:1300
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask10(uint32_t* fields, bool abNonOccluder) {
+// src: PDB 1.10.155 name TESForm::SetNonOccluder; description (ours): sets or clears one field bit according to the requested state.
+void TESForm_SetNonOccluder(uint32_t* fields, bool abNonOccluder) {
     if (abNonOccluder) {
         fields[4] |= 0x10;
     } else {
@@ -2442,8 +2443,8 @@ void SetDwordBitAt10Mask10(uint32_t* fields, bool abNonOccluder) {
 }
 
 // @f4 0x140153d00  shared/formcomponents/TESForm.cpp:1292
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask1(uint32_t* fields, bool abMaster) {
+// src: PDB 1.10.155 name TESForm::SetMaster; description (ours): sets or clears one field bit according to the requested state.
+void TESForm_SetMaster(uint32_t* fields, bool abMaster) {
     if (abMaster) {
         fields[4] |= 0x1;
     } else {
@@ -2503,8 +2504,8 @@ void TESForm::SetDelete(bool abDeleted)
 }   // namespace ns_TESForm_SetDelete
 
 // @f4 0x140153d70  shared/formcomponents/TESForm.cpp:1804
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask8(uint32_t* fields, bool abInit) {
+// src: PDB 1.10.155 name TESForm::SetInitialized; description (ours): sets or clears one field bit according to the requested state.
+void TESForm_SetInitialized(uint32_t* fields, bool abInit) {
     if (abInit) {
         fields[4] |= 0x8;
     } else {
@@ -2868,8 +2869,8 @@ void TESForm::SetLockMultiBound(bool abVal)
 }   // namespace ns_TESForm_SetLockMultiBound
 
 // @f4 0x140154020  shared/formcomponents/TESForm.cpp:1796
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask40(uint32_t* fields, bool abValue) {
+// src: PDB 1.10.155 name TESForm::SetGlobalConstant; description (ours): sets or clears one field bit according to the requested state.
+void TESForm_SetGlobalConstant(uint32_t* fields, bool abValue) {
     if (abValue) {
         fields[4] |= 0x40;
     } else {
@@ -3482,8 +3483,8 @@ bool TESForm::SetInGameFormFlags(uint16_t ausFlags, bool abBool)
 }   // namespace ns_TESForm_SetInGameFormFlags
 
 // @f4 0x1401547d0  shared/formcomponents/TESForm.cpp:3932
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskDwordAt14ByFFFFFF(const TESForm* fields) {
+// src: PDB 1.10.155 name TESForm::GetFormIDWithoutIndex; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t TESForm_GetFormIDWithoutIndex(const TESForm* fields) {
     return static_cast<uint32_t>(fields->iFormID) & 0xffffff;
 }
 
@@ -3772,7 +3773,7 @@ struct Cls;
 
 struct Vtbl {
     uint8_t unk00[0x240];
-    uint32_t (__fastcall* GetSomething)(Cls* self);
+    uint32_t (__fastcall* GetFilledSlotsImpl)(Cls* self);
 };
 
 struct Cls {
@@ -3785,7 +3786,7 @@ extern "C" uint32_t TESForm_GetFilledSlots(Cls* self)
     if (pform != nullptr) {
         return pform->bipedModelData.iBipedObjectSlots;
     }
-    uint32_t uiretVal = self->vtable->GetSomething(self);
+    uint32_t uiretVal = self->vtable->GetFilledSlotsImpl(self);
     if (uiretVal == 0xFFFFFFFFU) {
         uiretVal = 0;
     }
@@ -4181,8 +4182,8 @@ void BGSTypedFormValuePair_Clear(int64_t *arpPairs)
 }   // namespace ns_BGSTypedFormValuePair_Clear
 
 // @f4 0x1401554f0  shared/formcomponents/TESForm.cpp:6696
-// src: REASONED reads the selected field, or returns zero for a null pointer.
-uint32_t ReadDwordAt10OrZero(const uint32_t* apPairs) {
+// src: PDB 1.10.155 name BGSTypedFormValuePair::CountPairs; description (ours): reads the selected field, or returns zero for a null pointer.
+uint32_t BGSTypedFormValuePair_CountPairs(const uint32_t* apPairs) {
     if (apPairs) {
         return apPairs[4];
     }
@@ -5231,12 +5232,12 @@ template BSTScatterTableBase<BSTDefaultScatterTable<BSFixedString, TESForm*>::Ta
 
 // @f4 0x140157340  shared/formcomponents/TESForm.h:1000
 namespace ns_TESForm_AllFormsByEditorID_ctor {
-void BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(void*);
+void BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(void*, unsigned int);
 
-void* TESForm_AllFormsByEditorID_ctor(void* apArg1)
+void* TESForm_AllFormsByEditorID_ctor(void* apArg1, unsigned int auiSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(ptr, auiSize);
     return apArg1;
 }
 }   // namespace ns_TESForm_AllFormsByEditorID_ctor
@@ -6898,7 +6899,7 @@ extern "C" float vBS2HkScaleSC_TESForm;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESForm;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESForm;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESForm()
 {
     float v = fBS2HkScaleSC_TESForm;
@@ -6915,7 +6916,7 @@ extern "C" float vHk2BSScaleSC_TESForm;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESForm;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESForm;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESForm()
 {
     float v = fHk2BSScaleSC_TESForm;
@@ -6943,7 +6944,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -6960,7 +6961,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b57c70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESForm()
 {
@@ -6969,7 +6970,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESForm()
 
 // @f4 0x142b57c80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESForm()
 {
@@ -6978,7 +6979,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFo
 
 // @f4 0x142b57c90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESForm()
 {
@@ -6987,7 +6988,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESForm()
 
 // @f4 0x142b57ca0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESForm()
 {
@@ -6996,7 +6997,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESForm()
 
 // @f4 0x142b57cb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESForm()
 {
@@ -7005,7 +7006,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESForm()
 
 // @f4 0x142b57cc0
 namespace ns_atexit_ReservedUnloadedFormSet {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ReservedUnloadedFormSet'
 
 extern char ReservedUnloadedFormSet_at_8;
 void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(void *object);
@@ -7015,7 +7016,7 @@ void atexit_ReservedUnloadedFormSet() { BSTScatterTableBase_dtor_uint_BSTSetKeyV
 
 // @f4 0x142b57d10
 namespace ns_atexit_BSFixedString_QEmptyString_empty {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSFixedString::QEmptyString::empty'
 
 extern char BSFixedString_QEmptyString_empty;
 void BSFixedString_dtor(void *object);
@@ -7025,7 +7026,7 @@ void atexit_BSFixedString_QEmptyString_empty() { BSFixedString_dtor(&BSFixedStri
 
 // @f4 0x142b57d20
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_TESForm {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_TESForm;
 void BSFixedString_dtor(void *object);
@@ -7035,7 +7036,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_TESForm() { BSFixedString_dtor(&
 
 // @f4 0x142b57d30
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_TESForm {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_TESForm;
 void BSFixedString_dtor(void *object);
@@ -7045,7 +7046,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_TESForm() { BSFixedString_dtor(&
 
 // @f4 0x142b57d40
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_TESForm {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_TESForm;
 void BSFixedString_dtor(void *object);
@@ -7055,7 +7056,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_TESForm() { BSFixedString_dtor(&sSe
 
 // @f4 0x142b57d50
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_TESForm {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_TESForm;
 void BSFixedString_dtor(void *object);
@@ -7065,7 +7066,7 @@ void atexit_BSScript_Constants_sStateVarNameC_TESForm() { BSFixedString_dtor(&sS
 
 // @f4 0x142b57d60
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESForm {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_TESForm;
 void BSFixedString_dtor(void *object);

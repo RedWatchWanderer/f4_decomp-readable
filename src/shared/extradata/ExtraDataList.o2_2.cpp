@@ -1217,7 +1217,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-// src: reasoned name from the BSExtraData vtable and conditional deallocation.
+// Original: ExtraAnimSounds::scalar deleting destructor. src: reasoned name from the BSExtraData vtable and conditional deallocation.
 void* DestroyExtraData(uint8_t* object, uint32_t flags)
 {
     BSTScatterTableBase_KillTable_ExtraAnimSounds(object + 0x20, BSTScatterTableKernel_NoOpFunctor_ExtraAnimSounds, true);
@@ -7359,7 +7359,7 @@ void* Velocities::QAngular() {
 // @f4 0x1400b3890  shared/extradata/ExtraDataObjects.h:3211
 namespace ns_ExtraFlags_QAnyFlagsSet {
 // ExtraFlags_QAnyFlagsSet: whether the 32-bit value at +0x18 is not zero.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ExtraFlags {
     uint64_t unk00;  // 00
     uint64_t pNext;  // 08
@@ -9075,14 +9075,14 @@ void BGSSaveGameBuffer::SaveData(const uint16_t& apData, uint32_t auiSize, uint3
 // @f4 0x1400b5880  shared/extradata/ExtraDataCell.h:121
 namespace ns_ExtraEditorID_Set {
 extern "C" {
-    void* BSFixedString_ctor_char(void* p);
+    void* BSFixedString_ctor_char(void* p, const char*);
     void BSFixedString_operator_assign_2(void* self, void* v);
     void BSFixedString_dtor(void* p);
 }
-void ExtraEditorID_Set(char* self)
+void ExtraEditorID_Set(char* self, const char* apEditorID)
 {
     void* local;
-    void* v = BSFixedString_ctor_char(&local);
+    void* v = BSFixedString_ctor_char(&local, apEditorID);
     BSFixedString_operator_assign_2(self + 0x18, v);
     BSFixedString_dtor(&local);
 }

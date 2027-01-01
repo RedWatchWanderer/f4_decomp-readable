@@ -199,7 +199,7 @@ struct Holder {
 // Reports entry 160 as "Alias".  src: STRING "Alias"
 void GameScript_BindBGSBaseAliasTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(160, "Alias");
+    holder->pPtr->RegisterObjectType(160, "Alias");
 }
 
 // @f4 0x1413a5860  game/script/bindings/BGSBGSBaseAliasBindings.cpp:69
@@ -228,9 +228,9 @@ struct VMDispatch {
     void (*precedingMethods[9])();
     bool (*getType)(PapyrusVM*, unsigned, ObjectTypePtr&);
     void (*otherMethods[17])();
-    void (*bindNativeMethod)(PapyrusVM*, NativeFunctionBase*);
+    void (*BindNativeMethod)(PapyrusVM*, NativeFunctionBase*);
     void (*nextMethod)();
-    void (*setCallableFromTasklets)(PapyrusVM*, const char*, const char*, bool);
+    void (*SetCallableFromTasklets)(PapyrusVM*, const char*, const char*, bool);
 };
 struct PapyrusVM {
     const VMDispatch* methods;
@@ -359,12 +359,12 @@ void GameScript_BindBGSBaseAliasToScript(PapyrusVM** apVM)
     } else {
         getter = 0;
     }
-    (*apVM)->methods->bindNativeMethod(*apVM, getter);
-    (*apVM)->methods->setCallableFromTasklets(*apVM, object, "GetOwningQuest", true);
-    (*apVM)->methods->bindNativeMethod(*apVM, new Command("StartObjectProfiling", object, GameScript_mem_Alias_StartObjectProfiling, BSScript_NativeFunction0_BGSBaseAlias_void_vftable, apVM));
-    (*apVM)->methods->setCallableFromTasklets(*apVM, object, "StartObjectProfiling", true);
-    (*apVM)->methods->bindNativeMethod(*apVM, new Command("StopObjectProfiling", object, GameScript_mem_Alias_StopObjectProfiling, BSScript_NativeFunction0_BGSBaseAlias_void_vftable, apVM));
-    (*apVM)->methods->setCallableFromTasklets(*apVM, object, "StopObjectProfiling", true);
+    (*apVM)->methods->BindNativeMethod(*apVM, getter);
+    (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "GetOwningQuest", true);
+    (*apVM)->methods->BindNativeMethod(*apVM, new Command("StartObjectProfiling", object, GameScript_mem_Alias_StartObjectProfiling, BSScript_NativeFunction0_BGSBaseAlias_void_vftable, apVM));
+    (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "StartObjectProfiling", true);
+    (*apVM)->methods->BindNativeMethod(*apVM, new Command("StopObjectProfiling", object, GameScript_mem_Alias_StopObjectProfiling, BSScript_NativeFunction0_BGSBaseAlias_void_vftable, apVM));
+    (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "StopObjectProfiling", true);
     registration.restore();
 }
 }   // namespace ns_GameScript_BindBGSBaseAliasToScript
@@ -1224,7 +1224,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSBaseAliasBinding
 
 // @f4 0x142bf8700
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSBaseAliasBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSBaseAliasBindings;
 void BSFixedString_dtor(void *object);
@@ -1234,7 +1234,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSBaseAliasBindings() { BSFi
 
 // @f4 0x142bf8710
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSBaseAliasBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSBaseAliasBindings;
 void BSFixedString_dtor(void *object);
@@ -1244,7 +1244,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSBaseAliasBindings() { BSFi
 
 // @f4 0x142bf8720
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSBaseAliasBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSBaseAliasBindings;
 void BSFixedString_dtor(void *object);
@@ -1254,7 +1254,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSBaseAliasBindings() { BSFixed
 
 // @f4 0x142bf8730
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSBaseAliasBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSBaseAliasBindings;
 void BSFixedString_dtor(void *object);
@@ -1264,7 +1264,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSBaseAliasBindings() { BSFixe
 
 // @f4 0x142bf8740
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSBaseAliasBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSBaseAliasBindings;
 void BSFixedString_dtor(void *object);

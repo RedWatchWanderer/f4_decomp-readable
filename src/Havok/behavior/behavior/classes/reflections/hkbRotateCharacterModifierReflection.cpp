@@ -5,7 +5,7 @@
 #include <intrin.h>
 
 // @f4 0x141de61a0  Havok/behavior/behavior/classes/reflections/hkbRotateCharacterModifierReflection.cpp:131
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbRotateCharacterModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -17,7 +17,7 @@ void finishLoadedObjecthkbRotateCharacterModifier(void* apThis)
 
 // @f4 0x141de61c0  Havok/behavior/behavior/classes/reflections/hkbRotateCharacterModifierReflection.cpp:137
 namespace ns_cleanupLoadedObjecthkbRotateCharacterModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbRotateCharacterModifier;
 

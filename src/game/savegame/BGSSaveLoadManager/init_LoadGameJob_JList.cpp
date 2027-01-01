@@ -8,12 +8,12 @@
 namespace BSJobs { class JobList { public:
   JobList(const BSFixedString&, unsigned char, unsigned int, unsigned int, unsigned int, bool, ::BSEventFlag*, bool) throw();
   ~JobList() throw(); }; }
-extern "C" char LoadGameJob_JList[];
+extern "C" BSJobs::JobList LoadGameJob_JList;
 extern "C" void atexit_LoadGameJob_JList(void);
 
 void init_LoadGameJob_JList(void)
 {
-    BSJobs::JobList* p = (BSJobs::JobList*)LoadGameJob_JList;
+    BSJobs::JobList* p = &LoadGameJob_JList;
     p->BSJobs::JobList::JobList(BSFixedString("LoadGameJobList"), (unsigned char)1, 1u, 1u, 0u, false, (::BSEventFlag*)0, false);
     atexit(atexit_LoadGameJob_JList);
 }

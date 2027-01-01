@@ -337,7 +337,7 @@ void BSTObjectArena_ForEach_BSClothUtils(__int64, __int64);
 void BSVisit_TraverseScenegraphGeometries_lambda_ab125ee5(__int64, __int64);
 void BSVisit_TraverseScenegraphGeometries_lambda_ce4fe95d(__int64, __int64);
 __int64 BSClothUtils_BSTriShapeBuffer_ctor(__int64, __int64, __int64);
-__int64 BSTObjectArena_Reserve_BSClothUtils(__int64);
+__int64 BSTObjectArena_Mesh_BSTObjectArenaScrapAlloc_Reserve(__int64);
 
 __int64 BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer(__int64 self, __int64 apBufferDefinition)
 {
@@ -409,7 +409,7 @@ __int64 BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer(__int64 sel
             v1045 = (__int64)(v_lh1);
             if (v1045 != (__int64)0) {
                 v1046 = (__int64)(v1005);
-                bSClothUtils = (__int64)BSTObjectArena_Reserve_BSClothUtils((__int64)(v1046));
+                bSClothUtils = (__int64)BSTObjectArena_Mesh_BSTObjectArenaScrapAlloc_Reserve((__int64)(v1046));
                 v1060 = (__int64)(bSClothUtils);
                 if (bSClothUtils != (__int64)0) {
                     v1061 = (__int64)(bSClothUtils + (__int64)32);
@@ -2853,14 +2853,14 @@ struct NiAVObject {
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual void* GetSpecial();
+    virtual void* IsGeometry();
 };
 
 uint32_t BSVisit_TraverseScenegraphGeometries_lambda_43578cf2(NiAVObject* apAVObject, void* visitor)
 {
     uint32_t result = 0;
     if (apAVObject) {
-        void* special = apAVObject->GetSpecial();
+        void* special = apAVObject->IsGeometry();
         if (special) {
             if (NiObjectNET_GetExtraData(special, &CachedNameExtraDataNameSC)) {
                 NiObjectNET_RemoveExtraData(special, &CachedNameExtraDataNameSC);
@@ -4178,12 +4178,12 @@ void* hclTransformSet_scalar_deleting_dtor(hkReferencedObject* self, unsigned in
 
 // @f4 0x141db2df0  bscore/BSTObjectArena.h:160
 namespace ns_BSTObjectArena_Allocate_BSClothUtils {
-uint64_t BSTObjectArena_Reserve_BSClothUtils();
+uint64_t BSTObjectArena_Mesh_BSTObjectArenaScrapAlloc_Reserve();
 uint64_t BSTArrayBase_ctor(uint64_t);
 
 uint64_t BSTObjectArena_Allocate_BSClothUtils()
 {
-    const uint64_t callResult1 = BSTObjectArena_Reserve_BSClothUtils();
+    const uint64_t callResult1 = BSTObjectArena_Mesh_BSTObjectArenaScrapAlloc_Reserve();
     if (!(callResult1 == 0)) {
         *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(callResult1 + 0x10) = static_cast<uint64_t>(0);
@@ -4207,6 +4207,7 @@ template void BSTArray<ns_BSTArray_Clear_BSClothUtils::DeformationBone, BSTArray
 template void BSTArray<NiPoint3A, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141db2f70  bscore/BSTObjectArena.h:72
+// src: PDB 1.10.155 name BSTObjectArena::Reserve.
 struct Pool;
 
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(Pool* pool, unsigned int size);
@@ -4228,8 +4229,7 @@ struct Pool
     unsigned int Size;
 };
 
-// src: reasoned name
-void* PoolAlloc(Pool* pool)
+void* BSTObjectArena_Mesh_BSTObjectArenaScrapAlloc_Reserve(Pool* pool)
 {
     Block* block = pool->pCurr;
     if (block == 0 || pool->pCurrAddPos == block->data + 0x500)
@@ -5167,7 +5167,7 @@ void init_bhkConvert_vBS2HkScaleSC_BSClothUtils()
 
 // @f4 0x142c00120
 namespace ns_atexit_CachedNameExtraDataNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CachedNameExtraDataNameSC'
 
 extern char CachedNameExtraDataNameSC;
 void BSFixedString_dtor(void *object);

@@ -80,10 +80,11 @@ void HoursPassed_RegisterSink(Object* apSink)
 }   // namespace ns_HoursPassed_RegisterSink
 
 // @f4 0x1412b0b70  game/interface/menus/SleepWaitMenu.cpp:62
+// src: PDB 1.10.155 name HoursPassed::UnregisterSink.
 extern void* HoursPassed_QEventSource();
 extern void BSTEventSource_HoursPassed_Event_UnregisterSink(void* manager, void* object);
-// src: reasoned name; forwards an object to a lazily initialized singleton manager.
-void DispatchObjectToSingletonManager(void* apSink)
+// description (ours): forwards an object to a lazily initialized singleton manager.
+void HoursPassed_UnregisterSink(void* apSink)
 {
     BSTEventSource_HoursPassed_Event_UnregisterSink(HoursPassed_QEventSource(), apSink);
 }
@@ -202,6 +203,7 @@ void SleepWaitMenu::Call(const Params& params)
 }   // namespace ns_SleepWaitMenu_Call
 
 // @f4 0x1412b1650  game/interface/menus/SleepWaitMenu.cpp:339
+// src: PDB 1.10.155 name SleepWaitMenu::ProcessEvent.
 struct Record
 {
     unsigned __int64 field00, field08, field10, field18;
@@ -211,7 +213,7 @@ struct Record
 };
 
 // src: reasoned - copies a byte into the record and returns zero.
-int CopyRecordByte(Record* record, const unsigned char* arEvent)
+int SleepWaitMenu_ProcessEvent(Record* record, const unsigned char* arEvent)
 {
     record->value = *arEvent;
     return Continue;
@@ -865,7 +867,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: SleepWaitMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *SleepWaitMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -1092,7 +1094,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 // @f4 0x142acecb0  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -1280,7 +1282,7 @@ void init_bhkConvert_vHk2BSScaleSC_SleepWaitMenu()
 // @f4 0x142bf5370
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1295,7 +1297,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf53d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SleepWaitMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SleepWaitMenu()
 {
@@ -1304,7 +1306,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SleepWaitMe
 
 // @f4 0x142bf53e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SleepWaitMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SleepWaitMenu()
 {
@@ -1313,7 +1315,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SleepWaitMen
 
 // @f4 0x142bf53f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SleepWaitMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SleepWaitMenu()
 {
@@ -1321,7 +1323,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SleepWaitMenu()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SleepWaitMenu
 
 // @f4 0x142bf5400
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SleepWaitMenu()
 {

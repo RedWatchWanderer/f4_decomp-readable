@@ -138,7 +138,7 @@ struct IMovementStateVirtuals {
   void *slots6[2];
   void (*GetRotationSpeed)(const IMovementState *, NiPoint3 &);         // 0x40
   void (*GetRotation)(const IMovementState *, NiPoint3 &);              // 0x48
-  void (*GetMaxSpeeds)(const IMovementState *, Movement::MaxSpeeds &);  // 0x50
+  void (*DoGetCurrentMaxSpeeds)(const IMovementState *, Movement::MaxSpeeds &);  // 0x50
   void *slots11[20];
   bool (*IsSprinting)(const IMovementState *);                          // 0xf8
 };
@@ -238,7 +238,7 @@ private:
 void MovementHandlerAgentPlayerControls::UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta &arUpdateData) {
   BSAutoReadLock lock(Lock);
   Movement::MaxSpeeds maxSpeeds;
-  Virtuals(pState)->GetMaxSpeeds(pState, maxSpeeds);
+  Virtuals(pState)->DoGetCurrentMaxSpeeds(pState, maxSpeeds);
   AlignedPoint currentMaxRotationSpeed;
   IMovementState_GetMaxRotationSpeed(pState, maxSpeeds, currentMaxRotationSpeed);
   PlayerControlsMovementData previousFrameData;

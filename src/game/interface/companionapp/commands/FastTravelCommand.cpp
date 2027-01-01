@@ -489,7 +489,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_FastTravelCommand()
 
 // @f4 0x142a760c0  bshavok/bhkconvert.h:61
 // Fills a three-float global (x, y, z) with one value from another global.
-// src: reasoned name unknown; kept as the placeholder.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name: a placeholder.
 
 extern float fBS2HkScaleSC_FastTravelCommand;
 extern float vBS2HkScaleSC_FastTravelCommand;
@@ -543,7 +543,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Fas
 
 // @f4 0x142bc7370
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FastTravelCommand {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FastTravelCommand()
 {
@@ -551,7 +551,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FastTravelC
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FastTravelCommand
 
 // @f4 0x142bc7380
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FastTravelCommand()
 {
@@ -559,7 +559,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FastTravelCo
 
 // @f4 0x142bc7390
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FastTravelCommand {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FastTravelCommand()
 {

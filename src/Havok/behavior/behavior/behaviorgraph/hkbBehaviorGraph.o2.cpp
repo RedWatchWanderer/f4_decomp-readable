@@ -23,6 +23,8 @@
 #include "enums/hkbNodeType.h"
 #include "hkbGeneratorOutput.h"
 
+class Dummy;
+
 // @f4 0x14173c7f0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:327
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -1419,11 +1421,11 @@ bool hkbGeneratorPartitionInfo_isAllPartitions(Record* record)
 }   // namespace ns_hkbGeneratorPartitionInfo_isAllPartitions
 
 // @f4 0x141747e70  Havok/common/base/container/stringmap/hkstringmap.h:161
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, Dummy*);
 
-void* hkStringMap_int_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
+void* hkStringMap_int_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2, Dummy* i)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2, i);
     return apArg2;
 }
 

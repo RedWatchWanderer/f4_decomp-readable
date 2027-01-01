@@ -17,6 +17,8 @@
 #include "shared/hkCachedHashMap.h"
 #include "types/hkClass.h"
 
+class Dummy;
+
 // @f4 0x1415054a0  Havok/common/serialize/util/hkBuiltinTypeRegistry.cpp:30
 namespace ns_hkBuiltinTypeRegistry_addType {
 class hkTypeInfo { public: const char* m_typeName; const char* m_scopedName; void* m_finishLoadedObjectFunction; void* m_cleanupLoadedObjectFunction; const void* m_vtable; unsigned long long m_size; };
@@ -308,7 +310,7 @@ void* hkVtableClassRegistry_dtor(hkVtableClassRegistry* apArg1)
 
 // @f4 0x1415059b0  Havok/common/serialize/util/hkBuiltinTypeRegistry.h:24
 namespace ns_hkBuiltinTypeRegistry_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -338,7 +340,7 @@ void hkBuiltinTypeRegistry_operator_new(unsigned long long nbytes)
 
 // @f4 0x1415059e0  Havok/common/base/reflection/registry/hkDefaultClassNameRegistry.h:20
 namespace ns_hkDefaultClassNameRegistry_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -368,7 +370,7 @@ void hkDefaultClassNameRegistry_operator_new(unsigned long long nbytes)
 
 // @f4 0x141505a10  Havok/common/base/reflection/registry/hkTypeInfoRegistry.h:22
 namespace ns_hkTypeInfoRegistry_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -398,7 +400,7 @@ void hkTypeInfoRegistry_operator_new(unsigned long long nbytes)
 
 // @f4 0x141505a40  Havok/common/base/reflection/registry/hkVtableClassRegistry.h:23
 namespace ns_hkVtableClassRegistry_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -439,7 +441,7 @@ void hkBuiltinTypeRegistry_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkBuiltinTypeRegistry_operator_delete
 
@@ -456,7 +458,7 @@ void hkClassNameRegistry_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkClassNameRegistry_operator_delete
 
@@ -472,7 +474,7 @@ void hkDefaultClassNameRegistry_operator_delete(GameObject* object, uint64_t ind
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141505b60  Havok/common/base/reflection/registry/hkDynamicClassNameRegistry.h:20
@@ -488,7 +490,7 @@ void hkDynamicClassNameRegistry_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkDynamicClassNameRegistry_operator_delete
 
@@ -505,7 +507,7 @@ void hkVtableClassRegistry_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkVtableClassRegistry_operator_delete
 
@@ -1164,11 +1166,11 @@ void hkDefaultBuiltinTypeRegistry::init() {
 }   // namespace ns_hkDefaultBuiltinTypeRegistry_init
 
 // @f4 0x141506580  Havok/common/base/container/stringmap/hkstringmap.h:161
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, Dummy*);
 
-void* hkStringMap_hkClass_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
+void* hkStringMap_hkClass_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2, Dummy* i)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2, i);
     return apArg2;
 }
 
@@ -1512,7 +1514,7 @@ void init_hkSingletonRegisterhkBuiltinTypeRegistry() {
 
 // @f4 0x142bfc080
 namespace ns_atexit_hkHavokCurrentClasses_hkHavokDefaultClassRegistry {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'hkHavokCurrentClasses::hkHavokDefaultClassRegistry'
 
 extern char hkBaseObject_vftable;
 extern void* hkHavokCurrentClasses_hkHavokDefaultClassRegistry;

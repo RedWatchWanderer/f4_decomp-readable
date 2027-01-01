@@ -218,7 +218,7 @@ enum COMPONENT_ID
     COMPONENT_ID_CKWD = 0x44574b43,   // the keywords
 };
 
-// src: reasoned name (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
+// src: PDB 1.10.155 (name) (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
 // Returns the component with the given id of a piece of armor, or null.
 BaseFormComponent* GetComponentsARMO(TESForm* apForm, unsigned int auiType)
 {
@@ -607,10 +607,10 @@ namespace ns_TESObjectARMO_InstanceData_Clear {
 extern "C" void BGSTypedFormValuePair_Clear(void* p);
 
 struct LocalVT {
-    void* s0; void* s1; void (*s2)(void* self); void* s3;
-    void* s4; void (*s5)(void* self); void* s6; void* s7;
-    void (*s8)(void* self); void* s9; void* s10;
-    void (*s11)(void* self);
+    void* s0; void* s1; void (*DeleteKeywordData)(void* self); void* s3;
+    void* s4; void (*DeleteBlockBashData)(void* self); void* s6; void* s7;
+    void (*DeleteEnchantmentArray)(void* self); void* s9; void* s10;
+    void (*DeleteMaterialSwapArray)(void* self);
 };
 
 struct InstanceData {
@@ -622,10 +622,10 @@ struct InstanceData {
 
 void InstanceData::Clear()
 {
-    vt->s5(this);
-    vt->s8(this);
-    vt->s11(this);
-    vt->s2(this);
+    vt->DeleteBlockBashData(this);
+    vt->DeleteEnchantmentArray(this);
+    vt->DeleteMaterialSwapArray(this);
+    vt->DeleteKeywordData(this);
     BGSTypedFormValuePair_Clear(&pDamageTypesA);
     BGSTypedFormValuePair_Clear(&pActorValuesA);
 }
@@ -666,7 +666,7 @@ struct Reader
 
 extern "C" void TESFile_GetChunkData_uint(TESFile* stream, uint8_t* buffer, uint32_t size);
 
-// Reads the serialized bytes into the object.  src: reasoned name
+// Reads the serialized bytes into the object.  src: PDB 1.10.155 (name)
 void InstanceData::Load(TESFile* apFile)
 {
     Reader reader;
@@ -809,12 +809,13 @@ extern "C" void TESObjectARMO_InstanceData_CreateBlockBashData(InstanceData* sel
 }   // namespace ns_TESObjectARMO_InstanceData_CreateBlockBashData
 
 // @f4 0x140331360  shared/tesforms/objects/TESObjectARMO.cpp:727
+// src: PDB 1.10.155 name TESObjectARMO::InstanceData::DeleteBlockBashData.
 class ArmorInstanceExtra {
 public:
   virtual ~ArmorInstanceExtra();
 };
 // src: RTTI for TESObjectARMO::InstanceData, reasoned owned extra-data cleanup.
-void ClearArmorInstanceExtra(void *instance) {
+void TESObjectARMO_InstanceData_DeleteBlockBashData(void *instance) {
   ArmorInstanceExtra **extra = reinterpret_cast<ArmorInstanceExtra **>(
       static_cast<uint8_t *>(instance) + 0x20);
   if (*extra)
@@ -3937,15 +3938,14 @@ void BGSMod_Property_Mod_Apply_int(unsigned __int64 auiArg0, Arg1* arData, Arg2*
 
 // @f4 0x140333dd0  shared/tesforms/objects/BGSMod_Property.h:176
 namespace ns_BGSMod_Property_Mod_Apply_float {
-float BGSMod_Property_Mod_StepValue_float(uint64_t, float, float);
+float BGSMod_Property_Mod_StepValue_float(uint64_t, float, float, unsigned char);
 
-float BGSMod_Property_Mod_Apply_float(uint64_t self, uint64_t arData, uint64_t arBaseData)
+void BGSMod_Property_Mod_Apply_float(uint64_t self, uint64_t arData, uint64_t arBaseData, unsigned char acRank)
 {
     const float value1 = *reinterpret_cast<const float*>(arBaseData);
     const float value2 = *reinterpret_cast<const float*>(arData);
-    const float callResult1 = BGSMod_Property_Mod_StepValue_float(self, value2, value1);
+    const float callResult1 = BGSMod_Property_Mod_StepValue_float(self, value2, value1, acRank);
     *reinterpret_cast<float*>(arData) = callResult1;
-    return callResult1;
 }
 }   // namespace ns_BGSMod_Property_Mod_Apply_float
 
@@ -5537,12 +5537,12 @@ class BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_O
 public:
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
-    virtual BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result* unknown010() = 0;
+    virtual BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result* GetPropertyName() = 0;
 };
 
 BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result* BGSMod_Property_Bridge_GetViewablePropertyName_TESObjectARMO(BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Object* object)
 {
-    BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result* result = object->unknown010();
+    BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result* result = object->GetPropertyName();
     uint8_t code = result->unknown000;
     if (code == 0x65 || code == 0x70 || code == 0x76)
         return result + 2;
@@ -5550,8 +5550,8 @@ BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result*
 }
 
 // @f4 0x1403357e0  bscore/BSTArray.inl:1478
-// src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize10(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): moves the requested elements in the array’s allocated storage.
+void BSTArray_ArmorAddon_BSTArrayHeapAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, aiDestIndex, aiSrcIndex, aiCount, 0x10);
 }
 
@@ -5582,7 +5582,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectARMO() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectARMO() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -5591,7 +5591,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectARMO);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectARMO);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectARMO
 
@@ -5599,8 +5599,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectARMO(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectARMO(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429c5160  bsresource/bsresourcestreamer.h:162
@@ -5608,8 +5608,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESOb
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO
 
@@ -5618,8 +5618,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObj
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO
 
@@ -5628,8 +5628,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectAR
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO
 
@@ -5637,8 +5637,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO(void
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO);
 }
 
 // @f4 0x1429c51a0  shared/tesforms/objects/TESObjectARMO.cpp:75
@@ -5763,7 +5763,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 
 // @f4 0x142b64ae0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO()
 {
@@ -5772,7 +5772,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectAR
 
 // @f4 0x142b64af0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO()
 {
@@ -5781,7 +5781,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARM
 
 // @f4 0x142b64b00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO()
 {
@@ -5790,7 +5790,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO()
 
 // @f4 0x142b64b10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO()
 {

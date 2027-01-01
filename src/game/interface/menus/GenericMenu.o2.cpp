@@ -195,11 +195,11 @@ struct PipboyOpeningSequenceMenu
 
 extern const char PipboyOpeningSequenceMenu_vftable_SWFToCodeFunctionHandler;
 extern const char PipboyOpeningSequenceMenu_vftable_BSInputEventUser;
-PipboyOpeningSequenceMenu* GenericMenu_ctor(PipboyOpeningSequenceMenu* menu);
+PipboyOpeningSequenceMenu* GenericMenu_ctor(PipboyOpeningSequenceMenu* menu, const UIMessage&);
 
-PipboyOpeningSequenceMenu* PipboyOpeningSequenceMenu_ctor(PipboyOpeningSequenceMenu* menu)
+PipboyOpeningSequenceMenu* PipboyOpeningSequenceMenu_ctor(PipboyOpeningSequenceMenu* menu, const UIMessage& arMessage)
 {
-    GenericMenu_ctor(menu);
+    GenericMenu_ctor(menu, arMessage);
     menu->menuDispatch = &PipboyOpeningSequenceMenu_vftable_SWFToCodeFunctionHandler;
     menu->eventDispatch = &PipboyOpeningSequenceMenu_vftable_BSInputEventUser;
     return menu;
@@ -214,7 +214,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct GenericMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: GenericMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *GenericMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -599,7 +599,7 @@ void atexit_GenericMenu_spPickRef()
 
 // @f4 0x142bcc460
 namespace ns_atexit_GenericMenu_strAnim {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GenericMenu::strAnim'
 
 extern char GenericMenu_strAnim;
 void BSFixedString_dtor(void *object);
@@ -608,7 +608,7 @@ void atexit_GenericMenu_strAnim() { BSFixedString_dtor(&GenericMenu_strAnim); }
 }   // namespace ns_atexit_GenericMenu_strAnim
 
 // @f4 0x142bcc470
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GenericMenu::strAnimClose'
 
 extern char GenericMenu_strAnimClose;
 void BSFixedString_dtor(void *object);
@@ -617,7 +617,7 @@ void atexit_GenericMenu_strAnimClose() { BSFixedString_dtor(&GenericMenu_strAnim
 
 // @f4 0x142bcc480
 namespace ns_atexit_GenericMenu_strPath {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GenericMenu::strPath'
 
 extern char GenericMenu_strPath;
 void BSFixedString_dtor(void *object);

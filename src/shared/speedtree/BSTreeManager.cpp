@@ -39,6 +39,8 @@
 #include "BSTArray.inl"
 #include "NiMatrix3.h"
 
+class NiVisibleArray;
+
 // @f4 0x140694e90  shared/speedtree/BSTreeManager.cpp:98
 namespace ns_BSTreeManager_ctor {
 // plain data here: this function runs the constructors or destructors itself
@@ -810,12 +812,12 @@ template BSTArray<NiMatrix3, BSTArrayHeapAllocator>::BSTArray();
 namespace ns_BSFadeNodeCuller_ctor {
 extern char BSFadeNodeCuller_vftable;
 
-void NiCullingProcess_ctor(VtableObject* object);
+void NiCullingProcess_ctor(VtableObject* object, NiVisibleArray*);
 
 // Initializes the base part, then stores this type's vtable.
-VtableObject* BSFadeNodeCuller_ctor(VtableObject* object)
+VtableObject* BSFadeNodeCuller_ctor(VtableObject* object, NiVisibleArray* apVisSet)
 {
-    NiCullingProcess_ctor(object);
+    NiCullingProcess_ctor(object, apVisSet);
     object->vtable = &BSFadeNodeCuller_vftable;
     return object;
 }
@@ -1515,8 +1517,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTre
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager
 
@@ -1524,8 +1526,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManage
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager);
 }
 
 // @f4 0x142a54720  shared/speedtree/BSTreeManager.cpp:48
@@ -1635,7 +1637,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSTreeManager()
 
 // @f4 0x142bb77b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager()
 {
@@ -1644,7 +1646,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManag
 
 // @f4 0x142bb77c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager()
 {

@@ -5,7 +5,7 @@
 #include <stdint.h>
 
 // @f4 0x141de52f0  Havok/behavior/behavior/classes/reflections/hkbManualSelectorGeneratorReflection.cpp:154
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbManualSelectorGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -17,7 +17,7 @@ void finishLoadedObjecthkbManualSelectorGenerator(void* apThis)
 
 // @f4 0x141de5310  Havok/behavior/behavior/classes/reflections/hkbManualSelectorGeneratorReflection.cpp:160
 namespace ns_cleanupLoadedObjecthkbManualSelectorGenerator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbManualSelectorGenerator;
 

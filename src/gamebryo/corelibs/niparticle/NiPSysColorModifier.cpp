@@ -638,7 +638,7 @@ NiPSysColorModifier* NiPSysColorModifier_ctor(NiPSysColorModifier* apThis)
 }   // namespace ns_NiPSysColorModifier_ctor
 
 // @f4 0x141c6df60  gamebryo/corelibs/niparticle/NiPSysColorModifier.cpp:113
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysColorModifier::Create
 void NiPSysColorModifier_CreateObject();
 
 void CreateNS_NiPSysColorModifier_Create(void)

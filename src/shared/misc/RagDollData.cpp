@@ -89,7 +89,7 @@ class NiAVObject {
 public:
     struct Methods {
         void *inherited[4];
-        NiNode *(*AsNode)(NiAVObject *);
+        NiNode *(*IsNode)(NiAVObject *);
     } *methods;
     char objectState[0x28];
     NiMatrix3 m_kLocal_m_Rotate;
@@ -137,10 +137,10 @@ bool RagDollData::UpdateDataFromReference(TESObjectREFR *apRef) {
     bool bsuccess = true;
     if (apRef && apRef->Get3D()) {
         NiAVObject *pav = apRef->Get3D();
-        NiNode *pnode = pav ? pav->methods->AsNode(pav) : 0;
+        NiNode *pnode = pav ? pav->methods->IsNode(pav) : 0;
         if (apRef->AsActor()) {
             NiAVObject *root = apRef->Get3D();
-            NiNode *actorNode = root ? root->methods->AsNode(root) : 0;
+            NiNode *actorNode = root ? root->methods->IsNode(root) : 0;
             NiAVObject *bone = actorNode ? actorNode->GetAt(0) : 0;
             if (bone) {
                 NiMatrix3_ToEulerAnglesXYZ(&bone->m_kLocal_m_Rotate, Bip01Rot.x, Bip01Rot.y, Bip01Rot.z);
@@ -1272,7 +1272,7 @@ extern "C" float vBS2HkScaleSC_RagDollData;
 extern "C" float vBS2HkScaleSC_m128_f32_1_RagDollData;
 extern "C" float vBS2HkScaleSC_m128_f32_2_RagDollData;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_RagDollData()
 {
     float v = fBS2HkScaleSC_RagDollData;
@@ -1289,7 +1289,7 @@ extern "C" float vHk2BSScaleSC_RagDollData;
 extern "C" float vHk2BSScaleSC_m128_f32_1_RagDollData;
 extern "C" float vHk2BSScaleSC_m128_f32_2_RagDollData;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_RagDollData()
 {
     float v = fHk2BSScaleSC_RagDollData;

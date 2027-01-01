@@ -61,6 +61,8 @@
 #include "layout/BSTSmartPointer_HitRegistrationList.h"
 #include "layout/BSTSmartPointer_Object.h"
 
+class BGSProjectile;
+
 // @f4 0x1412ea370  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptCombatEventHandler_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -1081,7 +1083,7 @@ bool CombatEventHandler::GameScript_CombatEventHandler_ValidMagicEffectApplyEffe
 
 // @f4 0x1412eb4b0  game/script/eventhandlers/BGSGameScriptCombatEventHandler.cpp:1843
 namespace ns_GameScript_CombatEventHandler_RegisterForRadiationDamageEvent {
-// A recursive spin lock; the release is inlined.  src: reasoned name
+// A recursive spin lock; the release is inlined.  src: PDB 1.10.155 (name)
 struct BSSpinLock {
     uint32_t OwningThread;  // +0x00
     uint32_t uiLockCount;     // +0x04
@@ -1451,7 +1453,7 @@ struct TESForm;
 struct Matcher;
 struct Matcher_Vtbl {
     void* unk00;
-    bool (*Matches)(Matcher* self, TESForm* form, void* context);
+    bool (*HasKeyword)(Matcher* self, TESForm* form, void* context);
 };
 struct Matcher {
     Matcher_Vtbl* vtbl;
@@ -1481,7 +1483,7 @@ struct Process {
 
 struct Form_Vtbl {
     void* unk000[0x190 / 8];
-    void* (*GetData190)(TESForm* self);
+    void* (*IsReference)(TESForm* self);
     void* unk198[(0x850 - 0x198) / 8];
     bool (*Contains850)(TESForm* self, TESForm* form);
 };
@@ -1508,15 +1510,15 @@ bool GameScript_SimpleFormPassesFilter(TESForm* aFormToCheck, TESForm* apFormToC
             int type = apFormToCheckAgainst->cFormType;
             switch (type) {
             case 4: {
-                MatcherOwner* prefr = (MatcherOwner*)aFormToCheck->vtbl->GetData190(aFormToCheck);
+                MatcherOwner* prefr = (MatcherOwner*)aFormToCheck->vtbl->IsReference(aFormToCheck);
                 if (prefr) {
-                    bretVal = prefr->matcher.vtbl->Matches(&prefr->matcher, apFormToCheckAgainst, 0);
+                    bretVal = prefr->matcher.vtbl->HasKeyword(&prefr->matcher, apFormToCheckAgainst, 0);
                     if (bretVal)
                         break;
                 }
                 BGSKeywordForm* pkeywordForm = BGSKeywordForm_GetFormAsKeywordFormConst(aFormToCheck);
                 if (pkeywordForm)
-                    bretVal = pkeywordForm->matcher.vtbl->Matches(&pkeywordForm->matcher, apFormToCheckAgainst, 0);
+                    bretVal = pkeywordForm->matcher.vtbl->HasKeyword(&pkeywordForm->matcher, apFormToCheckAgainst, 0);
                 break;
             }
             case 0xe: {
@@ -1526,7 +1528,7 @@ bool GameScript_SimpleFormPassesFilter(TESForm* aFormToCheck, TESForm* apFormToC
                 break;
             }
             default: {
-                Process* prefr = (Process*)aFormToCheck->vtbl->GetData190(aFormToCheck);
+                Process* prefr = (Process*)aFormToCheck->vtbl->IsReference(aFormToCheck);
                 if (prefr) {
                     TESActorBase* pleveledBase = ExtraDataList_GetLevCreaOriginalBase(prefr->lookup);
                     if ((pleveledBase && pleveledBase->iFormID == uiformIDToCheckAgainst) || (prefr->current && prefr->current->iFormID == uiformIDToCheckAgainst))
@@ -4946,7 +4948,7 @@ struct RadiationDamageRegistrationList
 };
 
 // Applies the six arguments.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void RadiationDamageRegistrationList::DumpEventInformationToLog(void* apLinePrefix, void* aEventTarget, void* aObjToFind, void* aScriptName, void* aVM)
 {
     Args args;
@@ -18914,22 +18916,23 @@ void BSTScatterTableKernel_ConstructEntry_MagicEffectApplyFilterSet(ResourceCall
 
 // @f4 0x141301f70  bsscript/bsscripttypetraitsobject.inl:433
 namespace ns_BSScript_TypeTraits_BGSProjectile_CreateVarFromValue {
-void BSScript_Internal_CreateVarFromValue_BGSProjectile(void* apThis);
+void BSScript_Internal_CreateVarFromValue_BGSProjectile(void* apThis, const BGSProjectile*, BSScript::IVirtualMachine&);
 
-void* BSScript_TypeTraits_BGSProjectile_CreateVarFromValue(void* apThis)
+void* BSScript_TypeTraits_BGSProjectile_CreateVarFromValue(void* apThis, const BGSProjectile* akValue, BSScript::IVirtualMachine& arVM)
 {
-	BSScript_Internal_CreateVarFromValue_BGSProjectile(apThis);
+	BSScript_Internal_CreateVarFromValue_BGSProjectile(apThis, akValue, arVM);
 	return apThis;
 }
 }   // namespace ns_BSScript_TypeTraits_BGSProjectile_CreateVarFromValue
 
 // @f4 0x141301f90  bsscript/bsscripttypetraitsobject.inl:433
 namespace ns_BSScript_TypeTraits_EffectSetting_CreateVarFromValue_BGSGameScriptCombatEventHandler {
-void BSScript_Internal_CreateVarFromValue_EffectSetting_BGSGameScriptCombatEventHandler(void* apThis);
+void BSScript_Internal_CreateVarFromValue_EffectSetting_BGSGameScriptCombatEventHandler(void* apThis, const EffectSetting*, BSScript::IVirtualMachine&);
 
-void* BSScript_TypeTraits_EffectSetting_CreateVarFromValue_BGSGameScriptCombatEventHandler(void* apThis)
+void* BSScript_TypeTraits_EffectSetting_CreateVarFromValue_BGSGameScriptCombatEventHandler(void* apThis, const EffectSetting* akValue,
+    BSScript::IVirtualMachine& arVM)
 {
-	BSScript_Internal_CreateVarFromValue_EffectSetting_BGSGameScriptCombatEventHandler(apThis);
+	BSScript_Internal_CreateVarFromValue_EffectSetting_BGSGameScriptCombatEventHandler(apThis, akValue, arVM);
 	return apThis;
 }
 }   // namespace ns_BSScript_TypeTraits_EffectSetting_CreateVarFromValue_BGSGameScriptCombatEventHandler

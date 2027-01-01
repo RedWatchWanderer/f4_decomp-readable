@@ -185,7 +185,7 @@ void hknpVehicleLinearCastWheelCollide_operator_delete(GameObject* object, uint6
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141e09d60  Havok/physics/physics/extensions/vehicle/wheelcollide/hknpVehicleWheelCollide.h:70
@@ -200,7 +200,7 @@ void hknpVehicleWheelCollide_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141e09dc0

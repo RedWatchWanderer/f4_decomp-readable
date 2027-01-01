@@ -1037,9 +1037,9 @@ private:
     enum { kLifeStateMask = 0xf << 17, kRestrained = 6 << 17 };
     struct Dispatch {
         void* beforeIsDead[0x600 / sizeof(void*)];
-        bool (*isDead)(const Actor*, bool);
+        bool (*IsDead)(const Actor*, bool);
         void* beforeInitiateGetUpPackage[(0x7c8 - 0x608) / sizeof(void*)];
-        void (*initiateGetUpPackage)(Actor*);
+        void (*InitiateGetUpPackage)(Actor*);
         void* beforeIsInCombat[(0x7f0 - 0x7d0) / sizeof(void*)];
         bool (*isInCombat)(const Actor*);
     };
@@ -1067,7 +1067,7 @@ void Actor::UpdateCombat()
 
     CombatController* controller = pCombatController;
     bool bstopCombat = true;
-    if (!GetDispatch().isDead(this, true) && pCurrentProcess && (!IsBeingRidden() || QMountCanEnterCombat())) {
+    if (!GetDispatch().IsDead(this, true) && pCurrentProcess && (!IsBeingRidden() || QMountCanEnterCombat())) {
         if (controller) {
             AutoMemContext context(kCombatUpdateContext);
             controller->CacheActorHandles();
@@ -1077,7 +1077,7 @@ void Actor::UpdateCombat()
                 (controller->hTarget != hPlayer || !pPlayer->IsIgnoringCombat())) {
                 if (IsInSittingSleepingState(true) && GetDispatch().isInCombat(this) && !controller->bPaused &&
                     !pCurrentProcess->IsInCombatFurniture()) {
-                    GetDispatch().initiateGetUpPackage(this);
+                    GetDispatch().InitiateGetUpPackage(this);
                 }
                 if (Actor_GetProcessLevel(this) == kHighProcess)
                     controller->Update();

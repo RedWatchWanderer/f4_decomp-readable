@@ -1268,6 +1268,14 @@ unsigned char BSScript_Internal_ReadableTypeTable_ReadObjTable(__int64, __int64,
 unsigned char BSScript_Internal_ReadableTypeTable_ReadStructTable(__int64, __int64, __int64, __int64, int);
 void BSTScatterTableBase_ReserveImpl_ReadableTypeTable(__int64, int);
 
+struct BSStorage {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual int Read(int, __int64);
+};
+
 unsigned char BSScript_Internal_ReadableTypeTable_Init(__int64 self, __int64 aInput, __int64 arSaveLoadInterface, __int64 arVM)
 {
     __int64 v1008;
@@ -1309,14 +1317,14 @@ unsigned char BSScript_Internal_ReadableTypeTable_Init(__int64 self, __int64 aIn
 
 
     uistructTypeCount = (unsigned int)(uiobjTypeCount);
-    v1022 = (int)((int (*)(__int64, int, __int64))(*(__int64*)((char*)(v1008) + 32)))((__int64)(aInput), (int)((int)(v1013)), (__int64)(v1014));
+    v1022 = (int)reinterpret_cast<BSStorage*>(aInput)->Read((int)((int)(v1013)), (__int64)(v1014));
     if (v1022 == (unsigned int)0) {
         v1031 = (__int64)(*(__int64*)((char*)(aInput)));
         uiobjTypeCount = (unsigned int)(v_lh1);
         v1032 = (__int64)((__int64)&v_lh1);
         v1033 = (unsigned int)((int)4);
 
-        v1039 = (int)((int (*)(__int64, int, __int64))(*(__int64*)((char*)(v1031) + 32)))((__int64)(aInput), (int)((int)(v1033)), (__int64)(v1032));
+        v1039 = (int)reinterpret_cast<BSStorage*>(aInput)->Read((int)((int)(v1033)), (__int64)(v1032));
         if (v1039 == (unsigned int)0) {
             uistructTypeCount = (unsigned int)(v_lh1);
             bretVal = ((unsigned char)1);
@@ -10051,7 +10059,7 @@ void init_BSScript_sVarTypeC_BSScriptUtilities()
 
 // @f4 0x142c07720
 namespace ns_atexit_BSScript_sBadTypeC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sBadTypeC'
 
 extern char sBadTypeC;
 void BSFixedString_dtor(void *object);
@@ -10061,7 +10069,7 @@ void atexit_BSScript_sBadTypeC() { BSFixedString_dtor(&sBadTypeC); }
 
 // @f4 0x142c07730
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptUtilities {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BSScriptUtilities;
 void BSFixedString_dtor(void *object);
@@ -10071,7 +10079,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptUtilities() { BSFixedStr
 
 // @f4 0x142c07740
 namespace ns_atexit_BSScript_sBoolArrayTypeC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sBoolArrayTypeC'
 
 extern char sBoolArrayTypeC;
 void BSFixedString_dtor(void *object);
@@ -10081,7 +10089,7 @@ void atexit_BSScript_sBoolArrayTypeC() { BSFixedString_dtor(&sBoolArrayTypeC); }
 
 // @f4 0x142c07750
 namespace ns_atexit_BSScript_sBoolTypeC_BSScriptUtilities {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sBoolTypeC'
 
 extern char sBoolTypeC_BSScriptUtilities;
 void BSFixedString_dtor(void *object);
@@ -10091,7 +10099,7 @@ void atexit_BSScript_sBoolTypeC_BSScriptUtilities() { BSFixedString_dtor(&sBoolT
 
 // @f4 0x142c07760
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptUtilities {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BSScriptUtilities;
 void BSFixedString_dtor(void *object);
@@ -10101,7 +10109,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptUtilities() { BSFixedStr
 
 // @f4 0x142c07770
 namespace ns_atexit_BSScript_sFloatArrayTypeC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sFloatArrayTypeC'
 
 extern char sFloatArrayTypeC;
 void BSFixedString_dtor(void *object);
@@ -10111,7 +10119,7 @@ void atexit_BSScript_sFloatArrayTypeC() { BSFixedString_dtor(&sFloatArrayTypeC);
 
 // @f4 0x142c07780
 namespace ns_atexit_BSScript_sFloatTypeC_BSScriptUtilities {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sFloatTypeC'
 
 extern char sFloatTypeC_BSScriptUtilities;
 void BSFixedString_dtor(void *object);
@@ -10121,7 +10129,7 @@ void atexit_BSScript_sFloatTypeC_BSScriptUtilities() { BSFixedString_dtor(&sFloa
 
 // @f4 0x142c07790
 namespace ns_atexit_BSScript_sIntArrayTypeC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sIntArrayTypeC'
 
 extern char sIntArrayTypeC;
 void BSFixedString_dtor(void *object);
@@ -10131,7 +10139,7 @@ void atexit_BSScript_sIntArrayTypeC() { BSFixedString_dtor(&sIntArrayTypeC); }
 
 // @f4 0x142c077a0
 namespace ns_atexit_BSScript_sIntTypeC_BSScriptUtilities {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sIntTypeC'
 
 extern char sIntTypeC_BSScriptUtilities;
 void BSFixedString_dtor(void *object);
@@ -10141,7 +10149,7 @@ void atexit_BSScript_sIntTypeC_BSScriptUtilities() { BSFixedString_dtor(&sIntTyp
 
 // @f4 0x142c077b0
 namespace ns_atexit_BSScript_Internal_sNativeFileNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Internal::(anonymous namespace)::sNativeFileNameC'
 
 extern char sNativeFileNameC;
 void BSFixedString_dtor(void *object);
@@ -10151,7 +10159,7 @@ void atexit_BSScript_Internal_sNativeFileNameC() { BSFixedString_dtor(&sNativeFi
 
 // @f4 0x142c077c0
 namespace ns_atexit_BSScript_sNoneTypeC_BSScriptUtilities {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sNoneTypeC'
 
 extern char sNoneTypeC_BSScriptUtilities;
 void BSFixedString_dtor(void *object);
@@ -10161,7 +10169,7 @@ void atexit_BSScript_sNoneTypeC_BSScriptUtilities() { BSFixedString_dtor(&sNoneT
 
 // @f4 0x142c077d0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptUtilities {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BSScriptUtilities;
 void BSFixedString_dtor(void *object);
@@ -10171,7 +10179,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptUtilities() { BSFixedString
 
 // @f4 0x142c077e0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptUtilities {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BSScriptUtilities;
 void BSFixedString_dtor(void *object);
@@ -10181,7 +10189,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptUtilities() { BSFixedStrin
 
 // @f4 0x142c077f0
 namespace ns_atexit_BSScript_sStringArrayTypeC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sStringArrayTypeC'
 
 extern char sStringArrayTypeC;
 void BSFixedString_dtor(void *object);
@@ -10191,7 +10199,7 @@ void atexit_BSScript_sStringArrayTypeC() { BSFixedString_dtor(&sStringArrayTypeC
 
 // @f4 0x142c07800
 namespace ns_atexit_BSScript_sStringTypeC_BSScriptUtilities {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sStringTypeC'
 
 extern char sStringTypeC_BSScriptUtilities;
 void BSFixedString_dtor(void *object);
@@ -10201,7 +10209,7 @@ void atexit_BSScript_sStringTypeC_BSScriptUtilities() { BSFixedString_dtor(&sStr
 
 // @f4 0x142c07810
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptUtilities {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BSScriptUtilities;
 void BSFixedString_dtor(void *object);
@@ -10211,7 +10219,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptUtilities() 
 
 // @f4 0x142c07820
 namespace ns_atexit_BSScript_sVarArrayTypeC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sVarArrayTypeC'
 
 extern char sVarArrayTypeC;
 void BSFixedString_dtor(void *object);
@@ -10221,7 +10229,7 @@ void atexit_BSScript_sVarArrayTypeC() { BSFixedString_dtor(&sVarArrayTypeC); }
 
 // @f4 0x142c07830
 namespace ns_atexit_BSScript_sVarTypeC_BSScriptUtilities {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sVarTypeC'
 
 extern char sVarTypeC_BSScriptUtilities;
 void BSFixedString_dtor(void *object);

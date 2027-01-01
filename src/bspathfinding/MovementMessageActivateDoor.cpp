@@ -124,7 +124,7 @@ struct BSPathingDoor {
     virtual void FixupNumericID(Arg* arg) = 0;  // vtable +0x28
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct MovementMessageDoor {
     char unknown000[0x10];
     BSPathingDoor* spDoor;
@@ -598,8 +598,8 @@ bool MovementMessageActivateDoor_Prepare(MovementMessageActivateDoor* slot, cons
 }   // namespace ns_MovementMessageActivateDoor_Prepare
 
 // @f4 0x142535140  bspathfinding/MovementMessageActivateDoor.cpp:261
-// src: REASONED copies the selected field to the output and reports success.
-bool CopyDwordAt48ToOutput0(const void*, const uint32_t* arUpdateData, uint32_t* arOutExecuteData) {
+// src: PDB 1.10.155 name MovementMessageActivateDoor::Execute; description (ours): copies the selected field to the output and reports success.
+bool MovementMessageActivateDoor_Execute(const void*, const uint32_t* arUpdateData, uint32_t* arOutExecuteData) {
     arOutExecuteData[0] = arUpdateData[18];
     return true;
 }
@@ -973,14 +973,14 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer[];
 
 // A reference counted object whose DeleteThis is the first virtual.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSPathingDoor {
     virtual ~BSPathingDoor();  // slot 0
     volatile long uiRefCount;                   // +0x08
 };
 
 // The movement message door object.
-// src: reasoned name
+// Original: MovementMessageDoor::scalar deleting destructor. src: reasoned name
 struct MovementMessageDoor {
     void* vtable;            // +0x00
     char pad8[8];
@@ -1162,7 +1162,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementMessageActivateDoor()
 
 // @f4 0x142c03160
 namespace ns_atexit_autoRegisterMovementMessageActivateDoor {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementMessageActivateDoor'
 
 extern char IBSTCreator_MovementMessage_vftable;
 extern void* autoRegisterMovementMessageActivateDoor;

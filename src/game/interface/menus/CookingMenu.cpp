@@ -1720,7 +1720,7 @@ struct KeywordEntry {
 // A heap-allocated array whose element count lives in its BSTArrayBase tail.
 struct KeywordArray : BSTArrayHeapAllocator, BSTArrayBase {};
 
-// The object the enumeration feeds.  src: reasoned name
+// The object the enumeration feeds.  src: PDB 1.10.155 (name)
 struct CookingMenu {
     char reserved[0x440];
     KeywordArray SlotObjects;
@@ -2010,7 +2010,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: CookingMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *CookingMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -2390,8 +2390,8 @@ TESObjectREFR* WorkbenchMenuBase::QWorkbenchRef() { return spWorkbenchRef; }
 }   // namespace ns_WorkbenchMenuBase_QWorkbenchRef
 
 // @f4 0x140b14840  game/interface/menus/ExamineMenu.h:242
-// src: REASONED sets the field to the observed constant.
-void SetByteAt558To1(uint8_t* fields) {
+// src: PDB 1.10.155 name ExamineMenu::QueueItemHighlight; description (ours): sets the field to the observed constant.
+void ExamineMenu_QueueItemHighlight(uint8_t* fields) {
     fields[1368] = 0x1;
 }
 
@@ -2523,7 +2523,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 // @f4 0x142a833a0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -2718,7 +2718,7 @@ void init_bhkConvert_vHk2BSScaleSC_CookingMenu()
 // @f4 0x142bcbe60
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2733,7 +2733,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bcbec0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CookingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CookingMenu()
 {
@@ -2742,7 +2742,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CookingMenu
 
 // @f4 0x142bcbed0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CookingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CookingMenu()
 {
@@ -2751,7 +2751,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CookingMenu(
 
 // @f4 0x142bcbee0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_CookingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_CookingMenu()
 {
@@ -2760,7 +2760,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_CookingMenu()
 
 // @f4 0x142bcbef0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_CookingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_CookingMenu()
 {
@@ -2769,7 +2769,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_CookingMenu()
 
 // @f4 0x142bcbf00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_CookingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_CookingMenu()
 {

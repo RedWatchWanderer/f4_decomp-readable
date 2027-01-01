@@ -301,8 +301,8 @@ void BSCurrent_Velocities_SetLinear3(char* rcx, char* arVel)
 }
 
 // @f4 0x1400b5f00  bsmain/BSOcclusionPlane.h:115
-// src: reasoned - assigns a 64-bit slot after thirty-four leading slots.
-void SetIndexedSlot34(unsigned __int64* values, int akConnection, unsigned __int64 apPlane)
+// src: PDB 1.10.155 name BSOcclusionPlane::SetLinkedPlane; description (ours): assigns a 64-bit slot after thirty-four leading slots.
+void BSOcclusionPlane_SetLinkedPlane(unsigned __int64* values, int akConnection, unsigned __int64 apPlane)
 {
     values[static_cast<__int64>(akConnection) + 34] = apPlane;
 }
@@ -375,7 +375,7 @@ void BGSLoadFormData::SetOldChangeFlags(int aiChangeFlags) { iOldChangeFlags = a
 }   // namespace ns_BGSLoadFormData_SetOldChangeFlags
 
 // @f4 0x1400b5f70  shared/extradata/ExtraDataObjects.h:872
-// ExtraReferenceHandles_SetOrigReference: copy int from source pointer into field at 0x18.
+// ExtraReferenceHandles::SetOrigReference: copy int from source pointer into field at 0x18.
 // src: reasoned â€” load-then-store shape.
 struct ExtraReferenceHandles {
     void* f00; void* pNext; void* f10;
@@ -473,7 +473,7 @@ void BGSLoadFormData::SetReconstructedForm(bool abValue)
 }
 
 // @f4 0x1400b5ff0  shared/extradata/ExtraDataObjects.h:548
-// ExtraOriginalReference_SetReference: copy int from source pointer into field at 0x18.
+// ExtraOriginalReference::SetReference: copy int from source pointer into field at 0x18.
 // src: reasoned â€” load-then-store shape.
 struct ExtraOriginalReference {
     void* f00; void* pNext; void* f10;
@@ -1025,7 +1025,7 @@ void ExtraSayToTopicInfo::SetSoundID(unsigned int aiId) { SoundID = aiId; }
 template void BSTSet<unsigned int>::TableKernel::SetTableCounters(unsigned int);
 
 // @f4 0x1400b6830  shared/extradata/ExtraDataObjects.h:1839
-// ExtraHeadingTarget_SetTarget: copy int from source pointer into field at 0x18.
+// ExtraHeadingTarget::SetTarget: copy int from source pointer into field at 0x18.
 // src: reasoned â€” load-then-store shape.
 struct ExtraHeadingTarget {
     void* f00; void* pNext; void* f10;
@@ -1401,7 +1401,7 @@ extern "C" float vBS2HkScaleSC_ExtraDataList;
 extern "C" float vBS2HkScaleSC_m128_f32_1_ExtraDataList;
 extern "C" float vBS2HkScaleSC_m128_f32_2_ExtraDataList;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_ExtraDataList()
 {
     float v = fBS2HkScaleSC_ExtraDataList;
@@ -1416,7 +1416,7 @@ extern "C" float vHk2BSScaleSC_ExtraDataList;
 extern "C" float vHk2BSScaleSC_m128_f32_1_ExtraDataList;
 extern "C" float vHk2BSScaleSC_m128_f32_2_ExtraDataList;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_ExtraDataList()
 {
     float v = fHk2BSScaleSC_ExtraDataList;
@@ -1443,7 +1443,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -1459,49 +1459,49 @@ void ReleaseObjectHandleTable()
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExtraDataList
 
 // @f4 0x142b54380
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataList()
 {
 }
 
 // @f4 0x142b54390
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExtraDataList()
 {
 }
 
 // @f4 0x142b543a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraDataList()
 {
 }
 
 // @f4 0x142b543b0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ExtraDataList()
 {
 }
 
 // @f4 0x142b543c0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExtraDataList()
 {
 }
 
 // @f4 0x142b543d0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExtraDataList()
 {
 }
 
 // @f4 0x142b543e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSLocalizedString::QEmptyString::empty'
 
 extern char BGSLocalizedString_QEmptyString_empty;
 void BSFixedStringCS_dtor(void *object);
@@ -1509,7 +1509,7 @@ void BSFixedStringCS_dtor(void *object);
 void atexit_BGSLocalizedString_QEmptyString_empty() { BSFixedStringCS_dtor(&BGSLocalizedString_QEmptyString_empty); }
 
 // @f4 0x142b543f0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSFixedStringCS::QEmptyString::empty'
 
 extern char BSFixedStringCS_QEmptyString_empty;
 void BSFixedStringCS_dtor(void *object);

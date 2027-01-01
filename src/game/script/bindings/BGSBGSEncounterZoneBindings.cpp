@@ -273,7 +273,7 @@ struct BSTSmartPointer_BSScript_IVirtualMachine {
 // Reports entry 106 as "EncounterZone".  src: STRING "EncounterZone"
 void GameScript_BindBGSEncounterZoneTypeToScript(BSTSmartPointer_BSScript_IVirtualMachine* apVM)
 {
-    apVM->pPtr->Report(106, "EncounterZone");
+    apVM->pPtr->RegisterObjectType(106, "EncounterZone");
 }
 }   // namespace ns_GameScript_BindBGSEncounterZoneTypeToScript
 
@@ -399,7 +399,7 @@ struct SinkVTable {
     void* slot_20;
     void* slot_28;
     void* (*current)(IObjectHandlePolicy* self);
-    void* (*open)(IObjectHandlePolicy* self, uint32_t kind, void* context);
+    void* (*GetHandleForObject)(IObjectHandlePolicy* self, uint32_t kind, void* context);
 };
 struct IObjectHandlePolicy {
     SinkVTable* vtable;
@@ -419,7 +419,7 @@ struct SourceVTable {
     void* slot_48;
     void* slot_50;
     void* slot_58;
-    bool (*probe)(IVirtualMachine* self, void* payload, uint32_t* result);
+    bool (*GetTypeIDForScriptObject)(IVirtualMachine* self, void* payload, uint32_t* result);
     void* slot_0x68;
     void* slot_70;
     void* slot_78;
@@ -460,7 +460,7 @@ struct SourceVTable {
     void* slot_190;
     void* slot_198;
     void* slot_1a0;
-    void* (*target)(IVirtualMachine* self);
+    void* (*GetObjectBindPolicy)(IVirtualMachine* self);
 };
 struct IVirtualMachine {
     SourceVTable* vtable;
@@ -477,10 +477,10 @@ void BSScript_Internal_BindCObject_Actor_BGSBGSEncounterZoneBindings(BSTSmartPoi
         held = holder->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
-    if (arVM->vtable->probe(arVM, &held->sName, &value)) {
-        void* item = akHandlePolicy->vtable->open(akHandlePolicy, 0x41, akCObj);
+    if (arVM->vtable->GetTypeIDForScriptObject(arVM, &held->sName, &value)) {
+        void* item = akHandlePolicy->vtable->GetHandleForObject(akHandlePolicy, 0x41, akCObj);
         if (akHandlePolicy->vtable->accept(akHandlePolicy, value, item) || item == akHandlePolicy->vtable->current(akHandlePolicy)) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->target(arVM), holder, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->GetObjectBindPolicy(arVM), holder, item);
         }
     }
     if (held) {
@@ -1160,7 +1160,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x6au, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x6au, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -1169,7 +1169,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x6au, handle);
             }
         }
@@ -1633,7 +1633,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSBGSEncounterZoneBindings()
 // @f4 0x142bf87a0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1648,7 +1648,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf8830
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSEncounterZoneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSEncounterZoneBindings;
 void BSFixedString_dtor(void *object);
@@ -1658,7 +1658,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSEncounterZoneBindings() { 
 
 // @f4 0x142bf8840
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSEncounterZoneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSEncounterZoneBindings;
 void BSFixedString_dtor(void *object);
@@ -1668,7 +1668,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSEncounterZoneBindings() { 
 
 // @f4 0x142bf8850
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSEncounterZoneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSEncounterZoneBindings;
 void BSFixedString_dtor(void *object);
@@ -1678,7 +1678,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSEncounterZoneBindings() { BSF
 
 // @f4 0x142bf8860
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSEncounterZoneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSEncounterZoneBindings;
 void BSFixedString_dtor(void *object);
@@ -1688,7 +1688,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSEncounterZoneBindings() { BS
 
 // @f4 0x142bf8870
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSEncounterZoneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSEncounterZoneBindings;
 void BSFixedString_dtor(void *object);

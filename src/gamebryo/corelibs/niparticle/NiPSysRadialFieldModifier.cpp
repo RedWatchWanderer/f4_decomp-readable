@@ -239,7 +239,7 @@ NiPSysRadialFieldModifier::NiPSysRadialFieldModifier() : m_fRadialType(0)
 }   // namespace ns_NiPSysRadialFieldModifier_ctor
 
 // @f4 0x141c77b70  gamebryo/corelibs/niparticle/NiPSysRadialFieldModifier.cpp:247
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysRadialFieldModifier::Create
 void NiPSysRadialFieldModifier_CreateObject();
 
 void CreateNS_NiPSysRadialFieldModifier_Create(void)

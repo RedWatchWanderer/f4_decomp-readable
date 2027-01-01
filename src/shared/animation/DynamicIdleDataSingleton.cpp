@@ -2957,7 +2957,7 @@ void init_VersionStringSC()
 
 // @f4 0x142b525a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DynamicIdleDataSingleton {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DynamicIdleDataSingleton()
 {
@@ -2966,7 +2966,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DynamicIdle
 
 // @f4 0x142b525b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DynamicIdleDataSingleton {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DynamicIdleDataSingleton()
 {
@@ -2975,7 +2975,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DynamicIdleD
 
 // @f4 0x142b525c0
 namespace ns_atexit_ArchetypeSymbolSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ArchetypeSymbolSC'
 
 extern char ArchetypeSymbolSC;
 void BSFixedString_dtor(void *object);
@@ -2985,7 +2985,7 @@ void atexit_ArchetypeSymbolSC() { BSFixedString_dtor(&ArchetypeSymbolSC); }
 
 // @f4 0x142b525d0
 namespace ns_atexit_DefaultArchetypeFacePrefixSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DefaultArchetypeFacePrefixSC'
 
 extern char DefaultArchetypeFacePrefixSC;
 void BSFixedString_dtor(void *object);
@@ -2995,7 +2995,7 @@ void atexit_DefaultArchetypeFacePrefixSC() { BSFixedString_dtor(&DefaultArchetyp
 
 // @f4 0x142b525e0
 namespace ns_atexit_DefaultArchetypeFlavorPrefixSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DefaultArchetypeFlavorPrefixSC'
 
 extern char DefaultArchetypeFlavorPrefixSC;
 void BSFixedString_dtor(void *object);
@@ -3005,7 +3005,7 @@ void atexit_DefaultArchetypeFlavorPrefixSC() { BSFixedString_dtor(&DefaultArchet
 
 // @f4 0x142b525f0
 namespace ns_atexit_DefaultArchetypeNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DefaultArchetypeNameSC'
 
 extern char DefaultArchetypeNameSC;
 void BSFixedString_dtor(void *object);
@@ -3015,7 +3015,7 @@ void atexit_DefaultArchetypeNameSC() { BSFixedString_dtor(&DefaultArchetypeNameS
 
 // @f4 0x142b52600
 namespace ns_atexit_DefaultArchetypePathDefaultSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DefaultArchetypePathDefaultSC'
 
 extern char DefaultArchetypePathDefaultSC;
 void BSFixedString_dtor(void *object);
@@ -3024,7 +3024,7 @@ void atexit_DefaultArchetypePathDefaultSC() { BSFixedString_dtor(&DefaultArchety
 }   // namespace ns_atexit_DefaultArchetypePathDefaultSC
 
 // @f4 0x142b52610
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DefaultArchetypePrefixSC'
 
 extern char DefaultArchetypePrefixSC;
 void BSFixedString_dtor(void *object);
@@ -3033,7 +3033,7 @@ void atexit_DefaultArchetypePrefixSC() { BSFixedString_dtor(&DefaultArchetypePre
 
 // @f4 0x142b52620
 namespace ns_atexit_DefaultFlavorArchetypeNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DefaultFlavorArchetypeNameSC'
 
 extern char DefaultFlavorArchetypeNameSC;
 void BSFixedString_dtor(void *object);
@@ -3043,7 +3043,7 @@ void atexit_DefaultFlavorArchetypeNameSC() { BSFixedString_dtor(&DefaultFlavorAr
 
 // @f4 0x142b52630
 namespace ns_atexit_FlavorArchetypeSymbolSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::FlavorArchetypeSymbolSC'
 
 extern char FlavorArchetypeSymbolSC;
 void BSFixedString_dtor(void *object);
@@ -3053,7 +3053,7 @@ void atexit_FlavorArchetypeSymbolSC() { BSFixedString_dtor(&FlavorArchetypeSymbo
 
 // @f4 0x142b52640
 namespace ns_atexit_SubgraphSymbolSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::SubgraphSymbolSC'
 
 extern char SubgraphSymbolSC;
 void BSFixedString_dtor(void *object);
@@ -3063,7 +3063,7 @@ void atexit_SubgraphSymbolSC() { BSFixedString_dtor(&SubgraphSymbolSC); }
 
 // @f4 0x142b52650
 namespace ns_atexit_VersionStringSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::VersionStringSC'
 
 extern char VersionStringSC;
 void BSFixedString_dtor(void *object);

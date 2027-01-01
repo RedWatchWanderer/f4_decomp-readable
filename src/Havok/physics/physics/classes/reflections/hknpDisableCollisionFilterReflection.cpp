@@ -15,7 +15,7 @@
 
 // @f4 0x141e05f00  Havok/physics/physics/classes/reflections/hknpDisableCollisionFilterReflection.cpp:63
 namespace ns_finishLoadedObjecthknpDisableCollisionFilter {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hknpDisableCollisionFilter_vftable;
 
@@ -30,7 +30,7 @@ void finishLoadedObjecthknpDisableCollisionFilter(void* p)
 
 // @f4 0x141e05f20  Havok/physics/physics/classes/reflections/hknpDisableCollisionFilterReflection.cpp:69
 namespace ns_cleanupLoadedObjecthknpDisableCollisionFilter {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpDisableCollisionFilter;
 
@@ -114,7 +114,7 @@ void hknpDisableCollisionFilter_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpDisableCollisionFilter_operator_delete
 

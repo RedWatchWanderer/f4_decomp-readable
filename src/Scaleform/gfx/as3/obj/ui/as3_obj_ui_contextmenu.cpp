@@ -20,6 +20,9 @@
 #include "layout/AS3_Traits.h"
 #include "shared/Scaleform_GFx_AS3_ThunkFunc.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { class Traits; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
 
 // @f4 0x142402180  Scaleform/gfx/as3/obj/ui/as3_obj_ui_keylocation.cpp:68
@@ -1294,20 +1297,20 @@ extern ScaleformMemberName Scaleform_GFx_AS3_fl_ui_ContextMenuBuiltInItemsTI;
 struct VM
 {
     void* unk00;
-    void Scaleform_GFx_AS3_Impl_CoerceInternal(ScaleformMemberName* name, ScaleformValue* value);
+    void Scaleform_GFx_AS3_Impl_CoerceInternal(ScaleformMemberName* name, ScaleformValue* value, const Scaleform::GFx::AS3::Value&);
 };
 
 struct ValueReader
 {
     void* unk00;
-    ValueReader* Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_ui(VM* object, void** result);
+    ValueReader* Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_ui(VM* object, void** result, const Scaleform::GFx::AS3::Value& from);
 };
 
 // Reads one member of the object, hands back its payload and releases the value.
-ValueReader* ValueReader::Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_ui(VM* vm, void** to)
+ValueReader* ValueReader::Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_ui(VM* vm, void** to, const Scaleform::GFx::AS3::Value& from)
 {
     ScaleformValue r;
-    vm->Scaleform_GFx_AS3_Impl_CoerceInternal(&Scaleform_GFx_AS3_fl_ui_ContextMenuBuiltInItemsTI, &r);
+    vm->Scaleform_GFx_AS3_Impl_CoerceInternal(&Scaleform_GFx_AS3_fl_ui_ContextMenuBuiltInItemsTI, &r, from);
     *to = r.data;
     r.Release();
     return this;
@@ -1463,15 +1466,15 @@ extern const void* const Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_vftable[]
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_ctor(Scaleform::GFx::AS3::InstanceTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_ctor(Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(this);
+    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_vftable;
     return this;
 }
@@ -1657,11 +1660,11 @@ struct KeyLocation
 	unsigned __int64 u58;
 };
 extern void* Scaleform_GFx_AS3_Classes_fl_ui_KeyLocation_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(KeyLocation* apThis);
+void Scaleform_GFx_AS3_Class_ctor(KeyLocation* apThis, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-KeyLocation* Scaleform_GFx_AS3_Classes_fl_ui_KeyLocation_ctor(KeyLocation* apThis)
+KeyLocation* Scaleform_GFx_AS3_Classes_fl_ui_KeyLocation_ctor(KeyLocation* apThis, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-	Scaleform_GFx_AS3_Class_ctor(apThis);
+	Scaleform_GFx_AS3_Class_ctor(apThis, t);
 	apThis->pVtable = Scaleform_GFx_AS3_Classes_fl_ui_KeyLocation_vftable;
 	apThis->LEFT = 1;
 	apThis->NUM_PAD = 3;
@@ -2009,15 +2012,15 @@ extern const void* const Scaleform_GFx_AS3_Classes_fl_ui_Mouse_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_ui_Mouse_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_ui_Mouse_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_ui_Mouse_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_ui_Mouse_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(this);
+    Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_ui_Mouse_vftable;
     return this;
 }
@@ -2058,16 +2061,16 @@ struct MouseCursor
 	void** IBEAM;
 };
 extern void* Scaleform_GFx_AS3_Classes_fl_ui_MouseCursor_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(MouseCursor* apThis);
+void Scaleform_GFx_AS3_Class_ctor(MouseCursor* apThis, Scaleform::GFx::AS3::ClassTraits::Traits&);
 extern void* str_arrow[];
 extern void* str_auto[];
 extern void* str_button[];
 extern void* str_hand[];
 extern void* str_ibeam[];
 
-MouseCursor* Scaleform_GFx_AS3_Classes_fl_ui_MouseCursor_ctor(MouseCursor* apThis)
+MouseCursor* Scaleform_GFx_AS3_Classes_fl_ui_MouseCursor_ctor(MouseCursor* apThis, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-	Scaleform_GFx_AS3_Class_ctor(apThis);
+	Scaleform_GFx_AS3_Class_ctor(apThis, t);
 	apThis->pVtable = Scaleform_GFx_AS3_Classes_fl_ui_MouseCursor_vftable;
 	apThis->ARROW = str_arrow;
 	apThis->AUTO = str_auto;
@@ -2108,15 +2111,15 @@ extern const void* const Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(this);
+    Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_vftable;
     return this;
 }
@@ -2722,7 +2725,7 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuBuiltInItems_scalar_
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* object);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
-// The allocator singleton: a virtual interface whose Free slot the deleting destructor uses.  src: reasoned name
+// The allocator singleton: a virtual interface whose Free slot the deleting destructor uses.  Original: Scaleform::GFx::AS3::ClassTraits::fl_ui::ContextMenuBuiltInItems::scalar deleting destructor. src: reasoned name
 class MemoryHeap {
 public:
     virtual void unknown00();
@@ -2805,7 +2808,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_ui::ContextMenuBuiltInItems::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -2950,7 +2953,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_ui::ContextMenuClipboardItems::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -3452,7 +3455,7 @@ struct ScaleformHeap;
 struct HeapDispatch
 {
     void (*otherOperations[12])();
-    void (*free)(ScaleformHeap* heap, void* storage);
+    void (*Free)(ScaleformHeap* heap, void* storage);
 };
 
 struct ScaleformHeap
@@ -3469,7 +3472,7 @@ ResourceNode* Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_scalar_deleting_dtor(Re
     if (flags & 1)
     {
         ScaleformHeap* heap = Scaleform_Memory_pGlobalHeap;
-        heap->dispatch->free(heap, node);
+        heap->dispatch->Free(heap, node);
     }
     return node;
 }
@@ -4515,7 +4518,7 @@ extern "C" void Scaleform_RefCountImpl_Release(void* object);
 extern "C" void Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogScriptWarning(void* object, const char* name);
 
 // Reports an unavailable watched object, or records the failure when no handler
-// is installed.  src: reasoned name
+// is installed.  src: PDB 1.10.155 (name)
 void Mouse::show()
 {
     OwnerC* c = (OwnerC*)((OwnerB*)((OwnerA*)pTraits)->ownerB)->ownerC;
@@ -4638,7 +4641,7 @@ extern "C" void Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_supportsTouchEventsGe
 // @f4 0x142b368b0  Scaleform/kernel/sf_hash.h:1209
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

@@ -214,7 +214,7 @@ class PathingRequestClosePoint_ValidateGoal_Check
 {
 public:
     virtual void Unk00();
-    virtual bool Passes(); // 0x08
+    virtual bool ValidateGoalCandidate(); // 0x08
 };
 
 // Reasoned: the check at 0x140 (true without one).
@@ -229,7 +229,7 @@ struct PathingRequestClosePoint_ValidateGoal_Owner
 bool PathingRequestClosePoint_ValidateGoal_Owner::PathingRequestClosePoint_ValidateGoal()
 {
     if (check)
-        return check->Passes();
+        return check->ValidateGoalCandidate();
     return true;
 }
 
@@ -333,7 +333,7 @@ public:
     virtual uint64_t DoWrite(uint32_t) = 0;
 };
 
-uint64_t PathingRequestClosePoint_Write(uint64_t self, uint64_t arStream)
+void PathingRequestClosePoint_Write(uint64_t self, uint64_t arStream)
 {
     PathingRequest_Write();
     const float value3 = *reinterpret_cast<const float*>(self + 0x178);
@@ -348,7 +348,7 @@ uint64_t PathingRequestClosePoint_Write(uint64_t self, uint64_t arStream)
     const uint8_t value16 = *reinterpret_cast<const uint8_t*>(self + 0x182);
     reinterpret_cast<DispatchInterface_73*>(arStream)->DoWrite(static_cast<uint32_t>(value16));
     const uint8_t value19 = *reinterpret_cast<const uint8_t*>(self + 0x183);
-    return reinterpret_cast<DispatchInterface_8d*>(arStream)->DoWrite(static_cast<uint32_t>(value19));
+    reinterpret_cast<DispatchInterface_8d*>(arStream)->DoWrite(static_cast<uint32_t>(value19));
 }
 
 // @f4 0x14078e920  shared/pathfinding/searches/PathingRequestClosePoint.cpp:119
@@ -361,7 +361,7 @@ class Arg1
 
 public:
 	virtual void V0();
-	virtual void V1(void*);
+	virtual void DoRead(void*);
 	virtual void V2();
 	virtual void V3();
 	virtual void V4();
@@ -444,8 +444,8 @@ void PathingRequestClosePoint_Read(Object* apThis, Arg1* apArg1)
 	delete p1402;
 	}
 	}
-	apArg1->V1(&apThis->fMinDistance);
-	apArg1->V1(&apThis->fMaxDistance);
+	apArg1->DoRead(&apThis->fMinDistance);
+	apArg1->DoRead(&apThis->fMaxDistance);
 	apArg1->V10(&apThis->bPreferredTrisOnly);
 	apArg1->V10(&apThis->NonPreferredTrisOnly);
 	BSPathingLocation_Read(&apThis->MinDistLoc, apArg1);
@@ -912,7 +912,7 @@ void init_autoRegisterPathingRequestClosePoint()
 
 // @f4 0x142bbe340
 namespace ns_atexit_autoRegisterPathingRequestClosePoint {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequestClosePoint'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequestClosePoint;

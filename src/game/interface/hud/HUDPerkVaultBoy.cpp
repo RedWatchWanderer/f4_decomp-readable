@@ -1841,7 +1841,7 @@ AssignedOptional18* BSTOptional_HUDPerkVaultBoyData_operator_assign(AssignedOpti
 
 // @f4 0x140a788c0
 namespace ns_HUDPerkVaultBoyData_operator_assign {
-// src: reasoned name. A string followed by plain fields.
+// src: PDB 1.10.155 (name). A string followed by plain fields.
 struct HUDPerkVaultBoyData {
     void* SwfName;      // 00  string
     void* pSoundForm;     // 08
@@ -3379,7 +3379,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDPerkVaultBoy()
 // @f4 0x142bca780
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

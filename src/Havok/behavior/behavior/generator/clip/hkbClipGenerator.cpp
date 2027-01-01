@@ -38,7 +38,7 @@
 class hkaAnimation;
 
 // @f4 0x1418aa030  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1864
-// Same code as 0x1400d9fc0 (matched). Original name unknown.
+// Same code as 0x1400d9fc0 (matched). Original: hkbClipTrigger::hkbClipTrigger
 void* hkbClipTrigger_ctor_hkFinishLoadedObjectFlag(void* value)
 {
     return value;
@@ -3266,7 +3266,7 @@ void target(hkbClipTrigger* self) {
 
 // @f4 0x1418af4c0  Havok/animation/animation/animation/hkaAnimationBinding.h:28
 namespace ns_hkaAnimationBinding_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -3296,7 +3296,7 @@ void hkaAnimationBinding_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418af4f0  Havok/animation/animation/playback/control/default/hkaDefaultAnimationControl.h:221
 namespace ns_hkaDefaultAnimationControlMapperData_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -3326,7 +3326,7 @@ void hkaDefaultAnimationControlMapperData_operator_new(unsigned long long nbytes
 
 // @f4 0x1418af520  Havok/animation/animation/animation/referencepose/hkaReferencePoseAnimation.h:20
 namespace ns_hkaReferencePoseAnimation_operator_new_hkbClipGenerator {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -3356,7 +3356,7 @@ void hkaReferencePoseAnimation_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418af550  Havok/behavior/behavior/generator/clip/hkbClipGenerator.h:110
 namespace ns_hkbClipGenerator_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -3386,7 +3386,7 @@ void hkbClipGenerator_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418af580  Havok/behavior/behavior/generator/clip/hkbClipGenerator.h:90
 namespace ns_hkbClipTriggerArray_operator_new_hkbClipGenerator {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -3455,7 +3455,7 @@ void hkaAnimationBinding_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418af640  Havok/behavior/behavior/generator/clip/hkbClipGenerator.h:110
@@ -3470,7 +3470,7 @@ void hkbClipGenerator_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418af690  Havok/behavior/behavior/generator/clip/hkbClipGenerator.h:34
@@ -3502,7 +3502,7 @@ void hkbClipTriggerArray_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418af930  Havok/common/base/types/hkrefptr.inl:109
@@ -4246,7 +4246,7 @@ struct hkbClipGenerator {
     float getEndOfClipLocalTime();
 };
 
-// src: reasoned; hkbClipGenerator_getDurationLocalTime's value plus the data +0x9c bonus. Name unknown.
+// src: reasoned; hkbClipGenerator_getDurationLocalTime's value plus the data +0x9c bonus.
 float hkbClipGenerator::getEndOfClipLocalTime()
 {
     return hkbClipGenerator_getDurationLocalTime(this) + m_animationControl->m_cropStartAmountLocalTime;

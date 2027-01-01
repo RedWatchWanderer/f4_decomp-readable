@@ -158,7 +158,7 @@ struct Object {
 };
 
 // Calls slot 8 of the object behind the pointer at +0x18.
-void ImageSpaceEffectMap_IsActive(Object* object)
+bool ImageSpaceEffectMap_IsActive(Object* object)
 {
-    (*object->pEffectList_m_pBase)->IsActive();
+    return (*object->pEffectList_m_pBase)->IsActive();
 }

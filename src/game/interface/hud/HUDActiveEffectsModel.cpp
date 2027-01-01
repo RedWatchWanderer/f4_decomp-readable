@@ -295,7 +295,7 @@ struct PlayerActiveEffectIcons {
     bool HasIcons() const;
 };
 
-// src: reasoned name. Whether any of the four words has a bit set.
+// src: PDB 1.10.155 (name). Whether any of the four words has a bit set.
 bool PlayerActiveEffectIcons::HasIcons() const
 {
     return (word3 | word2 | word1 | word0) != 0;
@@ -313,7 +313,7 @@ struct PlayerActiveEffectIcons {
     uint64_t GetMergedField() const;
 };
 
-// src: reasoned name. Returns the four words or-ed together.
+// src: PDB 1.10.155 (name). Returns the four words or-ed together.
 uint64_t PlayerActiveEffectIcons::GetMergedField() const
 {
     return word3 | word2 | word1 | word0;
@@ -1226,7 +1226,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_7136aa7d()
 
 // @f4 0x140a0b4b0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_7136aa7d {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -1998,7 +1998,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
+// Original: PlayerActiveEffectData::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
 // reference, written out). Drops the reference, deleting the object when it was the last, and returns the holder's
 // memory to the engine heap when bit 0 of flags is set.
 PlayerActiveEffectData* PlayerActiveEffectData_scalar_deleting_dtor(PlayerActiveEffectData* holder, uint32_t flags)
@@ -2409,7 +2409,7 @@ struct EffectSetting {
     float data_fTaperDuration;    // C8
 };
 
-// src: reasoned name. An object with its record at +0x10.
+// src: PDB 1.10.155 (name). An object with its record at +0x10.
 struct EffectItem {
     char unk00[0x10];
     EffectSetting* pEffectSetting;  // 10
@@ -2418,7 +2418,7 @@ struct EffectItem {
 
 int32_t EffectItem_GetDuration(EffectItem* object);  // the whole-number part
 
-// src: reasoned name. The whole-number part plus the record's base value (none when flags 0x600 are set).
+// src: PDB 1.10.155 (name). The whole-number part plus the record's base value (none when flags 0x600 are set).
 float EffectItem::GetFullDuration()
 {
     EffectSetting* record = pEffectSetting;
@@ -3304,7 +3304,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 // @f4 0x142a780a0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -3522,7 +3522,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 
 // @f4 0x142bc7f30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActiveEffectsModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActiveEffectsModel()
 {
@@ -3531,7 +3531,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActiveEf
 
 // @f4 0x142bc7f40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActiveEffectsModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActiveEffectsModel()
 {
@@ -3540,7 +3540,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActiveEff
 
 // @f4 0x142bc7f50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDActiveEffectsModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDActiveEffectsModel()
 {

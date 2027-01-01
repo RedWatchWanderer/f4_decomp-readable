@@ -974,6 +974,11 @@ struct MenuTopicManager {
     uint8_t unk00[0x14];
 };
 
+struct NiRefObject {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" bool MenuTopicManager_GetSpeakerAsActor(MenuTopicManager* self, void** arpActor)
 {
     void* result = nullptr;
@@ -992,8 +997,7 @@ extern "C" bool MenuTopicManager_GetSpeakerAsActor(MenuTopicManager* self, void*
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
         if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
+            reinterpret_cast<NiRefObject*>(rc)->DeleteThis();
         }
     }
     return ok;
@@ -1804,7 +1808,7 @@ struct Cls {
 
 struct Vtbl {
     uint8_t unk00[0x1d0];
-    const char* (*getText)(void* self);
+    const char* (*GetFormEditorID)(void* self);
 };
 
 struct Obj {
@@ -1817,7 +1821,7 @@ extern "C" void BSInputEnableManager_DebugNameFunctor_lambda_0183a108_operator_c
 {
     Obj* obj = *reinterpret_cast<Obj**>(*reinterpret_cast<void**>(self->rFunctor));
     uint32_t ebx = obj->iFormID;
-    const char* text = obj->vtable->getText(obj);
+    const char* text = obj->vtable->GetFormEditorID(obj);
     char buffer[0x100];
     BSsprintf_char_uint64(buffer, 0x100, "%s (%08X) now dialogue speaker", text, ebx);
     BSFixedString_operator_shl(out, buffer);
@@ -1905,7 +1909,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 // @f4 0x142a9aa70  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -2099,7 +2103,7 @@ void init_bhkConvert_vHk2BSScaleSC_MenuTopic()
 // @f4 0x142bd72a0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2114,7 +2118,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd7300
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MenuTopic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MenuTopic()
 {
@@ -2123,7 +2127,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MenuTopic()
 
 // @f4 0x142bd7310
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MenuTopic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MenuTopic()
 {
@@ -2131,7 +2135,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MenuTopic()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MenuTopic
 
 // @f4 0x142bd7320
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_MenuTopic()
 {
@@ -2139,7 +2143,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_MenuTopic()
 
 // @f4 0x142bd7330
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MenuTopic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MenuTopic()
 {
@@ -2148,7 +2152,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MenuTopic()
 
 // @f4 0x142bd7340
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_MenuTopic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_MenuTopic()
 {
@@ -2157,7 +2161,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_MenuTopic()
 
 // @f4 0x142bd7350
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_MenuTopic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_MenuTopic()
 {

@@ -1163,7 +1163,7 @@ hkNativeResource::~hkNativeResource() throw()
 
 // @f4 0x14174bc10  Havok/common/serialize/resource/hkResource.h:20
 namespace ns_hkResource_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1203,7 +1203,7 @@ void hkResource_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x14174bce0
@@ -1439,7 +1439,7 @@ struct Context {
     uint8_t m_bool;
 };
 
-extern GlobalObject* hkSingleton_hkBuiltinTypeRegistry_s_instance;
+extern hkBuiltinTypeRegistry* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 
 uint8_t* hkClass_isSuperClass(Item* first, Context* context, Item* second);
 
@@ -1447,7 +1447,7 @@ void* LOCALNAMESPACE_hkNativeResource_getContentsPointer(hkNativeResource* sourc
 {
     if (arg != 0)
     {
-        hkClassNameRegistry* resolver = (*reinterpret_cast<hkBuiltinTypeRegistry**>(&hkSingleton_hkBuiltinTypeRegistry_s_instance))->getClassNameRegistry();
+        hkClassNameRegistry* resolver = hkSingleton_hkBuiltinTypeRegistry_s_instance->getClassNameRegistry();
         Item* firstItem = resolver->getClassByName(source->m_contentsTypeName);
         Item* secondItem = resolver->getClassByName(arg);
         if (firstItem != 0 && secondItem != 0)

@@ -12,6 +12,10 @@
 #include "layout/ASStringNode.h"
 #include "shared/Scaleform_GFx_AS3_ThunkFunc.h"
 
+namespace Scaleform { namespace GFx { class ASString; } }
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
 
 // @f4 0x1422abaa0  Scaleform/gfx/as3/as3_marshalling.h:2636
@@ -8441,11 +8445,11 @@ struct Vector
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_vec_Vector_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_vec_Vector_ctor(Vector* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_vec_Vector_ctor(Vector* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_vec_Vector_vftable;
     return apArg1;
 }
@@ -8481,11 +8485,11 @@ struct Vector_String
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_vec_Vector_String_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_vec_Vector_String_ctor(Vector_String* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_vec_Vector_String_ctor(Vector_String* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_vec_Vector_String_vftable;
     return apArg1;
 }
@@ -8585,11 +8589,11 @@ struct Vector_double
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_vec_Vector_double_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_vec_Vector_double_ctor(Vector_double* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_vec_Vector_double_ctor(Vector_double* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_vec_Vector_double_vftable;
     return apArg1;
 }
@@ -8689,11 +8693,11 @@ struct Vector_int
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_vec_Vector_int_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_vec_Vector_int_ctor(Vector_int* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_vec_Vector_int_ctor(Vector_int* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_vec_Vector_int_vftable;
     return apArg1;
 }
@@ -9010,11 +9014,11 @@ struct Vector_object
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_vec_Vector_object_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_vec_Vector_object_ctor(Vector_object* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_vec_Vector_object_ctor(Vector_object* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_vec_Vector_object_vftable;
     return apArg1;
 }
@@ -9142,11 +9146,11 @@ struct Vector_uint
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_vec_Vector_uint_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_vec_Vector_uint_ctor(Vector_uint* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_vec_Vector_uint_ctor(Vector_uint* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_vec_Vector_uint_vftable;
     return apArg1;
 }
@@ -15797,7 +15801,7 @@ void Vector_int::indexOf(SInt32& result, SInt32 value, SInt32 from)
 
 // @f4 0x1422bd740  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:282
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3indexOf {
-// Same code as 0x14018b780 (matched). Original name unknown.
+// Same code as 0x14018b780 (matched).
 
 struct Vector_object;
 
@@ -15805,14 +15809,14 @@ struct Vector_object
 {
     uint8_t pad0[0x40];
     unsigned char m40;
-    void AS3indexOf();
+    void AS3indexOf(long& result, const Scaleform::GFx::AS3::Value& value, long from);
 };
 
-void Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_IndexOf(void*);
+void Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_IndexOf(void*, long&, const Scaleform::GFx::AS3::Value&, long);
 
-void Vector_object::AS3indexOf()
+void Vector_object::AS3indexOf(long& result, const Scaleform::GFx::AS3::Value& value, long from)
 {
-    Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_IndexOf(&m40);
+    Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_IndexOf(&m40, result, value, from);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3indexOf
 
@@ -16265,7 +16269,7 @@ void Vector_int::lastIndexOf(SInt32& result, SInt32 value, SInt32 from)
 
 // @f4 0x1422bda40  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:288
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3lastIndexOf {
-// Same code as 0x14018b780 (matched). Original name unknown.
+// Same code as 0x14018b780 (matched).
 
 struct Vector_object;
 
@@ -16273,14 +16277,14 @@ struct Vector_object
 {
     uint8_t pad0[0x40];
     unsigned char m40;
-    void AS3lastIndexOf();
+    void AS3lastIndexOf(long& result, const Scaleform::GFx::AS3::Value& value, long from);
 };
 
-void Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_LastIndexOf(void*);
+void Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_LastIndexOf(void*, long&, const Scaleform::GFx::AS3::Value&, long);
 
-void Vector_object::AS3lastIndexOf()
+void Vector_object::AS3lastIndexOf(long& result, const Scaleform::GFx::AS3::Value& value, long from)
 {
-    Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_LastIndexOf(&m40);
+    Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_LastIndexOf(&m40, result, value, from);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3lastIndexOf
 
@@ -16582,7 +16586,7 @@ void Instances::fl_vec::Vector_uint::AS3map(SPtr<Vector_uint>& result, const Val
 
 // @f4 0x1422bdb40  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:244
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3pop {
-// Same code as 0x14018b780 (matched). Original name unknown.
+// Same code as 0x14018b780 (matched).
 
 struct Vector_String;
 
@@ -16590,20 +16594,20 @@ struct Vector_String
 {
     uint8_t pad0[0x40];
     unsigned char m40;
-    void AS3pop();
+    void AS3pop(Scaleform::GFx::ASString& result);
 };
 
-void Scaleform_GFx_AS3_VectorBase_Pop_Ptr(void*);
+void Scaleform_GFx_AS3_VectorBase_Pop_Ptr(void*, Scaleform::GFx::ASString&);
 
-void Vector_String::AS3pop()
+void Vector_String::AS3pop(Scaleform::GFx::ASString& result)
 {
-    Scaleform_GFx_AS3_VectorBase_Pop_Ptr(&m40);
+    Scaleform_GFx_AS3_VectorBase_Pop_Ptr(&m40, result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3pop
 
 // @f4 0x1422bdb50  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:244
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3pop {
-// Same code as 0x14018b780 (matched). Original name unknown.
+// Same code as 0x14018b780 (matched).
 
 struct Vector_double;
 
@@ -16611,20 +16615,20 @@ struct Vector_double
 {
     uint8_t pad0[0x40];
     unsigned char m40;
-    void AS3pop();
+    void AS3pop(double& result);
 };
 
-void Scaleform_GFx_AS3_VectorBase_double_Pop_double(void*);
+void Scaleform_GFx_AS3_VectorBase_double_Pop_double(void*, double&);
 
-void Vector_double::AS3pop()
+void Vector_double::AS3pop(double& result)
 {
-    Scaleform_GFx_AS3_VectorBase_double_Pop_double(&m40);
+    Scaleform_GFx_AS3_VectorBase_double_Pop_double(&m40, result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3pop
 
 // @f4 0x1422bdb60  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:244
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_AS3pop {
-// Same code as 0x14018b780 (matched). Original name unknown.
+// Same code as 0x14018b780 (matched).
 
 struct Vector_int;
 
@@ -16632,20 +16636,20 @@ struct Vector_int
 {
     uint8_t pad0[0x40];
     unsigned char m40;
-    void AS3pop();
+    void AS3pop(long& result);
 };
 
-void Scaleform_GFx_AS3_VectorBase_long_Pop_long(void*);
+void Scaleform_GFx_AS3_VectorBase_long_Pop_long(void*, long&);
 
-void Vector_int::AS3pop()
+void Vector_int::AS3pop(long& result)
 {
-    Scaleform_GFx_AS3_VectorBase_long_Pop_long(&m40);
+    Scaleform_GFx_AS3_VectorBase_long_Pop_long(&m40, result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_AS3pop
 
 // @f4 0x1422bdb70  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:245
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3pop {
-// Same code as 0x14018b780 (matched). Original name unknown.
+// Same code as 0x14018b780 (matched).
 
 struct Vector_object;
 
@@ -16653,20 +16657,20 @@ struct Vector_object
 {
     uint8_t pad0[0x40];
     unsigned char m40;
-    void AS3pop();
+    void AS3pop(Scaleform::GFx::AS3::Value& result);
 };
 
-void Scaleform_GFx_AS3_VectorBase_Pop_Value(void*);
+void Scaleform_GFx_AS3_VectorBase_Pop_Value(void*, Scaleform::GFx::AS3::Value&);
 
-void Vector_object::AS3pop()
+void Vector_object::AS3pop(Scaleform::GFx::AS3::Value& result)
 {
-    Scaleform_GFx_AS3_VectorBase_Pop_Value(&m40);
+    Scaleform_GFx_AS3_VectorBase_Pop_Value(&m40, result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3pop
 
 // @f4 0x1422bdb80  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:244
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_AS3pop {
-// Same code as 0x14018b780 (matched). Original name unknown.
+// Same code as 0x14018b780 (matched).
 
 struct Vector_uint;
 
@@ -16674,14 +16678,14 @@ struct Vector_uint
 {
     uint8_t pad0[0x40];
     unsigned char m40;
-    void AS3pop();
+    void AS3pop(unsigned long& result);
 };
 
-void Scaleform_GFx_AS3_VectorBase_unsigned_long_Pop_unsigned_long(void*);
+void Scaleform_GFx_AS3_VectorBase_unsigned_long_Pop_unsigned_long(void*, unsigned long&);
 
-void Vector_uint::AS3pop()
+void Vector_uint::AS3pop(unsigned long& result)
 {
-    Scaleform_GFx_AS3_VectorBase_unsigned_long_Pop_unsigned_long(&m40);
+    Scaleform_GFx_AS3_VectorBase_unsigned_long_Pop_unsigned_long(&m40, result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_AS3pop
 
@@ -17006,7 +17010,7 @@ void Vector_uint::reverse(SPtr<fl_vec::Vector_uint>& result)
 
 // @f4 0x1422bdfd0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:257
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3shift {
-// Same code as 0x14018b780 (matched). Original name unknown.
+// Same code as 0x14018b780 (matched).
 
 struct Vector_String;
 
@@ -17014,20 +17018,20 @@ struct Vector_String
 {
     uint8_t pad0[0x40];
     unsigned char m40;
-    void AS3shift();
+    void AS3shift(Scaleform::GFx::ASString& result);
 };
 
-void Scaleform_GFx_AS3_VectorBase_Shift_Ptr(void*);
+void Scaleform_GFx_AS3_VectorBase_Shift_Ptr(void*, Scaleform::GFx::ASString&);
 
-void Vector_String::AS3shift()
+void Vector_String::AS3shift(Scaleform::GFx::ASString& result)
 {
-    Scaleform_GFx_AS3_VectorBase_Shift_Ptr(&m40);
+    Scaleform_GFx_AS3_VectorBase_Shift_Ptr(&m40, result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3shift
 
 // @f4 0x1422bdfe0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:257
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3shift {
-// Same code as 0x14018b780 (matched). Original name unknown.
+// Same code as 0x14018b780 (matched).
 
 struct Vector_double;
 
@@ -17035,20 +17039,20 @@ struct Vector_double
 {
     uint8_t pad0[0x40];
     unsigned char m40;
-    void AS3shift();
+    void AS3shift(double& result);
 };
 
-void Scaleform_GFx_AS3_VectorBase_double_Shift_double(void*);
+void Scaleform_GFx_AS3_VectorBase_double_Shift_double(void*, double&);
 
-void Vector_double::AS3shift()
+void Vector_double::AS3shift(double& result)
 {
-    Scaleform_GFx_AS3_VectorBase_double_Shift_double(&m40);
+    Scaleform_GFx_AS3_VectorBase_double_Shift_double(&m40, result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3shift
 
 // @f4 0x1422bdff0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:257
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_AS3shift {
-// Same code as 0x14018b780 (matched). Original name unknown.
+// Same code as 0x14018b780 (matched).
 
 struct Vector_int;
 
@@ -17056,20 +17060,20 @@ struct Vector_int
 {
     uint8_t pad0[0x40];
     unsigned char m40;
-    void AS3shift();
+    void AS3shift(long& result);
 };
 
-void Scaleform_GFx_AS3_VectorBase_long_Shift_long(void*);
+void Scaleform_GFx_AS3_VectorBase_long_Shift_long(void*, long&);
 
-void Vector_int::AS3shift()
+void Vector_int::AS3shift(long& result)
 {
-    Scaleform_GFx_AS3_VectorBase_long_Shift_long(&m40);
+    Scaleform_GFx_AS3_VectorBase_long_Shift_long(&m40, result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_AS3shift
 
 // @f4 0x1422be000  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:258
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3shift {
-// Same code as 0x14018b780 (matched). Original name unknown.
+// Same code as 0x14018b780 (matched).
 
 struct Vector_object;
 
@@ -17077,20 +17081,20 @@ struct Vector_object
 {
     uint8_t pad0[0x40];
     unsigned char m40;
-    void AS3shift();
+    void AS3shift(Scaleform::GFx::AS3::Value& result);
 };
 
-void Scaleform_GFx_AS3_VectorBase_Shift_Value(void*);
+void Scaleform_GFx_AS3_VectorBase_Shift_Value(void*, Scaleform::GFx::AS3::Value&);
 
-void Vector_object::AS3shift()
+void Vector_object::AS3shift(Scaleform::GFx::AS3::Value& result)
 {
-    Scaleform_GFx_AS3_VectorBase_Shift_Value(&m40);
+    Scaleform_GFx_AS3_VectorBase_Shift_Value(&m40, result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3shift
 
 // @f4 0x1422be010  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:257
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_AS3shift {
-// Same code as 0x14018b780 (matched). Original name unknown.
+// Same code as 0x14018b780 (matched).
 
 struct Vector_uint;
 
@@ -17098,14 +17102,14 @@ struct Vector_uint
 {
     uint8_t pad0[0x40];
     unsigned char m40;
-    void AS3shift();
+    void AS3shift(unsigned long& result);
 };
 
-void Scaleform_GFx_AS3_VectorBase_unsigned_long_Shift_unsigned_long(void*);
+void Scaleform_GFx_AS3_VectorBase_unsigned_long_Shift_unsigned_long(void*, unsigned long&);
 
-void Vector_uint::AS3shift()
+void Vector_uint::AS3shift(unsigned long& result)
 {
-    Scaleform_GFx_AS3_VectorBase_unsigned_long_Shift_unsigned_long(&m40);
+    Scaleform_GFx_AS3_VectorBase_unsigned_long_Shift_unsigned_long(&m40, result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_AS3shift
 

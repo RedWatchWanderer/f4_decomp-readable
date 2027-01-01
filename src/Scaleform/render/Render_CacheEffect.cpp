@@ -3560,7 +3560,7 @@ struct VTable
 {
     void* pTraits;
     void (*pNext)(void*, void*);
-    void (*unk10)(void*, void*);
+    void (*Release)(void*, void*);
 };
 
 struct UserDataState
@@ -3593,13 +3593,13 @@ void UserDataEffect::rebuildBundles(UserDataState* state)
     sourceVtable->pNext(pair->first, sourceArg);
 
     VTable* ownerVtable = *(VTable**)StartEntry_Key.first;
-    ownerVtable->unk10(StartEntry_Key.first, StartEntry_Key.second);
+    ownerVtable->Release(StartEntry_Key.first, StartEntry_Key.second);
 
     StartEntry_Key.first = pair->first;
     StartEntry_Key.second = pair->second;
 
     VTable* finalVtable = *(VTable**)buffer[0];
-    finalVtable->unk10(buffer[0], buffer[1]);
+    finalVtable->Release(buffer[0], buffer[1]);
 }
 }   // namespace ns_Scaleform_Render_UserDataEffect_rebuildBundles
 
@@ -3626,7 +3626,7 @@ void Scaleform_Render_CacheEffectChain_updateBundleChain(void* visitor, ChainNod
 // @f4 0x142b37fa0  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

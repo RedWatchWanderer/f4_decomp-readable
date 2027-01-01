@@ -374,7 +374,7 @@ bool Script_BuildMessageBoxButtonsFromParameters(const ScriptParameter *, const 
 
 // @f4 0x1404ef080  shared/tesforms/gameplay/TESScriptFunctions.cpp:593
 namespace ns_Script_HandleMessageMenu {
-// Same code as 0x1404e5100 (matched). Original name unknown.
+// Same code as 0x1404e5100 (matched). Original: Script::HandleMessageMenu
 extern unsigned char Script_m_cButtonValue;
 void Script_HandleMessageMenu(char acButtonPressed)
 {
@@ -707,7 +707,7 @@ struct TESObjectREFR
     virtual void GetStartingLocation();
     virtual void SetStartingPosition();
     virtual void UpdateRefLight();
-    virtual void invoke(uint32_t* first, BSTSmallArrayHeapAllocatorCore* second);
+    virtual void RemoveItem(uint32_t* first, BSTSmallArrayHeapAllocatorCore* second);
 };
 
 struct CallResult
@@ -767,7 +767,7 @@ bool Script_DropItemFunction(void* apParameters, void* apCompiledParams, TESObje
         data.type = 3;
         data.unk40 = 0;
 
-        apRefObject->invoke(&locals.subcode, &data.flags);
+        apRefObject->RemoveItem(&locals.subcode, &data.flags);
 
         if (data.flags.local || data.cleanup != 0) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(&data.flags);
@@ -2617,7 +2617,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void vf458();
-    virtual void* vf460();              // 460: the loaded 3D data
+    virtual void* Get3D();              // 460: the loaded 3D data
     virtual void GetFullyLoaded3D();
     virtual void Is3rdPersonVisible();
     virtual void PopulateGraphProjectsToLoad();
@@ -2793,7 +2793,7 @@ bool Cmd_ResetReference_Execute(const SCRIPT_PARAMETER* apParameters, const char
         Actor* pactor = thisObj->AsActor();
         if (pactor) {
             if (ptargRef && pactor->IsDead(false) && pactor->m_currentProcess) {
-                if (pactor->vf460()) {
+                if (pactor->Get3D()) {
                     pactor->SetLifeState(5);
                     pactor->FadeOut();
                     pactor->SetCurrentTarget(ptargRef);
@@ -2806,7 +2806,7 @@ bool Cmd_ResetReference_Execute(const SCRIPT_PARAMETER* apParameters, const char
                 return true;
             }
             pactor->RecalcLeveledActor(-1);
-            if (pactor->vf460())
+            if (pactor->Get3D())
                 pactor->Set3D(false, true);
             pactor->Resurrect(false, false);
         }
@@ -2817,11 +2817,11 @@ bool Cmd_ResetReference_Execute(const SCRIPT_PARAMETER* apParameters, const char
             thisObj->MoveToEditorLocation(0, 0);
         TESObjectCELL* cell = thisObj->pParentCell;
         if (cell) {
-            if (thisObj->vf460() && !tes->IsCellLoaded(cell, false)) {
+            if (thisObj->Get3D() && !tes->IsCellLoaded(cell, false)) {
                 thisObj->Set3D(false, true);
                 return true;
             }
-            if (!thisObj->vf460() && tes->IsCellLoaded(cell, false)) {
+            if (!thisObj->Get3D() && tes->IsCellLoaded(cell, false)) {
                 CellLoadManager* manager = BSTSingletonSDMBase_pinstanceS_ModelLoader;
                 manager->ModelLoader_QueueReference(thisObj, tes->GetCellPriority(cell, false), 0);
             }
@@ -3978,7 +3978,7 @@ extern "C" void TESObjectREFR_SetScale(void* aSelf);
 struct SelfVtbl
 {
     char pad000[0x148];
-    void (*m_pfn148)(void* aSelf, bool aFlag);  // 0x148
+    void (*SetAltered)(void* aSelf, bool aFlag);  // 0x148
 };
 
 // The object.  src: reasoned name
@@ -3995,7 +3995,7 @@ void Script_SetScaleBase(Self* self)
         return;
 
     TESObjectREFR_SetScale(self);
-    self->m_pVtbl->m_pfn148(self, true);
+    self->m_pVtbl->SetAltered(self, true);
 }
 
 // @f4 0x1404f3ec0  shared/tesforms/gameplay/TESScriptFunctions.cpp:13432
@@ -11056,21 +11056,20 @@ uint8_t Script_StopLookFunction(uint64_t apParameters, uint64_t apCompiledParams
 namespace ns_Script_CheckFlagFunction {
 uint64_t ScriptLocals_CheckActionFlag(uint64_t, uint64_t, uint32_t);
 
-uint64_t Script_CheckFlagFunction(uint64_t aiFlag, uint64_t apRefObject, uint64_t apActionForm, uint64_t apScriptLocals, uint64_t afReturnValue)
+void Script_CheckFlagFunction(uint64_t aiFlag, uint64_t apRefObject, uint64_t apActionForm, uint64_t apScriptLocals, uint64_t afReturnValue)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
     if (apRefObject == 0) {
-        return apActionForm;
+        return;
     }
     if (apScriptLocals == 0) {
-        return apActionForm;
+        return;
     }
     const uint64_t callResult1 = ScriptLocals_CheckActionFlag(apScriptLocals, apActionForm, static_cast<uint32_t>(aiFlag));
     if (static_cast<uint8_t>(callResult1) == 0) {
-        return callResult1;
+        return;
     }
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
-    return callResult1;
 }
 }   // namespace ns_Script_CheckFlagFunction
 
@@ -14902,7 +14901,7 @@ public:
     int32_t BGSOpenCloseForm_GetOpenState();            // the open state (1-2 opening or open, 3-4 closing or closed)
     void ActivateRef(TESObjectREFR* actionRef, TESForm* item, int32_t count, bool defaultProcessingOnly,
         bool fromScript, bool looping);  // activates the reference
-    bool SetLastFinishedSequence(const char* eventName);  // sends an animation graph event
+    void SetLastFinishedSequence(const char* eventName);  // sends an animation graph event
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x100 - 0x08];
@@ -15399,7 +15398,7 @@ public:
     virtual void AddWornItem();
     virtual void Unk112();
     virtual void Unk113();
-    virtual void PrepareItemChange(TESForm* item, void* unk);  // 114
+    virtual void SetEquipStateLocked(TESForm* item, void* unk);  // 114
 };
 
 // Shared, reference-counted instance data of an object (count at +8); the last release deletes it.
@@ -15467,7 +15466,7 @@ bool Cmd_UnequipItem_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
         if (object && pactor) {
             uint32_t uiequippedStackIdx = 0;
             if (TESObjectREFR_WearingObject(apRefObject, object, &uiequippedStackIdx)) {
-                reinterpret_cast<TESObjectREFRVirtuals114*>(apRefObject)->PrepareItemChange(object, NULL);
+                reinterpret_cast<TESObjectREFRVirtuals114*>(apRefObject)->SetEquipStateLocked(object, NULL);
                 BGSEquipSlot* pslot = Actor_GetMagicEquipSlot(pactor, uihand);
                 BSStringT_char_1 msg;
                 BGSObjectInstance instance;
@@ -17097,9 +17096,10 @@ bool Script_SetActorRefOwnerFunction(void* apParameters, void* apCompiledParams,
 }   // namespace ns_Script_SetActorRefOwnerFunction
 
 // @f4 0x140501bb0  shared/tesforms/gameplay/TESScriptFunctions.cpp:1254
+// src: PDB 1.10.155 name Script::HasActorRefOwnerFunction.
 extern bool ExtraDataList_HasOwnerRef(const void *value);
 // src: reasoned seven-argument condition callback, writing a numeric boolean.
-bool EvaluateReferencedObjectCondition(void *, void *, const void *reference,
+bool Script_HasActorRefOwnerFunction(void *, void *, const void *reference,
     void *, void *, void *, float *result, unsigned int& auiOffset) {
   *result = 0.0f;
   const void *value = *reinterpret_cast<void *const *>(
@@ -18478,7 +18478,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk03();
-    virtual void* AsNode();  // 4
+    virtual void* IsNode();  // 4
 };
 
 // An animation sequence (only its state is used: nonzero while it plays).
@@ -18517,7 +18517,7 @@ bool Cmd_IsAnimPlaying_Execute(const SCRIPT_PARAMETER* apParameters, const char*
     afReturnValue = 0.0f;
     if (apRefObject) {
         NiAVObject* pav = reinterpret_cast<TESObjectREFRVirtuals140*>(apRefObject)->Get3D();
-        NiControllerManager* pmanager = NiControllerManager_GetNiControllerManager(pav ? reinterpret_cast<NiObjectVirtuals4*>(pav)->AsNode() : NULL);
+        NiControllerManager* pmanager = NiControllerManager_GetNiControllerManager(pav ? reinterpret_cast<NiObjectVirtuals4*>(pav)->IsNode() : NULL);
         if (pmanager) {
             if (eAnimGroup == ANIM_GROUP_NONE) {
                 for (uint32_t n = 0; n < pmanager->m_kSequenceArray_m_usSize; ++n) {

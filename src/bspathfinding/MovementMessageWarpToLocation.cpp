@@ -597,7 +597,7 @@ void init_autoRegisterMovementMessageWarpToLocation()
 
 // @f4 0x142c03170
 namespace ns_atexit_autoRegisterMovementMessageWarpToLocation {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementMessageWarpToLocation'
 
 extern char IBSTCreator_MovementMessage_vftable;
 extern void* autoRegisterMovementMessageWarpToLocation;

@@ -129,7 +129,7 @@ extern GlobalObject* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 struct ManagerVtbl
 {
     uint8_t unk00[0x20];
-    void* (*resolve)(void* self, void* key, void* arg);
+    void* (*getTypeInfoRegistry)(void* self, void* key, void* arg);
 };
 
 struct Manager
@@ -140,7 +140,7 @@ struct Manager
 struct TargetVtbl
 {
     uint8_t unk00[0x28];
-    void* (*apply)(void* self, void* key, void* arg, void* resolved);
+    void* (*load)(void* self, void* key, void* arg, void* resolved);
 };
 
 struct hkLoader
@@ -151,9 +151,9 @@ struct hkLoader
 void* hkLoader_load_char_hkClass(hkLoader* target, void* filename, void* expectedTopLevelClass)
 {
     Manager* manager = (Manager*)hkSingleton_hkBuiltinTypeRegistry_s_instance;
-    void* resolved = manager->vtbl->resolve(manager, filename, expectedTopLevelClass);
+    void* resolved = manager->vtbl->getTypeInfoRegistry(manager, filename, expectedTopLevelClass);
 
-    return target->vtbl->apply(target, filename, expectedTopLevelClass, resolved);
+    return target->vtbl->load(target, filename, expectedTopLevelClass, resolved);
 }
 }   // namespace ns_hkLoader_load_char_hkClass
 
@@ -163,7 +163,7 @@ class hkStreamReader;
 struct ServiceVtbl
 {
     uint8_t unk00[0x20];
-    void* (*get)(void* self);
+    void* (*getTypeInfoRegistry)(void* self);
 };
 
 struct Service
@@ -174,7 +174,7 @@ struct Service
 struct CallerVtbl
 {
     uint8_t unk00[0x20];
-    void* (*dispatch)(void* self, void* arg1, void* arg2, void* value);
+    void* (*load)(void* self, void* arg1, void* arg2, void* value);
 };
 
 struct hkLoader
@@ -186,8 +186,8 @@ extern Service* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 
 void* hkLoader_load_hkStreamReader_hkClass(hkLoader* caller, hkStreamReader* reader, void* expectedTopLevelClass)
 {
-    void* value = hkSingleton_hkBuiltinTypeRegistry_s_instance->vtbl->get(hkSingleton_hkBuiltinTypeRegistry_s_instance);
-    return caller->vtbl->dispatch(caller, reader, expectedTopLevelClass, value);
+    void* value = hkSingleton_hkBuiltinTypeRegistry_s_instance->vtbl->getTypeInfoRegistry(hkSingleton_hkBuiltinTypeRegistry_s_instance);
+    return caller->vtbl->load(caller, reader, expectedTopLevelClass, value);
 }
 }   // namespace ns_hkLoader_load_hkStreamReader_hkClass
 

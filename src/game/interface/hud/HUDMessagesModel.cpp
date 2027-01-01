@@ -230,7 +230,7 @@ public:
     uint16_t sMaxLen;
 };
 
-int FormatFixedString260(BSStaticStringT_260* apBuffer, const char* apFormat, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* apBuffer, const char* apFormat, ...);
 
 namespace SendHUDMessage
 {
@@ -279,11 +279,11 @@ BSEventNotifyControl HUDMessagesModel::ProcessEvent(
 
         if (arEvent.Count > 1)
         {
-            FormatFixedString260(&messageString, "%s (%u) %s", pName, arEvent.Count, pSuffix);
+            BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&messageString, "%s (%u) %s", pName, arEvent.Count, pSuffix);
         }
         else
         {
-            FormatFixedString260(&messageString, "%s %s", pName, pSuffix);
+            BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&messageString, "%s %s", pName, pSuffix);
         }
 
         const char* pText = messageString.pString ? messageString.pString : "";
@@ -3927,7 +3927,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 // @f4 0x142a7abe0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -4114,7 +4114,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMessagesModel
 
 // @f4 0x142bc9670
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMessagesModel()
 {
@@ -4122,7 +4122,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMessages
 
 // @f4 0x142bc9680
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMessagesModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMessagesModel()
 {
@@ -4131,7 +4131,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMessagesM
 
 // @f4 0x142bc9690
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMessagesModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMessagesModel()
 {

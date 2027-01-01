@@ -30,11 +30,12 @@ struct hknpConstraintCollisionFilter
 	unsigned __int64 m_subscribedWorld;
 };
 extern void* hknpConstraintCollisionFilter_vftable[];
-void hknpPairCollisionFilter_ctor_hknpCollisionFilter(hknpConstraintCollisionFilter* apThis);
+void hknpPairCollisionFilter_ctor_hknpCollisionFilter(hknpConstraintCollisionFilter* apThis, const hknpCollisionFilter*);
 
-hknpConstraintCollisionFilter* hknpConstraintCollisionFilter_ctor_hknpCollisionFilter(hknpConstraintCollisionFilter* apThis)
+hknpConstraintCollisionFilter* hknpConstraintCollisionFilter_ctor_hknpCollisionFilter(hknpConstraintCollisionFilter* apThis,
+    const hknpCollisionFilter* childFilter)
 {
-	hknpPairCollisionFilter_ctor_hknpCollisionFilter(apThis);
+	hknpPairCollisionFilter_ctor_hknpCollisionFilter(apThis, childFilter);
 	apThis->pVtable = hknpConstraintCollisionFilter_vftable;
 	apThis->m_type = hknpCollisionFilter::TYPE_CONSTRAINT;
 	apThis->m_subscribedWorld = 0;

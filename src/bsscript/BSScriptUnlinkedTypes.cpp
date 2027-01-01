@@ -35,6 +35,8 @@
 #include "BSScrapArray.inl"
 #include "BSTScrapHashMap.h"
 
+namespace BSScript { namespace ByteCode { class Argument; } }
+
 // @f4 0x14278aa00  bsscript/BSScriptUnlinkedTypes.cpp:459
 namespace ns_BSScript_UnlinkedTypes_InstructionStream_ctor_uint {
 extern int MemoryManager_Instance_uiinitFence;
@@ -1214,14 +1216,14 @@ struct InstructionBuilder {
     void* target;    // 00
     char pad08[4];
     uint32_t uiNumArguments;  // 0C
-    void AddArgument();
+    void AddArgument(const BSScript::ByteCode::Argument& arArgument);
 };
-void BSScript_UnlinkedTypes_InstructionStream_AddArgument(void* target);
+void BSScript_UnlinkedTypes_InstructionStream_AddArgument(void* target, const BSScript::ByteCode::Argument&);
 
 // Runs BSScript_UnlinkedTypes_InstructionStream_AddArgument on the target and counts the call.
-void InstructionBuilder::AddArgument()
+void InstructionBuilder::AddArgument(const BSScript::ByteCode::Argument& arArgument)
 {
-    BSScript_UnlinkedTypes_InstructionStream_AddArgument(target);
+    BSScript_UnlinkedTypes_InstructionStream_AddArgument(target, arArgument);
     ++uiNumArguments;
 }
 }   // namespace ns_BSScript_UnlinkedTypes_InstructionBuilder_AddArgument
@@ -6703,7 +6705,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptUnlinkedTypes(
 
 // @f4 0x142c07be0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptUnlinkedTypes {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BSScriptUnlinkedTypes;
 void BSFixedString_dtor(void *object);
@@ -6712,7 +6714,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptUnlinkedTypes() { BSFixe
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptUnlinkedTypes
 
 // @f4 0x142c07bf0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BSScriptUnlinkedTypes;
 void BSFixedString_dtor(void *object);
@@ -6721,7 +6723,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptUnlinkedTypes() { BSFixe
 
 // @f4 0x142c07c00
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptUnlinkedTypes {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BSScriptUnlinkedTypes;
 void BSFixedString_dtor(void *object);
@@ -6731,7 +6733,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptUnlinkedTypes() { BSFixedSt
 
 // @f4 0x142c07c10
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptUnlinkedTypes {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BSScriptUnlinkedTypes;
 void BSFixedString_dtor(void *object);
@@ -6741,7 +6743,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptUnlinkedTypes() { BSFixedS
 
 // @f4 0x142c07c20
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptUnlinkedTypes {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BSScriptUnlinkedTypes;
 void BSFixedString_dtor(void *object);

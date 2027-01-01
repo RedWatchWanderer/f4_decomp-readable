@@ -38,7 +38,7 @@ class bhkICharOrientationController {
 public:
     struct Methods {
         void *orientation[6];
-        void (*OnBump)(bhkICharOrientationController *, bhkCharacterController &,
+        void (*ApplyRotationForBumpedCharacterImpl)(bhkICharOrientationController *, bhkCharacterController &,
                        const hkContactPoint &, bhkCharacterController &);
     } *methods;
 };
@@ -114,7 +114,7 @@ void bhkCharacterController::HandleBumpedCharacter(bhkCharacterController &arCha
         modifier.y = y;
         modifier.z = z;
         arCharCon.SetVelocityModifier(modifier, 0.01f);
-        pOrientationCtrl->methods->OnBump(pOrientationCtrl, *this, arContact, arCharCon);
+        pOrientationCtrl->methods->ApplyRotationForBumpedCharacterImpl(pOrientationCtrl, *this, arContact, arCharCon);
     }
 }
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")

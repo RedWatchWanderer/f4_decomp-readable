@@ -256,7 +256,7 @@ struct DataReader {
     void* GetData(void* a, void* b);
 };
 
-// src: reasoned; BSResource_Archive2_DataReader_DataLoader_GetData on the owner with this object and the two values. Name unknown.
+// src: reasoned; BSResource_Archive2_DataReader_DataLoader_GetData on the owner with this object and the two values.
 void* DataReader::GetData(void* apBuffer, void* aSize)
 {
     return BSResource_Archive2_DataReader_DataLoader_GetData(pDataLoader, this, apBuffer, aSize);
@@ -274,7 +274,7 @@ struct DataReader {
     int NextString();
 };
 
-// src: reasoned; BSResource_Archive2_DataReader_StringLoader_NextString on the resource with this object, or 8 without a resource. Name unknown.
+// src: reasoned; BSResource_Archive2_DataReader_StringLoader_NextString on the resource with this object, or 8 without a resource.
 int DataReader::NextString()
 {
     void* resource = this->pStringLoader;
@@ -328,7 +328,7 @@ struct DataReader {
     unsigned int QCurrentStringLength() const;
 };
 
-// src: reasoned; the resource 16-bit value, or 0 without a resource. Name unknown.
+// src: reasoned; the resource 16-bit value, or 0 without a resource.
 unsigned int DataReader::QCurrentStringLength() const
 {
     StringLoader* resource = this->pStringLoader;
@@ -1033,11 +1033,12 @@ BSResource::ErrorCode BSResource::Archive2::ReaderStream::StandardRead(void* apB
 }   // namespace ns_BSResource_Archive2_ReaderStream_StandardRead
 
 // @f4 0x141b71040  bsresource/BSResourceArchive2.cpp:1724
+// src: PDB 1.10.155 name BSResource::Archive2::ReaderStream::StandardSeek.
 extern uint32_t BSResource_Archive2_ReaderStream_StandardRead(void *stream, uint32_t origin, uint64_t distance,
                               uint64_t *transferred);
 
 // src: reasoned stream advance with a cumulative position output.
-uint32_t AdvanceCountedStream(void *stream, uint64_t aBytes,
+uint32_t BSResource_Archive2_ReaderStream_StandardSeek(void *stream, uint64_t aBytes,
                               uint64_t *arPos) {
   uint64_t readb = 0;
   uint32_t eresult = BSResource_Archive2_ReaderStream_StandardRead(stream, 0, aBytes, &readb);
@@ -3403,7 +3404,7 @@ struct ArchiveStreamMethods {
   void *lifetimeAndOpen[6];
   unsigned (*read)(ArchiveStream *, void *, size_t, size_t *);
   void *writeAndPosition[2];
-  unsigned (*seek)(ArchiveStream *, size_t, unsigned, size_t *);
+  unsigned (*DoSeek)(ArchiveStream *, size_t, unsigned, size_t *);
 };
 struct ArchiveStream {
   ArchiveStreamMethods *methods;
@@ -3452,7 +3453,7 @@ BSALoader *BSALoader::BSResource_Archive2_BSALoader_ctor(ArchiveStream **input,
   directory->pFileStrings = 0;
   directory->pFileEntryA = 0;
   size_t nread = 0;
-  (*input)->methods->seek(*input, 0, 0, &nread);
+  (*input)->methods->DoSeek(*input, 0, 0, &nread);
   unsigned result = (*input)->read(directory, 36, nread);
   if (!result) {
     AutoScrapBuffer entryBuffer;
@@ -3489,7 +3490,7 @@ BSALoader *BSALoader::BSResource_Archive2_BSALoader_ctor(ArchiveStream **input,
             ArchiveStream *stream = *input;
             if (abStringsOnly) {
               size_t span = 16ull * directory->pDirA[i].fileCount;
-              result = stream->methods->seek(stream, span, 1, &nread);
+              result = stream->methods->DoSeek(stream, span, 1, &nread);
             } else {
               result = stream->read(
                   files, 16ull * directory->pDirA[i].fileCount, nread);
@@ -4245,7 +4246,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) { pCurrHeadPos->~Item(); Page* cur = pHead; ++pCurrHeadPos; if (pCurrHeadPos >= &cur->cBuffer[32]) PopFrontPage(cur, cur->pNext); --Size; }
     while (pHead != NULL) { PopFrontPage(pHead, pHead->pNext); }
@@ -5966,7 +5967,7 @@ struct BSTObjectArena {
 };
 
 // Destroys conditional queued strings and optionally frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -8029,7 +8030,7 @@ bool BSTSmallIndexScatterTable_BaseInsert_BSResource(BSTSmallIndexScatterTable* 
 void BSTSmallIndexScatterTable_Resize_BSResource(BSTSmallIndexScatterTable* table, const IndexedHashEntries* entries);
 
 // src: reasoned name from initializing empty buckets and retrying insertion after a grow.
-bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
+void InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
 {
     if (table->pTableA == BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
         int32_t* buckets = BSTSmallIndexScatterTableUtil_NewTable(2);
@@ -8038,12 +8039,12 @@ bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiInd
     } else {
         const bool inserted = BSTSmallIndexScatterTable_BaseInsert_BSResource(table, auiIndex, arContainer);
         if (inserted) {
-            return inserted;
+            return;
         }
         BSTSmallIndexScatterTable_Resize_BSResource(table, arContainer);
     }
 
-    return BSTSmallIndexScatterTable_BaseInsert_BSResource(table, auiIndex, arContainer);
+    BSTSmallIndexScatterTable_BaseInsert_BSResource(table, auiIndex, arContainer);
 }
 }   // namespace ns_BSTSmallIndexScatterTable_Insert_BSResource
 
@@ -8596,14 +8597,14 @@ void PageBasics<BSResource::ID, 4096>::MoveToNode(InteriorNode* __restrict apDes
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode
 
 // @f4 0x141b79620  bssystem/BSTBTreeFile.h:1619
-uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t);
+uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t, unsigned __int64&);
 
-uint64_t BSBTreeFile_BPTree_NewPage_Archive2(uint64_t self, uint64_t arResult)
+uint64_t BSBTreeFile_BPTree_NewPage_Archive2(uint64_t self, uint64_t arResult, unsigned __int64& aruiPageIndex)
 {
     uint64_t outputValue1;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     outputValue1 = 0;
-    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1), aruiPageIndex);
     const uint64_t value4 = outputValue1;
     *reinterpret_cast<uint64_t*>(arResult) = value4;
     return callResult1;

@@ -1080,7 +1080,7 @@ public:
   virtual void reserved0();
   virtual void TrackMessageWithPathingLocation();
   virtual void TrackMessage();
-  virtual void ReportTriangles(const BSScrapArray<BSFastNavmeshTriLocation> &arNodes,
+  virtual void TrackNavmeshSearchResult(const BSScrapArray<BSFastNavmeshTriLocation> &arNodes,
                                   const BSScrapArray<BSFastNavmeshEdgeHandle> &arLinks);
   void Message(const char *apFormatString, ...);
 };
@@ -1304,7 +1304,7 @@ BSPathBuilder::ADD_NODES_FROM_NAVMESH_RESULT BSPathBuilder::AddNodesFromNavMesh(
             IPathBuilderTracker_Error(&GetTracker(), "Triangle search failed and returned 0 triangles");
           }
         }
-        GetTracker().ReportTriangles(nodes, links);
+        GetTracker().TrackNavmeshSearchResult(nodes, links);
       }
       bDone = bDone || usPass == iNumPasses - 1;
 

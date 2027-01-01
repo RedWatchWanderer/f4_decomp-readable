@@ -8,7 +8,7 @@
 
 // @f4 0x141e09690  Havok/physics/physics/classes/reflections/hknpVehicleDefaultVelocityDamperReflection.cpp:69
 namespace ns_finishLoadedObjecthknpVehicleDefaultVelocityDamper {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hknpVehicleDefaultVelocityDamper_vftable;
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthknpVehicleDefaultVelocityDamper(void* p)
 
 // @f4 0x141e096b0  Havok/physics/physics/classes/reflections/hknpVehicleDefaultVelocityDamperReflection.cpp:75
 namespace ns_cleanupLoadedObjecthknpVehicleDefaultVelocityDamper {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpVehicleDefaultVelocityDamper;
 
@@ -145,7 +145,7 @@ void hknpVehicleDefaultVelocityDamper_operator_delete(GameObject* p, uint64_t nb
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpVehicleDefaultVelocityDamper_operator_delete
 
@@ -161,7 +161,7 @@ void hknpVehicleVelocityDamper_operator_delete(GameObject* object, uint64_t inde
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141e097c0

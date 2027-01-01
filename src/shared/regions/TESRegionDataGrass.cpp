@@ -97,12 +97,18 @@ struct TESRegionDataGrass {
     void* pObjects;
 };
 
+struct TESRegionData {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual uint32_t GetID();
+};
+
 extern "C" void* TESRegionDataGrass_ctor_TESRegionData(TESRegionDataGrass* self, void* aData)
 {
     TESRegionData_ctor_2(self);
     self->vtable = &TESRegionDataGrass_vftable;
-    void** vtbl = *reinterpret_cast<void***>(aData);
-    uint32_t type = reinterpret_cast<uint32_t(*)(void*)>(vtbl[3])(aData);
+    uint32_t type = reinterpret_cast<TESRegionData*>(aData)->GetID();
     if (type == 6) {
         self->pObjects = TESRegionGrassObjectList_Copy(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(aData) + 0x10), 0);
         return self;

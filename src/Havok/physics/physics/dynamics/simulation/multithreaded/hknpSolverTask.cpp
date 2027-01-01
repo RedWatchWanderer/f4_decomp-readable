@@ -201,7 +201,7 @@ struct Vtable
 {
     void* unk00;
     void* unk08;
-    void (*handler)(void* table, void* arg, uint32_t size);
+    void (*blockFree)(void* table, void* arg, uint32_t size);
 };
 
 void hkDeallocateChunk_hknpSpaceSplitterData(void* ptr, uint32_t numberOfObjects)
@@ -209,7 +209,7 @@ void hkDeallocateChunk_hknpSpaceSplitterData(void* ptr, uint32_t numberOfObjects
     ThreadState* state = (ThreadState*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     uint32_t size = numberOfObjects << 9;
     Vtable* vtable = *(Vtable**)state->table;
-    vtable->handler(state->table, ptr, size);
+    vtable->blockFree(state->table, ptr, size);
 }
 }   // namespace ns_hkDeallocateChunk_hknpSpaceSplitterData
 
@@ -515,7 +515,7 @@ void hknpSolverTask_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpSolverTask_operator_delete
 

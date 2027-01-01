@@ -123,7 +123,7 @@ public:
 // The actor supplies the flight test through its primary virtual table.
 struct ActorMethods {
   void *other[90];
-  bool (*IsFlying)(const Actor *);
+  bool (*DoesFloat)(const Actor *);
 };
 // These direct calls pass the actor in the first argument register.
 extern float Actor_GetForwardLength(const Actor *self);
@@ -318,7 +318,7 @@ CombatCoverSearchData::CombatCoverSearchData(CombatController *apCombatControlle
   float fveryLowCoverFiringHeight = GetVerticalAttackOffset(spattacker.pObject, equipIndex, 1);
   BSTSmallArray<float, 6> heightArray;
   Actor_GetStanceHeights(spattacker.pObject, heightArray);
-  if ((*reinterpret_cast<ActorMethods *const *>(spattacker.pObject))->IsFlying(spattacker.pObject)) {
+  if ((*reinterpret_cast<ActorMethods *const *>(spattacker.pObject))->DoesFloat(spattacker.pObject)) {
     float ffloatHeight = Actor_GetFloatHeight(spattacker.pObject);
     if (ffloatHeight > 0.0f) {
       for (unsigned int i = 0; i < 6; ++i)

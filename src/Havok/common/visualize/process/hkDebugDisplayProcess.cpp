@@ -351,13 +351,13 @@ struct VObj {
     virtual void f5() {}
     virtual void f6() {}
     virtual void f7() {}
-    virtual void f8(void* a, __int64 b, int c, int d) {}
+    virtual void updateGeometry(void* a, __int64 b, int c, int d) {}
 };
 
 // src: PC_PDB_2019 0x1418ea1a0
 void* hkDebugDisplayProcess_updateGeometry_hkMatrix4f(char* p, void* a2, __int64 a3, int a4, int a5) {
     VObj* obj = *reinterpret_cast<VObj**>(p - 0x10);
-    obj->f8(a2, a3, a4, a5);
+    obj->updateGeometry(a2, a3, a4, a5);
     return a2;
 }
 
@@ -1137,7 +1137,7 @@ void* hkDebugDisplayProcess_holdImmediate(Holder* holder, void* arg)
 
 // @f4 0x1418ea6d0  Havok/common/visualize/process/hkDebugDisplayProcess.h:22
 namespace ns_hkDebugDisplayProcess_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1177,7 +1177,7 @@ void hkDebugDisplayProcess_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418ea750  Havok/common/visualize/hkProcess.h:31

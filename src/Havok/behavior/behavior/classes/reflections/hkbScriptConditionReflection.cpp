@@ -10,7 +10,7 @@
 
 // @f4 0x141de6340  Havok/behavior/behavior/classes/reflections/hkbScriptConditionReflection.cpp:79
 namespace ns_finishLoadedObjecthkbScriptCondition {
-// Same code as 0x141df8ec0 (matched). Original name unknown.
+// Same code as 0x141df8ec0 (matched).
 
 uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
 
@@ -27,7 +27,7 @@ void finishLoadedObjecthkbScriptCondition(uint64_t p)
 
 // @f4 0x141de6370  Havok/behavior/behavior/classes/reflections/hkbScriptConditionReflection.cpp:85
 namespace ns_cleanupLoadedObjecthkbScriptCondition {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbScriptCondition;
 
@@ -143,7 +143,7 @@ void hkbScriptCondition_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141de64e0  Havok/behavior/behavior/condition/script/hkbScriptCondition.h:35

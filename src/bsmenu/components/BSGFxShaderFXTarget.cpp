@@ -346,8 +346,8 @@ void BSGFxShaderFXTarget::CreateAndSetFiltersToColor(uint8_t aColorRed, uint8_t 
 }
 
 // @f4 0x1420f1e70  bsmenu/components/BSGFxShaderFXTarget.cpp:423
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt8CMask8(uint32_t* fields, bool aUseAlpha) {
+// src: PDB 1.10.155 name BSGFxShaderFXTarget::SetUseAlphaForDropshadow; description (ours): sets or clears one field bit according to the requested state.
+void BSGFxShaderFXTarget_SetUseAlphaForDropshadow(uint32_t* fields, bool aUseAlpha) {
     if (aUseAlpha) {
         fields[35] |= 0x8;
     } else {
@@ -1147,7 +1147,7 @@ struct BSTObjectArena {
 };
 
 // Drains remaining 20-byte items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         Page* cur = pHead;
@@ -1325,8 +1325,8 @@ template unsigned int BSTArray<BSTEventSink<ApplyColorUpdateEvent>*, BSTArrayHea
 template unsigned int BSTArray<BSTEventSink<ApplyColorUpdateEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1420f3aa0  bscore/BSTObjectArena.h:554
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary280(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::Begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_ShaderFXBounds_BSTObjectArenaScrapAlloc_Begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];
@@ -1887,7 +1887,7 @@ uint64_t* BuildChunkIteratorAtBoundary280(const uintptr_t* fields, uint64_t* res
 // @f4 0x142b15270  Scaleform/src/kernel/sf_hash.h:1209
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)

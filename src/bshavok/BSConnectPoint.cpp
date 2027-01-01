@@ -736,17 +736,6 @@ void BSConnectPoint_Parent_SaveBinary(uint64_t self, uint64_t arStream)
 
 // @f4 0x141d66d00  bshavok/BSConnectPoint.cpp:716
 namespace ns_BSConnectPoint_Parent_LoadBinary {
-struct NiBinaryStream {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-    virtual __int64 DoRead(void* dst, unsigned __int64 size);
-    __int64 m_uiAbsoluteCurrentPos;
-    __int64 Read(void* apBuffer, unsigned __int64 auiBytes)
-    {
-        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 struct NiStream {
     char pad[8]; unsigned int m_BSStreamHeader_uiVersion; char pad2[0x398 - 0xc]; NiBinaryStream* m_pkIstr;
     void ReadLinkID();
@@ -863,7 +852,7 @@ struct NodeMethods {
   void *otherQuery;
   NiNode *(*asRoot)(NiAVObject *);
   void *objectMethods[51];
-  void (*attach)(NiNode *, NiAVObject *, bool);
+  void (*AttachChild)(NiNode *, NiAVObject *, bool);
 };
 struct NiAVObject {
   NodeMethods *methods;
@@ -910,7 +899,7 @@ void Parent::ConnectChild(ConnectData &arData, bool abSkinned) {
   trn.m_Translate = Pos;
   trn.m_fScale = fScale;
   NiObjectNET_SetName(arData.pChild, &Name);
-  pparent->methods->attach(pparent, arData.pChild, true);
+  pparent->methods->AttachChild(pparent, arData.pChild, true);
   if (abSkinned) {
     if (arData.pChild) {
       NiNode_ForEachChild_lambda_c623097b(arData.pChild, &trn);
@@ -3347,7 +3336,7 @@ namespace ns_BSTScatterTableBase_KillTable_BSFlattenedBoneRef {
 class NiAVObject {
 public:
     virtual void vfn0();
-    virtual void decRef();
+    virtual void DeleteThis();
     volatile long m_uiRefCount;
 };
 struct BSFlattenedBoneRef { NiAVObject* m_pObject; };
@@ -3374,9 +3363,9 @@ void BSTScatterTableBase_KillTable_BSFlattenedBoneRef(BSTScatterTableBase* self,
                 aFunctor(pentry->Key, pentry->value);
                 NiAVObject* v = pentry->value.m_pObject;
                 pentry->pNext = 0;
-                if (v) { long r = _InterlockedDecrement(&v->m_uiRefCount); if (!r) v->decRef(); }
+                if (v) { long r = _InterlockedDecrement(&v->m_uiRefCount); if (!r) v->DeleteThis(); }
                 NiAVObject* k = pentry->Key;
-                if (k) { long r = _InterlockedDecrement(&k->m_uiRefCount); if (!r) k->decRef(); }
+                if (k) { long r = _InterlockedDecrement(&k->m_uiRefCount); if (!r) k->DeleteThis(); }
             }
             ++pentry;
         }
@@ -4765,9 +4754,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -4789,13 +4778,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_439febf3(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = BSConnectPoint_lambda_439febf3_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -4816,9 +4805,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -4840,13 +4829,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_778fbeb9(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = BSConnectPoint_lambda_778fbeb9_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -5028,11 +5017,11 @@ ConnectPointChildren* ConnectPointChildren::BSConnectPoint_Children_ctor()
 
 // @f4 0x141d6ac40  bshavok/BSConnectPoint.cpp:55
 namespace ns_BSConnectPoint_ConnectPointName_ctor {
-void BSConnectPoint_ConnectPointName_Init(void* apThis);
+void BSConnectPoint_ConnectPointName_Init(void* apThis, const BSFixedString&);
 
-void* BSConnectPoint_ConnectPointName_ctor(void* apThis)
+void* BSConnectPoint_ConnectPointName_ctor(void* apThis, const BSFixedString& arName)
 {
-	BSConnectPoint_ConnectPointName_Init(apThis);
+	BSConnectPoint_ConnectPointName_Init(apThis, arName);
 	return apThis;
 }
 }   // namespace ns_BSConnectPoint_ConnectPointName_ctor
@@ -5424,7 +5413,7 @@ uint64_t BSConnectPoint_SkinAttach_dtor(uint64_t self)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -5445,7 +5434,7 @@ RefCell42a* NiPointer_BSConnectPoint_ChildOrigin_operator_assign(RefCell42a* sel
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5487,7 +5476,7 @@ struct BSTScatterTableEntry_NiPointer_NiAVObject_BSFlattenedBoneRef
 struct NiAVObject
 {
     virtual void vf0();
-    virtual void vf1(int);
+    virtual void DeleteThis(int);
     int m_uiRefCount; // +0x8
 };
 
@@ -5513,7 +5502,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFlattenedBoneRef(BSTScatterTab
         long count0 = _InterlockedDecrement((long*)&apArg1->Value_spBaseObj->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
     if (apArg1->Key != 0)
@@ -5966,11 +5955,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_QContainsKeyImpl_BSFlattenedBoneRef(void*);
+void BSTScatterTableBase_QContainsKeyImpl_BSFlattenedBoneRef(void*, const NiPointer<NiAVObject>&);
 
-void BSTHashMapBase_QContainsKey_BSFlattenedBoneRef(Object* apArg1)
+void BSTHashMapBase_QContainsKey_BSFlattenedBoneRef(Object* apArg1, const NiPointer<NiAVObject>& aKey)
 {
-    BSTScatterTableBase_QContainsKeyImpl_BSFlattenedBoneRef(&apArg1->m8);
+    BSTScatterTableBase_QContainsKeyImpl_BSFlattenedBoneRef(&apArg1->m8, aKey);
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_BSFlattenedBoneRef
 
@@ -7598,7 +7587,7 @@ void init_BSConnectPoint_Parents_ms_RTTI()
 
 // @f4 0x142bff9b0
 namespace ns_atexit_BSConnectPoint_ChildOrigin_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSConnectPoint::ChildOrigin::TagS'
 
 extern char BSConnectPoint_ChildOrigin_TagS;
 void BSFixedString_dtor(void *object);
@@ -7607,7 +7596,7 @@ void atexit_BSConnectPoint_ChildOrigin_TagS() { BSFixedString_dtor(&BSConnectPoi
 }   // namespace ns_atexit_BSConnectPoint_ChildOrigin_TagS
 
 // @f4 0x142bff9c0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSConnectPoint::Children::TagS'
 
 extern char BSConnectPoint_Children_TagS;
 void BSFixedString_dtor(void *object);
@@ -7616,7 +7605,7 @@ void atexit_BSConnectPoint_Children_TagS() { BSFixedString_dtor(&BSConnectPoint_
 
 // @f4 0x142bff9d0
 namespace ns_atexit_BSConnectPoint_Parents_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSConnectPoint::Parents::TagS'
 
 extern char BSConnectPoint_Parents_TagS;
 void BSFixedString_dtor(void *object);

@@ -131,8 +131,9 @@ void BGSTerrainUtils_BuildObjectSpecTextureAtlasFileName(char* apBuf, unsigned i
 }   // namespace ns_BGSTerrainUtils_BuildObjectSpecTextureAtlasFileName
 
 // @f4 0x1407cad10  shared/distantterrain/BGSTerrainUtils.cpp:258
+// src: PDB 1.10.155 name BGSTerrainUtils::BuildTreeMeshFileName.
 int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
-void FormatTerrainTreePath(char* apBuf, uint32_t auiBufLen, const char* apWorldName, int16_t asCellOriginX, int16_t asCellOriginY, uint32_t auiDimension) { FormatTextBuffer(apBuf, auiBufLen, "Data\\Meshes\\Terrain\\%s\\Trees\\%s.%u.%i.%i.BTT", apWorldName, apWorldName, auiDimension, asCellOriginX, asCellOriginY); }
+void BGSTerrainUtils_BuildTreeMeshFileName(char* apBuf, uint32_t auiBufLen, const char* apWorldName, int16_t asCellOriginX, int16_t asCellOriginY, uint32_t auiDimension) { FormatTextBuffer(apBuf, auiBufLen, "Data\\Meshes\\Terrain\\%s\\Trees\\%s.%u.%i.%i.BTT", apWorldName, apWorldName, auiDimension, asCellOriginX, asCellOriginY); }
 
 // @f4 0x1407cad50  shared/distantterrain/BGSTerrainUtils.cpp:270
 namespace ns_BGSTerrainUtils_BuildTreeTextureFileName {
@@ -163,8 +164,9 @@ void FormatTerrainSourceTexturePath(char* apBuf, uint32_t auiBufLen, const char*
 }   // namespace ns_BGSTerrainUtils_BuildDiffuseSourceTextureFileName
 
 // @f4 0x1407cadf0  shared/distantterrain/BGSTerrainUtils.cpp:234
+// src: PDB 1.10.155 name BGSTerrainUtils::BuildNormalSourceTextureFileName.
 int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
-void FormatTerrainSourceNormalMapPath(char* apBuf, uint32_t auiBufLen, const char* apWorldName, int16_t asCellOriginX, int16_t asCellOriginY, uint32_t auiDimension) { FormatTextBuffer(apBuf, auiBufLen, "..\\Source\\TGATextures\\Terrain\\%s\\%s.%u.%i.%i_msn.tga", apWorldName, apWorldName, auiDimension, asCellOriginX, asCellOriginY); }
+void BGSTerrainUtils_BuildNormalSourceTextureFileName(char* apBuf, uint32_t auiBufLen, const char* apWorldName, int16_t asCellOriginX, int16_t asCellOriginY, uint32_t auiDimension) { FormatTextBuffer(apBuf, auiBufLen, "..\\Source\\TGATextures\\Terrain\\%s\\%s.%u.%i.%i_msn.tga", apWorldName, apWorldName, auiDimension, asCellOriginX, asCellOriginY); }
 
 // @f4 0x1407cae30  shared/distantterrain/BGSTerrainUtils.cpp:240
 namespace ns_BGSTerrainUtils_BuildObjectDiffuseSourceTextureAtlasFileName {
@@ -302,7 +304,7 @@ void atexit_BGSTerrainUtils_LandMutex()
 }   // namespace ns_atexit_BGSTerrainUtils_LandMutex
 
 // @f4 0x142bbf220
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ToggleRefExtraName'
 
 extern char ToggleRefExtraName;
 void BSFixedString_dtor(void *object);

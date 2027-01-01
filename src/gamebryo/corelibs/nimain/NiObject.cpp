@@ -249,9 +249,9 @@ typedef void* (NiObject_Clone_NiCloningProcess_Method)(NiObject_Clone_NiCloningP
 
 struct NiObject_Clone_NiCloningProcess_Vtable {
     uint8_t unk00[0xd0];
-    NiObject_Clone_NiCloningProcess_Method* method_d0;
+    NiObject_Clone_NiCloningProcess_Method* CreateClone;
     uint8_t unk_d8[0x100 - 0xd8];
-    NiObject_Clone_NiCloningProcess_Method* method_100;
+    NiObject_Clone_NiCloningProcess_Method* ProcessClone;
 };
 
 struct NiObject_Clone_NiCloningProcess_Object {
@@ -261,9 +261,9 @@ struct NiObject_Clone_NiCloningProcess_Object {
 extern "C" void* NiObject_Clone_NiCloningProcess(NiObject_Clone_NiCloningProcess_Object* self, void* arg)
 {
     NiObject_Clone_NiCloningProcess_Vtable* vtable = self->vtable;
-    void* pClone = vtable->method_d0(self, arg);
+    void* pClone = vtable->CreateClone(self, arg);
     NiObject_Clone_NiCloningProcess_Vtable* vtable2 = self->vtable;
-    vtable2->method_100(self, arg);
+    vtable2->ProcessClone(self, arg);
     return pClone;
 }
 
@@ -922,7 +922,7 @@ OwnedRef** NiPointer_NiObject_operator_assign(OwnedRef** destination, OwnedRef* 
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

@@ -789,7 +789,7 @@ struct PipboyArray
     void** Elements_pBuffer;           // 0x18
 };
 
-uint32_t ReadValue28(const PipboyArray* object) throw();
+uint32_t PipboyArray_GetSize(const PipboyArray* object) throw();
 
 void PipboyQuestMenu_lambda_28924bb7_operator_call(void* target, void* item) throw();
 
@@ -804,7 +804,7 @@ public:
 
 void PipboyQuestData::PipboyQuestData_ForEachQuest_lambda_28924bb7(void* arFunc)
 {
-    for (uint32_t i = 0; i < ReadValue28(rQuestArray); ++i)
+    for (uint32_t i = 0; i < PipboyArray_GetSize(rQuestArray); ++i)
         PipboyQuestMenu_lambda_28924bb7_operator_call(arFunc, rQuestArray->Elements_pBuffer[i]);
 }
 }   // namespace ns_PipboyQuestData_ForEachQuest_lambda_28924bb7
@@ -1288,7 +1288,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 // @f4 0x142a889d0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -1466,7 +1466,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 
 // @f4 0x142bcf4b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyQuestMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyQuestMenu()
 {
@@ -1475,7 +1475,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyQuest
 
 // @f4 0x142bcf4c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyQuestMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyQuestMenu()
 {
@@ -1484,7 +1484,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyQuestM
 
 // @f4 0x142bcf4d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyQuestMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyQuestMenu()
 {

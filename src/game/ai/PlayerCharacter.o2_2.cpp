@@ -49,6 +49,13 @@
 #include "BSTScrapHashMap.h"
 #include "BSTHashMap.h"
 
+class TESQuest;
+class QuestTargetArray;
+struct FriendshipFactionsStruct;
+struct StolenItemValueStruct;
+template <class T0, class T1> class BSPointerHandle;
+template <int V0, int V1> class BSUntypedPointerHandle;
+
 // @f4 0x140ee02f0  bscore/BSTArray.inl:731
 namespace FatmanDeaths { struct Event; }
 template unsigned int BSTArray<BSTEventSink<FatmanDeaths::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
@@ -1343,14 +1350,15 @@ void BSTArray_DestructItems_NiLight(BSTArray_DestructItems_NiLight_Array* array,
 }
 
 // @f4 0x140ee2760  bscore/BSTArray.inl:1452
+// src: PDB 1.10.155 name BSTArray::DestructItems.
 
 // An hkArray of hkRefPtr<T>: only its data pointer is used here.  src: reasoned
 struct hkRefPtrArray {
     hkReferencedObject** pBuffer;
 };
 
-// src: reasoned name (drops the references of count pointers from start and clears them)
-void ClearReferences(hkRefPtrArray* array, unsigned int aiStartIndex, unsigned int aiCount)
+// description (ours): (drops the references of count pointers from start and clears them)
+void BSTArray_hkRefPtr_hknpBSMouseSpringAction_BSTArrayHeapAllocator_DestructItems(hkRefPtrArray* array, unsigned int aiStartIndex, unsigned int aiCount)
 {
     hkReferencedObject** pointers = array->pBuffer + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; i++) {
@@ -2187,8 +2195,8 @@ namespace WeaponAttack { struct Event; }
 template void BSTArray<BSTEventSink<WeaponAttack::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140ee4570  bscore/BSTArray.inl:1478
-// src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
-void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): chooses inline or heap data using the storage flag, then moves the requested elements.
+void BSTArray_MagicItem_ptr_BSTSmallArrayHeapAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
     reinterpret_cast<BSTArrayBase*>(array + 0x28)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x8);

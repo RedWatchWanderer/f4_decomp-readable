@@ -15,7 +15,7 @@ void cleanupLoadedObjecthclMeshMeshDeformOperatorTriangleVertexPair()
 
 // @f4 0x141dfc730  Havok/cloth/cloth/classes/reflections/hclMeshMeshDeformOperatorReflection.cpp:189
 namespace ns_cleanupLoadedObjecthclMeshMeshDeformOperator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclMeshMeshDeformOperator;
 
@@ -208,7 +208,7 @@ struct HavokAllocator;
 struct HavokAllocatorDispatch
 {
     void (*allocatorMethods[4])();
-    void (*freeBlock)(HavokAllocator*, void* memory, int32_t bytes);
+    void (*bufFree)(HavokAllocator*, void* memory, int32_t bytes);
 };
 
 struct HavokAllocator
@@ -230,7 +230,7 @@ void hkArrayBase_clearAndDeallocate_hclMeshMeshDeformOperator(HavokBuffer* buffe
     if (capacityAndFlags >= 0)
     {
         const int32_t capacity = capacityAndFlags & 0x3fffffff;
-        allocator->dispatch->freeBlock(allocator, buffer->m_data, capacity * 0x30);
+        allocator->dispatch->bufFree(allocator, buffer->m_data, capacity * 0x30);
     }
     buffer->m_data = 0;
     buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);

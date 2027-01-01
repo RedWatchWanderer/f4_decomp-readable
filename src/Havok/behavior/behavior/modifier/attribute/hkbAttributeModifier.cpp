@@ -213,7 +213,7 @@ void hkbAttributeModifier_dtor(hkbAttributeModifier* self)
 
 // @f4 0x141ecc090  Havok/behavior/behavior/modifier/attribute/hkbAttributeModifier.h:25
 namespace ns_hkbAttributeModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -253,7 +253,7 @@ void hkbAttributeModifier_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141ecc110  Havok/common/base/container/array/hkarray.inl:583

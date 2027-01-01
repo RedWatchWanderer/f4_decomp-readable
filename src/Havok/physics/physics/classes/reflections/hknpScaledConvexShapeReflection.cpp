@@ -8,7 +8,7 @@
 
 // @f4 0x141defc20  Havok/physics/physics/classes/reflections/hknpScaledConvexShapeReflection.cpp:70
 namespace ns_finishLoadedObjecthknpScaledConvexShape {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hknpScaledConvexShape_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthknpScaledConvexShape(void* p)
 
 // @f4 0x141defc40  Havok/physics/physics/classes/reflections/hknpScaledConvexShapeReflection.cpp:76
 namespace ns_cleanupLoadedObjecthknpScaledConvexShape {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpScaledConvexShape;
 
@@ -68,7 +68,7 @@ void* getVtablehknpScaledConvexShape()
 }   // namespace ns_getVtablehknpScaledConvexShape
 
 // @f4 0x141defc80  Havok/physics/physics/classes/reflections/hknpScaledConvexShapeReflection.cpp:139
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hknpScaledConvexShapeBase_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -80,7 +80,7 @@ void finishLoadedObjecthknpScaledConvexShapeBase(void* apThis)
 
 // @f4 0x141defca0  Havok/physics/physics/classes/reflections/hknpScaledConvexShapeReflection.cpp:145
 namespace ns_cleanupLoadedObjecthknpScaledConvexShapeBase {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpScaledConvexShapeBase;
 

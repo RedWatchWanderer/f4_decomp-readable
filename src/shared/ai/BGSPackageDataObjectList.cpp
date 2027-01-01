@@ -404,13 +404,13 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetObjectA() = 0;
 };
 
 bool ObjectListItem_IsValidTarget(uint64_t self, uint64_t arTargContext, layout::TESObjectREFR* apRef)
 {
     TESBoundObject* value2 = apRef->data.pObjectReference;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_10*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_10*>(self)->GetObjectA();
     return reinterpret_cast<uint64_t>(value2) == callResult1;
 }
 
@@ -2751,7 +2751,7 @@ void init_kPackageDataObjectListTypeName()
 // @f4 0x142bb85f0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2766,7 +2766,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bb8690
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName_BGSPackageDataObjectList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationPrimitive,BGSAIWorldLocation>::TypeName'
 
 extern char BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName;
 void BSFixedString_dtor(void *object);
@@ -2776,7 +2776,7 @@ void atexit_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName
 
 // @f4 0x142bb86a0
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSPackageDataObjectList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationRefRadius,BGSAIWorldLocation>::TypeName'
 
 extern char BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName;
 void BSFixedString_dtor(void *object);
@@ -2786,7 +2786,7 @@ void atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName
 
 // @f4 0x142bb86b0
 namespace ns_atexit_autoRegBGSPackageDataObjectList {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'autoRegBGSPackageDataObjectList'
 
 extern char IBSTCreator_IPackageData_vftable;
 extern void* autoRegBGSPackageDataObjectList;
@@ -2799,7 +2799,7 @@ void atexit_autoRegBGSPackageDataObjectList()
 
 // @f4 0x142bb86c0
 namespace ns_atexit_kPackageDataObjectListTypeName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'kPackageDataObjectListTypeName'
 
 extern char kPackageDataObjectListTypeName;
 void BSFixedString_dtor(void *object);

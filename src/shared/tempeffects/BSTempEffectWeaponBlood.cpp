@@ -611,7 +611,7 @@ OwnedRef** NiPointer_BSTempEffectWeaponBlood_operator_assign(OwnedRef** destinat
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -623,7 +623,7 @@ OwnedRef** NiPointer_BSTempEffectWeaponBlood_operator_assign(OwnedRef** destinat
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -644,7 +644,7 @@ RefCell42a* NiPointer_BSTempEffectWeaponBlood_operator_assign_2(RefCell42a* self
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -776,7 +776,7 @@ void init_BSTempEffectWeaponBlood_EffectMap()
 
 // @f4 0x142bbd5e0
 namespace ns_atexit_BSTempEffectWeaponBlood_EffectMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTempEffectWeaponBlood::EffectMap'
 
 extern char BSTempEffectWeaponBlood_EffectMap_at_8;
 void BSTScatterTableBase_dtor_BSTempEffectWeaponBlood(void *object);

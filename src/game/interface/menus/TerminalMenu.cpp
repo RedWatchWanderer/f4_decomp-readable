@@ -288,6 +288,11 @@ static inline void DestroyArrayDerived(BSTArrayHeapAllocator* allocator)
     BSTArrayHeapAllocator_dtor(allocator);
 }
 
+struct NiRefObject {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 TerminalMenu::~TerminalMenu()
 {
     int32_t negativeOne = -1;
@@ -311,7 +316,7 @@ TerminalMenu::~TerminalMenu()
         MaskedObject* object = &holder->object;
         long oldValue = _InterlockedExchangeAdd(&object->refCount, (long)negativeOne);
         if (((oldValue - 1) & 0x3ff) == 0)
-            ((void (*)(MaskedObject*))object->vtable[1])(object);
+            reinterpret_cast<NiRefObject*>(object)->DeleteThis();
     }
 
     TerminalMenuUtils_pDefaultTerminalObj = 0;
@@ -1622,8 +1627,8 @@ namespace ns_TerminalMenuUtils_GetPasswordLength {
 // Returns the game setting object.  src: traced callee
 extern "C" uint32_t BGSTerminal_GetHackDifficultyLockLevel(void* pFirst, void* pSecond);
 
-// Clamps the slot index.  src: symbol (?GetClampedSlot@@YAII_N@Z)
-uint32_t GetClampedSlot(uint32_t uSlot, bool bFlag);
+// Clamps the slot index.  src: symbol (?GamePlayFormulas_GetHackingWordLength@@YAII_N@Z)
+uint32_t GamePlayFormulas_GetHackingWordLength(uint32_t uSlot, bool bFlag);
 
 // The first global object.  src: data in the executable
 class BGSTerminal;
@@ -1654,7 +1659,7 @@ uint32_t TerminalMenuUtils_GetPasswordLength()
 
     uint32_t uSlot = BGSTerminal_GetHackDifficultyLockLevel(pFirst, pSecond);
 
-    return GetClampedSlot(uSlot, bFlag);
+    return GamePlayFormulas_GetHackingWordLength(uSlot, bFlag);
 }
 }   // namespace ns_TerminalMenuUtils_GetPasswordLength
 
@@ -5556,7 +5561,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct TerminalMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: TerminalMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *TerminalMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -5579,7 +5584,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct TerminalMenuButtons
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: TerminalMenuButtons::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *TerminalMenuButtons_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -6542,7 +6547,7 @@ void* BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_PageEndT(void* 
 
 // @f4 0x140bd2d40  game/interface/menus/TerminalMenu.cpp:136
 namespace ns_TerminalRunResultsCallback_QActive {
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct TerminalRunResultsCallback {
     char unknown000[0x10];
     uint32_t uiMode;
@@ -6668,8 +6673,8 @@ void *ReturnInputPointer(void *value) { return value; }
 }   // namespace ns_BGSTerminal_BodyTextItem_QItemText
 
 // @f4 0x140bd2df0  shared/tesforms/objects/BGSTerminal.h:172
-// src: reasoned name: passes a pointer through unchanged.
-void *PassThroughPointer(void *value) { return value; }
+// src: PDB 1.10.155 name BGSTerminal::MenuItem::QItemText; description (ours): passes a pointer through unchanged.
+void *BGSTerminal_MenuItem_QItemText(void *value) { return value; }
 
 // @f4 0x140bd2e00  bscore/BSTScatterTable.h:1615
 template void* const& BSTScatterTableDefaultKVStorage<void*, unsigned int>::QKey() const;

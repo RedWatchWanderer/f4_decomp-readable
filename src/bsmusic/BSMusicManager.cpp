@@ -974,14 +974,14 @@ struct vc0 {
     virtual void s0();
     virtual void s1();
     virtual void s2();
-    virtual void s3();
+    virtual void DoFinish();
 };
 
 
 void BSIMusicType_Finish(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s3();
+    ((vc0*)((__int64)(self)))->DoFinish();
     return;
 }
 
@@ -1373,7 +1373,7 @@ void BSTArrayHeapAllocator_ctor(void *object);
 void BSTArrayBase_ctor(void *object);
 void atexit_atonexit(void *object);
 
-// src: reasoned name: initializes a group of global engine objects.
+// Original: dynamic initializer for '(anonymous namespace)::MESource'. src: reasoned name: initializes a group of global engine objects.
 void init_MESource() {
   MESource_mLock_uiLockCount = 0;
   (void)MESource;
@@ -1457,7 +1457,7 @@ void init_NoMusicType()
 
 // @f4 0x142c01d70
 namespace ns_atexit_MESink {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MESink'
 
 extern char BSTEventSink_BSMusicEvent_vftable;
 extern void* MESink;
@@ -1470,7 +1470,7 @@ void atexit_MESink()
 
 // @f4 0x142c01d80
 namespace ns_atexit_MESource {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MESource'
 
 extern char MESource;
 void BSTEventSource_BSMusicEvent_dtor(void *object);

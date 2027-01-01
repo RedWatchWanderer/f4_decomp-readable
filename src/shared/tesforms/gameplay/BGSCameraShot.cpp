@@ -1951,13 +1951,14 @@ float BGSCameraShot_GetTargetPercentBetweenActors(const layout::BGSCameraShot* s
 }
 
 // @f4 0x1404a6300  bsmain/bsspring.h:50
+// src: PDB 1.10.155 name BSSpring::SpringState::Reset.
 struct Vector
 {
     float Position, Velocity, fSpringConstant;
 };
 
 // src: reasoned - initializes a three-component vector to the positive Z axis.
-void InitializeUnitZ(Vector* value)
+void BSSpring_SpringState_float_Reset(Vector* value)
 {
     value->Position = 0.0f;
     value->Velocity = 0.0f;
@@ -2243,8 +2244,8 @@ void NiAVObject::SetWorldRotate(const NiMatrix3& kRot)
 }   // namespace ns_NiAVObject_SetWorldRotate
 
 // @f4 0x1404a6880  gamebryo/corelibs/nimain/NiAVObject.inl:289
-// src: REASONED copies the observed fields in order.
-void CopyDword0ToA0And4ToA4And8ToA8(uint32_t* dest, const uint32_t* kTrn) {
+// src: PDB 1.10.155 name NiAVObject::SetWorldTranslate; description (ours): copies the observed fields in order.
+void NiAVObject_SetWorldTranslate(uint32_t* dest, const uint32_t* kTrn) {
     dest[40] = kTrn[0];
     dest[41] = kTrn[1];
     dest[42] = kTrn[2];
@@ -2257,7 +2258,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCameraShot() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCameraShot() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2266,7 +2267,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCam
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCameraShot);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCameraShot);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCameraShot
 
@@ -2382,10 +2383,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSCameraShot {
 extern float fHk2BSScaleSC_BGSCameraShot;
 extern float fBS2HkScaleSC_BGSCameraShot;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSCameraShot()
+void init_bhkConvert_fBS2HkScaleSC_BGSCameraShot()
 {
     fBS2HkScaleSC_BGSCameraShot = 1.0f / fHk2BSScaleSC_BGSCameraShot;
-    return 1.0f / fHk2BSScaleSC_BGSCameraShot;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSCameraShot
 
@@ -2456,7 +2456,7 @@ extern "C" float vBS2HkScaleSC_BGSCameraShot;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSCameraShot;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSCameraShot;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSCameraShot()
 {
     float v = fBS2HkScaleSC_BGSCameraShot;
@@ -2473,7 +2473,7 @@ extern "C" float vHk2BSScaleSC_BGSCameraShot;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSCameraShot;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSCameraShot;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSCameraShot()
 {
     float v = fHk2BSScaleSC_BGSCameraShot;
@@ -2486,7 +2486,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSCameraShot()
 // @f4 0x142b6b590
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2501,7 +2501,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6b5f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCameraShot {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCameraShot()
 {
@@ -2510,7 +2510,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCameraSh
 
 // @f4 0x142b6b600
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCameraShot {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCameraShot()
 {
@@ -2519,7 +2519,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCameraSho
 
 // @f4 0x142b6b610
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSCameraShot {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSCameraShot()
 {
@@ -2528,7 +2528,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSCameraShot()
 
 // @f4 0x142b6b620
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSCameraShot {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSCameraShot()
 {
@@ -2537,7 +2537,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSCameraShot()
 
 // @f4 0x142b6b630
 namespace ns_atexit_CamShotContext {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CamShotContext'
 
 extern char CamShotContext;
 void BGSCameraShotContext_dtor(void *object);

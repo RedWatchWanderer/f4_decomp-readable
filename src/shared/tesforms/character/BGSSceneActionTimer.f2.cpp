@@ -5,18 +5,18 @@
 // @f4 0x14059d200  shared/tesforms/character/BGSSceneActionTimer.cpp:201
 float CombatFormulas_GetRandomBetween(float, float);
 
-float BGSSceneActionTimer_StartAction(uint64_t self)
+void BGSSceneActionTimer_StartAction(uint64_t self)
 {
     const float value61 = *reinterpret_cast<const float*>(self + 0x20);
     const float value111 = *reinterpret_cast<const float*>(self + 0x24);
     *reinterpret_cast<uint8_t*>(self + 0x14) = (*reinterpret_cast<const uint8_t*>(self + 0x14) | 1);
     *reinterpret_cast<float*>(self + 0x30) = value61;
     if (value61 == value111) {
-        return value111;
+        return;
     } else {
         const float callResult331 = CombatFormulas_GetRandomBetween(value111, value61);
         *reinterpret_cast<float*>(self + 0x30) = callResult331;
-        return callResult331;
+        return;
     }
 }
 
@@ -49,7 +49,7 @@ extern "C" void BGSSceneActionTimer_UpdateAction(BGSSceneActionTimer_UpdateActio
 
 // @f4 0x14059d5e0  shared/tesforms/character/BGSSceneActionTimer.cpp:326
 namespace ns_BGSSceneActionTimer_ComputeSeconds {
-// An interpolator keeping its current and target values.  src: reasoned name
+// An interpolator keeping its current and target values.  src: PDB 1.10.155 (name)
 struct BGSSceneActionTimer {
     uint8_t pad00[0x20];
     float   fSeconds;   // +0x20
@@ -63,7 +63,7 @@ struct BGSSceneActionTimer {
 extern "C" float CombatFormulas_GetRandomBetween(float target, float current);
 
 // Seeds the output from the current value and recomputes it when the target
-// differs.  src: reasoned name
+// differs.  src: PDB 1.10.155 (name)
 void BGSSceneActionTimer::ComputeSeconds()
 {
     float current = fSeconds;

@@ -355,7 +355,7 @@ static __forceinline void Unlock(BSSpinLock* lock)
     }
 }
 
-// Reads the value under the lock.  src: reasoned name
+// Reads the value under the lock.  src: PDB 1.10.155 (name)
 int ImpactDebugDataManager::GetDebugLogLevel()
 {
     BSSpinLock_Lock(&DebugDataLock, 0);
@@ -1466,11 +1466,11 @@ template BSTArray<ns_BSTArray_ctor_BGSImpactManager::HandleEntry, BSTArrayHeapAl
 
 // @f4 0x140d1c6e0  game/misc/BGSImpactManager.cpp:689
 namespace ns_FindImpactEffectFunctor_ctor {
-void BSFixedString_ctor_char(void*);
+void BSFixedString_ctor_char(void*, const char*);
 
-void* FindImpactEffectFunctor_ctor(void* apArg1)
+void* FindImpactEffectFunctor_ctor(void* apArg1, const char* apEffectName)
 {
-    BSFixedString_ctor_char(apArg1);
+    BSFixedString_ctor_char(apArg1, apEffectName);
     *reinterpret_cast<uintptr_t*>(reinterpret_cast<uint8_t*>(apArg1) + 8) = 0;
     return apArg1;
 }
@@ -2387,7 +2387,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSImpactManager()
 // @f4 0x142bd8e40
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2402,7 +2402,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd8ea0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSImpactManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSImpactManager()
 {
@@ -2411,7 +2411,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSImpactMa
 
 // @f4 0x142bd8eb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSImpactManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSImpactManager()
 {
@@ -2420,7 +2420,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSIm
 
 // @f4 0x142bd8ec0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSImpactManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSImpactManager()
 {
@@ -2429,7 +2429,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSImpactMan
 
 // @f4 0x142bd8ed0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSImpactManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSImpactManager()
 {
@@ -2438,7 +2438,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSImpactManag
 
 // @f4 0x142bd8ee0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSImpactManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSImpactManager()
 {
@@ -2474,7 +2474,7 @@ void atexit_CollisionPool()
 
 // @f4 0x142bd8f50
 namespace ns_atexit_DefaultWaterName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DefaultWaterName'
 
 extern char DefaultWaterName;
 void BSFixedString_dtor(void *object);

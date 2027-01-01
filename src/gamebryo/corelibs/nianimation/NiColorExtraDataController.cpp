@@ -155,14 +155,14 @@ void* Create_NiColorExtraDataController()
 
 // @f4 0x141c39f50  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:30
 // Base constructor of the object.
-void NiExtraDataController_ctor_BSFixedString(ConstructedObject* object);
+void NiExtraDataController_ctor_BSFixedString(ConstructedObject* object, const BSFixedString&);
 
 extern const char NiColorExtraDataController_vftable;
 
 // Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* NiColorExtraDataController_ctor_BSFixedString(ConstructedObject* object)
+ConstructedObject* NiColorExtraDataController_ctor_BSFixedString(ConstructedObject* object, const BSFixedString& kColorExtraDataName)
 {
-    NiExtraDataController_ctor_BSFixedString(object);
+    NiExtraDataController_ctor_BSFixedString(object, kColorExtraDataName);
     object->vtable = &NiColorExtraDataController_vftable;
     return object;
 }
@@ -255,7 +255,7 @@ struct NiColorExtraDataController
 
 extern float NiInterpController_INVALID_TIME;
 bool NiTimeController_DontDoUpdate(NiColorExtraDataController* updater, float delta);
-void NiColorExtraData_SetValue_NiColorA(void* listener, NiColorA result);
+void NiColorExtraData_SetValue(void* listener, NiColorA result);
 
 void NiColorExtraDataController::NiColorExtraDataController_Update(const NiUpdateData* UpdateData)
 {
@@ -270,7 +270,7 @@ void NiColorExtraDataController::NiColorExtraDataController_Update(const NiUpdat
     if (m_spInterpolator) {
         NiColorA kValue;
         if (m_spInterpolator->Update( m_fScaledTime, m_pkTarget, &kValue) && m_spExtraData)
-            NiColorExtraData_SetValue_NiColorA(m_spExtraData, kValue);
+            NiColorExtraData_SetValue(m_spExtraData, kValue);
     }
 }
 }   // namespace ns_NiColorExtraDataController_Update
@@ -404,7 +404,7 @@ CombatInventoryItem* CombatInventoryItem::NiColorExtraDataController_ctor()
 }   // namespace ns_NiColorExtraDataController_ctor
 
 // @f4 0x141c3a1c0  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:100
-// NiColorExtraDataController_InterpolatorIsCorrectType: calls virtual function 50 of the given object (this object is not used).
+// NiColorExtraDataController_InterpolatorIsCorrectType: calls IsColorAValueSupported of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner {
 public:
@@ -464,12 +464,12 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiColorExtraDataController_InterpolatorIsCorrectType(Inner* a_object);
+    bool NiColorExtraDataController_InterpolatorIsCorrectType(Inner* a_object);
 };
 
-void Object::NiColorExtraDataController_InterpolatorIsCorrectType(Inner* a_object)
+bool Object::NiColorExtraDataController_InterpolatorIsCorrectType(Inner* a_object)
 {
-    a_object->IsColorAValueSupported();
+    return a_object->IsColorAValueSupported();
 }
 
 // @f4 0x141c3a1e0  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:122

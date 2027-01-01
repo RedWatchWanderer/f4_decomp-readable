@@ -44,6 +44,8 @@
 #include "layout/BSPathingRequest.h"
 #include "BSTArray.inl"
 
+class IMovementParameters;
+
 // @f4 0x1424c1f50  bspathfinding/BSPathingRequest.cpp:140
 namespace ns_BSPathingRequest_ctor {
 extern const NiPoint3 NiPoint3_ZERO;
@@ -527,7 +529,7 @@ public:
     virtual bool WriteFloat(float) = 0;
     virtual bool WriteUnsigned64(uint64_t) = 0;
     virtual bool WriteSigned64(int64_t) = 0;
-    virtual bool WriteUnsigned32(unsigned int) = 0;
+    virtual bool DoWrite(unsigned int) = 0;
     virtual bool WriteSigned32(int) = 0;
     virtual bool WriteUnsigned16(unsigned short) = 0;
     virtual bool WriteSigned16(short) = 0;
@@ -677,14 +679,14 @@ void BSPathingRequest::Write(BSPathingStreamWrite& arStream) const
     ActorAttributes.Write(arStream);
     if (spDefaultParameters) {
         const unsigned int type = spDefaultParameters->GetType();
-        arStream.WriteUnsigned32(type);
+        arStream.DoWrite(type);
         spDefaultParameters->Write(arStream);
     } else {
-        arStream.WriteUnsigned32(0);
+        arStream.DoWrite(0);
     }
     ActorAvoidanceParameters.Write(arStream);
     const unsigned int inumOptionalStarts = OptionalStartArray.size;
-    arStream.WriteUnsigned32(inumOptionalStarts);
+    arStream.DoWrite(inumOptionalStarts);
     for (unsigned int index = 0; index < inumOptionalStarts; ++index)
         OptionalStartArray[index].Write(arStream);
     arStream.WriteBool(bShouldMotionCorrectStartIdle);
@@ -703,7 +705,7 @@ public:
     virtual void ReadU16(unsigned short& value) = 0;
     virtual void ReadU32(unsigned int& value) = 0;
     virtual void ReadI64(long long& value) = 0;
-    virtual void ReadU32At4(uint32_t& value) = 0;
+    virtual void DoRead(uint32_t& value) = 0;
     virtual void ReadF32(float& value) = 0;
     virtual void ReadF64(double& value) = 0;
     virtual void ReadText() = 0;
@@ -786,7 +788,7 @@ void BSPathingRequest_Read(BSPathingRequest* pThis, BSPathingStreamRead& arStrea
     MovementActorAvoidanceParameters_Read(pThis->ActorAvoidanceParameters, arStream);
 
     uint32_t inumOptionalStarts = 0;
-    arStream.ReadU32At4(inumOptionalStarts);
+    arStream.DoRead(inumOptionalStarts);
     for (uint32_t i = 0; i < inumOptionalStarts; ++i)
     {
         BSTArray_BSPathingStart_BSTArrayHeapAllocator_Add_BSPathingRequest_2(pThis->OptionalStartArray);
@@ -919,15 +921,25 @@ typedef void (*StoredCallback1)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t
 typedef void (*StoredCallback2)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 void BSPathingLocation_PrintDebugText(uint64_t, uint64_t, uint64_t);
 
+struct IDebugText {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void PrintLine(uint64_t, uint64_t, uint64_t, uint64_t);
+};
+
 void BSPathingRequest_PrintDebugText(int64_t self,int64_t *apDebugText)
 
 {
   uint8_t buffer [272];
 
   BSPathingLocation_PrintDebugText((uint64_t)(self + 0x10),(uint64_t)(buffer),(uint64_t)(0x104));
-  (*reinterpret_cast<const StoredCallback1*>((*apDebugText + 0x30)))((uint64_t)(apDebugText), (uint64_t)(0), (uint64_t)(1), (uint64_t)("Origin: %s"), (uint64_t)(buffer));
+  reinterpret_cast<IDebugText*>(apDebugText)->PrintLine((uint64_t)(0), (uint64_t)(1), (uint64_t)("Origin: %s"), (uint64_t)(buffer));
   BSPathingLocation_PrintDebugText((uint64_t)(self + 0x58),(uint64_t)(buffer),(uint64_t)(0x104));
-  (*reinterpret_cast<const StoredCallback2*>((*apDebugText + 0x30)))((uint64_t)(apDebugText), (uint64_t)(0), (uint64_t)(1), (uint64_t)("Destination: %s"), (uint64_t)(buffer));
+  reinterpret_cast<IDebugText*>(apDebugText)->PrintLine((uint64_t)(0), (uint64_t)(1), (uint64_t)("Destination: %s"), (uint64_t)(buffer));
   return;
 }
 
@@ -1121,7 +1133,7 @@ static inline Elem& Last(BSPathingRequest* self)
     return self->OptionalStartArray_pBuffer[self->OptionalStartArray_iSize - 1];
 }
 
-// Appends a copy of a value and marks the new element.  src: reasoned name
+// Appends a copy of a value and marks the new element.  src: PDB 1.10.155 (name)
 void BSPathingRequest::AddOptionalStart(const void* aLocation, bool abUseInitialHeading, float afInitialPathHeading, bool aStartsMovingC)
 {
     BSTArray_BSPathingStart_BSTArrayHeapAllocator_Add_BSPathingRequest_2(&OptionalStartArray_pBuffer);
@@ -2144,11 +2156,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_IMovementParameters(void*);
+void BSTScatterTableBase_GetAtImpl_IMovementParameters(void*, const unsigned int&, const IBSTCreator<IMovementParameters>*&);
 
-void BSTHashMapBase_GetAt_IMovementParameters(Object* apArg1)
+void BSTHashMapBase_GetAt_IMovementParameters(Object* apArg1, const unsigned int& aKey, const IBSTCreator<IMovementParameters>*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_IMovementParameters(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_IMovementParameters(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_IMovementParameters
 
@@ -2737,7 +2749,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSPathingRequest()
 
 // @f4 0x142c021a0
 namespace ns_atexit_autoRegisterBSPathingRequest {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterBSPathingRequest'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterBSPathingRequest;
@@ -2749,7 +2761,7 @@ void atexit_autoRegisterBSPathingRequest()
 }   // namespace ns_atexit_autoRegisterBSPathingRequest
 
 // @f4 0x142c021b0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<NullPathBuilderTracker>::QInstance::instance'
 
 extern char BSTSingletonImplicit_NullPathBuilderTracker_QInstance_instance;
 void NullPathBuilderTracker_dtor(void *object);

@@ -1049,7 +1049,7 @@ namespace BSCRC32 {
 
 bool ReadJSONFile(const char* apFilename, Json::Value& arRoot);
 int FormatTextBuffer(char* apBuffer, size_t auiSize, const char* apFormat, ...);
-const char* GetBodyMorphName(int aiRegion);
+const char* BGSCharacterMorph_GetWeightComponentName(int aiRegion);
 
 extern "C" {
 extern const char* sexName[];
@@ -1273,7 +1273,7 @@ public:
 
     void GetBodyMorphBoneBaseScalesFilename(SEX aeSex, int aeComponent, char* apBuffer, size_t auiBufferSize) const
     {
-        FormatTextBuffer(apBuffer, auiBufferSize, "Meshes\\Actors\\Character\\CharacterAssets\\%sBoneScales%s%s.txt", GetFormEditorID(), sexName[aeSex], GetBodyMorphName(aeComponent));
+        FormatTextBuffer(apBuffer, auiBufferSize, "Meshes\\Actors\\Character\\CharacterAssets\\%sBoneScales%s%s.txt", GetFormEditorID(), sexName[aeSex], BGSCharacterMorph_GetWeightComponentName(aeComponent));
     }
     bool ImportBodyMorphBoneBaseScales(SEX aeSex, bool aClearIfNotFound);
 
@@ -1363,7 +1363,7 @@ public:
 
 extern bool ReadJSONFile(const char *apFilename, Json::Value &arkData);
 extern int FormatTextBuffer(char *apDest, size_t auiSize, const char *apFormat, ...);
-extern const char *GetFaceTintCategoryName(int aSlot);
+extern const char *BGSCharacterTint_GetSlotName(int aSlot);
 
 
 
@@ -1594,7 +1594,7 @@ bool TESRace::ReadFacialBoneRegions(SEX aeSex) {
       if (kregion.isMember("AssociatedTintGroup")) {
         const char *pgroup = kregion["AssociatedTintGroup"].asCString();
         for (unsigned s = 0; s < 26; ++s) {
-          if (_stricmp(pgroup, GetFaceTintCategoryName(s)) == 0) {
+          if (_stricmp(pgroup, BGSCharacterTint_GetSlotName(s)) == 0) {
             pregion->AssociatedTintSlot = s;
             break;
           }

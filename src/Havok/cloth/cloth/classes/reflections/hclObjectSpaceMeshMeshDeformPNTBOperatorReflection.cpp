@@ -8,7 +8,7 @@
 
 // @f4 0x141dfdbf0  Havok/cloth/cloth/classes/reflections/hclObjectSpaceMeshMeshDeformPNTBOperatorReflection.cpp:78
 namespace ns_cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNTBOperator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclObjectSpaceMeshMeshDeformPNTBOperator;
 
@@ -183,16 +183,6 @@ void* DeletehclObjectSpaceMeshMeshDeformPNTBOperator(void* object, uint32_t flag
 }   // namespace ns_hclObjectSpaceMeshMeshDeformPNTBOperator_scalar_deleting_dtor
 
 // @f4 0x141dfde70  Havok/common/base/container/array/hkarray.inl:169
-// Memory allocator interface; slot 4 frees a buffer of a given size.
-class BufferAllocator
-{
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void bufFree(void* buffer, int size);
-};
 
 // A 0x200-byte element.
 struct LargeElement
@@ -207,11 +197,11 @@ struct LargeElementArray
     int m_size;              // 0x08
     int m_capacityAndFlags;  // 0x0c
 
-    void hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNTB_clearAndDeallocate(BufferAllocator* allocator);
+    void hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNTB_clearAndDeallocate(hkMemoryAllocator* allocator);
 };
 
 // Empties the array and releases its storage when owned, leaving it with no buffer.
-void LargeElementArray::hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNTB_clearAndDeallocate(BufferAllocator* allocator)
+void LargeElementArray::hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNTB_clearAndDeallocate(hkMemoryAllocator* allocator)
 {
     m_size = 0;
     if ((m_capacityAndFlags & 0x80000000) == 0)

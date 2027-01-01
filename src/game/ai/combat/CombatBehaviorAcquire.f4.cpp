@@ -1510,7 +1510,7 @@ public:
 class CombatBehaviorStack
 {
 public:
-    char* pBuffer;  // name inferred
+    char* pBuffer;  // src: PDB 1.10.155 (name)
     unsigned uiBufferSize;  // name inferred from buffer growth
     unsigned uiSize;  // name inferred from stack allocation
 };
@@ -1542,8 +1542,8 @@ public:
             return reinterpret_cast<T*>(pThread->Stack.pBuffer + pThread->StackFrameArray[uiStackIndex].second);
         }
 
-        CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackIndex;   // name inferred
+        CombatBehaviorThread* pThread;  // src: PDB 1.10.155 (name)
+        unsigned int uiStackIndex;   // src: PDB 1.10.155 (name)
     };
     enum STATUS : int;
     enum STATE : int;
@@ -2394,7 +2394,7 @@ public:
 class CombatBehaviorStack
 {
 public:
-    char* pBuffer;  // name inferred
+    char* pBuffer;  // src: PDB 1.10.155 (name)
     unsigned uiBufferSize;  // name inferred from buffer growth
     unsigned uiSize;  // name inferred from stack allocation
 };
@@ -2420,8 +2420,8 @@ class CombatBehaviorThread
 public:
     struct ObjectPtr
     {
-        CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackIndex;   // name inferred
+        CombatBehaviorThread* pThread;  // src: PDB 1.10.155 (name)
+        unsigned int uiStackIndex;   // src: PDB 1.10.155 (name)
     };
     enum STATUS : int;
     enum STATE : int;
@@ -2984,8 +2984,8 @@ public:
             return (T*)(pThread->Stack.pBuffer + pThread->StackFrameArray[uiStackIndex].second);
         }
 
-        CombatBehaviorThread* pThread;  // name inferred
-        uint32_t uiStackIndex;        // name inferred
+        CombatBehaviorThread* pThread;  // src: PDB 1.10.155 (name)
+        uint32_t uiStackIndex;        // src: PDB 1.10.155 (name)
     };
 
     CombatBehaviorStack Stack;

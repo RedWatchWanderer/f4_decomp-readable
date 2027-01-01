@@ -2113,7 +2113,7 @@ struct Ctx
 };
 
 void* BGSKeyword_GetTypedKeywordByIndex(uint32_t kind, uint32_t id);
-int Find_BuildABot(Segmented* array, BuildABot_ModTreeNode** obj, Ctx** ctx);
+int Find_ModTreeNode_ptr_ArrayEqualFunctor_ModTreeNode_ptr(Segmented* array, BuildABot_ModTreeNode** obj, Ctx** ctx);
 BuildABot_ModTreeNode** BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve(Segmented* array);
 
 int RobotModMenu_lambda_dc889d73_operator_call(Ctx* ctx, BuildABot_ModTreeNode* apModTreeNode)
@@ -2127,7 +2127,7 @@ int RobotModMenu_lambda_dc889d73_operator_call(Ctx* ctx, BuildABot_ModTreeNode* 
     for (; it != last; ++it)
     {
         Item* item = *it;
-        if (item && BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, item->id) == *key && Find_BuildABot(array, &apModTreeNode, &scratch) == -1)
+        if (item && BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, item->id) == *key && Find_ModTreeNode_ptr_ArrayEqualFunctor_ModTreeNode_ptr(array, &apModTreeNode, &scratch) == -1)
         {
             BuildABot_ModTreeNode** slot = BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve(array);
             if (slot)
@@ -2162,7 +2162,7 @@ uint32_t RobotModMenu_lambda_8ec9fe3a_operator_call(lambda_8ec9fe3a* self, char*
 // @f4 0x140baf760  game/interface/menus/RobotModMenu.cpp:831
 namespace ns_RobotModMenu_lambda_e93a25ee_operator_call {
 extern "C" void* BGSKeyword_GetTypedKeywordByIndex(uint32_t a, uint32_t b);
-extern "C" int Find_BuildABot(void* a, void* b, void** out);
+extern "C" int Find_ModTreeNode_ptr_ArrayEqualFunctor_ModTreeNode_ptr(void* a, void* b, void** out);
 extern "C" void* BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve(void* a);
 
 struct Cls {
@@ -2181,7 +2181,7 @@ extern "C" int RobotModMenu_lambda_e93a25ee_operator_call(Cls* self, Cls* other)
             void* rdi = self->unk10;
             void* rbx = self->unk08;
             void* out;
-            if (Find_BuildABot(rbx, rdi, &out) == -1) {
+            if (Find_ModTreeNode_ptr_ArrayEqualFunctor_ModTreeNode_ptr(rbx, rdi, &out) == -1) {
                 void* rax2 = BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve(rbx);
                 if (rax2 != nullptr) {
                     *reinterpret_cast<void**>(rax2) = *reinterpret_cast<void**>(rdi);
@@ -3520,7 +3520,7 @@ int32_t Find_BSTEventSink_ActorCPMEvent(BSTArray_BSTEventSink_ActorCPMEvent__ptr
 
 // @f4 0x140bb1f60  bscore/bstarrayalg.h:226
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
-// src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
+// src: PDB 1.10.155 name Find; description (ours): layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct PointerBlock {
     void* items[32];
     PointerBlock* next;
@@ -3560,8 +3560,8 @@ struct SegmentedPointerArray {
     }
 };
 
-// src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value)
+// description (ours): (index of the element equal to *value in read order, -1 when absent)
+int Find_ModTreeNode_ptr_ArrayEqualFunctor_ModTreeNode_ptr(SegmentedPointerArray* array, void* const* value)
 {
     unsigned int iretIndex = 0;
     SegmentIterator it = array->Begin();
@@ -4536,7 +4536,7 @@ struct Node
 };
 
 extern "C" void* BGSKeyword_GetTypedKeywordByIndex(int a, unsigned short b);
-extern "C" int Find_BuildABot(Arena* arena, SegmentedArray* list, void** result);
+extern "C" int Find_ModTreeNode_ptr_ArrayEqualFunctor_ModTreeNode_ptr(Arena* arena, SegmentedArray* list, void** result);
 extern "C" Node* BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve(Arena* arena);
 
 class ModArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -4559,7 +4559,7 @@ int BSTArray_ForEach_lambda_e93a25ee(const ModArray* mods, const Functor* functo
         SegmentedArray* list = functor->apModTreeNode;
         Arena* arena = functor->modNodeA;
         void* found;
-        if (Find_BuildABot(arena, list, &found) != -1)
+        if (Find_ModTreeNode_ptr_ArrayEqualFunctor_ModTreeNode_ptr(arena, list, &found) != -1)
             continue;
         Node* node = BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve(arena);
         if (node != 0)
@@ -5241,7 +5241,7 @@ struct BGSListForm {
 
 uint32_t RobotModMenu_lambda_6230ca1a_operator_call(WalkVisitor* visitor, WalkItem* item);  // visits one item; 0 stops the walk
 
-// src: reasoned name (one instance of a walk template). Hands each item to the visitor until it answers 0.
+// src: PDB 1.10.155 (name) (one instance of a walk template). Hands each item to the visitor until it answers 0.
 void BGSListForm::ForEachInList(WalkVisitor* arFunc)
 {
     WalkItem** it = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer;
@@ -5271,7 +5271,7 @@ struct BGSListForm {
 
 uint32_t RobotModMenu_lambda_ffce3b7b_operator_call(WalkVisitor* visitor, WalkItem* item);  // visits one item; 0 stops the walk
 
-// src: reasoned name (one instance of a walk template). Hands each item to the visitor until it answers 0.
+// src: PDB 1.10.155 (name) (one instance of a walk template). Hands each item to the visitor until it answers 0.
 void BGSListForm::ForEachInList(WalkVisitor* arFunc)
 {
     WalkItem** it = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer;
@@ -6597,7 +6597,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: RobotModMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *RobotModMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -6869,8 +6869,8 @@ uint32_t ActorState::ActorState_GetHeadTracking()
 }   // namespace ns_ActorState_GetHeadTracking
 
 // @f4 0x140bb5b40  game/interface/BuildABot.h:85
-// src: REASONED compares the selected unsigned field with zero.
-bool IsDwordAt30Positive(const layout::BuildABot_ModTreeNode* fields) {
+// src: PDB 1.10.155 name BuildABot::ModTreeNode::GetModsAvailable; description (ours): compares the selected unsigned field with zero.
+bool BuildABot_ModTreeNode_GetModsAvailable(const layout::BuildABot_ModTreeNode* fields) {
     return fields->AvailableModA.iSize > 0;
 }
 
@@ -7036,6 +7036,7 @@ template const BGSKeyword* const& BSTScatterTableEntry<BGSKeyword const*, unsign
 template unsigned int BSTHashMap<BGSKeyword const*, unsigned int>::MapBase::QSize() const;
 
 // @f4 0x140bb5fe0  bscore/BSTObjectArena.h:154
+// src: PDB 1.10.155 name BSTObjectArena::QSize.
 struct ObjectWithValue38 {
   void *pScrapHeap;
   void *pHead;
@@ -7047,8 +7048,8 @@ struct ObjectWithValue38 {
   uint32_t Size;
 };
 
-// src: reasoned name: reads the 32-bit value at offset 0x38.
-uint32_t ReadValue38(const ObjectWithValue38 *object) {
+// description (ours): reads the 32-bit value at offset 0x38.
+uint32_t BSTObjectArena_ModTreeNode_ptr_BSTObjectArenaScrapAlloc_QSize(const ObjectWithValue38 *object) {
   return object->Size;
 }
 
@@ -7325,7 +7326,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_RobotModMenu()
 // @f4 0x142a8a4d0  game/interface/menus/RobotModMenu.cpp:57
 namespace ns_init_g_RobotModMenuFactory {
 // Registers the "RobotModMenu" menu and its creation function with the UI, creating the UI singleton first if needed.
-// src: reasoned name unknown; kept as the placeholder (string "RobotModMenu").
+// Original: dynamic initializer for 'g_RobotModMenuFactory'. src: reasoned name: a placeholder (string "RobotModMenu").
 
 struct LocalUI;
 
@@ -7383,7 +7384,7 @@ void init_bhkConvert_vHk2BSScaleSC_RobotModMenu()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RobotModMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -7399,7 +7400,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bcfde0
 namespace ns_atexit_KeywordAndIndexIntoDefaultObj {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::KeywordAndIndexIntoDefaultObj'
 
 extern char KeywordAndIndexIntoDefaultObj_at_8;
 void BSTScatterTableBase_dtor_BGSKeyword_uint(void *object);
@@ -7409,7 +7410,7 @@ void atexit_KeywordAndIndexIntoDefaultObj() { BSTScatterTableBase_dtor_BGSKeywor
 
 // @f4 0x142bcfdf0
 namespace ns_atexit_RobotRenamed_AV {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RobotRenamed_AV'
 
 extern char RobotRenamed_AV;
 void BGSDefaultObject_dtor(void *object);
@@ -7418,7 +7419,7 @@ void atexit_RobotRenamed_AV() { BGSDefaultObject_dtor(&RobotRenamed_AV); }
 }   // namespace ns_atexit_RobotRenamed_AV
 
 // @f4 0x142bcfe00
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RobotModMenu::onUpdateItemCard::strCarryWeightCS'
 
 extern char strCarryWeightCS;
 void BSFixedStringCS_dtor(void *object);

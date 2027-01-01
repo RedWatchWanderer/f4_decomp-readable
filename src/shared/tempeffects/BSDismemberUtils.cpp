@@ -4396,7 +4396,7 @@ struct BSTObjectArena {
 };
 
 // Releases remaining smart-pointer items and returns pages via the queue allocator.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -5309,7 +5309,7 @@ struct BSTObjectArena {
 };
 
 // Empties the queue: releases every held object, then drains the remaining pages and the free list.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool freePages) {
     while (Size != 0) {
         NiRefObject* obj = pCurrHeadPos->obj;
@@ -6002,8 +6002,8 @@ uint16_t DismembermentData::BSDismember_DismembermentData_QIndex(uint32_t auiInd
 }   // namespace ns_BSDismember_DismembermentData_QIndex
 
 // @f4 0x1402a1950  bscore/bsstring.h:516
-// src: REASONED reads an unsigned field at a fixed offset.
-uint16_t ReadWordAt100A(const uint16_t* fields) {
+// src: PDB 1.10.155 name BSStringT::QMaxLength; description (ours): reads an unsigned field at a fixed offset.
+uint16_t BSStringT_char_FixedLengthMemoryManagementPol_QMaxLength(const uint16_t* fields) {
     return fields[2053];
 }
 
@@ -6028,7 +6028,7 @@ void* TESModel::QModelAsFixedString() {
 
 // @f4 0x1402a1980  gamebryo/corelibs/nimain/NiAVObject.h:257
 namespace ns_NiAVObject_QNoDismemberValidity {
-// An object with packed flags at +0x108.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiAVObject {
     char unknown000[0x108];
     uint64_t m_uFlags;
@@ -6986,7 +6986,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSD
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismemberUtils() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismemberUtils() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -6995,7 +6995,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDism
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismemberUtils);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismemberUtils);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismemberUtils
 
@@ -7003,8 +7003,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDism
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSDismemberUtils(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSDismemberUtils(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429bf7e0  bsresource/bsresourcestreamer.h:162
@@ -7022,8 +7022,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDism
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismemberUtils;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismemberUtils(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismemberUtils);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismemberUtils(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismemberUtils);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismemberUtils
 
@@ -7032,8 +7032,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismemberUti
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismemberUtils;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismemberUtils(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismemberUtils);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismemberUtils(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismemberUtils);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismemberUtils
 
@@ -7073,10 +7073,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BSDismemberUtils {
 extern float fHk2BSScaleSC_BSDismemberUtils;
 extern float fBS2HkScaleSC_BSDismemberUtils;
 
-float init_bhkConvert_fBS2HkScaleSC_BSDismemberUtils()
+void init_bhkConvert_fBS2HkScaleSC_BSDismemberUtils()
 {
     fBS2HkScaleSC_BSDismemberUtils = 1.0f / fHk2BSScaleSC_BSDismemberUtils;
-    return 1.0f / fHk2BSScaleSC_BSDismemberUtils;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSDismemberUtils
 
@@ -7120,7 +7119,7 @@ extern "C" float vBS2HkScaleSC_BSDismemberUtils;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BSDismemberUtils;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BSDismemberUtils;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BSDismemberUtils()
 {
     float v = fBS2HkScaleSC_BSDismemberUtils;
@@ -7137,7 +7136,7 @@ extern "C" float vHk2BSScaleSC_BSDismemberUtils;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BSDismemberUtils;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BSDismemberUtils;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BSDismemberUtils()
 {
     float v = fHk2BSScaleSC_BSDismemberUtils;
@@ -7165,7 +7164,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -7182,7 +7181,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b61e30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismemberUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismemberUtils()
 {
@@ -7190,7 +7189,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismember
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismemberUtils
 
 // @f4 0x142b61e40
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismemberUtils()
 {
@@ -7198,7 +7197,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismemberU
 
 // @f4 0x142b61e50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismemberUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismemberUtils()
 {

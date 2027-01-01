@@ -318,14 +318,15 @@ void hkReferencedObject::deleteThisReferencedObject() const
 }
 
 // @f4 0x1414ba360  Havok/common/base/object/HkReferencedObject.cpp:12
+// src: PDB 1.10.155 name finishLoadedObjecthkBaseObject.
 // Nothing to unload for a base object.
 // src: PC_PDB_2019 0x1414ba360
-void cleanupLoadedObjecthkBaseObject()
+void finishLoadedObjecthkBaseObject()
 {
 }
 
 // @f4 0x1414ba370  Havok/common/base/object/HkReferencedObject.cpp:15
-namespace ns_cleanupLoadedObjecthkBaseObject {
+namespace ns_finishLoadedObjecthkBaseObject {
 void cleanupLoadedObjecthkBaseObject_hkReferencedObject(void* apObject)
 {
 }
@@ -446,7 +447,7 @@ void hkReferencedObjectLock_dtor(uint64_t *self)
 
 // @f4 0x1414ba4f0  Havok/common/base/object/HkReferencedObject.cpp:47
 namespace ns_hkReferencedObjectLock_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -487,7 +488,7 @@ void hkReferencedObjectLock_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkReferencedObjectLock_operator_delete
 
@@ -625,7 +626,7 @@ struct hkReferencedObjectLock {
     void unlock();
 };
 
-// src: Windows import (LeaveCriticalSection); drops one level and leaves the section at zero, clearing the thread marker. Name unknown.
+// src: Windows import (LeaveCriticalSection); drops one level and leaves the section at zero, clearing the thread marker.
 void hkReferencedObjectLock::unlock()
 {
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));

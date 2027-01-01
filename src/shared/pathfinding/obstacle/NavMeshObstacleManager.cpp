@@ -2986,7 +2986,7 @@ void NavMeshObstacleManager::CheckTasks()
 namespace ns_NavMeshObstacleManager_CheckNavMeshesVersusObstacle {
 class NavMeshObstacleManager;
 // A reference-counted object: the count at +0x08, the release slot at +0x08.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 class NiRefObject {
 public:
     virtual void slot0();     // +0x00
@@ -3014,7 +3014,7 @@ public:
 };
 
 // One queued element: the kind at +0x10 and the object at +0x18.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSNavmeshObstacleUndoData {
     uint8_t m_pad00[0x10];
     uint32_t eState;       // +0x10
@@ -4131,7 +4131,7 @@ __int64 __fastcall CheckObstacles3DFunctor(
 
 // @f4 0x14075e4e0  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:2218
 namespace ns_ValidateTask {
-// Same code as 0x142302720 (matched). Original name unknown.
+// Same code as 0x142302720 (matched).
 int ValidateTask(void* self) { return BSContainer::Continue; }
 }   // namespace ns_ValidateTask
 
@@ -5405,7 +5405,7 @@ class EntryTable { public:
     uint32_t flag; uint32_t count; uint64_t reserved08; uint64_t reserved10; uint64_t reserved18; ListEntry* entries; };
 struct Iter { ListEntry* cur; ListEntry* end;
   bool atEmpty() const { return cur < end && cur->owner == 0; } };
-int BSTScatterTableBase_ForEachImpl_lambda_5ce1cbf0(EntryTable* table, void* aFunctor)
+void BSTScatterTableBase_ForEachImpl_lambda_5ce1cbf0(EntryTable* table, void* aFunctor)
 {
     ListEntry* it = 0; ListEntry* end = 0;
     if (table->entries) {
@@ -5426,7 +5426,6 @@ int BSTScatterTableBase_ForEachImpl_lambda_5ce1cbf0(EntryTable* table, void* aFu
             ++it;
         } while (it < end && it->owner == 0);
     }
-    return result;
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5ce1cbf0
 
@@ -6677,9 +6676,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -6701,13 +6700,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_ba8eb634(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = NavMeshObstacleManager_lambda_ba8eb634_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -7433,7 +7432,7 @@ namespace ns_NiPointer_BSNavmeshObstacleCoverData_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -7454,7 +7453,7 @@ NiPointer_BSNavmeshObstacleCoverData* NiPointer_BSNavmeshObstacleCoverData_opera
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -7501,7 +7500,7 @@ namespace ns_NiPointer_BSNavmeshReferenceObstacleArray_operator_assign_NavMeshOb
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -7522,7 +7521,7 @@ NiPointer_BSNavmeshReferenceObstacleArray* NiPointer_BSNavmeshReferenceObstacleA
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -9581,7 +9580,7 @@ void init_bhkConvert_vHk2BSScaleSC_NavMeshObstacleManager()
 
 // @f4 0x142bbdcd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleManager()
 {
@@ -9590,7 +9589,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObst
 
 // @f4 0x142bbdce0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshObstacleManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshObstacleManager()
 {
@@ -9599,7 +9598,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMe
 
 // @f4 0x142bbdcf0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleManager()
 {
@@ -9608,7 +9607,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObsta
 
 // @f4 0x142bbdd00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshObstacleManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshObstacleManager()
 {
@@ -9617,7 +9616,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshObstacl
 
 // @f4 0x142bbdd10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NavMeshObstacleManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NavMeshObstacleManager()
 {

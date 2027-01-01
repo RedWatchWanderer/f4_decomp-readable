@@ -1583,7 +1583,7 @@ struct Payload;
 // src: reasoned name
 struct PayloadVtable {
     uint8_t pad00[0x460];
-    void* (*getValue)(Payload* self);  // 0x460
+    void* (*Get3D)(Payload* self);  // 0x460
 };
 
 // The payload reached through the looked-up object.  src: reasoned name
@@ -1601,7 +1601,7 @@ struct ResolverObject {
 };
 
 // Looks up the object, hands its value to the owner and releases the lookup
-// reference.  src: reasoned name
+// reference.  src: PDB 1.10.155 (name)
 void SetSoundPositionFromReceiver(void* arHandle, void* ahReceiverRef)
 {
     void* spreceiverRef = NULL;
@@ -1610,7 +1610,7 @@ void SetSoundPositionFromReceiver(void* arHandle, void* ahReceiverRef)
     if (object == NULL)
         return;
 
-    void* p3d = object->vtable->getValue(object);
+    void* p3d = object->vtable->Get3D(object);
     if (p3d != NULL)
         BSSoundHandle_SetObjectToFollow(arHandle, p3d);
     else
@@ -3732,6 +3732,11 @@ namespace ns_RadioManager_lambda_11b8970e_helper_func_cdecl {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* a, void* b);
 extern "C" void RadioManager_UnregisterRadioTransmitter(void* self, int flag);
 
+struct NiRefObject {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" int RadioManager_lambda_11b8970e_helper_func_cdecl(layout::BSPointerHandle_TESObjectREFR* self)
 {
     uint32_t value = self->iBits;
@@ -3745,8 +3750,7 @@ extern "C" int RadioManager_lambda_11b8970e_helper_func_cdecl(layout::BSPointerH
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
         if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
+            reinterpret_cast<NiRefObject*>(rc)->DeleteThis();
         }
     }
     return BSContainer::Continue;
@@ -11089,6 +11093,11 @@ struct Cls {
     void* unk00;
 };
 
+struct NiRefObject {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" int BSTSetBase_SetForEachConstShimFunctor_lambda_5013f851_operator_call(Cls* self, uint32_t* key)
 {
     void* rdi = self->unk00;
@@ -11104,8 +11113,7 @@ extern "C" int BSTSetBase_SetForEachConstShimFunctor_lambda_5013f851_operator_ca
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
         if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
+            reinterpret_cast<NiRefObject*>(rc)->DeleteThis();
         }
     }
     return BSContainer::Continue;
@@ -11616,7 +11624,7 @@ void* RangeInfo_scalar_deleting_dtor(RangeInfo* apArg1, int apArg2)
 namespace ns_ReceiverData_scalar_deleting_dtor {
 // Deletes an object that holds two small containers, the first at offset 0 and
 // the second at 8; the deleting destructor destroys both and returns the block
-// to the engine heap when the low flag bit is set.  src: reasoned name
+// to the engine heap when the low flag bit is set.  Original: (anonymous namespace)::ReceiverData::scalar deleting destructor. src: reasoned name
 struct Container { void* pad; };
 
 struct ReceiverData
@@ -14155,7 +14163,7 @@ namespace ns_IsPlayingOrPaused {
 bool BSSoundHandle_IsPlaying(void* value);
 bool BSSoundHandle_IsPaused(void* value);
 
-// src: reasoned; true when either test (BSSoundHandle_IsPlaying, then BSSoundHandle_IsPaused) holds. Name unknown.
+// src: reasoned; true when either test (BSSoundHandle_IsPlaying, then BSSoundHandle_IsPaused) holds.
 bool IsPlayingOrPaused(void* arHandle)
 {
     return BSSoundHandle_IsPlaying(arHandle) || BSSoundHandle_IsPaused(arHandle);
@@ -15455,7 +15463,7 @@ extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);
 
-// A reference-counted object hanging off each pool slot.  src: reasoned name
+// A reference-counted object hanging off each pool slot.  src: PDB 1.10.155 (name)
 struct BSActorPathingMessageQueue {
     long uiRefCount;  // +0x00
 };

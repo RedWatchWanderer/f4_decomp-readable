@@ -257,7 +257,7 @@ class BSSystemUtility {
 public:
     static BSSystemUtility& QInstance();
     virtual ~BSSystemUtility();
-    virtual void GetAuthID(const char** appAuthID, const char** appSize);
+    virtual void GetAuthenticationInfo(const char** appAuthID, const char** appSize);
 };
 
 class BSGameDataSystemUtility {
@@ -868,7 +868,7 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
             if (allAccepted) {
                 const char* strAuthID;
                 const char* AuthIDSize;
-                BSSystemUtility::QInstance().GetAuthID(&strAuthID, &AuthIDSize);
+                BSSystemUtility::QInstance().GetAuthenticationInfo(&strAuthID, &AuthIDSize);
                 if (!strAuthID || !*strAuthID) {
                     onLoginSuccess();
                 } else if (!CreationClub_bDoUnamePassLoginAfterEula) {
@@ -1126,7 +1126,7 @@ public:
     uint16_t sLen;
     uint16_t sMaxLen;
 };
-extern int BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* self, const char* apFormat, ...);
+extern int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* self, const char* apFormat, ...);
 
 class BSSystemFileStorage {
 public:
@@ -1273,7 +1273,7 @@ void CreationClub::HandleAsyncCallbackResults() {
                         if (sourceFile.IsGood() && manifestFile.IsGood()) {
                             const char* dataFolder = sCreationsInstallDirectory_uValue_str;
                             BSStaticStringT_260 strExtractPath;
-                            BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&strExtractPath, "%s%s", BSGameDataSystemUtility::QInstance().cDataPath, dataFolder);
+                            BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strExtractPath, "%s%s", BSGameDataSystemUtility::QInstance().cDataPath, dataFolder);
                             extractResult = BTar_Extract(sourceFile, strExtractPath.c_str(), 0, &manifestFile);
                         }
                     }

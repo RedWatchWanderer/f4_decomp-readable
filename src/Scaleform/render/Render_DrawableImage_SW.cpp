@@ -104,16 +104,17 @@ extern "C" ImageSwizzlerContext* Scaleform_Render_ImageSwizzlerContext_ctor(Imag
 }   // namespace ns_Scaleform_Render_ImageSwizzlerContext_ctor
 
 // @f4 0x1423fb960  Scaleform/render/Render_DrawableImage_SW.cpp:777
+// src: PDB 1.10.155 name Scaleform::Render::PerlinGenerator::CosInterpolate.
 
 // Interpolator that eases between two values along half a cosine wave.
 class CosineInterpolator
 {
 public:
-    float Interpolate(float from, float to, float t) const;
+    float CosInterpolate(float from, float to, float t) const;
 };
 
-// src: reasoned name (blend weight (1 - cos(t * pi)) / 2 between from and to).
-float CosineInterpolator::Interpolate(float from, float to, float t) const
+// description (ours): (blend weight (1 - cos(t * pi)) / 2 between from and to).
+float CosineInterpolator::CosInterpolate(float from, float to, float t) const
 {
     float weight = (1.0f - cosf(t * 3.14159265f)) * 0.5f;
     return (1.0f - weight) * from + weight * to;
@@ -1254,11 +1255,11 @@ struct DrawArguments;
 struct DrawDispatch
 {
     void* destructor;
-    void (*begin)(DrawContext*, DrawArguments*);
-    void (*render)(DrawContext*, DrawArguments*, uint32_t);
+    void (*Initialize)(DrawContext*, DrawArguments*);
+    void (*CacheScanline)(DrawContext*, DrawArguments*, uint32_t);
     void* end;
     void* reset;
-    void (*query)(DrawContext*, uint32_t*, DrawArguments*, uint32_t);
+    void (*GetPixelInScanline)(DrawContext*, uint32_t*, DrawArguments*, uint32_t);
 };
 
 struct DrawContext
@@ -1324,12 +1325,12 @@ void Scaleform_Render_DICommand_GetPixel32_ExecuteSW(DrawOperation* operation, c
     args.callback = 0;
     args.context = context;
 
-    context->dispatch->begin(context, &args);
-    args.context->dispatch->render(args.context, &args, operation->drawMode);
+    context->dispatch->Initialize(context, &args);
+    args.context->dispatch->CacheScanline(args.context, &args, operation->drawMode);
     if (operation->result)
     {
         uint32_t result;
-        args.context->dispatch->query(args.context, &result, &args, operation->queryKind);
+        args.context->dispatch->GetPixelInScanline(args.context, &result, &args, operation->queryKind);
         *operation->result = result;
     }
 }
@@ -1520,6 +1521,7 @@ void Scaleform_Render_DICommand_GetPixels_ExecuteSW(DICommand_GetPixels* apArg1,
 }   // namespace ns_Scaleform_Render_DICommand_GetPixels_ExecuteSW
 
 // @f4 0x1423fd420  Scaleform/render/Render_DrawableImage_SW.cpp:466
+// src: PDB 1.10.155 name Scaleform::Render::DICommand_Histogram::ExecuteSW.
 // src: PC_PDB_2019 0x1423fd420
 
 struct Dims {
@@ -1594,14 +1596,14 @@ struct Histogram {
     int y1;
     uint32_t* bins;
 
-    void compute(RenderTarget* rt, ImageInfo* info);
+    void ExecuteSW(RenderTarget* rt, ImageInfo* info);
 };
 
 static inline int minInt(int a, int b) {
     return a < b ? a : b;
 }
 
-void Histogram::compute(RenderTarget* rt, ImageInfo* info) {
+void Histogram::ExecuteSW(RenderTarget* rt, ImageInfo* info) {
     PixelAccessor* acc = rt->inner->GetTextureManager()->GetImageSwizzler();
     PixelCtx ctx;
     ctx.info = info;
@@ -3487,7 +3489,7 @@ float LatticeNoise::SampleSmoothed(int32_t gridX, int32_t gridY) const
 // @f4 0x142b365b0  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

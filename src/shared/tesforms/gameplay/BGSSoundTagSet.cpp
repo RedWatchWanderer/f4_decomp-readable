@@ -1356,11 +1356,12 @@ void* ConcreteFormFactory_BGSSoundTagSet_153_GetFormName(ConcreteFormFactory_BGS
 template BSTDefaultScatterTable<BSFixedString, BGSSoundDescriptorForm*>::TableEntry* BSTDefaultScatterTable<BSFixedString, BGSSoundDescriptorForm*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BSFixedString, BGSSoundDescriptorForm*>::TableEntry*);
 
 // @f4 0x1402e03f0  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSSoundTagSet factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSSoundTagSetFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSSoundTagSet_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
 }

@@ -171,7 +171,7 @@ void Scaleform_GFx_MovieImpl_RestoreViewport(MovieImpl* apThis)
 
 // @f4 0x142108f20  Scaleform/gfx/GFx_PlayerImpl.cpp:4968
 namespace ns_Scaleform_GFx_MovieImpl_ScheduleGC {
-// Scaleform_GFx_MovieImpl_ScheduleGC: calls virtual function 12 of the object held at +0x18.
+// Scaleform_GFx_MovieImpl_ScheduleGC: calls ScheduleGC of the object held at +0x18.
 // src: reasoned (name unknown)
 class ASMovieRootBase {
 public:
@@ -187,7 +187,7 @@ public:
     virtual void Unk09();
     virtual void Unk0A();
     virtual void Unk0B();
-    virtual void Unk0C();  // 60
+    virtual void ScheduleGC();  // 60
 };
 
 struct MovieImpl {
@@ -201,7 +201,7 @@ struct MovieImpl {
 
 void MovieImpl::Scaleform_GFx_MovieImpl_ScheduleGC()
 {
-    inner->Unk0C();
+    inner->ScheduleGC();
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_ScheduleGC
 
@@ -248,8 +248,8 @@ void MovieImpl::SetASMovieRoot(unsigned __int64 pasmgr)
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetASMovieRoot
 
 // @f4 0x142109000  Scaleform/gfx/GFx_PlayerImpl.h:775
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt2F80Mask40(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Scaleform::GFx::MovieImpl::SetActionErrorsSuppress; description (ours): sets or clears one field bit according to the requested state.
+void Scaleform_GFx_MovieImpl_SetActionErrorsSuppress(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[3040] |= 0x40;
     } else {
@@ -1419,8 +1419,8 @@ void Scaleform_GFx_MovieImpl_SetSafeRect(void* apThis, const Scaleform__GFx__Mov
 }
 
 // @f4 0x142109fd0  Scaleform/gfx/GFx_PlayerImpl.h:1216
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt2F80Mask4000(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Scaleform::GFx::MovieImpl::SetStageAutoOrients; description (ours): sets or clears one field bit according to the requested state.
+void Scaleform_GFx_MovieImpl_SetStageAutoOrients(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[3040] |= 0x4000;
     } else {
@@ -1743,8 +1743,8 @@ void Movie::SetVariableArraySize() { pASMovieRoot->target(); }
 }   // namespace ns_Scaleform_GFx_Movie_SetVariableArraySize
 
 // @f4 0x14210a210  Scaleform/gfx/GFx_PlayerImpl.h:768
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt2F80Mask4(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Scaleform::GFx::MovieImpl::SetVerboseAction; description (ours): sets or clears one field bit according to the requested state.
+void Scaleform_GFx_MovieImpl_SetVerboseAction(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[3040] |= 0x4;
     } else {
@@ -1801,7 +1801,8 @@ extern "C" void Scaleform_Render_ScreenToWorld_SetView(Scaleform_Render_ScreenTo
 }
 
 // @f4 0x14210a280  Scaleform/gfx/GFx_PlayerImpl.cpp:1321
-// The state a snapshot hands to the handler.  src: reasoned name
+// src: PDB 1.10.155 name Scaleform::GFx::MovieImpl::SetViewAlignment.
+// The state a snapshot hands to the handler.
 struct Snapshot {
     int32_t BufferWidth;
     int32_t BufferHeight;
@@ -1853,7 +1854,7 @@ public:
     virtual void slot50();
     virtual void slot58();
     virtual void takeSnapshot(const Snapshot& snapshot);
-    void update(uint32_t value);
+    void SetViewAlignment(uint32_t value);
 
     uint8_t padding[0x98];
     Snapshot mViewport;
@@ -1861,8 +1862,8 @@ public:
     uint32_t ViewAlignment;
 };
 
-// Records the new value, snapshots the state and hands it to the handler.  src: reasoned name
-void SnapshotSource::update(uint32_t value)
+// Records the new value, snapshots the state and hands it to the handler.
+void SnapshotSource::SetViewAlignment(uint32_t value)
 {
     this->ViewAlignment = value;
     Snapshot copy;
@@ -2339,7 +2340,7 @@ void Scaleform_GFx_MovieImpl_StopDragCharacter(layout::MovieImpl* self, uint64_t
 }
 
 // @f4 0x14210a860  Scaleform/gfx/GFx_PlayerImpl.cpp:4963
-// Scaleform_GFx_MovieImpl_SuspendGC: calls virtual function 11 of the object held at +0x18.
+// Scaleform_GFx_MovieImpl_SuspendGC: calls SuspendGC of the object held at +0x18.
 // src: reasoned (name unknown)
 class Inner_14210a860 {
 public:
@@ -2354,7 +2355,7 @@ public:
     virtual void Unk08();
     virtual void Unk09();
     virtual void Unk0A();
-    virtual void Unk0B();  // 58
+    virtual void SuspendGC();  // 58
 };
 
 struct Object_14210a860 {
@@ -2368,7 +2369,7 @@ struct Object_14210a860 {
 
 void Object_14210a860::Scaleform_GFx_MovieImpl_SuspendGC()
 {
-    inner->Unk0B();
+    inner->SuspendGC();
 }
 
 // @f4 0x14210a870  Scaleform/kernel/sf_alg.h:911
@@ -2477,7 +2478,7 @@ static __forceinline Node* NodeFromLink(void* link)
 }
 
 // Removes every table entry with the key, then notifies the list.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void MovieImpl::UnregisterFonts(void* pdefImpl)
 {
     uint64_t index = 0;

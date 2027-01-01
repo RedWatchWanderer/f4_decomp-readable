@@ -2745,8 +2745,8 @@ class TESLevItem;
 template void BSTDefaultScatterTable<BGSRefAlias const*, TESLevItem*>::TableKernel::NoOpFunctor(const BGSRefAlias* const&, TESLevItem* const&);
 
 // @f4 0x140585620  shared/tesforms/character/BGSRefAlias.h:461
-// src: REASONED returns the field address only when the tag has the expected value.
-uint16_t* GetOffset28IfWordAt20Equals0(layout::BGSRefAlias* fields) {
+// src: PDB 1.10.155 name BGSRefAlias::QConditionalFillData; description (ours): returns the field address only when the tag has the expected value.
+uint16_t* BGSRefAlias_QConditionalFillData(layout::BGSRefAlias* fields) {
     if (fields->eFillType == 0x0) {
         return reinterpret_cast<uint16_t*>(&fields->FillData);
     }
@@ -2828,8 +2828,8 @@ void* BGSRefAlias::BGSRefAlias_QCreatedFillData()
 }   // namespace ns_BGSRefAlias_QCreatedFillData
 
 // @f4 0x140585680  shared/tesforms/character/BGSRefAlias.h:425
-// src: REASONED returns the field address only when the tag has the expected value.
-uint16_t* GetOffset28IfWordAt20Equals4(layout::BGSRefAlias* fields) {
+// src: PDB 1.10.155 name BGSRefAlias::QCreatedFillData; description (ours): returns the field address only when the tag has the expected value.
+uint16_t* BGSRefAlias_QCreatedFillData_2(layout::BGSRefAlias* fields) {
     if (fields->eFillType == 0x4) {
         return reinterpret_cast<uint16_t*>(&fields->FillData);
     }
@@ -2854,8 +2854,8 @@ int32_t BGSRefAlias_QForcedEventData_Value::BGSRefAlias_QForcedEventData() const
 }
 
 // @f4 0x1405856a0  shared/tesforms/character/BGSRefAlias.h:358
-// src: REASONED returns the field address only when the tag has the expected value.
-uint16_t* GetOffset28IfWordAt20Equals1(layout::BGSRefAlias* fields) {
+// src: PDB 1.10.155 name BGSRefAlias::QForcedFillData; description (ours): returns the field address only when the tag has the expected value.
+uint16_t* BGSRefAlias_QForcedFillData(layout::BGSRefAlias* fields) {
     if (fields->eFillType == 0x1) {
         return reinterpret_cast<uint16_t*>(&fields->FillData);
     }
@@ -3036,8 +3036,8 @@ unsigned long long BGSRefAlias_QLinkedAliasArray(unsigned long long key)
 }   // namespace ns_BGSRefAlias_QLinkedAliasArray
 
 // @f4 0x140585830  shared/tesforms/character/BGSRefAlias.h:392
-// src: REASONED returns the field address only when the tag has the expected value.
-uint16_t* GetOffset28IfWordAt20Equals7(layout::BGSRefAlias* fields) {
+// src: PDB 1.10.155 name BGSRefAlias::QNearAliasFillData; description (ours): returns the field address only when the tag has the expected value.
+uint16_t* BGSRefAlias_QNearAliasFillData(layout::BGSRefAlias* fields) {
     if (fields->eFillType == 0x7) {
         return reinterpret_cast<uint16_t*>(&fields->FillData);
     }
@@ -3141,8 +3141,8 @@ uint16_t* GetOffset28IfWordAt20Equals6(layout::BGSRefAlias* fields) {
 }   // namespace ns_BGSRefAlias_QUniqueActorFillData
 
 // @f4 0x140585960  shared/tesforms/character/BGSRefAlias.h:452
-// src: REASONED returns the field address only when the tag has the expected value.
-uint16_t* GetOffset28IfWordAt20Equals6(uint16_t* fields) {
+// src: PDB 1.10.155 name BGSRefAlias::QUniqueActorFillData; description (ours): returns the field address only when the tag has the expected value.
+uint16_t* BGSRefAlias_QUniqueActorFillData(uint16_t* fields) {
     if (fields[16] == 0x6) {
         return fields + 20;
     }
@@ -3429,8 +3429,8 @@ template bool BSTDefaultScatterTable<BGSRefAlias const*, TESLevItem*>::TableBase
 extern uint8_t atexit_BGSRefAlias_AllContainersMap;
 void* atexit_atonexit(void*);
 
-void* init_BGSRefAlias_AllContainersMap(void) {
-    return atexit_atonexit(&atexit_BGSRefAlias_AllContainersMap);
+void init_BGSRefAlias_AllContainersMap(void) {
+    atexit_atonexit(&atexit_BGSRefAlias_AllContainersMap);
 }
 
 // @f4 0x1429d46b0  shared/tesforms/character/BGSRefAlias.cpp:63
@@ -3438,8 +3438,8 @@ namespace ns_init_BGSRefAlias_AllDisplayNamesMap {
 extern uint8_t atexit_BGSRefAlias_AllDisplayNamesMap;
 void* atexit_atonexit(void*);
 
-void* init_BGSRefAlias_AllDisplayNamesMap(void) {
-    return atexit_atonexit(&atexit_BGSRefAlias_AllDisplayNamesMap);
+void init_BGSRefAlias_AllDisplayNamesMap(void) {
+    atexit_atonexit(&atexit_BGSRefAlias_AllDisplayNamesMap);
 }
 }   // namespace ns_init_BGSRefAlias_AllDisplayNamesMap
 
@@ -3448,8 +3448,8 @@ namespace ns_init_BGSRefAlias_AllFactionArraysMap {
 extern uint8_t atexit_BGSRefAlias_AllFactionArraysMap;
 void* atexit_atonexit(void*);
 
-void* init_BGSRefAlias_AllFactionArraysMap(void) {
-    return atexit_atonexit(&atexit_BGSRefAlias_AllFactionArraysMap);
+void init_BGSRefAlias_AllFactionArraysMap(void) {
+    atexit_atonexit(&atexit_BGSRefAlias_AllFactionArraysMap);
 }
 }   // namespace ns_init_BGSRefAlias_AllFactionArraysMap
 
@@ -3458,8 +3458,8 @@ namespace ns_init_BGSBaseAlias_AllForceIntoMap {
 extern uint8_t atexit_BGSBaseAlias_AllForceIntoMap;
 void* atexit_atonexit(void*);
 
-void* init_BGSBaseAlias_AllForceIntoMap(void) {
-    return atexit_atonexit(&atexit_BGSBaseAlias_AllForceIntoMap);
+void init_BGSBaseAlias_AllForceIntoMap(void) {
+    atexit_atonexit(&atexit_BGSBaseAlias_AllForceIntoMap);
 }
 }   // namespace ns_init_BGSBaseAlias_AllForceIntoMap
 
@@ -3468,8 +3468,8 @@ namespace ns_init_BGSRefAlias_AllKeywordDataMap {
 extern uint8_t atexit_BGSRefAlias_AllKeywordDataMap;
 void* atexit_atonexit(void*);
 
-void* init_BGSRefAlias_AllKeywordDataMap(void) {
-    return atexit_atonexit(&atexit_BGSRefAlias_AllKeywordDataMap);
+void init_BGSRefAlias_AllKeywordDataMap(void) {
+    atexit_atonexit(&atexit_BGSRefAlias_AllKeywordDataMap);
 }
 }   // namespace ns_init_BGSRefAlias_AllKeywordDataMap
 
@@ -3478,8 +3478,8 @@ namespace ns_init_BGSRefAlias_AllLinkedAliasAMap {
 extern uint8_t atexit_BGSRefAlias_AllLinkedAliasAMap;
 void* atexit_atonexit(void*);
 
-void* init_BGSRefAlias_AllLinkedAliasAMap(void) {
-    return atexit_atonexit(&atexit_BGSRefAlias_AllLinkedAliasAMap);
+void init_BGSRefAlias_AllLinkedAliasAMap(void) {
+    atexit_atonexit(&atexit_BGSRefAlias_AllLinkedAliasAMap);
 }
 }   // namespace ns_init_BGSRefAlias_AllLinkedAliasAMap
 
@@ -3488,8 +3488,8 @@ namespace ns_init_BGSBaseAlias_AllLinkedExternalMap {
 extern uint8_t atexit_BGSBaseAlias_AllLinkedExternalMap;
 void* atexit_atonexit(void*);
 
-void* init_BGSBaseAlias_AllLinkedExternalMap(void) {
-    return atexit_atonexit(&atexit_BGSBaseAlias_AllLinkedExternalMap);
+void init_BGSBaseAlias_AllLinkedExternalMap(void) {
+    atexit_atonexit(&atexit_BGSBaseAlias_AllLinkedExternalMap);
 }
 }   // namespace ns_init_BGSBaseAlias_AllLinkedExternalMap
 
@@ -3498,8 +3498,8 @@ namespace ns_init_BGSRefAlias_AllOverridePacksMap {
 extern uint8_t atexit_BGSRefAlias_AllOverridePacksMap;
 void* atexit_atonexit(void*);
 
-void* init_BGSRefAlias_AllOverridePacksMap(void) {
-    return atexit_atonexit(&atexit_BGSRefAlias_AllOverridePacksMap);
+void init_BGSRefAlias_AllOverridePacksMap(void) {
+    atexit_atonexit(&atexit_BGSRefAlias_AllOverridePacksMap);
 }
 }   // namespace ns_init_BGSRefAlias_AllOverridePacksMap
 
@@ -3508,8 +3508,8 @@ namespace ns_init_BGSRefAlias_AllPackageArraysMap {
 extern uint8_t atexit_BGSRefAlias_AllPackageArraysMap;
 void* atexit_atonexit(void*);
 
-void* init_BGSRefAlias_AllPackageArraysMap(void) {
-    return atexit_atonexit(&atexit_BGSRefAlias_AllPackageArraysMap);
+void init_BGSRefAlias_AllPackageArraysMap(void) {
+    atexit_atonexit(&atexit_BGSRefAlias_AllPackageArraysMap);
 }
 }   // namespace ns_init_BGSRefAlias_AllPackageArraysMap
 
@@ -3518,8 +3518,8 @@ namespace ns_init_BGSRefAlias_AllSpellArraysMap {
 extern uint8_t atexit_BGSRefAlias_AllSpellArraysMap;
 void* atexit_atonexit(void*);
 
-void* init_BGSRefAlias_AllSpellArraysMap(void) {
-    return atexit_atonexit(&atexit_BGSRefAlias_AllSpellArraysMap);
+void init_BGSRefAlias_AllSpellArraysMap(void) {
+    atexit_atonexit(&atexit_BGSRefAlias_AllSpellArraysMap);
 }
 }   // namespace ns_init_BGSRefAlias_AllSpellArraysMap
 
@@ -3530,7 +3530,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRefAlias() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRefAlias() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3539,7 +3539,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRef
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRefAlias);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRefAlias);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRefAlias
 
@@ -3547,8 +3547,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRef
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSRefAlias(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSRefAlias(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429d4780  bsresource/bsresourcestreamer.h:162
@@ -3556,8 +3556,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRe
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRefAlias;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRefAlias(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRefAlias);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRefAlias(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRefAlias);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRefAlias
 
@@ -3566,8 +3566,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSRefAlias;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSRefAlias(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSRefAlias);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSRefAlias(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSRefAlias);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSRefAlias
 
@@ -3576,8 +3576,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRef
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRefAlias;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRefAlias(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRefAlias);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRefAlias(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRefAlias);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRefAlias
 
@@ -3586,8 +3586,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSRefAlias
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSRefAlias;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSRefAlias(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSRefAlias);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSRefAlias(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSRefAlias);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSRefAlias
 
@@ -3595,8 +3595,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSRefAlias(void) 
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSRefAlias;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSRefAlias(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSRefAlias);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSRefAlias(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSRefAlias);
 }
 
 // @f4 0x1429d47d0  bsresource/bsresourcestreamer.h:162
@@ -3604,8 +3604,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRefAlias {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRefAlias;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRefAlias(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRefAlias);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRefAlias(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRefAlias);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRefAlias
 
@@ -3628,8 +3628,8 @@ namespace ns_init_AllDeathItemMap {
 extern uint8_t atexit_AllDeathItemMap;
 void* atexit_atonexit(void*);
 
-void* init_AllDeathItemMap(void) {
-    return atexit_atonexit(&atexit_AllDeathItemMap);
+void init_AllDeathItemMap(void) {
+    atexit_atonexit(&atexit_AllDeathItemMap);
 }
 }   // namespace ns_init_AllDeathItemMap
 
@@ -3638,8 +3638,8 @@ namespace ns_init_AllForcedVoiceMap {
 extern uint8_t atexit_AllForcedVoiceMap;
 void* atexit_atonexit(void*);
 
-void* init_AllForcedVoiceMap(void) {
-    return atexit_atonexit(&atexit_AllForcedVoiceMap);
+void init_AllForcedVoiceMap(void) {
+    atexit_atonexit(&atexit_AllForcedVoiceMap);
 }
 }   // namespace ns_init_AllForcedVoiceMap
 
@@ -3679,10 +3679,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSRefAlias {
 extern float fHk2BSScaleSC_BGSRefAlias;
 extern float fBS2HkScaleSC_BGSRefAlias;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSRefAlias()
+void init_bhkConvert_fBS2HkScaleSC_BGSRefAlias()
 {
     fBS2HkScaleSC_BGSRefAlias = 1.0f / fHk2BSScaleSC_BGSRefAlias;
-    return 1.0f / fHk2BSScaleSC_BGSRefAlias;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSRefAlias
 
@@ -3762,7 +3761,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSRefAlias()
 
 // @f4 0x142b6da60
 namespace ns_atexit_BGSRefAlias_AllContainersMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSRefAlias::AllContainersMap'
 
 extern char BGSRefAlias_AllContainersMap_at_8;
 void BSTScatterTableBase_dtor_BGSRefAlias_TESContainer(void *object);
@@ -3771,7 +3770,7 @@ void atexit_BGSRefAlias_AllContainersMap() { BSTScatterTableBase_dtor_BGSRefAlia
 }   // namespace ns_atexit_BGSRefAlias_AllContainersMap
 
 // @f4 0x142b6da70
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSRefAlias::AllDisplayNamesMap'
 
 extern char BGSRefAlias_AllDisplayNamesMap_at_8;
 void BSTScatterTableBase_dtor_BGSMessage(void *object);
@@ -3780,7 +3779,7 @@ void atexit_BGSRefAlias_AllDisplayNamesMap() { BSTScatterTableBase_dtor_BGSMessa
 
 // @f4 0x142b6da80
 namespace ns_atexit_BGSRefAlias_AllFactionArraysMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSRefAlias::AllFactionArraysMap'
 
 extern char BGSRefAlias_AllFactionArraysMap_at_8;
 void BSTScatterTableBase_dtor_BGSRefAlias_TESFaction(void *object);
@@ -3790,7 +3789,7 @@ void atexit_BGSRefAlias_AllFactionArraysMap() { BSTScatterTableBase_dtor_BGSRefA
 
 // @f4 0x142b6da90
 namespace ns_atexit_BGSBaseAlias_AllForceIntoMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSBaseAlias::AllForceIntoMap'
 
 extern char BGSBaseAlias_AllForceIntoMap_at_8;
 void BSTScatterTableBase_dtor_BGSBaseAlias_uint(void *object);
@@ -3800,7 +3799,7 @@ void atexit_BGSBaseAlias_AllForceIntoMap() { BSTScatterTableBase_dtor_BGSBaseAli
 
 // @f4 0x142b6daa0
 namespace ns_atexit_BGSRefAlias_AllKeywordDataMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSRefAlias::AllKeywordDataMap'
 
 extern char BGSRefAlias_AllKeywordDataMap_at_8;
 void BSTScatterTableBase_dtor_BGSRefAlias_BGSKeywordForm(void *object);
@@ -3810,7 +3809,7 @@ void atexit_BGSRefAlias_AllKeywordDataMap() { BSTScatterTableBase_dtor_BGSRefAli
 
 // @f4 0x142b6dab0
 namespace ns_atexit_BGSRefAlias_AllLinkedAliasAMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSRefAlias::AllLinkedAliasAMap'
 
 extern char BGSRefAlias_AllLinkedAliasAMap_at_8;
 void BSTScatterTableBase_dtor_BGSRefAlias_BGSKeyword(void *object);
@@ -3820,7 +3819,7 @@ void atexit_BGSRefAlias_AllLinkedAliasAMap() { BSTScatterTableBase_dtor_BGSRefAl
 
 // @f4 0x142b6dac0
 namespace ns_atexit_BGSBaseAlias_AllLinkedExternalMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSBaseAlias::AllLinkedExternalMap'
 
 extern char BGSBaseAlias_AllLinkedExternalMap_at_8;
 void BSTScatterTableBase_dtor_BGSBaseAlias_BSTArray(void *object);
@@ -3830,7 +3829,7 @@ void atexit_BGSBaseAlias_AllLinkedExternalMap() { BSTScatterTableBase_dtor_BGSBa
 
 // @f4 0x142b6dad0
 namespace ns_atexit_BGSRefAlias_AllOverridePacksMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSRefAlias::AllOverridePacksMap'
 
 extern char BGSRefAlias_AllOverridePacksMap_at_8;
 void BSTScatterTableBase_dtor_BGSOverridePackCollection(void *object);
@@ -3840,7 +3839,7 @@ void atexit_BGSRefAlias_AllOverridePacksMap() { BSTScatterTableBase_dtor_BGSOver
 
 // @f4 0x142b6dae0
 namespace ns_atexit_BGSRefAlias_AllPackageArraysMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSRefAlias::AllPackageArraysMap'
 
 extern char BGSRefAlias_AllPackageArraysMap_at_8;
 void BSTScatterTableBase_dtor_TESPackage(void *object);
@@ -3850,7 +3849,7 @@ void atexit_BGSRefAlias_AllPackageArraysMap() { BSTScatterTableBase_dtor_TESPack
 
 // @f4 0x142b6daf0
 namespace ns_atexit_BGSRefAlias_AllSpellArraysMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSRefAlias::AllSpellArraysMap'
 
 extern char BGSRefAlias_AllSpellArraysMap_at_8;
 void BSTScatterTableBase_dtor_SpellItem(void *object);
@@ -3882,7 +3881,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142b6db60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRefAlias {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRefAlias()
 {
@@ -3891,7 +3890,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRefAlias
 
 // @f4 0x142b6db70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSRefAlias {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSRefAlias()
 {
@@ -3900,7 +3899,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSRe
 
 // @f4 0x142b6db80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRefAlias {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRefAlias()
 {
@@ -3909,7 +3908,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRefAlias(
 
 // @f4 0x142b6db90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSRefAlias {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSRefAlias()
 {
@@ -3918,7 +3917,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSRefAlias()
 
 // @f4 0x142b6dba0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSRefAlias {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSRefAlias()
 {
@@ -3927,7 +3926,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSRefAlias()
 
 // @f4 0x142b6dbb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRefAlias {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRefAlias()
 {
@@ -3935,7 +3934,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRefAlias()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRefAlias
 
 // @f4 0x142b6dbc0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSRefAlias::Type'
 
 extern char BGSRefAlias_Type;
 void BSFixedString_dtor(void *object);
@@ -3944,7 +3943,7 @@ void atexit_BGSRefAlias_Type() { BSFixedString_dtor(&BGSRefAlias_Type); }
 
 // @f4 0x142b6dbd0
 namespace ns_atexit_AllDeathItemMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllDeathItemMap'
 
 extern char AllDeathItemMap_at_8;
 void BSTScatterTableBase_dtor_BGSRefAlias_TESLevItem(void *object);
@@ -3954,7 +3953,7 @@ void atexit_AllDeathItemMap() { BSTScatterTableBase_dtor_BGSRefAlias_TESLevItem(
 
 // @f4 0x142b6dbe0
 namespace ns_atexit_AllForcedVoiceMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllForcedVoiceMap'
 
 extern char AllForcedVoiceMap_at_8;
 void BSTScatterTableBase_dtor_BGSVoiceType(void *object);

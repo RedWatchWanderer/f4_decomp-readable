@@ -836,7 +836,7 @@ hkbModifierGenerator::hkbModifierGenerator(hkFinishLoadedObjectFlag flag)
 
 // @f4 0x141ef01b0  Havok/behavior/behavior/generator/modifier/hkbModifierGenerator.h:25
 namespace ns_hkbModifierGenerator_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -876,7 +876,7 @@ void hkbModifierGenerator_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141ef0230  Havok/common/base/types/hkrefptr.inl:109

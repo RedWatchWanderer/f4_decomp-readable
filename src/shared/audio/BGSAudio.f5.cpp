@@ -11,7 +11,7 @@ extern "C" uint8_t fPipboyRadioMaxFrequency[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fPipboyRadioMaxFrequency'. src: reasoned name
 void RegisterGameSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -31,7 +31,7 @@ extern "C" uint8_t fPipboyRadioMinFrequency[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fPipboyRadioMinFrequency'. src: reasoned name
 void RegisterGameSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -51,7 +51,7 @@ extern "C" uint8_t fRadioStationFuzzyRange[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fRadioStationFuzzyRange'. src: reasoned name
 void RegisterGameSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -161,7 +161,7 @@ extern "C" uint8_t fSidechainThresholdMinDB[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fSidechainThresholdMinDB'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

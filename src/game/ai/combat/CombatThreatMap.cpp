@@ -820,7 +820,7 @@ struct PathingAgent;
 struct PathingSubjectDispatch
 {
     void (*otherMethods[182])();
-    PathingAgent* (*getAgent)(PathingSubject* subject);
+    PathingAgent* (*IsProjectile)(PathingSubject* subject);
 };
 
 struct PathingSubject
@@ -862,7 +862,7 @@ void CombatThreatProjectile::CombatThreatProjectile_Initialize(const CombatThrea
 {
     CombatThreat_Initialize(this, arThreatData);
     PathingSubject* subject = arThreatData.pThreat;
-    PathingAgent* pprojectile = subject->dispatch->getAgent(subject);
+    PathingAgent* pprojectile = subject->dispatch->IsProjectile(subject);
     hOwner = pprojectile->navigationId;
     if (pprojectile->dispatch->usesSpecialTraversal(pprojectile))
     {
@@ -7518,7 +7518,7 @@ void BSTDerivedCreator_CombatThreatProjectile_CombatObjectBase_Destroy(void*, Co
 
 // @f4 0x1410ad340  bscore/BSTScatterTable.h:211
 namespace ns_BSTScatterTableKernel_DestructEntry_CombatThreat {
-// An intrusively reference-counted object.  src: reasoned name
+// An intrusively reference-counted object.  src: PDB 1.10.155 (name)
 class CombatThreat
 {
 public:
@@ -8764,7 +8764,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142beaf60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatThreatMap {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatThreatMap()
 {
@@ -8773,7 +8773,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatThrea
 
 // @f4 0x142beaf70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatThreatMap {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatThreatMap()
 {
@@ -8781,7 +8781,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Comba
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatThreatMap
 
 // @f4 0x142beaf80
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatThreatMap()
 {
@@ -8789,7 +8789,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatThreat
 
 // @f4 0x142beaf90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatThreatMap {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatThreatMap()
 {
@@ -8798,7 +8798,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatThreatMa
 
 // @f4 0x142beafa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatThreatMap {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatThreatMap()
 {
@@ -8807,7 +8807,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatThreatMap()
 
 // @f4 0x142beaff0
 namespace ns_atexit_registerCombatThreatExplosion {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatThreatExplosion'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatThreatExplosion;
@@ -8820,7 +8820,7 @@ void atexit_registerCombatThreatExplosion()
 
 // @f4 0x142beb000
 namespace ns_atexit_registerCombatThreatLOF {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatThreatLOF'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatThreatLOF;
@@ -8833,7 +8833,7 @@ void atexit_registerCombatThreatLOF()
 
 // @f4 0x142beb010
 namespace ns_atexit_registerCombatThreatMelee {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatThreatMelee'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatThreatMelee;
@@ -8846,7 +8846,7 @@ void atexit_registerCombatThreatMelee()
 
 // @f4 0x142beb020
 namespace ns_atexit_registerCombatThreatProjectile {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatThreatProjectile'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatThreatProjectile;

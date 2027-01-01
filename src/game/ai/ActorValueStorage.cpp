@@ -52,8 +52,8 @@ extern "C" TargetStruct* Modifiers_operator_assign(TargetStruct* dest, TargetStr
 }
 
 // @f4 0x140e25880  game/ai/ActorValueStorage.cpp:67
-// src: reasoned - sums the first three scalar float components in order.
-float SumThreeFloatComponents(const float* values)
+// src: PDB 1.10.155 name Modifiers::GetSum; description (ours): sums the first three scalar float components in order.
+float Modifiers_GetSum(const float* values)
 {
     __m128 sum = _mm_load_ss(values);
     sum = _mm_add_ss(sum, _mm_load_ss(values + 1));
@@ -592,7 +592,7 @@ public:
     }
 };
 
-// src: reasoned name (the write lock protects the record arrays)
+// src: PDB 1.10.155 (name) (the write lock protects the record arrays)
 class ActorValueStorage {
 public:
     void ActorValueStorage_DeleteModifiers(const TESForm* form);
@@ -668,7 +668,7 @@ struct WriteLockGuard
     }
 };
 
-// src: reasoned name — rebuilds a cache under the write lock.
+// src: PDB 1.10.155 (name) — rebuilds a cache under the write lock.
 void ActorValueStorage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     ThreadFlagGuard flag(0x65);
@@ -1495,7 +1495,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_ActorValueStorage()
 
 // @f4 0x142bdf3a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorValueStorage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorValueStorage()
 {

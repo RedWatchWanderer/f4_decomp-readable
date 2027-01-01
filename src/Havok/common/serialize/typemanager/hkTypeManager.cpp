@@ -18,6 +18,8 @@
 #include "types/hkFreeList.h"
 #include "types/hkLegacyType.h"
 
+class Dummy;
+
 // @f4 0x141935b30  Havok/common/serialize/typemanager/hkTypeManager.cpp:88
 namespace ns_hkTypeManager_Type_findTerminal {
 struct hkTypeManager
@@ -1716,7 +1718,7 @@ void hkTypeManager_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141937a00
@@ -1944,11 +1946,11 @@ const char* hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_inser
 }   // namespace ns_hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_insert
 
 // @f4 0x141938010  Havok/common/base/container/stringmap/hkstringmap.h:161
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, Dummy*);
 
-void* hkStringMap_hkTypeManager_Type_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
+void* hkStringMap_hkTypeManager_Type_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2, Dummy* i)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2, i);
     return apArg2;
 }
 

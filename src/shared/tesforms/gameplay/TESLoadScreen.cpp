@@ -1014,11 +1014,12 @@ void* ConcreteFormFactory_TESLoadScreen_84_GetFormName(ConcreteFormFactory_TESLo
 }   // namespace ns_ConcreteFormFactory_TESLoadScreen_84_GetFormName
 
 // @f4 0x1404e05b0  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: TESLoadScreen factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetTESLoadScreenFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_TESLoadScreen_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
 }
@@ -1143,7 +1144,7 @@ extern "C" float vBS2HkScaleSC_TESLoadScreen;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESLoadScreen;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESLoadScreen;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESLoadScreen()
 {
     float v = fBS2HkScaleSC_TESLoadScreen;
@@ -1159,7 +1160,7 @@ extern "C" float vHk2BSScaleSC_TESLoadScreen;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESLoadScreen;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESLoadScreen;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESLoadScreen()
 {
     float v = fHk2BSScaleSC_TESLoadScreen;
@@ -1172,7 +1173,7 @@ void init_bhkConvert_vHk2BSScaleSC_TESLoadScreen()
 // @f4 0x142b6c3c0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

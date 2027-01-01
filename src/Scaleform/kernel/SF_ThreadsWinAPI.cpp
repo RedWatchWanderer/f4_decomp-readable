@@ -1284,7 +1284,7 @@ struct Thread
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4(int);
+    virtual void OnExit(int);
 };
 
 extern void* Scaleform_ThreadList_pRunningThreads;
@@ -1294,7 +1294,7 @@ void endthreadex(int);
 
 void Scaleform_Thread_Exit(Thread* apArg1, int exitCode)
 {
-    apArg1->vf4(exitCode);
+    apArg1->OnExit(exitCode);
     Scaleform_Thread_FinishAndRelease(apArg1);
     Scaleform_ThreadList_removeThread(Scaleform_ThreadList_pRunningThreads, apArg1);
     endthreadex(exitCode);

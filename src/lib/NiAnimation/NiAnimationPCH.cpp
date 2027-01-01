@@ -186,7 +186,7 @@ void init_DEG_90_NiAnimationPCH()
 }
 
 // @f4 0x142bfe1f0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Generic_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Generic_object;
@@ -197,7 +197,7 @@ void atexit_std_Error_objects_int_Generic_object_NiAnimationPCH()
 }
 
 // @f4 0x142bfe200
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Iostream_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Iostream_object;
@@ -208,7 +208,7 @@ void atexit_std_Error_objects_int_Iostream_object_NiAnimationPCH()
 }
 
 // @f4 0x142bfe210
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_System_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_System_object;

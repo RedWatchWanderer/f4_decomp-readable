@@ -3841,7 +3841,7 @@ struct Values
     float* afReturnValue;
 };
 
-bool BGSInventoryItem_IsEquipped_uint(Ref* ref, void* arg) throw();
+bool BGSInventoryItem_IsEquipped(Ref* ref, void* arg) throw();
 
 struct Cond
 {
@@ -3852,7 +3852,7 @@ struct Cond
 
 int Cond::TESConditionFunctions_lambda_d6a1dcb5_operator_call(Ref* arItem)
 {
-    if (!BGSInventoryItem_IsEquipped_uint(arItem, 0))
+    if (!BGSInventoryItem_IsEquipped(arItem, 0))
         return BSContainer::Continue;
     Values* v = arFunctor;
     Actor* actor = arItem->actor;

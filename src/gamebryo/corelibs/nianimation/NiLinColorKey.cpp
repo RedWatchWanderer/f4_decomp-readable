@@ -79,13 +79,14 @@ void NiLinColorKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int
 }
 
 // @f4 0x141c4e590  gamebryo/corelibs/nianimation/NiLinColorKey.cpp:127
+// src: PDB 1.10.155 name NiLinColorKey::SaveToStream.
 struct Element20 { uint32_t v[5]; };
 void NiColorKey_SaveBinary(void* self, Element20* e);
-void ProcessElements(void* stream, Element20* pkKeys, uint32_t uiNumKeys) { for (uint32_t i = 0; i < uiNumKeys; i++) NiColorKey_SaveBinary(stream, pkKeys + i); }
+void NiLinColorKey_SaveToStream(void* stream, Element20* pkKeys, uint32_t uiNumKeys) { for (uint32_t i = 0; i < uiNumKeys; i++) NiColorKey_SaveBinary(stream, pkKeys + i); }
 
 // @f4 0x141c4e5f0  gamebryo/corelibs/nianimation/NiLinColorKey.cpp:37
 namespace ns_NiLinColorKey_Copy {
-// Same code as 0x1420863b0 (matched). Original name unknown.
+// Same code as 0x1420863b0 (matched). Original: NiLinColorKey::Copy
 
 void NiLinColorKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
 {
@@ -184,7 +185,7 @@ void* NiLinColorKeyautoloader_ctor(NiLinColorKeyautoloader* apArg1)
 }   // namespace ns_NiLinColorKeyautoloader_ctor
 
 // @f4 0x141c4ea10  gamebryo/corelibs/nianimation/NiLinColorKey.inl:28
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: NiLinColorKey::Equal
 void NiColorKey_Equal();
 
 void NiLinColorKey_Equal(void)

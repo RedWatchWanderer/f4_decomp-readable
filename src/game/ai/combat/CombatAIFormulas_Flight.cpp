@@ -94,7 +94,7 @@ float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatHoverChanceMin_uValue_str;
 extern float fCombatHoverChanceMax_uValue_str;
 
-// src: reasoned name (passes the float at offset 0xC0 of the object Actor_GetCombatStyle returns, with the two global limits
+// src: PDB 1.10.155 (name) (passes the float at offset 0xC0 of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatHoverChanceMin_uValue_str and fCombatHoverChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcHoverChance(Actor* object)
 {
@@ -174,7 +174,7 @@ float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatPerchAttackChanceMin_uValue_str;
 extern float fCombatPerchAttackChanceMax_uValue_str;
 
-// src: reasoned name (passes the float at offset 0xD4 of the object Actor_GetCombatStyle returns, with the two global limits
+// src: PDB 1.10.155 (name) (passes the float at offset 0xD4 of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatPerchAttackChanceMin_uValue_str and fCombatPerchAttackChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcPerchAttackChance(Actor* object)
 {
@@ -213,7 +213,7 @@ float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatFlyingAttackChanceMin_uValue_str;
 extern float fCombatFlyingAttackChanceMax_uValue_str;
 
-// src: reasoned name (passes the float at offset 0xDC of the object Actor_GetCombatStyle returns, with the two global limits
+// src: PDB 1.10.155 (name) (passes the float at offset 0xDC of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatFlyingAttackChanceMin_uValue_str and fCombatFlyingAttackChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcFlyingAttackChance(Actor* object)
 {
@@ -484,7 +484,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatAIFormulas_Flight()
 // @f4 0x142bee0e0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -498,7 +498,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bee140
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Flight()
 {
@@ -506,7 +506,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFor
 
 // @f4 0x142bee150
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Flight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Flight()
 {
@@ -515,7 +515,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIForm
 
 // @f4 0x142bee160
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Flight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Flight()
 {

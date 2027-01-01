@@ -12,7 +12,7 @@ void cleanupLoadedObjecthclBlendSomeVerticesOperatorBlendEntry()
 
 // @f4 0x141df5670  Havok/cloth/cloth/classes/reflections/hclBlendSomeVerticesOperatorReflection.cpp:141
 namespace ns_cleanupLoadedObjecthclBlendSomeVerticesOperator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclBlendSomeVerticesOperator;
 

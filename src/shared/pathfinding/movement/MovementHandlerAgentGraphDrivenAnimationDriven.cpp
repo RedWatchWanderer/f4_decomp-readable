@@ -290,9 +290,17 @@ struct TargetObject
     void** vtable;
 };
 
+struct BSPathingStreamWrite {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void DoWrite(uint32_t);
+};
+
 void MovementHandlerAgentGraphDrivenAnimationDriven_SaveGame(SourceObject* source, TargetObject* arStream)
 {
-    ((void (*)(TargetObject*, uint32_t))arStream->vtable[4])(arStream, source->State);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(source->State);
 }
 
 // @f4 0x140282ed0  shared/pathfinding/movement/MovementHandlerAgentGraphDrivenAnimationDriven.cpp:160
@@ -857,14 +865,14 @@ struct IMovementState {
     virtual void s6();
     virtual void s7();
     virtual void s8();
-    virtual void s9();
+    virtual void DoGetMovementRotation();
 };
 
 
 void IMovementState_GetMovementRotation(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((IMovementState*)((__int64)(self)))->s9();
+    ((IMovementState*)((__int64)(self)))->DoGetMovementRotation();
     return;
 }
 }   // namespace ns_IMovementState_GetMovementRotation
@@ -880,14 +888,14 @@ struct IMovementState {
     virtual void s5();
     virtual void s6();
     virtual void s7();
-    virtual void s8();
+    virtual void DoGetRotationSpeed();
 };
 
 
 void IMovementState_GetRotationSpeed(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((IMovementState*)((__int64)(self)))->s8();
+    ((IMovementState*)((__int64)(self)))->DoGetRotationSpeed();
     return;
 }
 }   // namespace ns_IMovementState_GetRotationSpeed
@@ -899,7 +907,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mov
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentGraphDrivenAnimation() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentGraphDrivenAnimation() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -908,7 +916,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Moveme
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentGraphDrivenAnimation);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentGraphDrivenAnimation);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentGraphDrivenAnimation
 
@@ -917,8 +925,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Movem
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentGraphDrivenAnimation;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentGraphDrivenAnimation(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentGraphDrivenAnimation);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentGraphDrivenAnimation(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentGraphDrivenAnimation);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentGraphDrivenAnimation
 
@@ -927,8 +935,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Moveme
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentGraphDrivenAnimation;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentGraphDrivenAnimation(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentGraphDrivenAnimation);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentGraphDrivenAnimation(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentGraphDrivenAnimation);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentGraphDrivenAnimation
 
@@ -1010,7 +1018,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -1027,7 +1035,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b61870
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentGraphDrivenAnimation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentGraphDrivenAnimation()
 {
@@ -1036,7 +1044,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHan
 
 // @f4 0x142b61880
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentGraphDrivenAnimation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentGraphDrivenAnimation()
 {
@@ -1044,7 +1052,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHand
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentGraphDrivenAnimation
 
 // @f4 0x142b61890
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementHandlerAgentGraphDrivenAnimationDriven'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementHandlerAgentGraphDrivenAnimationDriven;
@@ -1056,7 +1064,7 @@ void atexit_autoRegisterMovementHandlerAgentGraphDrivenAnimationDriven()
 
 // @f4 0x142b618a0
 namespace ns_atexit_MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementHandlerAgentGraphDrivenAnimationDriven::QClassAgentType::typeString'
 
 extern char typeString_MovementHandlerAgentGraphDrivenAnimation;
 void BSFixedString_dtor(void *object);

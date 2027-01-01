@@ -129,7 +129,7 @@ public:
     void* m_allocator;     // 0x118
 };
 
-int FormatFixedString260(FixedStringBuffer260* buffer, const char* format, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(FixedStringBuffer260* buffer, const char* format, ...);
 
 int FilePathUtilities_Join(const char* directory, const char* fileName, FixedStringBuffer260* path);
 
@@ -141,7 +141,7 @@ void AnimationSpeedInformationSingleton_QueueSpeedInformationForSubgraph(const S
     FixedStringBuffer260 identifierFilename;
     FixedStringBuffer260 filePath;
 
-    FormatFixedString260(&identifierFilename, "%llu.txt", arIdentifierC->ulIdentifier);
+    BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&identifierFilename, "%llu.txt", arIdentifierC->ulIdentifier);
     FilePathUtilities_Join("Meshes\\AnimTextData\\AnimationSpeedInfo", identifierFilename.c_str(), &filePath);
     BShkbHkxDB_QueuedHandles_AddRequest(arQueuedHandles, filePath.c_str(), 0, &AnimationSpeedInformationDBDataNameSC);
 }
@@ -878,7 +878,7 @@ extern "C" void BSReadWriteLock_LockForRead(BSSpinLock* lock);
 extern "C" void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* text, uint32_t seed);
 
-// An interned-string key.  src: reasoned name
+// An interned-string key.  src: PDB 1.10.155 (name)
 struct SubgraphIdentifier
 {
     void* ulIdentifier;  // 0x00
@@ -923,7 +923,7 @@ struct ScopedLock
     BSSpinLock* m_pLock;
 };
 
-// src: reasoned name — looks the key up under the map's lock and returns its value.
+// src: PDB 1.10.155 (name) — looks the key up under the map's lock and returns its value.
 uint64_t AnimationSpeedInformationHelperSingleton::GetSpeedInformationForSubgraph(const SubgraphIdentifier* arIdentifierC)
 {
     ScopedLock guard(&InternalsLock);
@@ -1246,7 +1246,7 @@ void init_registerAnimationSpeedInformationDBData(void)
 }   // namespace ns_init_registerAnimationSpeedInformationDBData
 
 // @f4 0x142bfc470
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationSpeedInformationSingleton()
 {
@@ -1254,7 +1254,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationSpeedInformationSingl
 
 // @f4 0x142bfc480
 namespace ns_atexit_AnimationSpeedInformationDBDataNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AnimationSpeedInformationDBDataNameSC'
 
 extern char AnimationSpeedInformationDBDataNameSC;
 void BSFixedString_dtor(void *object);
@@ -1264,7 +1264,7 @@ void atexit_AnimationSpeedInformationDBDataNameSC() { BSFixedString_dtor(&Animat
 
 // @f4 0x142bfc490
 namespace ns_atexit_registerAnimationSpeedInformationDBData {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerAnimationSpeedInformationDBData'
 
 extern char IBSTCreator_BSAnimationDBData_vftable;
 extern void* registerAnimationSpeedInformationDBData;

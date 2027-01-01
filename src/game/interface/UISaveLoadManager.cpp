@@ -292,10 +292,11 @@ void UISaveLoadManager::ResetSaveList()
 }   // namespace ns_UISaveLoadManager_ResetSaveList
 
 // @f4 0x1412bc200  game/interface/UISaveLoadManager.cpp:191
+// src: PDB 1.10.155 name UISaveLoadManager::PerformSaveValidityChecks.
 typedef void (*CallbackFunc)();
 
-// src: reasoned name; calls the given callback if there is one and always reports success
-bool InvokeOptionalCallback(void* a_context, CallbackFunc apWinCallback)
+// description (ours): calls the given callback if there is one and always reports success
+bool UISaveLoadManager_PerformSaveValidityChecks(void* a_context, CallbackFunc apWinCallback)
 {
     if (apWinCallback)
         apWinCallback();
@@ -1338,7 +1339,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_U
 // @f4 0x142ad13a0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -1401,7 +1402,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UISaveLoadManager
 
 // @f4 0x142bf68d0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UISaveLoadManager()
 {
@@ -1409,7 +1410,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UISaveLoadM
 
 // @f4 0x142bf68e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UISaveLoadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UISaveLoadManager()
 {

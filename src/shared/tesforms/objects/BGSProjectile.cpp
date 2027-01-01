@@ -2648,7 +2648,7 @@ extern "C" float vBS2HkScaleSC_BGSProjectile;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSProjectile;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSProjectile;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSProjectile()
 {
     float v = fBS2HkScaleSC_BGSProjectile;
@@ -2664,7 +2664,7 @@ extern "C" float vHk2BSScaleSC_BGSProjectile;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSProjectile;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSProjectile;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSProjectile()
 {
     float v = fHk2BSScaleSC_BGSProjectile;
@@ -2695,7 +2695,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142b63490
 namespace ns_atexit_DefaultRicochetSound_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'DefaultRicochetSound_DO'
 
 extern char DefaultRicochetSound_DO;
 void BGSDefaultObject_dtor(void *object);

@@ -9605,7 +9605,7 @@ void* hkgpMeshInternals_Ring_operator_new()
 
 // @f4 0x141962690  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.h:105
 namespace ns_hkgpMesh_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -9837,7 +9837,7 @@ void hkgpAbstractMesh_operator_delete_hkgpTriangulatorType(GameObject* object, u
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141962910  Havok/common/internal/geometryprocessing/abstractmesh/hkgpabstractmesh.h:147
@@ -9853,7 +9853,7 @@ void hkgpAbstractMesh_operator_delete_hkgpMeshBase(GameObject* p, uint64_t nbyte
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkgpAbstractMesh_operator_delete_hkgpMeshBase
 
@@ -9870,7 +9870,7 @@ void hkgpTriangulatorType_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkgpTriangulatorType_operator_delete
 
@@ -9982,7 +9982,7 @@ void hkgpMesh_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkgpMesh_operator_delete
 
@@ -9999,7 +9999,7 @@ void hkgpTriangulatorBase_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkgpTriangulatorBase_operator_delete
 
@@ -18302,7 +18302,7 @@ struct PoolEntry {
 // The block allocator's virtual table.  src: reasoned name
 struct AllocatorVTable {
     void* pad000[0x10 / 8];
-    void (*releaseNode)(void* allocator, void* node, uint32_t size);  // 0x10
+    void (*blockFree)(void* allocator, void* node, uint32_t size);  // 0x10
     void* pad018;
     void (*releaseBlock)(void* allocator, void* block, uint32_t size);  // 0x20
 };
@@ -18336,7 +18336,7 @@ void hkGeometryProcessing_PoolAllocator_release_hkgpTriangulatorBase(PoolOwner**
             *head = owner->next;
         if (owner->next != NULL)
             owner->next->prev = owner->prev;
-        hkContainerHeapAllocator_s_alloc.vtable->releaseNode(&hkContainerHeapAllocator_s_alloc, owner, 0x620);
+        hkContainerHeapAllocator_s_alloc.vtable->blockFree(&hkContainerHeapAllocator_s_alloc, owner, 0x620);
     }
 }
 }   // namespace ns_hkGeometryProcessing_PoolAllocator_release_hkgpTriangulatorBase
@@ -18438,7 +18438,7 @@ struct MeshAllocatorVtable
 {
     void* m_unused0;
     void* m_unused1;
-    void (*m_blockFree)(void* allocator, void* block, unsigned int size);
+    void (*blockFree)(void* allocator, void* block, unsigned int size);
 };
 
 struct AllocatorObject
@@ -18472,7 +18472,7 @@ void hkgpAbstractMeshDefinitions_List::hkgpAbstractMeshDefinitions_List_reset_hk
                 m_firstPool = next;
             if (pool->m_links[1] != nullptr)
                 pool->m_links[1]->m_links[0] = pool->m_links[0];
-            hkContainerHeapAllocator_s_alloc.m_vtable->m_blockFree(&hkContainerHeapAllocator_s_alloc, pool, 0xc20);
+            hkContainerHeapAllocator_s_alloc.m_vtable->blockFree(&hkContainerHeapAllocator_s_alloc, pool, 0xc20);
         }
     }
     m_used = nullptr;
@@ -18579,7 +18579,7 @@ struct MeshAllocatorVtable
 {
     void* m_unused0;
     void* m_unused1;
-    void (*m_blockFree)(void* allocator, void* block, unsigned int size);
+    void (*blockFree)(void* allocator, void* block, unsigned int size);
 };
 
 struct AllocatorObject
@@ -18615,7 +18615,7 @@ void hkgpAbstractMeshDefinitions_List::hkgpAbstractMeshDefinitions_List_reset_hk
                 m_firstPool = next;
             if (pool->m_links[1] != nullptr)
                 pool->m_links[1]->m_links[0] = pool->m_links[0];
-            hkContainerHeapAllocator_s_alloc.m_vtable->m_blockFree(&hkContainerHeapAllocator_s_alloc, pool, 0xe20);
+            hkContainerHeapAllocator_s_alloc.m_vtable->blockFree(&hkContainerHeapAllocator_s_alloc, pool, 0xe20);
         }
     }
     m_used = nullptr;

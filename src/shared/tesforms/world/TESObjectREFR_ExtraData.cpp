@@ -81,6 +81,8 @@
 #include "BSTScrapHashMap.h"
 #include "BSTScatterTable.h"
 
+namespace TESObjectACTIDefs { struct RadioReceiverData; }
+
 // @f4 0x14047ba30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectREFR_ExtraData_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -986,7 +988,7 @@ void TESObjectREFR::TESObjectREFR_SetRadioMaxWeakSignalDistance(float afVal)
 
 // @f4 0x14047cfc0  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:777
 namespace ns_TESObjectREFR_GetRadioMaxWeakSignalDistance {
-// The locked container owned by the target.  src: reasoned name
+// The locked container owned by the target.  src: PDB 1.10.155 (name)
 struct ExtraDataList {
     char pad00[8];
     unsigned char ExtraData[0x18];      // +0x08
@@ -994,7 +996,7 @@ struct ExtraDataList {
     BSSpinLock ExtraRWLock;   // +0x20
 };
 
-// The owner of the locked container.  src: reasoned name
+// The owner of the locked container.  src: PDB 1.10.155 (name)
 struct TESObjectREFR {
     char pad00[0x100];
     ExtraDataList* spExtraList;  // +0x100
@@ -1029,7 +1031,7 @@ struct LockGuard {
 };
 
 // Reads the holder's float value while holding its lock.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 float TESObjectREFR::GetRadioMaxWeakSignalDistance()
 {
     ExtraDataList* holder = spExtraList;
@@ -1056,22 +1058,22 @@ struct Target
     bool IsBit4() const { return (flags >> 4) & 1; }
 };
 
-void TESObjectACTI_QReceiverData(Target* target);
+void TESObjectACTI_QReceiverData(Target* target, TESObjectACTIDefs::RadioReceiverData&);
 
 struct TESObjectREFR
 {
     char pad00[0xe0];
     Target* data_pObjectReference;   // 0xe0
 
-    bool TESObjectREFR_GetBaseReceiverData();
+    bool TESObjectREFR_GetBaseReceiverData(TESObjectACTIDefs::RadioReceiverData& arOutData);
 };
 
-bool TESObjectREFR::TESObjectREFR_GetBaseReceiverData()
+bool TESObjectREFR::TESObjectREFR_GetBaseReceiverData(TESObjectACTIDefs::RadioReceiverData& arOutData)
 {
     Target* pbaseObj = data_pObjectReference;
     if (pbaseObj && pbaseObj->cFormType == 0x1b && pbaseObj->IsBit4())
     {
-        TESObjectACTI_QReceiverData(pbaseObj);
+        TESObjectACTI_QReceiverData(pbaseObj, arOutData);
         return true;
     }
     return false;
@@ -2314,7 +2316,7 @@ namespace ns_TESObjectREFR_SetOwner {
 struct RefCounted;
 struct RefCountedVtbl {
     void* f00;
-    void (*Release)(__int64 self); // +0x08 (takes the object address as an integer)
+    void (*DeleteThis)(__int64 self); // +0x08 (takes the object address as an integer)
 };
 struct RefCounted {
     RefCountedVtbl* vtbl; // +0x00
@@ -2323,7 +2325,7 @@ struct RefCounted {
 struct TESObjectREFR;
 struct NodeVtbl {
     void* f00[13];
-    int (*SetFlag)(TESObjectREFR* self, int flag); // +0x68
+    int (*AddChange)(TESObjectREFR* self, int flag); // +0x68
 };
 struct TESObjectREFR {
     NodeVtbl* vtbl;    // +0x00
@@ -2343,7 +2345,7 @@ void GetLinkedDoorFromTeleportData_DoorTeleportData_BSPointerHandleSmartPointer(
 void TESObjectREFR::SetOwner(__int64 apOwner)
 {
     ExtraDataList_SetOwnership(spExtraList, apOwner, 0);
-    vtbl->SetFlag(this, 64);
+    vtbl->AddChange(this, 64);
     __int64 source = ExtraDataList_GetTeleport(spExtraList);
 
     TESObjectREFR* linked;
@@ -2356,10 +2358,10 @@ void TESObjectREFR::SetOwner(__int64 apOwner)
     }
     if (linked) {
         ExtraDataList_SetOwnership(linked->spExtraList, 0, 0);
-        linked->vtbl->SetFlag(linked, 64);
+        linked->vtbl->AddChange(linked, 64);
         RefCounted* handle = &linked->handle;
         if ((_InterlockedDecrement(&handle->refCount) & 1023) == 0)
-            handle->vtbl->Release((__int64)handle); // Q14: tail call through a vtable function pointer; a pointer argument would cost the tail call
+            handle->vtbl->DeleteThis((__int64)handle); // Q14: tail call through a vtable function pointer; a pointer argument would cost the tail call
     }
 }
 }   // namespace ns_TESObjectREFR_SetOwner
@@ -2369,7 +2371,7 @@ namespace ns_TESObjectREFR_SetGlobal {
 struct RefCounted;
 struct RefCountedVtbl {
     void* f00;
-    void (*Release)(__int64 self); // +0x08 (takes the object address as an integer)
+    void (*DeleteThis)(__int64 self); // +0x08 (takes the object address as an integer)
 };
 struct RefCounted {
     RefCountedVtbl* vtbl; // +0x00
@@ -2378,7 +2380,7 @@ struct RefCounted {
 struct TESObjectREFR;
 struct NodeVtbl {
     void* f00[13];
-    int (*SetFlag)(TESObjectREFR* self, int flag); // +0x68
+    int (*AddChange)(TESObjectREFR* self, int flag); // +0x68
 };
 struct TESObjectREFR {
     NodeVtbl* vtbl;    // +0x00
@@ -2398,7 +2400,7 @@ void GetLinkedDoorFromTeleportData_DoorTeleportData_BSPointerHandleSmartPointer(
 void TESObjectREFR::SetGlobal(__int64 apGlobal)
 {
     ExtraDataList_SetGlobal(spExtraList, apGlobal);
-    vtbl->SetFlag(this, 64);
+    vtbl->AddChange(this, 64);
     __int64 source = ExtraDataList_GetTeleport(spExtraList);
 
     TESObjectREFR* linked;
@@ -2411,10 +2413,10 @@ void TESObjectREFR::SetGlobal(__int64 apGlobal)
     }
     if (linked) {
         ExtraDataList_SetGlobal(linked->spExtraList, 0);
-        linked->vtbl->SetFlag(linked, 64);
+        linked->vtbl->AddChange(linked, 64);
         RefCounted* handle = &linked->handle;
         if ((_InterlockedDecrement(&handle->refCount) & 1023) == 0)
-            handle->vtbl->Release((__int64)handle); // Q14: tail call through a vtable function pointer; a pointer argument would cost the tail call
+            handle->vtbl->DeleteThis((__int64)handle); // Q14: tail call through a vtable function pointer; a pointer argument would cost the tail call
     }
 }
 }   // namespace ns_TESObjectREFR_SetGlobal
@@ -2886,7 +2888,7 @@ void TESObjectREFR::SetActorCause(ActorCause* apActorCause)
 
 BSExtraData* GetActorCauseExtraData(const ExtraDataList* list);
 
-// The extra data this getter returns: its payload at +0x18.  src: reasoned name (registry getter)
+// The extra data this getter returns: its payload at +0x18.  src: PDB 1.10.155 (name) (registry getter)
 struct ExtraActorCause {
     char unknown000[0x18];
     ActorCause* spActorCause;
@@ -3559,12 +3561,12 @@ public:
 uint64_t ExtraDataList_SetLeveledCreature(ExtraDataList*, uint64_t, uint64_t);
 uint64_t TESForm_ForceChange(uint64_t, uint32_t);
 
-uint64_t TESObjectREFR_SetLeveledCreature(layout::TESObjectREFR* self, uint64_t apOriginalBase, uint64_t appTemplateA)
+void TESObjectREFR_SetLeveledCreature(layout::TESObjectREFR* self, uint64_t apOriginalBase, uint64_t appTemplateA)
 {
     TESBoundObject* value151 = self->data.pObjectReference;
     const uint8_t value281 = value151->cFormType;
     if (value281 != 0x2d) {
-        return reinterpret_cast<uint64_t>(value151);
+        return;
     } else {
         if ((apOriginalBase == 0) || (appTemplateA == 0)) {
             const uint64_t value591 = *reinterpret_cast<const uint64_t*>(self);
@@ -3573,8 +3575,8 @@ uint64_t TESObjectREFR_SetLeveledCreature(layout::TESObjectREFR* self, uint64_t 
             TESForm_ForceChange(reinterpret_cast<uint64_t>(self), 0x40000);
         }
         ExtraDataList* value701 = self->spExtraList.pPtr;
-        const uint64_t callResult831 = ExtraDataList_SetLeveledCreature(value701, apOriginalBase, appTemplateA);
-        return callResult831;
+        ExtraDataList_SetLeveledCreature(value701, apOriginalBase, appTemplateA);
+        return;
     }
 }
 
@@ -3738,7 +3740,7 @@ extern "C" void TESObjectREFR_QCenterInsideMultibound(const TESObjectREFR* self,
 extern "C" {
     struct TESObjectREFR_QVerticesInsideMultibound_VTable {
         uint8_t unk00[0x460];
-        void (*func_460)(void* self);
+        void (*Get3D)(void* self);
     };
 
     struct TESObjectREFR_QVerticesInsideMultibound_Base {
@@ -3748,7 +3750,7 @@ extern "C" {
 
 uint8_t TESObjectREFR_QVerticesInsideMultibound(TESObjectREFR_QVerticesInsideMultibound_Base* self)
 {
-    self->vtable->func_460(self);
+    self->vtable->Get3D(self);
     return 0;
 }
 
@@ -5065,7 +5067,7 @@ namespace ns_TESObjectREFR_SetEnableStateInverse {
 struct ExtraDataList {
     uint64_t unk00;  // 00
 
-    void ExtraDataList_SetEnableStateInverse();
+    void ExtraDataList_SetEnableStateInverse(bool);
 };
 
 struct TESObjectREFR {
@@ -5103,12 +5105,12 @@ struct TESObjectREFR {
     uint64_t pInventoryList;  // F8
     ExtraDataList* inner;  // 100
 
-    void TESObjectREFR_SetEnableStateInverse();
+    void TESObjectREFR_SetEnableStateInverse(bool abVal);
 };
 
-void TESObjectREFR::TESObjectREFR_SetEnableStateInverse()
+void TESObjectREFR::TESObjectREFR_SetEnableStateInverse(bool abVal)
 {
-    inner->ExtraDataList_SetEnableStateInverse();
+    inner->ExtraDataList_SetEnableStateInverse(abVal);
 }
 }   // namespace ns_TESObjectREFR_SetEnableStateInverse
 
@@ -6132,9 +6134,10 @@ void *GetTypedExtraForm74(const layout::TESObjectREFR* object) {
 }   // namespace ns_TESObjectREFR_GetPackageStartLocationWorld
 
 // @f4 0x140482e40  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:3479
+// src: PDB 1.10.155 name TESObjectREFR::GetPackageStartLocationInteriorCell.
 extern void **ExtraDataList_GetPackageStartLocation(void *extraData);
 // src: reasoned — resolves an extra-data form only when its type matches.
-void *GetTypedExtraForm63(const layout::TESObjectREFR* object) {
+void *TESObjectREFR_GetPackageStartLocationInteriorCell(const layout::TESObjectREFR* object) {
   void *extraData = object->spExtraList.pPtr;
   void **holder = ExtraDataList_GetPackageStartLocation(extraData);
   if (holder && *holder) {
@@ -6216,7 +6219,7 @@ namespace ns_CheckFurnitureInteractingStateFunctor_operator_call {
 // addr: 0x1404830a0
 
 // A reference-counted header: vtable at +0x00, count at +0x08.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 class NiRefObject
 {
 public:
@@ -7783,7 +7786,7 @@ template BSTDefaultScrapScatterTable<TESObjectREFR*, bool>::TableBase::~BSTScatt
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -7804,7 +7807,7 @@ RefCell42a* NiPointer_BSXFlags_operator_assign(RefCell42a* self, RefCounted42a* 
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -8303,7 +8306,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_ExtraData() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_ExtraData() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -8312,7 +8315,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_ExtraData);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_ExtraData);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_ExtraData
 
@@ -8445,10 +8448,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectREFR_ExtraData {
 extern float fHk2BSScaleSC_TESObjectREFR_ExtraData;
 extern float fBS2HkScaleSC_TESObjectREFR_ExtraData;
 
-float init_bhkConvert_fBS2HkScaleSC_TESObjectREFR_ExtraData()
+void init_bhkConvert_fBS2HkScaleSC_TESObjectREFR_ExtraData()
 {
     fBS2HkScaleSC_TESObjectREFR_ExtraData = 1.0f / fHk2BSScaleSC_TESObjectREFR_ExtraData;
-    return 1.0f / fHk2BSScaleSC_TESObjectREFR_ExtraData;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectREFR_ExtraData
 
@@ -8500,7 +8502,7 @@ extern "C" float vBS2HkScaleSC_TESObjectREFR_ExtraData;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESObjectREFR_ExtraData;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESObjectREFR_ExtraData;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESObjectREFR_ExtraData()
 {
     float v = fBS2HkScaleSC_TESObjectREFR_ExtraData;
@@ -8516,7 +8518,7 @@ extern "C" float vHk2BSScaleSC_TESObjectREFR_ExtraData;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESObjectREFR_ExtraData;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESObjectREFR_ExtraData;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESObjectREFR_ExtraData()
 {
     float v = fHk2BSScaleSC_TESObjectREFR_ExtraData;
@@ -8529,7 +8531,7 @@ void init_bhkConvert_vHk2BSScaleSC_TESObjectREFR_ExtraData()
 // @f4 0x142b6aa10
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -8544,7 +8546,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6aa70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR_ExtraData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR_ExtraData()
 {
@@ -8552,7 +8554,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectRE
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR_ExtraData
 
 // @f4 0x142b6aa80
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectREFR_ExtraData()
 {
@@ -8560,7 +8562,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESOb
 
 // @f4 0x142b6aa90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR_ExtraData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR_ExtraData()
 {
@@ -8569,7 +8571,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREF
 
 // @f4 0x142b6aaa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectREFR_ExtraData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectREFR_ExtraData()
 {
@@ -8578,7 +8580,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectREFR_Ext
 
 // @f4 0x142b6aab0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectREFR_ExtraData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectREFR_ExtraData()
 {
@@ -8586,7 +8588,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectREFR_
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectREFR_ExtraData
 
 // @f4 0x142b6aac0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_ExtraData()
 {
@@ -8594,7 +8596,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_ExtraD
 
 // @f4 0x142b6aad0
 namespace ns_atexit_WaterCurrentGeometryNodeName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::WaterCurrentGeometryNodeName'
 
 extern char WaterCurrentGeometryNodeName;
 void BSFixedString_dtor(void *object);

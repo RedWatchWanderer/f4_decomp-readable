@@ -182,7 +182,7 @@ struct DestroyVtbl {
     void* slot0;
     void* slot1;
     void* slot2;
-    void (*destroy)(void* self);   // +0x18
+    void (*deleteThisReferencedObject)(void* self);   // +0x18
 };
 
 extern "C" {
@@ -221,7 +221,7 @@ hkResult* hkBaseSystem_quit(hkResult* __restrict result)  // src: PC_PDB_2019 0x
                 } while (_InterlockedCompareExchange(&first->count.both, newCount, oldCount) != oldCount);
                 if ((uint16_t)newCount == 0) {
                     DestroyVtbl* vtbl = *(DestroyVtbl**)first;
-                    vtbl->destroy(first);
+                    vtbl->deleteThisReferencedObject(first);
                 }
             }
         }
@@ -238,7 +238,7 @@ hkResult* hkBaseSystem_quit(hkResult* __restrict result)  // src: PC_PDB_2019 0x
                 } while (_InterlockedCompareExchange(&second->count.both, newCount2, oldCount2) != oldCount2);
                 if ((uint16_t)newCount2 == 0) {
                     DestroyVtbl* vtbl2 = *(DestroyVtbl**)second;
-                    vtbl2->destroy(second);
+                    vtbl2->deleteThisReferencedObject(second);
                 }
             }
         }
@@ -397,7 +397,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x141894190  Havok/common/base/system/error/hkDefaultError.h:23
 namespace ns_hkDefaultError_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

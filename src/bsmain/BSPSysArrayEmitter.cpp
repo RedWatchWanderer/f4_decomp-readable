@@ -715,7 +715,7 @@ void BSPSysArrayEmitter::GetAPoint(NiPoint3* arPos, void* arVel)
 }   // namespace ns_BSPSysArrayEmitter_GetAPoint
 
 // @f4 0x141cc22c0  bsmain/BSPSysArrayEmitter.cpp:233
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSPSysArrayEmitter::Create
 void BSPSysArrayEmitter_CreateObject();
 
 void CreateNS_BSPSysArrayEmitter_Create(void)
@@ -1404,7 +1404,7 @@ void init_PArrayPoint_ms_RTTI()
 
 // @f4 0x142bfe530
 namespace ns_atexit_PArrayPoint_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PArrayPoint::TagS'
 
 extern char PArrayPoint_TagS;
 void BSFixedString_dtor(void *object);

@@ -472,6 +472,7 @@ void WaitingOnSoundScripts::ResumeAllScripts(void* akRetVal)
 }   // namespace ns_GameScript_SoundMgrInternal_WaitingOnSoundScripts_ResumeAllScripts
 
 // @f4 0x1413566c0  bscore/BSTScatterTable.h:606
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
 struct HandleMapEntry
 {
     uint32_t Key;
@@ -491,8 +492,8 @@ struct HandleMap
 
 void BSTScatterTableEntry_scalar_deleting_dtor_SoundMgrInternal(HandleMapEntry* entry, int flags);
 
-// src: reasoned name (removes the entry with the given key from a chained hash map)
-bool RemoveHandleMapEntryByKey(HandleMap* map, HandleMapEntry* entries, uint32_t hash, const uint32_t* key)
+// description (ours): (removes the entry with the given key from a chained hash map)
+bool BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor(HandleMap* map, HandleMapEntry* entries, uint32_t hash, const uint32_t* key)
 {
     bool removed = false;
     if (entries) {
@@ -1134,7 +1135,7 @@ void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(SharedValueA
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
-// src: reasoned name from releasing the shared array before optionally freeing its owner.
+// Original: BSTScatterTableEntry<unsigned int,BSTSmartPointer<GameScript::SoundMgrInternal::WaitingOnSoundScripts,BSTSmartPointer.... src: reasoned name from releasing the shared array before optionally freeing its owner.
 BSTScatterTableEntry* DestroySharedValueArrayOwner(BSTScatterTableEntry* owner, uint32_t flags)
 {
     GameScript_SoundMgrInternal_WaitingOnSoundScripts* control = owner->Value;

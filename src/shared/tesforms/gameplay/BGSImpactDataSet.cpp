@@ -607,7 +607,7 @@ public:
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // the data handler
 
-void SetDwordBitAt10Mask8(unsigned int* apFlags, bool abSet) throw();   // marks the form initialized
+void TESForm_SetInitialized(unsigned int* apFlags, bool abSet) throw();   // marks the form initialized
 
 // The impacts of a set by material type.
 class ImpactMap
@@ -650,7 +650,7 @@ void BGSImpactDataSet::InitItemImpl()
     TESDataHandler* pDataHandler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     ImpactMaterialVisitor kVisitor = { &kImpacts };
     pDataHandler->kMaterialTypes.ForEach(kVisitor);
-    SetDwordBitAt10Mask8(reinterpret_cast<unsigned int*>(this), true);
+    TESForm_SetInitialized(reinterpret_cast<unsigned int*>(this), true);
 }
 }   // namespace ns_BGSImpactDataSet_InitItemImpl
 

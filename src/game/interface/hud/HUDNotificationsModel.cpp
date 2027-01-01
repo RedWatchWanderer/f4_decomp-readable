@@ -704,7 +704,7 @@ struct HUDNotificationsModel {
     bool CanDisplayXPChange(const ExperienceModelData& value);
 };
 
-// src: reasoned name. True when the value is not required, or the matcher has a key equal to it.
+// src: PDB 1.10.155 (name). True when the value is not required, or the matcher has a key equal to it.
 bool HUDNotificationsModel::CanDisplayXPChange(const ExperienceModelData& arData)
 {
     return !arData.ChangeData_SyncedXP || (CurrentSyncedXP_hasValue && XPChangeData_operator_eq(CurrentSyncedXP_AlignedBuffer, &arData));
@@ -5365,13 +5365,13 @@ struct OptionalInPlaceF8 {
     bool present;       // 8
 };
 
-void BSFixedString_ctor_2(OptionalInPlaceF8* optional);  // constructs the value in place
+void BSFixedString_ctor_2(OptionalInPlaceF8* optional, const BSFixedString&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-OptionalInPlaceF8* BSTOptional_BSFixedString_ctor_HUDNotificationsModel(OptionalInPlaceF8* optional)
+OptionalInPlaceF8* BSTOptional_BSFixedString_ctor_HUDNotificationsModel(OptionalInPlaceF8* optional, const BSFixedString& arValue)
 {
     optional->present = false;
-    BSFixedString_ctor_2(optional);
+    BSFixedString_ctor_2(optional, arValue);
     optional->present = true;
     return optional;
 }
@@ -5433,13 +5433,13 @@ struct OptionalInPlaceF8 {
     bool present;       // 8
 };
 
-void BSFixedString_ctor_2(OptionalInPlaceF8* optional);  // constructs the value in place
+void BSFixedString_ctor_2(OptionalInPlaceF8* optional, const BSFixedString&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-OptionalInPlaceF8* BSTValueEvent_BSFixedString_ctor(OptionalInPlaceF8* optional)
+OptionalInPlaceF8* BSTValueEvent_BSFixedString_ctor(OptionalInPlaceF8* optional, const BSFixedString& arEventValue)
 {
     optional->present = false;
-    BSFixedString_ctor_2(optional);
+    BSFixedString_ctor_2(optional, arEventValue);
     optional->present = true;
     return optional;
 }
@@ -5850,7 +5850,7 @@ NiObject* HUDNotificationDisplayData_ctor_HUDNotificationsModel(NiObject* object
 // @f4 0x140a6bfa0
 namespace ns_HUDNotificationDisplayData_ctor_HUDNotificationsModel_2 {
 // HUDNotificationDisplayData_ctor_HUDNotificationsModel_2: runs BSFixedStringCS_ctor on itself and BSFixedStringCS_ctor on its part at +0x08; returns itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BSFixedStringCS {
     uint64_t pData;  // 00
 
@@ -5982,13 +5982,13 @@ struct HUDQuestVaultBoySwfName {
     bool OptionalValue_hasValue;       // 8
 };
 
-void BSFixedString_ctor_2(HUDQuestVaultBoySwfName* optional);  // constructs the value in place
+void BSFixedString_ctor_2(HUDQuestVaultBoySwfName* optional, const BSFixedString&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-HUDQuestVaultBoySwfName* HUDQuestVaultBoySwfName_ctor(HUDQuestVaultBoySwfName* optional)
+HUDQuestVaultBoySwfName* HUDQuestVaultBoySwfName_ctor(HUDQuestVaultBoySwfName* optional, const BSFixedString& arValue)
 {
     optional->OptionalValue_hasValue = false;
-    BSFixedString_ctor_2(optional);
+    BSFixedString_ctor_2(optional, arValue);
     optional->OptionalValue_hasValue = true;
     return optional;
 }

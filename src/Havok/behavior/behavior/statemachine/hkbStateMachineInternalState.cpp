@@ -295,7 +295,7 @@ void hkbStateMachine::setInternalState(const hkReferencedObject& internalStateIn
 
 // @f4 0x1419a3f30  Havok/behavior/behavior/statemachine/hkbStateMachineInternalState.h:24
 namespace ns_hkbStateMachineInternalState_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -335,7 +335,7 @@ void hkbStateMachineInternalState_operator_delete(GameObject* object, uint64_t i
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1419a3fb0  Havok/common/base/container/array/hkarray.inl:583

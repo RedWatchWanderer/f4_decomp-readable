@@ -4,7 +4,7 @@
 #include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141df22b0  Havok/behavior/custom/classes/reflections/BSRetargetBodyBlendReflection.cpp:69
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void BSRetargetBodyBlend_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -16,7 +16,7 @@ void finishLoadedObjectBSRetargetBodyBlend(void* apThis)
 
 // @f4 0x141df22d0  Havok/behavior/custom/classes/reflections/BSRetargetBodyBlendReflection.cpp:75
 namespace ns_cleanupLoadedObjectBSRetargetBodyBlend {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct BSRetargetBodyBlend;
 

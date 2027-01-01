@@ -1347,21 +1347,21 @@ void hkbInternal_lua_gethook(void)
 
 // @f4 0x141a03520  Havok/script/vm/virtualmachine/debug/vm-debug.cpp:83
 namespace ns_hkbInternal_lua_gethookcount {
-void hkbInternal_hksi_lua_gethookcount();
+void hkbInternal_hksi_lua_gethookcount(hkbInternal::lua_State*);
 
-void hkbInternal_lua_gethookcount(void)
+void hkbInternal_lua_gethookcount(hkbInternal::lua_State* s)
 {
-    hkbInternal_hksi_lua_gethookcount();
+    hkbInternal_hksi_lua_gethookcount(s);
     return;
 }
 }   // namespace ns_hkbInternal_lua_gethookcount
 
 // @f4 0x141a03530  Havok/script/vm/virtualmachine/debug/vm-debug.cpp:98
-void hkbInternal_hksi_lua_gethookmask();
+void hkbInternal_hksi_lua_gethookmask(hkbInternal::lua_State*);
 
-void hkbInternal_lua_gethookmask(void)
+void hkbInternal_lua_gethookmask(hkbInternal::lua_State* s)
 {
-    hkbInternal_hksi_lua_gethookmask();
+    hkbInternal_hksi_lua_gethookmask(s);
     return;
 }
 
@@ -1538,20 +1538,20 @@ void hkbInternal_hks_debugbreakpoint(void)
 }
 
 // @f4 0x141a03620  Havok/script/vm/virtualmachine/vm-core_struct.cpp:66
-void hkbInternal_hksi_hks_structname();
+void hkbInternal_hksi_hks_structname(hkbInternal::lua_State*, int);
 
-void hkbInternal_hks_structname(void)
+void hkbInternal_hks_structname(hkbInternal::lua_State* s, int index)
 {
-    hkbInternal_hksi_hks_structname();
+    hkbInternal_hksi_hks_structname(s, index);
     return;
 }
 
 // @f4 0x141a03630  Havok/script/vm/virtualmachine/vm-core_struct.cpp:148
-void hkbInternal_hksi_hks_structid();
+void hkbInternal_hksi_hks_structid(hkbInternal::lua_State*, int);
 
-void hkbInternal_hks_structid(void)
+void hkbInternal_hks_structid(hkbInternal::lua_State* s, int index)
 {
-    hkbInternal_hksi_hks_structid();
+    hkbInternal_hksi_hks_structid(s, index);
     return;
 }
 
@@ -1565,11 +1565,11 @@ void hkbInternal_hks_newstruct(void)
 }
 
 // @f4 0x141a03650  Havok/script/vm/virtualmachine/vm-aux.cpp:1570
-void hkbInternal_hksi_hksL_checkstruct();
+void hkbInternal_hksi_hksL_checkstruct(hkbInternal::lua_State*, int, const char*, int);
 
-void hkbInternal_hksL_checkstruct(void)
+void hkbInternal_hksL_checkstruct(hkbInternal::lua_State* s, int narg, const char* protoName, int structId)
 {
-    hkbInternal_hksi_hksL_checkstruct();
+    hkbInternal_hksi_hksL_checkstruct(s, narg, protoName, structId);
     return;
 }
 
@@ -2392,7 +2392,7 @@ extern "C" {
 extern char hkbInternal_hks_StaticStringCache_s_strings_35_m_flags[];
 }
 
-// hkbInternal_hksi_lua_newthread: 245 bytes.
+// hkbInternal::hksi_lua_newthread: 245 bytes.
 // Real name (PC_PDB_2019): hkbInternal::hksi_lua_newthread
 // Declaration: hkbInternal::lua_State* hkbInternal::hksi_lua_newthread(hkbInternal::lua_State* s)
 // Decorated: ?hksi_lua_newthread@hkbInternal@@YAPEAUlua_State@1@PEAU21@@Z
@@ -10684,7 +10684,7 @@ struct Metatable;
 // src: PC_PDB_2019 (hkbInternal::hks::HashTable, 0x48)
 struct HashTable : ChunkHeader
 {
-    // src: reasoned name (a hash node: key, then value)
+    // src: PDB 1.10.155 (name) (a hash node: key, then value)
     struct Node
     {
         HksObject m_key;
@@ -10707,7 +10707,7 @@ struct VisitData_Header
     unsigned __int64 m_prev;
 };
 
-// src: reasoned name (resume point of a table walk: array index, hash index and the weak mode bits)
+// src: PDB 1.10.155 (name) (resume point of a table walk: array index, hash index and the weak mode bits)
 struct ResumeData_Table
 {
     unsigned __int64 m_unk00;

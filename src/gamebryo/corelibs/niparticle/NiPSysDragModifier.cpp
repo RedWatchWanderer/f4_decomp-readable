@@ -119,23 +119,6 @@ namespace ns_NiPSysDragModifier_LoadBinary {
 // NiPSysDragModifier::LoadBinary (vtable slot 27): loads the base modifier
 // data, the drag object link, the drag axis, percentage, range and falloff.
 
-struct NiBinaryStream
-{
-	virtual void v00();
-	virtual void v01();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream
 {
 	char pad000[0x200];
@@ -388,7 +371,7 @@ NiPSysDragModifier* NiPSysDragModifier::NiPSysDragModifier_ctor()
 }   // namespace ns_NiPSysDragModifier_ctor
 
 // @f4 0x141c6fa30  gamebryo/corelibs/niparticle/NiPSysDragModifier.cpp:170
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysDragModifier::Create
 void NiPSysDragModifier_CreateObject();
 
 void CreateNS_NiPSysDragModifier_Create(void)

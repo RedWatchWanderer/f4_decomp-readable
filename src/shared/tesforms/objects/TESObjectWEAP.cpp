@@ -1902,7 +1902,7 @@ enum COMPONENT_ID
     COMPONENT_ID_CKWD = 0x44574b43,   // the keywords
 };
 
-// src: reasoned name (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
+// src: PDB 1.10.155 (name) (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
 // Returns the component with the given id of a weapon, or null.
 BaseFormComponent* GetComponentsWEAP(TESForm* apForm, unsigned int auiType)
 {
@@ -1949,9 +1949,9 @@ namespace ns_TESObjectWEAP_SendWeaponFiredEvent {
 extern unsigned char WeaponUtils_WeaponFiredEventSource[];
 void* BSTEventSource_WeaponFiredEvent_Notify(void*, void*);
 
-void* TESObjectWEAP_SendWeaponFiredEvent(char* arEvt)
+void TESObjectWEAP_SendWeaponFiredEvent(char* arEvt)
 {
-    return BSTEventSource_WeaponFiredEvent_Notify(WeaponUtils_WeaponFiredEventSource, arEvt);
+    BSTEventSource_WeaponFiredEvent_Notify(WeaponUtils_WeaponFiredEventSource, arEvt);
 }
 }   // namespace ns_TESObjectWEAP_SendWeaponFiredEvent
 
@@ -2994,13 +2994,14 @@ float TESObjectWEAP_QDefaultFOVMult()
 }   // namespace ns_TESObjectWEAP_QDefaultFOVMult
 
 // @f4 0x14034cab0  shared/tesforms/objects/TESObjectWEAP.cpp:3682
+// src: PDB 1.10.155 name TESObjectWEAP::CollectSoundKeywords.
 struct FoundPointerArgument {
   void *arOutArray;
 };
 extern void *BGSKeywordForm_GetInstanceKeywordData(void *collection, const void *key);
 extern void BGSKeywordForm_ForEachKeyword_lambda_dcb01f63(void *object, const FoundPointerArgument *argument);
 // src: reasoned — finds a collection entry and forwards a captured pointer.
-void UpdateFoundCollectionEntry(void *owner, void *value, const void *key) {
+void TESObjectWEAP_CollectSoundKeywords(void *owner, void *value, const void *key) {
   void *pkeyworddata = BGSKeywordForm_GetInstanceKeywordData(static_cast<uint8_t *>(owner) + 0x150, key);
   if (pkeyworddata) {
     FoundPointerArgument argument = {value};
@@ -3218,10 +3219,11 @@ int TESObjectWEAP::GetDamagePerSecond(InstanceData* apData) {
 }   // namespace ns_TESObjectWEAP_GetDamagePerSecond
 
 // @f4 0x14034cdd0  shared/tesforms/objects/TESObjectWEAP.cpp:2634
+// src: PDB 1.10.155 name TESObjectWEAP::GetSoundLevelValue.
 extern int AiFormulas_GetSoundLevelValue(uint32_t mode, float value);
 // src: reasoned — evaluates mode and scalar parameters from instance or base
 // data.
-int EvaluateInstanceOrBaseScalar(const void *owner, const void *instance) {
+int TESObjectWEAP_GetSoundLevelValue(const void *owner, const void *instance) {
   if (instance) {
     const uint8_t *data = static_cast<const uint8_t *>(instance);
     return AiFormulas_GetSoundLevelValue(*reinterpret_cast<const uint32_t *>(data + 0x114),
@@ -3544,7 +3546,7 @@ extern "C" bool BSFlattenedBoneTree_ForEachChild_lambda_78d495c7(NiAVObject* pNo
 extern "C" NiAVObject* BSFlattenedBoneTree_GetOrCreateBoneNode_int(NiAVObject* pNode, int32_t iIndex, bool* pbFlag);
 
 // Returns the projectile node for the object.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 NiAVObject* TESObjectWEAP::GetFireNode(NiAVObject* pObject, NiAVObject* apWeaponBone, bool abActorShooter)
 {
     NiAVObject* pChosen = apWeaponBone != NULL ? apWeaponBone : pObject;
@@ -3588,13 +3590,14 @@ NiAVObject* TESObjectWEAP::GetFireNode(NiAVObject* pObject, NiAVObject* apWeapon
 }   // namespace ns_TESObjectWEAP_GetFireNode
 
 // @f4 0x14034d040  shared/tesforms/objects/TESObjectWEAP.cpp:2718
+// src: PDB 1.10.155 name TESObjectWEAP::GetSneakAttackMultiplier.
 struct ScalarSetting {
   const char *name;
   float value;
 };
 extern const ScalarSetting *CombatSneakAttackMultipliersA[];
 // src: reasoned — resolves one of twelve category settings with a unit default.
-float GetObjectCategoryFactor(const layout::TESObjectWEAP* object) {
+float TESObjectWEAP_GetSneakAttackMultiplier(const layout::TESObjectWEAP* object) {
   int8_t category = object->WeaponData.eType;
   if (static_cast<uint8_t>(category) <= 11)
     return CombatSneakAttackMultipliersA[category]->value;
@@ -5587,7 +5590,7 @@ struct Cls {
 
 struct Vtbl {
     uint8_t unk00[0x2b8];
-    void* (__fastcall* fn2b8)(void*);
+    void* (__fastcall* GetBaseInstanceData)(void*);
 };
 
 struct Obj {
@@ -5604,7 +5607,7 @@ extern "C" void WeaponProperties_GetOriginalRangedData(Cls* arData, Obj* apObj)
     if (apObj == nullptr) {
         return;
     }
-    Res* res = static_cast<Res*>(apObj->vtable->fn2b8(apObj));
+    Res* res = static_cast<Res*>(apObj->vtable->GetBaseInstanceData(apObj));
     Cls* porigranged = res->ptr98;
     if (porigranged != nullptr) {
         arData->unk00 = porigranged->unk00;
@@ -7496,7 +7499,7 @@ struct WeaponProperties_ModfDamageToWeaponMult_Sub {
 
 struct WeaponProperties_ModfDamageToWeaponMult_Vtbl {
     uint8_t unk00[0x2b8];
-    WeaponProperties_ModfDamageToWeaponMult_Sub* (__fastcall* func2b8)(void*);
+    WeaponProperties_ModfDamageToWeaponMult_Sub* (__fastcall* GetBaseInstanceData)(void*);
 };
 
 struct TESBoundObject {
@@ -7507,9 +7510,9 @@ extern "C" void WeaponProperties_ModfDamageToWeaponMult(InstanceData* arData, vo
 {
     float xmm2;
     if (apObj != nullptr) {
-        WeaponProperties_ModfDamageToWeaponMult_Sub* result = apObj->vtable->func2b8(apObj);
+        WeaponProperties_ModfDamageToWeaponMult_Sub* result = apObj->vtable->GetBaseInstanceData(apObj);
         if (result != nullptr) {
-            WeaponProperties_ModfDamageToWeaponMult_Sub* result2 = apObj->vtable->func2b8(apObj);
+            WeaponProperties_ModfDamageToWeaponMult_Sub* result2 = apObj->vtable->GetBaseInstanceData(apObj);
             xmm2 = result2->unkdc;
         } else {
             xmm2 = 0.0f;
@@ -14786,11 +14789,11 @@ uint32_t BSTArray_Add_Projectile_BSPointerHandleSmartPointer(BSTArray_NiPointer_
 
 // @f4 0x140354da0  shared/tesforms/objects/BGSMod_Property.h:176
 namespace ns_BGSMod_Property_Mod_Apply_unsigned_char {
-uint8_t BGSMod_Property_Mod_StepValue_int(void* context, uint8_t a, uint8_t b);
+uint8_t BGSMod_Property_Mod_StepValue_int(void* context, uint8_t a, uint8_t b, unsigned char);
 
-void BGSMod_Property_Mod_Apply_unsigned_char(void* context, uint8_t* arData, const uint8_t* arBaseData)
+void BGSMod_Property_Mod_Apply_unsigned_char(void* context, uint8_t* arData, const uint8_t* arBaseData, unsigned char acRank)
 {
-    *arData = BGSMod_Property_Mod_StepValue_int(context, *arData, *arBaseData);
+    *arData = BGSMod_Property_Mod_StepValue_int(context, *arData, *arBaseData, acRank);
 }
 }   // namespace ns_BGSMod_Property_Mod_Apply_unsigned_char
 
@@ -17191,7 +17194,7 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_d3dcc050(NiAVObject* ap3D, Visit
 
 // @f4 0x140357d50  bsmain/bspointerhandlesmartpointer.h:79
 extern "C" {
-    void BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_TESObjectWEAP(void* param1, void* param2);
+    void BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer(void* param1, void* param2);
 }
 
 struct TargetObject {
@@ -17200,7 +17203,7 @@ struct TargetObject {
 
 TargetObject* BSPointerHandleSmartPointer_ctor_TESObjectWEAP(TargetObject* self, void* unk_arg1) {
     self->m_pObject = nullptr;
-    BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_TESObjectWEAP(unk_arg1, self);
+    BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer(unk_arg1, self);
     return self;
 }
 

@@ -1492,7 +1492,7 @@ void CombatBehaviorGunBurstFire::Enter() throw() {
 // @f4 0x140890a20  game/ai/combat/CombatBehaviorRangedGun.cpp:595
 namespace ns_CombatBehaviorGunBurstFire_SaveGame {
 class BGSSaveFormBuffer;
-// src: reasoned name. Three pointer-sized parts handled the same way.
+// src: PDB 1.10.155 (name). Three pointer-sized parts handled the same way.
 struct CombatBehaviorGunBurstFire {
     void* UpdateTimer;   // 00
     void* FireTimer;  // 08
@@ -1502,7 +1502,7 @@ struct CombatBehaviorGunBurstFire {
 
 void AITimer_SaveGame(void* part, void* argument);  // handles one part
 
-// src: reasoned name (one instance of a template). Hands each of the three parts and the argument to 0x140e8f060.
+// src: PDB 1.10.155 (name) (one instance of a template). Hands each of the three parts and the argument to 0x140e8f060.
 void CombatBehaviorGunBurstFire::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     AITimer_SaveGame(&UpdateTimer, apSaveGameBuffer);
@@ -1514,7 +1514,7 @@ void CombatBehaviorGunBurstFire::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 // @f4 0x140890a60  game/ai/combat/CombatBehaviorRangedGun.cpp:606
 namespace ns_CombatBehaviorGunBurstFire_LoadGame {
 class BGSLoadFormBuffer;
-// src: reasoned name. Three pointer-sized parts handled the same way.
+// src: PDB 1.10.155 (name). Three pointer-sized parts handled the same way.
 struct CombatBehaviorGunBurstFire {
     void* UpdateTimer;   // 00
     void* FireTimer;  // 08
@@ -1524,7 +1524,7 @@ struct CombatBehaviorGunBurstFire {
 
 void AITimer_LoadGame(void* part, void* argument);  // handles one part
 
-// src: reasoned name (one instance of a template). Hands each of the three parts and the argument to 0x140e8f110.
+// src: PDB 1.10.155 (name) (one instance of a template). Hands each of the three parts and the argument to 0x140e8f110.
 void CombatBehaviorGunBurstFire::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     AITimer_LoadGame(&UpdateTimer, apLoadGameBuffer);
@@ -3686,7 +3686,7 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextGun(void* result, co
 
 // @f4 0x1408940c0  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_IndexChildSelector {
-// A growable buffer with its used size at +0x0c.  src: reasoned name
+// A growable buffer with its used size at +0x0c.  src: PDB 1.10.155 (name)
 struct CombatBehaviorStack {
     char unknown000[0xc];
     uint32_t uiSize;
@@ -4830,7 +4830,7 @@ void CombatBehaviorStack::Deallocate()
 
 // @f4 0x140894d20  game/ai/combat/CombatBehaviorStack.inl:138
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorGunReload {
-// src: reasoned name. A byte stack of fixed-size entries: the block and the byte offset past the top entry.
+// src: PDB 1.10.155 (name). A byte stack of fixed-size entries: the block and the byte offset past the top entry.
 struct CombatBehaviorStack {
     char* pBuffer;      // 00
     uint32_t uiBufferSize;  // 08
@@ -4840,7 +4840,7 @@ struct CombatBehaviorStack {
 
 void CombatBehaviorGunReload_scalar_deleting_dtor(void* entry, uint32_t unk);  // destroys one 0x4-byte entry
 
-// src: reasoned name (one instance of a template). Destroys the top 0x4-byte entry and pops it.
+// src: PDB 1.10.155 (name) (one instance of a template). Destroys the top 0x4-byte entry and pops it.
 void CombatBehaviorStack::Deallocate()
 {
     CombatBehaviorGunReload_scalar_deleting_dtor(pBuffer + (uiSize - 0x4), 0);
@@ -4857,7 +4857,7 @@ struct StackElement {
     void CombatBehaviorGunReloadBehindCover_dtor();
 };
 
-// src: reasoned name. A byte stack: the block at +0 and the used size in bytes at +0xc.
+// src: PDB 1.10.155 (name). A byte stack: the block at +0 and the used size in bytes at +0xc.
 struct CombatBehaviorStack {
     char* pBuffer;     // 00
     uint32_t uiBufferSize;  // 08
@@ -4865,7 +4865,7 @@ struct CombatBehaviorStack {
     void Deallocate();
 };
 
-// src: reasoned name (one instance of a stack pop template). Destroys the top 0x20-byte element and pops it.
+// src: PDB 1.10.155 (name) (one instance of a stack pop template). Destroys the top 0x20-byte element and pops it.
 void CombatBehaviorStack::Deallocate()
 {
     reinterpret_cast<StackElement*>(pBuffer + (uiSize - 0x20))->CombatBehaviorGunReloadBehindCover_dtor();
@@ -5427,7 +5427,7 @@ TargetObject* CombatDelegate_void_cdecl_CombatAnimationEvent_ctor(TargetObject* 
 
 // @f4 0x1408957e0  game/ai/combat/CombatBlackboard.inl:580
 namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextGun {
-// src: reasoned name. One field of a data layout: it constructs its part of the block (virtual slot 3).
+// src: PDB 1.10.155 (name). One field of a data layout: it constructs its part of the block (virtual slot 3).
 class CombatStaticBlackboardMemberBase {
 public:
     virtual void Unk00();
@@ -5567,7 +5567,7 @@ void CombatBehaviorContext_CombatBehaviorContextGun_dtor(void* object) {
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
             ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            child->DestroyObject(static_cast<char*>(object) + child->offset);
         }
     }
 }
@@ -5613,7 +5613,7 @@ void CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextGun(void* object) 
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
             ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            child->DestroyObject(static_cast<char*>(object) + child->offset);
         }
     }
 }
@@ -5634,7 +5634,7 @@ void CombatStaticBlackboard_dtor_CombatBehaviorContextGun(void* object) {
     if (children->base.size != 0) {
         for (uint32_t i = 0; i < children->base.size; ++i) {
             ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[i];
-            pmember->Slot4(static_cast<char*>(object) + pmember->offset);
+            pmember->DestroyObject(static_cast<char*>(object) + pmember->offset);
         }
     }
 }
@@ -5672,7 +5672,7 @@ struct BlackboardMember
     struct VTable
     {
         void* slots[4];
-        void (*Destroy)(BlackboardMember* self, void* apData); // +0x20
+        void (*DestroyObject)(BlackboardMember* self, void* apData); // +0x20
     };
     VTable* vtbl;
     char pad08[8];
@@ -5719,7 +5719,7 @@ void CombatBehaviorContextGun::CombatBehaviorContextGun_dtor() throw()
         for (unsigned int i = 0; i < pArray->uiSize; ++i)
         {
             BlackboardMember* pMember = pArray->pData[i];
-            pMember->vtbl->Destroy(pMember, (char*)this + pMember->uiOffset);
+            pMember->vtbl->DestroyObject(pMember, (char*)this + pMember->uiOffset);
         }
     }
 }
@@ -7529,7 +7529,7 @@ void AutoSetCurrentCombatBehaviorThread_dtor(AutoSetCurrentCombatBehaviorThread*
 void* CombatPtr_GetObjectA(void* owner);                          // the object to call
 void CombatBehaviorGunReload_ProcessEvent(void* object, void* argument);                // the call made under the guard
 
-// src: reasoned name. An owner whose first word is guarded during the call.
+// src: PDB 1.10.155 (name). An owner whose first word is guarded during the call.
 struct CombatPtr {
     void* pPointer;  // 00
 };
@@ -8955,7 +8955,7 @@ struct IdTarget {
     uint32_t id;  // 6C
 };
 
-// src: reasoned name. True unless the record names an id that its target does not have.
+// src: PDB 1.10.155 (name). True unless the record names an id that its target does not have.
 bool CombatAimController::IsCombatTarget() const
 {
     uint32_t id = this->hTarget;
@@ -9639,7 +9639,7 @@ struct Entry;
 
 struct EntryVtable {
     void* slots_00[6];
-    void (*write)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
+    void (*SaveObject)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
 };
 
 struct Entry {
@@ -9674,7 +9674,7 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextGun(Owner* owner, BGSS
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&pmember->field_08), 0);
         uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
         uint32_t iposition1 = apSaveGameBuffer->iBufferPosition;
-        pmember->vtable->write(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
+        pmember->vtable->SaveObject(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
         BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - iposition1, isizePosition);
     }
 }
@@ -10336,7 +10336,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedGun()
 // @f4 0x142bc53c0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -10351,7 +10351,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc5420
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedGun {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedGun()
 {
@@ -10360,7 +10360,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142bc5430
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedGun {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedGun()
 {
@@ -10369,7 +10369,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142bc5440
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedGun {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedGun()
 {
@@ -10377,7 +10377,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRanged
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedGun
 
 // @f4 0x142bc5450
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GunTree'
 
 extern char GunTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -10412,7 +10412,7 @@ void atexit_BSTSingletonImplicit_instance_CombatBehaviorContextGun()
 
 // @f4 0x142bc54c0
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_float_Actor {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(float),CombatBehaviorE...'
 
 extern char CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_float_Actor;
 void BSFixedString_dtor(void *object);
@@ -10422,7 +10422,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_floa
 
 // @f4 0x142bc54d0
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextGun {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextGun,bool (__...'
 
 extern char CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextGun;
 void BSFixedString_dtor(void *object);
@@ -10432,7 +10432,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextGun() { 
 
 // @f4 0x142bc54e0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_IndexChildSelector {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<IndexChildSelector> >::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_IndexChildSelector;
 void BSFixedString_dtor(void *object);
@@ -10442,7 +10442,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_IndexChildSelector() { BSFixed
 
 // @f4 0x142bc54f0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLoopFallbackSelector {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorLoopFallbackSelector<NextChildSelector> >::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLoopFallbackSelector;
 void BSFixedString_dtor(void *object);
@@ -10452,7 +10452,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLoopFallbackSele
 
 // @f4 0x142bc5500
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunBurstFire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunBurstFire>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunBurstFire;
 void BSFixedString_dtor(void *object);
@@ -10462,7 +10462,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunBurstFire() {
 
 // @f4 0x142bc5510
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunFire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunFire>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_GetClassType_type;
 void BSFixedString_dtor(void *object);
@@ -10472,7 +10472,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunFire() { BSFi
 
 // @f4 0x142bc5520
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunFireCharge {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunFireCharge>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunFireCharge;
 void BSFixedString_dtor(void *object);
@@ -10482,7 +10482,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunFireCharge() 
 
 // @f4 0x142bc5530
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunReload {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunReload>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunReload;
 void BSFixedString_dtor(void *object);
@@ -10492,7 +10492,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunReload() { BS
 
 // @f4 0x142bc5540
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunReloadBehindCover {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunReloadBehindCover>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunReloadBehindCover;
 void BSFixedString_dtor(void *object);
@@ -10502,7 +10502,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunReloadBehindC
 
 // @f4 0x142bc5550
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveBurstFire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunSuppressiveBurstFire>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveBurstFire;
 void BSFixedString_dtor(void *object);
@@ -10512,7 +10512,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveBu
 
 // @f4 0x142bc5560
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveFire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunSuppressiveFire>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveFire;
 void BSFixedString_dtor(void *object);
@@ -10522,7 +10522,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveFi
 
 // @f4 0x142bc5570
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveFireCharge {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunSuppressiveFireCharge>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveFireCharge;
 void BSFixedString_dtor(void *object);

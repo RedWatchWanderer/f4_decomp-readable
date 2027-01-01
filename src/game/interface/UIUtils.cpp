@@ -61,6 +61,8 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 
+class UpdateHPGainFunctor;
+
 // @f4 0x1412be2b0  game/interface/UIUtils.cpp:109
 namespace ns_UIUtils_PlayPipboySound {
 // src: modding community (BSSoundHandle)
@@ -2934,20 +2936,20 @@ int BSTArray_ForEach_UpdateHPGainFunctor(ElementList* list, void* functor)
 namespace ns_ActiveEffectList_ForEach_UpdateHPGainFunctor {
 class TESObjectREFR;
 
-void BSTArray_ForEach_UpdateHPGainFunctor(TESObjectREFR* refr);
+void BSTArray_ForEach_UpdateHPGainFunctor(TESObjectREFR* refr, UpdateHPGainFunctor&);
 
 class TESObjectREFR {
 public:
-    void ActiveEffectList_ForEach_UpdateHPGainFunctor();
+    void ActiveEffectList_ForEach_UpdateHPGainFunctor(UpdateHPGainFunctor& arFunctor);
 
     uint8_t pad0[0x18];
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_UpdateHPGainFunctor()
+void TESObjectREFR::ActiveEffectList_ForEach_UpdateHPGainFunctor(UpdateHPGainFunctor& arFunctor)
 {
     unk18++;
-    BSTArray_ForEach_UpdateHPGainFunctor(this);
+    BSTArray_ForEach_UpdateHPGainFunctor(this, arFunctor);
     unk18--;
 }
 }   // namespace ns_ActiveEffectList_ForEach_UpdateHPGainFunctor
@@ -3967,12 +3969,13 @@ namespace ns_Scaleform_UTF8Util_DecodeNextChar {
 uint32_t Scaleform_UTF8Util_DecodeNextChar_Advance0();
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-void Scaleform_UTF8Util_DecodeNextChar(char* putf8Buffer)
+unsigned long Scaleform_UTF8Util_DecodeNextChar(char* putf8Buffer)
 {
     uint32_t ch = Scaleform_UTF8Util_DecodeNextChar_Advance0();
     if (ch == 0) {
         *reinterpret_cast<uint64_t*>(putf8Buffer) -= 1;
     }
+    return ch;
 }
 }   // namespace ns_Scaleform_UTF8Util_DecodeNextChar
 
@@ -4078,15 +4081,15 @@ size_t std_basic_string_find_first_of(const StringSearchView* text, char charact
 
 // @f4 0x1412c5700  VC/xstring:2111
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_substr {
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(char*, void*);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(char*, void*, unsigned __int64, unsigned __int64);
 
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
-char* std_basic_string_char_std_char_traits_char_std_allocator_char_substr(void* p0, char* p1)
+char* std_basic_string_char_std_char_traits_char_std_allocator_char_substr(void* p0, char* p1, unsigned __int64 _Off, unsigned __int64 _Count)
 {
     *reinterpret_cast<char**>((p1 + 0x18)) = reinterpret_cast<char*>(0xF);
     *reinterpret_cast<char**>((p1 + 0x10)) = 0;
     *p1 = 0x0;
-    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(p1, p0);
+    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(p1, p0, _Off, _Count);
     return p1;
 }
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_substr
@@ -4124,7 +4127,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_U
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_UIUtils {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -4499,7 +4502,7 @@ void init_bhkConvert_vHk2BSScaleSC_UIUtils()
 // @f4 0x142bf69e0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -4514,7 +4517,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf6a40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UIUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UIUtils()
 {
@@ -4523,7 +4526,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UIUtils()
 
 // @f4 0x142bf6a50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_UIUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_UIUtils()
 {
@@ -4532,7 +4535,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_UIUti
 
 // @f4 0x142bf6a60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils()
 {
@@ -4540,7 +4543,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils
 
 // @f4 0x142bf6a70
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_UIUtils()
 {
@@ -4548,7 +4551,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_UIUtils()
 
 // @f4 0x142bf6a80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_UIUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_UIUtils()
 {
@@ -4557,7 +4560,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_UIUtils()
 
 // @f4 0x142bf6a90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_UIUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_UIUtils()
 {
@@ -4566,7 +4569,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_UIUtils()
 
 // @f4 0x142bf6aa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils()
 {
@@ -4574,7 +4577,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils
 
 // @f4 0x142bf6ab0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_UIUtils()
 {
@@ -4582,7 +4585,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_UIUtils()
 
 // @f4 0x142bf6ac0
 namespace ns_atexit_UIUtils_ButtonCodeToCharMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UIUtils::ButtonCodeToCharMap'
 
 extern char UIUtils_ButtonCodeToCharMap_at_8;
 void BSTScatterTableBase_dtor_BSFixedStringCS_char(void *object);

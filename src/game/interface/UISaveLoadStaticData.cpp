@@ -551,7 +551,7 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_UISaveLoadStaticData {
 extern float fHk2BSScaleSC_UISaveLoadStaticData;
 extern float fBS2HkScaleSC_UISaveLoadStaticData;
 
-// src: reasoned name; caches the reciprocal of a floating-point configuration value.
+// Original: dynamic initializer for 'bhkConvert::fBS2HkScaleSC'. src: reasoned name; caches the reciprocal of a floating-point configuration value.
 void InitializeReciprocalConfigurationValue()
 {
     fBS2HkScaleSC_UISaveLoadStaticData = 1.0f / fHk2BSScaleSC_UISaveLoadStaticData;

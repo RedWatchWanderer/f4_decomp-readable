@@ -12370,7 +12370,7 @@ struct DispatchTable
     void* unk48;
     void* unk50;
     void* unk58;
-    void (*unk60)(DispatchOwner* self, TaggedObject* obj);
+    void (*Free)(DispatchOwner* self, TaggedObject* obj);
 };
 
 struct DispatchOwner
@@ -12493,7 +12493,7 @@ void ByteArray::writeFile(void* unused, ContextContent** filename)
         if (_InterlockedDecrement(&released->refCount) == 0)
         {
             DispatchOwner* owner = (*reinterpret_cast<DispatchOwner**>(&Scaleform_Memory_pGlobalHeap));
-            owner->unk00->unk60(owner, released);
+            owner->unk00->Free(owner, released);
         }
 
         if (!ok || file.pFile_pObject->unk00->unk48(file.pFile_pObject, Data_Data_Data, Length) != Length)

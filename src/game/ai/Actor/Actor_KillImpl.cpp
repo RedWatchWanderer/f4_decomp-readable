@@ -220,7 +220,7 @@ public:
     virtual void vf458();
     virtual void* Get3D();
     virtual void GetFullyLoaded3D();
-    virtual bool CheckPlayer();
+    virtual bool Is3rdPersonVisible();
     virtual void PopulateGraphProjectsToLoad(); virtual void GetTESModel(); virtual void GetVisualsRace(); virtual void GetPhysicsTransform();
     virtual void GetBoundMin(); virtual void GetBoundMax(); virtual void GetBehaviorRootNameOverrides(); virtual void GetBehaviorRootNameReplacement();
     virtual void GetBehaviorRootData(); virtual void OnHeadInitialized(); virtual void InitNonNPCAnimation(); virtual void CheckAndFixSkinAndBoneOrder();
@@ -844,7 +844,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
         if (playerVictim) {
             UI_CloseAllMenus(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
             if (bVATSPlayerDeath_uValue_str) {
-                bool previouslyInFirstPerson = !pPlayer->CheckPlayer();
+                bool previouslyInFirstPerson = !pPlayer->Is3rdPersonVisible();
                 if (previouslyInFirstPerson) bhkNPCollisionObject_ResetSim(TESObjectREFR_Get3D(this), true);
                 void* spcommand = 0;
                 if (Member<unsigned>(BSTSingletonSDMBase_pinstanceS_VATS, 0x40) != 1 || !VATS_GetCurrentAction(BSTSingletonSDMBase_pinstanceS_VATS, &spcommand) || Member<unsigned>(spcommand, 4) != 9) {

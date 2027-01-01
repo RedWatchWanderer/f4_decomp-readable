@@ -896,6 +896,7 @@ bool CombatBehaviorThread::CheckParent(const CombatBehaviorThread* apThread)
 }   // namespace ns_CombatBehaviorThread_CheckParent
 
 // @f4 0x1410c7d80  game/ai/combat/CombatBehaviorThread.cpp:209
+// src: PDB 1.10.155 name CombatBehaviorThread::CheckRelated.
 inline bool HasBehaviorAncestor(const void *node, const void *ancestor) {
   const uint8_t *current = *reinterpret_cast<const uint8_t *const *>(
       static_cast<const uint8_t *>(node) + 0x160);
@@ -905,7 +906,7 @@ inline bool HasBehaviorAncestor(const void *node, const void *ancestor) {
 }
 
 // src: reasoned relation between behavior nodes and their ancestor chains.
-bool AreBehaviorNodesRelated(const void *first, const void *second) {
+bool CombatBehaviorThread_CheckRelated(const void *first, const void *second) {
   if (second == first || HasBehaviorAncestor(first, second) ||
       HasBehaviorAncestor(second, first))
     return true;
@@ -2545,16 +2546,16 @@ void BSTArray::BSTArray_Clear_CombatBehaviorTreeNode(bool abFreeMemory)
 }   // namespace ns_BSTArray_Clear_CombatBehaviorTreeNode
 
 // @f4 0x1410c9160  bscore/BSTArray.inl:1478
-// src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
-void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): chooses inline or heap data using the storage flag, then moves the requested elements.
+void BSTArray_CombatBehaviorThread_ptr_BSTSmallArrayHeapAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
     reinterpret_cast<BSTArrayBase*>(array + 0x28)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x8);
 }
 
 // @f4 0x1410c9230  bscore/BSTArray.inl:1040
-// src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
-void EraseOrderedInlineRangeOfItemSize8(uint8_t* fields, uint32_t first, uint32_t count) {
+// src: PDB 1.10.155 name BSTArray::Remove; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
+void BSTArray_CombatBehaviorThread_ptr_BSTSmallArrayHeapAllocator_Remove(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x28);
     uint32_t oldCount = entries->size;
     if (count == oldCount) {
@@ -2761,7 +2762,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142beb570
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorThread {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorThread()
 {
@@ -2770,7 +2771,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142beb580
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorThread {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorThread()
 {
@@ -2779,7 +2780,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142beb590
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorThread {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorThread()
 {

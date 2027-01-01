@@ -88,7 +88,7 @@ void Scaleform_GFx_Value_operator_assign(void* part, void* value);  // updates t
 void nsButtonBarMenu_SetButtonHintData(ButtonHintBar* updater);   // the alternate step
 void nsButtonBarMenu_HideButtons(ButtonHintBar* updater);   // the normal step
 
-// src: reasoned name. Updates the part with the event's value, then runs the alternate or the normal step.
+// src: PDB 1.10.155 (name). Updates the part with the event's value, then runs the alternate or the normal step.
 void ButtonHintBar::Redirect_SetButtonHintData(const Params* arParams)
 {
     Scaleform_GFx_Value_operator_assign(part, arParams->pArgs);
@@ -612,7 +612,7 @@ struct Value {
 
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* handle, Value* record, void* context);  // closes the handle
 
-// src: reasoned name. Closes the handle with the record and its context, then forgets it.
+// src: PDB 1.10.155 (name). Closes the handle with the record and its context, then forgets it.
 void Value::ReleaseManagedValue()
 {
     Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue);
@@ -652,7 +652,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 // @f4 0x142a777d0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -697,7 +697,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ButtonHintBar()
 // @f4 0x142bc7af0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -712,7 +712,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc7b50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ButtonHintBar {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ButtonHintBar()
 {
@@ -721,7 +721,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ButtonHintB
 
 // @f4 0x142bc7b60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ButtonHintBar {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ButtonHintBar()
 {

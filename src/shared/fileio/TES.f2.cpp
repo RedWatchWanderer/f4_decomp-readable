@@ -815,7 +815,7 @@ extern float BSFadeNode_pfFadeOutMultiplierA_8;
 extern float BSFadeNode_pfFadeOutMultiplierA_10;
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
-extern void* BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
+extern BGSGrassManager* BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
 
 
 struct FadeOutMultiplierSource
@@ -861,7 +861,7 @@ void TES::InitFadeOutMultipliers()
     BSFadeNode_pfFadeOutMultiplierA_5 = common;
     BSFadeNode_pfFadeOutMultiplierA_8 = common;
     BSFadeNode_pfFadeOutMultiplierA_10 = fLODFadeOutMultSkyCell_uValue_str;
-    ((BGSGrassManager*)BSTSingletonSDMBase_pinstanceS_BGSGrassManager)->UpdateGrassRadius();
+    BSTSingletonSDMBase_pinstanceS_BGSGrassManager->UpdateGrassRadius();
 }
 }   // namespace ns_TES_InitFadeOutMultipliers
 

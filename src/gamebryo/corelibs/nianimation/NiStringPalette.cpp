@@ -7,29 +7,11 @@
 #include "NiObject.h"
 #include "types/NiRTTI.h"
 #include "types/NiStream.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c463f0  gamebryo/corelibs/nianimation/NiStringPalette.cpp:51
-struct NiBinaryStream;
 struct NiStringPalette;
 
-
-struct NiBinaryStream
-{
-    virtual void unknown000();
-    virtual void unknownVirtual008();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual int64_t DoRead(void*, int);
-
-    int64_t m_uiAbsoluteCurrentPos;
-    int64_t Read(void* apBuffer, int auiBytes)
-    {
-        const int64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 struct NiStringPalette
 {
@@ -231,7 +213,7 @@ NiStringPalette* NiStringPalette_CreateObject()
 }   // namespace ns_NiStringPalette_CreateObject
 
 // @f4 0x141c466a0  gamebryo/corelibs/nianimation/NiStringPalette.cpp:27
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiStringPalette::Create
 void NiStringPalette_CreateObject();
 
 void CreateNS_NiStringPalette_Create(void)

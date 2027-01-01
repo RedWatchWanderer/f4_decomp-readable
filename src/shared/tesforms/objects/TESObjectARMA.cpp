@@ -337,7 +337,7 @@ public:
     virtual uint64_t ClearDataComponent() = 0;
 };
 
-uint64_t TESObjectARMA_ClearData(uint64_t self)
+void TESObjectARMA_ClearData(uint64_t self)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     (*reinterpret_cast<const MemberCallback_11*>(value61 + 0x18))((self + 0x50));
@@ -345,7 +345,7 @@ uint64_t TESObjectARMA_ClearData(uint64_t self)
     reinterpret_cast<DispatchInterface_2b*>(self + 0xd0)->ClearDataComponent();
     reinterpret_cast<DispatchInterface_38*>(self + 0x110)->ClearDataComponent();
     reinterpret_cast<DispatchInterface_45*>(self + 0x150)->ClearDataComponent();
-    return reinterpret_cast<DispatchInterface_57*>(self + 0x190)->ClearDataComponent();
+    reinterpret_cast<DispatchInterface_57*>(self + 0x190)->ClearDataComponent();
 }
 }   // namespace ns_TESObjectARMA_ClearData
 
@@ -418,7 +418,7 @@ class BGSTextureSet : public TESForm {};
 class BGSArtObject : public TESForm {};
 class BGSFootstepSet : public TESForm {};
 extern TESForm *TESForm_GetFormByNumericID(unsigned);
-extern void SetDwordBitAt10Mask8(unsigned *, bool);
+extern void TESForm_SetInitialized(unsigned *, bool);
 
 struct BGSModelMaterialSwap {
   virtual void Destroy();
@@ -502,7 +502,7 @@ void TESObjectARMA::InitItemImpl() {
       pArtObject = dynamic_cast<BGSArtObject *>(TESForm_GetFormByNumericID(uiid));
     }
   }
-  SetDwordBitAt10Mask8(reinterpret_cast<unsigned *>(this), true);
+  TESForm_SetInitialized(reinterpret_cast<unsigned *>(this), true);
 }
 }   // namespace ns_TESObjectARMA_InitItemImpl
 
@@ -1096,7 +1096,7 @@ struct TESObjectARMA {
 // The follow-up call.  src: traced callee
 extern "C" void TESObjectARMA_UpdateBipedFacebonesModel(void* pSelf, int index, bool bFlag);
 
-// Applies the element handler and then the follow-up.  src: reasoned name
+// Applies the element handler and then the follow-up.  src: PDB 1.10.155 (name)
 void TESObjectARMA::SetBipedModel(int aeSex, void* apModelName)
 {
     BGSModelMaterialSwap* pElement = &m_elements[aeSex];
@@ -1107,7 +1107,7 @@ void TESObjectARMA::SetBipedModel(int aeSex, void* apModelName)
 
 // @f4 0x14032f260  shared/tesforms/objects/TESObjectARMA.cpp:562
 namespace ns_TESObjectARMA_UpdateBipedFacebonesModel {
-// 260-character formatting buffer. FormatFixedString260 writes the formatted
+// 260-character formatting buffer. BSStringT_char_FixedLengthMemoryManagementPol_SPrintF writes the formatted
 // text into it and leaves the resulting character pointer in "text".
 class BSStaticStringT_260
 {
@@ -1139,7 +1139,7 @@ public:
     static void GetChargenModelName(char* buffer, unsigned int size, const char* model, bool unk);
 };
 
-int FormatFixedString260(BSStaticStringT_260* out, const char* format, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* out, const char* format, ...);
 
 extern BSResource::IEntryDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1200,7 +1200,7 @@ void TESObjectARMA::UpdateBipedFacebonesModel(int aSex, bool aSearchResources)
         BSStaticStringT_260 fullFaceBonesPath;
         if (faceBonesFile[0] == 0)
             TESNPC::GetChargenModelName(faceBonesFile, 260, pmodelName, false);
-        FormatFixedString260(&fullFaceBonesPath, "Meshes\\%s", faceBonesFile);
+        BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&fullFaceBonesPath, "Meshes\\%s", faceBonesFile);
         const char* pathText = fullFaceBonesPath.pString;
         if (pathText == 0) pathText = "";
         BSResource::IEntryDB* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -2019,10 +2019,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectARMA {
 extern float fHk2BSScaleSC_TESObjectARMA;
 extern float fBS2HkScaleSC_TESObjectARMA;
 
-float init_bhkConvert_fBS2HkScaleSC_TESObjectARMA()
+void init_bhkConvert_fBS2HkScaleSC_TESObjectARMA()
 {
     fBS2HkScaleSC_TESObjectARMA = 1.0f / fHk2BSScaleSC_TESObjectARMA;
-    return 1.0f / fHk2BSScaleSC_TESObjectARMA;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectARMA
 
@@ -2079,7 +2078,7 @@ extern "C" float vBS2HkScaleSC_TESObjectARMA;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESObjectARMA;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESObjectARMA;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESObjectARMA()
 {
     float v = fBS2HkScaleSC_TESObjectARMA;
@@ -2095,7 +2094,7 @@ extern "C" float vHk2BSScaleSC_TESObjectARMA;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESObjectARMA;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESObjectARMA;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESObjectARMA()
 {
     float v = fHk2BSScaleSC_TESObjectARMA;
@@ -2115,7 +2114,7 @@ struct HandleTableEntry {
 
 extern HandleTableEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
-// src: reasoned name (drops the reference of every slot in the table, last slot first)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (drops the reference of every slot in the table, last slot first)
 void ReleaseHandleTableEntries()
 {
     int count = 0x200000 - 1;

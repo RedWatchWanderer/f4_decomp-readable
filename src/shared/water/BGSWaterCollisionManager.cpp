@@ -1480,8 +1480,8 @@ bool AutoWater::BGSWaterCollisionManager_AutoWater_IsEnabled() const
 }   // namespace ns_BGSWaterCollisionManager_AutoWater_IsEnabled
 
 // @f4 0x1407d9320  shared/water/BGSWaterCollisionManager.cpp:764
-// src: REASONED compares the selected object field with the supplied field.
-bool CompareDwordAt18WithArgumentField0E(const uint32_t* apObject1, const uint32_t* aHandle) {
+// src: PDB 1.10.155 name BGSWaterCollisionManager::FindByHandle; description (ours): compares the selected object field with the supplied field.
+bool BGSWaterCollisionManager_FindByHandle(const uint32_t* apObject1, const uint32_t* aHandle) {
     return apObject1[6] == aHandle[0];
 }
 
@@ -3100,7 +3100,7 @@ struct hknpThreadSafetyCheck
     uint8_t m_pad000[0x30];
 };
 
-// The owner.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct hknpWorld
 {
     uint8_t m_pad000[0x5d0];
@@ -3117,7 +3117,7 @@ struct SubHandle
     hknpThreadSafetyCheck* m_pSub;
 };
 
-// Resets the four sub-systems and returns the saved field.  src: reasoned name
+// Resets the four sub-systems and returns the saved field.  src: PDB 1.10.155 (name)
 void* hknpWorld::accessMotionPropertiesLibrary()
 {
     SubHandle handle;
@@ -3423,8 +3423,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSWaterCollisionManager()
 extern uint8_t atexit_BGSWaterCollisionManager_FrameProcessedBodySet;
 void* atexit_atonexit(void*);
 
-void* init_BGSWaterCollisionManager_FrameProcessedBodySet(void) {
-    return atexit_atonexit(&atexit_BGSWaterCollisionManager_FrameProcessedBodySet);
+void init_BGSWaterCollisionManager_FrameProcessedBodySet(void) {
+    atexit_atonexit(&atexit_BGSWaterCollisionManager_FrameProcessedBodySet);
 }
 
 // @f4 0x142a682c0  shared/water/BGSWaterCollisionManager.cpp:104
@@ -3432,8 +3432,8 @@ namespace ns_init_BGSWaterCollisionManager_UnderwaterBodySet {
 extern uint8_t atexit_BGSWaterCollisionManager_UnderwaterBodySet;
 void* atexit_atonexit(void*);
 
-void* init_BGSWaterCollisionManager_UnderwaterBodySet(void) {
-    return atexit_atonexit(&atexit_BGSWaterCollisionManager_UnderwaterBodySet);
+void init_BGSWaterCollisionManager_UnderwaterBodySet(void) {
+    atexit_atonexit(&atexit_BGSWaterCollisionManager_UnderwaterBodySet);
 }
 }   // namespace ns_init_BGSWaterCollisionManager_UnderwaterBodySet
 
@@ -3517,7 +3517,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSWaterCollisionManager()
 // @f4 0x142bbf4e0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3532,7 +3532,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bbf590
 namespace ns_atexit_BGSWaterCollisionManager_FrameProcessedBodySet {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSWaterCollisionManager::FrameProcessedBodySet'
 
 extern char BGSWaterCollisionManager_FrameProcessedBodySet_at_8;
 void BSTScatterTableBase_dtor_hknpBodyId_BSTSetKeyValuePolicy(void *object);
@@ -3542,7 +3542,7 @@ void atexit_BGSWaterCollisionManager_FrameProcessedBodySet() { BSTScatterTableBa
 
 // @f4 0x142bbf5a0
 namespace ns_atexit_BGSWaterCollisionManager_UnderwaterBodySet {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSWaterCollisionManager::UnderwaterBodySet'
 
 extern char BGSWaterCollisionManager_UnderwaterBodySet_at_8;
 void BSTScatterTableBase_dtor_hknpBodyId_BSTSetKeyValuePolicy(void *object);

@@ -4450,7 +4450,7 @@ extern "C" Cls* BSTOptional_BSFixedString_operator_assign(Cls* self, Cls* arRHS)
 
 // @f4 0x140a42c50
 namespace ns_ShowHUDMessageEvent_operator_assign {
-// src: reasoned name. Two strings followed by three bytes.
+// src: PDB 1.10.155 (name). Two strings followed by three bytes.
 struct ShowHUDMessageEvent {
     void* MessageText;     // 00  string
     void* SoundName;    // 08  string
@@ -5117,7 +5117,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
 
 // @f4 0x140a43870
 namespace ns_std_unique_ptr_scalar_deleting_dtor_BSGFxFunctionBase {
-// src: reasoned name. An object owned outright and deleted through its virtual destructor.
+// Original: std::unique_ptr<BSGFxFunctionBase,std::default_delete<BSGFxFunctionBase> >::scalar deleting destructor. src: reasoned name. An object owned outright and deleted through its virtual destructor.
 class BSGFxFunctionBase {
 public:
     virtual ~BSGFxFunctionBase();
@@ -5521,14 +5521,14 @@ struct OptionalPlacedF8 {
     bool present;       // 8
 };
 
-void BSFixedString_ctor_2(OptionalPlacedF8* optional);  // constructs the value in place
+void BSFixedString_ctor_2(OptionalPlacedF8* optional, const BSFixedString&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional emplace template, written out). Constructs the value in place
 // (the placement new skips a null target) and marks it held.
-void BSTOptional_BSFixedString_Create_HUDMessages(OptionalPlacedF8* optional)
+void BSTOptional_BSFixedString_Create_HUDMessages(OptionalPlacedF8* optional, const BSFixedString& arValue)
 {
     if (optional) {
-        BSFixedString_ctor_2(optional);
+        BSFixedString_ctor_2(optional, arValue);
     }
     optional->present = true;
 }
@@ -8264,7 +8264,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDMessages()
 // @f4 0x142bc9590
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -8279,7 +8279,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc95f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMessages {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMessages()
 {
@@ -8288,7 +8288,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMessages
 
 // @f4 0x142bc9600
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMessages {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMessages()
 {

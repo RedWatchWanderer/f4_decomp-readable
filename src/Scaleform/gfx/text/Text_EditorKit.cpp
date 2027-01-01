@@ -1506,7 +1506,7 @@ public:
 	virtual void V11();
 	virtual void V12();
 	virtual void V13();
-	virtual unsigned __int64 V14(EditorKit*, unsigned int, void*);
+	virtual unsigned __int64 AllocAutoHeap(EditorKit*, unsigned int, void*);
 };
 
 struct Local8
@@ -1524,7 +1524,7 @@ unsigned __int64 EditorKit::CreateCompositionString()
 	Local8 kLocal8;
 	MemoryHeap* v0 = Scaleform_Memory_pGlobalHeap;
 	kLocal8.u0 = 0x4a;
-	unsigned __int64 r0 = v0->V14(this, 0x100, &kLocal8);
+	unsigned __int64 r0 = v0->AllocAutoHeap(this, 0x100, &kLocal8);
 	unsigned __int64 v1;
 	if (r0)
 	{
@@ -2127,8 +2127,8 @@ void* Scaleform_GFx_Text_IMEStyle_GetElement(void* base, unsigned __int64 index)
 }
 
 // @f4 0x1423ee660  Scaleform/render/text/Text_DocView.h:756
-// src: REASONED reads an unsigned field at a fixed offset.
-uint16_t ReadWordAt140(const layout::Text_DocView* fields) {
+// src: PDB 1.10.155 name Scaleform::Render::Text::DocView::GetFormatCounter; description (ours): reads an unsigned field at a fixed offset.
+uint16_t Scaleform_Render_Text_DocView_GetFormatCounter(const layout::Text_DocView* fields) {
     return fields->FormatCounter;
 }
 
@@ -2211,9 +2211,9 @@ struct CompositionString
 
 unsigned __int64 Scaleform_Render_Text_Paragraph_GetLength(void*);
 
-void Scaleform_GFx_Text_CompositionString_GetLength(CompositionString* apArg1)
+unsigned __int64 Scaleform_GFx_Text_CompositionString_GetLength(CompositionString* apArg1)
 {
-    Scaleform_Render_Text_Paragraph_GetLength(apArg1->String);
+    return Scaleform_Render_Text_Paragraph_GetLength(apArg1->String);
 }
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_GetLength
 
@@ -2800,8 +2800,8 @@ void Scaleform_Render_Text_LineBuffer_IsLineVisible_Text_EditorKit(void* object,
 }
 
 // @f4 0x1423eee30  Scaleform/gfx/text/Text_EditorKit.h:224
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskWordAtA0By1(const layout::Text_EditorKit* fields) {
+// src: PDB 1.10.155 name Scaleform::GFx::Text::EditorKit::IsReadOnly; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t Scaleform_GFx_Text_EditorKit_IsReadOnly(const layout::Text_EditorKit* fields) {
     return static_cast<uint32_t>(fields->Flags) & 0x1;
 }
 
@@ -2823,8 +2823,8 @@ uint32_t EditorKit::Scaleform_GFx_Text_EditorKit_IsShiftPressed() const
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_IsShiftPressed
 
 // @f4 0x1423eee50  Scaleform/render/text/Text_Core.h:666
-// src: REASONED compares an unsigned field with the requested or fixed value.
-bool WordAt10Equals(const uint16_t* fields, uint16_t expected) {
+// src: PDB 1.10.155 name Scaleform::Render::Text::CachedValue::IsValid; description (ours): compares an unsigned field with the requested or fixed value.
+bool Scaleform_Render_Text_CachedValue_Rect_float_IsValid(const uint16_t* fields, uint16_t expected) {
     return fields[8] == expected;
 }
 
@@ -5347,13 +5347,13 @@ struct Vtbl {
     void* pad00;
     void* pad08;
     void* pad10;
-    bool (*fn18)(EditorKit* self);
+    bool (*HasCompositionString)(EditorKit* self);
 };
 
 struct InnerVtbl {
     void* pad00;
-    uint64_t (*fn08)(void* self);
-    uint64_t (*fn10)(void* self);
+    uint64_t (*GetPosition)(void* self);
+    uint64_t (*GetLength)(void* self);
 };
 
 struct EditorKit {
@@ -5364,13 +5364,13 @@ struct EditorKit {
 
 extern "C" uint64_t Scaleform_GFx_Text_EditorKit_TextPos2GlyphOffset(EditorKit* self, uint64_t textPos)
 {
-    if (self->vtable->fn18(self)) {
+    if (self->vtable->HasCompositionString(self)) {
         void* inner = self->pComposStr;
         InnerVtbl* ivt = *reinterpret_cast<InnerVtbl**>(inner);
-        if (textPos > ivt->fn08(inner)) {
+        if (textPos > ivt->GetPosition(inner)) {
             void* inner2 = self->pComposStr;
             InnerVtbl* ivt2 = *reinterpret_cast<InnerVtbl**>(inner2);
-            return ivt2->fn10(inner2) + textPos;
+            return ivt2->GetLength(inner2) + textPos;
         }
     }
     return textPos;
@@ -5605,7 +5605,7 @@ void Scaleform::GFx::Text::EditorKit::UpdateWideCursor()
 // @f4 0x142b364b0  Scaleform/kernel/sf_hash.h:518
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

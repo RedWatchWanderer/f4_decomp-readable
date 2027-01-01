@@ -105,7 +105,7 @@ struct BSSystemUtilitiesStrings {
     void SetString(int aeType, const char* apcString);
 };
 
-// src: reasoned name (frees the slot's old copy and stores a heap copy of the new string)
+// src: PDB 1.10.155 (name) (frees the slot's old copy and stores a heap copy of the new string)
 void BSSystemUtilitiesStrings::SetString(int aeType, const char* apcString)
 {
     char*& slot = strings[aeType];
@@ -169,7 +169,7 @@ void* BSSystemUtilitiesStrings::BSSystemUtilitiesStrings_scalar_deleting_dtor(un
 }   // namespace ns_BSSystemUtilitiesStrings_scalar_deleting_dtor
 
 // @f4 0x142c0be40
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BSSystemUtilitiesStrings::QInstance::ststringsUtility'
 
 extern char BSSystemUtilitiesStrings_vftable;
 extern void* ststringsUtility;

@@ -5,7 +5,7 @@
 #include "NiPointer.h"
 
 // @f4 0x142bb8f50
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSPackageProcedureSDM::InitSDM::regBGSProcedureSandboxExecState'
 
 extern char IBSTCreator_IProcedureTreeExecState_vftable;
 extern void* regBGSProcedureSandboxExecState;
@@ -16,7 +16,7 @@ void atexit_BGSPackageProcedureSDM_InitSDM_regBGSProcedureSandboxExecState()
 }
 
 // @f4 0x142bb8f60
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSPackageProcedureSDM::InitSDM::regBGSProcedureSayExecState'
 
 extern char IBSTCreator_IProcedureTreeExecState_vftable;
 extern void* regBGSProcedureSayExecState;
@@ -27,7 +27,7 @@ void atexit_BGSPackageProcedureSDM_InitSDM_regBGSProcedureSayExecState()
 }
 
 // @f4 0x142bb8f70
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSPackageProcedureSDM::InitSDM::regBGSProcedureSitSleepExecState'
 
 extern char IBSTCreator_IProcedureTreeExecState_vftable;
 extern void* regBGSProcedureSitSleepExecState;
@@ -38,7 +38,7 @@ void atexit_BGSPackageProcedureSDM_InitSDM_regBGSProcedureSitSleepExecState()
 }
 
 // @f4 0x142bb8f80
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSPackageProcedureSDM::InitSDM::regBGSProcedureStayAwayExecState'
 
 extern char IBSTCreator_IProcedureTreeExecState_vftable;
 extern void* regBGSProcedureStayAwayExecState;
@@ -49,7 +49,7 @@ void atexit_BGSPackageProcedureSDM_InitSDM_regBGSProcedureStayAwayExecState()
 }
 
 // @f4 0x142bb8f90
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSPackageProcedureSDM::InitSDM::regBGSProcedureTravelExecState'
 
 extern char IBSTCreator_IProcedureTreeExecState_vftable;
 extern void* regBGSProcedureTravelExecState;
@@ -60,7 +60,7 @@ void atexit_BGSPackageProcedureSDM_InitSDM_regBGSProcedureTravelExecState()
 }
 
 // @f4 0x142bb8fa0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSPackageProcedureSDM::InitSDM::regBGSProcedureTreeProcedure'
 
 extern char IBSTCreator_IProcedureTreeItem_vftable;
 extern void* regBGSProcedureTreeProcedure;
@@ -71,7 +71,7 @@ void atexit_BGSPackageProcedureSDM_InitSDM_regBGSProcedureTreeProcedure()
 }
 
 // @f4 0x142bb8fb0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSPackageProcedureSDM::InitSDM::regBGSProcedureTreeRandom'
 
 extern char IBSTCreator_IProcedureTreeItem_vftable;
 extern void* regBGSProcedureTreeRandom;
@@ -82,7 +82,7 @@ void atexit_BGSPackageProcedureSDM_InitSDM_regBGSProcedureTreeRandom()
 }
 
 // @f4 0x142bb8fc0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSPackageProcedureSDM::InitSDM::regBGSProcedureTreeRandomExecState'
 
 extern char IBSTCreator_IProcedureTreeExecState_vftable;
 extern void* regBGSProcedureTreeRandomExecState;
@@ -93,7 +93,7 @@ void atexit_BGSPackageProcedureSDM_InitSDM_regBGSProcedureTreeRandomExecState()
 }
 
 // @f4 0x142bb8fd0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSPackageProcedureSDM::InitSDM::regBGSProcedureTreeSequence'
 
 extern char IBSTCreator_IProcedureTreeItem_vftable;
 extern void* regBGSProcedureTreeSequence;
@@ -104,7 +104,7 @@ void atexit_BGSPackageProcedureSDM_InitSDM_regBGSProcedureTreeSequence()
 }
 
 // @f4 0x142bb8fe0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSPackageProcedureSDM::InitSDM::regBGSProcedureTreeSequenceExecState'
 
 extern char IBSTCreator_IProcedureTreeExecState_vftable;
 extern void* regBGSProcedureTreeSequenceExecState;
@@ -115,7 +115,7 @@ void atexit_BGSPackageProcedureSDM_InitSDM_regBGSProcedureTreeSequenceExecState(
 }
 
 // @f4 0x142bb8ff0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSPackageProcedureSDM::InitSDM::regBGSProcedureTreeSimultaneous'
 
 extern char IBSTCreator_IProcedureTreeItem_vftable;
 extern void* regBGSProcedureTreeSimultaneous;
@@ -126,7 +126,7 @@ void atexit_BGSPackageProcedureSDM_InitSDM_regBGSProcedureTreeSimultaneous()
 }
 
 // @f4 0x142bb9000
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSPackageProcedureSDM::InitSDM::regBGSProcedureTreeSimultaneousExecState'
 
 extern char IBSTCreator_IProcedureTreeExecState_vftable;
 extern void* regBGSProcedureTreeSimultaneousExecState;
@@ -137,7 +137,7 @@ void atexit_BGSPackageProcedureSDM_InitSDM_regBGSProcedureTreeSimultaneousExecSt
 }
 
 // @f4 0x142bb9010
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSPackageProcedureSDM::InitSDM::regBGSProcedureTreeStacked'
 
 extern char IBSTCreator_IProcedureTreeItem_vftable;
 extern void* regBGSProcedureTreeStacked;
@@ -148,7 +148,7 @@ void atexit_BGSPackageProcedureSDM_InitSDM_regBGSProcedureTreeStacked()
 }
 
 // @f4 0x142bb9020
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSPackageProcedureSDM::InitSDM::regBGSProcedureTreeStackedExecState'
 
 extern char IBSTCreator_IProcedureTreeExecState_vftable;
 extern void* regBGSProcedureTreeStackedExecState;
@@ -159,7 +159,7 @@ void atexit_BGSPackageProcedureSDM_InitSDM_regBGSProcedureTreeStackedExecState()
 }
 
 // @f4 0x142bb9030
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSPackageProcedureSDM::InitSDM::regBGSProcedureUseIdleMarkerExecState'
 
 extern char IBSTCreator_IProcedureTreeExecState_vftable;
 extern void* regBGSProcedureUseIdleMarkerExecState;
@@ -170,7 +170,7 @@ void atexit_BGSPackageProcedureSDM_InitSDM_regBGSProcedureUseIdleMarkerExecState
 }
 
 // @f4 0x142bb9040
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSPackageProcedureSDM::InitSDM::regBGSProcedureUseMagicExecState'
 
 extern char IBSTCreator_IProcedureTreeExecState_vftable;
 extern void* regBGSProcedureUseMagicExecState;
@@ -181,7 +181,7 @@ void atexit_BGSPackageProcedureSDM_InitSDM_regBGSProcedureUseMagicExecState()
 }
 
 // @f4 0x142bb9050
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSPackageProcedureSDM::InitSDM::regBGSProcedureUseWeaponExecState'
 
 extern char IBSTCreator_IProcedureTreeExecState_vftable;
 extern void* regBGSProcedureUseWeaponExecState;
@@ -192,7 +192,7 @@ void atexit_BGSPackageProcedureSDM_InitSDM_regBGSProcedureUseWeaponExecState()
 }
 
 // @f4 0x142bb9060
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSPackageProcedureSDM::InitSDM::regBGSProcedureWaitExecState'
 
 extern char IBSTCreator_IProcedureTreeExecState_vftable;
 extern void* regBGSProcedureWaitExecState;
@@ -203,7 +203,7 @@ void atexit_BGSPackageProcedureSDM_InitSDM_regBGSProcedureWaitExecState()
 }
 
 // @f4 0x142bb9070
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSPackageProcedureSDM::InitSDM::regBGSProcedureWanderExecState'
 
 extern char IBSTCreator_IProcedureTreeExecState_vftable;
 extern void* regBGSProcedureWanderExecState;

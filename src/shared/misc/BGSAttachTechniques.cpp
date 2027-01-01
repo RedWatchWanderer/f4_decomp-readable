@@ -1241,11 +1241,11 @@ template BSTArray<BSPSysArrayEmitter*, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140173760  shared/misc/BGSAttachTechniques.cpp:110
-void BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_SetName(void* apThis);
+void BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_SetName(void* apThis, const char*);
 
-void* BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_ctor(void* apThis)
+void* BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_ctor(void* apThis, const char* apName)
 {
-	BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_SetName(apThis);
+	BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_SetName(apThis, apName);
 	return apThis;
 }
 
@@ -1481,7 +1481,7 @@ class BSAttachTechnique
 public:
 	virtual void Slot00();  // 00
 	virtual void Slot01();  // 08
-	virtual bool Slot02();  // 10
+	virtual bool Detach();  // 10
 };
 
 // Stand-in for BGSAttachTechniquesUtil::DetachTechniquesFunctor (the pack names this function as its virtual slot 1).
@@ -1495,7 +1495,7 @@ public:
 bool LocalDetachTechniquesFunctor::BGSAttachTechniquesUtil_DetachTechniquesFunctor_operator_call(void* arData, BSAttachTechnique* apTechnique)
 {
 	if (apTechnique)
-		return apTechnique->Slot02();
+		return apTechnique->Detach();
 	return false;
 }
 }   // namespace ns_BGSAttachTechniquesUtil_DetachTechniquesFunctor_operator_call
@@ -1924,7 +1924,7 @@ extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" unsigned char MemoryManager_Instance_cbuffer[8];
 
 // Stand-in for the object this unit builds: its two parts are set up by the calls below, so no table of its own here.
-// src: reasoned name - it registers itself with the same pool and the same mode bit as BSExtraData does.
+// Original: BGSMultiTechniqueAttach::scalar deleting destructor. src: reasoned name - it registers itself with the same pool and the same mode bit as BSExtraData does.
 struct ExtraDataStub
 {
     ExtraDataStub(unsigned int mode);
@@ -2457,7 +2457,7 @@ struct Object;
 // The part of the object's virtual table this routine reaches.  src: reasoned name
 struct ObjectVTable {
     void* pad000[0x20 / 8];
-    void* (*acquire)(Object*);  // 0x20
+    void* (*IsNode)(Object*);  // 0x20
 };
 
 // The object returned by the lookup.  src: reasoned name
@@ -2465,7 +2465,7 @@ struct Object {
     ObjectVTable* vtable;  // 0x00
 };
 
-// The owner of the resource.  src: reasoned name
+// The owner of the resource.  src: PDB 1.10.155 (name)
 struct RefAttachTechniqueInput {
     uint8_t pad000[0x08];
     NiNode* spRoot;  // 0x08
@@ -2480,7 +2480,7 @@ void* BGSNamedNodeAttach_GetNodeFromSuffix(RefAttachTechniqueInput* arData)
         bool flag = true;
         Object* pobject = (Object*)BSUtilities_GetObjectByName(arData->spRoot, &arData->TechniqueSuffix, flag, flag);
         if (pobject != NULL)
-            return pobject->vtable->acquire(pobject);
+            return pobject->vtable->IsNode(pobject);
         return arData->spRoot;
     }
 
@@ -3532,7 +3532,7 @@ extern "C" float vBS2HkScaleSC_BGSAttachTechniques;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSAttachTechniques;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSAttachTechniques;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSAttachTechniques()
 {
     float v = fBS2HkScaleSC_BGSAttachTechniques;
@@ -3548,7 +3548,7 @@ extern "C" float vHk2BSScaleSC_BGSAttachTechniques;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSAttachTechniques;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSAttachTechniques;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSAttachTechniques()
 {
     float v = fHk2BSScaleSC_BGSAttachTechniques;
@@ -3636,7 +3636,7 @@ void DestroyGameSetting_sParticleArrayAttachExcludeList()
 
 // @f4 0x142b587c0
 namespace ns_atexit_BGSAttachTechniquesUtil_AttachPrefix {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSAttachTechniquesUtil::AttachPrefix'
 
 extern char AttachPrefix;
 void BSFixedString_dtor(void *object);
@@ -3646,7 +3646,7 @@ void atexit_BGSAttachTechniquesUtil_AttachPrefix() { BSFixedString_dtor(&AttachP
 
 // @f4 0x142b587d0
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_BGSAttachTechniques {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_BGSAttachTechniques;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -3656,7 +3656,7 @@ void atexit_BSAttachTechniques_AttachTechniqueM_BGSAttachTechniques() { BSTScatt
 
 // @f4 0x142b587e0
 namespace ns_atexit_BGSAttachTechniquesUtil_attachTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSAttachTechniquesUtil::attachTag'
 
 extern char attachTag;
 void BSFixedString_dtor(void *object);
@@ -3666,7 +3666,7 @@ void atexit_BGSAttachTechniquesUtil_attachTag() { BSFixedString_dtor(&attachTag)
 
 // @f4 0x142b587f0
 namespace ns_atexit_kBGSMultiTechniqueAttachTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'kBGSMultiTechniqueAttachTag'
 
 extern char kBGSMultiTechniqueAttachTag;
 void BSFixedString_dtor(void *object);
@@ -3676,7 +3676,7 @@ void atexit_kBGSMultiTechniqueAttachTag() { BSFixedString_dtor(&kBGSMultiTechniq
 
 // @f4 0x142b58800
 namespace ns_atexit_BGSHavokGeometryAttach_Instantiate_tag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSHavokGeometryAttach::Instantiate::tag'
 
 extern char tag_BGSAttachTechniques_2;
 void BSFixedString_dtor(void *object);
@@ -3686,7 +3686,7 @@ void atexit_BGSHavokGeometryAttach_Instantiate_tag() { BSFixedString_dtor(&tag_B
 
 // @f4 0x142b58810
 namespace ns_atexit_BGSNamedNodeAttach_Instantiate_tag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSNamedNodeAttach::Instantiate::tag'
 
 extern char tag_BGSAttachTechniques_3;
 void BSFixedString_dtor(void *object);
@@ -3695,7 +3695,7 @@ void atexit_BGSNamedNodeAttach_Instantiate_tag() { BSFixedString_dtor(&tag_BGSAt
 }   // namespace ns_atexit_BGSNamedNodeAttach_Instantiate_tag
 
 // @f4 0x142b58820
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSParticleArrayAttach::Instantiate::tag'
 
 extern char tag_BGSAttachTechniques;
 void BSFixedString_dtor(void *object);
@@ -3704,7 +3704,7 @@ void atexit_BGSParticleArrayAttach_Instantiate_tag() { BSFixedString_dtor(&tag_B
 
 // @f4 0x142b58830
 namespace ns_atexit_BGSHavokGeometryAttach_Instantiate_technique {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSHavokGeometryAttach::Instantiate::technique'
 
 extern char technique_BGSAttachTechniques_2;
 void BSAttachTechniques_BSAttachTechnique_dtor(void *object);
@@ -3730,7 +3730,7 @@ void atexit_BGSMultiTechniqueAttach_Instantiate_technique()
 
 // @f4 0x142b58860
 namespace ns_atexit_BGSNamedNodeAttach_Instantiate_technique {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSNamedNodeAttach::Instantiate::technique'
 
 extern char technique_BGSAttachTechniques_3;
 void BSAttachTechniques_BSAttachTechnique_dtor(void *object);
@@ -3740,7 +3740,7 @@ void atexit_BGSNamedNodeAttach_Instantiate_technique() { BSAttachTechniques_BSAt
 
 // @f4 0x142b58870
 namespace ns_atexit_BGSParticleArrayAttach_Instantiate_technique {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSParticleArrayAttach::Instantiate::technique'
 
 extern char technique_BGSAttachTechniques;
 void BSAttachTechniques_BSAttachTechnique_dtor(void *object);

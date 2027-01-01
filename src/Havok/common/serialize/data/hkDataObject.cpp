@@ -143,7 +143,7 @@ struct hkDataClass {
     void getAllDeclaredMemberInfo(hkArrayBase_hkDataClass_MemberInfo& minfos) const;
 };
 
-// hkDataClass_getAllDeclaredMemberInfo: copy every declared member descriptor of a class into minfos.
+// hkDataClass::getAllDeclaredMemberInfo: copy every declared member descriptor of a class into minfos.
 void hkDataClass::getAllDeclaredMemberInfo(hkArrayBase_hkDataClass_MemberInfo& minfos) const
 {
     const int count = m_impl->getNumDeclaredMembers();

@@ -424,7 +424,7 @@ namespace ns_BGSBodyPart_ClearData {
 struct SubVtbl
 {
     void* m_pad00[3];
-    void (*slot3)(void* self);   // +0x18
+    void (*ClearDataComponent)(void* self);   // +0x18
 };
 
 // The polymorphic sub-object at +0x50.  src: reasoned name
@@ -433,7 +433,7 @@ struct TESModel
     SubVtbl* m_pVtable;   // +0x00
 };
 
-// The object holding the sub-object and two pointers.  src: reasoned name
+// The object holding the sub-object and two pointers.  src: PDB 1.10.155 (name)
 struct BGSBodyPart
 {
     uint8_t pad000[0x50];
@@ -444,10 +444,10 @@ struct BGSBodyPart
     void ClearData();
 };
 
-// Calls the sub-object's slot and clears two pointers.  src: reasoned name
+// Calls the sub-object's slot and clears two pointers.  src: PDB 1.10.155 (name)
 void BGSBodyPart::ClearData()
 {
-    ExplosionSpecialDebris.m_pVtable->slot3(&ExplosionSpecialDebris);
+    ExplosionSpecialDebris.m_pVtable->ClearDataComponent(&ExplosionSpecialDebris);
     pMeatCapTextureSet = 0;
     pMeatCollarTextureSet = 0;
 }
@@ -578,7 +578,7 @@ struct ValueRef {
 // Runs the operation on the object with the value.  src: traced callee
 extern "C" void BSVisit_TraverseScenegraphGeometries_lambda_85893f47(void* pObject, ValueRef* pRef);
 
-// Runs the operation when the object is present.  src: reasoned name
+// Runs the operation when the object is present.  src: PDB 1.10.155 (name)
 void BGSBodyPart::HideOnCrippleGeometry(uint32_t auIndex, NiAVObject* apObj)
 {
     if (apObj == NULL)
@@ -2175,10 +2175,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSBodyPart {
 extern float fHk2BSScaleSC_BGSBodyPart;
 extern float fBS2HkScaleSC_BGSBodyPart;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSBodyPart()
+void init_bhkConvert_fBS2HkScaleSC_BGSBodyPart()
 {
     fBS2HkScaleSC_BGSBodyPart = 1.0f / fHk2BSScaleSC_BGSBodyPart;
-    return 1.0f / fHk2BSScaleSC_BGSBodyPart;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSBodyPart
 
@@ -2246,7 +2245,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSBodyPart()
 // @f4 0x142b6d070
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2261,7 +2260,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6d100
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_BGSBodyPart {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_BGSBodyPart;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);

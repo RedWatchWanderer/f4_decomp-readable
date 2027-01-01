@@ -1229,12 +1229,13 @@ class BGSMovementType;
 template void BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableKernel::InitializeTable(BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableEntry*);
 
 // @f4 0x14056dd60  bspathfinding/MovementDefines.h:119
+// src: PDB 1.10.155 name Movement::MaxSpeeds::ModifyAllSpeeds.
 struct WeightTable {
     float Speeds[7][4];
 };
 
-// src: reasoned name (scales a 7x4 weight table by a non-negative factor)
-void ScaleWeightTable(WeightTable* table, float afMultiplier)
+// description (ours): (scales a 7x4 weight table by a non-negative factor)
+void Movement_MaxSpeeds_ModifyAllSpeeds(WeightTable* table, float afMultiplier)
 {
     if (afMultiplier >= 0.0f) {
         for (int i = 0; i < 7; ++i)
@@ -1425,7 +1426,7 @@ void init_sMovementTypeFactory()
 
 // @f4 0x142b6d470
 namespace ns_atexit_BGSMovementType_MovementTypeMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSMovementType::MovementTypeMap'
 
 extern char BGSMovementType_MovementTypeMap_at_8;
 void BSTScatterTableBase_dtor_BGSMovementType(void *object);

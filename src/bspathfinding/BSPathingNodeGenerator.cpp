@@ -320,7 +320,7 @@ struct Inner;
 // src: reasoned name
 struct Tag {};
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct GroundPathPathingNodeGenerator {
     void* unknown000;
     Inner* rOutNodes;

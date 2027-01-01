@@ -182,7 +182,7 @@ struct EntryDB
 struct NiObjectVftable
 {
     void (*destructor)(void*);
-    void (*deleteThis)(void*);
+    void (*DeleteThis)(void*);
 };
 
 struct NiRefObject
@@ -229,7 +229,7 @@ LockpickingMenu::~LockpickingMenu()
         this->spLockRoot = nullptr;
         unsigned int newRefCount = _InterlockedDecrement(&lockRoot->m_uiRefCount);
         if (newRefCount == 0)
-            lockRoot->vftable->deleteThis(lockRoot);
+            lockRoot->vftable->DeleteThis(lockRoot);
     }
 
     LockpickingMenu_CleanupMenu(this);
@@ -249,7 +249,7 @@ LockpickingMenu::~LockpickingMenu()
     {
         unsigned int remainingRefCount = _InterlockedDecrement(&remainingRoot->m_uiRefCount);
         if (remainingRefCount == 0)
-            remainingRoot->vftable->deleteThis(remainingRoot);
+            remainingRoot->vftable->DeleteThis(remainingRoot);
     }
 
     void* pickEntry = this->hPickModel;
@@ -1396,7 +1396,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: LockpickingMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *LockpickingMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -1906,7 +1906,7 @@ void init_bhkConvert_vHk2BSScaleSC_LockpickingMenu()
 // @f4 0x142bf4090
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1920,7 +1920,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bf40f0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockpickingMenu()
 {
@@ -1928,7 +1928,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Lockpicking
 
 // @f4 0x142bf4100
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LockpickingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LockpickingMenu()
 {
@@ -1937,7 +1937,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Lockp
 
 // @f4 0x142bf4110
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockpickingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockpickingMenu()
 {
@@ -1946,7 +1946,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockpickingM
 
 // @f4 0x142bf4120
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockpickingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockpickingMenu()
 {
@@ -1955,7 +1955,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockpickingMenu()
 
 // @f4 0x142bf4130
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LockpickingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LockpickingMenu()
 {
@@ -1964,7 +1964,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LockpickingMen
 
 // @f4 0x142bf4140
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LockpickingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LockpickingMenu()
 {
@@ -2025,7 +2025,7 @@ void DestroyINISetting_fLockpickingBrightness_Interface()
 
 // @f4 0x142bf4780
 namespace ns_atexit_strDebugMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strDebugMode'
 
 extern char strDebugMode;
 void BSFixedString_dtor(void *object);
@@ -2034,7 +2034,7 @@ void atexit_strDebugMode() { BSFixedString_dtor(&strDebugMode); }
 }   // namespace ns_atexit_strDebugMode
 
 // @f4 0x142bf4790
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strForceLock'
 
 extern char strForceLock;
 void BSFixedString_dtor(void *object);
@@ -2043,7 +2043,7 @@ void atexit_strForceLock() { BSFixedString_dtor(&strForceLock); }
 
 // @f4 0x142bf47a0
 namespace ns_atexit_strRotateLock {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strRotateLock'
 
 extern char strRotateLock;
 void BSFixedString_dtor(void *object);
@@ -2053,7 +2053,7 @@ void atexit_strRotateLock() { BSFixedString_dtor(&strRotateLock); }
 
 // @f4 0x142bf47b0
 namespace ns_atexit_strRotatePick {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strRotatePick'
 
 extern char strRotatePick;
 void BSFixedString_dtor(void *object);

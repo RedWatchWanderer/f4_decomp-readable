@@ -1684,7 +1684,7 @@ extern "C" void PlayerControls_DoAction(void* owner, uint32_t id, uint32_t mode)
 
 
 // JumpHandler state: whether the airborne transition was already reported.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct JumpHandler {
     uint8_t pad020[0x20];
     uint8_t bDebounceAlternateExit;    // 0x20
@@ -1882,7 +1882,7 @@ struct Actor {
     virtual void IsDead() = 0; virtual void ProcessInWater() = 0; virtual void ApplyCurrent() = 0; virtual void GetDecalGroup() = 0;
     virtual void InitDefaultWornImpl() = 0; virtual void HasKeywordHelper() = 0; virtual void PlayPickUpSound() = 0; virtual void GetHeading() = 0;
     virtual void SetAvoidanceDisabled() = 0;
-    virtual void HandleAction(uint8_t enabled) = 0;
+    virtual void DrawWeaponMagicHands(uint8_t enabled) = 0;
     uint8_t unk08[0x50];
     PowerArmorComponent powerArmor;
     uint8_t unk60[0xd4];
@@ -1986,7 +1986,7 @@ void HandleEvent(MeleeThrowHandler* self, const ButtonEvent* apEvent)
             }
             if (entered) {}
             else if (((int)(pPlayer->flags134 >> 1) & 7) < 3)
-                pPlayer->HandleAction(1);
+                pPlayer->DrawWeaponMagicHands(1);
             else if (!PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_RIGHT_SYNC_ATTACK, ActionInput::AP_TRY))
                 self->bButtonHoldDebounce = PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_MELEE, ActionInput::AP_TRY);
         }
@@ -2012,7 +2012,7 @@ void HandleEvent(MeleeThrowHandler* self, const ButtonEvent* apEvent)
                 !PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_RIGHT_SYNC_ATTACK, ActionInput::AP_TRY))
             {
                 if (((int)(pPlayer->flags134 >> 1) & 7) < 3)
-                    pPlayer->HandleAction(1);
+                    pPlayer->DrawWeaponMagicHands(1);
                 else
                     PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_MELEE, ActionInput::AP_TRY);
             }

@@ -77,21 +77,21 @@ void init_MovementAvoidancePriority_StaticPrioritySC()
 }
 
 // @f4 0x142c03290
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'MovementAvoidancePriority::MaxPrioritySC'
 
 void atexit_MovementAvoidancePriority_MaxPrioritySC()
 {
 }
 
 // @f4 0x142c032a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'MovementAvoidancePriority::MinPrioritySC'
 
 void atexit_MovementAvoidancePriority_MinPrioritySC()
 {
 }
 
 // @f4 0x142c032b0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'MovementAvoidancePriority::StaticPrioritySC'
 
 void atexit_MovementAvoidancePriority_StaticPrioritySC()
 {

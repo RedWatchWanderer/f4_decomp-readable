@@ -3424,9 +3424,10 @@ hkSphere* hkMemoryAllocator_bufAlloc_hkSphere(hkMemoryAllocator& alloc, int& req
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkSphere
 
 // @f4 0x14181d260  Havok/common/base/algorithm/sort/hkSort.inl:155
+// src: PDB 1.10.155 name hkAlgorithm::_explicitStackQuickSort.
 // src: PC_PDB_2019 0x14181d260
 
-void __cdecl LocalF4(uint32_t* arr, int count) {
+void __cdecl hkAlgorithm_explicitStackQuickSort_unsigned_int_less_unsigned_int(uint32_t* arr, int count) {
     if (count <= 1) {
         return;
     }
@@ -7255,7 +7256,7 @@ hkgpConvexHullImpl::~hkgpConvexHullImpl()
 
 // @f4 0x141824e30  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.h:154
 namespace ns_hkgpConvexHull_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -7338,7 +7339,7 @@ void hkgpAbstractMesh_operator_delete_hkgpConvexHullImpl(GameObject* object, uin
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141824f20  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.h:154
@@ -7354,7 +7355,7 @@ void hkgpConvexHull_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkgpConvexHull_operator_delete
 
@@ -10640,11 +10641,11 @@ void hkGeometryProcessing_PoolAllocator_releasePool_Vertex(Node** head, Node* po
 }   // namespace ns_hkGeometryProcessing_PoolAllocator_releasePool_Vertex
 
 // @f4 0x14182d050  Havok/common/base/container/pointermap/hkpointermap.h:209
-void hkMapBase_remove_uint64_hkMapOperations(void*, void*);
+void hkMapBase_remove_uint64_hkMapOperations(void*, void*, unsigned __int64);
 
-void* hkPointerMap_remove_uint64(void* apArg1, void* apArg2)
+void* hkPointerMap_remove_uint64(void* apArg1, void* apArg2, unsigned __int64 key)
 {
-    hkMapBase_remove_uint64_hkMapOperations(apArg1, apArg2);
+    hkMapBase_remove_uint64_hkMapOperations(apArg1, apArg2, key);
     return apArg2;
 }
 

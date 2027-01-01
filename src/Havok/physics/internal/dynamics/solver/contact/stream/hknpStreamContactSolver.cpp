@@ -623,8 +623,8 @@ void hknpStreamContactJacobianUtil::setSurfaceVelocity(const hknpSolverInfo& si,
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x1416b3140  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:575
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt1Mask4(uint8_t* jac, bool enable) {
+// src: PDB 1.10.155 name hknpStreamContactJacobianUtil::enableSticky; description (ours): sets or clears one field bit according to the requested state.
+void hknpStreamContactJacobianUtil_enableSticky(uint8_t* jac, bool enable) {
     if (enable) {
         jac[1] |= 0x4;
     } else {
@@ -1387,7 +1387,7 @@ struct AllocatorVtable {
     void* slot0;
     void* slot1;
     void* slot2;
-    void* (*unk18)(void* self, uint32_t* size);
+    void* (*bufAlloc)(void* self, uint32_t* size);
 };
 
 struct Object {
@@ -1398,7 +1398,7 @@ void hknpStreamContactSolver_createInjectors(uint64_t unused, int numInjectors, 
 {
     uint32_t sizeBytes = (uint32_t)(numInjectors * 9) << 5;
     Object* allocator = (Object*)&hkContainerHeapAllocator_s_alloc;
-    uint8_t* block = (uint8_t*)allocator->vtable->unk18(allocator, &sizeBytes);
+    uint8_t* block = (uint8_t*)allocator->vtable->bufAlloc(allocator, &sizeBytes);
 
     for (int i = 0; i < numInjectors; ++i) {
         injectors[i] = block;

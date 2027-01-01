@@ -1144,14 +1144,14 @@ void TESWaterForm::TESWaterForm_InitItemImpl()
 }   // namespace ns_TESWaterForm_InitItemImpl
 
 // @f4 0x14048a6c0  shared/tesforms/world/TESWaterForm.cpp:445
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskByteAt99By1(const uint8_t* fields) {
+// src: PDB 1.10.155 name TESWaterForm::GetDangerous; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t TESWaterForm_GetDangerous(const uint8_t* fields) {
     return static_cast<uint32_t>(fields[153]) & 0x1;
 }
 
 // @f4 0x14048a6e0  shared/tesforms/world/TESWaterForm.cpp:452
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt99Mask1(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESWaterForm::SetDangerous; description (ours): sets or clears one field bit according to the requested state.
+void TESWaterForm_SetDangerous(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[153] |= 0x1;
     } else {
@@ -1175,8 +1175,8 @@ uint32_t Flags::TESWaterForm_GetSoundDirectional() const
 }
 
 // @f4 0x14048a720  shared/tesforms/world/TESWaterForm.cpp:469
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt99Mask4(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESWaterForm::SetSoundDirectional; description (ours): sets or clears one field bit according to the requested state.
+void TESWaterForm_SetSoundDirectional(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[153] |= 0x4;
     } else {
@@ -1669,7 +1669,7 @@ struct ResultObject
 {
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010(void* target, int first, int second, float third, bool fourth, float fifth, void* sixth);
+    virtual void CastSpellImmediate(void* target, int first, int second, float third, bool fourth, float fifth, void* sixth);
 };
 
 struct Owner
@@ -1686,7 +1686,7 @@ bool TESWaterForm_Activate(Owner* owner, void* context, SourceObject* source)
     ResultObject* pmc = source->GetMagicCaster(3);
     if (pmc == NULL)
         return false;
-    pmc->unknown010(owner->unknown1c0, 0, 0, 1.0f, true, 0.0f, NULL);
+    pmc->CastSpellImmediate(owner->unknown1c0, 0, 0, 1.0f, true, 0.0f, NULL);
     return true;
 }
 
@@ -2192,11 +2192,12 @@ void* ConcreteObjectFormFactory_TESWaterForm_87_29_7_GetObjectName(ConcreteObjec
 }   // namespace ns_ConcreteObjectFormFactory_TESWaterForm_87_29_7_GetObjectName
 
 // @f4 0x14048b9f0  shared/formcomponents/TESForm.h:234
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectType.
 class IFormFactory;
 enum class OBJECT_TYPE;
 
 // src: TESWaterForm factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_TYPE GetTESWaterFormFactoryObjectType(const IFormFactory*)
+OBJECT_TYPE ConcreteObjectFormFactory_TESWaterForm_GetObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x1d);
 }
@@ -2236,7 +2237,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWaterForm() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWaterForm() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2245,7 +2246,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWaterForm);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWaterForm);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWaterForm
 
@@ -2344,7 +2345,7 @@ void init_sWaterTypeFactory()
 // @f4 0x142b6abf0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2358,7 +2359,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142b6ac50
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWaterForm()
 {
@@ -2366,7 +2367,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWaterFor
 
 // @f4 0x142b6ac60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWaterForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWaterForm()
 {
@@ -2375,7 +2376,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWaterForm
 
 // @f4 0x142b6ac70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWaterForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWaterForm()
 {

@@ -131,11 +131,11 @@ struct NiBoolTimelineInterpolator
 	unsigned char m_bPreviousValue;
 };
 extern void* NiBoolTimelineInterpolator_vftable[];
-void NiBoolInterpolator_ctor_bool(NiBoolTimelineInterpolator* apThis);
+void NiBoolInterpolator_ctor_bool(NiBoolTimelineInterpolator* apThis, bool);
 
-NiBoolTimelineInterpolator* NiBoolTimelineInterpolator_ctor_bool(NiBoolTimelineInterpolator* apThis)
+NiBoolTimelineInterpolator* NiBoolTimelineInterpolator_ctor_bool(NiBoolTimelineInterpolator* apThis, bool bPoseValue)
 {
-	NiBoolInterpolator_ctor_bool(apThis);
+	NiBoolInterpolator_ctor_bool(apThis, bPoseValue);
 	apThis->pVtable = NiBoolTimelineInterpolator_vftable;
 	apThis->m_uiPreviousIdx = 0;
 	apThis->m_bPreviousValue = 0;
@@ -144,7 +144,7 @@ NiBoolTimelineInterpolator* NiBoolTimelineInterpolator_ctor_bool(NiBoolTimelineI
 }   // namespace ns_NiBoolTimelineInterpolator_ctor_bool
 
 // @f4 0x141c34c20  gamebryo/corelibs/nianimation/NiBoolTimelineInterpolator.cpp:148
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiBoolTimelineInterpolator::Create
 void NiBoolTimelineInterpolator_CreateObject();
 
 void CreateNS_NiBoolTimelineInterpolator_Create(void)
@@ -161,7 +161,7 @@ extern "C" {
 
 struct RefCountedVTable {
     void* unk_0;
-    void (*Release)(RefCounted* self);
+    void (*DeleteThis)(RefCounted* self);
 };
 
 struct TargetObject {
@@ -177,7 +177,7 @@ void NiBoolTimelineInterpolator_dtor(TargetObject* self) {
     if (rc != nullptr) {
         if (_InterlockedDecrement((long*)&rc->refCount) == 0) {
             RefCountedVTable* vtable = *(RefCountedVTable**)rc;
-            vtable->Release(rc);
+            vtable->DeleteThis(rc);
         }
     }
     NiKeyBasedInterpolator_dtor(self);

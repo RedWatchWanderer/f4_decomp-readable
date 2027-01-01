@@ -468,7 +468,7 @@ struct BSScript_StructTypeInfo_StructVar
 };
 
 // Looks the key up and returns the stride field of the record it names.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 uint32_t StructTypeInfo::GetVariableUserFlags(const uint64_t* asName, bool abCheckValid)
 {
     if (eLinkedValid == 3 || !abCheckValid)
@@ -1414,7 +1414,7 @@ void StructTypeInfo::GetVariableHash()
 
 // @f4 0x14271a3d0  bsscript/BSScriptStructTypeInfo.cpp:212
 namespace ns_BSScript_StructTypeInfo_Clear {
-// The engine's fixed string; only its destructor is used here.  src: reasoned name
+// The engine's fixed string; only its destructor is used here.  src: PDB 1.10.155 (name)
 class BSFixedString {
 public:
     ~BSFixedString();
@@ -2447,7 +2447,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptStructTypeInfo
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptStructTypeInfo
 
 // @f4 0x142c07890
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BSScriptStructTypeInfo;
 void BSFixedString_dtor(void *object);
@@ -2456,7 +2456,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptStructTypeInfo() { BSFix
 
 // @f4 0x142c078a0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptStructTypeInfo {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BSScriptStructTypeInfo;
 void BSFixedString_dtor(void *object);
@@ -2466,7 +2466,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptStructTypeInfo() { BSFix
 
 // @f4 0x142c078b0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptStructTypeInfo {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BSScriptStructTypeInfo;
 void BSFixedString_dtor(void *object);
@@ -2476,7 +2476,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptStructTypeInfo() { BSFixedS
 
 // @f4 0x142c078c0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptStructTypeInfo {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BSScriptStructTypeInfo;
 void BSFixedString_dtor(void *object);
@@ -2485,7 +2485,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptStructTypeInfo() { BSFixed
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptStructTypeInfo
 
 // @f4 0x142c078d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BSScriptStructTypeInfo;
 void BSFixedString_dtor(void *object);

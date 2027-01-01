@@ -2,6 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x14265cd20
+// src: PDB 1.10.155 name bnet::UsernameValidationRequest::ApplyResponse.
 namespace bnet
 {
     typedef uint64_t ErrorCode;
@@ -43,7 +44,7 @@ namespace bnet
         virtual ~UsernameValidationRequest();
         virtual void Start();
         virtual void Cancel();
-        virtual RequestContinuation OnResponse(HttpResponse& response, RequestContext* context);
+        virtual RequestContinuation ApplyResponse(HttpResponse& response, RequestContext* context);
         virtual RequestContinuation OnResponseError(ErrorCode error);
         virtual const char* GetErrorMessage(int statusCode, int serviceCode);
         virtual void LogError(const char* message);
@@ -64,7 +65,7 @@ int bnet_ElementNode_GetBool(bnet::JsonObject& object, const char* key, bool& va
 bnet::RequestContinuation bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_bool(bnet::UsernameValidationResult*& result);
 
 // src: RTTI (class), response handling (method)
-bnet::RequestContinuation bnet::UsernameValidationRequest::OnResponse(HttpResponse& response, RequestContext* context)
+bnet::RequestContinuation bnet::UsernameValidationRequest::ApplyResponse(HttpResponse& response, RequestContext* context)
 {
     bnet_HttpRequest_SetResponseInfo_bool(this, response, response, context, 0);
 

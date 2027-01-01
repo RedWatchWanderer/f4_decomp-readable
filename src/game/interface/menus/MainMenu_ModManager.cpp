@@ -2770,7 +2770,7 @@ struct BSStaticStringT_260
     {
     }
 
-    void BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(const char* format, ...) throw();
+    void BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(const char* format, ...) throw();
 
     const char* c_str() const
     {
@@ -2949,7 +2949,7 @@ void ModManagerPluginUtility_GetManifestFilepath(const Value* arModDataObj, BSFi
     {
         const char* prefix = sModsDownloadDirectory_uValue_str;
         const char* dataPath = BSGameDataSystemUtility_QInstance()->cModsStagingDirectory;
-        strmanifestFilename.BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF("%s%s/%s-%d.manifest", dataPath, prefix, id, number);
+        strmanifestFilename.BSStringT_char_FixedLengthMemoryManagementPol_SPrintF("%s%s/%s-%d.manifest", dataPath, prefix, id, number);
     }
     arManifestFile.BSFixedString_operator_shl(strmanifestFilename.c_str());
 }
@@ -3184,7 +3184,7 @@ struct BSStaticStringT_260 {
 
 	BSStaticStringT_260() : pString(0), sLen(0), sMaxLen(0) {}
 
-	void BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(const char* format, ...) throw();
+	void BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(const char* format, ...) throw();
 
 	const char* c_str() const { return pString ? pString : ""; }
 };
@@ -3205,9 +3205,9 @@ void ModManager_InitModsStagingFolders()
 {
 	const char* prefix = sModsDownloadDirectory_uValue_str;
 	BSStaticStringT_260 strPath;
-	strPath.BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF("%s%s", BSGameDataSystemUtility_QInstance()->cModsStagingDirectory, prefix);
+	strPath.BSStringT_char_FixedLengthMemoryManagementPol_SPrintF("%s%s", BSGameDataSystemUtility_QInstance()->cModsStagingDirectory, prefix);
 	BSSystemDir_MakeDir(strPath.c_str());
-	strPath.BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF("%sdata", BSGameDataSystemUtility_QInstance()->cModsStagingDirectory);
+	strPath.BSStringT_char_FixedLengthMemoryManagementPol_SPrintF("%sdata", BSGameDataSystemUtility_QInstance()->cModsStagingDirectory);
 	BSSystemDir_MakeDir(strPath.c_str());
 	prefix = sModsDownloadDirectory_uValue_str;
 	BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&ModManager_strCKMDownloadFolder, "%s%s/", BSGameDataSystemUtility_QInstance()->cModsStagingDirectory, prefix);
@@ -3902,7 +3902,7 @@ public:
     const char* Get() const { return pString ? pString : ""; }
     void Release() { pString = 0; }
 };
-int FormatFixedString260(BSStaticStringT_260*, const char*, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260*, const char*, ...);
 int FormatTextBuffer(char*, size_t, const char*, ...);
 
 struct FileFinder {
@@ -3988,7 +3988,7 @@ void ModManager_DoDeleteModFromLibrary(Value* args) {
         args->Get("filename", filenameVal);
         const char* modsFolder = sModsDownloadDirectory_uValue_str;
         BSStaticStringT_260 strPath;
-        FormatFixedString260(&strPath, "%s%s", BSGameDataSystemUtility_QInstance()->cModsStagingDirectory, modsFolder);
+        BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%s%s", BSGameDataSystemUtility_QInstance()->cModsStagingDirectory, modsFolder);
 
         {
         SearchContext context = { strcontentId, &foundManifest, &filenameVal, &strfoundManifest };
@@ -4020,23 +4020,23 @@ void ModManager_DoDeleteModFromLibrary(Value* args) {
                 TESDataHandler_RemoveListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pfile);
             }
             ModManager_FixModDependencies();
-            FormatFixedString260(&strPath, "%sdata/%s", BSGameDataSystemUtility_QInstance()->cModsStagingDirectory, filenameVal.String());
+            BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%sdata/%s", BSGameDataSystemUtility_QInstance()->cModsStagingDirectory, filenameVal.String());
             BSSystemFile_DeleteFileA(strPath.Get());
 
             BSStaticStringT_260 baseName;
             BSStaticStringT_260 fileExt;
             FilePathUtilities_SplitExt(filenameVal.String(), &baseName, &fileExt);
             BSStaticStringT_260 archiveName;
-            FormatFixedString260(&archiveName, "%s%s", baseName.Get(), TESDataHandler_pMainArchiveSuffixC[0]);
+            BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&archiveName, "%s%s", baseName.Get(), TESDataHandler_pMainArchiveSuffixC[0]);
             BSFixedString archive;
             BSFixedString_ctor_char(&archive, archiveName.Get());
             TESDataHandler_CloseRegisteredArchive(BSTSingletonSDMBase_pinstanceS_TESDataHandler, &archive);
-            FormatFixedString260(&archiveName, "%s%s", baseName.Get(), TESDataHandler_pMainArchiveSuffixC[1]);
+            BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&archiveName, "%s%s", baseName.Get(), TESDataHandler_pMainArchiveSuffixC[1]);
             BSFixedString_operator_shl(&archive, archiveName.Get());
             TESDataHandler_CloseRegisteredArchive(BSTSingletonSDMBase_pinstanceS_TESDataHandler, &archive);
-            FormatFixedString260(&strPath, "%sdata/%s%s", Documents(), baseName.Get(), TESDataHandler_pMainArchiveSuffixC[0]);
+            BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%sdata/%s%s", Documents(), baseName.Get(), TESDataHandler_pMainArchiveSuffixC[0]);
             BSSystemFile_DeleteFileA(strPath.Get());
-            FormatFixedString260(&strPath, "%sdata/%s%s", Documents(), baseName.Get(), TESDataHandler_pMainArchiveSuffixC[1]);
+            BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%sdata/%s%s", Documents(), baseName.Get(), TESDataHandler_pMainArchiveSuffixC[1]);
             BSSystemFile_DeleteFileA(strPath.Get());
             BSFixedString_dtor(&archive);
         }
@@ -8601,7 +8601,7 @@ void ModManager_ReportMod_CategoryCallback_operator_call(uint64_t arg1, uint64_t
 // @f4 0x140b78760
 namespace ns_ModManager_DownloadedTextureData_vector_deleting_dtor {
 // DestroyAndFreeBlock: destroys one object or a counted run of objects, then releases the
-// storage through the global manager.  // src: reasoned name
+// storage through the global manager.  // Original: ModManager::DownloadedTextureData::vector deleting destructor. src: reasoned name
 void BSScaleformExternalTexture_dtor(void* object);
 void MemoryManager_UpdateInitState(void* manager, BSSpinLock* lock);
 void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
@@ -9595,10 +9595,11 @@ namespace ns_BSTArray_ModManager_DownloadImageRequest_BSTArrayHeapAllocator_Add 
 template unsigned int BSTArray<ns_BSTArray_ModManager_DownloadImageRequest_BSTArrayHeapAllocator_Add::DownloadImageRequest*, BSTArrayHeapAllocator>::Add(ns_BSTArray_ModManager_DownloadImageRequest_BSTArrayHeapAllocator_Add::DownloadImageRequest* const&);
 
 // @f4 0x140b79200  bscore/BSTArray.inl:584
+// src: PDB 1.10.155 name BSTArray::Add.
 extern void BSTArray_ConstructItems_BSPlatform_BSUserContent(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
-uint32_t InsertHeapArrayValueOfSize158(uint8_t* fields, const void* value) {
+uint32_t BSTArray_BSUserContent_BSTArrayHeapAllocator_Add(uint8_t* fields, const void* value) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
@@ -10298,12 +10299,12 @@ template bool BSTArray<BSPlatform::BSUserContent, BSTArrayHeapAllocator>::SetSiz
 
 // @f4 0x140b79f80  game/interface/menus/MainMenu_ModManager.cpp:442
 namespace ns_ModManager_DownloadedTextureData_SetTexture {
-void BSScaleformExternalTexture_SetTexture(void*);
+void BSScaleformExternalTexture_SetTexture(void*, NiTexture*);
 void BSScaleformExternalTexture_QGamebryoTexture(void*);
 
-void ModManager_DownloadedTextureData_SetTexture(void* apArg1)
+void ModManager_DownloadedTextureData_SetTexture(void* apArg1, NiTexture* apNewTexture)
 {
-    BSScaleformExternalTexture_SetTexture(apArg1);
+    BSScaleformExternalTexture_SetTexture(apArg1, apNewTexture);
     BSScaleformExternalTexture_QGamebryoTexture(apArg1);
 }
 }   // namespace ns_ModManager_DownloadedTextureData_SetTexture
@@ -11049,7 +11050,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 // @f4 0x142a86060  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -11397,7 +11398,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mai
 
 // @f4 0x142bcdab0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MainMenu_ModManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MainMenu_ModManager()
 {
@@ -11406,7 +11407,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MainMenu_Mo
 
 // @f4 0x142bcdac0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MainMenu_ModManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MainMenu_ModManager()
 {
@@ -11415,7 +11416,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MainMenu_Mod
 
 // @f4 0x142bcdad0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MainMenu_ModManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MainMenu_ModManager()
 {
@@ -11523,7 +11524,7 @@ void atexit_ModManager_LoginObj()
 
 // @f4 0x142bcdc30
 namespace ns_atexit_ModManager_ManagerObj {
-// src: reasoned name — releases a globally cached block, then clears its state word.
+// Original: dynamic atexit destructor for 'ModManager::ManagerObj'. src: reasoned name — releases a globally cached block, then clears its state word.
 extern void* ModManager_ManagerObj;
 extern volatile uint32_t ModManager_ManagerObj_Type;   // shared state: bit 6 says the block is live
 extern void* ModManager_ManagerObj_mValue_IValue;
@@ -11636,7 +11637,7 @@ void atexit_ModManager_PendingRequests()
 
 // @f4 0x142bcdde0
 namespace ns_atexit_ModManager_BlacklistedModsA {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ModManager::_BlacklistedModsA'
 
 extern char ModManager_BlacklistedModsA;
 void BSTArray_dtor_CreationClubMenu(void *object);

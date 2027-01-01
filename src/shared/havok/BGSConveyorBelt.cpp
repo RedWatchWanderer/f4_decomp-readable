@@ -930,9 +930,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -954,13 +954,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = BGSConveyorBelt_lambda_35216c8d_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -981,9 +981,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -1005,13 +1005,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_9ecf11c3(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = BGSConveyorBelt_lambda_9ecf11c3_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -1032,9 +1032,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -1056,13 +1056,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_fc2cdbda(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = BGSConveyorBelt_lambda_fc2cdbda_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -1343,7 +1343,7 @@ void* BGSConveyorBelt_ConveyorBelt_operator_new(uint64_t blocksize)
 
 // @f4 0x140058760  Havok/physics/physics/dynamics/modifier/surfacevelocity/linearsurfacevelocity/hknpLinearSurfaceVelocity.h:29
 namespace ns_hknpLinearSurfaceVelocity_operator_new_BGSConveyorBelt {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2688,7 +2688,7 @@ struct SubHandle {
     hknpThreadSafetyCheck* m_pSub;
 };
 
-// Resets the four sub-systems and returns the saved field.  src: reasoned name
+// Resets the four sub-systems and returns the saved field.  src: PDB 1.10.155 (name)
 void* hknpWorld::accessMaterialLibrary()
 {
     SubHandle handle;
@@ -2766,7 +2766,7 @@ uint64_t hknpWorld_getMaterialLibrary(int64_t self)
 
 // @f4 0x140059890  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hknpLinearSurfaceVelocity_setAndDontIncrementRefCount {
-struct LocalVT { char pad[0x18]; void (*dtor)(void*); };
+struct LocalVT { char pad[0x18]; void (*deleteThisReferencedObject)(void*); };
 struct hknpLinearSurfaceVelocity { LocalVT* vt; uint32_t m_memSizeAndRefCount; };
 
 void hkRefPtr_hknpLinearSurfaceVelocity_setAndDontIncrementRefCount(hknpLinearSurfaceVelocity** self, hknpLinearSurfaceVelocity* e)
@@ -2779,7 +2779,7 @@ void hkRefPtr_hknpLinearSurfaceVelocity_setAndDontIncrementRefCount(hknpLinearSu
             n = (o & 0xffff0000u) | ((o - 1) & 0xffffu);
         } while (_InterlockedCompareExchange((long*)&old->m_memSizeAndRefCount, n, o) != o);
         if ((uint16_t)n == 0)
-            old->vt->dtor(old);
+            old->vt->deleteThisReferencedObject(old);
     }
     *self = e;
 }
@@ -2916,7 +2916,7 @@ extern "C" float vBS2HkScaleSC_BGSConveyorBelt;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSConveyorBelt;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSConveyorBelt;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSConveyorBelt()
 {
     float v = fBS2HkScaleSC_BGSConveyorBelt;
@@ -2933,7 +2933,7 @@ extern "C" float vHk2BSScaleSC_BGSConveyorBelt;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSConveyorBelt;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSConveyorBelt;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSConveyorBelt()
 {
     float v = fHk2BSScaleSC_BGSConveyorBelt;
@@ -2944,7 +2944,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSConveyorBelt()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSConveyorBelt
 
 // @f4 0x142b52990
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyorBelt()
 {
@@ -2952,7 +2952,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyor
 
 // @f4 0x142b529a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorBelt {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorBelt()
 {
@@ -2961,7 +2961,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorB
 
 // @f4 0x142b529b0
 namespace ns_atexit_BGSConveyorBelt_ConveyorBeltVelocityNodeNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSConveyorBelt::ConveyorBeltVelocityNodeNameSC'
 
 extern char ConveyorBeltVelocityNodeNameSC;
 void BSFixedString_dtor(void *object);
@@ -2971,7 +2971,7 @@ void atexit_BGSConveyorBelt_ConveyorBeltVelocityNodeNameSC() { BSFixedString_dto
 
 // @f4 0x142b529c0
 namespace ns_atexit_BGSConveyorBelt_ConveyorBeltsNodeNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSConveyorBelt::ConveyorBeltsNodeNameSC'
 
 extern char ConveyorBeltsNodeNameSC;
 void BSFixedString_dtor(void *object);
@@ -2980,7 +2980,7 @@ void atexit_BGSConveyorBelt_ConveyorBeltsNodeNameSC() { BSFixedString_dtor(&Conv
 }   // namespace ns_atexit_BGSConveyorBelt_ConveyorBeltsNodeNameSC
 
 // @f4 0x142b529d0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSConveyorBelt::registerConveyorBelt'
 
 extern char IBSTCreator_InitActionI_vftable;
 extern void* BGSConveyorBelt_registerConveyorBelt;

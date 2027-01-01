@@ -159,7 +159,7 @@ void PipboyDataGroup::UnlockDataGroup()
 
 // @f4 0x140c05150  game/interface/PipboyDataGroup.cpp:55
 namespace ns_PipboyDataGroup_DispatchChanges {
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct PipboyValue {
     char unknown000[0xc];
     bool IsDirtyToGame;

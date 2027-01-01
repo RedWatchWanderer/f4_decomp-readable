@@ -548,7 +548,7 @@ public:
     uint8_t m_pad08[8];
 };
 
-// The string class the result is assigned to.  src: reasoned name
+// The string class the result is assigned to.  src: PDB 1.10.155 (name)
 class BSFixedString {
 public:
     BSFixedString& operator=(const char* text);
@@ -1618,7 +1618,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptArray()
 
 // @f4 0x142c07840
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptArray {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BSScriptArray;
 void BSFixedString_dtor(void *object);
@@ -1628,7 +1628,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptArray() { BSFixedString_
 
 // @f4 0x142c07850
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptArray {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BSScriptArray;
 void BSFixedString_dtor(void *object);
@@ -1638,7 +1638,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptArray() { BSFixedString_
 
 // @f4 0x142c07860
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptArray {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BSScriptArray;
 void BSFixedString_dtor(void *object);
@@ -1648,7 +1648,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptArray() { BSFixedString_dto
 
 // @f4 0x142c07870
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptArray {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BSScriptArray;
 void BSFixedString_dtor(void *object);
@@ -1658,7 +1658,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptArray() { BSFixedString_dt
 
 // @f4 0x142c07880
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptArray {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BSScriptArray;
 void BSFixedString_dtor(void *object);

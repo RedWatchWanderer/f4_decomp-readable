@@ -246,10 +246,11 @@ const char* TESLevItem_GetOverrideName(const FullNameComponent* fullName)
 }   // namespace ns_TESLevItem_GetOverrideName
 
 // @f4 0x14031c8b0  shared/tesforms/objects/TESLevItem.cpp:123
+// src: PDB 1.10.155 name TESLevItem::GetCanContainFormsOfType.
 extern bool TESContainer_ContainerCanHoldType(uint32_t flags);
 // src: RTTI for TESLevItem, reasoned acceptance of common changes and the
 // item-specific flag.
-bool AcceptLeveledItemChange(void *item, uint32_t aucType) {
+bool TESLevItem_GetCanContainFormsOfType(void *item, uint32_t aucType) {
   (void)item;
   return TESContainer_ContainerCanHoldType(aucType) || aucType == CMPO_ID;
 }
@@ -1378,13 +1379,13 @@ void atexit_TESLevItem_iLevItemLevelDifferenceMax();
 int atexit_atonexit(void (*callback)());
 
 // src: string iLevItemLevelDifferenceMax; registers the game setting and its exit handler.
-int RegisterILevItemLevelDifferenceMax() {
+void RegisterILevItemLevelDifferenceMax() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(TESLevItem_iLevItemLevelDifferenceMax);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_TESLevItem_iLevItemLevelDifferenceMax);
+    atexit_atonexit(atexit_TESLevItem_iLevItemLevelDifferenceMax);
 }
 }   // namespace ns_init_TESLevItem_iLevItemLevelDifferenceMax
 
@@ -1393,8 +1394,8 @@ namespace ns_init_AllOverrideNamesMap {
 extern uint8_t atexit_AllOverrideNamesMap;
 void* atexit_atonexit(void*);
 
-void* init_AllOverrideNamesMap(void) {
-    return atexit_atonexit(&atexit_AllOverrideNamesMap);
+void init_AllOverrideNamesMap(void) {
+    atexit_atonexit(&atexit_AllOverrideNamesMap);
 }
 }   // namespace ns_init_AllOverrideNamesMap
 
@@ -1444,7 +1445,7 @@ void SettingDestructor_iLevItemLevelDifferenceMax()
 }   // namespace ns_atexit_TESLevItem_iLevItemLevelDifferenceMax
 
 // @f4 0x142b64210
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllOverrideNamesMap'
 
 extern char AllOverrideNamesMap_at_8;
 void BSTScatterTableBase_dtor_TESLevItem_BGSLocalizedString(void *object);

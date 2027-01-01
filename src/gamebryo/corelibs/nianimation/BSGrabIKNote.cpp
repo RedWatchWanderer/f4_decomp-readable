@@ -89,26 +89,6 @@ bool BSGrabIKNote_RegisterStreamables()
 
 // @f4 0x141c484b0  gamebryo/corelibs/nianimation/BSGrabIKNote.cpp:127
 namespace ns_BSGrabIKNote_SaveBinary {
-// Binary output stream the object is written to.  src: RTTI
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual void Slot1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void Slot5();
-    virtual size_t DoWrite(void* buffer, size_t bytes);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    size_t Write(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // The engine's object stream; only the output stream is named.  src: RTTI
 struct NiStream {
     char unknown000[0x3a0];
@@ -357,7 +337,7 @@ BSGrabIKNote::BSGrabIKNote()
 }   // namespace ns_BSGrabIKNote_ctor
 
 // @f4 0x141c489b0  gamebryo/corelibs/nianimation/BSGrabIKNote.cpp:51
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSGrabIKNote::Create
 void BSGrabIKNote_CreateObject();
 
 void CreateNS_BSGrabIKNote_Create(void)
@@ -535,24 +515,6 @@ void NiBinaryStreamSave<BSGrabIKNote::GRABIK_STATE>(NiBinaryStream& os, BSGrabIK
 
 // @f4 0x141c48a60  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_BSGrabIKNote_GRABIK_ARM {
-struct NiBinaryStream
-{
-	virtual void F0();
-	virtual void F1();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
-	virtual __int64 DoWrite(const void* apBuffer, unsigned int auiSize);
-	__int64 m_uiAbsoluteCurrentPos;
-    __int64 Read(void* apBuffer, unsigned int auiBytes)
-    {
-        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 void NiStreamLoadBinary_BSGrabIKNote_GRABIK_ARM(char* kStream, void* value)
 {
 	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
@@ -562,24 +524,6 @@ void NiStreamLoadBinary_BSGrabIKNote_GRABIK_ARM(char* kStream, void* value)
 
 // @f4 0x141c48a90  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_BSGrabIKNote_GRABIK_STATE {
-struct NiBinaryStream
-{
-	virtual void F0();
-	virtual void F1();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
-	virtual __int64 DoWrite(const void* apBuffer, unsigned int auiSize);
-	__int64 m_uiAbsoluteCurrentPos;
-    __int64 Read(void* apBuffer, unsigned int auiBytes)
-    {
-        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 void NiStreamLoadBinary_BSGrabIKNote_GRABIK_STATE(char* kStream, void* value)
 {
 	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
@@ -598,7 +542,7 @@ struct NiStream
 void NiStreamSaveBinary_BSGrabIKNote_GRABIK_ARM(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 4);
+    uint64_t value = vo->DoWrite(context, 4);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveBinary_BSGrabIKNote_GRABIK_ARM
@@ -614,7 +558,7 @@ struct NiStream
 void NiStreamSaveBinary_BSGrabIKNote_GRABIK_STATE(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 4);
+    uint64_t value = vo->DoWrite(context, 4);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveBinary_BSGrabIKNote_GRABIK_STATE

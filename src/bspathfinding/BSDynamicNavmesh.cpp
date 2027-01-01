@@ -2676,10 +2676,11 @@ uint32_t BSTArray_Add_NavmeshReplacementRecord(ReplacementArray* array, const Na
 }   // namespace ns_BSTArray_Add_NavmeshReplacementRecord
 
 // @f4 0x1424e48f0  bscore/BSTArray.inl:584
+// src: PDB 1.10.155 name BSTArray::Add.
 extern void BSTArray_ConstructItems_DynamicNavmesh(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
-uint32_t InsertHeapArrayValueOfSizeC0(uint8_t* fields, const void* value) {
+uint32_t BSTArray_OperationRecord_BSTArrayHeapAllocator_Add(uint8_t* fields, const void* value) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
@@ -3813,12 +3814,13 @@ extern "C" void** BSTArray_RemoveAt_DynamicNavmesh(BSTArray_DynamicNavmesh_Build
 }   // namespace ns_BSTArray_RemoveAt_DynamicNavmesh
 
 // @f4 0x1424e6020  bscore/BSTArray.inl:1076
-// One element of the table; 0xc0 bytes each.  src: reasoned name
+// src: PDB 1.10.155 name BSTArray::RemoveAt.
+// One element of the table; 0xc0 bytes each.
 struct TableElement {
     char pad00[0xc0];
 };
 
-// The table the element belongs to.  src: reasoned name
+// The table the element belongs to.
 struct ElementTable {
     TableElement* pBuffer;  // +0x00
     char pad08[8];
@@ -3828,8 +3830,8 @@ struct ElementTable {
 extern "C" void BSTArray_DynamicNavmesh_OperationRecord_BSTArrayHeapAllocator_Remove(ElementTable* self, uint32_t index, uint32_t mode);
 
 // Locates the element's slot in the table and hands it back through the out
-// pointer (NULL when the table is empty).  src: reasoned name
-TableElement** FindElement(ElementTable* self, TableElement** out, TableElement* const* element)
+// pointer (NULL when the table is empty).
+TableElement** BSTArray_OperationRecord_BSTArrayHeapAllocator_RemoveAt(ElementTable* self, TableElement** out, TableElement* const* element)
 {
     uint32_t index = (uint32_t)(*element - self->pBuffer);
 
@@ -4446,7 +4448,7 @@ void init_bhkConvert_vHk2BSScaleSC_BSDynamicNavmesh()
 
 // @f4 0x142c02220
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDynamicNavmesh {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDynamicNavmesh()
 {
@@ -4455,7 +4457,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDynamicNa
 
 // @f4 0x142c02230
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDynamicNavmesh {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDynamicNavmesh()
 {
@@ -4464,7 +4466,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDyn
 
 // @f4 0x142c02240
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDynamicNavmesh {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDynamicNavmesh()
 {
@@ -4473,7 +4475,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDynamicNav
 
 // @f4 0x142c02250
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDynamicNavmesh {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDynamicNavmesh()
 {
@@ -4481,7 +4483,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDynamicNavme
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDynamicNavmesh
 
 // @f4 0x142c02260
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDynamicNavmesh()
 {

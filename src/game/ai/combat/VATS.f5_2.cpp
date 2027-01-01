@@ -421,13 +421,13 @@ struct SceneFlags {
 struct ReferenceMethods {
     void (*beforeGet3DFirst[0x458 / 8])();
     NiAVObject* (*get3DFirst)(TESObjectREFR*, bool);
-    SceneFlags* (*get3D)(TESObjectREFR*);
+    SceneFlags* (*Get3D)(TESObjectREFR*);
     void (*beforeIsDead[(0x600 - 0x468) / 8])();
     bool (*isDead)(TESObjectREFR*, bool);
     void (*beforeIsBeam[(0x648 - 0x608) / 8])();
-    bool (*isBeamProjectile)(Projectile*);
+    bool (*IsBeamProjectile)(Projectile*);
     void (*beforeUpdateImpl[(0x678 - 0x650) / 8])();
-    void (*updateImpl)(Projectile*, float);
+    void (*UpdateImpl)(Projectile*, float);
 };
 
 struct HandleRefObject {
@@ -856,9 +856,9 @@ void VATS::Update() {
     bhkWorld_bVatsReplay = vats->mode == VATS::Playback;
 
     Projectile* prediction = vats->predictionProjectile;
-    if (prediction && prediction->methods->isBeamProjectile(prediction)) {
+    if (prediction && prediction->methods->IsBeamProjectile(prediction)) {
         Projectile* beam = vats->predictionProjectile;
-        beam->methods->updateImpl(beam, 0.0f);
+        beam->methods->UpdateImpl(beam, 0.0f);
         if (!BeamProjectile_GetCastResultValid(beam)) {
             const ImpactVisitor visitor = { vats };
             ImpactIterator first = beam->ImpactsA.Begin();
@@ -1077,7 +1077,7 @@ void VATS::Update() {
             }
         }
 
-        if (attacker->methods->get3D(attacker) && VATSUtils_HandleDeferredPath(appTimer_fRealTimeDelta)) {
+        if (attacker->methods->Get3D(attacker) && VATSUtils_HandleDeferredPath(appTimer_fRealTimeDelta)) {
             if (spcurrentCommand->bAllowWarp &&
                 (vats->wantsStranger || (ActionPoints_IsMeleeAttackAction(spcurrentCommand->action) &&
                     !spcurrentCommand->bSyncedAnim &&
@@ -1087,7 +1087,7 @@ void VATS::Update() {
                 VATSUtils_MoveToPathPosition(&attacker, &target);
                 if (vats->wantsStranger && vats->stranger && Actor_GetAlphaMult(vats->stranger) != normalTime) {
                     Actor_SetAlphaMult(vats->stranger, 3.0f);
-                    SceneFlags* p3d = vats->stranger->methods->get3D(vats->stranger);
+                    SceneFlags* p3d = vats->stranger->methods->Get3D(vats->stranger);
                     if (p3d) {
                         p3d->m_uFlags |= 0x8000;
                         p3d->fFadeAmount = 1.0f;
@@ -1210,12 +1210,12 @@ extern "C" void VATS_SetFirstProjectile(VATS* vats, const NiPointer<Projectile>*
 
     if (cam->location == 1) {
         Projectile* next = *spProjectile;
-        NiAVObject* loc3d = next ? reinterpret_cast<NiAVObject*>(next->methods->get3D(next)) : 0;
+        NiAVObject* loc3d = next ? reinterpret_cast<NiAVObject*>(next->methods->Get3D(next)) : 0;
         BGSCameraShot_SetCameraLocation(vats->cameraContext->camera, loc3d);
     }
     if (vats->cameraContext->camera->target == 1) {
         Projectile* next = *spProjectile;
-        NiAVObject* tgt3d = next ? reinterpret_cast<NiAVObject*>(next->methods->get3D(next)) : 0;
+        NiAVObject* tgt3d = next ? reinterpret_cast<NiAVObject*>(next->methods->Get3D(next)) : 0;
         BGSCameraShot_SetCameraTarget(vats->cameraContext->camera, tgt3d);
     }
     if (vats->commands.size && vats->attacker) {

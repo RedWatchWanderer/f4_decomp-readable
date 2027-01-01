@@ -276,7 +276,7 @@ public:
 };
 
 // Installs the derived vtable and releases the members in reverse order.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 SpeedSampledAnimationSpeedContour::~SpeedSampledAnimationSpeedContour()
 {
     *(void**)this = SpeedSampledAnimationSpeedContour_vftable;
@@ -3200,7 +3200,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInforma_2
 
 // @f4 0x142bfc7d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CollectionAnimationSpeedContourNameSC'
 
 extern char CollectionAnimationSpeedContourNameSC;
 void BSFixedString_dtor(void *object);
@@ -3209,7 +3209,7 @@ void atexit_CollectionAnimationSpeedContourNameSC() { BSFixedString_dtor(&Collec
 
 // @f4 0x142bfc7e0
 namespace ns_atexit_IndividualClipAnimationSpeedContourNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::IndividualClipAnimationSpeedContourNameSC'
 
 extern char IndividualClipAnimationSpeedContourNameSC;
 void BSFixedString_dtor(void *object);
@@ -3218,7 +3218,7 @@ void atexit_IndividualClipAnimationSpeedContourNameSC() { BSFixedString_dtor(&In
 }   // namespace ns_atexit_IndividualClipAnimationSpeedContourNameSC
 
 // @f4 0x142bfc7f0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::SpeedSampledAnimationSpeedContourNameSC'
 
 extern char SpeedSampledAnimationSpeedContourNameSC;
 void BSFixedString_dtor(void *object);
@@ -3244,7 +3244,7 @@ void DestroyINISetting_fMaxSpeedAdjustmentPercent_Animation()
 }
 
 // @f4 0x142bfc840
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationSpeedInformationConcreteClasses::InitSDM::registerCollectionAnimationSpeedContour'
 
 extern char IBSTCreator_AnimationSpeedContour_vftable;
 extern void* registerCollectionAnimationSpeedContour;
@@ -3256,7 +3256,7 @@ void atexit_AnimationSpeedInformationConcreteClasses_InitSDM_registerCollectionA
 
 // @f4 0x142bfc850
 namespace ns_atexit_AnimationSpeedInformationConcreteClasses_InitSDM_registerIndividualClipAnimationSpeedContour {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationSpeedInformationConcreteClasses::InitSDM::registerIndividualClipAnimationSpeedContour'
 
 extern char IBSTCreator_AnimationSpeedContour_vftable;
 extern void* registerIndividualClipAnimationSpeedContour;
@@ -3268,7 +3268,7 @@ void atexit_AnimationSpeedInformationConcreteClasses_InitSDM_registerIndividualC
 }   // namespace ns_atexit_AnimationSpeedInformationConcreteClasses_InitSDM_registerIndividualClipAnimationSpeedContour
 
 // @f4 0x142bfc860
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationSpeedInformationConcreteClasses::InitSDM::registerSpeedSampledAnimationSpeedContour'
 
 extern char IBSTCreator_AnimationSpeedContour_vftable;
 extern void* registerSpeedSampledAnimationSpeedContour;

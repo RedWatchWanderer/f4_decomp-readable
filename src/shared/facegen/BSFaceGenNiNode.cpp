@@ -1438,11 +1438,11 @@ template BSVisitControl TraverseScenegraphGeometries<DoClearMorphingData>(NiAVOb
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_DoClearMorphingData
 
 // @f4 0x140686a90  bscore/bstscraphashmap.h:63
-void BSTScatterTableBase_ctor_BSFixedString_NiAVObject(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_NiAVObject(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_BSFixedString_NiAVObject_ctor(void* apThis)
+void* BSTDefaultScrapScatterTable_BSFixedString_NiAVObject_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_NiAVObject(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_NiAVObject(apThis, auiSize);
 	return apThis;
 }
 
@@ -1512,7 +1512,7 @@ Handle* NiPointer_BSFaceGenAnimationData_operator_assign_BSFaceGenNiNode(Handle*
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1533,7 +1533,7 @@ RefCell42a* NiPointer_BSFaceGenAnimationData_operator_assign_BSFaceGenNiNode_2(R
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

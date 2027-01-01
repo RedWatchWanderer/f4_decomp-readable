@@ -7,7 +7,7 @@ void type_info_dtor(void* apThis);
 // eh vector destructor iterator
 void __stdcall eh_vector_destructor_iterator(void* ptr, size_t size, int count, void (__stdcall* pDtor)(void*));
 
-// src: reasoned name unknown; kept as the placeholder (type_info's vector deleting destructor)
+// Original: type_info::vector deleting destructor. src: reasoned name: a placeholder (type_info's vector deleting destructor)
 void* type_info_vector_deleting_dtor(void* apThis, unsigned int auiFlags)
 {
     if (auiFlags & 2)

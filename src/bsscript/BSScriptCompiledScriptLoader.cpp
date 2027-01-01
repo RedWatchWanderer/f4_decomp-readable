@@ -314,7 +314,7 @@ void BSScriptCompiledScriptLoader_lambda_0ea3f818_operator_call(Reader* reader, 
 
 // @f4 0x142724780  bsscript/BSScriptCompiledScriptLoader.cpp:196
 namespace ns_BSScriptCompiledScriptLoader_lambda_8e0f4ac9_operator_call {
-// A one-pointer string value.  src: reasoned name
+// A one-pointer string value.  src: PDB 1.10.155 (name)
 class BSFixedString {
 public:
     BSFixedString& operator=(const char* text) throw();
@@ -3203,33 +3203,33 @@ BlockTree* BSTBTreePolicy_ctor_BSFixedString_uint(BlockTree* tree, unsigned int)
 
 // @f4 0x142728610  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_UnlinkedTypes_ObjStruct_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_ObjStruct_BSScriptCompiledScriptLoader(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_ObjStruct_BSScriptCompiledScriptLoader(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_UnlinkedTypes_ObjStruct_uint(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_UnlinkedTypes_ObjStruct_uint(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_ObjStruct_BSScriptCompiledScriptLoader(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_ObjStruct_BSScriptCompiledScriptLoader(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_UnlinkedTypes_ObjStruct_uint
 
 // @f4 0x142728630  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_UnlinkedTypes_Property_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_Property_BSScriptCompiledScriptLoader(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_Property_BSScriptCompiledScriptLoader(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_UnlinkedTypes_Property_uint(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_UnlinkedTypes_Property_uint(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_Property_BSScriptCompiledScriptLoader(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_Property_BSScriptCompiledScriptLoader(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_UnlinkedTypes_Property_uint
 
 // @f4 0x142728650  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_BSTScrapHashMap_UnlinkedTypes_Function_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSTScrapHashMap_BSScriptCompiledScriptLoader(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_BSTScrapHashMap_BSScriptCompiledScriptLoader(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_BSTScrapHashMap_UnlinkedTypes_Function_uint(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_BSTScrapHashMap_UnlinkedTypes_Function_uint(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_BSTScrapHashMap_BSScriptCompiledScriptLoader(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_BSTScrapHashMap_BSScriptCompiledScriptLoader(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_BSTScrapHashMap_UnlinkedTypes_Function_uint
@@ -3273,11 +3273,11 @@ BSTDefaultScrapScatterTable* BSTDefaultScrapScatterTable_ctor_UnlinkedTypes_Func
 
 // @f4 0x1427286d0  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_UnlinkedTypes_ObjVariable_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_ObjVariable(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_ObjVariable(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_UnlinkedTypes_ObjVariable_uint
@@ -3491,12 +3491,12 @@ template BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSScript::UnlinkedTypes:
 
 // @f4 0x1427288d0  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_BSFixedString_BSScript_UnlinkedTypes_ObjVariable_BSTDefaultScrapScatterTable_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_BSFixedString_BSScript_UnlinkedTypes_ObjVariable_BSTDefaultScrapScatterTable_uint(void* apArg1)
+void* BSTHashMapBase_ctor_BSFixedString_BSScript_UnlinkedTypes_ObjVariable_BSTDefaultScrapScatterTable_uint(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSFixedString_BSScript_UnlinkedTypes_ObjVariable_BSTDefaultScrapScatterTable_uint
@@ -4104,12 +4104,12 @@ template BSTScrapHashMap<BSFixedString, BSScript::UnlinkedTypes::Function*>::BST
 
 // @f4 0x142729700  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_BSFixedString_BSScript_UnlinkedTypes_ObjVariable_ctor_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader(void*, unsigned int);
 
-void* BSTScrapHashMap_BSFixedString_BSScript_UnlinkedTypes_ObjVariable_ctor_uint(void* apArg1)
+void* BSTScrapHashMap_BSFixedString_BSScript_UnlinkedTypes_ObjVariable_ctor_uint(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_BSFixedString_BSScript_UnlinkedTypes_ObjVariable_ctor_uint
@@ -9378,7 +9378,7 @@ void init_BSScript_sUnknownUsernameC()
 
 // @f4 0x142c07980
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptCompiledScriptLoader {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BSScriptCompiledScriptLoader;
 void BSFixedString_dtor(void *object);
@@ -9388,7 +9388,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptCompiledScriptLoader() {
 
 // @f4 0x142c07990
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptCompiledScriptLoader {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BSScriptCompiledScriptLoader;
 void BSFixedString_dtor(void *object);
@@ -9398,7 +9398,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptCompiledScriptLoader() {
 
 // @f4 0x142c079a0
 namespace ns_atexit_BSScript_sEmptyStatePrintableNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sEmptyStatePrintableNameC'
 
 extern char sEmptyStatePrintableNameC;
 void BSFixedString_dtor(void *object);
@@ -9408,7 +9408,7 @@ void atexit_BSScript_sEmptyStatePrintableNameC() { BSFixedString_dtor(&sEmptySta
 
 // @f4 0x142c079b0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptCompiledScriptLoader {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BSScriptCompiledScriptLoader;
 void BSFixedString_dtor(void *object);
@@ -9418,7 +9418,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptCompiledScriptLoader() { BS
 
 // @f4 0x142c079c0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptCompiledScriptLoader {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BSScriptCompiledScriptLoader;
 void BSFixedString_dtor(void *object);
@@ -9428,7 +9428,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptCompiledScriptLoader() { B
 
 // @f4 0x142c079d0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptCompiledScriptLoader {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BSScriptCompiledScriptLoader;
 void BSFixedString_dtor(void *object);
@@ -9438,7 +9438,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptCompiledScri
 
 // @f4 0x142c079e0
 namespace ns_atexit_BSScript_sUnknownComputerNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sUnknownComputerNameC'
 
 extern char sUnknownComputerNameC;
 void BSFixedString_dtor(void *object);
@@ -9448,7 +9448,7 @@ void atexit_BSScript_sUnknownComputerNameC() { BSFixedString_dtor(&sUnknownCompu
 
 // @f4 0x142c079f0
 namespace ns_atexit_BSScript_sUnknownFilenameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sUnknownFilenameC'
 
 extern char sUnknownFilenameC;
 void BSFixedString_dtor(void *object);
@@ -9458,7 +9458,7 @@ void atexit_BSScript_sUnknownFilenameC() { BSFixedString_dtor(&sUnknownFilenameC
 
 // @f4 0x142c07a00
 namespace ns_atexit_BSScript_sUnknownUsernameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sUnknownUsernameC'
 
 extern char sUnknownUsernameC;
 void BSFixedString_dtor(void *object);

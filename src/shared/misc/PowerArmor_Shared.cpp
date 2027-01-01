@@ -1225,7 +1225,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PowerArmor_Shared()
 
 // @f4 0x142b5b010
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PowerArmor_Shared {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PowerArmor_Shared()
 {
@@ -1234,7 +1234,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PowerArmor_
 
 // @f4 0x142b5b020
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PowerArmor_Shared {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PowerArmor_Shared()
 {
@@ -1243,7 +1243,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PowerArmor_S
 
 // @f4 0x142b5b030
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PowerArmor_Shared {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PowerArmor_Shared()
 {
@@ -1252,7 +1252,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PowerArmor_Shared()
 
 // @f4 0x142b5b040
 namespace ns_atexit_PowerArmor_ArmorKeywordDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::ArmorKeywordDO_SC'
 
 extern char PowerArmor_ArmorKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1261,7 +1261,7 @@ void atexit_PowerArmor_ArmorKeywordDO_SC() { BGSDefaultObject_dtor(&PowerArmor_A
 }   // namespace ns_atexit_PowerArmor_ArmorKeywordDO_SC
 
 // @f4 0x142b5b050
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::BatteryAutoLoadSoundDO_SC'
 
 extern char PowerArmor_BatteryAutoLoadSoundDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1270,7 +1270,7 @@ void atexit_PowerArmor_BatteryAutoLoadSoundDO_SC() { BGSDefaultObject_dtor(&Powe
 
 // @f4 0x142b5b060
 namespace ns_atexit_PowerArmor_BatteryCritcalSoundDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::BatteryCritcalSoundDO_SC'
 
 extern char PowerArmor_BatteryCritcalSoundDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1280,7 +1280,7 @@ void atexit_PowerArmor_BatteryCritcalSoundDO_SC() { BGSDefaultObject_dtor(&Power
 
 // @f4 0x142b5b070
 namespace ns_atexit_PowerArmor_BatteryDamageRateValueDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::BatteryDamageRateValueDO_SC'
 
 extern char PowerArmor_BatteryDamageRateValueDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1290,7 +1290,7 @@ void atexit_PowerArmor_BatteryDamageRateValueDO_SC() { BGSDefaultObject_dtor(&Po
 
 // @f4 0x142b5b080
 namespace ns_atexit_PowerArmor_BatteryDepletedSoundDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::BatteryDepletedSoundDO_SC'
 
 extern char PowerArmor_BatteryDepletedSoundDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1300,7 +1300,7 @@ void atexit_PowerArmor_BatteryDepletedSoundDO_SC() { BGSDefaultObject_dtor(&Powe
 
 // @f4 0x142b5b090
 namespace ns_atexit_PowerArmor_BatteryDrainSoundDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::BatteryDrainSoundDO_SC'
 
 extern char PowerArmor_BatteryDrainSoundDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1310,7 +1310,7 @@ void atexit_PowerArmor_BatteryDrainSoundDO_SC() { BGSDefaultObject_dtor(&PowerAr
 
 // @f4 0x142b5b0a0
 namespace ns_atexit_PowerArmor_BatteryKeywordDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::BatteryKeywordDO_SC'
 
 extern char PowerArmor_BatteryKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1320,7 +1320,7 @@ void atexit_PowerArmor_BatteryKeywordDO_SC() { BGSDefaultObject_dtor(&PowerArmor
 
 // @f4 0x142b5b0b0
 namespace ns_atexit_PowerArmor_BatteryMaximumSoundDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::BatteryMaximumSoundDO_SC'
 
 extern char PowerArmor_BatteryMaximumSoundDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1330,7 +1330,7 @@ void atexit_PowerArmor_BatteryMaximumSoundDO_SC() { BGSDefaultObject_dtor(&Power
 
 // @f4 0x142b5b0c0
 namespace ns_atexit_PowerArmor_BatteryRechargeSoundDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::BatteryRechargeSoundDO_SC'
 
 extern char PowerArmor_BatteryRechargeSoundDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1339,7 +1339,7 @@ void atexit_PowerArmor_BatteryRechargeSoundDO_SC() { BGSDefaultObject_dtor(&Powe
 }   // namespace ns_atexit_PowerArmor_BatteryRechargeSoundDO_SC
 
 // @f4 0x142b5b0d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::CombatStyleDO_SC'
 
 extern char PowerArmor_CombatStyleDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1348,7 +1348,7 @@ void atexit_PowerArmor_CombatStyleDO_SC() { BGSDefaultObject_dtor(&PowerArmor_Co
 
 // @f4 0x142b5b0e0
 namespace ns_atexit_PowerArmor_CoreEjectCountdownSoundDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::CoreEjectCountdownSoundDO_SC'
 
 extern char PowerArmor_CoreEjectCountdownSoundDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1358,7 +1358,7 @@ void atexit_PowerArmor_CoreEjectCountdownSoundDO_SC() { BGSDefaultObject_dtor(&P
 
 // @f4 0x142b5b0f0
 namespace ns_atexit_PowerArmor_CoreEjectCountdownStartSoundDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::CoreEjectCountdownStartSoundDO_SC'
 
 extern char PowerArmor_CoreEjectCountdownStartSoundDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1368,7 +1368,7 @@ void atexit_PowerArmor_CoreEjectCountdownStartSoundDO_SC() { BGSDefaultObject_dt
 
 // @f4 0x142b5b100
 namespace ns_atexit_PowerArmor_CoreEjectSoundDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::CoreEjectSoundDO_SC'
 
 extern char PowerArmor_CoreEjectSoundDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1378,7 +1378,7 @@ void atexit_PowerArmor_CoreEjectSoundDO_SC() { BGSDefaultObject_dtor(&PowerArmor
 
 // @f4 0x142b5b110
 namespace ns_atexit_PowerArmor_DefaultBatteryObject_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::DefaultBatteryObject_SC'
 
 extern char PowerArmor_DefaultBatteryObject_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1388,7 +1388,7 @@ void atexit_PowerArmor_DefaultBatteryObject_SC() { BGSDefaultObject_dtor(&PowerA
 
 // @f4 0x142b5b120
 namespace ns_atexit_PowerArmor_DefaultFrameDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::DefaultFrameDO_SC'
 
 extern char PowerArmor_DefaultFrameDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1398,7 +1398,7 @@ void atexit_PowerArmor_DefaultFrameDO_SC() { BGSDefaultObject_dtor(&PowerArmor_D
 
 // @f4 0x142b5b130
 namespace ns_atexit_PowerArmor_DefaultFrameFurnitureDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::DefaultFrameFurnitureDO_SC'
 
 extern char PowerArmor_DefaultFrameFurnitureDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1408,7 +1408,7 @@ void atexit_PowerArmor_DefaultFrameFurnitureDO_SC() { BGSDefaultObject_dtor(&Pow
 
 // @f4 0x142b5b140
 namespace ns_atexit_PowerArmor_FrameKeywordDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::FrameKeywordDO_SC'
 
 extern char PowerArmor_FrameKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1417,7 +1417,7 @@ void atexit_PowerArmor_FrameKeywordDO_SC() { BGSDefaultObject_dtor(&PowerArmor_F
 }   // namespace ns_atexit_PowerArmor_FrameKeywordDO_SC
 
 // @f4 0x142b5b150
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::FurnitureKeywordDO_SC'
 
 extern char PowerArmor_FurnitureKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1426,7 +1426,7 @@ void atexit_PowerArmor_FurnitureKeywordDO_SC() { BGSDefaultObject_dtor(&PowerArm
 
 // @f4 0x142b5b160
 namespace ns_atexit_PowerArmor_FusionCoreLaunchPerkDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::FusionCoreLaunchPerkDO_SC'
 
 extern char PowerArmor_FusionCoreLaunchPerkDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1436,7 +1436,7 @@ void atexit_PowerArmor_FusionCoreLaunchPerkDO_SC() { BGSDefaultObject_dtor(&Powe
 
 // @f4 0x142b5b170
 namespace ns_atexit_PowerArmor_FusionCoreLaunchWeaponDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::FusionCoreLaunchWeaponDO_SC'
 
 extern char PowerArmor_FusionCoreLaunchWeaponDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1446,7 +1446,7 @@ void atexit_PowerArmor_FusionCoreLaunchWeaponDO_SC() { BGSDefaultObject_dtor(&Po
 
 // @f4 0x142b5b180
 namespace ns_atexit_PowerArmor_InteriorHumSoundDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::InteriorHumSoundDO_SC'
 
 extern char PowerArmor_InteriorHumSoundDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1456,7 +1456,7 @@ void atexit_PowerArmor_InteriorHumSoundDO_SC() { BGSDefaultObject_dtor(&PowerArm
 
 // @f4 0x142b5b190
 namespace ns_atexit_PowerArmor_InteriorSoundCategorySnapshot {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::InteriorSoundCategorySnapshot'
 
 extern char PowerArmor_InteriorSoundCategorySnapshot;
 void BGSDefaultObject_dtor(void *object);
@@ -1466,7 +1466,7 @@ void atexit_PowerArmor_InteriorSoundCategorySnapshot() { BGSDefaultObject_dtor(&
 
 // @f4 0x142b5b1a0
 namespace ns_atexit_PowerArmor_PipboyLightOverrideDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::PipboyLightOverrideDO_SC'
 
 extern char PowerArmor_PipboyLightOverrideDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1476,7 +1476,7 @@ void atexit_PowerArmor_PipboyLightOverrideDO_SC() { BGSDefaultObject_dtor(&Power
 
 // @f4 0x142b5b1b0
 namespace ns_atexit_PowerArmor_PipboyLightOverrideKeywordDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::PipboyLightOverrideKeywordDO_SC'
 
 extern char PowerArmor_PipboyLightOverrideKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1486,7 +1486,7 @@ void atexit_PowerArmor_PipboyLightOverrideKeywordDO_SC() { BGSDefaultObject_dtor
 
 // @f4 0x142b5b1c0
 namespace ns_atexit_PowerArmor_PowerArmorLinkedFurnitureKeywordDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::PowerArmorLinkedFurnitureKeywordDO_SC'
 
 extern char PowerArmor_PowerArmorLinkedFurnitureKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1495,7 +1495,7 @@ void atexit_PowerArmor_PowerArmorLinkedFurnitureKeywordDO_SC() { BGSDefaultObjec
 }   // namespace ns_atexit_PowerArmor_PowerArmorLinkedFurnitureKeywordDO_SC
 
 // @f4 0x142b5b1d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::PowerArmorRaceDO_SC'
 
 extern char PowerArmor_PowerArmorRaceDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1504,7 +1504,7 @@ void atexit_PowerArmor_PowerArmorRaceDO_SC() { BGSDefaultObject_dtor(&PowerArmor
 
 // @f4 0x142b5b1e0
 namespace ns_atexit_PowerArmor_PowerDownSoundDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::PowerDownSoundDO_SC'
 
 extern char PowerArmor_PowerDownSoundDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1514,7 +1514,7 @@ void atexit_PowerArmor_PowerDownSoundDO_SC() { BGSDefaultObject_dtor(&PowerArmor
 
 // @f4 0x142b5b1f0
 namespace ns_atexit_PowerArmor_PreventArmorDamage_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::PreventArmorDamage_SC'
 
 extern char PowerArmor_PreventArmorDamage_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1524,7 +1524,7 @@ void atexit_PowerArmor_PreventArmorDamage_SC() { BGSDefaultObject_dtor(&PowerArm
 
 // @f4 0x142b5b200
 namespace ns_atexit_PowerArmor_PreventCoreStealingKeywordDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::PreventCoreStealingKeywordDO_SC'
 
 extern char PowerArmor_PreventCoreStealingKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -1534,7 +1534,7 @@ void atexit_PowerArmor_PreventCoreStealingKeywordDO_SC() { BGSDefaultObject_dtor
 
 // @f4 0x142b5b210
 namespace ns_atexit_PowerArmor_PreventExitTriggerKeywordDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::PreventExitTriggerKeywordDO_SC'
 
 extern char PowerArmor_PreventExitTriggerKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);

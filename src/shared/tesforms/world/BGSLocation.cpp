@@ -397,13 +397,13 @@ public:
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t Load() = 0;
 };
 
 uint64_t BGSLocation_LoadPartial(uint64_t self)
 {
     const uint32_t uiflags = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(self)->Load();
     *reinterpret_cast<uint32_t*>(self + 0x10) = uiflags;
     return callResult1;
 }
@@ -793,15 +793,15 @@ unsigned int BGSLocation_GetBossCount(void* a_key)
 }   // namespace ns_BGSLocation_GetBossCount
 
 // @f4 0x14037f3b0  shared/tesforms/world/BGSLocation.cpp:932
-// src: reasoned — resolves the first available data pointer in an object's
+// src: PDB 1.10.155 name BGSLocation::GetMusicType; description (ours): — resolves the first available data pointer in an object's
 // parent chain.
-void *FindInheritedObjectData(const void *object) {
+void *BGSLocation_GetMusicType(const void *object) {
   const uint8_t *data = static_cast<const uint8_t *>(object);
   void *value = *reinterpret_cast<void *const *>(data + 0x60);
   if (value)
     return value;
   const void *parent = *reinterpret_cast<void *const *>(data + 0x50);
-  return parent ? FindInheritedObjectData(parent) : 0;
+  return parent ? BGSLocation_GetMusicType(parent) : 0;
 }
 
 // @f4 0x14037f750  shared/tesforms/world/BGSLocation.cpp:1084
@@ -1402,7 +1402,7 @@ public:
     virtual void LoadPartial() = 0;
     virtual void LoadEdit() = 0;
     virtual void CreateDuplicateForm() = 0;
-    virtual void SetModified(uint32_t flags) = 0;
+    virtual void AddChange(uint32_t flags) = 0;
 
     bool IsCreated() const;
 
@@ -1457,17 +1457,17 @@ void BGSLocation::AddNewSpecialRef(TESObjectREFR* apRef, BGSLocationRefType* apL
         Ctx ctx = {apRef, &bremoved};
         poldloc->NewSpecialRefsA.ForEachRemovable(ctx, true);
         if (bremoved && (poldloc != this || !apLRT))
-            poldloc->SetModified(0x10000000);
+            poldloc->AddChange(0x10000000);
     }
 
     if (apLRT)
     {
         SpecialRefData newdata = {apLRT, apRef->uiFileOffset};
         AddUnique<SpecialRefData>(NewSpecialRefsA, newdata);
-        SetModified(0x10000000);
+        AddChange(0x10000000);
         apRef->spExtraList->AddLocationRefType(apLRT);
         apRef->spExtraList->SetLocation(this);
-        apRef->SetModified(0x40000000);
+        apRef->AddChange(0x40000000);
     }
 }
 }   // namespace ns_BGSLocation_AddNewSpecialRef
@@ -10964,7 +10964,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLocation() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLocation() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -10973,7 +10973,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLoc
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLocation);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLocation);
 }
 
 // @f4 0x1429cada0  bsmain/bspointerhandlemanager.h:614
@@ -11251,7 +11251,7 @@ extern "C" float vBS2HkScaleSC_BGSLocation;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSLocation;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSLocation;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSLocation()
 {
     float v = fBS2HkScaleSC_BGSLocation;
@@ -11268,7 +11268,7 @@ extern "C" float vHk2BSScaleSC_BGSLocation;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSLocation;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSLocation;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSLocation()
 {
     float v = fHk2BSScaleSC_BGSLocation;
@@ -11280,7 +11280,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSLocation()
 
 // @f4 0x142b68240
 namespace ns_atexit_BGSLocation_EnableParentMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSLocation::EnableParentMap'
 
 extern char BGSLocation_EnableParentMap_at_8;
 void BSTScatterTableBase_dtor_EnableParentData(void *object);
@@ -11291,7 +11291,7 @@ void atexit_BGSLocation_EnableParentMap() { BSTScatterTableBase_dtor_EnableParen
 // @f4 0x142b68250
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -11306,7 +11306,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b682b0
 namespace ns_atexit_BGSLocation_InitDisableMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSLocation::InitDisableMap'
 
 extern char BGSLocation_InitDisableMap_at_8;
 void BSTScatterTableBase_dtor_uint_bool(void *object);
@@ -11316,7 +11316,7 @@ void atexit_BGSLocation_InitDisableMap() { BSTScatterTableBase_dtor_uint_bool(&B
 
 // @f4 0x142b682c0
 namespace ns_atexit_BGSLocation_LocLinkMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSLocation::LocLinkMap'
 
 extern char BGSLocation_LocLinkMap_at_8;
 void BSTScatterTableBase_dtor_BSTArray_BSTTuple(void *object);
@@ -11326,7 +11326,7 @@ void atexit_BGSLocation_LocLinkMap() { BSTScatterTableBase_dtor_BSTArray_BSTTupl
 
 // @f4 0x142b682d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLocation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLocation()
 {
@@ -11335,7 +11335,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLocation
 
 // @f4 0x142b682e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLocation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLocation()
 {
@@ -11344,7 +11344,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLo
 
 // @f4 0x142b682f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLocation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLocation()
 {
@@ -11353,7 +11353,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLocation(
 
 // @f4 0x142b68300
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSLocation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSLocation()
 {
@@ -11362,7 +11362,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSLocation()
 
 // @f4 0x142b68310
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLocation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLocation()
 {
@@ -11370,7 +11370,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLocation()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLocation
 
 // @f4 0x142b68320
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSLocation()
 {
@@ -11378,7 +11378,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSLocation()
 
 // @f4 0x142b68330
 namespace ns_atexit_BGSLocation_MetaDataMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSLocation::MetaDataMap'
 
 extern char BGSLocation_MetaDataMap_at_8;
 void BSTScatterTableBase_dtor_SpecialRefMetaData(void *object);
@@ -11388,7 +11388,7 @@ void atexit_BGSLocation_MetaDataMap() { BSTScatterTableBase_dtor_SpecialRefMetaD
 
 // @f4 0x142b68340
 namespace ns_atexit_BGSLocation_PluginLocData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSLocation::PluginLocData'
 
 extern char BGSLocation_PluginLocData_at_8;
 void BSTScatterTableBase_dtor_BSTScatterTableTraits_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(void *object);
@@ -11398,7 +11398,7 @@ void atexit_BGSLocation_PluginLocData() { BSTScatterTableBase_dtor_BSTScatterTab
 
 // @f4 0x142b68350
 namespace ns_atexit_BossLocRefTypeList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::BossLocRefTypeList'
 
 extern char BossLocRefTypeList;
 void BGSDefaultObject_dtor(void *object);
@@ -11476,7 +11476,7 @@ void atexit_LocationLinked_anonymous_namespace_QEventSource_evtSource() {
 
 // @f4 0x142b68540
 namespace ns_atexit_BSTSingletonImplicit_instance_BGSStoryEventManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BGSStoryEventManager>::QInstance::instance'
 
 extern char BSTSingletonImplicit_BGSStoryEventManager_QInstance_instance;
 void BGSStoryEventManager_dtor(void *object);

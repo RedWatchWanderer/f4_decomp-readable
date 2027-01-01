@@ -4632,13 +4632,13 @@ struct ResourceVTable {
     void* unk00;
     void* unk08;
     void* unk10;
-    void (*unk18)(hkObjectResource* resource);
+    void (*deleteThisReferencedObject)(hkObjectResource* resource);
     void* unk20;
     void* unk28;
     void* unk30;
     void* unk38;
     void* unk40;
-    LocalFrame* (*unk48)(hkObjectResource* resource, const char* name, void* context);
+    LocalFrame* (*stealContentsPointer)(hkObjectResource* resource, const char* name, void* context);
 };
 
 struct RefCount {
@@ -4658,7 +4658,7 @@ struct GlobalVTable {
     void* unk08;
     void* unk10;
     void* unk18;
-    void* (*unk20)(GlobalObject* global);
+    void* (*getTypeInfoRegistry)(GlobalObject* global);
 };
 
 struct GlobalObject {
@@ -4683,10 +4683,10 @@ LocalFrame* hkSerializeUtil_loadObject_hkLocalFrame(StreamReader* reader, ErrorD
     hkObjectResource* resource = hkSerializeUtil_loadOnHeap_hkStreamReader(reader, errorOut, options);
     if (resource != 0) {
         GlobalObject* global = hkSingleton_hkBuiltinTypeRegistry_s_instance;
-        void* context = global->vtable->unk20(global);
+        void* context = global->vtable->getTypeInfoRegistry(global);
         ResourceVTable* vtable = resource->vtable;
         char const* name = hkClass_getName(&hkLocalFrame_staticClass());
-        object = vtable->unk48(resource, name, context);
+        object = vtable->stealContentsPointer(resource, name, context);
 
         if (resource->refCount.flags != 0) {
             uint32_t oldCount;
@@ -4697,7 +4697,7 @@ LocalFrame* hkSerializeUtil_loadObject_hkLocalFrame(StreamReader* reader, ErrorD
             } while (_InterlockedCompareExchange((long*)&resource->refCount, (long)newCount, (long)oldCount) != (long)oldCount);
 
             if ((uint16_t)newCount == 0)
-                resource->vtable->unk18(resource);
+                resource->vtable->deleteThisReferencedObject(resource);
         }
     }
     return object;
@@ -5621,7 +5621,7 @@ void hkSignal2_MemberSlot_operator_new_hknpBodyId_hkbnpPhysicsInterface(void)
 
 // @f4 0x1418d9910  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.h:29
 namespace ns_hkbnpRefCountedId_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -5651,7 +5651,7 @@ void hkbnpRefCountedId_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418d9940  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.h:29
 namespace ns_hkbnpRefCountedId_hknpBodyId_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -5681,7 +5681,7 @@ void hkbnpRefCountedId_hknpBodyId_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418d9970  Havok/common/base/container/blockstream/allocator/fixed/hkFixedBlockStreamAllocator.h:21
 namespace ns_hkFixedBlockStreamAllocator_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -5711,7 +5711,7 @@ void hkFixedBlockStreamAllocator_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418d99a0  Havok/behavior/physicsbridge/charactercontroller/proxy/hkbnpCharacterProxyController.h:20
 namespace ns_hkbnpCharacterProxyController_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -5741,7 +5741,7 @@ void hkbnpCharacterProxyController_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418d99d0  Havok/behavior/physicsbridge/charactercontroller/rigidbody/hkbnpCharacterRigidBodyController.h:20
 namespace ns_hkbnpCharacterRigidBodyController_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -5771,7 +5771,7 @@ void hkbnpCharacterRigidBodyController_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418d9a00  Havok/behavior/physicsbridge/ragdollcontroller/powered/hkbnpRagdollPoweredConstraintController.h:25
 namespace ns_hkbnpRagdollPoweredConstraintController_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -5801,7 +5801,7 @@ void hkbnpRagdollPoweredConstraintController_operator_new(unsigned long long nby
 
 // @f4 0x1418d9a30  Havok/behavior/physicsbridge/ragdollcontroller/rigidbody/hkbnpRagdollRigidBodyController.h:23
 namespace ns_hkbnpRagdollRigidBodyController_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -5831,7 +5831,7 @@ void hkbnpRagdollRigidBodyController_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418d9a60  Havok/physics/physics/collide/filter/group/hknpGroupCollisionFilter.h:162
 namespace ns_hknpGroupCollisionFilter_operator_new_hkbnpPhysicsInterface {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -5861,7 +5861,7 @@ void hknpGroupCollisionFilter_operator_new_hkbnpPhysicsInterface(unsigned long l
 
 // @f4 0x1418d9a90  Havok/physics/physics/dynamics/world/hknpWorld.h:137
 namespace ns_hknpWorld_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -5964,7 +5964,7 @@ void hkbnpRefCountedId_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418d9bd0  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.h:29
@@ -5980,7 +5980,7 @@ void hkbnpRefCountedId_hknpBodyId_operator_delete(GameObject* p, uint64_t nbytes
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbnpRefCountedId_hknpBodyId_operator_delete
 
@@ -5997,7 +5997,7 @@ void hknpGroupCollisionFilterBase_operator_delete(GameObject* p, uint64_t nbytes
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpGroupCollisionFilterBase_operator_delete
 
@@ -6032,7 +6032,7 @@ void hkbPhysicsInterface_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418d9d00  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.h:54
@@ -6048,7 +6048,7 @@ void hkbnpPhysicsInterface_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbnpPhysicsInterface_operator_delete
 
@@ -6065,7 +6065,7 @@ void hknpCharacterProxyCinfo_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpCharacterProxyCinfo_operator_delete
 
@@ -6082,7 +6082,7 @@ void hknpCharacterRigidBodyCinfo_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpCharacterRigidBodyCinfo_operator_delete
 
@@ -6098,7 +6098,7 @@ void hknpGroupCollisionFilter_operator_delete(GameObject* object, uint64_t index
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418d9e40  Havok/common/base/types/hkrefptr.inl:109

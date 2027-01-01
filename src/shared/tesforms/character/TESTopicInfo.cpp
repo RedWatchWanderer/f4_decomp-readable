@@ -757,7 +757,7 @@ struct TOPIC_INFO_DATA {
     void SetResetHours(float hours) { usTimeUntilReset = static_cast<uint16_t>(hours * 65535.0f); }
 };
 
-void SetDwordBitAt10Mask8(uint32_t* form, bool initialized);
+void TESForm_SetInitialized(uint32_t* form, bool initialized);
 int FormatTextBuffer(char* text, size_t capacity, const char* format, ...);
 
 namespace BSCRC32 {
@@ -967,7 +967,7 @@ void TESTopicInfo::InitItemImpl() {
             pResetGlobal = resetGlobal;
         }
     }
-    SetDwordBitAt10Mask8(reinterpret_cast<uint32_t*>(static_cast<TESForm*>(this)), true);
+    TESForm_SetInitialized(reinterpret_cast<uint32_t*>(static_cast<TESForm*>(this)), true);
 }
 }   // namespace ns_TESTopicInfo_InitItemImpl
 
@@ -1480,10 +1480,10 @@ protected:
     uint64_t unk18;
     uint64_t pParentTopic;
     uint64_t pResetGlobal;
-    TESTopicInfo* pDataInfo;       // 30  src: reasoned name
+    TESTopicInfo* pDataInfo;       // 30  src: PDB 1.10.155 (name)
     uint64_t objConditions_pHead;
     uint64_t unk40;
-    ResponseListWrapper m_ListResponses;  // 48  src: reasoned name
+    ResponseListWrapper m_ListResponses;  // 48  src: PDB 1.10.155 (name)
 };
 
 
@@ -4410,7 +4410,7 @@ __forceinline G2BF0Entry* G2BF0Find(TESTopicInfo* const& key)
     return found;
 }
 
-// src: reasoned name (a form's filed value; the real name is not known yet).
+// src: PDB 1.10.155 (name) (a form's filed value).
 // The value filed for the form when it has one, else the one filed for its base form, else NULL.
 void* TESTopicInfo::GetSoundOutputModel()
 {
@@ -9331,7 +9331,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTopicInfo() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTopicInfo() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -9340,7 +9340,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTop
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTopicInfo);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTopicInfo);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTopicInfo
 
@@ -9349,15 +9349,15 @@ namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManag
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESTopicInfo(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESTopicInfo(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESTopicInfo
 
 // @f4 0x1429d88a0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -9373,8 +9373,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTo
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopicInfo;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopicInfo(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopicInfo);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopicInfo(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopicInfo);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopicInfo
 
@@ -9383,8 +9383,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTop
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopicInfo;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopicInfo(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopicInfo);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopicInfo(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopicInfo);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopicInfo
 
@@ -9393,8 +9393,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopicInfo {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopicInfo;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopicInfo(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopicInfo);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopicInfo(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopicInfo);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopicInfo
 
@@ -9419,8 +9419,8 @@ namespace ns_init_AllForcedREFAliasMap {
 extern uint8_t atexit_AllForcedREFAliasMap;
 void* atexit_atonexit(void*);
 
-void* init_AllForcedREFAliasMap(void) {
-    return atexit_atonexit(&atexit_AllForcedREFAliasMap);
+void init_AllForcedREFAliasMap(void) {
+    atexit_atonexit(&atexit_AllForcedREFAliasMap);
 }
 }   // namespace ns_init_AllForcedREFAliasMap
 
@@ -9429,8 +9429,8 @@ namespace ns_init_AllGreetDistanceMap {
 extern uint8_t atexit_AllGreetDistanceMap;
 void* atexit_atonexit(void*);
 
-void* init_AllGreetDistanceMap(void) {
-    return atexit_atonexit(&atexit_AllGreetDistanceMap);
+void init_AllGreetDistanceMap(void) {
+    atexit_atonexit(&atexit_AllGreetDistanceMap);
 }
 }   // namespace ns_init_AllGreetDistanceMap
 
@@ -9439,8 +9439,8 @@ namespace ns_init_AllGroupSaidMap {
 extern uint8_t atexit_AllGroupSaidMap;
 void* atexit_atonexit(void*);
 
-void* init_AllGroupSaidMap(void) {
-    return atexit_atonexit(&atexit_AllGroupSaidMap);
+void init_AllGroupSaidMap(void) {
+    atexit_atonexit(&atexit_AllGroupSaidMap);
 }
 }   // namespace ns_init_AllGroupSaidMap
 
@@ -9449,8 +9449,8 @@ namespace ns_init_AllOverrideFilenameMap {
 extern uint8_t atexit_AllOverrideFilenameMap;
 void* atexit_atonexit(void*);
 
-void* init_AllOverrideFilenameMap(void) {
-    return atexit_atonexit(&atexit_AllOverrideFilenameMap);
+void init_AllOverrideFilenameMap(void) {
+    atexit_atonexit(&atexit_AllOverrideFilenameMap);
 }
 }   // namespace ns_init_AllOverrideFilenameMap
 
@@ -9459,8 +9459,8 @@ namespace ns_init_AllParentInfoGroupMap {
 extern uint8_t atexit_AllParentInfoGroupMap;
 void* atexit_atonexit(void*);
 
-void* init_AllParentInfoGroupMap(void) {
-    return atexit_atonexit(&atexit_AllParentInfoGroupMap);
+void init_AllParentInfoGroupMap(void) {
+    atexit_atonexit(&atexit_AllParentInfoGroupMap);
 }
 }   // namespace ns_init_AllParentInfoGroupMap
 
@@ -9469,8 +9469,8 @@ namespace ns_init_AllPromptMap {
 extern uint8_t atexit_AllPromptMap;
 void* atexit_atonexit(void*);
 
-void* init_AllPromptMap(void) {
-    return atexit_atonexit(&atexit_AllPromptMap);
+void init_AllPromptMap(void) {
+    atexit_atonexit(&atexit_AllPromptMap);
 }
 }   // namespace ns_init_AllPromptMap
 
@@ -9479,8 +9479,8 @@ namespace ns_init_AllQuestStageMap {
 extern uint8_t atexit_AllQuestStageMap;
 void* atexit_atonexit(void*);
 
-void* init_AllQuestStageMap(void) {
-    return atexit_atonexit(&atexit_AllQuestStageMap);
+void init_AllQuestStageMap(void) {
+    atexit_atonexit(&atexit_AllQuestStageMap);
 }
 }   // namespace ns_init_AllQuestStageMap
 
@@ -9489,8 +9489,8 @@ namespace ns_init_AllSceneListMap {
 extern uint8_t atexit_AllSceneListMap;
 void* atexit_atonexit(void*);
 
-void* init_AllSceneListMap(void) {
-    return atexit_atonexit(&atexit_AllSceneListMap);
+void init_AllSceneListMap(void) {
+    atexit_atonexit(&atexit_AllSceneListMap);
 }
 }   // namespace ns_init_AllSceneListMap
 
@@ -9499,8 +9499,8 @@ namespace ns_init_AllSoundOutput {
 extern uint8_t atexit_AllSoundOutput;
 void* atexit_atonexit(void*);
 
-void* init_AllSoundOutput(void) {
-    return atexit_atonexit(&atexit_AllSoundOutput);
+void init_AllSoundOutput(void) {
+    atexit_atonexit(&atexit_AllSoundOutput);
 }
 }   // namespace ns_init_AllSoundOutput
 
@@ -9509,8 +9509,8 @@ namespace ns_init_AllSpeakerMap {
 extern uint8_t atexit_AllSpeakerMap;
 void* atexit_atonexit(void*);
 
-void* init_AllSpeakerMap(void) {
-    return atexit_atonexit(&atexit_AllSpeakerMap);
+void init_AllSpeakerMap(void) {
+    atexit_atonexit(&atexit_AllSpeakerMap);
 }
 }   // namespace ns_init_AllSpeakerMap
 
@@ -9519,8 +9519,8 @@ namespace ns_init_AllSpeechChallengeMap {
 extern uint8_t atexit_AllSpeechChallengeMap;
 void* atexit_atonexit(void*);
 
-void* init_AllSpeechChallengeMap(void) {
-    return atexit_atonexit(&atexit_AllSpeechChallengeMap);
+void init_AllSpeechChallengeMap(void) {
+    atexit_atonexit(&atexit_AllSpeechChallengeMap);
 }
 }   // namespace ns_init_AllSpeechChallengeMap
 
@@ -9529,8 +9529,8 @@ namespace ns_init_AllSuccessChallengeMap {
 extern uint8_t atexit_AllSuccessChallengeMap;
 void* atexit_atonexit(void*);
 
-void* init_AllSuccessChallengeMap(void) {
-    return atexit_atonexit(&atexit_AllSuccessChallengeMap);
+void init_AllSuccessChallengeMap(void) {
+    atexit_atonexit(&atexit_AllSuccessChallengeMap);
 }
 }   // namespace ns_init_AllSuccessChallengeMap
 
@@ -9570,8 +9570,8 @@ namespace ns_init_InfoMapLock {
 extern uint8_t InfoMapLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_InfoMapLock(void) {
-    return BSReadWriteLock_ctor(&InfoMapLock);
+void init_InfoMapLock(void) {
+    BSReadWriteLock_ctor(&InfoMapLock);
 }
 }   // namespace ns_init_InfoMapLock
 
@@ -9580,10 +9580,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESTopicInfo {
 extern float fHk2BSScaleSC_TESTopicInfo;
 extern float fBS2HkScaleSC_TESTopicInfo;
 
-float init_bhkConvert_fBS2HkScaleSC_TESTopicInfo()
+void init_bhkConvert_fBS2HkScaleSC_TESTopicInfo()
 {
     fBS2HkScaleSC_TESTopicInfo = 1.0f / fHk2BSScaleSC_TESTopicInfo;
-    return 1.0f / fHk2BSScaleSC_TESTopicInfo;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESTopicInfo
 
@@ -9716,7 +9715,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 
 // @f4 0x142b6fd00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopicInfo {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopicInfo()
 {
@@ -9725,7 +9724,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopicInf
 
 // @f4 0x142b6fd10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopicInfo {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopicInfo()
 {
@@ -9734,7 +9733,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopicInfo
 
 // @f4 0x142b6fd20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopicInfo {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopicInfo()
 {
@@ -9743,7 +9742,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopicInfo()
 
 // @f4 0x142b6fd30
 namespace ns_atexit_TopicResultCallBack_sCallbackTypeC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::TopicResultCallBack::sCallbackTypeC'
 
 extern char TopicResultCallBack_sCallbackTypeC;
 void BSFixedString_dtor(void *object);
@@ -9753,7 +9752,7 @@ void atexit_TopicResultCallBack_sCallbackTypeC() { BSFixedString_dtor(&TopicResu
 
 // @f4 0x142b6fd40
 namespace ns_atexit_AllForcedREFAliasMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllForcedREFAliasMap'
 
 extern char AllForcedREFAliasMap_at_8;
 void BSTScatterTableBase_dtor_TESTopicInfo_uint(void *object);
@@ -9763,7 +9762,7 @@ void atexit_AllForcedREFAliasMap() { BSTScatterTableBase_dtor_TESTopicInfo_uint(
 
 // @f4 0x142b6fd50
 namespace ns_atexit_AllGreetDistanceMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllGreetDistanceMap'
 
 extern char AllGreetDistanceMap_at_8;
 void BSTScatterTableBase_dtor_TESTopicInfo_uint(void *object);
@@ -9773,7 +9772,7 @@ void atexit_AllGreetDistanceMap() { BSTScatterTableBase_dtor_TESTopicInfo_uint(&
 
 // @f4 0x142b6fd60
 namespace ns_atexit_AllGroupSaidMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllGroupSaidMap'
 
 extern char AllGroupSaidMap_at_8;
 void BSTScatterTableBase_dtor_TESTopicInfo_BSTArray(void *object);
@@ -9783,7 +9782,7 @@ void atexit_AllGroupSaidMap() { BSTScatterTableBase_dtor_TESTopicInfo_BSTArray(&
 
 // @f4 0x142b6fd70
 namespace ns_atexit_AllOverrideFilenameMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllOverrideFilenameMap'
 
 extern char AllOverrideFilenameMap_at_8;
 void BSTScatterTableBase_dtor_TESTopicInfo_BSFixedString(void *object);
@@ -9793,7 +9792,7 @@ void atexit_AllOverrideFilenameMap() { BSTScatterTableBase_dtor_TESTopicInfo_BSF
 
 // @f4 0x142b6fd80
 namespace ns_atexit_AllParentInfoGroupMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllParentInfoGroupMap'
 
 extern char AllParentInfoGroupMap_at_8;
 void BSTScatterTableBase_dtor_TESTopicInfo_BSTScatterTableHeapAllocator(void *object);
@@ -9803,7 +9802,7 @@ void atexit_AllParentInfoGroupMap() { BSTScatterTableBase_dtor_TESTopicInfo_BSTS
 
 // @f4 0x142b6fd90
 namespace ns_atexit_AllPromptMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllPromptMap'
 
 extern char AllPromptMap_at_8;
 void BSTScatterTableBase_dtor_TESTopicInfo_BGSLocalizedString(void *object);
@@ -9813,7 +9812,7 @@ void atexit_AllPromptMap() { BSTScatterTableBase_dtor_TESTopicInfo_BGSLocalizedS
 
 // @f4 0x142b6fda0
 namespace ns_atexit_AllQuestStageMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllQuestStageMap'
 
 extern char AllQuestStageMap_at_8;
 void BSTScatterTableBase_dtor_TOPIC_INFO_QUESTSTAGEDATA(void *object);
@@ -9823,7 +9822,7 @@ void atexit_AllQuestStageMap() { BSTScatterTableBase_dtor_TOPIC_INFO_QUESTSTAGED
 
 // @f4 0x142b6fdb0
 namespace ns_atexit_AllSceneListMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllSceneListMap'
 
 extern char AllSceneListMap_at_8;
 void BSTScatterTableBase_dtor_TOPIC_INFO_SCENEDATA(void *object);
@@ -9833,7 +9832,7 @@ void atexit_AllSceneListMap() { BSTScatterTableBase_dtor_TOPIC_INFO_SCENEDATA(&A
 
 // @f4 0x142b6fdc0
 namespace ns_atexit_AllSoundOutput {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllSoundOutput'
 
 extern char AllSoundOutput_at_8;
 void BSTScatterTableBase_dtor_BGSSoundOutput(void *object);
@@ -9843,7 +9842,7 @@ void atexit_AllSoundOutput() { BSTScatterTableBase_dtor_BGSSoundOutput(&AllSound
 
 // @f4 0x142b6fdd0
 namespace ns_atexit_AllSpeakerMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllSpeakerMap'
 
 extern char AllSpeakerMap_at_8;
 void BSTScatterTableBase_dtor_TESActorBase(void *object);
@@ -9853,7 +9852,7 @@ void atexit_AllSpeakerMap() { BSTScatterTableBase_dtor_TESActorBase(&AllSpeakerM
 
 // @f4 0x142b6fde0
 namespace ns_atexit_AllSpeechChallengeMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllSpeechChallengeMap'
 
 extern char AllSpeechChallengeMap_at_8;
 void BSTScatterTableBase_dtor_CHARISMA_CHALLENGE_DIFFICULTY(void *object);
@@ -9863,7 +9862,7 @@ void atexit_AllSpeechChallengeMap() { BSTScatterTableBase_dtor_CHARISMA_CHALLENG
 
 // @f4 0x142b6fdf0
 namespace ns_atexit_AllSuccessChallengeMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllSuccessChallengeMap'
 
 extern char AllSuccessChallengeMap_at_8;
 void BSTScatterTableBase_dtor_CHARISMA_CHALLENGE_SUCCESS(void *object);

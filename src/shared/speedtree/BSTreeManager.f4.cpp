@@ -329,13 +329,13 @@ public:
 
     uint64_t unk00;
     uint64_t pICamera;
-    BSSpinLock kSkinnedLock;    // src: reasoned name
-    BSSpinLock kTreeLock;    // src: reasoned name
-    BSTArray<NiPointer<BSTreeNode>, BSTArrayHeapAllocator> kSkinnedTreeList;      // src: reasoned name
+    BSSpinLock kSkinnedLock;    // src: PDB 1.10.155 (name)
+    BSSpinLock kTreeLock;    // src: PDB 1.10.155 (name)
+    BSTArray<NiPointer<BSTreeNode>, BSTArrayHeapAllocator> kSkinnedTreeList;      // src: PDB 1.10.155 (name)
     uint64_t kSortedVisibleTreeA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
-    BSTArray<NiPointer<BSLeafAnimNode>, BSTArrayHeapAllocator> kTreeList;  // src: reasoned name
+    BSTArray<NiPointer<BSLeafAnimNode>, BSTArrayHeapAllocator> kTreeList;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x1406957c0

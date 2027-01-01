@@ -124,7 +124,7 @@ struct IVMSaveLoadInterface;
 
 struct SaveLoadInterfaceVtbl {
     uint64_t pad[0xa0 / 8];
-    void* (*getScriptObject)(IVMSaveLoadInterface* self);
+    void* (*GetWritableStringTable)(IVMSaveLoadInterface* self);
 };
 
 struct IVMSaveLoadInterface {
@@ -142,7 +142,7 @@ void EventRelay::PreSave(IVMSaveLoadInterface* arkSaveLoadInterface) const
     TableIterator last = events.end();
     while (it != last) {
         SaveLoadInterfaceVtbl* vtbl = arkSaveLoadInterface->vtbl;
-        void* scriptObject = vtbl->getScriptObject(arkSaveLoadInterface);
+        void* scriptObject = vtbl->GetWritableStringTable(arkSaveLoadInterface);
         BSScript_Internal_WritableStringTable_AddToStringTable(scriptObject, it.cur);
         ++it;
     }
@@ -1737,7 +1737,7 @@ public:
 // function.  src: reasoned name
 struct EntrySinkVtbl {
     void* pUnk00[0x14];                    // 0x00
-    void* (*GetTarget)(void* apSink);      // 0xa0
+    void* (*GetWritableStringTable)(void* apSink);      // 0xa0
 };
 
 struct EntrySink {
@@ -1774,7 +1774,7 @@ void EntryArray_Publish(BSTScatterTableBase* self, BSScript_Internal_EventRelay_
         end = self->pTable + self->uiSize;
     while (it != end)
     {
-        BSScript_Internal_WritableStringTable_AddToStringTable(aFunctor->rkSaveLoadInterface->vtbl->GetTarget(aFunctor->rkSaveLoadInterface), it);
+        BSScript_Internal_WritableStringTable_AddToStringTable(aFunctor->rkSaveLoadInterface->vtbl->GetWritableStringTable(aFunctor->rkSaveLoadInterface), it);
         ++it;
         while (EntryArray_MoreToSkip(it, skipEnd))
             ++it;
@@ -2247,13 +2247,14 @@ struct SharedPtrField {
     void* pPtr;
 };
 
-struct Record {
+// BSTScatterTableEntry<BSFixedString,BSTSmartPointer<BSScript::Internal::EventRelay::TargetList,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage>
+struct BSTScatterTableEntry_BSFixedString_BSTSmartPointer_TargetList {
     RefStringField Key;    // 0x00
     SharedPtrField Value;   // 0x08
     uint64_t pNext;          // 0x10
 };
 
-Record* BSTScatterTableEntry_operator_assign_TargetList(Record* self, const Record* src) {
+BSTScatterTableEntry_BSFixedString_BSTSmartPointer_TargetList* BSTScatterTableEntry_operator_assign_TargetList(BSTScatterTableEntry_BSFixedString_BSTSmartPointer_TargetList* self, const BSTScatterTableEntry_BSFixedString_BSTSmartPointer_TargetList* src) {
     self->Key.BSFixedString_operator_assign(src->Key);
     self->Value.BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay(src->Value);
     self->pNext = src->pNext;
@@ -3206,7 +3207,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalEventR
 
 // @f4 0x142c07cd0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptInternalEventRelay {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BSScriptInternalEventRelay;
 void BSFixedString_dtor(void *object);
@@ -3216,7 +3217,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptInternalEventRelay() { B
 
 // @f4 0x142c07ce0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalEventRelay {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BSScriptInternalEventRelay;
 void BSFixedString_dtor(void *object);
@@ -3226,7 +3227,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalEventRelay() { B
 
 // @f4 0x142c07cf0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptInternalEventRelay {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BSScriptInternalEventRelay;
 void BSFixedString_dtor(void *object);
@@ -3236,7 +3237,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptInternalEventRelay() { BSFi
 
 // @f4 0x142c07d00
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptInternalEventRelay {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BSScriptInternalEventRelay;
 void BSFixedString_dtor(void *object);
@@ -3246,7 +3247,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptInternalEventRelay() { BSF
 
 // @f4 0x142c07d10
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalEventRelay {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BSScriptInternalEventRelay;
 void BSFixedString_dtor(void *object);

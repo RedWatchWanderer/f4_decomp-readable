@@ -1911,7 +1911,7 @@ template bool BSTDefaultScrapScatterTable<unsigned int, BSTSmartPointer<BSNavmes
 
 // @f4 0x142528300  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSNavmesh {
-// A shared object released by reference count.  src: reasoned name
+// A shared object released by reference count.  src: PDB 1.10.155 (name)
 struct BSNavmesh
 {
     virtual ~BSNavmesh();
@@ -2015,11 +2015,11 @@ PathBuilderFactory* PathBuilderFactory_Init(PathBuilderFactory* self, uint32_t a
 
 // @f4 0x142528480  bscore/BSScrapArray.inl:48
 namespace ns_BSScrapArray_int_ctor_BSPathBuilder {
-void BSTArray_int_BSScrapArrayAllocator_ctor(void* apThis);
+void BSTArray_int_BSScrapArrayAllocator_ctor(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_int_ctor_BSPathBuilder(void* apThis)
+void* BSScrapArray_int_ctor_BSPathBuilder(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_int_BSScrapArrayAllocator_ctor(apThis);
+	BSTArray_int_BSScrapArrayAllocator_ctor(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_int_ctor_BSPathBuilder
@@ -2060,11 +2060,11 @@ PointerListB* BSScrapArray_BSPathBuilder_ApplyMeanderSettings_41_NodeLocationDat
 }   // namespace ns_BSScrapArray_BSPathBuilder_ApplyMeanderSettings_41_NodeLocationData_ctor
 
 // @f4 0x142528500  bscore/BSScrapArray.inl:48
-void BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_ctor(void* apThis);
+void BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_ctor(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_BSPathBuilder_VirtualNodeSegment_ctor(void* apThis)
+void* BSScrapArray_BSPathBuilder_VirtualNodeSegment_ctor(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_ctor(apThis);
+	BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_ctor(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 
@@ -2083,11 +2083,11 @@ InitializedOwner* BSScrapArray_BSPathBuilder_ApplyMeanderSettings_5_WaveSettings
 }   // namespace ns_BSScrapArray_BSPathBuilder_ApplyMeanderSettings_5_WaveSettings_ctor
 
 // @f4 0x142528550  bscore/BSScrapArray.inl:48
-void BSTArray_bool_BSScrapArrayAllocator_ctor_BSPathBuilder(void* apThis);
+void BSTArray_bool_BSScrapArrayAllocator_ctor_BSPathBuilder(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_bool_ctor_BSPathBuilder(void* apThis)
+void* BSScrapArray_bool_ctor_BSPathBuilder(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_bool_BSScrapArrayAllocator_ctor_BSPathBuilder(apThis);
+	BSTArray_bool_BSScrapArrayAllocator_ctor_BSPathBuilder(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 
@@ -2262,11 +2262,11 @@ BSTArray_bool_BSScrapArrayAllocator* __fastcall BSTArray_bool_BSScrapArrayAlloca
 
 // @f4 0x1425287b0  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_BSNavmesh {
-void BSTScatterTableBase_ctor_BSNavmesh(void* apThis);
+void BSTScatterTableBase_ctor_BSNavmesh(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_BSNavmesh(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_BSNavmesh(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSNavmesh(apThis);
+	BSTScatterTableBase_ctor_BSNavmesh(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_BSNavmesh
@@ -3304,8 +3304,8 @@ uint32_t BSVirtualPathingNode::BSVirtualPathingNode_HasActualLocation() const
 }   // namespace ns_BSVirtualPathingNode_HasActualLocation
 
 // @f4 0x142529ac0  bspathfinding/BSVirtualPathingNode.h:135
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskByteAt2BBy1(const BSVirtualPathingNode* fields) {
+// src: PDB 1.10.155 name BSVirtualPathingNode::HasNavMesh; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t BSVirtualPathingNode_HasNavMesh(const BSVirtualPathingNode* fields) {
     return static_cast<uint32_t>(fields->Location.uiClientData) & 0x1;
 }
 
@@ -3743,7 +3743,7 @@ void InitINISetting_uiSmallNavmeshInfoPathSC_Pathfinding()
 
 // @f4 0x142c02cf0
 namespace ns_atexit_autoRegisterPathBuilderBSPathingRequest {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathBuilderBSPathingRequest'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterPathBuilderBSPathingRequest;

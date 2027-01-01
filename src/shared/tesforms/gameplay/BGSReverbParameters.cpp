@@ -1025,13 +1025,13 @@ void atexit_sReverbClassNames();
 int atexit_atonexit(void (*callback)());
 
 // src: string sReverbClassNames; registers the game setting and its exit handler.
-int RegisterSReverbClassNames() {
+void RegisterSReverbClassNames() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sReverbClassNames);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sReverbClassNames);
+    atexit_atonexit(atexit_sReverbClassNames);
 }
 }   // namespace ns_init_sReverbClassNames
 
@@ -1067,13 +1067,13 @@ void atexit_uiReverbClassCount();
 int atexit_atonexit(void (*callback)());
 
 // src: string uiReverbClassCount; registers the game setting and its exit handler.
-int RegisteruiReverbClassCount() {
+void RegisteruiReverbClassCount() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uiReverbClassCount);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uiReverbClassCount);
+    atexit_atonexit(atexit_uiReverbClassCount);
 }
 }   // namespace ns_init_uiReverbClassCount
 

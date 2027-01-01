@@ -478,7 +478,7 @@ class BSMultiBoundOBB;
 struct VTable
 {
     void* unk00[0x30];
-    void (*transform)(BSMultiBoundOBB* object, NiPoint3A* point);
+    void (*SetCenter)(BSMultiBoundOBB* object, NiPoint3A* point);
 };
 
 struct BoundBase { virtual ~BoundBase(); };
@@ -531,7 +531,7 @@ bool BSMultiBoundOBB::MoveToWorld(const NiTransform& akWorld)
 
     __m128 result = vy;
     VTable* vtable = *reinterpret_cast<VTable**>(this);
-    vtable->transform(this, reinterpret_cast<NiPoint3A*>(&result));
+    vtable->SetCenter(this, reinterpret_cast<NiPoint3A*>(&result));
 
     __m128 scale = _mm_set_ps1(akWorld.m_fScale);
     __m128 scaled = _mm_load_ps(&HalfExtents.x);

@@ -30,6 +30,8 @@
 #include "layout/hkRefPtr_hkbProjectData.h"
 #include "layout/hkbCharacter.h"
 
+class Dummy;
+
 // @f4 0x14198e600  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:53
 namespace ns_hkbProjectAssetManager_ctor {
 class hkbAssetLoader;
@@ -479,7 +481,7 @@ void hkbProjectAssetManager::findBehavior(void* behaviorName)
 namespace ns_hkbProjectAssetManager_getDependentResources {
 // src: PC_PDB_2019 0x141991d80 hkbProjectAssetManager::getDependentResources
 struct hkAllocObj;
-struct hkAllocVT { void* v0; void* v1; void* v2; void* v3; void (*bufFreeAlt)(hkAllocObj*, void*, int); };
+struct hkAllocVT { void* v0; void* v1; void* v2; void* v3; void (*bufFree)(hkAllocObj*, void*, int); };
 struct hkAllocObj { hkAllocVT* vt; };
 extern hkAllocObj hkContainerTempAllocator_s_alloc;
 extern char hkContainerHeapAllocator_s_alloc;
@@ -507,7 +509,7 @@ void hkbProjectAssetManager_getDependentResources(char* self, const char* projec
     }
   }
   normalizedPath.m_string_m_size = 0;
-  if (normalizedPath.m_string_m_capacityAndFlags >= 0) hkContainerTempAllocator_s_alloc.vt->bufFreeAlt(&hkContainerTempAllocator_s_alloc, normalizedPath.m_string_m_data, normalizedPath.m_string_m_capacityAndFlags & 0x3fffffff);
+  if (normalizedPath.m_string_m_capacityAndFlags >= 0) hkContainerTempAllocator_s_alloc.vt->bufFree(&hkContainerTempAllocator_s_alloc, normalizedPath.m_string_m_data, normalizedPath.m_string_m_capacityAndFlags & 0x3fffffff);
 }
 }   // namespace ns_hkbProjectAssetManager_getDependentResources
 
@@ -1848,7 +1850,7 @@ void* hkbProjectAssetManager_ProjectDependencies_operator_new()
 
 // @f4 0x141993880  Havok/behavior/behavior/character/hkbCharacter.h:44
 namespace ns_hkbCharacter_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1878,7 +1880,7 @@ void hkbCharacter_operator_new(unsigned long long nbytes)
 
 // @f4 0x1419938b0  Havok/behavior/utilities/utils/hkbScriptAssetLoader.h:18
 namespace ns_hkbScriptAssetLoader_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1982,7 +1984,7 @@ void hkbProjectAssetManager_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141993a00  Havok/common/base/types/hkrefptr.inl:109
@@ -2633,43 +2635,43 @@ template const char* hkStorageStringMap<hkbProjectData*, hkContainerHeapAllocato
 
 // @f4 0x1419944f0  Havok/common/base/container/stringmap/hkstringmap.h:161
 namespace ns_hkStringMap_isValid_CharacterInfo {
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, Dummy*);
 
-void* hkStringMap_isValid_CharacterInfo(void* apArg1, void* apArg2)
+void* hkStringMap_isValid_CharacterInfo(void* apArg1, void* apArg2, Dummy* i)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2, i);
     return apArg2;
 }
 }   // namespace ns_hkStringMap_isValid_CharacterInfo
 
 // @f4 0x141994510  Havok/common/base/container/stringmap/hkstringmap.h:161
 namespace ns_hkStringMap_isValid_ProjectDependencies {
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, Dummy*);
 
-void* hkStringMap_isValid_ProjectDependencies(void* apArg1, void* apArg2)
+void* hkStringMap_isValid_ProjectDependencies(void* apArg1, void* apArg2, Dummy* i)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2, i);
     return apArg2;
 }
 }   // namespace ns_hkStringMap_isValid_ProjectDependencies
 
 // @f4 0x141994530  Havok/common/base/container/stringmap/hkstringmap.h:161
 namespace ns_hkStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_isValid {
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, Dummy*);
 
-void* hkStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
+void* hkStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2, Dummy* i)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2, i);
     return apArg2;
 }
 }   // namespace ns_hkStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_isValid
 
 // @f4 0x141994550  Havok/common/base/container/stringmap/hkstringmap.h:161
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, Dummy*);
 
-void* hkStringMap_hkbProjectData_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
+void* hkStringMap_hkbProjectData_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2, Dummy* i)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2, i);
     return apArg2;
 }
 

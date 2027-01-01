@@ -60,17 +60,18 @@ bool ParalysisEffect_lambda_4b841932_operator_call(void* context, ManagedObject*
 // @f4 0x140c78fe0  game/magic/ParalysisEffect.cpp:62
 namespace ns_ParalysisEffect_ctor {
 extern const char ParalysisEffect_vftable[];
-void ValueModifierEffect_ctor(DispatchObject* self);
+void ValueModifierEffect_ctor(DispatchObject* self, Actor*, MagicItem*, EffectItem*);
 
-DispatchObject* ParalysisEffect_ctor(DispatchObject* self)
+DispatchObject* ParalysisEffect_ctor(DispatchObject* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(self);
+    ValueModifierEffect_ctor(self, apCaster, apSpell, apEffect);
     self->dispatch = ParalysisEffect_vftable;
     return self;
 }
 }   // namespace ns_ParalysisEffect_ctor
 
 // @f4 0x140c79010  game/magic/ParalysisEffect.cpp:116
+// src: PDB 1.10.155 name ParalysisEffect::Instantiate.
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -92,8 +93,7 @@ struct Obj {
 };
 
 // Allocates and constructs an active effect instance under guarded TLS state.
-// src: reasoned name
-void* CreateEffect(void* a, void* b, void* c) {
+void* ParalysisEffect_Instantiate(void* a, void* b, void* c) {
     Tls guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -703,7 +703,7 @@ void init_bhkConvert_vHk2BSScaleSC_ParalysisEffect()
 // @f4 0x142bd5b10
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -718,7 +718,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd5b70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ParalysisEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ParalysisEffect()
 {
@@ -727,7 +727,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ParalysisEf
 
 // @f4 0x142bd5b80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ParalysisEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ParalysisEffect()
 {
@@ -736,7 +736,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ParalysisEff
 
 // @f4 0x142bd5b90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ParalysisEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ParalysisEffect()
 {
@@ -745,7 +745,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ParalysisEffect()
 
 // @f4 0x142bd5ba0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ParalysisEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ParalysisEffect()
 {

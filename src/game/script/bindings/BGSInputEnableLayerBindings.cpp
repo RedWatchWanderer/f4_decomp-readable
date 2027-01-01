@@ -71,7 +71,7 @@ struct Cls {
 
 struct Vtbl {
     uint8_t unk00[0x198];
-    void* (__fastcall* get198)(Cls* self);
+    void* (__fastcall* GetObjectHandlePolicy)(Cls* self);
 };
 
 struct Obj {
@@ -80,15 +80,15 @@ struct Obj {
 
 struct Vtbl2 {
     uint8_t unk00[0x38];
-    void* (__fastcall* call38)(Obj* self, uint32_t a2, void* a3);
+    void* (__fastcall* GetHandleForObject)(Obj* self, uint32_t a2, void* a3);
 };
 
 extern "C" void GameScript_mem_InputEnableLayer_Delete(Cls* apVM, uint32_t auiStackID, void* apSelf)
 {
-    void* r = reinterpret_cast<Vtbl*>(apVM->vtbl)->get198(apVM);
+    void* r = reinterpret_cast<Vtbl*>(apVM->vtbl)->GetObjectHandlePolicy(apVM);
     void* g = BSTSingletonSDMBase_pinstanceS_GameVM;
     Obj* obj = static_cast<Obj*>(r);
-    void* out = reinterpret_cast<Vtbl2*>(obj->vtbl)->call38(obj, 0xa4, apSelf);
+    void* out = reinterpret_cast<Vtbl2*>(obj->vtbl)->GetHandleForObject(obj, 0xa4, apSelf);
     GameVM_ForceReleaseObject(g, out);
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_Delete
@@ -2215,7 +2215,7 @@ void* BSScript_TypeTraits_ExtractFromVariable_GameScript(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0xa4u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0xa4u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -2224,7 +2224,7 @@ void* BSScript_TypeTraits_ExtractFromVariable_GameScript(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0xa4u, handle);
             }
         }
@@ -2883,7 +2883,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSInputEnableLayerBindings()
 // @f4 0x142bf97c0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2898,7 +2898,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf9850
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSInputEnableLayerBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSInputEnableLayerBindings;
 void BSFixedString_dtor(void *object);
@@ -2908,7 +2908,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSInputEnableLayerBindings() { 
 
 // @f4 0x142bf9860
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSInputEnableLayerBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSInputEnableLayerBindings;
 void BSFixedString_dtor(void *object);
@@ -2918,7 +2918,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSInputEnableLayerBindings() { 
 
 // @f4 0x142bf9870
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSInputEnableLayerBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSInputEnableLayerBindings;
 void BSFixedString_dtor(void *object);
@@ -2927,7 +2927,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSInputEnableLayerBindings() { BSF
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSInputEnableLayerBindings
 
 // @f4 0x142bf9880
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSInputEnableLayerBindings;
 void BSFixedString_dtor(void *object);
@@ -2936,7 +2936,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSInputEnableLayerBindings() { BS
 
 // @f4 0x142bf9890
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSInputEnableLayerBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSInputEnableLayerBindings;
 void BSFixedString_dtor(void *object);

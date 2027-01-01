@@ -41,7 +41,7 @@ struct TraverseEntry
     int index;
 };
 
-// src: reasoned name (Umbra_KDTree_getMaxDepth: the maximum depth of the KD tree, walked with an explicit 40-entry stack;
+// src: PDB 1.10.155 (name) (Umbra_KDTree_getMaxDepth: the maximum depth of the KD tree, walked with an explicit 40-entry stack;
 // returns -1 when the stack would overflow)
 int KDTree::getMaxDepth() const
 {

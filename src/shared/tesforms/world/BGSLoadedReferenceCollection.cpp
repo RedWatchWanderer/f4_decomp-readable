@@ -272,7 +272,7 @@ struct BSScrapArray {
     BSTArrayBase base;
 };
 
-// A form with a target reference, a position and a radius.  src: reasoned name (the fields it holds)
+// A form with a target reference, a position and a radius.  src: PDB 1.10.155 (name) (the fields it holds)
 struct FindObjectIterator {
     FindObjectIterator(TESForm* form, TESObjectREFR* ref, const NiPoint3& position, float radius);
     uint32_t eFormType;
@@ -2467,7 +2467,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSLoadedReferenceCollection()
 // @f4 0x142b681a0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

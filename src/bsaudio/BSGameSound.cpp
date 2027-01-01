@@ -844,7 +844,7 @@ public:
     void Stop();
 };
 
-// src: reasoned; clears flag 0x2000 and calls vtable slot 20. Name unknown.
+// src: reasoned; clears flag 0x2000 and calls vtable slot 20.
 void BSGameSound::Stop()
 {
     uiStateFlags &= ~0x2000u;
@@ -1082,7 +1082,7 @@ public:
     void SetEmitterPosition(const NiPoint3& position);
 };
 
-// src: reasoned; stores the position and calls vtable slot 27 to apply it. Name unknown.
+// src: reasoned; stores the position and calls vtable slot 27 to apply it.
 void BSGameSound::SetEmitterPosition(const NiPoint3& arPosition)
 {
     BackupPosition = arPosition;
@@ -1634,11 +1634,10 @@ struct BSISoundOutputModel {
 };
 
 
-void BSISoundOutputModel_GetAttenuatesWithDistance(__int64 self)
+bool BSISoundOutputModel_GetAttenuatesWithDistance(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->DoGetAttenuatesWithDistance();
-    return;
+    return ((BSISoundOutputModel*)((__int64)(self)))->DoGetAttenuatesWithDistance();
 }
 }   // namespace ns_BSISoundOutputModel_GetAttenuatesWithDistance
 
@@ -1714,11 +1713,10 @@ struct BSISoundOutputModel {
 };
 
 
-void BSISoundOutputModel_GetStaticAttenuation(__int64 self)
+unsigned short BSISoundOutputModel_GetStaticAttenuation(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->DoGetStaticAttenuation();
-    return;
+    return ((BSISoundOutputModel*)((__int64)(self)))->DoGetStaticAttenuation();
 }
 }   // namespace ns_BSISoundOutputModel_GetStaticAttenuation
 
@@ -1730,11 +1728,10 @@ struct BSISoundOutputModel {
 };
 
 
-void BSISoundOutputModel_GetUsesHRTF(__int64 self)
+bool BSISoundOutputModel_GetUsesHRTF(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->DoGetUsesHRTF();
-    return;
+    return ((BSISoundOutputModel*)((__int64)(self)))->DoGetUsesHRTF();
 }
 }   // namespace ns_BSISoundOutputModel_GetUsesHRTF
 
@@ -1865,16 +1862,16 @@ void BSTSmartPointerIntrusiveRefCount_BSAudioDataSrcBase_Release(BSAudioDataSrcB
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSAudioDataSrcBase_Release
 
 // @f4 0x141aefde0  bsaudio/BSGameSound.h:366
-// src: REASONED copies the observed fields in order.
-void CopyDword0To3CAnd4To40And8To44(uint32_t* dest, const uint32_t* arPosition) {
+// src: PDB 1.10.155 name BSGameSound::SaveBackupPosition; description (ours): copies the observed fields in order.
+void BSGameSound_SaveBackupPosition(uint32_t* dest, const uint32_t* arPosition) {
     dest[15] = arPosition[0];
     dest[16] = arPosition[1];
     dest[17] = arPosition[2];
 }
 
 // @f4 0x141aefe00  bsaudio/BSGameSound.h:193
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt98Mask2000(uint32_t* fields, bool abIn) {
+// src: PDB 1.10.155 name BSGameSound::SetInaudible; description (ours): sets or clears one field bit according to the requested state.
+void BSGameSound_SetInaudible(uint32_t* fields, bool abIn) {
     if (abIn) {
         fields[38] |= 0x2000;
     } else {
@@ -1883,8 +1880,8 @@ void SetDwordBitAt98Mask2000(uint32_t* fields, bool abIn) {
 }
 
 // @f4 0x141aefe20  bsaudio/BSGameSound.h:154
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt98Mask4(uint32_t* fields, bool abIn) {
+// src: PDB 1.10.155 name BSGameSound::SetOpened; description (ours): sets or clears one field bit according to the requested state.
+void BSGameSound_SetOpened(uint32_t* fields, bool abIn) {
     if (abIn) {
         fields[38] |= 0x4;
     } else {
@@ -1893,8 +1890,8 @@ void SetDwordBitAt98Mask4(uint32_t* fields, bool abIn) {
 }
 
 // @f4 0x141aefe40  bsaudio/BSGameSound.h:169
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt98Mask8(uint32_t* fields, bool abIn) {
+// src: PDB 1.10.155 name BSGameSound::SetValid; description (ours): sets or clears one field bit according to the requested state.
+void BSGameSound_SetValid(uint32_t* fields, bool abIn) {
     if (abIn) {
         fields[38] |= 0x8;
     } else {

@@ -888,7 +888,7 @@ public:
         bool (*notifyAnimationGraph)(IAnimationGraphManagerHolder*, const BSFixedString&);
         void (*getAnimationGraphProjectName)(const IAnimationGraphManagerHolder*, BSFixedString&);
         bool (*setAnimationGraphManager)(IAnimationGraphManagerHolder*, const AnimationGraphManagerPtr&);
-        bool (*getAnimationGraphManager)(const IAnimationGraphManagerHolder*, AnimationGraphManagerPtr*);
+        bool (*GetAnimationGraphManagerImpl)(const IAnimationGraphManagerHolder*, AnimationGraphManagerPtr*);
     };
 
     const Dispatch* vtable;
@@ -980,7 +980,7 @@ void PipboyManager::OnPipboyOpenAnimFailed() {
         const IAnimationGraphManagerHolder::Dispatch* dispatch = player.animationGraphHolder.vtable;
         const IAnimationGraphManagerHolder& holder = player.animationGraphHolder;
         PipboyListeningFunctor listener = {this, false, true};
-        if (dispatch->getAnimationGraphManager(&holder, &graphManager)) {
+        if (dispatch->GetAnimationGraphManagerImpl(&holder, &graphManager)) {
             graphManager.manager->ForEachAnimationGraph(listener);
         }
         graphManager.Release();
@@ -3077,7 +3077,7 @@ struct GeometryVtable {
     void* unk150;                              
     void* unk158;                              
     void* unk160;                              
-    void (*unk168)(Geometry*, bool); 
+    void (*SetAppCulled)(Geometry*, bool); 
 };
 
 struct Geometry {
@@ -3134,13 +3134,13 @@ uint32_t PipboyManager_lambda_500049ae_operator_call(Context* context, Geometry*
         const char* name = BSFixedString_QString(&apGeometry->m_kName);
         const char* match = BSFixedString_QString(&standardScreenGeomName);
         if (strcmp(name, match) == 0)
-            apGeometry->vtable->unk168(apGeometry, *context->isInvisible);
+            apGeometry->vtable->SetAppCulled(apGeometry, *context->isInvisible);
     }
     {
         const char* name = BSFixedString_QString(&apGeometry->m_kName);
         const char* match = BSFixedString_QString(&stealthScreenGeomName);
         if (strcmp(name, match) == 0) {
-            apGeometry->vtable->unk168(apGeometry, *context->isInvisible == 0);
+            apGeometry->vtable->SetAppCulled(apGeometry, *context->isInvisible == 0);
             *context->stealthSurfaceFound = true;
         }
     }
@@ -4251,7 +4251,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 // @f4 0x142a8fd50  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -4657,7 +4657,7 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyManager()
 // @f4 0x142bd2b60
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -4672,7 +4672,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd2bc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyManager()
 {
@@ -4681,7 +4681,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyManag
 
 // @f4 0x142bd2bd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyManager()
 {
@@ -4690,7 +4690,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyManage
 
 // @f4 0x142bd2be0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyManager()
 {
@@ -4699,7 +4699,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyManager()
 
 // @f4 0x142bd2bf0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyManager()
 {
@@ -4708,7 +4708,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyManager()
 
 // @f4 0x142bd2c00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyManager()
 {
@@ -4717,7 +4717,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyManager
 
 // @f4 0x142bd2c10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyManager()
 {
@@ -4726,7 +4726,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyMana
 
 // @f4 0x142bd3520
 namespace ns_atexit_screenDustGeomName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::screenDustGeomName'
 
 extern char screenDustGeomName_PipboyManager;
 void BSFixedString_dtor(void *object);
@@ -4736,7 +4736,7 @@ void atexit_screenDustGeomName() { BSFixedString_dtor(&screenDustGeomName_Pipboy
 
 // @f4 0x142bd3530
 namespace ns_atexit_standardScreenGeomName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::standardScreenGeomName'
 
 extern char standardScreenGeomName;
 void BSFixedString_dtor(void *object);
@@ -4745,7 +4745,7 @@ void atexit_standardScreenGeomName() { BSFixedString_dtor(&standardScreenGeomNam
 }   // namespace ns_atexit_standardScreenGeomName
 
 // @f4 0x142bd3540
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::stealthScreenGeomName'
 
 extern char stealthScreenGeomName;
 void BSFixedString_dtor(void *object);
@@ -4754,7 +4754,7 @@ void atexit_stealthScreenGeomName() { BSFixedString_dtor(&stealthScreenGeomName)
 
 // @f4 0x142bd3550
 namespace ns_atexit_strForceClose {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strForceClose'
 
 extern char strForceClose;
 void BSFixedString_dtor(void *object);
@@ -4764,7 +4764,7 @@ void atexit_strForceClose() { BSFixedString_dtor(&strForceClose); }
 
 // @f4 0x142bd3560
 namespace ns_atexit_PipboyManager_ProcessEvent_strLowerPipboy_S {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyManager::ProcessEvent::strLowerPipboy_S'
 
 extern char strLowerPipboy_S;
 void BSFixedString_dtor(void *object);
@@ -4774,7 +4774,7 @@ void atexit_PipboyManager_ProcessEvent_strLowerPipboy_S() { BSFixedString_dtor(&
 
 // @f4 0x142bd3570
 namespace ns_atexit_strPipboyArm {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strPipboyArm'
 
 extern char strPipboyArm;
 void BSFixedString_dtor(void *object);
@@ -4784,7 +4784,7 @@ void atexit_strPipboyArm() { BSFixedString_dtor(&strPipboyArm); }
 
 // @f4 0x142bd3580
 namespace ns_atexit_strPipboyIMod {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strPipboyIMod'
 
 extern char strPipboyIMod;
 void BSFixedString_dtor(void *object);
@@ -4794,7 +4794,7 @@ void atexit_strPipboyIMod() { BSFixedString_dtor(&strPipboyIMod); }
 
 // @f4 0x142bd3590
 namespace ns_atexit_strPipboyInputMagnitude {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strPipboyInputMagnitude'
 
 extern char strPipboyInputMagnitude;
 void BSFixedString_dtor(void *object);
@@ -4804,7 +4804,7 @@ void atexit_strPipboyInputMagnitude() { BSFixedString_dtor(&strPipboyInputMagnit
 
 // @f4 0x142bd35a0
 namespace ns_atexit_strPipboyInputX {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strPipboyInputX'
 
 extern char strPipboyInputX;
 void BSFixedString_dtor(void *object);
@@ -4814,7 +4814,7 @@ void atexit_strPipboyInputX() { BSFixedString_dtor(&strPipboyInputX); }
 
 // @f4 0x142bd35b0
 namespace ns_atexit_strPipboyInputXScaled {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strPipboyInputXScaled'
 
 extern char strPipboyInputXScaled;
 void BSFixedString_dtor(void *object);
@@ -4824,7 +4824,7 @@ void atexit_strPipboyInputXScaled() { BSFixedString_dtor(&strPipboyInputXScaled)
 
 // @f4 0x142bd35c0
 namespace ns_atexit_strPipboyInputY {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strPipboyInputY'
 
 extern char strPipboyInputY;
 void BSFixedString_dtor(void *object);
@@ -4834,7 +4834,7 @@ void atexit_strPipboyInputY() { BSFixedString_dtor(&strPipboyInputY); }
 
 // @f4 0x142bd35d0
 namespace ns_atexit_strPipboyInputYScaled {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strPipboyInputYScaled'
 
 extern char strPipboyInputYScaled;
 void BSFixedString_dtor(void *object);
@@ -4844,7 +4844,7 @@ void atexit_strPipboyInputYScaled() { BSFixedString_dtor(&strPipboyInputYScaled)
 
 // @f4 0x142bd35e0
 namespace ns_atexit_strPowerArmorClose {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strPowerArmorClose'
 
 extern char strPowerArmorClose;
 void BSFixedString_dtor(void *object);
@@ -4854,7 +4854,7 @@ void atexit_strPowerArmorClose() { BSFixedString_dtor(&strPowerArmorClose); }
 
 // @f4 0x142bd35f0
 namespace ns_atexit_strZeroToOneAngle {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strZeroToOneAngle'
 
 extern char strZeroToOneAngle;
 void BSFixedString_dtor(void *object);
@@ -4864,7 +4864,7 @@ void atexit_strZeroToOneAngle() { BSFixedString_dtor(&strZeroToOneAngle); }
 
 // @f4 0x142bd3600
 namespace ns_atexit_PipboyManager_PlayPipboyLoadHolotapeAnim_strholotapeLoaded {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyManager::PlayPipboyLoadHolotapeAnim::strholotapeLoaded'
 
 extern char strholotapeLoaded;
 void BSFixedString_dtor(void *object);
@@ -4874,7 +4874,7 @@ void atexit_PipboyManager_PlayPipboyLoadHolotapeAnim_strholotapeLoaded() { BSFix
 
 // @f4 0x142bd3610
 namespace ns_atexit_PipboyManager_PlayPipboyCloseAnim_strpipboyClosed {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyManager::PlayPipboyCloseAnim::strpipboyClosed'
 
 extern char strpipboyClosed;
 void BSFixedString_dtor(void *object);
@@ -4884,7 +4884,7 @@ void atexit_PipboyManager_PlayPipboyCloseAnim_strpipboyClosed() { BSFixedString_
 
 // @f4 0x142bd3620
 namespace ns_atexit_PipboyManager_PlayPipboyOpenAnim_strpipboyOpened {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyManager::PlayPipboyOpenAnim::strpipboyOpened'
 
 extern char strpipboyOpened;
 void BSFixedString_dtor(void *object);

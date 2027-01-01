@@ -1086,7 +1086,7 @@ struct TESFaction {
 
 extern "C" int32_t BGSListForm_GetItemIndex(BGSListForm* object);
 
-// Tells whether the owner's object accepts the current request.  src: reasoned name
+// Tells whether the owner's object accepts the current request.  src: PDB 1.10.155 (name)
 bool TESFaction::IsFactionInCrimeGroup()
 {
     BGSListForm* object = this->object;
@@ -1900,7 +1900,7 @@ __forceinline BSTScatterTableEntry_TESNPC_ptr_unsigned_int* A5EB0Find(BSTHashMap
     return found;
 }
 
-// src: reasoned name (changes a key's count; the real name is not known yet).
+// src: PDB 1.10.155 (name) (changes a key's count).
 // Makes the count map on first use, then sets the key's count to its current count plus the change (never below 0).
 void TESFaction::ModCrimeGoldValue(TESNPC* apNPC, int32_t aiValue)
 {
@@ -2826,7 +2826,7 @@ struct FormStates;
 struct FormDispatch
 {
     const void* inheritedSlots[13];
-    void (*markChanged)(TrackedForm* form, uint32_t changeFlags);
+    void (*AddChange)(TrackedForm* form, uint32_t changeFlags);
 };
 
 struct TrackedForm
@@ -2869,7 +2869,7 @@ uint32_t ReactionsFunctor_operator_call(const FormStateListener* listener, const
             if (eReact != 2 && eReact != 3)
             {
                 TESReactionForm_SetFightReaction(states, listener->rFaction, 3);
-                pnewFaction->dispatch->markChanged(pnewFaction, 4);
+                pnewFaction->dispatch->AddChange(pnewFaction, 4);
             }
         }
     }
@@ -3778,10 +3778,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESFaction {
 extern float fHk2BSScaleSC_TESFaction;
 extern float fBS2HkScaleSC_TESFaction;
 
-float init_bhkConvert_fBS2HkScaleSC_TESFaction()
+void init_bhkConvert_fBS2HkScaleSC_TESFaction()
 {
     fBS2HkScaleSC_TESFaction = 1.0f / fHk2BSScaleSC_TESFaction;
-    return 1.0f / fHk2BSScaleSC_TESFaction;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESFaction
 
@@ -3865,7 +3864,7 @@ void init_bhkConvert_vHk2BSScaleSC_TESFaction()
 // @f4 0x142b6e280
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

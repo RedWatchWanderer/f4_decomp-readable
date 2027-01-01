@@ -1160,7 +1160,7 @@ extern "C" void MemoryLevelManager_EndMemoryFree(MemoryLevelManager* self, MEM_F
 // The global whose subsystem is reinitialised.  src: reasoned name
 extern "C" void* tes;
 
-// Reinitialises the subsystem and its status block.  src: reasoned name
+// Reinitialises the subsystem and its status block.  src: PDB 1.10.155 (name)
 void MemoryLevelManager::OnMemoryFree(void* arBeforeFreeFun)
 {
     MEM_FREE_DATA freedata;
@@ -2545,11 +2545,11 @@ Obj* BSTArray_hkRefPtr_hknpBSMouseSpringAction_BSTArrayHeapAllocator_ctor(Obj* s
 
 // @f4 0x140ed6860  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_VatsEffectTarget {
-void BSTScatterTableBase_ctor_VatsEffectTarget(void* apThis);
+void BSTScatterTableBase_ctor_VatsEffectTarget(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_VatsEffectTarget(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_VatsEffectTarget(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_VatsEffectTarget(apThis);
+	BSTScatterTableBase_ctor_VatsEffectTarget(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_VatsEffectTarget
@@ -4059,7 +4059,7 @@ void PlayerCharacter_operator_delete(void* ptr)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -4080,7 +4080,7 @@ RefCell42a* NiPointer_ShaderReferenceEffect_operator_assign(RefCell42a* self, Re
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5358,7 +5358,7 @@ void VatsEffectTarget_dtor(VatsEffectTarget* storage);
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-// src: reasoned name from dropping shared script storage and optionally freeing its owner.
+// Original: BSTScatterTableEntry<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmartPointer<VatsEffectTarget,BS.... src: reasoned name from dropping shared script storage and optionally freeing its owner.
 BSTScatterTableEntry* DestroySharedScriptStorageOwner(BSTScatterTableEntry* owner, uint32_t flags)
 {
     VatsEffectTarget* storage = owner->Value;
@@ -5529,7 +5529,7 @@ struct LocalHkRefPtr {
     hkReferencedObject* object;
 };
 
-// src: reasoned name (drops the reference and clears the pointer)
+// Original: hkRefPtr<hknpBSMouseSpringAction>::scalar deleting destructor. src: reasoned name (drops the reference and clears the pointer)
 LocalHkRefPtr& LocalHkRefPtr::Clear()
 {
     if (object)

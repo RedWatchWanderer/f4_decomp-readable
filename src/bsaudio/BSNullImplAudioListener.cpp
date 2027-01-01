@@ -22,8 +22,8 @@ ConstructedObject* BSNullImplAudioListener_ctor(ConstructedObject* object)
 }
 
 // @f4 0x141af5040  bsaudio/BSNullImplAudioListener.cpp:21
-// src: REASONED copies the observed fields in order.
-void CopyDword0To8And4ToCAnd8To10(uint32_t* dest, const uint32_t* arNewPosition) {
+// src: PDB 1.10.155 name BSNullImplAudioListener::SetPosition; description (ours): copies the observed fields in order.
+void BSNullImplAudioListener_SetPosition(uint32_t* dest, const uint32_t* arNewPosition) {
     dest[2] = arNewPosition[0];
     dest[3] = arNewPosition[1];
     dest[4] = arNewPosition[2];

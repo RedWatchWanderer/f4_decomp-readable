@@ -224,13 +224,13 @@ extern "C" void BGSObjectInstance_ctor_TESForm(void* payload, void* node, void* 
 // Runs the secondary event step.  src: reasoned name
 extern "C" void TESObjectREFR_RemoveAmmo(void* object, uint32_t value);
 
-// A reference-counted object with a deleting slot.  src: reasoned name
+// A reference-counted object with a deleting slot.  src: PDB 1.10.155 (name)
 struct TBO_InstanceData {
     virtual void Delete(uint32_t flags);  // 0x00
     volatile long uiRefCount;               // 0x08
 };
 
-// The node payload built for the complex case.  src: reasoned name
+// The node payload built for the complex case.  src: PDB 1.10.155 (name)
 struct BGSObjectInstance {
     void* pObject;        // 0x00
     TBO_InstanceData* spInstanceData;    // 0x08
@@ -742,11 +742,12 @@ int Actor_lambda_770c739d_helper_func_cdecl(void* apGeometry)
 }   // namespace ns_Actor_lambda_770c739d_helper_func_cdecl
 
 // @f4 0x140dca980  game/ai/Actor.cpp:23414
+// src: PDB 1.10.155 name UpdateFightReaction.
 extern int TESReactionForm_GetFactionCombatRelation(void* object, void* data);
 
-// src: reasoned name; resolves the lookup value for a selector, falling back to the selector itself.
+// description (ours): resolves the lookup value for a selector, falling back to the selector itself.
 // The lookup operates on the field at offset 0x30 of the object.
-int ResolveSelectorValue(unsigned int selector, void* object, void* data)
+int UpdateFightReaction(unsigned int selector, void* object, void* data)
 {
     int etempReaction = TESReactionForm_GetFactionCombatRelation(&((unsigned char*)object)[0x30], data);
     switch (selector) {
@@ -802,7 +803,7 @@ struct BSPointerHandleSmartPointer {
     Actor* m_pObject;   // +0x00
 };
 
-// Tests whether the object may be used.  src: reasoned name
+// Tests whether the object may be used.  src: PDB 1.10.155 (name)
 bool IsCriminalValid(BSPointerHandleSmartPointer* aspCriminal)
 {
     Actor* pObject = aspCriminal->m_pObject;
@@ -1821,7 +1822,7 @@ extern "C" int Actor_lambda_f2f103e8_operator_call(Cls* self, Ref** handle)
 
 // @f4 0x140dccd10  game/ai/Actor.cpp:30663
 namespace ns_Actor_lambda_866ea7a0_operator_call {
-// The global state the scale is checked against.  src: reasoned name
+// The global state the scale is checked against.  src: PDB 1.10.155 (name)
 struct VATS
 {
     char pad0[0x40];
@@ -3432,10 +3433,10 @@ uint32_t Actor_lambda_f6a63d52_operator_call(char* self, char* arEquippedItem)
 
 // @f4 0x140dce780  shared/tesforms/world/TESObjectREFR.h:1062
 namespace ns_Actor_lambda_01f7d51f_operator_call {
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
+extern "C" bool BGSInventoryItem_IsEquipped(void*, int);
 extern "C" int TESObjectREFR_IsObjectStackEquippedFunctor_operator_call(void*, void*);
 int Actor_lambda_01f7d51f_operator_call(void** self, void* arItem) {
-    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+    if (BGSInventoryItem_IsEquipped(arItem, 0)) {
         return TESObjectREFR_IsObjectStackEquippedFunctor_operator_call(*self, arItem);
     }
     return BSContainer::Continue;
@@ -3695,10 +3696,10 @@ int32_t Actor_lambda_db9b5a7e_operator_call(void* self, layout::EquippedItem* ar
 namespace ns_Actor_lambda_346f0c03_operator_call {
 struct lambda_346f0c03 { CalcEquippedWeightFunctor* arFunctor; };   // the members used here
 
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
+extern "C" bool BGSInventoryItem_IsEquipped(void*, int);
 extern "C" int CalcEquippedWeightFunctor_operator_call(void*, void*);
 int Actor_lambda_346f0c03_operator_call(lambda_346f0c03* self, void* arItem) {
-    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+    if (BGSInventoryItem_IsEquipped(arItem, 0)) {
         return CalcEquippedWeightFunctor_operator_call(self->arFunctor, arItem);
     }
     return BSContainer::Continue;
@@ -4031,7 +4032,7 @@ int Owner::Actor_lambda_90a2a01d_operator_call(Target* apForm)
 namespace ns_Actor_lambda_a0726c5a_operator_call {
 struct Context;
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct ActorKnowledge {
     char unknown000[0x18];
     uint32_t eFactionFightReaction;
@@ -4131,13 +4132,13 @@ int Actor_lambda_299ca26b_operator_call(Source* source, Actor* arEquippedWeapon)
 
 // @f4 0x140dcef30  shared/tesforms/world/TESObjectREFR.h:1062
 namespace ns_Actor_lambda_3d1c463c_operator_call {
-uint8_t BGSInventoryItem_IsEquipped_uint(char*, uint32_t);
+uint8_t BGSInventoryItem_IsEquipped(char*, uint32_t);
 uint32_t ActorUtils_ArmorRatingVisitorBase_operator_call(char*, char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_lambda_3d1c463c_operator_call(char* self, char* arItem, uint32_t arg2)
 {
-    uint8_t result1 = BGSInventoryItem_IsEquipped_uint(arItem, 0);
+    uint8_t result1 = BGSInventoryItem_IsEquipped(arItem, 0);
     if (result1 != 0) {
         char* value2 = *reinterpret_cast<char**>(self);
         uint32_t value3 = arg2 | 0xffffffff;
@@ -4149,10 +4150,10 @@ uint32_t Actor_lambda_3d1c463c_operator_call(char* self, char* arItem, uint32_t 
 
 // @f4 0x140dcef90  shared/tesforms/world/TESObjectREFR.h:1062
 namespace ns_Actor_lambda_982407ef_operator_call {
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
+extern "C" bool BGSInventoryItem_IsEquipped(void*, int);
 extern "C" int GetClothingValueVisitor_operator_call(void*, void*);
 int Actor_lambda_982407ef_operator_call(void** self, void* arItem) {
-    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+    if (BGSInventoryItem_IsEquipped(arItem, 0)) {
         return GetClothingValueVisitor_operator_call(*self, arItem);
     }
     return BSContainer::Continue;
@@ -4161,10 +4162,10 @@ int Actor_lambda_982407ef_operator_call(void** self, void* arItem) {
 
 // @f4 0x140dceff0  shared/tesforms/world/TESObjectREFR.h:1072
 namespace ns_Actor_lambda_47a53347_operator_call {
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
+extern "C" bool BGSInventoryItem_IsEquipped(void*, int);
 extern "C" int Actor_lambda_ce679d6a_operator_call(void*, void*);
 int Actor_lambda_47a53347_operator_call(void** self, void* arItem) {
-    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+    if (BGSInventoryItem_IsEquipped(arItem, 0)) {
         return Actor_lambda_ce679d6a_operator_call(*self, arItem);
     }
     return BSContainer::Continue;
@@ -6026,11 +6027,11 @@ struct ElementList {
     Element* end() const { return base.size == 0 ? 0 : static_cast<Element*>(allocator.data) + base.size; }
 };
 
-extern bool BGSInventoryItem_IsEquipped_uint(Element* element, int flags);
+extern bool BGSInventoryItem_IsEquipped(Element* element, int flags);
 extern int TESObjectREFR_IsObjectStackEquippedFunctor_operator_call(void* context, Element* element);
 
 inline int Visit(Element* element, void** context) {
-    if (BGSInventoryItem_IsEquipped_uint(element, 0)) {
+    if (BGSInventoryItem_IsEquipped(element, 0)) {
         return TESObjectREFR_IsObjectStackEquippedFunctor_operator_call(*context, element);
     }
     return 1;
@@ -6197,7 +6198,7 @@ struct ExtraInteraction {
 
 void BSTArray_ForEach_lambda_0b4ea719(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
 void ExtraInteraction::ForEach(void* arFunctor)
 {
@@ -6992,7 +6993,7 @@ int IdArray::BSTArray_ForEach_lambda_23c36457(Visitor* functor)
 
 // @f4 0x140dd2380  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_2a1e788c {
-bool HasIndexedStackActivity(const void* stack, uint32_t index);
+bool BGSInventoryItem_IsEquipped(const void* stack, uint32_t index);
 int BGSInventoryItem_SumStackCounts(void* p);
 
 struct BGSInventoryItem {
@@ -7010,7 +7011,7 @@ struct Ctx {
     {
         if (e->pObject == *apObj) {
             *bhasObject = true;
-            *bobjectIsEquipped = HasIndexedStackActivity(e, 0);
+            *bobjectIsEquipped = BGSInventoryItem_IsEquipped(e, 0);
             *uscount = (uint16_t)BGSInventoryItem_SumStackCounts(e);
             return 0;
         }
@@ -7039,7 +7040,7 @@ int Array::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_2a1e78
         int r = 1;
         if (it->pObject == *functor->apObj) {
             *functor->bhasObject = true;
-            *functor->bobjectIsEquipped = HasIndexedStackActivity(it, 0);
+            *functor->bobjectIsEquipped = BGSInventoryItem_IsEquipped(it, 0);
             *functor->uscount = (uint16_t)BGSInventoryItem_SumStackCounts(it);
             r = 0;
         }
@@ -7567,11 +7568,11 @@ struct ElementList {
     Element* end() const { return base.size == 0 ? 0 : static_cast<Element*>(allocator.data) + base.size; }
 };
 
-extern bool BGSInventoryItem_IsEquipped_uint(Element* element, int flags);
+extern bool BGSInventoryItem_IsEquipped(Element* element, int flags);
 extern int CalcEquippedWeightFunctor_operator_call(void* context, Element* element);
 
 inline int Visit(Element* element, void** context) {
-    if (BGSInventoryItem_IsEquipped_uint(element, 0)) {
+    if (BGSInventoryItem_IsEquipped(element, 0)) {
         return CalcEquippedWeightFunctor_operator_call(*context, element);
     }
     return 1;
@@ -7799,7 +7800,7 @@ public:
     void* spStackData;   // 0x08
 };
 
-bool BGSInventoryItem_IsEquipped_uint(const void* apItem, uint32_t auiStackIndex);
+bool BGSInventoryItem_IsEquipped(const void* apItem, uint32_t auiStackIndex);
 
 class ArmorRatingVisitor
 {
@@ -7813,7 +7814,7 @@ struct ArmorRatingFunctor
 
     ForEachResult operator()(const LocalBGSInventoryItem& arItem) const
     {
-        if (BGSInventoryItem_IsEquipped_uint(&arItem, 0))
+        if (BGSInventoryItem_IsEquipped(&arItem, 0))
             return pVisitor->ActorUtils_ArmorRatingVisitorBase_operator_call(arItem, 0xFFFFFFFF);
         return Continue;
     }
@@ -8216,7 +8217,7 @@ struct Item
     void* spStackData;
 };
 
-bool BGSInventoryItem_IsEquipped_uint(Item* item, void* arg);
+bool BGSInventoryItem_IsEquipped(Item* item, void* arg);
 int GetClothingValueVisitor_operator_call(void* visitor, Item* item);
 
 struct BSTArray_BGSInventoryItem
@@ -8237,7 +8238,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_982407ef(BSTA
     int result = 1;
     for (; it != last; ++it)
     {
-        if (BGSInventoryItem_IsEquipped_uint(it, 0))
+        if (BGSInventoryItem_IsEquipped(it, 0))
         {
             result = GetClothingValueVisitor_operator_call(*functor, it);
             if (result != 1)
@@ -8447,7 +8448,7 @@ struct Actor {
     virtual void s159();
     virtual void s160();
     virtual void s161();
-    virtual __int64 s162(int, __int64);
+    virtual __int64 GetBiped(int, __int64);
 };
 
 __declspec(noalias) void Actor_AdjustArrowsInQuiver(__int64, __int64, int, int);
@@ -8518,7 +8519,7 @@ struct BA_167e { struct E { char b[40]; }; E* data; __int64 pad; unsigned int si
                     v1025 = (__int64)(*(__int64*)((char*)(v1018) + 16));
                     v1026.rz_v = (unsigned int)(*(int*)((char*)(v1010.rz_v) + 24));
                     v1027 = (__int64)(*(__int64*)((char*)(v1025)));
-                    v1032 = (__int64)((Actor*)(v1025))->s162((int)((int)(v1023)), (__int64)(v1017));
+                    v1032 = (__int64)((Actor*)(v1025))->GetBiped((int)((int)(v1023)), (__int64)(v1017));
                     v1041 = (__int64)(*(__int64*)((char*)(v1018) + 16));
 
                     v1043 = (__int64)(v1032);
@@ -8948,7 +8949,7 @@ struct ExtraInteraction {
 
 void BSTArray_ForEach_lambda_9a100de1(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
 void ExtraInteraction::ForEach(void* arFunctor)
 {
@@ -9739,7 +9740,7 @@ struct ExtraInteraction {
 
 void BSTArray_ForEach_lambda_f2f103e8(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
 void ExtraInteraction::ForEach(void* arFunctor)
 {
@@ -9909,7 +9910,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_EquipActorOutfitItemsFunctor(voi
 // @f4 0x140dd4290  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_FindObjRefIDFunctor {
 // The search arguments: the key to look for, an optional comparison function
-// and the flag it or the caller sets on a match.  src: reasoned name
+// and the flag it or the caller sets on a match.  src: PDB 1.10.155 (name)
 struct FindObjRefIDFunctor {
     uint64_t pObject;     // 0x00
     int32_t iID;  // 0x08
@@ -12268,7 +12269,7 @@ struct BGSInventoryItem
     Stack* spStackData;
 };
 
-extern "C" bool BGSInventoryItem_IsEquipped_uint(const void* apItem, unsigned int auiIndex);
+extern "C" bool BGSInventoryItem_IsEquipped(const void* apItem, unsigned int auiIndex);
 extern "C" unsigned int BGSInventoryItem_SumStackCounts(const BGSInventoryItem* apItem);
 
 class TESBoundObject;
@@ -12316,7 +12317,7 @@ struct Lambda
             if (pCur->pObject == *pO->ppTarget)
             {
                 *pO->pbFound = true;
-                *pO->pbActive = BGSInventoryItem_IsEquipped_uint(pCur, 0);
+                *pO->pbActive = BGSInventoryItem_IsEquipped(pCur, 0);
                 *pO->pusTotal = (unsigned short)BGSInventoryItem_SumStackCounts(pCur);
                 eResult = Stop;
             }
@@ -14125,7 +14126,7 @@ struct EntryOwner {
 
 struct EntryVisitor;
 
-bool BGSInventoryItem_IsEquipped_uint(Entry* entry, void* filter) throw();
+bool BGSInventoryItem_IsEquipped(Entry* entry, void* filter) throw();
 uint32_t ActorUtils_ArmorRatingVisitorBase_operator_call(EntryVisitor* visitor, Entry* entry, uint32_t index) throw();
 
 class TESObjectREFR
@@ -14163,7 +14164,7 @@ template <class F> void TESObjectREFR::ForEachEquippedItem(F& arFunctor) const
     it.p = list->Begin();
     Entry* end = list->End();
     for (; it.p != end; ++it.p) {
-        if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
+        if (BGSInventoryItem_IsEquipped(it.p, 0)) {
             if (ActorUtils_ArmorRatingVisitorBase_operator_call((EntryVisitor*)&arFunctor, it.p, (uint32_t)-1) != ::BSContainer::Continue)
                 break;
         }
@@ -14220,7 +14221,7 @@ struct TESObjectREFR {
 
 struct EntryVisitor;
 
-bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
+bool BGSInventoryItem_IsEquipped(LocalEntry* entry, void* filter) throw();
 uint32_t CalcEquippedWeightFunctor_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
@@ -14234,7 +14235,7 @@ void EntryOwner_VisitEntries(TESObjectREFR* owner, EntryVisitor* arFunctor)
     it.p = list->Begin();
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
-        if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
+        if (BGSInventoryItem_IsEquipped(it.p, 0)) {
             if (CalcEquippedWeightFunctor_operator_call(arFunctor, it.p) != BSContainer::Continue)
                 break;
         }
@@ -14289,7 +14290,7 @@ struct TESObjectREFR {
 
 struct EntryVisitor;
 
-bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
+bool BGSInventoryItem_IsEquipped(LocalEntry* entry, void* filter) throw();
 uint32_t GetClothingValueVisitor_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
@@ -14303,7 +14304,7 @@ void EntryOwner_VisitEntries(TESObjectREFR* owner, EntryVisitor* arFunctor)
     it.p = list->Begin();
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
-        if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
+        if (BGSInventoryItem_IsEquipped(it.p, 0)) {
             if (GetClothingValueVisitor_operator_call(arFunctor, it.p) != BSContainer::Continue)
                 break;
         }
@@ -20333,9 +20334,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -20357,13 +20358,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_0b9c2137(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = Actor_lambda_0b9c2137_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -20384,9 +20385,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -20408,13 +20409,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_4a732a31(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = Actor_lambda_4a732a31_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {

@@ -244,7 +244,7 @@ struct BGSStoryTeller {
     void FindQuestsForAllEventsInQueue();
 };
 
-// BGSStoryTeller_FindQuestsForAllEventsInQueue: 79 bytes. Runs the deferred reset when the owner is marked.
+// BGSStoryTeller::FindQuestsForAllEventsInQueue: 79 bytes. Runs the deferred reset when the owner is marked.
 void BGSStoryTeller::FindQuestsForAllEventsInQueue()
 {
     if (ImmediateEventsA_iSize != 0 || StoryEventQueueA_iSize != 0)
@@ -2817,7 +2817,7 @@ BSTArrayIterator_TESQuest_ptr PointerArray::BSTArray_TESQuest_BSTArrayHeapAlloca
 template void BSTArray<TESQuest*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1407fd460  bscore/BSPrecisionTimer.h:89
-// src: reasoned name - builds a sized handle from a scale factor.
+// src: PDB 1.10.155 name PeriodicUpdateTimer::Reset; description (ours): builds a sized handle from a scale factor.
 extern float BSPrecisionTimer_fFrequencyMS;
 extern void* BSPrecisionTimer_GetTimer(void*, float);
 
@@ -2829,7 +2829,7 @@ struct SizedHandle
     bool    bStopped; // 0x14
 };
 
-void BuildSizedHandle(SizedHandle* self, float afTime)
+void PeriodicUpdateTimer_Reset(SizedHandle* self, float afTime)
 {
     self->uiUpdateCount = 0;
     self->bStopped = false;
@@ -2964,7 +2964,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSStoryTeller()
 // @f4 0x142bc2180
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

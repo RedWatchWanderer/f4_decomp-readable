@@ -57,23 +57,6 @@ namespace ns_NiPSysBoxEmitter_LoadBinary {
 // NiPSysBoxEmitter::LoadBinary (vtable slot 27): loads the base volume
 // emitter data, then the width, height and depth.
 
-struct NiBinaryStream
-{
-	virtual void v00();
-	virtual void v01();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream
 {
 	char pad000[0x200];
@@ -154,7 +137,7 @@ template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
     PairBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
+    input->Read(&value, sizeof(T));
 }
 
 template <class T>
@@ -349,7 +332,7 @@ void NiPSysBoxEmitter::ComputeVolumeInitialPositionAndVelocity(NiTransform &kEmi
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x141c6d040  gamebryo/corelibs/niparticle/NiPSysBoxEmitter.cpp:85
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysBoxEmitter::Create
 void NiPSysBoxEmitter_CreateObject();
 
 void CreateNS_NiPSysBoxEmitter_Create(void)

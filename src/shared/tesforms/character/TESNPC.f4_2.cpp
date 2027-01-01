@@ -218,7 +218,7 @@ void TESNPC_ClearData(TESNPC* npc)
 
 // @f4 0x1405b12f0  shared/tesforms/character/TESNPC.cpp:2059
 namespace ns_TESNPC_CopyHeadData {
-// TESNPC_CopyHeadData: TESNPC copy of another NPC's owned data (src: pack; sits next to TESNPC virtual slot 8).
+// TESNPC::CopyHeadData: TESNPC copy of another NPC's owned data (src: pack; sits next to TESNPC virtual slot 8).
 // Copies or frees each owned block to follow the source NPC, then optionally records the source.
 
 extern char MemoryManager_Instance_cbuffer[];
@@ -569,7 +569,7 @@ public:
 
 
 // Whether a head part type allows only one part per character.  src: PC_PDB_2019
-bool IsSelectedValue(int aiValue);
+bool BGSHeadPart_GetMustHeadPartBeUnique(int aiValue);
 
 // A head part.  src: PC_PDB_2019 BGSHeadPart
 class BGSHeadPart {
@@ -721,7 +721,7 @@ bool TESNPC::AddHeadPart(BGSHeadPart* apPart, bool abEnsureUnique, bool abIgnore
         Unknown_Array temparray(uiNumHeadParts + 1);
         temparray.Add(apPart);
         for (uint32_t i = 0; i < uiNumHeadParts; ++i) {
-            if (!abEnsureUnique || !IsSelectedValue(apPart->eType) || pHeadPartsA[i]->eType != apPart->eType) {
+            if (!abEnsureUnique || !BGSHeadPart_GetMustHeadPartBeUnique(apPart->eType) || pHeadPartsA[i]->eType != apPart->eType) {
                 BGSHeadPart* const& item = pHeadPartsA[i];
                 Unknown_Functor functor;
                 functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;

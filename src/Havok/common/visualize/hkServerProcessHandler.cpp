@@ -786,7 +786,7 @@ void* hkDisplaySerializeOStream::operator new(size_t nbytes)
 
 // @f4 0x141a77ee0  Havok/common/visualize/serialize/hkDisplaySerializeOStream.h:27
 namespace ns_hkDisplaySerializeOStream_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -816,7 +816,7 @@ void hkDisplaySerializeOStream_operator_new(unsigned long long nbytes)
 
 // @f4 0x141a77f10  Havok/common/visualize/hkServerDebugDisplayHandler.h:20
 namespace ns_hkServerDebugDisplayHandler_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -856,7 +856,7 @@ void hkCommandRouter_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141a77f90  Havok/common/visualize/hkServerProcessHandler.h:31
@@ -871,7 +871,7 @@ void hkServerProcessHandler_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141a77fe0  Havok/common/base/container/array/hkarray.inl:583

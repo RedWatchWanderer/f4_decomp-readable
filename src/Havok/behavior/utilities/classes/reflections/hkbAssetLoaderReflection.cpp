@@ -11,7 +11,7 @@
 
 // @f4 0x1419b3470  Havok/behavior/utilities/classes/reflections/hkbAssetLoaderReflection.cpp:84
 namespace ns_finishLoadedObjecthkbAssetBundle {
-// Same code as 0x141a97c80 (matched). Original name unknown.
+// Same code as 0x141a97c80 (matched).
 
 extern void* hkbAssetBundle_vftable;
 
@@ -29,7 +29,7 @@ void finishLoadedObjecthkbAssetBundle(void* p)
 
 // @f4 0x1419b34a0  Havok/behavior/utilities/classes/reflections/hkbAssetLoaderReflection.cpp:90
 namespace ns_cleanupLoadedObjecthkbAssetBundle {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbAssetBundle;
 
@@ -185,7 +185,7 @@ void hkbAssetBundle_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbAssetBundle_operator_delete
 

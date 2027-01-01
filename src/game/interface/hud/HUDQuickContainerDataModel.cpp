@@ -73,6 +73,8 @@
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "BSTArray.inl"
 
+template <class T> struct ArrayQuickSortFunctor;
+
 template <class L, class R> struct ArrayEqualFunctor;
 struct InvInterfaceStateChangeEvent;
 struct OpenContainerMenuEventData;
@@ -268,14 +270,14 @@ uint8_t QuickContainerStateData_operator_eq(QuickContainerStateData* argument1,Q
 
 // @f4 0x140a8fcb0  game/interface/hud/HUDQuickContainerDataModel.cpp:177
 namespace ns_QuickContainerStateData_IsStealingMode {
-// src: reasoned name. An object with a 32-bit kind at +0xac.
+// src: PDB 1.10.155 (name). An object with a 32-bit kind at +0xac.
 struct QuickContainerStateData {
     char unk00[0xac];
     uint32_t eMode;  // ac
     bool IsStealingMode() const;
 };
 
-// src: reasoned name (one instance of a test template). Whether the kind is 6 or 7.
+// src: PDB 1.10.155 (name) (one instance of a test template). Whether the kind is 6 or 7.
 bool QuickContainerStateData::IsStealingMode() const
 {
     return eMode - 6 <= 1;
@@ -316,14 +318,14 @@ bool QuickContainerStateData::QuickContainerStateData_CanNavigateList()
 
 // @f4 0x140a8fcf0  game/interface/hud/HUDQuickContainerDataModel.cpp:187
 namespace ns_QuickContainerStateData_IsBasicContainer {
-// src: reasoned name. The fields this function touches.
+// src: PDB 1.10.155 (name). The fields this function touches.
 struct QuickContainerStateData {
     char unk0[0xac];
     uint32_t eMode;  // ac
     bool IsBasicContainer() const;
 };
 
-// src: reasoned name. Whether the kind is 6 or 0.
+// src: PDB 1.10.155 (name). Whether the kind is 6 or 0.
 bool QuickContainerStateData::IsBasicContainer() const
 {
     uint32_t kind = eMode;
@@ -336,14 +338,14 @@ bool QuickContainerStateData::IsBasicContainer() const
 
 // @f4 0x140a8fd10  game/interface/hud/HUDQuickContainerDataModel.cpp:192
 namespace ns_QuickContainerStateData_ShouldHideItemList {
-// src: reasoned name. An object with a 32-bit kind at +0xac.
+// src: PDB 1.10.155 (name). An object with a 32-bit kind at +0xac.
 struct QuickContainerStateData {
     char unk00[0xac];
     uint32_t eMode;  // ac
     bool ShouldHideItemList() const;
 };
 
-// src: reasoned name (one instance of a test template). Whether the kind is 4 or 5.
+// src: PDB 1.10.155 (name) (one instance of a test template). Whether the kind is 4 or 5.
 bool QuickContainerStateData::ShouldHideItemList() const
 {
     return eMode - 4 <= 1;
@@ -1250,7 +1252,7 @@ struct HUDQuickContainerDataModel {
     bool GetRolloverSuppressed();
 };
 
-// src: reasoned name (one instance of a template). Reads the flag under the lock.
+// src: PDB 1.10.155 (name) (one instance of a template). Reads the flag under the lock.
 bool HUDQuickContainerDataModel::GetRolloverSuppressed()
 {
     BSAutoSpinLock locker(&RolloverSuppressed_DataLock);
@@ -2063,7 +2065,7 @@ bool HUDQuickContainerDataModel_lambda_b0e581fc_operator_call(Object* apArg1)
 
 // @f4 0x140a93c60  game/interface/hud/HUDQuickContainerDataModel.cpp:484
 namespace ns_HUDQuickContainerDataModel_lambda_0caff04b_operator_call {
-// The cached type descriptor of the lazily initialised value.  src: reasoned name
+// The cached type descriptor of the lazily initialised value.  src: PDB 1.10.155 (name)
 struct QuickContainerStateData {
     uint8_t m_pad00[0x88];
     uint32_t hContainerRef;  // +0x88
@@ -2787,7 +2789,7 @@ bool HUDQuickContainerDataModel_lambda_9be08046_operator_call(Owner* self)
 namespace ns_HUDQuickContainerDataModel_lambda_b56a7b69_operator_call {
 class ByteLookupKey;
 
-// src: reasoned name. The record the lookup returns; the test reads its byte at +0xb2.
+// src: PDB 1.10.155 (name). The record the lookup returns; the test reads its byte at +0xb2.
 struct QuickContainerStateData {
     char unk00[0xb2];
     bool AddedDroppedItems;  // b2
@@ -3287,13 +3289,13 @@ struct LazyFlag {
     char Functor;     // +0x08
 };
 
-// The state block cleared at the end.  src: reasoned name
+// The state block cleared at the end.  src: PDB 1.10.155 (name)
 struct HUDQuickContainerDataModel {
     char pad00[0x282];
     uint8_t NextContainerActivated;  // +0x282
 };
 
-// The object evaluated here.  src: reasoned name
+// The object evaluated here.  src: PDB 1.10.155 (name)
 struct QuickContainerStateData {
     char pad00[0xb7];
     uint8_t ContainerActivated;     // +0xb7
@@ -3474,7 +3476,7 @@ bool HUDQuickContainerDataModel_lambda_2f38d4d2_operator_call(TestedSourceHolder
 namespace ns_HUDQuickContainerDataModel_lambda_c8b619b8_operator_call {
 class CheckedForm;
 
-// src: reasoned name. What is checked: a form pointer first.
+// src: PDB 1.10.155 (name). What is checked: a form pointer first.
 struct BGSInventoryItem {
     CheckedForm* pObject;  // 00
 };
@@ -3925,7 +3927,7 @@ namespace ns_HUDQuickContainerDataModel_lambda_95a50307_operator_call {
 class LookupKey;
 class LinkedObject;
 
-// src: reasoned name. A record that points at a linked object at +0x100.
+// src: PDB 1.10.155 (name). A record that points at a linked object at +0x100.
 struct TESObjectREFR {
     char unk000[0x100];
     LinkedObject* spExtraList;  // 100
@@ -4562,7 +4564,7 @@ bool HUDQuickContainerDataModel_lambda_1da150df_operator_call(Object* apArg1)
 
 // @f4 0x140a95920  game/interface/hud/HUDQuickContainerDataModel.cpp:1030
 namespace ns_HUDQuickContainerDataModel_lambda_edeabe2b_operator_call {
-// The accepting filter at +0x50 and the value at +0x100.  src: reasoned name
+// The accepting filter at +0x50 and the value at +0x100.  src: PDB 1.10.155 (name)
 struct Actor
 {
     uint8_t pad000[0x50];
@@ -6288,7 +6290,7 @@ struct BGSInventoryList {
     void ForEach(LockedVisitor& visitor);
 };
 
-// src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
+// src: PDB 1.10.155 (name) (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
 void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
@@ -6423,7 +6425,7 @@ struct BGSInventoryList {
     void ForEach(LockedVisitor& visitor);
 };
 
-// src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
+// src: PDB 1.10.155 (name) (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
 void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
@@ -8190,12 +8192,12 @@ unsigned int SortedFind<unsigned short, BSTSmallArrayHeapAllocator<8> >(
 namespace ns_SortedInsert_ushort {
 class SortedArray;
 
-extern int32_t FindFirstGreaterEqualSorted_ushort(const SortedArray* entries, const uint16_t& entry);
+extern int32_t FindFirstGreaterEqualSorted_ushort(const SortedArray* entries, const uint16_t& entry, const ArrayQuickSortFunctor<unsigned short>&);
 extern void BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Insert(SortedArray* entries, uint32_t index, const uint16_t& entry);
 
-int32_t SortedInsert_ushort(SortedArray* arArray, const uint16_t& arValue)
+int32_t SortedInsert_ushort(SortedArray* arArray, const uint16_t& arValue, const ArrayQuickSortFunctor<unsigned short>& arFunctor)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_ushort(arArray, arValue);
+    const int32_t index = FindFirstGreaterEqualSorted_ushort(arArray, arValue, arFunctor);
     if (index != -1)
         BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Insert(arArray, index, arValue);
     return index;
@@ -9114,13 +9116,14 @@ struct OptionalInPlaceFb8 {
     bool present;       // b8
 };
 
-void QuickContainerStateData_ctor(OptionalInPlaceFb8* optional);  // constructs the value in place
+void QuickContainerStateData_ctor(OptionalInPlaceFb8* optional, const QuickContainerStateData&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-OptionalInPlaceFb8* BSTOptional_QuickContainerStateData_ctor_HUDQuickContainerDataModel(OptionalInPlaceFb8* optional)
+OptionalInPlaceFb8* BSTOptional_QuickContainerStateData_ctor_HUDQuickContainerDataModel(OptionalInPlaceFb8* optional,
+    const QuickContainerStateData& arValue)
 {
     optional->present = false;
-    QuickContainerStateData_ctor(optional);
+    QuickContainerStateData_ctor(optional, arValue);
     optional->present = true;
     return optional;
 }
@@ -9259,13 +9262,13 @@ struct OptionalInPlaceFb8 {
     bool present;       // b8
 };
 
-void QuickContainerStateData_ctor(OptionalInPlaceFb8* optional);  // constructs the value in place
+void QuickContainerStateData_ctor(OptionalInPlaceFb8* optional, const QuickContainerStateData&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-OptionalInPlaceFb8* BSTValueEvent_QuickContainerStateData_ctor(OptionalInPlaceFb8* optional)
+OptionalInPlaceFb8* BSTValueEvent_QuickContainerStateData_ctor(OptionalInPlaceFb8* optional, const QuickContainerStateData& arEventValue)
 {
     optional->present = false;
-    QuickContainerStateData_ctor(optional);
+    QuickContainerStateData_ctor(optional, arEventValue);
     optional->present = true;
     return optional;
 }
@@ -9734,13 +9737,13 @@ struct QuickContainerStateEvent {
     bool OptionalValue_hasValue;       // b8
 };
 
-void QuickContainerStateData_ctor(QuickContainerStateEvent* optional);  // constructs the value in place
+void QuickContainerStateData_ctor(QuickContainerStateEvent* optional, const QuickContainerStateData&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-QuickContainerStateEvent* QuickContainerStateEvent_ctor(QuickContainerStateEvent* optional)
+QuickContainerStateEvent* QuickContainerStateEvent_ctor(QuickContainerStateEvent* optional, const QuickContainerStateData& arValue)
 {
     optional->OptionalValue_hasValue = false;
-    QuickContainerStateData_ctor(optional);
+    QuickContainerStateData_ctor(optional, arValue);
     optional->OptionalValue_hasValue = true;
     return optional;
 }
@@ -11952,7 +11955,7 @@ NiPointer& RefCalc::BSTCachedCalculation_lambda_0caff04b_operator_call()
 namespace ns_BSTCachedCalculation_lambda_148fcaf6_operator_call {
 class CacheSource;
 
-// src: reasoned name. What the lookup returns; the cached value is its field at +0x8c.
+// src: PDB 1.10.155 (name). What the lookup returns; the cached value is its field at +0x8c.
 struct QuickContainerStateData {
     char unk00[0x8c];
     uint32_t hInventoryRef;  // 8c
@@ -13349,7 +13352,7 @@ CachedName* CachedName::BSTCachedCalculation_lambda_b11b1b1d_operator_call()
 
 // @f4 0x140a9f000  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_b56a7b69_operator_call {
-// src: reasoned name. The record the lookup returns; its byte at +0xb2 is cached.
+// src: PDB 1.10.155 (name). The record the lookup returns; its byte at +0xb2 is cached.
 struct QuickContainerStateData {
     char unk00[0xb2];
     uint8_t AddedDroppedItems;   // b2
@@ -13537,7 +13540,7 @@ LazySlotBit* BSTCachedCalculation_lambda_d010c338_operator_call(LazySlotBit* cac
 namespace ns_BSTCachedCalculation_lambda_d5b6c110_operator_call {
 class CacheSource;
 
-// src: reasoned name. What the lookup returns; the cached value is its field at +0x88.
+// src: PDB 1.10.155 (name). What the lookup returns; the cached value is its field at +0x88.
 struct QuickContainerStateData {
     char unk00[0x88];
     uint32_t hContainerRef;  // 88

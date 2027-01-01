@@ -811,7 +811,7 @@ struct BGSObjectInstanceT_TESObjectWEAP
 };
 
 void Actor_GetCurrentWeapon(void* table, BGSObjectInstanceT_TESObjectWEAP* out, uint32_t key) throw();
-int MapCategoryToGroup(int category) throw();
+int ActionPoints_GetAttackAction(int category) throw();
 
 struct VATSCommand
 {
@@ -834,7 +834,7 @@ void VATSCommand::VATS_InitializeCommand(const uint32_t* ahTarget, int aeAction)
         form = lookup.pObject;
     }
     if (aeAction == ActionPoints::ACTION_COUNT)
-        aeAction = MapCategoryToGroup(form ? form->category : WEAPON_TYPE_COUNT);
+        aeAction = ActionPoints_GetAttackAction(form ? form->category : WEAPON_TYPE_COUNT);
     eAction = aeAction;
     hTarget = *ahTarget;
     uint8_t* f = &flags121;
@@ -1769,14 +1769,14 @@ struct Projectile {
     NiRefObject handleRef;  // 20
 };
 
-// src: reasoned name. An object holding a reference at +0x60.
+// src: PDB 1.10.155 (name). An object holding a reference at +0x60.
 struct VATS {
     char unk000[0x60];
     Projectile* spLastProjectile;  // 60
     void SetLastProjectile(Projectile* const* source);
 };
 
-// src: reasoned name (an NiPointer<TESObjectREFR> assignment, written out). Takes a reference to the new object,
+// src: PDB 1.10.155 (name) (an NiPointer<TESObjectREFR> assignment, written out). Takes a reference to the new object,
 // stores it and drops the old one's reference.
 void VATS::SetLastProjectile(Projectile* const* aspProjectile)
 {
@@ -5191,7 +5191,7 @@ int32_t Find_BSTEventSink_VATSCommand(BSTArray_BSTEventSink_VATSCommand__ptr* ar
 
 // @f4 0x140fea270  bscore/bstarrayalg.h:226
 // Segmented dword array: blocks of 32 dwords, the next block's address stored right after the last slot.
-// src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
+// src: PDB 1.10.155 name Find; description (ours): layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct DwordBlock {
     uint32_t items[32];
     DwordBlock* next;
@@ -5231,8 +5231,8 @@ struct SegmentedDwordArray {
     }
 };
 
-// src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedDwordArray_IndexOf(SegmentedDwordArray* array, const uint32_t* value,
+// description (ours): (index of the element equal to *value in read order, -1 when absent)
+int Find_BSPointerHandle_TESObjectREFR_ArrayEqualFunctor_BSPointerHandle_TESObjectREFR(SegmentedDwordArray* array, const uint32_t* value,
     const ArrayEqualFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >& arFunctor)
 {
     unsigned int iretIndex = 0;
@@ -7993,7 +7993,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_V
 // @f4 0x142ab62a0  bscore/BSTScatterTable.h:163
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -8358,7 +8358,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VAT
 
 // @f4 0x142be91e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATS {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATS()
 {
@@ -8367,7 +8367,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATS()
 
 // @f4 0x142be91f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATS {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATS()
 {
@@ -8376,7 +8376,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATS(
 
 // @f4 0x142be9200
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS()
 {
@@ -8384,7 +8384,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS
 
 // @f4 0x142be9210
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATS()
 {
@@ -8392,7 +8392,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATS()
 
 // @f4 0x142be9220
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATS {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATS()
 {
@@ -8401,7 +8401,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATS()
 
 // @f4 0x142be9230
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATS {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATS()
 {
@@ -8410,7 +8410,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATS()
 
 // @f4 0x142be9240
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_VATS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_VATS;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -8491,7 +8491,7 @@ extern "C" void atexit_VATSUtils_DeferredPathHelper()
 
 // @f4 0x142be9330
 namespace ns_atexit_VATSFillCrit {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'VATSFillCrit'
 
 extern char VATSFillCrit;
 void BSFixedString_dtor(void *object);

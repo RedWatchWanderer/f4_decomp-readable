@@ -244,7 +244,7 @@ void hkbAnimationBindingWithTriggers_operator_delete(GameObject* object, uint64_
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)nbytes);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141878b50

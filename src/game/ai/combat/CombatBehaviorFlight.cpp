@@ -189,7 +189,7 @@ struct CombatBehaviorAccessors
 void CombatBehaviorThread_SetFailed(CombatContext* context, bool flag);
 void CombatBehaviorThread_Ascend(CombatContext* context);
 
-// A combat state machine; state 6 ends it, 1..4 are running.  src: reasoned name
+// A combat state machine; state 6 ends it, 1..4 are running.  src: PDB 1.10.155 (name)
 class CombatPath {
 public:
     virtual void Unknown00();
@@ -206,7 +206,7 @@ public:
     bool IsRunning() const { return eState >= 1 && eState <= 4; }
 };
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct CombatBehaviorDiveBomb {
     CombatPath* spPath;
 
@@ -1556,7 +1556,7 @@ extern "C" void CombatBehaviorThread_Ascend(void* p);
 // The object's virtual table; slot 5 is the reset.  src: reasoned name
 struct VTable {
     void* m_pad000[5];
-    void (*m_pMethod5)(void* self);   // +0x28
+    void (*Update)(void* self);   // +0x28
 };
 
 // The object.  src: reasoned name
@@ -1569,7 +1569,7 @@ struct Obj {
 // Resets the object and advances the queue outside the fast range.  src: reasoned name
 void CombatBehaviorOrbitDistant_Update(Obj** self)
 {
-    (*self)->m_pVTable->m_pMethod5(*self);
+    (*self)->m_pVTable->Update(*self);
 
     uint32_t n = (*self)->eState;
     if (n - 1 > 3)
@@ -3195,6 +3195,7 @@ CombatBehaviorStackObjectPtr CombatBehaviorStack::PushFloatEntry(const float& ar
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorLandNearby_float
 
 // @f4 0x1411558c0  game/ai/combat/CombatBehaviorStack.inl:74
+// src: PDB 1.10.155 name CombatBehaviorStack::Allocate.
 // An offset into a RangeStream.
 struct RangeStreamRef {
     struct RangeStream* stream;
@@ -3213,15 +3214,15 @@ struct RangeStreamEntry {
 // A growable byte stream that hands out offsets into its storage.
 struct RangeStream {
     void CombatBehaviorStack_CheckBuffer(uint32_t newSize);
-    RangeStreamRef AppendEntry();
+    RangeStreamRef Allocate();
 
     char* data;
     uint32_t uiBufferSize;
     uint32_t size;
 };
 
-// src: reasoned name (appends a 16-byte range entry to the stream and returns a reference to it)
-RangeStreamRef RangeStream::AppendEntry()
+// description (ours): (appends a 16-byte range entry to the stream and returns a reference to it)
+RangeStreamRef RangeStream::Allocate()
 {
     uint32_t newSize = size + sizeof(RangeStreamEntry);
     CombatBehaviorStack_CheckBuffer(newSize);
@@ -3410,7 +3411,7 @@ CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorRepea
 
 // @f4 0x141155a60  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorTakeoff {
-// A growable buffer with its used size at +0x0c.  src: reasoned name
+// A growable buffer with its used size at +0x0c.  src: PDB 1.10.155 (name)
 struct CombatBehaviorStack {
     char unknown000[0xc];
     uint32_t uiSize;
@@ -6332,7 +6333,7 @@ extern "C" void FindLandingAvoidActorsFunctor_dtor(FindLandingAvoidActorsFunctor
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -6353,7 +6354,7 @@ RefCell42a* NiPointer_CombatTargetSelectorFixed_operator_assign(RefCell42a* self
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -8108,6 +8109,7 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelec
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_WeightedRandomChildSelector
 
 // @f4 0x1411593a0  game/ai/combat/CombatBehaviorTreeNode.inl:48
+// src: PDB 1.10.155 name CombatBehaviorTreeNodeObjectBase::Abort.
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8126,7 +8128,7 @@ void CombatBehaviorThread_Ascend(CombatBehaviorThread* thread);  // makes the cu
 
 // src: RTTI (slot 5 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorDiveBomb>'s vtable) and a reasoned name: the node is done, so the running behavior
 // thread goes back to its parent node.
-void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorDiveBomb>* node)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorDiveBomb_Abort(CombatBehaviorTreeNodeObjectBase<CombatBehaviorDiveBomb>* node)
 {
     CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
 }
@@ -9914,8 +9916,8 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorTakeoff>::CombatBehaviorTree
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorTakeoff_Exit
 
 // @f4 0x14115a250  bscore/BSTArray.inl:481
-// src: REASONED returns the address of the indexed entry in the referenced array.
-const uint32_t* GetDwordArrayEntryAt8StrideC(const uint32_t* const* fields, uint32_t index) {
+// src: PDB 1.10.155 name BSTArray::GetAt; description (ours): returns the address of the indexed entry in the referenced array.
+const uint32_t* BSTArray_NiPoint3_BSScrapArrayAllocator_GetAt(const uint32_t* const* fields, uint32_t index) {
     return fields[1] + static_cast<size_t>(index) * 3;
 }
 
@@ -12483,7 +12485,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142bec6c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlight()
 {
@@ -12492,7 +12494,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142bec6d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatBehaviorFlight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatBehaviorFlight()
 {
@@ -12501,7 +12503,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Comba
 
 // @f4 0x142bec6e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlight()
 {
@@ -12510,7 +12512,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142bec6f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorFlight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorFlight()
 {
@@ -12519,7 +12521,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorFli
 
 // @f4 0x142bec700
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatBehaviorFlight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatBehaviorFlight()
 {
@@ -12528,7 +12530,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatBehavior
 
 // @f4 0x142bec710
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlight()
 {
@@ -12537,7 +12539,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlight
 
 // @f4 0x142bec720
 namespace ns_atexit_FlightTree {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FlightTree'
 
 extern char FlightTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -12566,7 +12568,7 @@ void atexit_registerDiveBombPathController()
 
 // @f4 0x142bec740
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_FLY_STATE {
-// src: reasoned name (thin dispatch thunk: passes a static object's address
+// Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Ac...'. src: reasoned name (thin dispatch thunk: passes a static object's address
 // to a start-up routine and lets it return straight to the caller)
 extern unsigned char CombatBehaviorTreeConditionalNode_type_FLY_STATE[];
 void BSFixedString_dtor(void* object);
@@ -12579,7 +12581,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_FLY_STATE()
 
 // @f4 0x142bec750
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorUnaryExpression_CombatBehaviorFunc2 {
-// src: reasoned name (thin dispatch thunk: passes a static object's address
+// Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorFunc2<bool (__...'. src: reasoned name (thin dispatch thunk: passes a static object's address
 // to a start-up routine and lets it return straight to the caller)
 void BSFixedString_dtor(void*);
 extern unsigned char CombatBehaviorTreeConditionalNode_type_CombatBehaviorUnaryExpression_CombatBehaviorFunc2;

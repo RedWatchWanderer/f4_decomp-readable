@@ -53,7 +53,7 @@ public:
 class ActorState;
 struct ActorStateMethods {
   void *stateMethods[16];
-  float (*height)(const ActorState *);
+  float (*DoGetLookingHeight)(const ActorState *);
 };
 class ActorState {
 public:
@@ -111,7 +111,7 @@ bool CombatPositionMap::CreateLOF(Actor *apActor, const NiPoint3 &arLocation,
     return false;
   NiPoint3 actorLocation;
   actorLocation = arLocation;
-  actorLocation.z += apActor->actorState.methods->height(&apActor->actorState);
+  actorLocation.z += apActor->actorState.methods->DoGetLookingHeight(&apActor->actorState);
   arLOF = CombatMathUtilities::Capsule(actorLocation, lofLocation,
                                        Actor_GetWidth(apActor) * 0.5f);
   return true;

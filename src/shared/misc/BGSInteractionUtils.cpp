@@ -863,12 +863,13 @@ float InteractionUtils_QUprightAngleCosine()
 }   // namespace ns_InteractionUtils_QUprightAngleCosine
 
 // @f4 0x14019bf90  shared/misc/BGSInteractionUtils.cpp:1458
+// src: PDB 1.10.155 name InteractionUtils::InitSDM.
 extern float fFurnitureUprightAngle_uValue_str;
 extern float UprightAngleCosine;
 void BSFurnitureMarkerUtils_InitSDM();
 
 // src: the fFurnitureUprightAngle setting supplies the angle in degrees.
-void InitializeFurnitureAngleAndNames()
+void InteractionUtils_InitSDM()
 {
     const float degreesToRadians = 0.01745329252f;
     UprightAngleCosine = cosf((fFurnitureUprightAngle_uValue_str + 0.001f) * degreesToRadians);
@@ -1413,11 +1414,12 @@ bool BGSInteractionUtils_lambda_279274ac_helper_func_cdecl(ManagedObject* const&
 
 // @f4 0x14019df60  bscore/BSScrapArray.inl:84
 namespace ns_BSScrapArray_BGSKeyword_ctor_BSTSmallArrayHeapAllocator {
-void BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BSTSmallArrayHeapAllocator(void* apThis);
+void BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BSTSmallArrayHeapAllocator(void* apThis,
+    const BSTArray<BGSKeyword const*,BSTSmallArrayHeapAllocator<8> >&);
 
-void* BSScrapArray_BGSKeyword_ctor_BSTSmallArrayHeapAllocator(void* apThis)
+void* BSScrapArray_BGSKeyword_ctor_BSTSmallArrayHeapAllocator(void* apThis, const BSTArray<BGSKeyword const*,BSTSmallArrayHeapAllocator<8> >& aCopy)
 {
-	BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BSTSmallArrayHeapAllocator(apThis);
+	BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BSTSmallArrayHeapAllocator(apThis, aCopy);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_BGSKeyword_ctor_BSTSmallArrayHeapAllocator
@@ -1872,7 +1874,7 @@ void BSFixedString_ctor_2(void* dest, const void* source); // copies a name stri
 struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32
 {
     int32_t AddUnique_BSFixedString_BSTObjectArenaScrapAlloc_32(const void* name);
-    int32_t Find_BSFixedString_BSTObjectArenaScrapAlloc_32_BSTObjectArena(const void* name, uint32_t* hint);
+    int32_t Find_BSFixedString_ArrayEqualFunctor_BSFixedString(const void* name, uint32_t* hint);
     void*   BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(); // adds an empty slot
 
     uint8_t unk00[0x38];
@@ -1883,7 +1885,7 @@ struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32
 int32_t BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32::AddUnique_BSFixedString_BSTObjectArenaScrapAlloc_32(const void* arValue)
 {
     uint32_t hint;
-    unsigned int uielementIndex = Find_BSFixedString_BSTObjectArenaScrapAlloc_32_BSTObjectArena(arValue, &hint);
+    unsigned int uielementIndex = Find_BSFixedString_ArrayEqualFunctor_BSFixedString(arValue, &hint);
     if (uielementIndex == 0xFFFFFFFF)
     {
         uielementIndex = Size;
@@ -2474,7 +2476,7 @@ int32_t PointerArray::Find_SubgraphIdentifier_BSScrapArrayAllocator_SubgraphIden
 
 // @f4 0x14019f1b0  bscore/bstarrayalg.h:226
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
-// src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
+// src: PDB 1.10.155 name Find; description (ours): layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct PointerBlock {
     void* items[32];
     PointerBlock* next;
@@ -2514,8 +2516,8 @@ struct SegmentedPointerArray {
     }
 };
 
-// src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value)
+// description (ours): (index of the element equal to *value in read order, -1 when absent)
+int Find_BSFixedString_ArrayEqualFunctor_BSFixedString(SegmentedPointerArray* array, void* const* value)
 {
     unsigned int iretIndex = 0;
     SegmentIterator it = array->Begin();
@@ -5187,14 +5189,14 @@ struct InteractionData {
 template bool BSTArray<ns_BSTArray_InitialReserve_InteractionData::InteractionData, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1401a2270  bscore/BSTArray.inl:1478
-// src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize30(layout::BSTArray_CollectQualifyingSubgraphsHelperData* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): moves the requested elements in the array’s allocated storage.
+void BSTArray_CollectQualifyingSubgraphsHelperData_BSScrapArrayAllocator_MoveItems(layout::BSTArray_CollectQualifyingSubgraphsHelperData* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     reinterpret_cast<BSTArrayBase*>(reinterpret_cast<uint8_t*>(array) + 0x18)->MoveItems(array->pBuffer, aiDestIndex, aiSrcIndex, aiCount, 0x30);
 }
 
 // @f4 0x1401a22a0  bscore/BSTArray.inl:1478
-// src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize38(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): moves the requested elements in the array’s allocated storage.
+void BSTArray_InteractionData_BSScrapArrayAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), aiDestIndex, aiSrcIndex, aiCount, 0x38);
 }
 
@@ -6151,7 +6153,7 @@ extern "C" float vBS2HkScaleSC_BGSInteractionUtils;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSInteractionUtils;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSInteractionUtils;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSInteractionUtils()
 {
     float v = fBS2HkScaleSC_BGSInteractionUtils;
@@ -6167,7 +6169,7 @@ extern "C" float vHk2BSScaleSC_BGSInteractionUtils;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSInteractionUtils;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSInteractionUtils;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSInteractionUtils()
 {
     float v = fHk2BSScaleSC_BGSInteractionUtils;
@@ -6194,7 +6196,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -6210,7 +6212,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b59420
 namespace ns_atexit_CutNavmeshWhenLandedKeywordDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CutNavmeshWhenLandedKeywordDO_SC'
 
 extern char CutNavmeshWhenLandedKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6220,7 +6222,7 @@ void atexit_CutNavmeshWhenLandedKeywordDO_SC() { BGSDefaultObject_dtor(&CutNavme
 
 // @f4 0x142b59430
 namespace ns_atexit_FurnitureAllowEnterThroughGeometryDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::FurnitureAllowEnterThroughGeometryDO_SC'
 
 extern char FurnitureAllowEnterThroughGeometryDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6229,7 +6231,7 @@ void atexit_FurnitureAllowEnterThroughGeometryDO_SC() { BGSDefaultObject_dtor(&F
 }   // namespace ns_atexit_FurnitureAllowEnterThroughGeometryDO_SC
 
 // @f4 0x142b59440
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::FurnitureAllowExitThroughGeometryDO_SC'
 
 extern char FurnitureAllowExitThroughGeometryDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6238,7 +6240,7 @@ void atexit_FurnitureAllowExitThroughGeometryDO_SC() { BGSDefaultObject_dtor(&Fu
 
 // @f4 0x142b59450
 namespace ns_atexit_GunnerSeatKeywordDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::GunnerSeatKeywordDO_SC'
 
 extern char GunnerSeatKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6248,7 +6250,7 @@ void atexit_GunnerSeatKeywordDO_SC() { BGSDefaultObject_dtor(&GunnerSeatKeywordD
 
 // @f4 0x142b59460
 namespace ns_atexit_PassengerMountKeywordDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PassengerMountKeywordDO_SC'
 
 extern char PassengerMountKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6258,7 +6260,7 @@ void atexit_PassengerMountKeywordDO_SC() { BGSDefaultObject_dtor(&PassengerMount
 
 // @f4 0x142b59470
 namespace ns_atexit_PassengerSeatKeywordDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PassengerSeatKeywordDO_SC'
 
 extern char PassengerSeatKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6267,7 +6269,7 @@ void atexit_PassengerSeatKeywordDO_SC() { BGSDefaultObject_dtor(&PassengerSeatKe
 }   // namespace ns_atexit_PassengerSeatKeywordDO_SC
 
 // @f4 0x142b59480
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::StayInFurnitureOnDeathKeywordDO_SC'
 
 extern char StayInFurnitureOnDeathKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6276,7 +6278,7 @@ void atexit_StayInFurnitureOnDeathKeywordDO_SC() { BGSDefaultObject_dtor(&StayIn
 
 // @f4 0x142b59490
 namespace ns_atexit_VehicleLinkedRefKeywordDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::VehicleLinkedRefKeywordDO_SC'
 
 extern char VehicleLinkedRefKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);

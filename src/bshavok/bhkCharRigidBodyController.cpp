@@ -1601,7 +1601,7 @@ struct hknpSetBodyShapeCommand
     void* m_shape;
 };
 
-void* hkPrimaryCommandDispatcher_exec(void*, void*);
+void hkPrimaryCommandDispatcher_exec(void*, void*);
 
 bool bhkCharRigidBodyController_SetShapeImpl(bhkCharRigidBodyController* apArg1, void* apShape)
 {

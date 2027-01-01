@@ -92,7 +92,7 @@ void NiSearchPath::SetReferencePath(const char* pcReferencePath)
 // @f4 0x141b3feb0  gamebryo/corelibs/nisystem/NiSearchPath.cpp:68
 namespace ns_NiSearchPath_Reset {
 // NiSearchPath_Reset: sets the 32-bit value at +0x08 to zero.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct NiSearchPath {
     uint64_t unk00;  // 00
     uint32_t m_uiNextPath;  // 08

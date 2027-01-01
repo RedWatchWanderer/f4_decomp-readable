@@ -21232,7 +21232,7 @@ public:
     }
 
     unsigned long Flags;
-    union Extra { void* pWeakProxy; } Bonus;   // member name inferred
+    union Extra { void* pWeakProxy; } Bonus;   // src: PDB 1.10.155 (name)
     union VU
     {
         struct VSType
@@ -21294,7 +21294,7 @@ public:
     void* ScopeStack_Data_Size;   // meaning unknown
     void* ScopeStack_Data_Policy;   // meaning unknown
     void* ScopeStack_Data_pHeap;   // meaning unknown
-    bool HandleException;   // A8, name inferred
+    bool HandleException;   // A8, src: PDB 1.10.155 (name)
 };
 
 class Traits : public RefCountBaseGC<328>
@@ -43959,7 +43959,7 @@ class XMLNode {
 public:
   struct Operations {
     void *base[34];
-    Namespace *(*getNamespace)(XMLNode *);
+    Namespace *(*GetCurrNamespace)(XMLNode *);
   } *operations;
 };
 template <class T> struct Array {
@@ -44013,7 +44013,7 @@ void XMLElement::AddInScopeNamespace(const Namespace &ns) {
   const size_t attributeCount = attributes.size;
   for (size_t i = 0; i < attributeCount; ++i) {
     XMLNode *attr = attributes.data[i];
-    Namespace *space = attr->operations->getNamespace(attr);
+    Namespace *space = attr->operations->GetCurrNamespace(attr);
     if (StrictEqual(space->prefix, prefix))
       space->prefix.Assign(Value::GetUndefined());
   }
@@ -48496,7 +48496,7 @@ template<int Stat>
 class NewOverrideBase
 {
 public:
-       void* operator new(UPInt sz, Scaleform::MemAddressPtr adr) { void *p = Scaleform::Memory::AllocAutoHeap(adr, sz, Scaleform::AllocInfo(Stat,"c:\\users\\chaosen3\\f4decomp\\ready\\sflayout\\shadow_kept\\src\\kernel\\SF_Memory.h",228)); return p; }              void operator delete(void *p, Scaleform::MemAddressPtr) ;
+       void* operator new(UPInt sz, Scaleform::MemAddressPtr adr) { void *p = Scaleform::Memory::AllocAutoHeap(adr, sz, Scaleform::AllocInfo(Stat,"Src/Kernel/SF_Memory.h",228)); return p; }              void operator delete(void *p, Scaleform::MemAddressPtr) ;
 };
 }
 namespace Scaleform {
@@ -80839,7 +80839,7 @@ template<int Stat>
 class NewOverrideBase
 {
 public:
-    void* operator new(UPInt sz) { void *p = Scaleform::Memory::Alloc((sz)); return p; }   void* operator new(UPInt sz, Scaleform::MemAddressPtr adr) { void *p = Scaleform::Memory::AllocAutoHeap(adr, sz, Scaleform::AllocInfo(Stat,"c:\\users\\chaosen3\\f4decomp\\ready\\sflayout\\shadow_kept\\src\\kernel\\SF_Memory.h",228)); return p; }       void operator delete(void *p) { ; Scaleform::Memory::Free((p)); }       void operator delete(void *p, Scaleform::MemAddressPtr) ;
+    void* operator new(UPInt sz) { void *p = Scaleform::Memory::Alloc((sz)); return p; }   void* operator new(UPInt sz, Scaleform::MemAddressPtr adr) { void *p = Scaleform::Memory::AllocAutoHeap(adr, sz, Scaleform::AllocInfo(Stat,"Src/Kernel/SF_Memory.h",228)); return p; }       void operator delete(void *p) { ; Scaleform::Memory::Free((p)); }       void operator delete(void *p, Scaleform::MemAddressPtr) ;
 };
 }
 namespace Scaleform {

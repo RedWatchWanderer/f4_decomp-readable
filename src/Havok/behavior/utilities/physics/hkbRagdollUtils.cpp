@@ -427,10 +427,11 @@ void hkbRagdollUtils::setPoseAndVelocitiesModelSpace(hkbPhysicsInterface* physic
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x1418a8360  Havok/behavior/utilities/physics/hkbRagdollUtils.cpp:267
+// src: PDB 1.10.155 name hkbRagdollUtils::getApproxCurrentPoseWorldSpace.
 // src: PC_PDB_2019 0x1418a8360
 void* FUN_GetBones(void*); void hkbRagdollUtils_getApproxCurrentPoseWorldSpaceInternal(void*,void*,int,void*,float);
-void FUN(void* physics, void* ragdoll, void* out, int outSize, float t);
-void FUN(void* physics, void* ragdoll, void* out, int outSize, float t)
+void hkbRagdollUtils_getApproxCurrentPoseWorldSpace(void* physics, void* ragdoll, void* out, int outSize, float t);
+void hkbRagdollUtils_getApproxCurrentPoseWorldSpace(void* physics, void* ragdoll, void* out, int outSize, float t)
 {
      void* sk=(void *)((hkbRagdollInterface *)ragdoll)->getSkeleton(); short n=*(short*)((char*)sk+0x30);
     for(int i=0;i<n;i++){ hkbRagdollUtils_getApproxCurrentPoseWorldSpaceInternal(physics,ragdoll,i,(char*)out+i*0x30,t); }
@@ -604,7 +605,7 @@ public:
     virtual void getGravity();
     virtual void step();
     virtual void endFrame();
-    virtual void getRigidBodyCenterOfMassLocal(hkbRigidBodyHandle body, hkVector4f& centerOfMassOut);    // 60
+    virtual void getRigidBodyCenterOfMassImpl(hkbRigidBodyHandle body, hkVector4f& centerOfMassOut);    // 60
     virtual void setRigidBodyTransformImpl();
     virtual void getRigidBodyTransformImpl();
     virtual void getRigidBodyFutureTransformImpl();
@@ -636,7 +637,7 @@ void hkbRagdollUtils::accumulateRagdollBoneCenterOfMassFromModelPose(int boneInd
         hkSimplePropertyValue thisMass = physicsInterface.getRigidBodyProperty(body, hkbPhysicsInterface::MASS_PROPERTY);
 
         hkVector4f localCom;
-        physicsInterface.getRigidBodyCenterOfMassLocal(body, localCom);
+        physicsInterface.getRigidBodyCenterOfMassImpl(body, localCom);
 
         hkVector4f modelCom;
         modelCom.setTransformedPos(modelPose[boneIndex], localCom);

@@ -607,7 +607,7 @@ public:
 struct AnimationArray : BSTArrayHeapAllocator, BSTArrayBase {
   AnimationObject *operator[](unsigned i) const { return static_cast<AnimationObject **>(data)[i]; }
 };
-extern void BSTArray_RemoveFast_AnimationObject(void *self, unsigned int aiIndex, unsigned int aiHowMany) throw();
+extern void RemoveFast(void *self, unsigned int aiIndex, unsigned int aiHowMany) throw();
 
 class BSInputEnableLayer;
 extern unsigned int BSInputEnableLayer_DecRef(BSInputEnableLayer *self) throw();
@@ -638,7 +638,7 @@ void AnimationObjects::CheckEvent(RefHandle ahRef, const BSFixedString &arTestEv
     if (o && o->hRef == ahRef) {
       if (o->pTESAnimObject->UnloadEventName == arTestEvent) {
         bRemoved = true;
-        BSTArray_RemoveFast_AnimationObject(&AnimObject, i, 1);
+        RemoveFast(&AnimObject, i, 1);
         --i;
       } else {
         bAllMatch = false;
@@ -2002,6 +2002,7 @@ void BSTSmartPointerAnimationObjectBSTSmartPointerIntrusiveRefCountArray::MoveIt
 }   // namespace ns_BSTArray_MoveItems_AnimationObject
 
 // @f4 0x140f8f800  bscore/BSTArray.inl:1146
+// src: PDB 1.10.155 name BSTArray::RemoveFast.
 struct Ref {
     void* vtbl;
     uint8_t pad08[16];
@@ -2028,11 +2029,10 @@ struct Arr {
     uint32_t cap;
     uint32_t size;
 
-    // src: reasoned name
-    void __fastcall RemoveRange(uint32_t idx, uint32_t count);
+    void __fastcall RemoveFast(uint32_t idx, uint32_t count);
 };
 
-void __fastcall Arr::RemoveRange(uint32_t idx, uint32_t count) {
+void __fastcall Arr::RemoveFast(uint32_t idx, uint32_t count) {
     uint32_t tail = size - idx - count;
     uint32_t moveCnt = count;
     if (tail < count) {
@@ -2250,7 +2250,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Ani
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AnimationObjects
 
 // @f4 0x142be7e00
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationObjects()
 {
@@ -2258,7 +2258,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationOb
 
 // @f4 0x142be7e10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationObjects {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationObjects()
 {
@@ -2267,7 +2267,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationObj
 
 // @f4 0x142be7e20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationObjects {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationObjects()
 {

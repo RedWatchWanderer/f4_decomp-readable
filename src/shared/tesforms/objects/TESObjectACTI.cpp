@@ -1283,7 +1283,7 @@ void PlaySoundAtActi(const BGSSoundDescriptorForm& arSound, const TESObjectREFR&
 BGSSoundDescriptorForm* BGSAudio_QRadioOnSound();  // BGSAudio::QRadioOnSound
 BGSSoundDescriptorForm* BGSAudio_QRadioOffSound();  // BGSAudio::QDefaultTerminalLoop
 
-extern Actor* TESObjectREFR_pPlayerRefr;  // guess: the player actor
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr; // guess: the player actor
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;  // ProcessLists::pinstanceS
 
 // src: PC_PDB_2019 0x140328d50
@@ -2091,7 +2091,7 @@ static __forceinline bool FindEntry(uint32_t uiHash, uint32_t uiKey, MapEntry** 
 }
 
 // Returns the enabled flag of the row this object names, true when absent.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool TESObjectACTI::QRadioStartsActive()
 {
     uint32_t uiKey = iFormID;
@@ -4586,7 +4586,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectACTI() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectACTI() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4595,7 +4595,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectACTI);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectACTI);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectACTI
 
@@ -4603,8 +4603,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectACTI(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectACTI(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429c4b90  bsresource/bsresourcestreamer.h:162
@@ -4612,8 +4612,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESOb
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectACTI;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectACTI(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectACTI);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectACTI(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectACTI);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectACTI
 
@@ -4621,8 +4621,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectACT
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectACTI;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectACTI(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectACTI);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectACTI(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectACTI);
 }
 
 // @f4 0x1429c4bb0  bsresource/bsresourcestreamer.h:162
@@ -4630,8 +4630,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectAC
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectACTI;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectACTI(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectACTI);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectACTI(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectACTI);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectACTI
 
@@ -4640,8 +4640,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectACTI 
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectACTI;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectACTI(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectACTI);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectACTI(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectACTI);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectACTI
 
@@ -4650,8 +4650,8 @@ namespace ns_init_AltActivateTextMap_TESObjectACTI {
 extern uint8_t atexit_AltActivateTextMap_TESObjectACTI;
 void* atexit_atonexit(void*);
 
-void* init_AltActivateTextMap_TESObjectACTI(void) {
-    return atexit_atonexit(&atexit_AltActivateTextMap_TESObjectACTI);
+void init_AltActivateTextMap_TESObjectACTI(void) {
+    atexit_atonexit(&atexit_AltActivateTextMap_TESObjectACTI);
 }
 }   // namespace ns_init_AltActivateTextMap_TESObjectACTI
 
@@ -4660,8 +4660,8 @@ namespace ns_init_ConditionsMap {
 extern uint8_t atexit_ConditionsMap;
 void* atexit_atonexit(void*);
 
-void* init_ConditionsMap(void) {
-    return atexit_atonexit(&atexit_ConditionsMap);
+void init_ConditionsMap(void) {
+    atexit_atonexit(&atexit_ConditionsMap);
 }
 }   // namespace ns_init_ConditionsMap
 
@@ -4701,8 +4701,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectACTI()
 extern uint8_t atexit_KeywordMap;
 void* atexit_atonexit(void*);
 
-void* init_KeywordMap(void) {
-    return atexit_atonexit(&atexit_KeywordMap);
+void init_KeywordMap(void) {
+    atexit_atonexit(&atexit_KeywordMap);
 }
 
 // @f4 0x1429c4c50  shared/tesforms/objects/TESObjectACTI.cpp:89
@@ -4710,8 +4710,8 @@ namespace ns_init_RadioReceiverDataMap {
 extern uint8_t atexit_RadioReceiverDataMap;
 void* atexit_atonexit(void*);
 
-void* init_RadioReceiverDataMap(void) {
-    return atexit_atonexit(&atexit_RadioReceiverDataMap);
+void init_RadioReceiverDataMap(void) {
+    atexit_atonexit(&atexit_RadioReceiverDataMap);
 }
 }   // namespace ns_init_RadioReceiverDataMap
 
@@ -4732,10 +4732,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectACTI {
 extern float fHk2BSScaleSC_TESObjectACTI;
 extern float fBS2HkScaleSC_TESObjectACTI;
 
-float init_bhkConvert_fBS2HkScaleSC_TESObjectACTI()
+void init_bhkConvert_fBS2HkScaleSC_TESObjectACTI()
 {
     fBS2HkScaleSC_TESObjectACTI = 1.0f / fHk2BSScaleSC_TESObjectACTI;
-    return 1.0f / fHk2BSScaleSC_TESObjectACTI;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectACTI
 
@@ -4818,7 +4817,7 @@ extern "C" float vBS2HkScaleSC_TESObjectACTI;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESObjectACTI;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESObjectACTI;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESObjectACTI()
 {
     float v = fBS2HkScaleSC_TESObjectACTI;
@@ -4835,7 +4834,7 @@ extern "C" float vHk2BSScaleSC_TESObjectACTI;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESObjectACTI;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESObjectACTI;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESObjectACTI()
 {
     float v = fHk2BSScaleSC_TESObjectACTI;
@@ -4848,7 +4847,7 @@ void init_bhkConvert_vHk2BSScaleSC_TESObjectACTI()
 // @f4 0x142b647a0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -4863,7 +4862,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b64800
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectACTI {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectACTI()
 {
@@ -4872,7 +4871,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectAC
 
 // @f4 0x142b64810
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectACTI {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectACTI()
 {
@@ -4881,7 +4880,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectACT
 
 // @f4 0x142b64820
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectACTI {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectACTI()
 {
@@ -4889,7 +4888,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectACTI()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectACTI
 
 // @f4 0x142b64830
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectACTI()
 {
@@ -4897,7 +4896,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectACTI()
 
 // @f4 0x142b64840
 namespace ns_atexit_AltActivateTextMap_TESObjectACTI {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AltActivateTextMap'
 
 extern char AltActivateTextMap_at_8_TESObjectACTI;
 void BSTScatterTableBase_dtor_uint_BGSLocalizedString(void *object);
@@ -4907,7 +4906,7 @@ void atexit_AltActivateTextMap_TESObjectACTI() { BSTScatterTableBase_dtor_uint_B
 
 // @f4 0x142b64850
 namespace ns_atexit_ConditionsMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ConditionsMap'
 
 extern char ConditionsMap_at_8;
 void BSTScatterTableBase_dtor_TESCondition(void *object);
@@ -4917,7 +4916,7 @@ void atexit_ConditionsMap() { BSTScatterTableBase_dtor_TESCondition(&ConditionsM
 
 // @f4 0x142b64860
 namespace ns_atexit_KeywordMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::KeywordMap'
 
 extern char KeywordMap_at_8;
 void BSTScatterTableBase_dtor_uint_BGSKeyword(void *object);
@@ -4927,7 +4926,7 @@ void atexit_KeywordMap() { BSTScatterTableBase_dtor_uint_BGSKeyword(&KeywordMap_
 
 // @f4 0x142b64870
 namespace ns_atexit_RadioReceiverDataMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::RadioReceiverDataMap'
 
 extern char RadioReceiverDataMap_at_8;
 void BSTScatterTableBase_dtor_TESObjectACTIDefs(void *object);
@@ -4937,7 +4936,7 @@ void atexit_RadioReceiverDataMap() { BSTScatterTableBase_dtor_TESObjectACTIDefs(
 
 // @f4 0x142b64880
 namespace ns_atexit_kActivatorIsSwitch {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'kActivatorIsSwitch'
 
 extern char kActivatorIsSwitch;
 void BGSDefaultObject_dtor(void *object);

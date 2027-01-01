@@ -693,7 +693,7 @@ bool GetProjectFromForm(const TESForm& arForm, BSStaticStringT<260>& arstrProjec
 namespace ns_AnimationSystemUtils_GetPotentialFirstPersonProject {
 extern bool FilePathUtilities_SplitPath(const char *apFilePath, BSStaticStringT<260> &arsDirName,
                           BSStaticStringT<260> &arsFileName);
-extern int BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT<260> *self, const char *apFormat, ...);
+extern int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT<260> *self, const char *apFormat, ...);
 extern bool FilePathUtilities_Join(const char *apDirPathStart, const char *apDirPathEnd,
                           BSStaticStringT<260> &arsReturnPath);
 extern bool FilePathUtilities_NormPath(const char *apFilePath, BSStaticStringT<260> &arsNormPath,
@@ -716,7 +716,7 @@ bool AnimationSystemUtils::GetPotentialFirstPersonProject(
   if (strlen(apRaceFormProject) && pfirstGraphStr && strlen(pfirstGraphStr) &&
       FilePathUtilities_SplitPath(apRaceFormProject, filepath, thirdPersonFilename)) {
     if (FilePathUtilities_SplitPath(filepath.c_str(), temp, filepath)) {
-      BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&graphName, "%s_%s", filepath.c_str(), pfirstGraphStr);
+      BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&graphName, "%s_%s", filepath.c_str(), pfirstGraphStr);
       if (FilePathUtilities_Join(temp.c_str(), filepath.c_str(), filepath) &&
           FilePathUtilities_Join(filepath.c_str(), strPlayerCharacterBehavior1stPGraphPathAddition_uValue_str, filepath) &&
           FilePathUtilities_Join(filepath.c_str(), graphName.c_str(), filepath) &&

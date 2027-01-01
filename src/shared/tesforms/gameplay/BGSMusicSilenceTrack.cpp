@@ -520,7 +520,7 @@ void BSTScatterTableBase_Rehash_BSIMusicTrack(Registry* registry);
 int atexit_atonexit(void* function);
 
 // Registers a creator with the factory manager during static initialisation.
-int init_registerBGSMusicSilenceTrack() {
+void init_registerBGSMusicSilenceTrack() {
     if (uiSilenceClassKey == 0) {
         BSCRC32_GenerateCRC_char_ForceCaseMode(&uiSilenceClassKey, "BGSMusicSilenceTrack", BSCRC32::FORCE_CASE_NONE, 0);
     }
@@ -538,12 +538,12 @@ int init_registerBGSMusicSilenceTrack() {
         }
     }
     registerBGSMusicSilenceTrack = &AutoRegisterCreator_vftable_BGSMusicSilenceTrack;
-    return atexit_atonexit(&atexit_registerBGSMusicSilenceTrack);
+    atexit_atonexit(&atexit_registerBGSMusicSilenceTrack);
 }
 }   // namespace ns_init_registerBGSMusicSilenceTrack
 
 // @f4 0x142b6bc70
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'registerBGSMusicSilenceTrack'
 
 extern char IBSTCreator_BSIMusicTrack_vftable;
 extern void* registerBGSMusicSilenceTrack;

@@ -1105,7 +1105,7 @@ struct Point {
     float z;
 };
 
-// src: reasoned; true when x and y are zero and z is not. Name unknown.
+// src: reasoned; true when x and y are zero and z is not.
 bool IsCenterOnly(const Point* arLevelA)
 {
     return arLevelA->x == 0.0f && arLevelA->y == 0.0f && arLevelA->z != 0.0f;

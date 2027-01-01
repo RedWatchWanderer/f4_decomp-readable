@@ -12,24 +12,6 @@
 namespace ns_NiTriShapeData_LoadBinary {
 class NiStream;
 
-struct NiBinaryStream
-{
-    virtual void Dummy0();
-    virtual void Dummy1();
-    virtual void Seek(uint64_t size);  // vtable +0x10
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint64_t size);  // vtable +0x28
-
-    uint64_t m_uiAbsoluteCurrentPos;  // 8
-    uint64_t Read(void* apBuffer, uint64_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 class NiStream
 {
 public:

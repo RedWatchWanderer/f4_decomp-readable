@@ -973,7 +973,7 @@ public:
     virtual void unknown160();
     virtual void unknown168();
     virtual void unknown170();
-    virtual void unknown178();
+    virtual void RemoveFromWorld();
 };
 
 class BSTArray_ForEach_lambda_c751aa84Target;
@@ -993,7 +993,7 @@ uint32_t BSTArray_ForEach_lambda_c751aa84(ObjectArray* object)
     for (; current != end; ++current)
     {
         Element* element = *current;
-        element->unknown178();
+        element->RemoveFromWorld();
     }
     return BSContainer::Continue;
 }
@@ -2739,7 +2739,7 @@ void Cls::hknpPhysicsSystemData_operator_delete(uint64_t nbytes)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -2760,7 +2760,7 @@ RefCell42a* NiPointer_NiCollisionObject_operator_assign(RefCell42a* self, RefCou
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2813,7 +2813,7 @@ struct LocalHkRefPtr {
     hkReferencedObject* object;
 };
 
-// src: reasoned name (drops the reference and clears the pointer)
+// Original: hkRefPtr<hkReferencedObject const >::scalar deleting destructor. src: reasoned name (drops the reference and clears the pointer)
 LocalHkRefPtr& LocalHkRefPtr::Clear()
 {
     if (object)
@@ -4359,7 +4359,7 @@ extern "C" float vBS2HkScaleSC_CellHfCollision;
 extern "C" float vBS2HkScaleSC_m128_f32_1_CellHfCollision;
 extern "C" float vBS2HkScaleSC_m128_f32_2_CellHfCollision;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_CellHfCollision()
 {
     float v = fBS2HkScaleSC_CellHfCollision;
@@ -4376,7 +4376,7 @@ extern "C" float vHk2BSScaleSC_CellHfCollision;
 extern "C" float vHk2BSScaleSC_m128_f32_1_CellHfCollision;
 extern "C" float vHk2BSScaleSC_m128_f32_2_CellHfCollision;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_CellHfCollision()
 {
     float v = fHk2BSScaleSC_CellHfCollision;

@@ -179,8 +179,8 @@ struct SCENE_QUESTSTAGEDATA {
     // src: PC_PDB_2019 0x14058a540
     SCENE_QUESTSTAGEDATA();
 
-    uint16_t usBeginStageID;     // 00  src: reasoned name
-    uint16_t usEndStageID;  // 02  src: reasoned name
+    uint16_t usBeginStageID;     // 00  src: PDB 1.10.155 (name)
+    uint16_t usEndStageID;  // 02  src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 (class name)
@@ -191,9 +191,9 @@ public:
     // src: PC_PDB_2019 0x14059f280
     void SetQuestStages(uint16_t aStartStage, uint16_t aCompleteStage);
 
-    TESCondition StartConditions;     // 00  src: reasoned name
-    TESCondition CompletionConditions;  // 08  src: reasoned name
-    uint16_t iPhaseFlags;                   // 10  src: reasoned name
+    TESCondition StartConditions;     // 00  src: PDB 1.10.155 (name)
+    TESCondition CompletionConditions;  // 08  src: PDB 1.10.155 (name)
+    uint16_t iPhaseFlags;                   // 10  src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x14059edc0
@@ -1565,7 +1565,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScenePhase() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScenePhase() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1574,7 +1574,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSce
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScenePhase);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScenePhase);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScenePhase
 
@@ -1582,8 +1582,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSce
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSScenePhase(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSScenePhase(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429d5470  bsresource/bsresourcestreamer.h:162
@@ -1591,8 +1591,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSc
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScenePhase;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScenePhase(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScenePhase);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScenePhase(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScenePhase);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScenePhase
 
@@ -1601,8 +1601,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSce
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScenePhase;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScenePhase(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScenePhase);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScenePhase(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScenePhase);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScenePhase
 
@@ -1610,8 +1610,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScenePhase
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScenePhase;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScenePhase(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScenePhase);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScenePhase(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScenePhase);
 }
 
 // @f4 0x1429d54a0  shared/tesforms/character/BGSScenePhase.cpp:85
@@ -1635,8 +1635,8 @@ namespace ns_init_ScenePhaseInternal_AllQuestStageDataMap {
 extern uint8_t atexit_ScenePhaseInternal_AllQuestStageDataMap;
 void* atexit_atonexit(void*);
 
-void* init_ScenePhaseInternal_AllQuestStageDataMap(void) {
-    return atexit_atonexit(&atexit_ScenePhaseInternal_AllQuestStageDataMap);
+void init_ScenePhaseInternal_AllQuestStageDataMap(void) {
+    atexit_atonexit(&atexit_ScenePhaseInternal_AllQuestStageDataMap);
 }
 }   // namespace ns_init_ScenePhaseInternal_AllQuestStageDataMap
 
@@ -1676,10 +1676,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSScenePhase {
 extern float fHk2BSScaleSC_BGSScenePhase;
 extern float fBS2HkScaleSC_BGSScenePhase;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSScenePhase()
+void init_bhkConvert_fBS2HkScaleSC_BGSScenePhase()
 {
     fBS2HkScaleSC_BGSScenePhase = 1.0f / fHk2BSScaleSC_BGSScenePhase;
-    return 1.0f / fHk2BSScaleSC_BGSScenePhase;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSScenePhase
 
@@ -1774,7 +1773,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSScenePhase()
 // @f4 0x142b6e020
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1789,7 +1788,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6e080
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScenePhase {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScenePhase()
 {
@@ -1798,7 +1797,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScenePha
 
 // @f4 0x142b6e090
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScenePhase {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScenePhase()
 {
@@ -1807,7 +1806,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScenePhas
 
 // @f4 0x142b6e0a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScenePhase {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScenePhase()
 {
@@ -1816,7 +1815,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScenePhase()
 
 // @f4 0x142b6e0b0
 namespace ns_atexit_ScenePhaseResultsCallBack_sCallbackTypeC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ScenePhaseResultsCallBack::sCallbackTypeC'
 
 extern char ScenePhaseResultsCallBack_sCallbackTypeC;
 void BSFixedString_dtor(void *object);
@@ -1826,7 +1825,7 @@ void atexit_ScenePhaseResultsCallBack_sCallbackTypeC() { BSFixedString_dtor(&Sce
 
 // @f4 0x142b6e0c0
 namespace ns_atexit_ScenePhaseInternal_AllQuestStageDataMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScenePhaseInternal::AllQuestStageDataMap'
 
 extern char AllQuestStageDataMap_at_8_BGSScenePhase;
 void BSTScatterTableBase_dtor_BGSScenePhase(void *object);

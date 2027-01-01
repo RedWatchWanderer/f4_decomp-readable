@@ -104,7 +104,7 @@ BSTempEffectSPG* BSTempEffectSPG_ctor(BSTempEffectSPG* apThis)
 
 // @f4 0x140737250  shared/tempeffects/BSTempEffectSPG.cpp:64
 namespace ns_BSTempEffectSPG_dtor {
-// A reference-counted object: refcount at +0x08, deletion through vtable slot 1.  src: reasoned name
+// A reference-counted object: refcount at +0x08, deletion through vtable slot 1.  src: PDB 1.10.155 (name)
 struct BSGeometry
 {
     virtual void Unknown00();
@@ -114,7 +114,7 @@ struct BSGeometry
 };
 
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* puiHash, uint64_t uiKey, uint32_t uiSeed);
-extern "C" bool BSTScatterTableKernel_ConditionalRemoveAt_BGSShaderParticleGeometryData(void* pMap, void* pBuckets, uint32_t uiHash, const uint64_t* puiKey, uint8_t* pRemoved);
+extern "C" bool BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor(void* pMap, void* pBuckets, uint32_t uiHash, const uint64_t* puiKey, uint8_t* pRemoved);
 
 // The registration map and its bucket block.  src: reasoned name
 extern "C" uint8_t BSTempEffectSPG_AllEffectsMap_at_8[];
@@ -138,7 +138,7 @@ public:
     BSGeometry* spGeometry;  // 0x38
 };
 
-// Removes the effect's key from the map and releases its target.  src: reasoned name
+// Removes the effect's key from the map and releases its target.  src: PDB 1.10.155 (name)
 BSTempEffectSPG::~BSTempEffectSPG() throw()
 {
     uint64_t& ruiKey = pSPGData;
@@ -147,7 +147,7 @@ BSTempEffectSPG::~BSTempEffectSPG() throw()
     BSCRC32_GenerateCRC_uint64(&uiHash, ruiKey, 0);
 
     uint8_t bRemoved;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSShaderParticleGeometryData(BSTempEffectSPG_AllEffectsMap_at_8, BSTempEffectSPG_AllEffectsMap_pTable, uiHash, &ruiKey, &bRemoved);
+    BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor(BSTempEffectSPG_AllEffectsMap_at_8, BSTempEffectSPG_AllEffectsMap_pTable, uiHash, &ruiKey, &bRemoved);
 
     BSGeometry* pTarget = spGeometry;
     if (pTarget != NULL)
@@ -1318,7 +1318,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BST
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTempEffectSPG() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTempEffectSPG() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1327,7 +1327,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTemp
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTempEffectSPG);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTempEffectSPG);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTempEffectSPG
 
@@ -1532,7 +1532,7 @@ void init_bhkConvert_vHk2BSScaleSC_BSTempEffectSPG()
 
 // @f4 0x142bbd4f0
 namespace ns_atexit_BSTempEffectSPG_AllEffectsMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTempEffectSPG::AllEffectsMap'
 
 extern char BSTempEffectSPG_AllEffectsMap_at_8;
 void BSTScatterTableBase_dtor_BGSShaderParticleGeometryData(void *object);
@@ -1543,7 +1543,7 @@ void atexit_BSTempEffectSPG_AllEffectsMap() { BSTScatterTableBase_dtor_BGSShader
 // @f4 0x142bbd500
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1558,7 +1558,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bbd560
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectSPG {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectSPG()
 {
@@ -1566,7 +1566,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffec
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectSPG
 
 // @f4 0x142bbd570
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectSPG()
 {
@@ -1574,7 +1574,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTem
 
 // @f4 0x142bbd580
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectSPG {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectSPG()
 {
@@ -1583,7 +1583,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffect
 
 // @f4 0x142bbd590
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectSPG {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectSPG()
 {
@@ -1592,7 +1592,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectSP
 
 // @f4 0x142bbd5a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectSPG {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectSPG()
 {
@@ -1605,10 +1605,9 @@ extern unsigned char ConcreteTempEffectFactory_BSTempEffectSPG_6_vftable[];
 extern void* sSPGTempEffectFactory;
 void ITempEffectFactory_UnregisterFactory(unsigned char);
 
-void* atexit_sSPGTempEffectFactory()
+void atexit_sSPGTempEffectFactory()
 {
     sSPGTempEffectFactory = ConcreteTempEffectFactory_BSTempEffectSPG_6_vftable;
     ITempEffectFactory_UnregisterFactory(6);
     sSPGTempEffectFactory = ITempEffectFactory_vftable;
-    return ITempEffectFactory_vftable;
 }

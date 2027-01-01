@@ -90,8 +90,9 @@ const void* BGSProcedureRangeExecState::AnimationStanceDataSingleton_GetStanceDa
 }   // namespace ns_AnimationStanceDataSingleton_GetStanceDataTypeName
 
 // @f4 0x1416ab5c0  bsanimation/AnimationStanceDataSingleton.cpp:211
+// src: PDB 1.10.155 name AnimationStanceDataSingleton::GetAnimationStanceDataRelativePath.
 // Returns the string "Meshes\\AnimTextData\\AnimationStanceData".  src: STRING "Meshes\\AnimTextData\\AnimationStanceData"
-const char* GetMeshesAnimTextDataAnimationStanceDataPath()
+const char* AnimationStanceDataSingleton_GetAnimationStanceDataRelativePath()
 {
     return "Meshes\\AnimTextData\\AnimationStanceData";
 }
@@ -121,7 +122,7 @@ struct BSStaticStringT_260 {
 };
 
 extern uint8_t AnimationStanceDBDataNameSC;
-extern int BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260*, const char*, ...);
+extern int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260*, const char*, ...);
 extern void FilePathUtilities_Join(const char*, const char*, BSStaticStringT_260*);
 extern void* BShkbHkxDB_QueuedHandles_AddRequest(void*, const char*, uint32_t, void*);
 
@@ -134,7 +135,7 @@ void* AnimationStanceDataSingleton_QueueStanceDataForSubgraph(SubgraphIdentifier
     filePath.pString = nullptr;
     filePath.m_o110 = 0;
 
-    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&identifierFilename, "%llu.txt", arIdentifierC->ulIdentifier);
+    BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&identifierFilename, "%llu.txt", arIdentifierC->ulIdentifier);
     const char* s1 = identifierFilename.pString ? identifierFilename.pString : "";
     FilePathUtilities_Join("Meshes\\AnimTextData\\AnimationStanceData", s1, &filePath);
     const char* s2 = filePath.pString ? filePath.pString : "";
@@ -2195,7 +2196,7 @@ void init_registerAnimationStanceDataSingletonDBData(void)
 
 // @f4 0x142bfc680
 namespace ns_atexit_AnimationStanceDBDataNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AnimationStanceDBDataNameSC'
 
 extern char AnimationStanceDBDataNameSC;
 void BSFixedString_dtor(void *object);
@@ -2205,7 +2206,7 @@ void atexit_AnimationStanceDBDataNameSC() { BSFixedString_dtor(&AnimationStanceD
 
 // @f4 0x142bfc690
 namespace ns_atexit_BSTSingletonImplicit_instance_IAnimationStanceData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<IAnimationStanceData>,4,BSTSingletonImplicit> >::QIn...'
 
 extern char instance_at_8_AnimationStanceDataSingleton;
 void BSTScatterTableBase_dtor_IAnimationStanceData(void *object);
@@ -2215,7 +2216,7 @@ void atexit_BSTSingletonImplicit_instance_IAnimationStanceData() { BSTScatterTab
 
 // @f4 0x142bfc6a0
 namespace ns_atexit_registerAnimationStanceDataSingletonDBData {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerAnimationStanceDataSingletonDBData'
 
 extern char IBSTCreator_BSAnimationDBData_vftable;
 extern void* registerAnimationStanceDataSingletonDBData;

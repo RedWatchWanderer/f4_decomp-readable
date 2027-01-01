@@ -178,7 +178,7 @@ extern "C" void BGSBipedObjectForm_SetFillsBipedSlot(void* rcx, uint32_t aeBiped
 }
 
 // @f4 0x140138af0  shared/formcomponents/BGSBipedObjectForm.cpp:153
-// Returns a pointer to a sub-object selected by the type byte. // src: reasoned name
+// Returns a pointer to a sub-object selected by the type byte. // src: PDB 1.10.155 name BGSBipedObjectForm::GetFormAsBipedObject.
 
 struct TESForm
 {
@@ -186,7 +186,7 @@ struct TESForm
     unsigned char cFormType; // +0x1A
 };
 
-void* SelectSubObject(void* self)
+void* BGSBipedObjectForm_GetFormAsBipedObject(void* self)
 {
     void* pbiped = 0;
     if (self) {
@@ -494,7 +494,7 @@ extern "C" float vBS2HkScaleSC_BGSBipedObjectForm;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSBipedObjectForm;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSBipedObjectForm;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSBipedObjectForm()
 {
     float v = fBS2HkScaleSC_BGSBipedObjectForm;
@@ -511,7 +511,7 @@ extern "C" float vHk2BSScaleSC_BGSBipedObjectForm;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSBipedObjectForm;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSBipedObjectForm;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSBipedObjectForm()
 {
     float v = fHk2BSScaleSC_BGSBipedObjectForm;
@@ -557,7 +557,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142b57170
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSBipedObjectForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSBipedObjectForm()
 {
@@ -566,7 +566,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSBipedObj
 
 // @f4 0x142b57180
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSBipedObjectForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSBipedObjectForm()
 {
@@ -574,7 +574,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSBipedObje
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSBipedObjectForm
 
 // @f4 0x142b57190
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSBipedObjectForm()
 {

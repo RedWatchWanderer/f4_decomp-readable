@@ -8,6 +8,7 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "types/NiStream.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c4abc0  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:23
 namespace ns_NiBezFloatKey_RegisterLoader {
@@ -126,25 +127,6 @@ void NiBezFloatKey_LoadBinary(uint64_t self, NiStream* stream)
 
 // @f4 0x141c4aea0  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:194
 namespace ns_NiBezFloatKey_SaveToStream {
-class NiBinaryStream {
-public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(void* destination, uint32_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream {
     uint8_t field00[0x3a0];
     NiBinaryStream* m_pkOstr;
@@ -209,7 +191,7 @@ void NiBezFloatKey_SaveBinary(NiStream* stream, uint64_t pkKey)
 }   // namespace ns_NiBezFloatKey_SaveBinary
 
 // @f4 0x141c4afb0  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:70
-// Same code as 0x141d28110 (matched). Original name unknown.
+// Same code as 0x141d28110 (matched). Original: NiBezFloatKey::Copy
 
 struct FourU32 {
     uint32_t a;
@@ -272,7 +254,7 @@ float NiBezFloatKey_Interpolate(float fTime, const Float4 *pKey0, const Float4 *
 }   // namespace ns_NiBezFloatKey_Interpolate
 
 // @f4 0x141c4b450  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:40
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiBezFloatKey::FillDerivedVals
 
 void NiBezFloatKey_FillDerivedVals()
 {

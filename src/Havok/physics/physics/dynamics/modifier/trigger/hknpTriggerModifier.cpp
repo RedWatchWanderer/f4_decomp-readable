@@ -747,7 +747,7 @@ public:
 class hkBlockStreamCommandWriter : public hkSecondaryCommandDispatcher
 {
 public:
-    virtual void sendCommand(const hkCommand& cmd) = 0;
+    virtual void exec(const hkCommand& cmd) = 0;
 };
 
 struct hknpValidateTriggerEventCommand : public hkCommand
@@ -929,7 +929,7 @@ void hknpTriggerModifier::postContactSolve(
         command.m_contactJacobian = input.m_contactJacobian;
         command.m_manifoldIndex = static_cast<unsigned char>(input.m_manifoldIndex);
         command.m_contactSolverType = static_cast<unsigned char>(tl.m_contactSolverType);
-        tl.m_commandWriter->sendCommand(command);
+        tl.m_commandWriter->exec(command);
     }
     else if (isInside && !input.m_wasImpulseClipped && !wasEnterEventRaised)
     {
@@ -938,7 +938,7 @@ void hknpTriggerModifier::postContactSolve(
         event.m_bodyIdB = bodyIdB;
         event.m_shapeKeyA = shapeKeyA;
         event.m_shapeKeyB = shapeKeyB;
-        tl.m_commandWriter->sendCommand(event);
+        tl.m_commandWriter->exec(event);
         cache->m_manifoldSolverInfo.m_flags.clear(0x18);
     }
 

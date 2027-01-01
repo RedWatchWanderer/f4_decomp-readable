@@ -824,7 +824,7 @@ public:
     virtual void unresolved_vfunc_133();
     virtual void unresolved_vfunc_134();
     virtual void unresolved_vfunc_135();
-    virtual void unresolved_vfunc_136(void *apNew3D, bool abFlag);
+    virtual void Set3D(void *apNew3D, bool abFlag);
     RefHandle GetHandle();
 };
 
@@ -920,7 +920,7 @@ void Inventory3DManager::End3D() {
         pRenderer->Offscreen_ClearLights();
         AddedLightsToScene = false;
         if (pTempRef)
-            pTempRef->unresolved_vfunc_136(0, true);
+            pTempRef->Set3D(0, true);
     }
     LoadedInventoryModel *it = LoadedModelsA.begin();
     LoadedInventoryModel *last = LoadedModelsA.end();
@@ -974,7 +974,7 @@ public:
 };
 
 extern "C" BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-void* GetIndexedStackNodeValue(const void* item, unsigned int index);
+void* BGSInventoryItem_GetExtraDataAt(const void* item, unsigned int index);
 
 class InventoryUserUIInterfaceEntry {
     class StackIndexArray {
@@ -1059,7 +1059,7 @@ void Inventory3DManager::LoadInventoryItem(const InventoryUserUIInterfaceEntry& 
         const unsigned int stackIndex = arEntry.usStackIndexA[0];
         TESForm* form = apItem->pObject;
         const unsigned int itemCount = count;
-        const ExtraDataList* stackExtra = static_cast<const ExtraDataList*>(GetIndexedStackNodeValue(apItem, stackIndex));
+        const ExtraDataList* stackExtra = static_cast<const ExtraDataList*>(BGSInventoryItem_GetExtraDataAt(apItem, stackIndex));
         LoadInventoryItem(form, stackExtra, itemCount);
     }
 }
@@ -1840,8 +1840,8 @@ void Inventory3DManager::StartMouseRotation()
 }   // namespace ns_Inventory3DManager_StartMouseRotation
 
 // @f4 0x14128b830  game/interface/Inventory3DManager.cpp:886
-// src: REASONED sets the field to the observed constant.
-void SetByteAt139To0(layout::Inventory3DManager* fields) {
+// src: PDB 1.10.155 name Inventory3DManager::StopMouseRotation; description (ours): sets the field to the observed constant.
+void Inventory3DManager_StopMouseRotation(layout::Inventory3DManager* fields) {
     fields->bMouseRotation = false;
 }
 
@@ -3900,7 +3900,7 @@ struct RotationPositionInfo
 template <class T> class GetCurrentRotationPositionFunctor
 {
 public:
-    template <class U> void operator()(U& afCurrent, U afStart, U afFinish, float afPercent) const
+    template <class U> void operator()(RotationPositionInfo& afCurrent, U afStart, U afFinish, float afPercent) const
     {
         afCurrent.kRotation.Slerp(afPercent, afStart.kRotation, afFinish.kRotation);
         afCurrent.kPosition = afStart.kPosition + (afFinish.kPosition - afStart.kPosition) * afPercent;
@@ -8157,7 +8157,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_I
 // @f4 0x142ac9e40  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -8346,7 +8346,7 @@ void init_bhkConvert_vHk2BSScaleSC_Inventory3DManager()
 // @f4 0x142bf2590
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -8360,7 +8360,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bf25f0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Inventory3DManager()
 {
@@ -8368,7 +8368,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Inventory3D
 
 // @f4 0x142bf2600
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Inventory3DManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Inventory3DManager()
 {
@@ -8377,7 +8377,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Inventory3DM
 
 // @f4 0x142bf2610
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Inventory3DManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Inventory3DManager()
 {
@@ -8386,7 +8386,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Inventory3DManage
 
 // @f4 0x142bf2620
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Inventory3DManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Inventory3DManager()
 {
@@ -8395,7 +8395,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Inventory3DMa
 
 // @f4 0x142bf2630
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Inventory3DManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Inventory3DManager()
 {
@@ -8404,7 +8404,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Inventory3
 
 // @f4 0x142bf2640
 namespace ns_atexit_nsInventory3DManager_Active3DManagers {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsInventory3DManager::Active3DManagers'
 
 extern char nsInventory3DManager_Active3DManagers_at_8;
 void BSTScatterTableBase_dtor_Inventory3DManager(void *object);

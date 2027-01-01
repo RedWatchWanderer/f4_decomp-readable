@@ -267,7 +267,7 @@ public:
     uint64_t unk390;
     uint64_t m_pkIstr;
 
-    NiBinaryStream* m_pkOstr;  // src: reasoned name
+    NiBinaryStream* m_pkOstr;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 (class name)
@@ -639,22 +639,6 @@ struct BSStreamHeader {
     unsigned int uiVersion; // offset 0 (0x8 in NiStream)
 };
 
-struct NiBinaryStream {
-    virtual ~NiBinaryStream();
-    virtual void Unk01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual unsigned __int64 DoRead(void* pvBuffer, unsigned int uiBytes); // slot 5 (offset 0x28)
-    unsigned __int64 m_uiAbsoluteCurrentPos; // offset 8
-    unsigned __int64 Read(void* apBuffer, unsigned int auiBytes)
-    {
-        const unsigned __int64 uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 class NiStream {
 public:
     void** __vftable; // 0
@@ -897,25 +881,6 @@ bool BSSkin_Instance_RegisterStreamables(Instance* self, void* arStream)
 
 // @f4 0x141bb2d00  gamebryo/corelibs/nimain/BSSkinInstance.cpp:791
 namespace ns_BSSkin_Instance_SaveBinary {
-class NiBinaryStream {
-public:
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(const void* buffer, uint64_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(const void* apBuffer, uint64_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 class SaveObject;
 
 class NiStream {
@@ -2868,7 +2833,7 @@ OwnedRef** NiPointer_BSSkin_BoneData_operator_assign_BSSkinInstance(OwnedRef** d
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -2881,7 +2846,7 @@ namespace ns_NiPointer_BSSkin_BoneData_operator_assign_BSSkinInstance_2 {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -2902,7 +2867,7 @@ NiPointer_BSSkin_BoneData* NiPointer_BSSkin_BoneData_operator_assign_BSSkinInsta
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

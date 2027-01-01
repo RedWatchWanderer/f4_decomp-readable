@@ -534,7 +534,7 @@ extern "C" void* NiObjectNET_GetExtraData(void* self, void* name);
 extern "C" void MemoryManager_UpdateInitState(void* owner, void* lock);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t flags, bool a4);
 extern "C" void* BSBoneMap_ctor_NiAVObject(void* entry, void* self);
-extern "C" bool NiObjectNET_AddExtraData_BSFixedString(void* self, void* name, void* entry);
+extern "C" bool NiObjectNET_AddExtraData(void* self, void* name, void* entry);
 extern "C" void BSBoneMap_RefreshMap(void* entry, void* self);
 
 extern "C" uint8_t BSBoneMap_TagS[];
@@ -561,7 +561,7 @@ void BSBoneMap_Create(NiAVObject* ap3D)
     if (created)
         created = BSBoneMap_ctor_NiAVObject(created, ap3D);
 
-    NiObjectNET_AddExtraData_BSFixedString(ap3D, BSBoneMap_TagS, created);
+    NiObjectNET_AddExtraData(ap3D, BSBoneMap_TagS, created);
 }
 }   // namespace ns_BSBoneMap_Create
 
@@ -941,7 +941,7 @@ void init_BSBoneMap_ms_RTTI()
 
 // @f4 0x142bfe7d0
 namespace ns_atexit_BSBoneMap_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSBoneMap::TagS'
 
 extern char BSBoneMap_TagS;
 void BSFixedString_dtor(void *object);

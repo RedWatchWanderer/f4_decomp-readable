@@ -2213,7 +2213,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementPlannerAgentNavmeshBounds
 }
 
 // @f4 0x142c03a60
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementPlannerAgentNavmeshBounds'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementPlannerAgentNavmeshBounds;
@@ -2243,7 +2243,7 @@ void DestroyINISetting_fNavmeshBoundsActorRadiusMultiplier_Pathfinding()
 
 // @f4 0x142c03af0
 namespace ns_atexit_MovementPlannerAgentNavmeshBounds_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementPlannerAgentNavmeshBounds::QClassAgentType::typeString'
 
 extern char typeString_MovementPlannerAgentNavmeshBounds;
 void BSFixedString_dtor(void *object);

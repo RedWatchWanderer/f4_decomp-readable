@@ -1273,6 +1273,7 @@ void ExtraDataList::SetInteriorLODWorldSpace(TESWorldSpace* apWorldSpace)
 }   // namespace ns_ExtraDataList_SetInteriorLODWorldSpace
 
 // @f4 0x14009b830  shared/extradata/ExtraDataList.cpp:17654
+// src: PDB 1.10.155 name ExtraDataList::GetInteriorLODWorldSpaceOffset.
 extern "C" {
 const uint32_t* ExtraDataList_GetExtraData(const void* object, uint8_t type);
 extern float NiPoint3_ZERO;
@@ -1280,8 +1281,8 @@ extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 }
 
-// src: reasoned name based on the type 0xCA lookup and default vector.
-void GetExtraDataVector(const void* object, void* output)
+// description (ours): based on the type 0xCA lookup and default vector.
+void ExtraDataList_GetInteriorLODWorldSpaceOffset(const void* object, void* output)
 {
     const uint32_t* extra = ExtraDataList_GetExtraData(object, EXTRA_INTERIOR_LOD_WORLDSPACE);
     if (extra) {
@@ -1971,7 +1972,7 @@ public:
     uint8_t pad00[0x18];
     uint32_t iChangeFlags;      // 18
     uint8_t pad1c[0x20 - 0x1c];
-    uint16_t usFlags;        // 20 src: reasoned name
+    uint16_t usFlags;        // 20 src: PDB 1.10.155 (name)
     uint8_t pad22[0x28 - 0x22];
 };
 
@@ -2295,7 +2296,7 @@ void ExtraDataList_AddLinkedRefChildren(ExtraDataStore* a_store, VisitedObject* 
 // @f4 0x1400a1f80  shared/extradata/ExtraDataList.cpp:7770
 namespace ns_ExtraEditorID_ctor {
 extern "C" char ExtraEditorID_vftable[];
-extern "C" void BSFixedString_ctor_char(void* p);
+extern "C" void BSFixedString_ctor_char(void* p, const char*);
 
 class BSExtraData;
 struct ExtraEditorID {
@@ -2307,13 +2308,13 @@ struct ExtraEditorID {
     char f18[8];   // +0x18
 };
 
-ExtraEditorID* ExtraEditorID_ctor(ExtraEditorID* self)
+ExtraEditorID* ExtraEditorID_ctor(ExtraEditorID* self, const char* apEditorID)
 {
     self->cEtype = EXTRA_EDITOR_ID;
     self->pNext = nullptr;
     self->usFlags = 0;
     self->vtbl = ExtraEditorID_vftable;
-    BSFixedString_ctor_char((char*)self + 0x18);
+    BSFixedString_ctor_char((char*)self + 0x18, apEditorID);
     return self;
 }
 }   // namespace ns_ExtraEditorID_ctor
@@ -2559,9 +2560,9 @@ bool ShouldCompareForContainer(const BSExtraData* apExtraData)
 }   // namespace ns_ComparisonQualifiers_ContainerQualifier
 
 // @f4 0x1400a2330  shared/extradata/ExtraDataList.cpp:2592
-// src: reasoned name (the filter ExtraDataList::CompareListForUI hands to CompareList)
+// src: PDB 1.10.155 name ComparisonQualifiers::UIQualifier; description (ours): (the filter ExtraDataList::CompareListForUI hands to CompareList)
 // Tells whether this kind of extra data counts when two items are compared for the menus.
-bool ShouldCompareForUI(const BSExtraData* extra)
+bool ComparisonQualifiers_UIQualifier(const BSExtraData* extra)
 {
     if (!extra)
         return false;
@@ -6987,7 +6988,7 @@ struct BGSSaveGameBuffer {
     void SaveSimpleData(unsigned char value);
 };
 
-// src: reasoned name (appends one byte to a growing byte buffer)
+// src: PDB 1.10.155 (name) (appends one byte to a growing byte buffer)
 void BGSSaveGameBuffer::SaveSimpleData(unsigned char aData)
 {
     uint32_t nextCount = iBufferPosition + 1;
@@ -8131,8 +8132,8 @@ void* FILE_POS_ROT_ctor(FILE_POS_ROT* object)
 }   // namespace ns_FILE_POS_ROT_ctor
 
 // @f4 0x1400aa400
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDword0To0And4To4(uint32_t* dest, const uint32_t* src) {
+// src: PDB 1.10.155 name ExtraFollower::FollowerInfo::FollowerInfo; description (ours): copies the observed fields in order.
+uint32_t* ExtraFollower_FollowerInfo_ctor(uint32_t* dest, const uint32_t* src) {
     dest[0] = src[0];
     dest[1] = src[1];
     return dest;
@@ -10524,7 +10525,7 @@ namespace ns_NiPointer_BSMultiBound_operator_assign_ExtraDataList {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -10545,7 +10546,7 @@ NiPointer_BSMultiBound* NiPointer_BSMultiBound_operator_assign_ExtraDataList(NiP
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -10561,7 +10562,7 @@ namespace ns_NiPointer_BSMultiBoundRoom_operator_assign_ExtraDataList {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -10582,7 +10583,7 @@ NiPointer_BSMultiBoundRoom* NiPointer_BSMultiBoundRoom_operator_assign_ExtraData
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -10598,7 +10599,7 @@ namespace ns_NiPointer_BSOcclusionShape_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -10619,7 +10620,7 @@ NiPointer_BSOcclusionShape* NiPointer_BSOcclusionShape_operator_assign(NiPointer
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -10635,7 +10636,7 @@ namespace ns_NiPointer_BSPortal_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -10656,7 +10657,7 @@ NiPointer_BSPortal* NiPointer_BSPortal_operator_assign(NiPointer_BSPortal* self,
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -10698,7 +10699,7 @@ namespace ns_NiPointer_NiNode_operator_assign_ExtraDataList {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -10719,7 +10720,7 @@ NiPointer_NiNode* NiPointer_NiNode_operator_assign_ExtraDataList(NiPointer_NiNod
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

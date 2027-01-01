@@ -545,9 +545,9 @@ struct Slot
 
 extern Slot* ArchiveManager_spMasterArchives[];     // two tables of 9 slots; the second is the fallback
 
-void* Archive_GetFileEntryForFile(Slot* slot) throw();
+void* Archive_GetFileEntryForFile(Slot* slot, BSHash&, BSHash&, const char*) throw();
 
-void* ArchiveManager_GetFileEntryForFile(int aeArchiveTypeIndex)
+void* ArchiveManager_GetFileEntryForFile(int aeArchiveTypeIndex, BSHash& arDirectoryHash, BSHash& arFileNameHash, const char* apFileName)
 {
     int64_t i = aeArchiveTypeIndex;
     Slot** table = ArchiveManager_spMasterArchives;
@@ -559,7 +559,7 @@ void* ArchiveManager_GetFileEntryForFile(int aeArchiveTypeIndex)
     if (slot)
     {
         _InterlockedIncrement(&slot->counter.refCount);
-        result = Archive_GetFileEntryForFile(slot);
+        result = Archive_GetFileEntryForFile(slot, arDirectoryHash, arFileNameHash, apFileName);
         NiRefObject* counter = &slot->counter;
         if (AtomicDecrement(&counter->refCount) == 0)
             counter->DeleteThis();
@@ -2116,15 +2116,16 @@ extern "C" {
         void* unk_0x10;
         void* unk_0x18;
         void* unk_0x20;
-        uint64_t (*func_0x28)(void*);
+        uint64_t (*DoRead)(void*);
     };
 }
 
-void ArchiveFile_RdNoSwap(void* apThis) {
+unsigned __int64 ArchiveFile_RdNoSwap(void* apThis) {
     VTable* vtable = *(VTable**)apThis;
-    uint64_t result = vtable->func_0x28(apThis);
+    uint64_t result = vtable->DoRead(apThis);
     uint64_t* field_ptr = (uint64_t*)((uint8_t*)apThis + 8);
     *field_ptr += result;
+    return result;
 }
 }   // namespace ns_ArchiveFile_RdNoSwap
 
@@ -2687,15 +2688,16 @@ extern "C" {
         void* unk_0x10;
         void* unk_0x18;
         void* unk_0x20;
-        uint64_t (*func_0x28)(void*);
+        uint64_t (*DoRead)(void*);
     };
 }
 
-void CompressedArchiveFile_RdNoSwap(void* apThis) {
+unsigned __int64 CompressedArchiveFile_RdNoSwap(void* apThis) {
     VTable* vtable = *(VTable**)apThis;
-    uint64_t result = vtable->func_0x28(apThis);
+    uint64_t result = vtable->DoRead(apThis);
     uint64_t* field_ptr = (uint64_t*)((uint8_t*)apThis + 8);
     *field_ptr += result;
+    return result;
 }
 
 // @f4 0x141b5f3f0  bssystem/Archive.cpp:3405

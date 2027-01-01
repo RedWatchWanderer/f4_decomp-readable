@@ -3386,7 +3386,7 @@ OwnedRef** NiPointer_CombatChargingSearchData_operator_assign_CombatBehaviorChar
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -3539,7 +3539,7 @@ OwnedRef** NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement(O
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -3624,7 +3624,7 @@ OwnedRef** NiPointer_CombatTargetLocationSearch_operator_assign_CombatBehaviorCh
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -7145,7 +7145,7 @@ void MemoryManager_Deallocate(void* pool, void* block, int32_t alignment);
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 
-// Scalar deleting destructor: runs the destructor, then returns the memory to the heap when asked.  src: reasoned name
+// Scalar deleting destructor: runs the destructor, then returns the memory to the heap when asked.  Original: CombatNavmeshSearchTunnel<CombatPathingGoalPolicyWithdraw,CombatPathingSearchPolicyWithdraw>::scalar deleting destructor. src: reasoned name
 void* CombatNavmeshSearchTunnel_scalar_deleting_dtor_CombatPathingGoalPolicyWithdraw(void* object, uint32_t flags)
 {
     CombatNavmeshSearch_dtor(object);
@@ -7865,7 +7865,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
+// Original: CombatBehaviorBackoff::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
 // written out). Drops the reference, deleting the object when it was the last, and returns the holder's memory to
 // the engine heap when bit 0 of flags is set.
 CountedRefHolder* CombatBehaviorBackoff_scalar_deleting_dtor(CountedRefHolder* holder, uint32_t flags)
@@ -7914,7 +7914,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
+// Original: CombatBehaviorCircle::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
 // written out). Drops the reference, deleting the object when it was the last, and returns the holder's memory to
 // the engine heap when bit 0 of flags is set.
 CountedRefHolder* CombatBehaviorCircle_scalar_deleting_dtor(CountedRefHolder* holder, uint32_t flags)
@@ -7963,7 +7963,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
+// Original: CombatBehaviorFallback::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
 // written out). Drops the reference, deleting the object when it was the last, and returns the holder's memory to
 // the engine heap when bit 0 of flags is set.
 CountedRefHolder* CombatBehaviorFallback_scalar_deleting_dtor(CountedRefHolder* holder, uint32_t flags)
@@ -8081,7 +8081,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
+// Original: CombatBehaviorSurround::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
 // written out). Drops the reference, deleting the object when it was the last, and returns the holder's memory to
 // the engine heap when bit 0 of flags is set.
 CountedRefHolder* CombatBehaviorSurround_scalar_deleting_dtor(CountedRefHolder* holder, uint32_t flags)
@@ -10399,7 +10399,7 @@ struct CombatPathingRequest {
 
 bool CombatPathingSearchArea_CheckLocation_float(RangeChild* child, float value, float radius);  // the child's test
 
-// src: reasoned name (one instance of a template). The child's test with the owner's radius; true without a child.
+// src: PDB 1.10.155 (name) (one instance of a template). The child's test with the owner's radius; true without a child.
 bool CombatPathingRequest::CheckLocation(float arLocation)
 {
     if (spSearchArea && !CombatPathingSearchArea_CheckLocation_float(spSearchArea, arLocation, ActorAttributes_fRadius)) {
@@ -10517,7 +10517,7 @@ struct CombatPathingRequest {
 
 bool CombatPathingSearchArea_CheckPreferredLocation(RangeChild* child, float value, float radius);  // the child's test
 
-// src: reasoned name (one instance of a template). The child's test with the owner's radius; false without a child.
+// src: PDB 1.10.155 (name) (one instance of a template). The child's test with the owner's radius; false without a child.
 bool CombatPathingRequest::CheckLocationPreferred(float arLocation)
 {
     if (spSearchArea && CombatPathingSearchArea_CheckPreferredLocation(spSearchArea, arLocation, ActorAttributes_fRadius)) {
@@ -11134,15 +11134,15 @@ struct BlockEntryStack {
     uint32_t count;   // 30
 };
 
-void BSTObjectArena_RemoveHeadPage_CombatNavmeshSearchNode(BlockEntryStack* stack);  // moves to the next block
+void BSTObjectArena_RemoveHeadPage_CombatNavmeshSearchNode(BlockEntryStack* stack, bool);  // moves to the next block
 
 // src: reasoned name (one instance of a template). Steps the top past one entry, moving to the next block at the end
 // of this one, and counts one entry less.
-void BSTObjectArena_ClearFront_CombatNavmeshSearchNode(BlockEntryStack* stack)
+void BSTObjectArena_ClearFront_CombatNavmeshSearchNode(BlockEntryStack* stack, bool abFreeMemory)
 {
     stack->top += 0x68;
     if (stack->top >= stack->block + 0xd000) {
-        BSTObjectArena_RemoveHeadPage_CombatNavmeshSearchNode(stack);
+        BSTObjectArena_RemoveHeadPage_CombatNavmeshSearchNode(stack, abFreeMemory);
     }
     --stack->count;
 }

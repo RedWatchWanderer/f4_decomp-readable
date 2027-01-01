@@ -3250,7 +3250,7 @@ void InitINISetting_bReconstructIDTags_General()
 }   // namespace ns_init_bReconstructIDTags
 
 // @f4 0x142b59830
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DLInfoMap'
 
 extern char DLInfoMap_at_8;
 void BSTScatterTableBase_dtor_StringFileInfo(void *object);
@@ -3259,7 +3259,7 @@ void atexit_DLInfoMap() { BSTScatterTableBase_dtor_StringFileInfo(&DLInfoMap_at_
 
 // @f4 0x142b59840
 namespace ns_atexit_ErrorStringC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ErrorStringC'
 
 extern char ErrorStringC;
 void BSFixedStringCS_dtor(void *object);
@@ -3269,7 +3269,7 @@ void atexit_ErrorStringC() { BSFixedStringCS_dtor(&ErrorStringC); }
 
 // @f4 0x142b59850
 namespace ns_atexit_ILInfoMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ILInfoMap'
 
 extern char ILInfoMap_at_8;
 void BSTScatterTableBase_dtor_StringFileInfo(void *object);
@@ -3279,7 +3279,7 @@ void atexit_ILInfoMap() { BSTScatterTableBase_dtor_StringFileInfo(&ILInfoMap_at_
 
 // @f4 0x142b59860
 namespace ns_atexit_PLInfoMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PLInfoMap'
 
 extern char PLInfoMap_at_8;
 void BSTScatterTableBase_dtor_PersistentStringInfo(void *object);

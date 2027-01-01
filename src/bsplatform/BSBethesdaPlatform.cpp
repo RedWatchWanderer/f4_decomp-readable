@@ -218,7 +218,7 @@ namespace BSPlatform
 
 // @f4 0x1425772d0  bsplatform/BSBethesdaPlatform.cpp:65
 namespace ns_OnBDKError {
-// Same code as 0x141085560 (matched). Original name unknown.
+// Same code as 0x141085560 (matched).
 
 void BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetErrorResult(void*, void*, void*);
 
@@ -3989,7 +3989,7 @@ void* bnet_BaseCallback_scalar_deleting_dtor(void** self, uint32_t flags) {
 }   // namespace ns_bnet_BaseCallback_scalar_deleting_dtor
 
 // @f4 0x14257a1b0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:56
-// Same code as 0x140011710 (matched). Original name unknown.
+// Same code as 0x140011710 (matched). Original: bnet::_impl::Memory::Allocate
 extern void (*bnet_impl_Memory_s_allocator)(void);
 
 void bnet_impl_Memory_Allocate(void)
@@ -4502,7 +4502,7 @@ BSPlatform::BSBethesdaPlatform* BSTSingletonSDMOpStaticBuffer<BSPlatform::BSBeth
 
 // @f4 0x14257ab30  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:63
 namespace ns_bnet_impl_Memory_Deallocate {
-// Same code as 0x140011710 (matched). Original name unknown.
+// Same code as 0x140011710 (matched). Original: bnet::_impl::Memory::Deallocate
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void);
 
 void bnet_impl_Memory_Deallocate(void)
@@ -6135,7 +6135,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -6154,7 +6154,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform(std
     OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
+        block->_Delete_this(block != static_cast<const void*>(self));
         self->_Impl = NULL;
     }
 }
@@ -6201,7 +6201,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -6220,7 +6220,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSBethesdaPlatform(std__Fu
     OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
+        block->_Delete_this(block != static_cast<const void*>(self));
         self->_Impl = NULL;
     }
 }
@@ -7023,7 +7023,7 @@ void init_sBNetEnvironment()
 
 // @f4 0x142c04140
 namespace ns_atexit_std_Error_objects_int_Iostream_object_BSBethesdaPlatform {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Iostream_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Iostream_object;

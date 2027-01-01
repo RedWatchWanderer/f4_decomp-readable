@@ -418,7 +418,7 @@ public:
     ErrorCode GetNode(const char* apName, ElementNode** appChild) const;
 };
 
-// An error text for the caller.  src: f4decomp_symbols.json (ConvertCatalogItem), layout from the code
+// An error text for the caller.  src: f4decomp_symbols.json (bnet_VCCS_Catalog_Converter_ConvertItem), layout from the code
 struct ErrorMessage {
     ErrorMessage() : uiSize(0) { acText[0] = 0; }
 
@@ -429,13 +429,13 @@ struct ErrorMessage {
 
 namespace VCCS {
 
-// A catalog item of a reply.  src: f4decomp_symbols.json (ConvertCatalogItem), size from the code
+// A catalog item of a reply.  src: f4decomp_symbols.json (bnet_VCCS_Catalog_Converter_ConvertItem), size from the code
 struct CatalogItem {
     char acData[0x4bd8];
 };
 
 // Reads a catalog item element.  src: f4decomp_symbols.json
-void ConvertCatalogItem(ElementNode* apNode, CatalogItem* apItem, uint64_t* apError, ErrorMessage* apMessage);
+void bnet_VCCS_Catalog_Converter_ConvertItem(ElementNode* apNode, CatalogItem* apItem, uint64_t* apError, ErrorMessage* apMessage);
 
 }  // namespace VCCS
 
@@ -674,7 +674,7 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_VCCS_Catalog_ListItemsReque
         pItems->push_back(Context());
         uint64_t uiError;
         bnet::ErrorMessage kMessage;
-        bnet::VCCS::ConvertCatalogItem(pItem, &pItems->back(), &uiError, &kMessage);
+        bnet::VCCS::bnet_VCCS_Catalog_Converter_ConvertItem(pItem, &pItems->back(), &uiError, &kMessage);
         if (uiError != 0) {
             SetError(kMessage.acText);
             return MakeResult(uiError);

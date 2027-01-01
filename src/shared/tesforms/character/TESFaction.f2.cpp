@@ -65,7 +65,7 @@ bool TESFaction::GetPCAnEnemy()
 // @f4 0x1405a60f0  shared/tesforms/character/TESFaction.cpp:553
 namespace ns_TESFaction_IsPlayerResistingArrest {
 // An object with a timeout stamp at +0xf8; the stamp holds either a recent
-// time value or the negative sentinel.  src: reasoned name
+// time value or the negative sentinel.  src: PDB 1.10.155 (name)
 struct TESFaction {
     char pad00[0xf8];
     float fResistArrestTimeStamp;  // +0xf8

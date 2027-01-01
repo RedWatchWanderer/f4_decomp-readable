@@ -123,6 +123,14 @@ extern void IMovementInterface_dtor(uint64_t);
 extern void MovementCorrection_dtor(uint64_t);
 extern void MovementArbiter_dtor(uint64_t);
 
+struct IMovementControllerRegisterInterface {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void UnregisterInterface(uint64_t);
+};
+
 void MovementTweenerArbiter_dtor(uint64_t *self)
 {
   int64_t *value1;
@@ -132,8 +140,8 @@ void MovementTweenerArbiter_dtor(uint64_t *self)
   self[4] = reinterpret_cast<uint64_t>(MovementTweenerArbiter_vftable_IMovementQueryTweener);
   value1 = (int64_t *)self[0x20];
   if (value1 != (int64_t *)0x0) {
-    ((Callback2V)(*(uint64_t *)(*value1 + 0x20)))((uint64_t)(value1), (uint64_t)(IMovementSetTweener_TypeString));
-    ((Callback2V)(*(uint64_t *)(*(int64_t *)self[0x20] + 0x20)))((uint64_t)(self[0x20]), (uint64_t)(IMovementQueryTweener_TypeString));
+    reinterpret_cast<IMovementControllerRegisterInterface*>(value1)->UnregisterInterface((uint64_t)(IMovementSetTweener_TypeString));
+    reinterpret_cast<IMovementControllerRegisterInterface*>(self[0x20])->UnregisterInterface((uint64_t)(IMovementQueryTweener_TypeString));
     self[0x20] = 0;
   }
   if (self[0x1d] != 0) {
@@ -2151,7 +2159,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementTweenerArbiter()
 
 // @f4 0x142c025b0
 namespace ns_atexit_IMovementTweenerAgent_StageString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementTweenerAgent::StageString'
 
 extern char IMovementTweenerAgent_StageString;
 void BSFixedString_dtor(void *object);
@@ -2161,7 +2169,7 @@ void atexit_IMovementTweenerAgent_StageString() { BSFixedString_dtor(&IMovementT
 
 // @f4 0x142c025c0
 namespace ns_atexit_IMovementQueryTweener_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementQueryTweener::TypeString'
 
 extern char IMovementQueryTweener_TypeString;
 void BSFixedString_dtor(void *object);
@@ -2170,7 +2178,7 @@ void atexit_IMovementQueryTweener_TypeString() { BSFixedString_dtor(&IMovementQu
 }   // namespace ns_atexit_IMovementQueryTweener_TypeString
 
 // @f4 0x142c025d0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementTweenerArbiter'
 
 extern char IBSTCreator_MovementArbiter_vftable;
 extern void* autoRegisterMovementTweenerArbiter;
@@ -2201,7 +2209,7 @@ void DestroyINISetting_bUseTweenedAnimations_Pathfinding()
 }   // namespace ns_atexit_bUseTweenedAnimationsSC
 
 // @f4 0x142c02620
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<MovementAgentNullTracker<IMovementTweenerAgent,MovementTweenerAgentOutputData> >::QInstance::ins...'
 
 extern char IMovementAgentDataTracker_vftable_IMovementTweenerAgent;
 extern void* BSTSingletonImplicit_instance_IMovementTweenerAgent;
@@ -2213,7 +2221,7 @@ void atexit_BSTSingletonImplicit_instance_IMovementTweenerAgent()
 
 // @f4 0x142c02630
 namespace ns_atexit_MovementTweenerArbiter_QClassArbiterType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementTweenerArbiter::QClassArbiterType::typeString'
 
 extern char typeString_MovementTweenerArbiter;
 void BSFixedString_dtor(void *object);

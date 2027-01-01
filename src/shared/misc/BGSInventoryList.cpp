@@ -235,12 +235,12 @@ BGSInventoryList::BGSInventoryList(const TESContainer* apContainer, BSPointerHan
 class DispatchInterface_c {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual float Invoke() = 0;
+    virtual float CalcItemWeight() = 0;
 };
 
 uint32_t BGSInventoryList_InventoryWeightFunctor_operator_call(uint64_t arg1)
 {
-    const float callResult1 = reinterpret_cast<DispatchInterface_c*>(arg1)->Invoke();
+    const float callResult1 = reinterpret_cast<DispatchInterface_c*>(arg1)->CalcItemWeight();
     const float value3 = *reinterpret_cast<const float*>(arg1 + 0x8);
     *reinterpret_cast<float*>(arg1 + 0x8) = (callResult1 + value3);
     return BSContainer::Continue;
@@ -574,7 +574,7 @@ void BGSInventoryList::BGSInventoryList_SetEquipStateLocked(BoundObject* apObjec
 }   // namespace ns_BGSInventoryList_SetEquipStateLocked
 
 // @f4 0x1401ac270  shared/misc/BGSInventoryList.cpp:587
-// Same code as 0x1401ac290 (matched). Original name unknown.
+// Same code as 0x1401ac290 (matched). Original: BGSInventoryList::RemoveTemporaryItems
 
 void BGSInventoryList_RemoveItemsConditionally(void*, void (*)());
 void StackConditionFunctions_IsTemporary();
@@ -1425,7 +1425,7 @@ unsigned StackConditionFunctions_IsTemporary(const Stack* arStack)
 
 // @f4 0x1401adee0  shared/misc/BGSInventoryList.cpp:530
 namespace ns_StackConditionFunctions_IsLeveledItem {
-// Same code as 0x141736de0 (matched). Original name unknown.
+// Same code as 0x141736de0 (matched). Original: StackConditionFunctions::IsLeveledItem
 
 struct Stack;
 
@@ -1490,7 +1490,7 @@ struct BGSInventoryItem_CheckStackIDFunctor
 extern volatile int BSUntypedPointerHandle_21_5_hNull;
 extern unsigned char BGSInventoryItem_CheckStackIDFunctor_vftable[];
 extern unsigned char SetTimeLeftFunctor_vftable[];
-unsigned char BGSInventoryItem_IsEquipped_uint(BGSInventoryItem*, int);
+unsigned char BGSInventoryItem_IsEquipped(BGSInventoryItem*, int);
 void BGSInventoryItem_FindAndWriteStackData(BGSInventoryItem*, void*, void*, int, void*);
 
 int BGSInventoryList_lambda_338a4e1f_operator_call(Object3* apArg1, BGSInventoryItem* apArg2)
@@ -1501,7 +1501,7 @@ int BGSInventoryList_lambda_338a4e1f_operator_call(Object3* apArg1, BGSInventory
     if (apArg2->pObject && apArg2->pObject->cFormType == 0x22)
     {
         int tmp3;
-        if ((BGSInventoryItem_IsEquipped_uint(apArg2, 0)) != 0)
+        if ((BGSInventoryItem_IsEquipped(apArg2, 0)) != 0)
         {
             (&useTopStack.uiTargetIndex)[0] = 0;
             useTopStack.m0 = BGSInventoryItem_CheckStackIDFunctor_vftable;
@@ -1576,14 +1576,14 @@ struct ModTorchTimerClosure
     float* fnewTime;
 };
 
-bool BGSInventoryItem_IsEquipped_uint(BGSInventoryItem* apItem, bool abIgnoreEquipped);
+bool BGSInventoryItem_IsEquipped(BGSInventoryItem* apItem, bool abIgnoreEquipped);
 void BGSInventoryItem_FindAndWriteStackData(BGSInventoryItem* apItem, InventoryFunctors::StackDataCompareFunctor* apComparitor,
                    InventoryFunctors::StackDataWriteFunctor* apWriteControl, bool abDefaultStack,
                    unsigned int* apHandleOut);
 
 __int64 BGSInventoryList_lambda_7e8b8629_operator_call(ModTorchTimerClosure* aClosure, BGSInventoryItem* apItem)
 {
-    if (apItem->pObject == nullptr || apItem->pObject->cFormType != LIGH_ID || !BGSInventoryItem_IsEquipped_uint(apItem, false))
+    if (apItem->pObject == nullptr || apItem->pObject->cFormType != LIGH_ID || !BGSInventoryItem_IsEquipped(apItem, false))
         return BSContainer::Continue;
 
     InventoryFunctors::HasExtraDataFunctor comparitor;
@@ -4911,7 +4911,7 @@ namespace ns_SetItemOriginalReferenceFunctor_WriteDataImpl {
 struct Unused;
 struct Target;
 
-// A source with a 32-bit value at +0x10.  src: reasoned name
+// A source with a 32-bit value at +0x10.  src: PDB 1.10.155 (name)
 struct SetItemOriginalReferenceFunctor {
     char unknown000[0x10];
     uint32_t hRef;
@@ -5155,7 +5155,7 @@ extern "C" float vBS2HkScaleSC_BGSInventoryList;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSInventoryList;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSInventoryList;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSInventoryList()
 {
     float v = fBS2HkScaleSC_BGSInventoryList;
@@ -5172,7 +5172,7 @@ extern "C" float vHk2BSScaleSC_BGSInventoryList;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSInventoryList;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSInventoryList;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSInventoryList()
 {
     float v = fHk2BSScaleSC_BGSInventoryList;
@@ -5200,7 +5200,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -5217,7 +5217,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b597c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSInventoryList {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSInventoryList()
 {
@@ -5225,7 +5225,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSInventor
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSInventoryList
 
 // @f4 0x142b597d0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSInventoryList()
 {
@@ -5233,7 +5233,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSInventory
 
 // @f4 0x142b597e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSInventoryList {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSInventoryList()
 {
@@ -5242,7 +5242,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSInventoryList(
 
 // @f4 0x142b597f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSInventoryList {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSInventoryList()
 {

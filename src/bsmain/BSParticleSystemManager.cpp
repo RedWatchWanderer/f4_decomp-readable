@@ -1184,7 +1184,7 @@ extern "C" bool BSParticleSystemManager_CheckEmitterRecurse(void* aObj, void* aO
 struct ObjVtbl
 {
     char pad000[0x10];
-    void* (*m_pfn10)(void* aSelf);  // 0x10
+    void* (*GetRTTI)(void* aSelf);  // 0x10
 };
 
 // The object.  src: reasoned name
@@ -1199,7 +1199,7 @@ bool BSParticleSystemManager_IsValidMasterParticleSystem(NiAVObject* apObject)
 {
     if (apObject != NULL)
     {
-        void* type = apObject->m_pVtbl->m_pfn10(apObject);
+        void* type = apObject->m_pVtbl->GetRTTI(apObject);
         if (type == BSMasterParticleSystem_ms_RTTI)
             return BSParticleSystemManager_CheckEmitterRecurse(apObject, apObject);
     }
@@ -2282,7 +2282,7 @@ struct NiParticles {
     unsigned int GetActiveVertexCount() const;
 };
 
-// src: reasoned; the inner object slot 41 value, widened. Name unknown.
+// src: reasoned; the inner object slot 41 value, widened.
 unsigned int NiParticles::GetActiveVertexCount() const
 {
     return m_spModelData->GetActiveVertexCount();
@@ -2491,7 +2491,7 @@ void init_ParticleSystemManagerLock() { BSReadWriteLock_ctor(&ParticleSystemMana
 
 // @f4 0x142bfe6f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSParticleSystemManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSParticleSystemManager()
 {
@@ -2517,7 +2517,7 @@ void atexit_BSParticleSystemManager_spInstance()
 }   // namespace ns_atexit_BSParticleSystemManager_spInstance
 
 // @f4 0x142bfe720
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AddQueueLock'
 
 void atexit_AddQueueLock()
 {

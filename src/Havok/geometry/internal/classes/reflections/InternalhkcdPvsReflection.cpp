@@ -110,7 +110,7 @@ struct AllocatorVtable
 {
     void* unk00;
     void* unk08;
-    void (*free)(void* allocator, void* object, uint32_t size);
+    void (*blockFree)(void* allocator, void* object, uint32_t size);
 };
 
 void hkcdStaticPvs_operator_delete(void* p)
@@ -120,7 +120,7 @@ void hkcdStaticPvs_operator_delete(void* p)
         ThreadContext* context = (ThreadContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = context->allocator;
         AllocatorVtable* vtable = *(AllocatorVtable**)allocator;
-        vtable->free(allocator, p, 0x70);
+        vtable->blockFree(allocator, p, 0x70);
     }
 }
 }   // namespace ns_hkcdStaticPvs_operator_delete

@@ -244,7 +244,7 @@ struct TESForm;
 // Virtual table of the tracked form; only the slot used here is named.
 struct TrackedFormVtbl {
     void* earlierSlots[46];
-    bool (*IsActive)(TESForm* form); // 170
+    bool (*IsBoundObject)(TESForm* form); // 170
 };
 
 // The globally tracked form.
@@ -261,7 +261,7 @@ bool TESObjectREFR_HasObjectId(void* owner, uint32_t formID, void* extra);
 bool IsTrackedFormActiveForOwner(void* arActor)
 {
     TESForm* pstimpak = StimpakObject_pForm;
-    if (pstimpak && pstimpak->vtable->IsActive(pstimpak) && TESObjectREFR_HasObjectId(arActor, pstimpak->iFormID, 0)) {
+    if (pstimpak && pstimpak->vtable->IsBoundObject(pstimpak) && TESObjectREFR_HasObjectId(arActor, pstimpak->iFormID, 0)) {
         return true;
     }
     return false;
@@ -397,7 +397,7 @@ namespace ns_ActorUtils_IsReconScopeTarget {
 // The sub-object's vtable: slot 1 takes the payload and a flag.  src: reasoned name
 struct SubVtbl {
     void* m_pad00;                                        // +0x00
-    void (*slot1)(void* self, void* pPayload, uint32_t uFlags);  // +0x08
+    void (*HasKeyword)(void* self, void* pPayload, uint32_t uFlags);  // +0x08
 };
 
 // The sub-object at +0x50.  src: reasoned name
@@ -426,7 +426,7 @@ void ActorUtils_IsReconScopeTarget(Actor* arActor)
     Target* pTarget = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(arActor);
 
     SubObject* pSub = &arActor->m_kSub50;
-    pSub->m_pVtable->slot1(pSub, pTarget->m_pFieldBF8, 0);
+    pSub->m_pVtable->HasKeyword(pSub, pTarget->m_pFieldBF8, 0);
 }
 }   // namespace ns_ActorUtils_IsReconScopeTarget
 
@@ -2253,13 +2253,13 @@ int ActorUtils_lambda_f26f4973_operator_call(void* apArg1)
 
 // @f4 0x140ca7b90  shared/tesforms/world/TESObjectREFR.h:1062
 namespace ns_ActorUtils_lambda_b7a29f16_operator_call {
-uint64_t BGSInventoryItem_IsEquipped_uint(uint64_t, uint32_t);
+uint64_t BGSInventoryItem_IsEquipped(uint64_t, uint32_t);
 uint64_t BGSInventoryItem_GetInstanceData(uint64_t, uint32_t);
 uint64_t BGSTypedFormValuePair_ForEachPair_ResistanceCollection(uint64_t, uint64_t);
 
 uint32_t ActorUtils_lambda_b7a29f16_operator_call(uint64_t self, uint64_t arItem)
 {
-    const uint64_t callResult211 = BGSInventoryItem_IsEquipped_uint(arItem, 0);
+    const uint64_t callResult211 = BGSInventoryItem_IsEquipped(arItem, 0);
     if (!(static_cast<uint8_t>(callResult211) == 0)) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t value381 = *reinterpret_cast<const uint64_t*>(arItem);
@@ -2286,10 +2286,10 @@ uint32_t ActorUtils_lambda_b7a29f16_operator_call(uint64_t self, uint64_t arItem
 
 // @f4 0x140ca7c30  shared/tesforms/world/TESObjectREFR.h:1062
 namespace ns_ActorUtils_lambda_bfa7a2eb_operator_call {
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
+extern "C" bool BGSInventoryItem_IsEquipped(void*, int);
 extern "C" int DamageResistanceCollector_operator_call(void*, void*);
 int ActorUtils_lambda_bfa7a2eb_operator_call(void** self, void* arItem) {
-    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+    if (BGSInventoryItem_IsEquipped(arItem, 0)) {
         return DamageResistanceCollector_operator_call(*self, arItem);
     }
     return 1;
@@ -2373,10 +2373,10 @@ extern "C" int32_t ActorUtils_lambda_acc8e3ff_operator_call(ActorUtils_lambda_a2
 }   // namespace ns_ActorUtils_lambda_acc8e3ff_operator_call
 
 // @f4 0x140ca7db0  shared/tesforms/world/TESObjectREFR.h:1072
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
+extern "C" bool BGSInventoryItem_IsEquipped(void*, int);
 extern "C" int ActorUtils_lambda_1d0727b0_operator_call(void*, void*);
 int ActorUtils_lambda_ba723688_operator_call(void** self, void* arItem) {
-    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+    if (BGSInventoryItem_IsEquipped(arItem, 0)) {
         return ActorUtils_lambda_1d0727b0_operator_call(*self, arItem);
     }
     return 1;
@@ -2757,11 +2757,11 @@ struct ElementList {
     Element* end() const { return base.size == 0 ? 0 : static_cast<Element*>(allocator.data) + base.size; }
 };
 
-extern bool BGSInventoryItem_IsEquipped_uint(Element* element, int flags);
+extern bool BGSInventoryItem_IsEquipped(Element* element, int flags);
 extern int DamageResistanceCollector_operator_call(void* context, Element* element);
 
 inline int Visit(Element* element, void** context) {
-    if (BGSInventoryItem_IsEquipped_uint(element, 0)) {
+    if (BGSInventoryItem_IsEquipped(element, 0)) {
         return DamageResistanceCollector_operator_call(*context, element);
     }
     return 1;
@@ -2825,11 +2825,11 @@ struct ElementList {
     Element* end() const { return base.size == 0 ? 0 : static_cast<Element*>(allocator.data) + base.size; }
 };
 
-extern bool BGSInventoryItem_IsEquipped_uint(Element* element, int flags);
+extern bool BGSInventoryItem_IsEquipped(Element* element, int flags);
 extern int ActorUtils_lambda_1d0727b0_operator_call(void* context, Element* element);
 
 inline int Visit(Element* element, void** context) {
-    if (BGSInventoryItem_IsEquipped_uint(element, 0)) {
+    if (BGSInventoryItem_IsEquipped(element, 0)) {
         return ActorUtils_lambda_1d0727b0_operator_call(*context, element);
     }
     return 1;
@@ -2891,7 +2891,7 @@ namespace BSContainer {
 
 extern "C" void BGSTypedFormValuePair_ForEachPair_ResistanceCollection(void* a, void* b);
 
-bool HasIndexedStackActivity(void const*, unsigned int);
+bool BGSInventoryItem_IsEquipped(void const*, unsigned int);
 
 class TBO_InstanceData {
 public:
@@ -2901,7 +2901,7 @@ public:
 
 struct ItemVTable {
     char pad[0x2b8];
-    TBO_InstanceData* (*getInst)(void* self);
+    TBO_InstanceData* (*GetBaseInstanceData)(void* self);
 };
 
 class TESBoundObject {
@@ -2935,13 +2935,13 @@ BSContainer::ForEachResult BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEa
     BGSInventoryItem* it = self->begin();
     BGSInventoryItem* last = self->end();
     for (; it != last; ++it) {
-        if (HasIndexedStackActivity(it, 0)) {
+        if (BGSInventoryItem_IsEquipped(it, 0)) {
             TESBoundObject* obj = it->pObject;
             void* target = functor.arFunctor;
             if (obj && obj->cFormType == 0x1d) {
                 TBO_InstanceData* data = it->GetInstanceData(0);
                 if (!data) {
-                    data = (obj->vt)->getInst(obj);
+                    data = (obj->vt)->GetBaseInstanceData(obj);
                 }
                 if (data) {
                     BGSTypedFormValuePair_ForEachPair_ResistanceCollection(target, data->pair);
@@ -3212,7 +3212,7 @@ struct TESObjectREFR {
 
 struct EntryVisitor;
 
-bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
+bool BGSInventoryItem_IsEquipped(LocalEntry* entry, void* filter) throw();
 uint32_t DamageResistanceCollector_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
@@ -3226,7 +3226,7 @@ void EntryOwner_VisitEntries(TESObjectREFR* owner, EntryVisitor* arFunctor)
     it.p = list->Begin();
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
-        if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
+        if (BGSInventoryItem_IsEquipped(it.p, 0)) {
             if (DamageResistanceCollector_operator_call(arFunctor, it.p) != 1)
                 break;
         }
@@ -3306,7 +3306,7 @@ struct TESObjectREFR {
 
 struct EntryVisitor;
 
-bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
+bool BGSInventoryItem_IsEquipped(LocalEntry* entry, void* filter) throw();
 uint32_t ActorUtils_lambda_1d0727b0_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
@@ -3320,7 +3320,7 @@ void EntryOwner_VisitEntries(TESObjectREFR* owner, EntryVisitor* arFunctor)
     it.p = list->Begin();
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
-        if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
+        if (BGSInventoryItem_IsEquipped(it.p, 0)) {
             if (ActorUtils_lambda_1d0727b0_operator_call(arFunctor, it.p) != 1)
                 break;
         }
@@ -4106,7 +4106,7 @@ struct ArmorData;
 struct ArmorDispatch
 {
     void (*operations[0x2b8 / sizeof(void*)])();
-    ArmorInstance* (*getDefaultInstance)(Armor* armor);
+    ArmorInstance* (*GetBaseInstanceData)(Armor* armor);
 };
 
 struct Armor
@@ -4140,7 +4140,7 @@ uint32_t ResistanceCollection_operator_call_BGSInventoryItem(ArmorVisitor* visit
     {
         ArmorInstance* pinstanceData = BGSInventoryItem_GetInstanceData(arEquippedItem, 0);
         if (!pinstanceData)
-            pinstanceData = pobj->dispatch->getDefaultInstance(pobj);
+            pinstanceData = pobj->dispatch->GetBaseInstanceData(pobj);
         if (pinstanceData)
             BGSTypedFormValuePair_ForEachPair_ResistanceCollection(visitor, pinstanceData->armorData);
     }
@@ -5425,7 +5425,7 @@ void init_bhkConvert_vHk2BSScaleSC_ActorUtils()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorUtils {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -5440,7 +5440,7 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorUtils
 
 // @f4 0x142bd7480
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorUtils()
 {
@@ -5448,7 +5448,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorUtils(
 
 // @f4 0x142bd7490
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorUtils()
 {
@@ -5457,7 +5457,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorUtils()
 
 // @f4 0x142bd74a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorUtils()
 {
@@ -5466,7 +5466,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorUtils()
 
 // @f4 0x142bd74b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorUtils()
 {

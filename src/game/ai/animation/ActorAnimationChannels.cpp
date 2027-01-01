@@ -428,7 +428,7 @@ public:
     virtual void unknown080();
     virtual void unknown088(int count, uint32_t* values);
     virtual void unknown090();
-    virtual void unknown098(void* source, uint32_t* values);
+    virtual void GetGraphVariableImpl(void* source, uint32_t* values);
 };
 
 struct Actor
@@ -439,7 +439,7 @@ struct Actor
 
 void ActorDirectionChannel_Actor_float_Reset(uint32_t* target, Actor* arActorC)
 {
-    arActorC->object.unknown098(FixedStrings_strDirection, target);
+    arActorC->object.GetGraphVariableImpl(FixedStrings_strDirection, target);
     arActorC->object.unknown088(2, target + 1);
 }
 }   // namespace ns_ActorDirectionChannel_Actor_float_Reset
@@ -590,7 +590,7 @@ public:
     virtual void unknown080();
     virtual void unknown088(int count, uint32_t* values);
     virtual void unknown090();
-    virtual void unknown098(void* source, uint32_t* values);
+    virtual void GetGraphVariableImpl(void* source, uint32_t* values);
 };
 
 struct Actor
@@ -601,7 +601,7 @@ struct Actor
 
 void ActorDirectionDegreesChannel_Actor_float_Reset(uint32_t* target, Actor* arActorC)
 {
-    arActorC->object.unknown098(FixedStrings_strDirection, target);
+    arActorC->object.GetGraphVariableImpl(FixedStrings_strDirection, target);
     arActorC->object.unknown088(2, target + 1);
 }
 }   // namespace ns_ActorDirectionDegreesChannel_Actor_float_Reset
@@ -2357,7 +2357,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 
 // @f4 0x142be6ea0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorAnimationChannels {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorAnimationChannels()
 {
@@ -2366,7 +2366,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorAnimat
 
 // @f4 0x142be6eb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorAnimationChannels {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorAnimationChannels()
 {
@@ -2375,7 +2375,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorAnimati
 
 // @f4 0x142be6ec0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorAnimationChannels {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorAnimationChannels()
 {
@@ -2384,7 +2384,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorAnimationCha
 
 // @f4 0x142be6ed0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorAnimationChannels {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorAnimationChannels()
 {

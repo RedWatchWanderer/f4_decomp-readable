@@ -66,7 +66,7 @@ struct ActorTravelVTable {
   void (*before90[90])();
   bool (*query90)(Actor *);
   void (*before249[158])();
-  void (*notify249)(Actor *);
+  void (*InitiateGetUpPackage)(Actor *);
 };
 inline const ActorTravelVTable *TravelMethods(Actor *actor) {
   return *reinterpret_cast<const ActorTravelVTable *const *>(actor);
@@ -180,8 +180,8 @@ public:
   virtual TESWorldSpace *GetWorldSpace() const;
   VF1(l10)
   virtual float GetRadius() const;
-  virtual bool unresolved_vfunc_l12() const;
-  virtual bool HasAngle() const;
+  virtual bool IsMobile() const;
+  virtual bool GetPathingShouldOrientAtEnd() const;
   VF1(l14)
   virtual float GetAngleTolerance() const;
   VF1(l16) VF1(l17)
@@ -418,7 +418,7 @@ void BGSProcedureTravelExecState::ProcessHigh(BGSProcessContext &arContext, bool
         return;
       }
       if (Actor_IsInSittingSleepingState(pactor, false)) {
-        TravelMethods(pactor)->notify249(pactor);
+        TravelMethods(pactor)->InitiateGetUpPackage(pactor);
         return;
       }
       if (!Actor_IsInSittingSleepingState(pactor, false)) {
@@ -430,7 +430,7 @@ void BGSProcedureTravelExecState::ProcessHigh(BGSProcessContext &arContext, bool
                 Actor_InitiateLandingPackage(pactor, pdestRef, false, bSearchForLandingSite, false, false);
                 bTriggeredLandingProcedure = true;
               } else {
-                TravelMethods(pactor)->notify249(pactor);
+                TravelMethods(pactor)->InitiateGetUpPackage(pactor);
               }
             }
           } else if (pPackLocData) {
@@ -448,7 +448,7 @@ void BGSProcedureTravelExecState::ProcessHigh(BGSProcessContext &arContext, bool
               Actor_BuildRequest_TESObjectCELL(pactor, spRequest, *pDestination->GetLocation(), pDestination->GetCell(),
                             pDestination->GetWorldSpace(), fradius, 0, false);
             }
-            if (pDestination->HasAngle() && !bIgnoreHeading) {
+            if (pDestination->GetPathingShouldOrientAtEnd() && !bIgnoreHeading) {
               const float fangle = pDestination->GetAngle();
               spRequest->SetAngleToFace(fangle, pDestination->GetAngleTolerance());
             }
@@ -467,7 +467,7 @@ void BGSProcedureTravelExecState::ProcessHigh(BGSProcessContext &arContext, bool
       }
     }
     if (bpathing && !bdone && !bself && !Actor_IsInSittingSleepingState(pactor, false) && BGSAIOperationsMeter_CheckPermissionForPathing(BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter) &&
-        pDestination->unresolved_vfunc_l12()) {
+        pDestination->IsMobile()) {
       const NiPoint3 *plast = AIProcess_GetLastSeenLocation(pprocess);
       if (plast) {
         const bool bdestIsActor = spdestRef && AsActor(spdestRef);
@@ -485,7 +485,7 @@ void BGSProcedureTravelExecState::ProcessHigh(BGSProcessContext &arContext, bool
                           pDestination->GetWorldSpace(), fradius, 0, false);
             spRequest->SetGoalType(GetUseSoftRadius());
             spRequest->SetPreferPreferredPath(bPreferPreferredPath);
-            if (pDestination->HasAngle() && !bIgnoreHeading)
+            if (pDestination->GetPathingShouldOrientAtEnd() && !bIgnoreHeading)
               spRequest->SetAngleToFace(pDestination->GetAngle(), pDestination->GetAngleTolerance());
             if (TravelMethods(pactor)->query90(pactor) && pDestination->unresolved_vfunc_l20())
               spRequest->ucGoalClientData |= 0x10;
@@ -502,7 +502,7 @@ void BGSProcedureTravelExecState::ProcessHigh(BGSProcessContext &arContext, bool
       if (!Actor_IsPathing(pactor))
         BGSProcessContext_SetNodeSucceeded(&arContext);
     } else if (Actor_IsInSittingSleepingState(pactor, false)) {
-      TravelMethods(pactor)->notify249(pactor);
+      TravelMethods(pactor)->InitiateGetUpPackage(pactor);
     }
     if (bself) {
       if (!Actor_IsInSittingSleepingState(pactor, false))
@@ -513,7 +513,7 @@ void BGSProcedureTravelExecState::ProcessHigh(BGSProcessContext &arContext, bool
   }
   if (!AIProcess_GetPackageIdleDone(pprocess))
     AIProcess_ResetPackageIdleTimer(pprocess);
-  if (GetActorFlag22(pactor) && !bIgnoreHeading && pDestination->HasAngle() && istate == 0 &&
+  if (GetActorFlag22(pactor) && !bIgnoreHeading && pDestination->GetPathingShouldOrientAtEnd() && istate == 0 &&
       !AIProcess_GetForceRotate(pprocess) && AIProcess_GetCurrentHeadTrackType(pactor->pCurrentProcess) == AIProcess::HEAD_TRACK_TYPE_DEFAULT) {
     Actor_RequestRotate(pactor, pDestination->GetAngle(), pDestination->GetAngleTolerance());
   }

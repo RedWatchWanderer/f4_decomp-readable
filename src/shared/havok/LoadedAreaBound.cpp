@@ -319,7 +319,7 @@ bhkWorld* TESObjectCELL_GetbhkWorld(void* key);
 void LoadedAreaBound_WarpBodiesNotOverlappingBound(LoadedAreaBound* link, void* payload);
 
 // Resolves the target on first use and applies the payload to it
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void LoadedAreaBound::CheckForDynamicBodiesOutsideBound()
 {
     if (!pWorld) {
@@ -2126,7 +2126,7 @@ void init_bhkConvert_vHk2BSScaleSC_LoadedAreaBound()
 
 // @f4 0x142b703f0
 namespace ns_atexit_LoadedAreaBound_BroadphaseExitSet {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LoadedAreaBound::BroadphaseExitSet'
 
 extern char LoadedAreaBound_BroadphaseExitSet_at_8;
 void BSTScatterTableBase_dtor_hknpBodyId_BSTSetKeyValuePolicy(void *object);
@@ -2138,7 +2138,7 @@ void atexit_LoadedAreaBound_BroadphaseExitSet() { BSTScatterTableBase_dtor_hknpB
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadedAreaBound {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2180,7 +2180,7 @@ void atexit_LoadedAreaBound_HitListS()
 }   // namespace ns_atexit_LoadedAreaBound_HitListS
 
 // @f4 0x142b704c0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LoadedAreaBound()
 {
@@ -2188,7 +2188,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LoadedAreaB
 
 // @f4 0x142b704d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LoadedAreaBound {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LoadedAreaBound()
 {
@@ -2197,7 +2197,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Loade
 
 // @f4 0x142b704e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LoadedAreaBound {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LoadedAreaBound()
 {
@@ -2206,7 +2206,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LoadedAreaBo
 
 // @f4 0x142b704f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LoadedAreaBound {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LoadedAreaBound()
 {
@@ -2214,7 +2214,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LoadedAreaBoun
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LoadedAreaBound
 
 // @f4 0x142b70500
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LoadedAreaBound()
 {

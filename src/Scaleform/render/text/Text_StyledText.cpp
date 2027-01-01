@@ -1522,7 +1522,7 @@ struct MemoryManagerVtbl
     void* unk48;
     void* unk50;
     void* unk58;
-    void (*unk60)(MemoryManager* self, void* block);
+    void (*Free)(MemoryManager* self, void* block);
 };
 
 struct ParagraphFormat
@@ -1548,7 +1548,7 @@ void Scaleform_Ptr_Scaleform_Render_Text_ParagraphFormat_dtor(Scaleform_Ptr_Scal
     {
         Scaleform_Render_Text_ParagraphFormat_dtor(block);
         MemoryManager* manager = Scaleform_Memory_pGlobalHeap;
-        manager->vtbl->unk60(manager, block);
+        manager->vtbl->Free(manager, block);
     }
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_ParagraphFormat_dtor
@@ -1579,7 +1579,7 @@ struct MemoryManagerVtbl
     void* unk48;
     void* unk50;
     void* unk58;
-    void (*unk60)(MemoryManager* self, void* block);
+    void (*Free)(MemoryManager* self, void* block);
 };
 
 struct TextFormat
@@ -1605,7 +1605,7 @@ void Scaleform_Ptr_Scaleform_Render_Text_TextFormat_dtor(Scaleform_Ptr_Scaleform
     {
         Scaleform_Render_Text_TextFormat_dtor(block);
         MemoryManager* manager = Scaleform_Memory_pGlobalHeap;
-        manager->vtbl->unk60(manager, block);
+        manager->vtbl->Free(manager, block);
     }
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_TextFormat_dtor
@@ -2079,7 +2079,7 @@ struct MemoryManagerVtbl
     void* unk48;
     void* unk50;
     void* unk58;
-    void (*unk60)(LocalMemoryManager* self, void* block);
+    void (*Free)(LocalMemoryManager* self, void* block);
 };
 
 struct Scaleform_Render_Text_ParagraphFormat
@@ -2107,7 +2107,7 @@ Scaleform_Ptr_Scaleform_Render_Text_ParagraphFormat* Scaleform_Ptr_Scaleform_Ren
     if (previous != 0 && --previous->RefCount == 0)
     {
         Scaleform_Render_Text_ParagraphFormat_dtor(reinterpret_cast<RefCountedBlock*>(previous));
-        (*reinterpret_cast<LocalMemoryManager**>(&Scaleform_Memory_pGlobalHeap))->vtbl->unk60((*reinterpret_cast<LocalMemoryManager**>(&Scaleform_Memory_pGlobalHeap)), previous);
+        (*reinterpret_cast<LocalMemoryManager**>(&Scaleform_Memory_pGlobalHeap))->vtbl->Free((*reinterpret_cast<LocalMemoryManager**>(&Scaleform_Memory_pGlobalHeap)), previous);
     }
 
     handle->pObject = psrc;
@@ -2193,7 +2193,7 @@ struct MemoryManagerVtbl
     void* unk48;
     void* unk50;
     void* unk58;
-    void (*unk60)(LocalMemoryManager* self, void* block);
+    void (*Free)(LocalMemoryManager* self, void* block);
 };
 
 struct Scaleform_Render_Text_TextFormat
@@ -2221,7 +2221,7 @@ Scaleform_Ptr_Scaleform_Render_Text_TextFormat* Scaleform_Ptr_Scaleform_Render_T
     if (previous != 0 && --previous->RefCount == 0)
     {
         Scaleform_Render_Text_TextFormat_dtor(reinterpret_cast<RefCountedBlock*>(previous));
-        (*reinterpret_cast<LocalMemoryManager**>(&Scaleform_Memory_pGlobalHeap))->vtbl->unk60((*reinterpret_cast<LocalMemoryManager**>(&Scaleform_Memory_pGlobalHeap)), previous);
+        (*reinterpret_cast<LocalMemoryManager**>(&Scaleform_Memory_pGlobalHeap))->vtbl->Free((*reinterpret_cast<LocalMemoryManager**>(&Scaleform_Memory_pGlobalHeap)), previous);
     }
 
     handle->pObject = psrc;
@@ -3853,7 +3853,7 @@ struct MemoryManagerVtbl
     void* unk48;
     void* unk50;
     void* unk58;
-    void (*unk60)(LocalMemoryManager* self, void* block);
+    void (*Free)(LocalMemoryManager* self, void* block);
 };
 
 struct ParagraphFormat
@@ -3887,11 +3887,11 @@ Paragraph* Scaleform_Render_Text_Paragraph_scalar_deleting_dtor(Paragraph* objec
     if (block != 0 && --block->RefCount == 0)
     {
         Scaleform_Render_Text_ParagraphFormat_dtor(reinterpret_cast<RefCountedBlock*>(block));
-        (*reinterpret_cast<LocalMemoryManager**>(&Scaleform_Memory_pGlobalHeap))->vtbl->unk60((*reinterpret_cast<LocalMemoryManager**>(&Scaleform_Memory_pGlobalHeap)), block);
+        (*reinterpret_cast<LocalMemoryManager**>(&Scaleform_Memory_pGlobalHeap))->vtbl->Free((*reinterpret_cast<LocalMemoryManager**>(&Scaleform_Memory_pGlobalHeap)), block);
     }
 
     if (flags & 1)
-        (*reinterpret_cast<LocalMemoryManager**>(&Scaleform_Memory_pGlobalHeap))->vtbl->unk60((*reinterpret_cast<LocalMemoryManager**>(&Scaleform_Memory_pGlobalHeap)), object);
+        (*reinterpret_cast<LocalMemoryManager**>(&Scaleform_Memory_pGlobalHeap))->vtbl->Free((*reinterpret_cast<LocalMemoryManager**>(&Scaleform_Memory_pGlobalHeap)), object);
 
     return object;
 }
@@ -4109,7 +4109,7 @@ public:
     virtual void unknown038();
     virtual void unknown040();
     virtual void unknown048();
-    virtual Paragraph* unknown050(uint32_t size, uint32_t alignment);
+    virtual Paragraph* Alloc(uint32_t size, uint32_t alignment);
 };
 
 class Allocator
@@ -4128,7 +4128,7 @@ using namespace Scaleform::Render::Text;
 
 Paragraph* Scaleform_Render_Text_Allocator_AllocateParagraph_Text_StyledText(Allocator* object)
 {
-    Paragraph* paragraph = object->pHeap->unknown050(0x48, 0);
+    Paragraph* paragraph = object->pHeap->Alloc(0x48, 0);
     if (paragraph != NULL)
     {
         paragraph->Text_pText = 0;
@@ -4295,7 +4295,7 @@ struct LocalStyledText {
 };
 
 struct RecycleContext { void** vtable; };
-struct RecycleVTable { void* pad00[0x60 / 8]; void (*recycle)(void*, void*); };
+struct RecycleVTable { void* pad00[0x60 / 8]; void (*Free)(void*, void*); };
 
 } } }
 
@@ -4309,6 +4309,22 @@ extern "C" {
 }
 
 struct ParagraphPtrWrapper { Scaleform::Render::Text::LocalParagraph* pPara; };
+
+namespace Scaleform {
+struct MemoryHeap {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void* Alloc(uint32_t, uint32_t);
+};
+}
 
 // src: PC_PDB_2019 0x142278400
 Scaleform::Render::Text::LocalParagraph* STyledText_AppendNewParagraph(
@@ -4328,9 +4344,8 @@ Scaleform::Render::Text::LocalParagraph* STyledText_AppendNewParagraph(
 
     LocalAllocator* allocator = Scaleform_Render_Text_StyledText_GetAllocator(self);
     void* heap = *(void**)((uint8_t*)allocator + 0x30);
-    void** heapVtable = *(void***)heap;
     LocalParagraph* newParagraph = (LocalParagraph*)
-        ((void* (*)(void*, uint32_t, uint32_t))heapVtable[0x50 / 8])(heap, 0x48, 0);
+        reinterpret_cast<Scaleform::MemoryHeap*>(heap)->Alloc(0x48, 0);
     LocalParagraph* allocated = newParagraph;
     if (allocated)
     {
@@ -4369,10 +4384,10 @@ Scaleform::Render::Text::LocalParagraph* STyledText_AppendNewParagraph(
             if (--fmt->RefCount == 0)
             {
                 Scaleform_Render_Text_ParagraphFormat_dtor(fmt);
-                ((RecycleVTable*)Scaleform_Memory_pGlobalHeap->vtable)->recycle(Scaleform_Memory_pGlobalHeap, fmt);
+                ((RecycleVTable*)Scaleform_Memory_pGlobalHeap->vtable)->Free(Scaleform_Memory_pGlobalHeap, fmt);
             }
         }
-        ((RecycleVTable*)Scaleform_Memory_pGlobalHeap->vtable)->recycle(Scaleform_Memory_pGlobalHeap, newParagraph);
+        ((RecycleVTable*)Scaleform_Memory_pGlobalHeap->vtable)->Free(Scaleform_Memory_pGlobalHeap, newParagraph);
     }
 
     LocalParagraph* result = ((ParagraphPtrWrapper*)self->Paragraphs_Data_Data)[self->Paragraphs_Data_Size - 1].pPara;
@@ -7632,11 +7647,11 @@ void Paragraph::FreeText()
 }   // namespace ns_Scaleform_Render_Text_Paragraph_FreeText
 
 // @f4 0x14227a9b0  Scaleform/render/text/Text_StyledText.h:237
-void Scaleform_Render_Text_Paragraph_CharactersIterator_ctor(void*, void*);
+void Scaleform_Render_Text_Paragraph_CharactersIterator_ctor(void*, void*, unsigned __int64);
 
-void* Scaleform_Render_Text_Paragraph_GetCharactersIterator(void* apArg1, void* apArg2)
+void* Scaleform_Render_Text_Paragraph_GetCharactersIterator(void* apArg1, void* apArg2, unsigned __int64 index)
 {
-    Scaleform_Render_Text_Paragraph_CharactersIterator_ctor(apArg2, apArg1);
+    Scaleform_Render_Text_Paragraph_CharactersIterator_ctor(apArg2, apArg1, index);
     return apArg2;
 }
 
@@ -12817,7 +12832,7 @@ struct MemoryHeap {
     virtual void s9();
     virtual void s10();
     virtual void s11();
-    virtual void s12(__int64);
+    virtual void Free(__int64);
 };
 
 extern unsigned char Scaleform_Memory_pGlobalHeap[];
@@ -12853,7 +12868,7 @@ void Scaleform_RangeDataArray_SetRange_Ptr_Render_Text_TextFormat_ArrayLH_int64(
             Scaleform_Render_Text_TextFormat_dtor((__int64)(releasedPtr));
             manager = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
             releaseArg = (__int64)(oldPtr);
-            return ((MemoryHeap*)(manager))->s12((__int64)(releaseArg));
+            return ((MemoryHeap*)(manager))->Free((__int64)(releaseArg));
         }
     }
     return;
@@ -12879,7 +12894,7 @@ struct MemoryHeap {
     virtual void unk38() = 0;
     virtual void unk40() = 0;
     virtual void unk48() = 0;
-    virtual char* unk50(size_t size, uint32_t flags) = 0;
+    virtual char* Alloc(size_t size, uint32_t flags) = 0;
     virtual char* Realloc(char* oldData, size_t size) = 0;
 };
 
@@ -12908,7 +12923,7 @@ void Scaleform_Render_Text_Paragraph_TextBuffer_SetString_char(TextBuffer* buffe
     if (buffer->Allocated < count) {
         char* newData;
         if (buffer->pText == 0)
-            newData = pallocator->pHeap->unk50(count * 2, 0);
+            newData = pallocator->pHeap->Alloc(count * 2, 0);
         else
             newData = Scaleform_Memory_pGlobalHeap->Realloc(buffer->pText, count * 2);
         buffer->pText = newData;

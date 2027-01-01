@@ -812,7 +812,7 @@ struct BSGFxDisplayObjectScopedUpdate {
 };
 
 // Updates the cached value when it changes by more than the tolerance.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSGFxDisplayObjectScopedUpdate::SetRotation(float degrees)
 {
     if (Abs(degrees - (float)BeginningDisplayInfo_Rotation) > 0.0001f) {

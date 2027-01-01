@@ -1731,8 +1731,8 @@ public:
     virtual void GetObjectType();
     virtual void SaveGame();
     virtual void LoadGame();
-    virtual void SetCombatPath(CombatPath* apCombatPath);
-    virtual void OnStateChanged(CombatPath* apCombatPath);
+    virtual void Init(CombatPath* apCombatPath);
+    virtual void Start(CombatPath* apCombatPath);
 
     NiPointer<CombatPathController> spNextController;
 };
@@ -1766,9 +1766,9 @@ void CombatPath::AddPathController(CombatPathController* apPathController) {
                 pController = pController->spNextController;
             pController->spNextController = apPathController;
         }
-        apPathController->SetCombatPath(this);
+        apPathController->Init(this);
         if (eState >= STATE_1 && eState <= STATE_4)
-            apPathController->OnStateChanged(this);
+            apPathController->Start(this);
     }
 }
 }   // namespace ns_CombatPath_AddPathController
@@ -2139,7 +2139,7 @@ extern "C" float CombatPath_CalculateSpeed(void* aSelf, int aValue);
 struct OwnerVtbl
 {
     char pad000[0x68];
-    void (*m_pfn68)(void* aSelf, float aValue);  // 0x68
+    void (*SetSpeed)(void* aSelf, float aValue);  // 0x68
 };
 
 // The owner object.  src: reasoned name
@@ -2152,11 +2152,11 @@ struct CombatPath
 };
 
 // Passes the computed value to the owner's virtual function.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void CombatPath::ResetSpeed()
 {
     float fspeed = CombatPath_CalculateSpeed(this, eSpeed);
-    m_pVtbl->m_pfn68(this, fspeed);
+    m_pVtbl->SetSpeed(this, fspeed);
 }
 }   // namespace ns_CombatPath_ResetSpeed
 
@@ -2354,7 +2354,7 @@ struct CombatController;
 struct CombatControllerOperations
 {
     void (*reserved[17])();
-    CombatSettings* (*getSettings)(CombatController*);
+    CombatSettings* (*GetRequest)(CombatController*);
 };
 
 struct CombatSettings
@@ -2372,7 +2372,7 @@ struct CombatController
 
 void CombatController::CombatPath_SetSearchDistance(float afDistance)
 {
-    operations->getSettings(this)->responseTime = afDistance;
+    operations->GetRequest(this)->responseTime = afDistance;
 }
 }   // namespace ns_CombatPath_SetSearchDistance
 
@@ -3732,7 +3732,7 @@ struct BSTSmartPointer_CombatPathingRequest
 struct PathingStreamDispatch
 {
     void* priorSlots[12];
-    void (*writeRoot)(PathingStream* stream, BSTSmartPointer_CombatPathingRequest* root);
+    void (*DoWritePathingRequest)(PathingStream* stream, BSTSmartPointer_CombatPathingRequest* root);
 };
 
 struct PathingStream
@@ -3772,7 +3772,7 @@ void CombatPathRequestHover::SaveGame(PathBuffer* apSaveGameBuffer) const
         PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
         BSTSmartPointer_CombatPathingRequest root;
         root.Attach(this->spRequest);
-        stream.dispatchTable->writeRoot(&stream, &root);
+        stream.dispatchTable->DoWritePathingRequest(&stream, &root);
         root.Release();
         PathingStreamSaveGame_dtor(&stream);
     }
@@ -5427,7 +5427,7 @@ enum AVOID_NODE_TYPE {};
 }
 bool CombatPathManager_QueuePath(uint8_t *self,uint8_t *a1, uint8_t *a2);
 
-extern uint8_t IMovementSetGoal_TypeString;
+extern BSFixedString IMovementSetGoal_TypeString;
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint8_t *, uint8_t *);
 uint8_t * Actor_QMovementControllerNPC(uint8_t *);
 bool CombatPathManager_QueueRequest(uint8_t *, uint8_t *, uint8_t *);
@@ -5456,7 +5456,7 @@ bool CombatPathManager_QueuePath(uint8_t *self,uint8_t *apPath, uint8_t *arspReq
     v2 = spactor[0];
     if (spactor[0] != (uint8_t *)0x0) {
         movementControllerNPC = Actor_QMovementControllerNPC(spactor[0]);
-        v7 = (int64_t *)(*(MovementControllerNPC **)movementControllerNPC)->GetInterface(*(const BSFixedString *)&IMovementSetGoal_TypeString);
+        v7 = (int64_t *)(*(MovementControllerNPC **)movementControllerNPC)->GetInterface(IMovementSetGoal_TypeString);
         if (v7 != (int64_t *)0x0) {
             ((BSPathingRequest *)(*(uint8_t **)arspRequest))->RemoveAvoidNodes((BSPathingAvoidNode::AVOID_NODE_TYPE)(2));
             (*(void (**)(int64_t *, uint8_t *))(*v7 + 0x10))(v7,arspRequest);
@@ -6272,7 +6272,7 @@ struct NiRefObject {
 };
 struct vc2 {
     virtual void s0();
-    virtual __int64 s1();
+    virtual __int64 DeleteThis();
 };
 
 extern unsigned char real_bf800000[];
@@ -6427,7 +6427,7 @@ void CombatAnimatedPath_Update(__int64 self)
         t37 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
         if (t37 == (unsigned int)0) {
             v1144 = (__int64)(*(__int64*)((char*)(v1141)));
-            v1016 = (__int64)((vc2*)(v1141))->s1();
+            v1016 = (__int64)((vc2*)(v1141))->DeleteThis();
         }
     }
     L1411df53a:;
@@ -7166,7 +7166,7 @@ struct CombatPath {
     void ForEachPathController(void** value);
 };
 
-// Visits every node of the owner's list with the value held by the argument.  src: reasoned name
+// Visits every node of the owner's list with the value held by the argument.  src: PDB 1.10.155 (name)
 void CombatPath::ForEachPathController(void** arFunctor)
 {
     CombatPathController* pcurrentPathController = spPathController;
@@ -7869,7 +7869,7 @@ SharedPtr& SharedPtr::BSTSmartPointer_operator_assign_CombatPath(const SharedPtr
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -7890,7 +7890,7 @@ RefCell42a* NiPointer_CombatPathController_operator_assign(RefCell42a* self, Ref
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -9221,7 +9221,7 @@ struct PathRootRef
 struct PathingStreamDispatch
 {
     void* priorSlots[12];
-    void (*writeRoot)(PathingStream* stream, PathRootRef* root);
+    void (*DoWritePathingRequest)(PathingStream* stream, PathRootRef* root);
 };
 
 struct PathingStream
@@ -9240,7 +9240,7 @@ void CombatPathRequest_CombatPathingRequestAdapter_SaveGame(const PathRootRef& s
     PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
     PathRootRef root;
     root.Attach(source);
-    stream.dispatchTable->writeRoot(&stream, &root);
+    stream.dispatchTable->DoWritePathingRequest(&stream, &root);
     root.Release();
     PathingStreamSaveGame_dtor(&stream);
 }
@@ -9257,7 +9257,7 @@ struct Handler;
 
 struct HandlerVtable {
     void* slots[12];
-    void (*invoke)(Handler* handler, CombatPathingRequest** reference);
+    void (*DoWritePathingRequest)(Handler* handler, CombatPathingRequest** reference);
 };
 
 struct Handler {
@@ -9269,18 +9269,18 @@ struct Holder {
     CombatPathingRequest* reference;
 };
 
-void PathingStreamSaveGame_ctor(Handler* handler);
+void PathingStreamSaveGame_ctor(Handler* handler, BGSSaveGameBuffer*);
 void PathingStreamSaveGame_dtor(Handler* handler);
 
 // Builds a handler and invokes it with a counted reference to the holder's object.
-void CombatPathRequest_CombatPathingRequestMultiGoal_SaveGame(Holder* holder)
+void CombatPathRequest_CombatPathingRequestMultiGoal_SaveGame(Holder* holder, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     Handler stream;
-    PathingStreamSaveGame_ctor(&stream);
+    PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
-    stream.vtable->invoke(&stream, &reference);
+    stream.vtable->DoWritePathingRequest(&stream, &reference);
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
@@ -9872,7 +9872,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatPath()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPath {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -9888,7 +9888,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bed7f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPath {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPath()
 {
@@ -9897,7 +9897,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPath(
 
 // @f4 0x142bed800
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPath {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPath()
 {
@@ -9906,7 +9906,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPath()
 
 // @f4 0x142bed810
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatPath {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatPath()
 {
@@ -9915,7 +9915,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatPath()
 
 // @f4 0x142bed820
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPath {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPath()
 {
@@ -9923,7 +9923,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPath()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPath
 
 // @f4 0x142bed830
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'registerCombatAnimatedPath'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatAnimatedPath;

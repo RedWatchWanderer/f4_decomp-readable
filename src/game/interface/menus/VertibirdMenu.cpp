@@ -55,10 +55,11 @@ bool VertibirdMenu_lambda_4b841932_operator_call(void* context, ManagedObject* c
 }   // namespace ns_VertibirdMenu_lambda_4b841932_operator_call
 
 // @f4 0x140be9740  game/interface/menus/VertibirdMenu.cpp:58
+// src: PDB 1.10.155 name VertibirdMenu::MapCodeObjectFunctions.
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void* target, const char* name, int argument);
 
 // Calls SWFToCodeFunctionHandler_MapCodeMethodToASFunction on target with the name "Land" and 0.  src: STRING "Land"
-void CallLand(void* target)
+void VertibirdMenu_MapCodeObjectFunctions(void* target)
 {
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(target, "Land", 0);
 }

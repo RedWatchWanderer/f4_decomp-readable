@@ -10,5 +10,5 @@ struct Sink {
     virtual void Unknown04();
     virtual void Unknown05();
     virtual void Unknown06();
-    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
+    virtual void RegisterObjectType(uint32_t id, const char* name) = 0;  // vtable +0x38
 };

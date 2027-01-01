@@ -734,12 +734,12 @@ extern "C" void* TESForm_SetFormRetainsID(void* self, uint8_t flag);
 
 struct VTable {
     uint64_t unk_field_1[12];
-    void* (__fastcall* func60)(void* self, uint32_t size, void* arg);
+    void* (__fastcall* GetObjectForHandle)(void* self, uint32_t size, void* arg);
 };
 
 struct VTable2 {
     uint64_t unk_field_2[51];
-    void* (__fastcall* func198)(void* self);
+    void* (__fastcall* GetObjectHandlePolicy)(void* self);
 };
 
 struct ObjectBindPolicy {
@@ -751,9 +751,9 @@ extern "C" void* GameScript_ObjectBindPolicy_PostBindObject(ObjectBindPolicy* se
 {
     void* inner = self->pVM;
     VTable2* vt2 = *reinterpret_cast<VTable2**>(inner);
-    void* robjHandlePolicy = vt2->func198(inner);
+    void* robjHandlePolicy = vt2->GetObjectHandlePolicy(inner);
     VTable* vt = *reinterpret_cast<VTable**>(robjHandlePolicy);
-    void* prefr = vt->func60(robjHandlePolicy, 0x40, aCObjHandle);
+    void* prefr = vt->GetObjectForHandle(robjHandlePolicy, 0x40, aCObjHandle);
     if (prefr != nullptr) {
         return TESForm_SetFormRetainsID(prefr, 1);
     }
@@ -1072,7 +1072,7 @@ struct IVMObjectBindInterface;
 struct DispatcherOperations
 {
     void (*reserved[10])();
-    void (*dispatch)(IVMObjectBindInterface*, ScriptContext*, const PreparedArguments*, uint32_t, bool);
+    void (*InitObjectProperties)(IVMObjectBindInterface*, ScriptContext*, const PreparedArguments*, uint32_t, bool);
 };
 
 struct IVMObjectBindInterface
@@ -1109,7 +1109,7 @@ void ObjectBindPolicy::GameScript_ObjectBindPolicy_ResolveProperties_MergedBound
     uint32_t uinonConvertedProperties = 0;
 
     operations->prepare(this, auiCObjTarget, akBoundScript, abPostSaveConstOnly, &kproperties, &uinonConvertedProperties);
-    pBindInterface->operations->dispatch(pBindInterface, akObject, &kproperties, uinonConvertedProperties, !abPostSaveConstOnly);
+    pBindInterface->operations->InitObjectProperties(pBindInterface, akObject, &kproperties, uinonConvertedProperties, !abPostSaveConstOnly);
     BSTScatterTableBase_dtor_Variable(&kproperties.table);
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_ResolveProperties_MergedBoundScript
@@ -4705,11 +4705,11 @@ BSTDefaultScrapScatterTable* BSTDefaultScrapScatterTable_ctor_BSScript_BoundScri
 
 // @f4 0x141322d60  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_BSFixedString_BSScript_Variable_ctor_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_BSFixedString_BSScript_Variable_ctor_uint(void* apThis)
+void* BSTDefaultScrapScatterTable_BSFixedString_BSScript_Variable_ctor_uint(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_BSFixedString_BSScript_Variable_ctor_uint
@@ -4779,12 +4779,12 @@ InitObject* BSTHashMapBase_ctor_BSFixedString_BSScript_BoundScript_BGSGameScript
 
 // @f4 0x141322e40  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_BSFixedString_BSScript_Variable_BSTDefaultScrapScatterTable_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_BSFixedString_BSScript_Variable_BSTDefaultScrapScatterTable_uint(void* apArg1)
+void* BSTHashMapBase_ctor_BSFixedString_BSScript_Variable_BSTDefaultScrapScatterTable_uint(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSFixedString_BSScript_Variable_BSTDefaultScrapScatterTable_uint
@@ -5187,12 +5187,12 @@ InitObject* BSTScrapHashMap_BSFixedString_BSScript_BoundScript_SimpleValue_ctor_
 
 // @f4 0x141323330  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_BSFixedString_BSScript_Variable_ctor_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(void*, unsigned int);
 
-void* BSTScrapHashMap_BSFixedString_BSScript_Variable_ctor_uint(void* apArg1)
+void* BSTScrapHashMap_BSFixedString_BSScript_Variable_ctor_uint(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_BSFixedString_BSScript_Variable_ctor_uint
@@ -7966,8 +7966,8 @@ int GameScript_ConvertPropertyFunctor_QNonConvertedProperties(const UnknownRecor
 }
 
 // @f4 0x141325c40  bsscript/BSScriptBoundScript.h:172
-// src: reasoned - returns a 32-byte record address after a 24-byte prefix.
-unsigned char* GetRecord32Address(unsigned char* base, unsigned int index)
+// src: PDB 1.10.155 name BSScript::BoundScript::QProperty; description (ours): returns a 32-byte record address after a 24-byte prefix.
+unsigned char* BSScript_BoundScript_QProperty(unsigned char* base, unsigned int index)
 {
     return base + (static_cast<unsigned __int64>(index) * 32 + 24);
 }
@@ -8775,7 +8775,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bf7500
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptObjectBindPolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptObjectBindPolicy;
 void BSFixedString_dtor(void *object);
@@ -8785,7 +8785,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptObjectBindPolicy() 
 
 // @f4 0x142bf7510
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptObjectBindPolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptObjectBindPolicy;
 void BSFixedString_dtor(void *object);
@@ -8795,7 +8795,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptObjectBindPolicy() 
 
 // @f4 0x142bf7520
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptObjectBindPolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSGameScriptObjectBindPolicy;
 void BSFixedString_dtor(void *object);
@@ -8805,7 +8805,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptObjectBindPolicy() { B
 
 // @f4 0x142bf7530
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptObjectBindPolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSGameScriptObjectBindPolicy;
 void BSFixedString_dtor(void *object);
@@ -8815,7 +8815,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptObjectBindPolicy() { 
 
 // @f4 0x142bf7540
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptObjectBindPolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptObjectBindPolicy;
 void BSFixedString_dtor(void *object);

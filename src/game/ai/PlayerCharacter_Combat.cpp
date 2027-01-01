@@ -1696,7 +1696,7 @@ struct PlayerCharacter
 struct PlayerCharacterVTable
 {
     uint8_t pad00[0x508];
-    void* (*unk508)(PlayerCharacter* self, bool flag);
+    void* (*GetBiped)(PlayerCharacter* self, bool flag);
 };
 
 void Actor_DetachArrow(PlayerCharacter* self, void* anim, BGSEquipIndex aEquipIndex);
@@ -1705,10 +1705,10 @@ void Actor_DetachArrow(PlayerCharacter* self, void* anim, BGSEquipIndex aEquipIn
 void PlayerCharacter::DetachArrow(BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> const& __formal, BGSEquipIndex aEquipIndex)
 {
     PlayerCharacterVTable* vtable = *(PlayerCharacterVTable**)this;
-    void* anim = vtable->unk508(this, false);
+    void* anim = vtable->GetBiped(this, false);
     Actor_DetachArrow(this, anim, aEquipIndex);
     vtable = *(PlayerCharacterVTable**)this;
-    anim = vtable->unk508(this, true);
+    anim = vtable->GetBiped(this, true);
     Actor_DetachArrow(this, anim, aEquipIndex);
 }
 }   // namespace ns_PlayerCharacter_DetachArrow
@@ -1831,8 +1831,8 @@ extern "C" void PlayerCharacter_AddLastOneHandItem(void* rcx, void* rdx)
 }
 
 // @f4 0x140effa80  game/ai/PlayerCharacter_Combat.cpp:1934
-// src: REASONED returns the address of the indexed entry in the referenced array.
-const uint64_t* GetQwordArrayEntryAtC98Stride28(const uint64_t* const* fields, uint32_t index) {
+// src: PDB 1.10.155 name PlayerCharacter::GetLastOneHandItem; description (ours): returns the address of the indexed entry in the referenced array.
+const uint64_t* PlayerCharacter_GetLastOneHandItem(const uint64_t* const* fields, uint32_t index) {
     return fields[403] + static_cast<size_t>(index) * 5;
 }
 
@@ -3087,7 +3087,7 @@ void PlayerMagnetismUtil_ActorTargetFinder_dtor(ActorTargetFinder* p) {
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -3108,7 +3108,7 @@ RefCell42a* NiPointer_ImageSpaceModifierInstanceDOF_operator_assign(RefCell42a* 
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3251,7 +3251,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 // @f4 0x142aabd80  bscore/BSTScatterTable.h:163
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -3459,7 +3459,7 @@ void init_bhkConvert_vHk2BSScaleSC_PlayerCharacter_Combat()
 // @f4 0x142be3a40
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3474,7 +3474,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be3aa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerCharacter_Combat {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerCharacter_Combat()
 {
@@ -3482,7 +3482,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerChara
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerCharacter_Combat
 
 // @f4 0x142be3ab0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerCharacter_Combat()
 {
@@ -3490,7 +3490,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Playe
 
 // @f4 0x142be3ac0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerCharacter_Combat {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerCharacter_Combat()
 {
@@ -3499,7 +3499,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerCharac
 
 // @f4 0x142be3ad0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PlayerCharacter_Combat {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PlayerCharacter_Combat()
 {
@@ -3508,7 +3508,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PlayerCharacter_C
 
 // @f4 0x142be3ae0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerCharacter_Combat {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerCharacter_Combat()
 {
@@ -3516,7 +3516,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerCharacte
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerCharacter_Combat
 
 // @f4 0x142be3af0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PlayerCharacter_Combat()
 {

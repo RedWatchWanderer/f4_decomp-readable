@@ -636,7 +636,6 @@ uint32_t NiStream::GetLinkIDFromObject(const NiObject* pkObject) const
 // @f4 0x141bb9fe0  gamebryo/corelibs/nimain/NiStream.cpp:458
 namespace ns_NiStream_ReadLinkID {
 struct NiStream;
-class NiBinaryStream;
 struct Local8;
 struct Type;
 struct Elem4_8;
@@ -646,25 +645,6 @@ struct NiStream
 	char pad00[0x398];
 	NiBinaryStream* m_pkIstr;
     void ReadLinkID();
-};
-
-class NiBinaryStream
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual unsigned __int64 DoRead(void*, unsigned int);
-	unsigned __int64 m_uiAbsoluteCurrentPos;
-    unsigned __int64 Read(void* apBuffer, unsigned auiBytes)
-    {
-        const unsigned __int64 uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
 };
 
 struct Local8
@@ -2057,12 +2037,13 @@ uint64_t NiStream::PreSaveObjectSizeTable()
 }   // namespace ns_NiStream_PreSaveObjectSizeTable
 
 // @f4 0x141bbb700  gamebryo/corelibs/nimain/NiStream.cpp:1276
+// src: PDB 1.10.155 name NiStream::SaveObjectSizeTable.
 struct OutStream3 {
     virtual void v0(); virtual void v1();
     virtual void Seek(uint64_t delta);
     virtual uint64_t GetPosition();
     virtual void v4(); virtual void v5();
-    virtual uint64_t v30(const uint32_t* val, uint32_t sz);
+    virtual uint64_t DoWrite(const uint32_t* val, uint32_t sz);
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -2075,13 +2056,13 @@ struct WriterObj {
     OutStream3* m_pkOstr;
 };
 
-bool write_u32_arr(WriterObj* self, uint64_t auiStartOffset) {
+bool NiStream_SaveObjectSizeTable(WriterObj* self, uint64_t auiStartOffset) {
     int64_t iOffsetFromCurrentPosition = (int64_t)(self->m_pkOstr->GetPosition() - auiStartOffset);
     self->m_pkOstr->Seek((uint64_t)(-iOffsetFromCurrentPosition));
     for (uint32_t ui = 0; ui < self->m_kObjectSizes_m_uiSize; ++ui) {
         uint32_t val = self->m_kObjectSizes_m_pBase[ui];
         OutStream3* s = self->m_pkOstr;
-        s->m_uiAbsoluteCurrentPos += s->v30(&val, 4);
+        s->m_uiAbsoluteCurrentPos += s->DoWrite(&val, 4);
     }
     return true;
 }
@@ -2089,23 +2070,6 @@ bool write_u32_arr(WriterObj* self, uint64_t auiStartOffset) {
 // @f4 0x141bbb7a0  gamebryo/corelibs/nimain/NiStream.cpp:788
 namespace ns_NiStream_LoadObjectSizeTable {
 // BSStream slot 22: reads one 32-bit value per entry into a counted array.
-
-struct NiBinaryStream
-{
-    virtual void v00();
-    virtual void v01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual size_t DoRead(void* buffer, size_t bytes);
-    size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 struct CountedArray
 {
@@ -2184,7 +2148,7 @@ struct NiStream
 };
 
 // Resets the sub-object under the global lock.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void NiStream::FreeLoadData()
 {
     EnterCriticalSection(NiStream_ms_kCleanupCriticalSection);
@@ -6183,7 +6147,7 @@ public:
     bool m_bCopy;                      // 20
 };
 
-// src: reasoned name (Gamebryo NiTStringTemplateMap::SetValue)
+// src: PDB 1.10.155 (name) (Gamebryo NiTStringTemplateMap::SetValue)
 void NiTStringTemplateMap::SetValue(NiTMapItem* pkItem, const char* pcKey, CreateFunction val)
 {
     if (m_bCopy)

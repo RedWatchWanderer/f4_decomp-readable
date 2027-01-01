@@ -26,6 +26,9 @@
 #include "layout/ResourceId.h"
 #include "layout/StringDH.h"
 
+namespace Scaleform { namespace GFx { class Resource; } }
+namespace Scaleform { namespace GFx { class ResourceHandle; } }
+
 namespace Scaleform { namespace GFx { class LoadProcess; } }
 
 namespace Scaleform { namespace GFx { struct TagInfo; } }
@@ -129,7 +132,7 @@ struct MemoryHeap {
     virtual void s7();
     virtual void s8();
     virtual void s9();
-    virtual __int64 s10(int, int);
+    virtual __int64 Alloc(int, int);
 };
 
 void Scaleform_RefCountImpl_AddRef(__int64);
@@ -195,7 +198,7 @@ void Scaleform_GFx_GFx_JpegTablesLoader(__int64 p, __int64 tagInfo)
             v1017 = (unsigned int)((unsigned int)0);
             v1018 = (__int64)(*(__int64*)((char*)(v1016) + 56));
             v1020 = (unsigned int)(v1017 + (unsigned int)32);
-            v1021 = (__int64)((MemoryHeap*)(v1018))->s10((int)((int)(v1020)), (int)((int)(v1017)));
+            v1021 = (__int64)((MemoryHeap*)(v1018))->Alloc((int)((int)(v1020)), (int)((int)(v1017)));
             if (v1021 != (__int64)0) {
                 v1022 = (__int64)(*(__int64*)((char*)(v1010) + 56));
                 v1024 = (__int64)(*(int*)((char*)(v1014) + 8));
@@ -2223,9 +2226,9 @@ public:
 
 struct GlobalAllocVTable {
     void* pad00[10];
-    void* (*allocate)(void*, __int64, unsigned int);
+    void* (*Alloc)(void*, __int64, unsigned int);
     void* pad58;
-    void (*deallocate)(void*, void*);
+    void (*Free)(void*, void*);
 };
 struct GlobalAlloc {
     GlobalAllocVTable* vtbl;
@@ -2248,7 +2251,7 @@ void GFx_MetadataLoader(LoadProcess* p, TagInfo const& tagInfo) {
     length -= stream->Pos;
     length += tagEnd;
 
-    unsigned char* data = (unsigned char*)Scaleform_Memory_pGlobalHeap->vtbl->allocate(Scaleform_Memory_pGlobalHeap, length + 1, 0);
+    unsigned char* data = (unsigned char*)Scaleform_Memory_pGlobalHeap->vtbl->Alloc(Scaleform_Memory_pGlobalHeap, length + 1, 0);
     if (data) {
         for (int i = 0; i < length; ++i) {
             Stream* current = p->pAltStream ? p->pAltStream : &p->ProcessInfo;
@@ -2259,7 +2262,7 @@ void GFx_MetadataLoader(LoadProcess* p, TagInfo const& tagInfo) {
         int zeroAt = length < 0xff ? length : 0xff;
         data[zeroAt] = 0;
         p->LogParse("  metadata: %s\n", data);
-        Scaleform_Memory_pGlobalHeap->vtbl->deallocate(Scaleform_Memory_pGlobalHeap, data);
+        Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, data);
     }
 }
 
@@ -3204,7 +3207,7 @@ struct MemoryHeap
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void* vf10(void*, int);
+    virtual void* Alloc(void*, int);
 };
 
 extern unsigned char Scaleform_RefCountImplCore_vftable[];
@@ -3218,7 +3221,7 @@ TablesHeader* Scaleform_Render_JPEG_TablesHeader_ctor(TablesHeader* apArg1, Memo
     apArg1->RefCount = 1;
     (&apArg1->m0)[0] = Scaleform_Render_JPEG_ExtraData_vftable;
     int zero = 0;
-    apArg1->Data = (heap->vf10(sz, zero));
+    apArg1->Data = (heap->Alloc(sz, zero));
     (&apArg1->m0)[0] = Scaleform_Render_JPEG_TablesHeader_vftable;
     return apArg1;
 }
@@ -3329,7 +3332,7 @@ struct SF_RefObject {
 
 struct SF_AllocVtbl {
     uint8_t reserved[0x60];
-    void (*Deallocate)(void* alloc, void* ptr);
+    void (*Free)(void* alloc, void* ptr);
 };
 
 struct SF_Allocator {
@@ -3373,13 +3376,13 @@ void Scaleform_ArrayDataBase_dtor_ImportData(Scaleform_ArrayDataBase* self) {
             SF_RefObject* obj = reinterpret_cast<SF_RefObject*>(reinterpret_cast<uintptr_t>(elem->pRef) & ~static_cast<uintptr_t>(3));
             if (_InterlockedDecrement(&obj->refCount) == 0) {
                 SF_Allocator* alloc = Scaleform_Memory_pGlobalHeap;
-                alloc->vtbl->Deallocate(alloc, obj);
+                alloc->vtbl->Free(alloc, obj);
             }
             --elem;
         } while (--count);
     }
     SF_Allocator* alloc = Scaleform_Memory_pGlobalHeap;
-    alloc->vtbl->Deallocate(alloc, self->Data);
+    alloc->vtbl->Free(alloc, self->Data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_ImportData
 
@@ -4838,7 +4841,7 @@ struct RefCountVImpl
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2(int);
+    virtual void Release(int);
 };
 
 struct MemoryHeap
@@ -4865,7 +4868,7 @@ void* Scaleform_Render_TextureGlyph_scalar_deleting_dtor(TextureGlyph* apArg1, i
 {
     if (apArg1->pImage != 0)
     {
-        apArg1->pImage->vf2(apArg2);
+        apArg1->pImage->Release(apArg2);
     }
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
@@ -5368,7 +5371,7 @@ struct LoadProcess
     void* m38; // +0x38
     uint8_t pad40[0x378];
     int m3b8; // +0x3b8
-    void AddResource(Object2* apArg2);
+    void AddResource(Object2* apArg2, Scaleform::GFx::Resource* pres);
 };
 
 struct Object2
@@ -5376,16 +5379,16 @@ struct Object2
     int m0; // +0x0
 };
 
-void Scaleform_GFx_MovieDataDef_LoadTaskData_AddResource(void*, void*);
+void Scaleform_GFx_MovieDataDef_LoadTaskData_AddResource(void*, void*, Scaleform::GFx::Resource*);
 
-void LoadProcess::AddResource(Object2* rid)
+void LoadProcess::AddResource(Object2* rid, Scaleform::GFx::Resource* pres)
 {
     int tmp;
     if (m3b8 == 0)
     {
         void* value = m38;
         tmp = rid->m0;
-        Scaleform_GFx_MovieDataDef_LoadTaskData_AddResource(value, &tmp);
+        Scaleform_GFx_MovieDataDef_LoadTaskData_AddResource(value, &tmp, pres);
     }
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_AddResource
@@ -5725,14 +5728,14 @@ void Scaleform_GFx_PlaceObject2Taga_Execute(void* apArg1, void* apArg2)
 namespace ns_Scaleform_GFx_ExecuteTag_ExecuteWithPriority {
 struct ExecuteTag {
     virtual void s0();
-    virtual void s1();
+    virtual void Execute();
 };
 
 
 void Scaleform_GFx_ExecuteTag_ExecuteWithPriority(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((ExecuteTag*)((__int64)(self)))->s1();
+    ((ExecuteTag*)((__int64)(self)))->Execute();
     return;
 }
 }   // namespace ns_Scaleform_GFx_ExecuteTag_ExecuteWithPriority
@@ -5751,17 +5754,17 @@ struct LoadProcess
 {
     uint8_t pad0[0x38];
     void* pLoadData; // +0x38
-    void ExportResource(void* apArg2, Object* apArg3);
+    void ExportResource(void* apArg2, Object* apArg3, const Scaleform::GFx::ResourceHandle& hres);
 };
 
-void Scaleform_GFx_MovieDataDef_LoadTaskData_ExportResource(void*, void*, void*);
+void Scaleform_GFx_MovieDataDef_LoadTaskData_ExportResource(void*, void*, void*, const Scaleform::GFx::ResourceHandle&);
 
-void LoadProcess::ExportResource(void* symbol, Object* rid)
+void LoadProcess::ExportResource(void* symbol, Object* rid, const Scaleform::GFx::ResourceHandle& hres)
 {
     int tmp;
     void* value = pLoadData;
     tmp = rid->m0;
-    Scaleform_GFx_MovieDataDef_LoadTaskData_ExportResource(value, symbol, &tmp);
+    Scaleform_GFx_MovieDataDef_LoadTaskData_ExportResource(value, symbol, &tmp, hres);
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_ExportResource
 
@@ -8266,9 +8269,10 @@ template void ArrayDataBase<Render::TextureGlyph, AllocatorLH<Render::TextureGly
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_TextureGlyph_261
 
 // @f4 0x142136db0  Scaleform/kernel/sf_array.h:176
+// src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_ExecuteTag(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_ExecuteTag_ptr_AllocatorGH_ExecuteTag_ptr_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
             Scaleform_ArrayDataBase_Reserve_ExecuteTag(self, heap, newSize);

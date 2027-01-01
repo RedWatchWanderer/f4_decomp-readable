@@ -519,7 +519,7 @@ struct BSSystemFile {
     int DoSetEndOfFile() const;
 };
 
-// src: Windows import (SetEndOfFile, GetLastError); 0 on success, else the translated error (BSTranslateFileError_ulong). Name unknown.
+// src: Windows import (SetEndOfFile, GetLastError); 0 on success, else the translated error (BSTranslateFileError_ulong).
 int BSSystemFile::DoSetEndOfFile() const
 {
     if (SetEndOfFile(hFile)) {
@@ -554,7 +554,7 @@ extern "C" int BSSystemFile_DoGetSize(const BSSystemFile* self, uint64_t* auiSiz
 extern "C" __declspec(dllimport) int __stdcall FlushFileBuffers(void* file);
 
 
-// src: Windows import (FlushFileBuffers); 0 when the buffers were flushed, else error 6. Name unknown.
+// src: Windows import (FlushFileBuffers); 0 when the buffers were flushed, else error 6.
 int BSSystemFile::DoFlush() const
 {
     return FlushFileBuffers(hFile) ? BSSystemFile::EC_NONE : BSSystemFile::EC_FAILED;
@@ -758,7 +758,7 @@ struct BSSystemFile {
     int DoClose() const;
 };
 
-// src: Windows import (CloseHandle); closes the file handle. Name unknown.
+// src: Windows import (CloseHandle); closes the file handle.
 int BSSystemFile::DoClose() const
 {
     return CloseHandle(hFile);
@@ -766,8 +766,8 @@ int BSSystemFile::DoClose() const
 }   // namespace ns_BSSystemFile_DoClose
 
 // @f4 0x141b47d80  bssystem/win32/BSSystemFile_Win32.cpp:32
-// src: REASONED sets the field to the observed constant.
-void SetQwordAt8ToFFFFFFFFFFFFFFFF(BSSystemFile* fields) {
+// src: PDB 1.10.155 name BSSystemFile::InvalidateFile; description (ours): sets the field to the observed constant.
+void BSSystemFile_InvalidateFile(BSSystemFile* fields) {
     fields->hFile = reinterpret_cast<void*>(0xffffffffffffffff);
 }
 

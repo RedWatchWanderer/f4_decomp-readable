@@ -1292,7 +1292,7 @@ namespace ns_TESShout_scalar_deleting_dtor {
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 extern "C" int MemoryManager_Instance_uiinitFence;
 
-// Prepares the memory manager before its first use.  src: reasoned name
+// Prepares the memory manager before its first use.  Original: TESShout::scalar deleting destructor. src: reasoned name
 extern "C" void MemoryManager_UpdateInitState(void* manager, void* state);
 
 // The vtables the shout's subobjects point at.  src: RTTI
@@ -1567,8 +1567,8 @@ bool PointerPair::TESShout_Variation_IsValid() const
 }
 
 // @f4 0x1405597e0  shared/tesforms/gameplay/TESShout.h:124
-// src: reasoned - reads a 64-bit slot from records spaced three slots apart after fourteen leading slots.
-unsigned __int64 GetStridedRecordValue(const unsigned __int64* values, int index)
+// src: PDB 1.10.155 name TESShout::QSpell; description (ours): reads a 64-bit slot from records spaced three slots apart after fourteen leading slots.
+unsigned __int64 TESShout_QSpell(const unsigned __int64* values, int index)
 {
     return values[static_cast<__int64>(index) * 3 + 14];
 }
@@ -1612,7 +1612,7 @@ void init_sShoutFactory()
 }   // namespace ns_init_sShoutFactory
 
 // @f4 0x142b6cc40
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESShout()
 {
@@ -1620,7 +1620,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESShout()
 
 // @f4 0x142b6cc50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESShout {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESShout()
 {

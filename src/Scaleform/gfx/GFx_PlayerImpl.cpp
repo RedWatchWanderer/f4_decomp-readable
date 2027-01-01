@@ -2816,7 +2816,7 @@ namespace ns_Scaleform_GFx_MovieImpl_ReturnValueHolder_dtor {
 // The manager's vtable: slot 12 detaches the object.  src: reasoned name
 struct ManagerVtbl {
     void* m_pad00[0x0c];
-    void (*slot12)(void* self, void* pObject);   // +0x60
+    void (*Free)(void* self, void* pObject);   // +0x60
 };
 
 // The global manager.  src: reasoned name
@@ -2845,7 +2845,7 @@ void Scaleform_GFx_MovieImpl_ReturnValueHolder_dtor(ReturnValueHolder* self)
     if (pObject != NULL)
     {
         Manager* pManager = Scaleform_Memory_pGlobalHeap;
-        pManager->m_pVtable->slot12(pManager, pObject);
+        pManager->m_pVtable->Free(pManager, pObject);
     }
 
     Scaleform_ArrayDataCC_dtor(self->m_kField10);
@@ -4134,7 +4134,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::RefCountBase<Scaleform::GFx::Movie,327>::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_RefCountBase_Scaleform_GFx_Movie_327_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -4157,7 +4157,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::RefCountBase<Scaleform::GFx::StateBagImpl,2>::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_RefCountBase_Scaleform_GFx_StateBagImpl_2_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -4180,7 +4180,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::RefCountBaseNTS<Scaleform::GFx::FontManagerStates,327>::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_RefCountBaseNTS_scalar_deleting_dtor_FontManagerStates(unsigned int flag);
 };
 
@@ -4203,7 +4203,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::RefCountBaseStatImpl<Scaleform::RefCountNTSImpl,327>::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_327(unsigned int flag);
 };
 
@@ -4251,7 +4251,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct CharacterHandle
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::GFx::CharacterHandle::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_GFx_CharacterHandle_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -4321,7 +4321,7 @@ struct ScaleformHeap;
 struct HeapDispatch
 {
     void* inheritedMethods[12];
-    void (*free)(ScaleformHeap* heap, void* storage);
+    void (*Free)(ScaleformHeap* heap, void* storage);
 };
 struct ScaleformHeap
 {
@@ -4344,7 +4344,7 @@ FontManagerStates* Scaleform_GFx_FontManagerStates_scalar_deleting_dtor(FontMana
     if (flags & 1)
     {
         ScaleformHeap* heap = Scaleform_Memory_pGlobalHeap;
-        heap->dispatch->free(heap, bundle);
+        heap->dispatch->Free(heap, bundle);
     }
     return bundle;
 }
@@ -4509,7 +4509,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct MovieImpl
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::GFx::MovieImpl::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_GFx_MovieImpl_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -4647,7 +4647,7 @@ extern HeapInterface* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayDataCC_dtor(void* member);
 
-// src: reasoned name (frees the owned block, destroys the member at +0x10, then deletes itself when bit 0 is set)
+// Original: Scaleform::GFx::MovieImpl::ReturnValueHolder::scalar deleting destructor. src: reasoned name (frees the owned block, destroys the member at +0x10, then deletes itself when bit 0 is set)
 void** DestroyHeapBlockOwner(ReturnValueHolder* owner, unsigned int flags)
 {
     if (owner->CharBuffer) {
@@ -4669,7 +4669,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct StateBagImpl
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::GFx::StateBagImpl::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_GFx_StateBagImpl_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -4706,8 +4706,8 @@ extern "C" StatePtr* Scaleform_GFx_StateBagImpl_StatePtr_scalar_deleting_dtor(St
 }   // namespace ns_Scaleform_GFx_StateBagImpl_StatePtr_scalar_deleting_dtor
 
 // @f4 0x1420fb8e0  Scaleform/gfx/GFx_PlayerImpl.h:1187
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskDwordAt2F84By1(const layout::MovieImpl* fields) {
+// src: PDB 1.10.155 name Scaleform::GFx::MovieImpl::AcceptAnimMovesWith3D; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t Scaleform_GFx_MovieImpl_AcceptAnimMovesWith3D(const layout::MovieImpl* fields) {
     return static_cast<uint32_t>(fields->Flags2) & 0x1;
 }
 
@@ -5057,7 +5057,7 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t, uint64_t) = 0;
+    virtual uint64_t Alloc(uint64_t, uint64_t, uint64_t) = 0;
 };
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
@@ -5067,7 +5067,7 @@ uint64_t Scaleform_AllocatorBaseGH_327_Alloc(uint64_t arg1, uint64_t size, uint6
     uint32_t outputValue1;
     const uint64_t value1 = Scaleform_Memory_pGlobalHeap;
     outputValue1 = 0x147;
-    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value1)->Invoke(size, reinterpret_cast<uintptr_t>(&outputValue1), arg4);
+    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value1)->Alloc(size, reinterpret_cast<uintptr_t>(&outputValue1), arg4);
     return callResult1;
 }
 }   // namespace ns_Scaleform_AllocatorBaseGH_327_Alloc
@@ -5806,6 +5806,18 @@ struct MovieImpl
     size_t IntervalTimers_Data_Size;             // 0x2930
 };
 
+namespace Scaleform {
+namespace GFx {
+struct ASIntervalTimerIntf {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Clear();
+};
+}
+}
+
 // Finds the entry with the given id and activates it.
 extern "C" void Scaleform_GFx_MovieImpl_ClearIntervalTimer(MovieImpl* self, int32_t timerId)
 {
@@ -5815,7 +5827,7 @@ extern "C" void Scaleform_GFx_MovieImpl_ClearIntervalTimer(MovieImpl* self, int3
         if (self->IntervalTimers_Data_Data[i] != 0 &&
             ((int (*)(Object*))self->IntervalTimers_Data_Data[i]->vtable[8])(self->IntervalTimers_Data_Data[i]) == timerId)
         {
-            ((void (*)(Object*))self->IntervalTimers_Data_Data[i]->vtable[4])(self->IntervalTimers_Data_Data[i]);
+            reinterpret_cast<Scaleform::GFx::ASIntervalTimerIntf*>(self->IntervalTimers_Data_Data[i])->Clear();
             break;
         }
     }
@@ -7314,11 +7326,11 @@ void MovieImpl::ClearStickyVariables()
 }   // namespace ns_Scaleform_GFx_MovieImpl_ClearStickyVariables
 
 // @f4 0x1420fec20  Scaleform/kernel/sf_allocator.h:326
+// src: PDB 1.10.155 name Scaleform::ConstructorMov::Construct.
 extern "C" void Scaleform_GFx_Resource_AddRef(void* pointer);
 
 // Copies both pointers, taking a reference on each non-null source pointer.
-// src: reasoned name
-void CopyPointers(TwoPointers* destination, TwoPointers* source)
+void Scaleform_ConstructorMov_FontDesc_Construct(TwoPointers* destination, TwoPointers* source)
 {
     if (!destination)
         return;
@@ -7614,7 +7626,7 @@ public:
     virtual void Unk2D();
     virtual void Unk2E();
     virtual void Unk2F();
-    virtual void Invoke();      // 0x180
+    virtual void CreateFunction();      // 0x180
 };
 
 class Movie
@@ -7629,7 +7641,7 @@ public:
 // Forwards to the target's slot-48 function.
 void Movie::Scaleform_GFx_Movie_CreateFunction()
 {
-    target->Invoke();
+    target->CreateFunction();
 }
 }   // namespace ns_Scaleform_GFx_Movie_CreateFunction
 
@@ -8541,7 +8553,7 @@ FontResource* MovieImpl::FindRegisteredFont(const char* pfontName, uint32_t matc
 
 // @f4 0x1421000e0  Scaleform/gfx/GFx_PlayerImpl.cpp:4958
 namespace ns_Scaleform_GFx_MovieImpl_ForceCollectGarbage {
-// Scaleform_GFx_MovieImpl_ForceCollectGarbage: calls virtual function 9 of the object held at +0x18.
+// Scaleform_GFx_MovieImpl_ForceCollectGarbage: calls ForceCollect of the object held at +0x18.
 // src: reasoned (name unknown)
 class ASMovieRootBase {
 public:
@@ -8554,7 +8566,7 @@ public:
     virtual void Unk06();
     virtual void Unk07();
     virtual void Unk08();
-    virtual void Unk09();  // 48
+    virtual void ForceCollect();  // 48
 };
 
 struct MovieImpl {
@@ -8568,7 +8580,7 @@ struct MovieImpl {
 
 void MovieImpl::Scaleform_GFx_MovieImpl_ForceCollectGarbage()
 {
-    inner->Unk09();
+    inner->ForceCollect();
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_ForceCollectGarbage
 
@@ -9105,7 +9117,7 @@ struct MovieImpl {
     void* GetDraggingCharacter(unsigned int i) const;
 };
 
-// src: reasoned; the first pointer of 48-byte entry i. Name unknown.
+// src: reasoned; the first pointer of 48-byte entry i.
 void* MovieImpl::GetDraggingCharacter(unsigned int mouseIndex) const
 {
     return CurrentDragStates[mouseIndex].pCharacter;
@@ -9672,6 +9684,7 @@ Arg1* Scaleform_GFx_DisplayObjectBase_GetLevelMatrix_GFx_PlayerImpl(void*, Arg1*
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetLevelMatrix_GFx_PlayerImpl
 
 // @f4 0x142101230  Scaleform/gfx/GFx_PlayerImpl.cpp:742
+// src: PDB 1.10.155 name Scaleform::GFx::MovieImpl::GetMainMoviePath.
 extern "C" void Scaleform_String_Clear(void* argument);
 extern "C" void Scaleform_String_operator_assign_char(void* argument, void* value);
 extern "C" bool Scaleform_GFx_URLBuilder_ExtractFilePath(void* argument);
@@ -9703,8 +9716,7 @@ struct Submitter {
 };
 
 // Submits the producer's value, reporting failure when the guard is missing.
-// src: reasoned name
-bool Submit(Submitter* self, void* argument)
+bool Scaleform_GFx_MovieImpl_GetMainMoviePath(Submitter* self, void* argument)
 {
     if (self->pMainMovie == NULL) {
         Scaleform_String_Clear(argument);
@@ -10054,8 +10066,8 @@ int32_t Scaleform_GFx_MovieImpl_GetPlayState_Owner::Scaleform_GFx_MovieImpl_GetP
 }
 
 // @f4 0x142101480  Scaleform/gfx/GFx_Input.h:78
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDword0To0And4To4(const uint32_t* src, uint32_t* dest) {
+// src: PDB 1.10.155 name Scaleform::GFx::InputEventsQueueEntry::MouseEntry::GetPosition; description (ours): copies the observed fields in order.
+uint32_t* Scaleform_GFx_InputEventsQueueEntry_MouseEntry_GetPosition(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[0];
     dest[1] = src[1];
     return dest;
@@ -10131,7 +10143,7 @@ struct MemoryHeap
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void* vf10(uint32_t, int32_t);
+    virtual void* Alloc(uint32_t, int32_t);
 };
 
 struct ASMovieRootBase
@@ -10206,7 +10218,7 @@ void* MovieImpl::GetRetValHolder()
     if ((&pRetValHolder)[0] == 0)
     {
         void* result;
-        result = (&pHeap)[0]->vf10(0x38, 0);
+        result = (&pHeap)[0]->Alloc(0x38, 0);
         void* holder = result ? Scaleform_GFx_MovieImpl_ReturnValueHolder_ctor(result, (&pASMovieRoot)[0]->GetStringManager()) : result;
         (&pRetValHolder)[0] = holder;
     }
@@ -10215,8 +10227,8 @@ void* MovieImpl::GetRetValHolder()
 }   // namespace ns_Scaleform_GFx_MovieImpl_GetRetValHolder
 
 // @f4 0x142101600  Scaleform/gfx/GFx_PlayerImpl.h:759
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDword100To0And104To4And108To8And10CToC(const uint32_t* src, uint32_t* dest) {
+// src: PDB 1.10.155 name Scaleform::GFx::MovieImpl::GetSafeRect; description (ours): copies the observed fields in order.
+uint32_t* Scaleform_GFx_MovieImpl_GetSafeRect(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[64];
     dest[1] = src[65];
     dest[2] = src[66];
@@ -11261,7 +11273,7 @@ struct MovieVtable {
     void (*unk08)();
     void (*unk10)();
     void (*unk18)();
-    void (*unk20)(MovieImpl* self, int frameNumber);
+    void (*GotoFrame)(MovieImpl* self, int frameNumber);
 };
 
 struct ResolverVtable {
@@ -11278,7 +11290,7 @@ struct ResolverVtable {
     void (*unk50)();
     void (*unk58)();
     void (*unk60)();
-    bool (*unk68)(MovieDataDef* self, const char* label, int* frameNumber, int flags);
+    bool (*GetLabeledFrame)(MovieDataDef* self, const char* label, int* frameNumber, int flags);
 };
 
 struct MovieDataDef {
@@ -11323,8 +11335,8 @@ bool Scaleform_GFx_MovieImpl_GotoLabeledFrame(MovieImpl* movie, const char* labe
     BindTaskData* holder = data->pBindData;
     MovieDataDef* resolver = holder->pDataDef;
 
-    if (resolver->unk00->unk68(resolver, label, &frameNumber, 0)) {
-        movie->unk00->unk20(movie, frameNumber + offset);
+    if (resolver->unk00->GetLabeledFrame(resolver, label, &frameNumber, 0)) {
+        movie->unk00->GotoFrame(movie, frameNumber + offset);
         return true;
     }
 
@@ -12254,7 +12266,7 @@ struct State                    // src: PDB 1.10.155
 struct StateBagVTable           // src: PDB 1.10.155
 {
     char reserved[0x18];
-    State* (*getStateAddRef)(StateBag* self, int stateId);
+    State* (*GetStateAddRef)(StateBag* self, int stateId);
 };
 
 struct StateBag                 // src: PDB 1.10.155
@@ -12280,7 +12292,7 @@ struct StateHolder              // local wrapper for the acquired state
 bool MovieImpl::IsAccelerometerMuted()
 {
     StateHolder holder;
-    holder.p = stateBag.vtable->getStateAddRef(&stateBag, 10);
+    holder.p = stateBag.vtable->GetStateAddRef(&stateBag, 10);
     if (holder.p != nullptr)
     {
         bool muted = holder.p->vtable->isMuted(holder.p);
@@ -12393,8 +12405,8 @@ uint32_t KeyModifiers::Scaleform_KeyModifiers_IsCapsToggled() const
 }   // namespace ns_Scaleform_KeyModifiers_IsCapsToggled
 
 // @f4 0x142103440  Scaleform/gfx/GFx_DrawingContext.h:127
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t ShiftRightByteAtCCBy7(const uint8_t* fields) {
+// src: PDB 1.10.155 name Scaleform::GFx::DrawingContext::IsDirty; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t Scaleform_GFx_DrawingContext_IsDirty(const uint8_t* fields) {
     return static_cast<uint32_t>(fields[204]) >> 0x7;
 }
 
@@ -12421,8 +12433,8 @@ extern "C" bool Scaleform_GFx_MovieImpl_IsDisableFocusAutoRelease(void* param_rc
 }
 
 // @f4 0x142103470  Scaleform/gfx/GFx_PlayerImpl.h:1551
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskWordAt2F82By1(const uint16_t* fields) {
+// src: PDB 1.10.155 name Scaleform::GFx::MovieImpl::IsDisableFocusAutoReleaseByMouseClick; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t Scaleform_GFx_MovieImpl_IsDisableFocusAutoReleaseByMouseClick(const uint16_t* fields) {
     return static_cast<uint32_t>(fields[6081]) & 0x1;
 }
 
@@ -12487,8 +12499,8 @@ bool Scaleform_GFx_MovieImpl_IsDraggingMouseIndex_Table::Scaleform_GFx_MovieImpl
 }
 
 // @f4 0x1421034e0  Scaleform/kernel/sf_hash.h:157
-// src: REASONED compares an unsigned field with the requested or fixed value.
-bool QwordAt0EqualsWithFFFFFFFFFFFFFFFE(const layout::HashsetCachedEntry_StatePtr* fields) {
+// src: PDB 1.10.155 name Scaleform::HashsetCachedEntry::IsEmpty; description (ours): compares an unsigned field with the requested or fixed value.
+bool Scaleform_HashsetCachedEntry_StatePtr_StatePtrHashOp_IsEmpty(const layout::HashsetCachedEntry_StatePtr* fields) {
     return fields->NextInChain == 0xfffffffffffffffe;
 }
 
@@ -13738,7 +13750,7 @@ struct Font;
 struct NodeVTable
 {
     void* unk00;
-    void* (*unk08)(Font* self);
+    void* (*GetName)(Font* self);
 };
 
 struct Font
@@ -13759,7 +13771,7 @@ bool Font::MatchFont(void* name, uint32_t matchFlags)
     uint32_t expected = bits & 0x313;
     if (mask == expected)
     {
-        void* object = vtable->unk08(this);
+        void* object = vtable->GetName(this);
         if (Scaleform_String_CompareNoCase_SF_String(object, name) == 0)
             return true;
     }
@@ -17022,7 +17034,7 @@ struct MemoryManagerVtbl
     void* unk48;
     void* unk50;
     void* unk58;
-    void (*unk60)(MemoryManager* self, void* block);
+    void (*Free)(MemoryManager* self, void* block);
 };
 
 struct WeakPtrProxy
@@ -17048,7 +17060,7 @@ void FocusGroupDescr::ResetFocus()
     WeakPtrProxy* block = LastFocused;
     if (block != 0 && --block->RefCount == 0)
     {
-        Scaleform_Memory_pGlobalHeap->vtbl->unk60(Scaleform_Memory_pGlobalHeap, block);
+        Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, block);
         LastFocused = 0;
     }
     else
@@ -17123,7 +17135,7 @@ struct MovieImpl {
     virtual void s43();
     virtual void s44();
     virtual void s45();
-    virtual unsigned int s46(__int64, __int64);
+    virtual unsigned int GetControllerCount(__int64, __int64);
 };
 struct vc2 {
     virtual void s0();
@@ -17303,7 +17315,7 @@ void Scaleform_GFx_MovieImpl_ResetFocusForChar(__int64 self, __int64 ch)
                         } while (v1101 != (__int64)0);
                         v1109 = (__int64)(*(__int64*)((char*)(v1012)));
                         v1110 = (__int64)(v1012);
-                        v1115 = (__int64)((MovieImpl*)(v1110))->s46((__int64)(v1099), (__int64)(v1101));
+                        v1115 = (__int64)((MovieImpl*)(v1110))->GetControllerCount((__int64)(v1099), (__int64)(v1101));
                         v1124 = (unsigned int)((unsigned int)(v1115));
                         v1008s = (unsigned int)((unsigned int)0);
                         while (v1098 != (unsigned int)0) {
@@ -17473,7 +17485,7 @@ namespace Scaleform
             void ResetKeyboardState();
         };
 
-        // src: reasoned name (sits between MovieImpl::ResetFocusStates at 0x1421080c0 and FocusGroupDescr::ResetTabableArray at 0x1421081d0; tail-calls KeyboardState::ResetState on the member at +0x2230)
+        // src: PDB 1.10.155 (name) (sits between MovieImpl::ResetFocusStates at 0x1421080c0 and FocusGroupDescr::ResetTabableArray at 0x1421081d0; tail-calls KeyboardState::ResetState on the member at +0x2230)
         void MovieImpl::ResetKeyboardState()
         {
             m_keyboardState.ResetState();

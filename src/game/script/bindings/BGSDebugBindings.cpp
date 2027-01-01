@@ -300,7 +300,7 @@ extern "C" void* BSTSingletonImplicit_GameScript_LatentPlayerMover_QInstance(voi
 extern "C" bool GameScript_LatentPlayerMover_TryMovePlayer(void* mover, void const* text, unsigned int one, unsigned int stackID, void* vm);
 struct VmTable {
     void* pad[0x188 / 8];
-    void (*setVariable)(void* vm, unsigned int stackID, BSScript::Variable* value);
+    void (*ReturnFromLatent)(void* vm, unsigned int stackID, BSScript::Variable* value);
 };
 struct Frame { BSScript::TypeInfo temp; BSScript::Variable var; };
 extern "C" bool GameScript_latentST_Debug_PlayerMoveToAndWait(void* apVM, unsigned int auiStackID, void* a3, BSFixedString const& arg1)
@@ -318,7 +318,7 @@ extern "C" bool GameScript_latentST_Debug_PlayerMoveToAndWait(void* apVM, unsign
     if (var.VarType.GetRawType() == BSScript::TypeInfo::kFloat)
         var.uiValue = *(unsigned int*)&frame.temp;
     VmTable* table = *(VmTable**)apVM;
-    table->setVariable(apVM, auiStackID, &var);
+    table->ReturnFromLatent(apVM, auiStackID, &var);
     BSScript::VariableAccess::cleanup(var);
     return true;
 }
@@ -1716,7 +1716,7 @@ void GameScript_BindDebugToScript(IVirtualMachine*& apVM)
 
 // @f4 0x1413bbae0  game/script/bindings/BGSDebugBindings.cpp:866
 namespace ns_GameScript_BindDebugToScript_st_Debug_ShowRefPosition_Debug_ShowRefPosition {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: GameScript::BindDebugToScript::st_Debug_ShowRefPosition::Debug_ShowRefPosition
 
 void GameScript_BindDebugToScript_st_Debug_ShowRefPosition_Debug_ShowRefPosition()
 {
@@ -3379,7 +3379,7 @@ void* BSScript_TypeTraits_TESQuest_ExtractFromVariable(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x50u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x50u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -3388,7 +3388,7 @@ void* BSScript_TypeTraits_TESQuest_ExtractFromVariable(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x50u, handle);
             }
         }
@@ -4802,7 +4802,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSDebugBindings() {
 // @f4 0x142bf9380
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -4842,7 +4842,7 @@ extern "C" void atexit_BSTSingletonImplicit_instance_GameScript()
 
 // @f4 0x142bf94d0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSDebugBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSDebugBindings;
 void BSFixedString_dtor(void *object);
@@ -4852,7 +4852,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSDebugBindings() { BSFixedStri
 
 // @f4 0x142bf94e0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSDebugBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSDebugBindings;
 void BSFixedString_dtor(void *object);
@@ -4862,7 +4862,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSDebugBindings() { BSFixedStri
 
 // @f4 0x142bf94f0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSDebugBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSDebugBindings;
 void BSFixedString_dtor(void *object);
@@ -4872,7 +4872,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSDebugBindings() { BSFixedString_
 
 // @f4 0x142bf9500
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSDebugBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSDebugBindings;
 void BSFixedString_dtor(void *object);
@@ -4882,7 +4882,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSDebugBindings() { BSFixedString
 
 // @f4 0x142bf9510
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSDebugBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSDebugBindings;
 void BSFixedString_dtor(void *object);

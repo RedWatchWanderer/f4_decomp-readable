@@ -784,7 +784,7 @@ void BSCombinedTriShapeUtil_DecRef(CombineObjectsMaterialHandle* apHandle)
 
 // @f4 0x141d01030  bsmain/BSCombinedTriShape.cpp:214
 namespace ns_CreateNS_BSCombinedTriShape_Create {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSCombinedTriShape::Create
 void BSCombinedTriShape_CreateObject();
 
 void CreateNS_BSCombinedTriShape_Create(void)
@@ -1363,7 +1363,7 @@ OwnedRef** NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriS
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -1376,7 +1376,7 @@ namespace ns_NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTr
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1397,7 +1397,7 @@ NiPointer_BSTextureArray_StaticTexture* NiPointer_BSTextureArray_StaticTexture_o
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2014,7 +2014,7 @@ void init_BSCombinedTriShape_ms_RTTI()
 
 // @f4 0x142bfec60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSCombinedTriShape {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSCombinedTriShape()
 {

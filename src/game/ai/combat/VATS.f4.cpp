@@ -5247,11 +5247,11 @@ public:
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    BGSProjectile* pProjectileBase;   // 18  src: reasoned name
-    TESObjectREFR* pShooter;          // 20  src: reasoned name
+    BGSProjectile* pProjectileBase;   // 18  src: PDB 1.10.155 (name)
+    TESObjectREFR* pShooter;          // 20  src: PDB 1.10.155 (name)
     uint64_t pShooterCombatController;
-    BGSObjectInstance FromWeapon;    // 30  src: reasoned name
-    TESAmmo* pFromAmmo;               // 40  src: reasoned name
+    BGSObjectInstance FromWeapon;    // 30  src: PDB 1.10.155 (name)
+    TESAmmo* pFromAmmo;               // 40  src: PDB 1.10.155 (name)
     uint64_t unk48;
     uint64_t unk50;
     uint64_t pHomingTarget;
@@ -6120,7 +6120,7 @@ public:
 // The eye-height fallback dispatches through virtual slot 221.
 struct ActorMethods {
   void *precedingMethods[221];
-  float (*eyeHeight)(const Actor *);
+  float (*GetCurrentEyeLevel)(const Actor *);
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
@@ -6223,7 +6223,7 @@ bool VATSUtils::ValidateStrangerLineOfSightGoalToOriginFunctor::
       if (pheadNode)
         origin = pheadNode->m_kWorld.m_Translate;
       else
-        origin.z += (*reinterpret_cast<ActorMethods **>(stranger))->eyeHeight(stranger);
+        origin.z += (*reinterpret_cast<ActorMethods **>(stranger))->GetCurrentEyeLevel(stranger);
     }
     NiPoint3 target = arOrigin.Location;
     NiPointer<TESObjectREFR> sptarget;

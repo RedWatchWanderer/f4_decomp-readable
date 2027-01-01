@@ -26,6 +26,8 @@
 #include "layout/DisplayObject.h"
 #include "layout/Slots_Pair.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class MbiInd; } } } }
+
 // @f4 0x14208a9f0  Scaleform/gfx/as3/as3_vm.h:2381
 namespace ns_Scaleform_GFx_AS3_VM_CreateObject {
 struct Scaleform_GFx_AS3_VM;
@@ -3246,6 +3248,23 @@ public:
 }
 }
 
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Traits {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual int64_t GetFilePtr();
+};
+}
+}
+}
+
 // src: PC_PDB_2019 0x14208fec0
 bool Scaleform::GFx::AS3::AvmDisplayObj::DoesAbcBelongTo(Scaleform::GFx::MovieDefImpl * defImpl)
 {
@@ -3262,7 +3281,7 @@ bool Scaleform::GFx::AS3::AvmDisplayObj::DoesAbcBelongTo(Scaleform::GFx::MovieDe
         w_v1.v = w_v1.v - 1;
     }
     if (w_v1.v != 0) {
-        v2 = (*(int64_t (**)(int64_t *))(**(int64_t **)(w_v1.v + 0x28) + 0x38))(*(int64_t **)(w_v1.v + 0x28));
+        v2 = reinterpret_cast<Scaleform::GFx::AS3::Traits*>(*(int64_t **)(w_v1.v + 0x28))->GetFilePtr();
         if ((v2 != 0) && (*(uint8_t **)(*(int64_t *)(v2 + 0x98) + 0x170) == a1)) {
             return true;
         }
@@ -4127,7 +4146,7 @@ struct Object2
 struct Object3
 {
     virtual void vf0();
-    virtual void* vf1(int, unsigned __int64);
+    virtual void* Output(int, unsigned __int64);
 };
 
 struct Object4
@@ -4180,7 +4199,7 @@ void ThunkInfo::EmptyFunc(Object* ti, Object2* vm)
         Scaleform_String_AppendString_char(&str, "()", -1);
     }
     Scaleform_String_AppendString_char(&str, " is not implemented\012", -1);
-    vm->UI->vf1(2, (((unsigned __int64)str) & 0xfffffffffffffffc) + 0xc);
+    vm->UI->Output(2, (((unsigned __int64)str) & 0xfffffffffffffffc) + 0xc);
     Object4* sub = (Object4*)(((unsigned __int64)str) & 0xfffffffffffffffc);
     long result8 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
     if ((result8 - 1) == 0)
@@ -6384,7 +6403,7 @@ struct Traits {
     virtual void Unk_04();
     virtual void Unk_05();
     virtual void Unk_06();
-    virtual __int64 Unk_07();
+    virtual __int64 GetFilePtr();
 };
 typedef __int64 (*Callback)(__int64);
 
@@ -6416,7 +6435,7 @@ void Scaleform_GFx_AS3_FindGOProperty(__int64 result, __int64 vm, __int64 go, __
     if (value5 != 0) {
         do {
             ptr = *(__int64*)((char*)*(__int64*)go + index * 8);
-            if (ctr == 0 || value4 == ((Traits*)*(__int64*)(ptr + 0x28))->Unk_07()) {
+            if (ctr == 0 || value4 == ((Traits*)*(__int64*)(ptr + 0x28))->GetFilePtr()) {
                 locals.first = 12;
                 locals.third = 0;
                 locals.fourth = ptr;
@@ -12538,11 +12557,11 @@ struct Container
     TArrayData array;
 };
 
-int64_t Scaleform_HashSetBase_findIndexAlt_Function(Container* container);
+int64_t Scaleform_HashSetBase_findIndexAlt_Function(Container* container, const unsigned long&);
 
-void* Scaleform_Hash_Get_Function(Container* container)
+void* Scaleform_Hash_Get_Function(Container* container, const unsigned long& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndexAlt_Function(container);
+    int64_t index = Scaleform_HashSetBase_findIndexAlt_Function(container, key);
     if (index >= 0)
     {
         void* pointer = (uint8_t*)container->array.data + ((index + 1) << 5);
@@ -13223,11 +13242,11 @@ struct Container
     BSTArrayData array;
 };
 
-int64_t Scaleform_HashSetBase_findIndexAlt_Abc(Container* container);
+int64_t Scaleform_HashSetBase_findIndexAlt_Abc(Container* container, const Scaleform::GFx::AS3::Abc::MbiInd&);
 
-void* Scaleform_Hash_Get_Abc(Container* container)
+void* Scaleform_Hash_Get_Abc(Container* container, const Scaleform::GFx::AS3::Abc::MbiInd& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndexAlt_Abc(container);
+    int64_t index = Scaleform_HashSetBase_findIndexAlt_Abc(container, key);
     if (index >= 0)
     {
         void* pointer = (uint8_t*)container->array.data + ((index + 1) << 5);
@@ -15412,7 +15431,7 @@ struct DisplayObjectBase
     virtual void unk208();
     virtual void unk210();
     virtual void unk218();
-    virtual Result* unk220();
+    virtual Result* GetTopParent();
 
     uint8_t unk08Data[0x18];
     State* state;
@@ -15437,7 +15456,7 @@ Enclosing* Scaleform_GFx_AS3_AvmInteractiveObj_GetAvmTopParent(AvmInteractiveObj
     State* state = manager->state;
     if (state->kind == 2)
     {
-        Result* result = manager->unk220();
+        Result* result = manager->GetTopParent();
         uint32_t index = result->selector;
         AvmDisplayObjBase* target = reinterpret_cast<AvmDisplayObjBase*>(&result->unk00[index]);
         Enclosing* child = target->ToAvmInteractiveObjBase();
@@ -21357,7 +21376,7 @@ struct NestedTraits
     virtual void unknown018();
     virtual void unknown020();
     virtual void unknown028();
-    virtual uint32_t unknown030();
+    virtual uint32_t GetFixedMemSize();
 };
 
 struct RTraits
@@ -21370,7 +21389,7 @@ uint32_t Scaleform_GFx_AS3_InstanceTraits_RTraits_GetFixedMemSize(const RTraits*
 {
     NestedTraits* nestedTraits = object->pParent;
     if (nestedTraits != nullptr)
-        return nestedTraits->unknown030();
+        return nestedTraits->GetFixedMemSize();
     return 0x40;
 }
 

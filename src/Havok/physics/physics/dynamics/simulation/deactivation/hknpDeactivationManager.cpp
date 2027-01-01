@@ -10755,10 +10755,10 @@ template void hkArray<hknpCollisionCacheRange, hkContainerHeapAllocator>::pushBa
 }   // namespace ns_hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_pushBack
 
 // @f4 0x14175a8e0  Havok/common/base/container/pointermap/hkpointermap.h:209
-void hkMapBase_remove_uint64_hkMapOperations(void*, void*);
+void hkMapBase_remove_uint64_hkMapOperations(void*, void*, unsigned __int64);
 
-void* hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_remove_hknpDeactivationManager(void* apArg1, void* apArg2)
+void* hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_remove_hknpDeactivationManager(void* apArg1, void* apArg2, unsigned __int64 key)
 {
-    hkMapBase_remove_uint64_hkMapOperations(apArg1, apArg2);
+    hkMapBase_remove_uint64_hkMapOperations(apArg1, apArg2, key);
     return apArg2;
 }

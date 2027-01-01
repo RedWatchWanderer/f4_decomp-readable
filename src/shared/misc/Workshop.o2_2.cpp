@@ -615,7 +615,7 @@ template bool BSTDefaultScatterTable<unsigned int, BSTSet<PowerUtils::GridConnec
 // @f4 0x1402486f0  shared/ai/ActorValue.h:321
 namespace ns_ActorValue_QLOGIC_OPERATION {
 // ActorValue_QLOGIC_OPERATION: the pointer at +0x408 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -760,7 +760,7 @@ void* ActorValue_QLOGIC_OPERATION()
 // @f4 0x140248710  shared/ai/ActorValue.h:322
 namespace ns_ActorValue_QLOGIC_OUTPUT {
 // ActorValue_QLOGIC_OUTPUT: the pointer at +0x410 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -916,7 +916,7 @@ void *ActorValue_QPOWER_GENERATED() {
 // @f4 0x1402487a0  shared/ai/ActorValue.h:297
 namespace ns_ActorValue_QPOWER_RADIATION {
 // ActorValue_QPOWER_RADIATION: the pointer at +0x348 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -1037,7 +1037,7 @@ void* ActorValue_QPOWER_RADIATION()
 // @f4 0x1402487c0  shared/ai/ActorValue.h:298
 namespace ns_ActorValue_QPOWER_REQUIRED {
 // ActorValue_QPOWER_REQUIRED: the pointer at +0x350 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -1159,7 +1159,7 @@ void* ActorValue_QPOWER_REQUIRED()
 // @f4 0x140248850  shared/ai/ActorValue.h:302
 namespace ns_ActorValue_QRESOURCE_BED {
 // ActorValue_QRESOURCE_BED: the pointer at +0x370 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -1285,7 +1285,7 @@ void* ActorValue_QRESOURCE_BED()
 // @f4 0x140248870  shared/ai/ActorValue.h:299
 namespace ns_ActorValue_QRESOURCE_FOOD {
 // ActorValue_QRESOURCE_FOOD: the pointer at +0x358 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -1408,7 +1408,7 @@ void* ActorValue_QRESOURCE_FOOD()
 // @f4 0x140248890  shared/ai/ActorValue.h:301
 namespace ns_ActorValue_QRESOURCE_SAFETY {
 // ActorValue_QRESOURCE_SAFETY: the pointer at +0x368 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -1533,7 +1533,7 @@ void* ActorValue_QRESOURCE_SAFETY()
 // @f4 0x1402488b0  shared/ai/ActorValue.h:300
 namespace ns_ActorValue_QRESOURCE_WATER {
 // ActorValue_QRESOURCE_WATER: the pointer at +0x360 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -1657,7 +1657,7 @@ void* ActorValue_QRESOURCE_WATER()
 // @f4 0x140248b20  shared/ai/ActorValue.h:318
 namespace ns_ActorValue_QWORKSHOP_ALLOW_UNSUPPORTED_STACKING {
 // ActorValue_QWORKSHOP_ALLOW_UNSUPPORTED_STACKING: the pointer at +0x3F0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -1799,7 +1799,7 @@ void* ActorValue_QWORKSHOP_ALLOW_UNSUPPORTED_STACKING()
 // @f4 0x140248b40  shared/ai/ActorValue.h:312
 namespace ns_ActorValue_QWORKSHOP_ANYTHING_IS_GROUND {
 // ActorValue_QWORKSHOP_ANYTHING_IS_GROUND: the pointer at +0x3C0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -1935,7 +1935,7 @@ void* ActorValue_QWORKSHOP_ANYTHING_IS_GROUND()
 // @f4 0x140248b60  shared/ai/ActorValue.h:316
 namespace ns_ActorValue_QWORKSHOP_CURRENT_DRAWS {
 // ActorValue_QWORKSHOP_CURRENT_DRAWS: the pointer at +0x3E0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -2075,7 +2075,7 @@ void* ActorValue_QWORKSHOP_CURRENT_DRAWS()
 // @f4 0x140248b80  shared/ai/ActorValue.h:315
 namespace ns_ActorValue_QWORKSHOP_CURRENT_TRIANGLES {
 // ActorValue_QWORKSHOP_CURRENT_TRIANGLES: the pointer at +0x3D8 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -2214,7 +2214,7 @@ void* ActorValue_QWORKSHOP_CURRENT_TRIANGLES()
 // @f4 0x140248ba0  shared/ai/ActorValue.h:317
 namespace ns_ActorValue_QWORKSHOP_IGNORE_SIMPLE_INTERSECTIONS {
 // ActorValue_QWORKSHOP_IGNORE_SIMPLE_INTERSECTIONS: the pointer at +0x3E8 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -2355,7 +2355,7 @@ void* ActorValue_QWORKSHOP_IGNORE_SIMPLE_INTERSECTIONS()
 // @f4 0x140248bc0  shared/ai/ActorValue.h:306
 namespace ns_ActorValue_QWORKSHOP_ITEM_CLAMP_DIRECTION {
 // ActorValue_QWORKSHOP_ITEM_CLAMP_DIRECTION: the pointer at +0x390 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -2485,7 +2485,7 @@ void* ActorValue_QWORKSHOP_ITEM_CLAMP_DIRECTION()
 // @f4 0x140248be0  shared/ai/ActorValue.h:305
 namespace ns_ActorValue_QWORKSHOP_ITEM_OVERLAP {
 // ActorValue_QWORKSHOP_ITEM_OVERLAP: the pointer at +0x388 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -2614,7 +2614,7 @@ void* ActorValue_QWORKSHOP_ITEM_OVERLAP()
 // @f4 0x140248c00  shared/ai/ActorValue.h:314
 namespace ns_ActorValue_QWORKSHOP_MAX_DRAWS {
 // ActorValue_QWORKSHOP_MAX_DRAWS: the pointer at +0x3D0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -2752,7 +2752,7 @@ void* ActorValue_QWORKSHOP_MAX_DRAWS()
 // @f4 0x140248c20  shared/ai/ActorValue.h:313
 namespace ns_ActorValue_QWORKSHOP_MAX_TRIANGLES {
 // ActorValue_QWORKSHOP_MAX_TRIANGLES: the pointer at +0x3C8 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -2889,7 +2889,7 @@ void* ActorValue_QWORKSHOP_MAX_TRIANGLES()
 // @f4 0x140248c40  shared/ai/ActorValue.h:320
 namespace ns_ActorValue_QWORKSHOP_POWER_CONNECTION {
 // ActorValue_QWORKSHOP_POWER_CONNECTION: the pointer at +0x400 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -3033,7 +3033,7 @@ void* ActorValue_QWORKSHOP_POWER_CONNECTION()
 // @f4 0x140248c60  shared/ai/ActorValue.h:311
 namespace ns_ActorValue_QWORKSHOP_SNAP_POINT_RADIUS {
 // ActorValue_QWORKSHOP_SNAP_POINT_RADIUS: the pointer at +0x3B8 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -3168,7 +3168,7 @@ void* ActorValue_QWORKSHOP_SNAP_POINT_RADIUS()
 // @f4 0x140248c80  shared/ai/ActorValue.h:319
 namespace ns_ActorValue_QWORKSHOP_SNAP_TRANSMITS_POWER {
 // ActorValue_QWORKSHOP_SNAP_TRANSMITS_POWER: the pointer at +0x3F8 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -3311,7 +3311,7 @@ void* ActorValue_QWORKSHOP_SNAP_TRANSMITS_POWER()
 // @f4 0x140248ca0  shared/ai/ActorValue.h:310
 namespace ns_ActorValue_QWORKSHOP_STACKABLE_ITEM {
 // ActorValue_QWORKSHOP_STACKABLE_ITEM: the pointer at +0x3B0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -7240,16 +7240,6 @@ template void hkArrayBase<hknpShapeInstance>::_clearAndDeallocate(hkMemoryAlloca
 // the storage is not owned, the buffer goes back to a_allocator; the array is then left empty
 // and marked as not owning any storage.
 
-class ScrapAllocator
-{
-public:
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void bufFree(void* a_block, unsigned int a_bytes);
-};
-
 struct Entry32
 {
     unsigned char pad00[0x20];
@@ -7262,7 +7252,7 @@ struct Entry32Array
     int m_capacityAndFlags;
 };
 
-void hkArrayBase_hkAabb_clearAndDeallocate(Entry32Array* a_array, ScrapAllocator* alloc)
+void hkArrayBase_hkAabb_clearAndDeallocate(Entry32Array* a_array, hkMemoryAllocator* alloc)
 {
     a_array->m_size = 0;
     if (a_array->m_capacityAndFlags >= 0) {
@@ -11248,7 +11238,7 @@ struct hknpWorkshopCastCollector
 
 extern __m128 g_vectorfConstants_34_m128_f32_0;
 
-int Workshop_hknpWorkshopCastCollector_reset(hknpWorkshopCastCollector* apArg1)
+void Workshop_hknpWorkshopCastCollector_reset(hknpWorkshopCastCollector* apArg1)
 {
     apArg1->pSettledRef = 0;
     (&apArg1->m_earlyOutThreshold)[0] = g_vectorfConstants_34_m128_f32_0;
@@ -11267,7 +11257,6 @@ int Workshop_hknpWorkshopCastCollector_reset(hknpWorkshopCastCollector* apArg1)
     (&apArg1->m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo)[0] = 0;
     apArg1->m_hit_m_hitBodyInfo_m_shapeUserData = 0;
     apArg1->m_hasHit = 0;
-    return 0xffff;
 }
 }   // namespace ns_Workshop_hknpWorkshopCastCollector_reset
 
@@ -11442,8 +11431,8 @@ namespace ns_init_Workshop_BuildableItemsMap {
 extern uint8_t atexit_Workshop_BuildableItemsMap;
 void* atexit_atonexit(void*);
 
-void* init_Workshop_BuildableItemsMap(void) {
-    return atexit_atonexit(&atexit_Workshop_BuildableItemsMap);
+void init_Workshop_BuildableItemsMap(void) {
+    atexit_atonexit(&atexit_Workshop_BuildableItemsMap);
 }
 }   // namespace ns_init_Workshop_BuildableItemsMap
 
@@ -11608,8 +11597,8 @@ namespace ns_init_Workshop_EditItemAABB {
 extern uint8_t Workshop_EditItemAABB;
 void* hkAabb_ctor(void*);
 
-void* init_Workshop_EditItemAABB(void) {
-    return hkAabb_ctor(&Workshop_EditItemAABB);
+void init_Workshop_EditItemAABB(void) {
+    hkAabb_ctor(&Workshop_EditItemAABB);
 }
 }   // namespace ns_init_Workshop_EditItemAABB
 
@@ -11904,8 +11893,8 @@ void init_Workshop_RecalculateResourcesA()
 extern uint8_t Workshop_RecalculateResourcesALock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_Workshop_RecalculateResourcesALock(void) {
-    return BSReadWriteLock_ctor(&Workshop_RecalculateResourcesALock);
+void init_Workshop_RecalculateResourcesALock(void) {
+    BSReadWriteLock_ctor(&Workshop_RecalculateResourcesALock);
 }
 
 // @f4 0x1429b9ac0  shared/misc/Workshop.cpp:5769
@@ -11951,8 +11940,8 @@ namespace ns_init_Workshop_ScrappableItemsMap {
 extern uint8_t atexit_Workshop_ScrappableItemsMap;
 void* atexit_atonexit(void*);
 
-void* init_Workshop_ScrappableItemsMap(void) {
-    return atexit_atonexit(&atexit_Workshop_ScrappableItemsMap);
+void init_Workshop_ScrappableItemsMap(void) {
+    atexit_atonexit(&atexit_Workshop_ScrappableItemsMap);
 }
 }   // namespace ns_init_Workshop_ScrappableItemsMap
 
@@ -12579,10 +12568,10 @@ __int64 atexit_atonexit(__int64 func); // src: PDB 1.10.155 (atexit)
 void atexit_Workshop_WorkshopPlacementWaterOnlyAV(void); // src: PDB 1.10.155 (dynamic atexit destructor for 'WorkshopPlacementWaterOnlyAV')
 
 // dynamic initializer for 'WorkshopPlacementWaterOnlyAV'  // src: PDB 1.10.155
-__int64 init_Workshop_WorkshopPlacementWaterOnlyAV()
+void init_Workshop_WorkshopPlacementWaterOnlyAV()
 {
     BGSDefaultObject_ctor(&Workshop_WorkshopPlacementWaterOnlyAV, "WorkshopPlacementWaterOnlyAV", 0x62, "Actor Value to indicate a workshop item can only be placed in water.");
-    return atexit_atonexit((__int64)atexit_Workshop_WorkshopPlacementWaterOnlyAV);
+    atexit_atonexit((__int64)atexit_Workshop_WorkshopPlacementWaterOnlyAV);
 }
 }   // namespace ns_init_Workshop_WorkshopPlacementWaterOnlyAV
 
@@ -12642,10 +12631,10 @@ void BGSDefaultObject_ctor(WorkshopRatingKey* setting, const char* name, uint8_t
                   const WorkshopRatingDefault* initialValue);
 int atexit_atonexit(CleanupCallback callback);
 
-int init_Workshop_WorkshopRatingHappiness()
+void init_Workshop_WorkshopRatingHappiness()
 {
     BGSDefaultObject_ctor(&Workshop_WorkshopRatingHappiness, "WorkshopRatingHappinessKey", 4, &str_Keyword_to_link_workshop_happiness_ratin);
-    return atexit_atonexit(atexit_Workshop_WorkshopRatingHappiness);
+    atexit_atonexit(atexit_Workshop_WorkshopRatingHappiness);
 }
 }   // namespace ns_init_Workshop_WorkshopRatingHappiness
 
@@ -12769,11 +12758,11 @@ extern void atexit_Workshop_WorkshopResourceVendorBarAVObject();
 void BGSDefaultObject_ctor(ActorValue*, const char*, uint8_t, const char*);
 int atexit_atonexit(void (*)());
 
-int init_Workshop_WorkshopResourceVendorBarAVObject()
+void init_Workshop_WorkshopResourceVendorBarAVObject()
 {
     BGSDefaultObject_ctor(&Workshop_WorkshopResourceVendorBarAVObject, "WorkshopResourceVendorBarAVObject", 0x62,
                   "Actor Value used for a bar vendor in Workshop.");
-    return atexit_atonexit(atexit_Workshop_WorkshopResourceVendorBarAVObject);
+    atexit_atonexit(atexit_Workshop_WorkshopResourceVendorBarAVObject);
 }
 }   // namespace ns_init_Workshop_WorkshopResourceVendorBarAVObject
 
@@ -12832,11 +12821,11 @@ void BGSDefaultObject_ctor(ActorValue* value, const char* name, uint8_t formType
 int atexit_atonexit(void (*cleanup)());
 void atexit_Workshop_WorkshopResourceVendorWeaponsAVObject();
 
-int init_Workshop_WorkshopResourceVendorWeaponsAVObject()
+void init_Workshop_WorkshopResourceVendorWeaponsAVObject()
 {
     BGSDefaultObject_ctor(&Workshop_WorkshopResourceVendorWeaponsAVObject, "WorkshopResourceVendorWeaponsAVObject", 0x62,
                   "Actor Value used for a weapons vendor in Workshop.");
-    return atexit_atonexit(atexit_Workshop_WorkshopResourceVendorWeaponsAVObject);
+    atexit_atonexit(atexit_Workshop_WorkshopResourceVendorWeaponsAVObject);
 }
 }   // namespace ns_init_Workshop_WorkshopResourceVendorWeaponsAVObject
 

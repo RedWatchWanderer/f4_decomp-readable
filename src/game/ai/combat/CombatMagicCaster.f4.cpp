@@ -336,7 +336,7 @@ public:
     virtual void GetEquipType();
     virtual void GetCategory();
     virtual void CreateCaster();
-    virtual MagicItem* GetMagicItem() const;   // slot 22
+    virtual MagicItem* GetMagic() const;   // slot 22
 
     char cData08[0x28 - 0x08];
     BGSEquipSlot* pEquipSlot;   // 0x28
@@ -376,7 +376,7 @@ bool CombatMagicCaster::CheckCost(const CombatController* apCombatController, co
     {
         CombatHandlePtr_Actor spattacker(apCombatController->GetAttackerRef());
         const MagicSystem::CastingSource eSource = Actor_GetMagicCastingSource_BGSEquipSlot(spattacker, apMagicItem->pEquipSlot);
-        const ActorValueInfo* presource = MagicUtilities::GetAssociatedResource(apMagicItem->GetMagicItem(), eSource);
+        const ActorValueInfo* presource = MagicUtilities::GetAssociatedResource(apMagicItem->GetMagic(), eSource);
         if (presource)
         {
             const float fCost = apMagicItem->fCost;
@@ -1881,8 +1881,8 @@ template <class T, int N> class BSTSmallArray;
 class AITimer
 {
 public:
-    float fStartTime;  // name inferred
-    float fTargetTime;   // name inferred
+    float fStartTime;  // src: PDB 1.10.155 (name)
+    float fTargetTime;   // src: PDB 1.10.155 (name)
 };
 
 class CombatEventSource
@@ -4778,8 +4778,8 @@ extern float AITimer_fTimer;  // current AI time (guess)
 class AITimer
 {
 public:
-    float fStartTime;  // name inferred
-    float fTargetTime;   // name inferred
+    float fStartTime;  // src: PDB 1.10.155 (name)
+    float fTargetTime;   // src: PDB 1.10.155 (name)
 
     bool IsExpired() const { return AITimer_fTimer - fStartTime >= fTargetTime; }
 };

@@ -61,7 +61,7 @@ struct FormMethods {
   void (*InitLoadGame)(TESForm *, BGSLoadFormBuffer *);
   void (*FinishLoadGame)(TESForm *, BGSLoadFormBuffer *);
   void *referenceMethods[30];
-  TESObjectREFR *(*AsReference)(TESForm *);
+  TESObjectREFR *(*IsReference)(TESForm *);
 };
 class TESFileArray;
 class TESForm {
@@ -248,7 +248,7 @@ void BGSSaveLoadGame::InitForms(bool abLoadModels) {
           if (!ref->HasFlag(14) && ref->iFormID) {
             bool addChange = true;
             if (ref->HasFlag(5) && TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, ref->iFormID)) {
-              TESObjectREFR *reference = ref->methods->AsReference(ref);
+              TESObjectREFR *reference = ref->methods->IsReference(ref);
               addChange = reference && TESObjectREFR_GetRefPersists(reference);
             }
             if (addChange) {

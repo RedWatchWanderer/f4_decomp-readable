@@ -462,7 +462,7 @@ struct Cls {
 
 struct Vtbl {
     uint8_t unk00[0x38];
-    void* (__fastcall* fn38)(void* self, void* arg);
+    void* (__fastcall* RegisterFixedString)(void* self, void* arg);
 };
 
 struct Vtbl2 {
@@ -484,7 +484,7 @@ extern "C" bool BSLightingShaderProperty_RegisterStreamables(Cls* self, void* ar
         }
     }
     Vtbl* vtbl = *reinterpret_cast<Vtbl**>(arg);
-    vtbl->fn38(arg, &self->rootName);
+    vtbl->RegisterFixedString(arg, &self->rootName);
     return true;
 }
 
@@ -2255,7 +2255,7 @@ void atexit_BSLightingShaderProperty_DebugTintColorTableS()
 }   // namespace ns_atexit_BSLightingShaderProperty_DebugTintColorTableS
 
 // @f4 0x142c08530
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSLightingShaderProperty::GetRenderPasses::strBoneTintingED'
 
 extern char strBoneTintingED_BSLightingShaderProperty;
 void BSFixedString_dtor(void *object);

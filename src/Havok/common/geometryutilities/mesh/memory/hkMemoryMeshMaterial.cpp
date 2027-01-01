@@ -27,7 +27,7 @@ extern "C" {
     extern void* hkMemoryMeshMaterial_vftable[];
 }
 
-void hkStringPtr_ctor_char(void* base);
+void hkStringPtr_ctor_char(void* base, const char*);
 
 struct BaseSubobject
 {
@@ -52,11 +52,11 @@ struct MeshMaterial
     uint64_t unk78;
 };
 
-MeshMaterial* hkMemoryMeshMaterial_ctor_char(MeshMaterial* material)
+MeshMaterial* hkMemoryMeshMaterial_ctor_char(MeshMaterial* material, const char* name)
 {
     material->vtable = hkMemoryMeshMaterial_vftable;
     material->m_memSizeAndRefCount = 0xffff0001;
-    hkStringPtr_ctor_char(&material->base);
+    hkStringPtr_ctor_char(&material->base, name);
     material->m_textures_m_capacityAndFlags = 0x80000000;
     memset(&material->m_textures_m_data, 0, 8);
     material->m_textures_m_size = 0;
@@ -553,7 +553,7 @@ void hkMemoryMeshMaterial_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141f5a630  Havok/common/geometryutilities/mesh/hkMeshShape.h:43
@@ -568,7 +568,7 @@ void hkMeshMaterial_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141f5a680  Havok/common/base/types/hkrefptr.inl:109

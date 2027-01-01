@@ -338,8 +338,8 @@ bool ShapeFilter::bhkPhysicsSystem_HasInstanceInWorld(const CollisionBody* arWor
 }
 
 // @f4 0x141d83d00  bshavok/bhkPhysicsSystem.cpp:655
-// src: REASONED compares an unsigned field with the requested or fixed value.
-bool QwordAt18Equals(const layout::bhkPhysicsSystem* fields, uint64_t apSystemInstance) {
+// src: PDB 1.10.155 name bhkPhysicsSystem::IsSameInstance; description (ours): compares an unsigned field with the requested or fixed value.
+bool bhkPhysicsSystem_IsSameInstance(const layout::bhkPhysicsSystem* fields, uint64_t apSystemInstance) {
     return reinterpret_cast<uint64_t>(fields->spSystemInstance.m_pntr) == apSystemInstance;
 }
 
@@ -993,7 +993,7 @@ void bhkRagdollSystem_CreateInstanceImpl(bhkRagdollSystem* self, unsigned __int6
 }   // namespace ns_bhkRagdollSystem_CreateInstanceImpl
 
 // @f4 0x141d87260  bshavok/bhkPhysicsSystem.cpp:348
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_bhkPhysicsSystem::Create
 void bhkPhysicsSystem_CreateObject();
 
 void CreateNS_bhkPhysicsSystem_Create(void)
@@ -1003,7 +1003,7 @@ void CreateNS_bhkPhysicsSystem_Create(void)
 }
 
 // @f4 0x141d87270  bshavok/bhkPhysicsSystem.cpp:682
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_bhkRagdollSystem::Create
 void bhkRagdollSystem_CreateObject();
 
 void CreateNS_bhkRagdollSystem_Create(void)

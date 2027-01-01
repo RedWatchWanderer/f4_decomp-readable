@@ -55,6 +55,8 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "NiPoint3.h"
 
+namespace BSResource { struct ID; }
+
 // @f4 0x1407b86b0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -2390,7 +2392,7 @@ struct REntryCache {
     uint32_t uiGrowThreshold;
     uint32_t uiTotalAllocated;
 
-    void LockRead(uint32_t& spins) {
+    void AcquireReadCtrl(uint32_t& spins) {
         int32_t cur = lock & 0x7FFFFFFF;
         VolInt expected(cur);
         VolInt desired(cur + 1);
@@ -2461,7 +2463,7 @@ Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)
     struct { uint32_t n; } uiSpins = { 0 };
 
     do {
-        LockRead(uiSpins.n);
+        AcquireReadCtrl(uiSpins.n);
         Entry** ppresult = BSResource_REntryCache_Search_BGSTerrainChunk(this, arID, &BSResource_REntryCache_deadbeef_BGSTerrainChunk);
         if (ppresult) {
             Entry* pFound = *ppresult;
@@ -3094,7 +3096,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -3120,7 +3122,7 @@ struct BSResource_REntryCache {
 };
 
 void BSResource_REntryCache::WithReadLock(void* arFunctor) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_ForEachImpl_lambda_e8842704(this, arFunctor);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -3142,7 +3144,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -3168,7 +3170,7 @@ struct BSResource_REntryCache {
 };
 
 void BSResource_REntryCache::WithReadLock(void* arFunctor) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_ForEachImpl_lambda_2c828c22(this, arFunctor);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -3190,7 +3192,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -3216,7 +3218,7 @@ struct BSResource_REntryCache {
 };
 
 void BSResource_REntryCache::WithReadLock(void* arFunctor) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_ForEachImpl_lambda_5daafa0c(this, arFunctor);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -3238,7 +3240,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -3264,7 +3266,7 @@ struct BSResource_REntryCache {
 };
 
 void BSResource_REntryCache::WithReadLock(void* arFunctor) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_ForEachImpl_lambda_b7836572(this, arFunctor);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -3286,7 +3288,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -3312,7 +3314,7 @@ struct BSResource_REntryCache {
 };
 
 void BSResource_REntryCache::WithReadLock(void* arFunctor) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_ForEachImpl_lambda_c5b4623b(this, arFunctor);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -3635,8 +3637,8 @@ void ResourceSlotTable::CopyLoadedResources(ResourceSlotTable* arFunctor)
 }   // namespace ns_BSResource_REntryCache_ForEachImpl_lambda_c5b4623b
 
 // @f4 0x1407bb960  bscore/bstintrusiverbtree.h:45
-// src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
-const uintptr_t* FindNextTreeNodeWithParentTagAt28(const uintptr_t* node) {
+// src: PDB 1.10.155 name BSTIntrusiveRBTree::Iterate; description (ours): finds the neighboring node in tree order, ignoring the tagged parent color.
+const uintptr_t* BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(const uintptr_t* node) {
     const uintptr_t* result = nullptr;
     if (node) {
         const uintptr_t* branch = reinterpret_cast<const uintptr_t*>(node[3]);
@@ -4138,7 +4140,7 @@ void* BSTObjectArena_ctor_BGSTerrainChunk(void* apArg1)
 
 // @f4 0x1407bc1a0  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_BGSTerrainChunk {
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
 struct Object
 {
@@ -4148,9 +4150,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_BGSTerrainChunk(void* apArg1)
+void* BSResource_Entry_ctor_BGSTerrainChunk(void* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;
@@ -4786,7 +4788,7 @@ void BSResource_EntryDBTraits_CArgs_dtor_BGSBtrDB(Object* obj)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -4807,7 +4809,7 @@ RefCell42a* NiPointer_BSLightingShaderProperty_operator_assign(RefCell42a* self,
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5293,7 +5295,7 @@ BGSTerrainChunk* BGSTerrainChunk::BGSTerrainChunk_scalar_deleting_dtor(uint32_t 
 namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BGSBtrDB {
 // Releases a tracked allocation after tearing down its two owned references.
 // BSFixedString_dtor releases the tracked form at offset 0x20; BGSBtrDB_DBTraits_ArgsType_dtor drops
-// the two remaining references held by the object.  // src: reasoned name
+// the two remaining references held by the object.  // Original: BSResource::EntryDBTraits<BGSBtrDB::DBTraits,BSResource::EntryDB<BGSBtrDB::DBTraits> >::CArgs::scalar deleting destru.... src: reasoned name
 void BSFixedString_dtor(void* form);
 void BGSBtrDB_DBTraits_ArgsType_dtor(void* object);
 void MemoryManager_UpdateInitState(void* manager, BSSpinLock* lock);
@@ -5394,7 +5396,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -5420,7 +5422,7 @@ struct BSResource_REntryCache {
 };
 
 void BSResource_REntryCache::WithReadLock(void* arID) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_AcquireIfExistImpl_BGSTerrainChunk(this, arID);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -6883,7 +6885,7 @@ extern "C" {
 void __fastcall BSResource_Streamer_ConsumeToSchedule_BGSTerrainChunk(void* streamer, BSResource::StreamRequest** appDeadHead);
 BSResource::StreamRequest* __fastcall BSResource_Streamer_TableFind_BGSTerrainChunk(void* streamer, const BSResource::Entry* entry);
 BSResource::Entry* __fastcall BSResource_Streamer_AcquireEntry_BGSTerrainChunk(void* streamer, BSResource::StreamRequest* req, BSResource::CArgs* dst);
-BSResource::StreamRequest* __fastcall BSTIntrusiveRBTree_Iterate_BGSTerrainChunk(BSResource::StreamRequest* node);
+BSResource::StreamRequest* __fastcall BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(BSResource::StreamRequest* node);
 void __fastcall BSTIntrusiveRBTree_Remove_BGSTerrainChunk(BSResource::StreamRequest* node);
 void __fastcall BSResource_Streamer_ReleaseRequestList_BGSTerrainChunk(void* streamer, BSResource::StreamRequest*& arpDeadHead);
 }
@@ -6913,7 +6915,7 @@ Entry* Streamer::PopMatchingEntry(const Entry* apEntry, CArgs& arArgsResult) {
         if (preq) {
             pentry = BSResource_Streamer_AcquireEntry_BGSTerrainChunk(this, preq, &arArgsResult);
             if (preq == pLowest) {
-                pLowest = BSTIntrusiveRBTree_Iterate_BGSTerrainChunk(preq);
+                pLowest = BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(preq);
             }
             BSTIntrusiveRBTree_Remove_BGSTerrainChunk(preq);
             StreamRequest** ppSlot = preq->ppTableSlot;
@@ -8508,14 +8510,14 @@ struct Object
 	unsigned __int64 pLowest;
 };
 
-unsigned __int64 BSTIntrusiveRBTree_Iterate_BGSTerrainChunk(unsigned __int64);
+unsigned __int64 BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(unsigned __int64);
 void BSTIntrusiveRBTree_Remove_BGSTerrainChunk(unsigned __int64);
 
 void BSResource_Streamer_UnscheduleRequest_BGSTerrainChunk(Object* apThis, unsigned __int64 apReq)
 {
 	if (apReq == apThis->pLowest)
 	{
-	unsigned __int64 bGSTerrainChunk = BSTIntrusiveRBTree_Iterate_BGSTerrainChunk(apReq);
+	unsigned __int64 bGSTerrainChunk = BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(apReq);
 	apThis->pLowest = bGSTerrainChunk;
 	}
 	BSTIntrusiveRBTree_Remove_BGSTerrainChunk(apReq);
@@ -8671,7 +8673,7 @@ void atexit_NoiseTextureHandle()
 
 // @f4 0x142bbeb40
 namespace ns_atexit_BGSTerrainChunk_BGSTerrainChunk_chunkname {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTerrainChunk::BGSTerrainChunk::chunkname'
 
 extern char chunkname;
 void BSFixedString_dtor(void *object);
@@ -8681,7 +8683,7 @@ void atexit_BGSTerrainChunk_BGSTerrainChunk_chunkname() { BSFixedString_dtor(&ch
 
 // @f4 0x142bbeb50
 namespace ns_atexit_BGSTerrainChunk_BGSTerrainChunk_landname {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTerrainChunk::BGSTerrainChunk::landname'
 
 extern char landname;
 void BSFixedString_dtor(void *object);
@@ -8691,7 +8693,7 @@ void atexit_BGSTerrainChunk_BGSTerrainChunk_landname() { BSFixedString_dtor(&lan
 
 // @f4 0x142bbeb60
 namespace ns_atexit_BGSTerrainChunk_BGSTerrainChunk_watername {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTerrainChunk::BGSTerrainChunk::watername'
 
 extern char watername;
 void BSFixedString_dtor(void *object);

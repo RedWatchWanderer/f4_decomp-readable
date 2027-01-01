@@ -2828,7 +2828,7 @@ extern "C" bool BSDismember_FindRootFunctor_DoFind(void* a, void* b);
 
 struct Vtbl {
     uint8_t unk00[0x20];
-    void* (__fastcall* fn20)(void* self);
+    void* (__fastcall* IsNode)(void* self);
 };
 
 struct Obj {
@@ -2842,7 +2842,7 @@ struct Holder {
 
 extern "C" int BSDismember_lambda_ba8e1b11_operator_call(Holder* self, Obj* apChild)
 {
-    void* pn = apChild->vtable->fn20(apChild);
+    void* pn = apChild->vtable->IsNode(apChild);
     if (pn != nullptr) {
         if (BSDismember_FindRootFunctor_DoFind(self->__this, pn)) {
             ++*self->count;
@@ -3078,7 +3078,7 @@ struct bhkNPCollisionObject;
 
 struct TargetVTable {
     char pad[0x180];
-    void (*applyFlags)(bhkNPCollisionObject* obj, uint32_t flags);
+    void (*SetCollisionFilterInfo)(bhkNPCollisionObject* obj, uint32_t flags);
 };
 
 struct bhkNPCollisionObject {
@@ -3094,7 +3094,7 @@ int BSDismember_lambda_96b1420a_helper_func_cdecl(bhkNPCollisionObject* obj) {
     uint32_t flags;
     bhkNPCollisionObject_GetCollisionFilterInfo(obj, &flags);
     flags |= (1u << 14);
-    obj->vtable->applyFlags(obj, flags);
+    obj->vtable->SetCollisionFilterInfo(obj, flags);
     return BSVisit::Continue;
 }
 }   // namespace ns_BSDismember_lambda_96b1420a_helper_func_cdecl
@@ -3653,6 +3653,11 @@ struct BSDismember_DismemberCSData {
     void* pOriginalTri;
 };
 
+struct BSSubIndexTriShape {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" int BSDismember_lambda_1d4dc538_operator_call(void* self, BSDismember_DismemberCSData* apDismemberComputeData)
 {
     BSDismember_DismemberCSData_ClearBuffers(apDismemberComputeData);
@@ -3664,7 +3669,7 @@ extern "C" int BSDismember_lambda_1d4dc538_operator_call(void* self, BSDismember
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(p) + 0x0);
         if (_InterlockedDecrement(&rc->refCount) == 0) {
             void** vtbl = *reinterpret_cast<void***>(p);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(p);
+            reinterpret_cast<BSSubIndexTriShape*>(p)->DeleteThis();
         }
     }
 
@@ -3673,7 +3678,7 @@ extern "C" int BSDismember_lambda_1d4dc538_operator_call(void* self, BSDismember
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(q) + 0x0);
         if (_InterlockedDecrement(&rc->refCount) == 0) {
             void** vtbl = *reinterpret_cast<void***>(q);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(q);
+            reinterpret_cast<BSSubIndexTriShape*>(q)->DeleteThis();
         }
     }
 
@@ -4385,7 +4390,7 @@ struct Context;
 struct Part;
 void BSSkin_Instance_MakeBonesReal(Part* part);
 
-// An object with an optional part at +0x140.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSGeometry {
     char unknown000[0x140];
     Part* spSkinInstance;
@@ -4405,7 +4410,7 @@ namespace ns_BSDismember_lambda_e74b430e_helper_func_cdecl {
 struct Part;
 void BSSkin_Instance_MakeBonesReal(Part* part);
 
-// An object with an optional part at +0x140.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSGeometry {
     char unknown000[0x140];
     Part* spSkinInstance;
@@ -4821,9 +4826,9 @@ struct ShaderProperty {
 struct Geometry;
 struct GeometryMethods {
   void *baseMethods[45];
-  void (*setState)(Geometry *, unsigned);
+  void (*SetAppCulled)(Geometry *, unsigned);
   void *geometryMethods[13];
-  void *(*getData)(Geometry *);
+  void *(*GetSegmentData)(Geometry *);
 };
 struct Geometry {
   GeometryMethods *methods;
@@ -4900,8 +4905,8 @@ int BSDismember_lambda_ee2718ad_operator_call(Context *context, BSDismember_Seve
       BSVisit_TraverseScenegraphGeometries_lambda_d67a0c70(spdata->spLimb, &visitor);
     }
   }
-  spdata->spLimb->methods->setState(spdata->spLimb, 0);
-  BSGeometrySegmentData_EnableAllSegments(spdata->spLimb->methods->getData(spdata->spLimb));
+  spdata->spLimb->methods->SetAppCulled(spdata->spLimb, 0);
+  BSGeometrySegmentData_EnableAllSegments(spdata->spLimb->methods->GetSegmentData(spdata->spLimb));
   BSDismember_AttachSkinPart(spdata->spLimb, *context->sprootBoneParent);
   return BSContainer::Continue;
 }
@@ -7814,7 +7819,7 @@ struct BSTScatterTableBase {
     BSTScatterTableEntry* pTable;
 };
 
-int BSTScatterTableBase_KillTable_lambda_2c9595df(BSTScatterTableBase* self, void* aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_lambda_2c9595df(BSTScatterTableBase* self, void* aFunctor, bool abFreeMemory)
 {
     BSTScatterTableEntry* pentry = self->pTable;
     if (pentry != nullptr)
@@ -7857,7 +7862,6 @@ int BSTScatterTableBase_KillTable_lambda_2c9595df(BSTScatterTableBase* self, voi
     }
     self->uiFree = self->uiSize;
     self->uiLastFree = self->uiSize;
-    return self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_2c9595df
 
@@ -8664,9 +8668,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    NiAVObject* (*getOwner)(NiAVObject* self);
+    NiAVObject* (*IsNode)(NiAVObject* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(NiAVObject* self);
+    void* (*IsbhkNPCollisionObject)(NiAVObject* self);
 };
 
 struct NiAVObject {
@@ -8688,13 +8692,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_0f436a40(NiAVObject* apAVObject
     int econtrol = 0;
     if (apAVObject) {
         NiAVObject* child = apAVObject->m_spCollisionObject;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             econtrol = BSDismember_lambda_0f436a40_operator_call(visitor, child);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            NiAVObject* owner = apAVObject->vtable->getOwner(apAVObject);
+            NiAVObject* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int icount = owner->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -8715,9 +8719,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    NiAVObject* (*getOwner)(NiAVObject* self);
+    NiAVObject* (*IsNode)(NiAVObject* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(NiAVObject* self);
+    void* (*IsbhkNPCollisionObject)(NiAVObject* self);
 };
 
 struct NiAVObject {
@@ -8739,13 +8743,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_39606f33(NiAVObject* apAVObject
     int econtrol = 0;
     if (apAVObject) {
         NiAVObject* child = apAVObject->m_spCollisionObject;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             econtrol = BSDismember_lambda_39606f33_operator_call(visitor, child);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            NiAVObject* owner = apAVObject->vtable->getOwner(apAVObject);
+            NiAVObject* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int icount = owner->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -8971,9 +8975,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -8995,13 +8999,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_452de65a(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = BSDismember_lambda_452de65a_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -9381,8 +9385,8 @@ struct FinalizeDismembermentData;
 template BSTScatterTableDefaultKVStorage<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, FinalizeDismembermentData*>::BSTScatterTableDefaultKVStorage(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, FinalizeDismembermentData* const&);
 
 // @f4 0x1402bbc80  bscore/BSTScatterTable.h:70
-// src: REASONED initializes one value field and the fields supplied through both input pointers.
-uint8_t* InitializeThreeInputsAt0And10And8(uint8_t* fields, uintptr_t apNext, const uint32_t* aKey, const uintptr_t* aValue) {
+// src: PDB 1.10.155 name BSTScatterTableEntry::BSTScatterTableEntry; description (ours): initializes one value field and the fields supplied through both input pointers.
+uint8_t* BSTScatterTableEntry_BSPointerHandle_TESObjectREFR_FinalizeDismembermentData_ptr_ctor(uint8_t* fields, uintptr_t apNext, const uint32_t* aKey, const uintptr_t* aValue) {
     *reinterpret_cast<uint32_t*>(fields + 0) = aKey[0];
     const uintptr_t extra = aValue[0];
     *reinterpret_cast<uint64_t*>(fields + 16) = apNext;
@@ -10257,7 +10261,7 @@ OwnedRef** NiPointer_BSShaderTextureSet_operator_assign_BSDismember(OwnedRef** d
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -10299,7 +10303,7 @@ NiPointer_BSSubIndexTriShape& NiPointer_BSSubIndexTriShape::NiPointer_BSSubIndex
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -10320,7 +10324,7 @@ RefCell42a* NiPointer_BSSubIndexTriShape_operator_assign_BSDismember_2(RefCell42
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -10339,7 +10343,7 @@ OwnedRef** NiPointer_bhkNPCollisionObject_operator_assign_BSDismember(OwnedRef**
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -10367,7 +10371,7 @@ OwnedRef** BSTScrapSet_Entry_operator_assign_NiPointer(OwnedRef** destination, O
         }
         *destination = next;
         if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+            previous->DeleteThis();
         }
     }
     return destination;
@@ -11415,6 +11419,7 @@ uint64_t BSTAlignedHeapArrayAllocator_AllocatorFunctor_Allocate(uint64_t self, u
 }
 
 // @f4 0x1402be1a0  bscore/BSTObjectArena.h:554
+// src: PDB 1.10.155 name BSTObjectArena::Begin.
 struct BlockIterator {
     char* current;
     void* block;
@@ -11443,19 +11448,19 @@ struct BlockChain {
         return at;
     }
 
-    BlockIterator GetPosition() const;
+    BlockIterator Begin() const;
 };
 
-// src: reasoned name (returns the position of the chain's cursor, stepping into the next block at a block's end)
-BlockIterator BlockChain::GetPosition() const
+// description (ours): (returns the position of the chain's cursor, stepping into the next block at a block's end)
+BlockIterator BlockChain::Begin() const
 {
     return pCurrHeadPos == pCurrAddPos ? BlockIterator(GetStart(), 0)
                             : BlockIterator(pHead ? pCurrHeadPos : 0, pHead);
 }
 
 // @f4 0x1402be210  bscore/BSTObjectArena.h:554
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary700(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::Begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_Begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];
@@ -11643,7 +11648,8 @@ struct BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page {
     BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* pNext;
 };
 
-struct Pool {
+// BSTObjectArena<HavokBodySaveLoad,BSTObjectArenaHeapAlloc,16>
+struct BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc {
     BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* head;      // 0x00
     void* sentinel;           // 0x08
     BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* end;       // 0x10
@@ -11653,9 +11659,9 @@ struct Pool {
     int32_t count;            // 0x30
 };
 
-void BSTObjectArenaHeapAlloc_Deallocate(Pool* self, BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* item);
+void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc* self, BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* item);
 
-void BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Clear(Pool* self, bool abFreeMemory)
+void BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Clear(BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc* self, bool abFreeMemory)
 {
     BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* node;
     BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* next;
@@ -11967,7 +11973,7 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t BSTObjectArena_ClearFront_NiAVObject_BSTObjectArenaHeapAlloc_16(BSTObjectArena* self, uint8_t abFreeMemory)
+void BSTObjectArena_ClearFront_NiAVObject_BSTObjectArenaHeapAlloc_16(BSTObjectArena* self, uint8_t abFreeMemory)
 {
     const uint64_t value101 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
     const uint64_t value201 = *reinterpret_cast<const uint64_t*>(value101);
@@ -11983,11 +11989,11 @@ uint64_t BSTObjectArena_ClearFront_NiAVObject_BSTObjectArenaHeapAlloc_16(BSTObje
     const uint64_t value521 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
     if (value521 < (reinterpret_cast<uint64_t>(value401) - 0xffffffffffffff80ULL)) {
         self->Size = (self->Size - 1);
-        return (reinterpret_cast<uint64_t>(value401) - 0xffffffffffffff80ULL);
+        return;
     } else {
-        const uint64_t callResult651 = BSTObjectArena_RemoveHeadPage_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16(self, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
+        BSTObjectArena_RemoveHeadPage_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16(self, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
         self->Size = (self->Size - 1);
-        return callResult651;
+        return;
     }
 }
 }   // namespace ns_BSTObjectArena_ClearFront_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16
@@ -13603,8 +13609,8 @@ void* BSShaderMaterialExtraData_Tag()
 }   // namespace ns_BSShaderMaterialExtraData_Tag
 
 // @f4 0x1402c09b0  bscore/BSTObjectArena.h:555
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary700_1402c09b0(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];
@@ -13636,7 +13642,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSD
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismember() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismember() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -13645,7 +13651,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDism
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismember);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismember);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismember
 
@@ -13653,8 +13659,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDism
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSDismember(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSDismember(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429bfb10  bsresource/bsresourcestreamer.h:162
@@ -13662,8 +13668,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDis
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismember;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismember(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismember);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismember(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismember);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismember
 
@@ -13672,8 +13678,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDismember;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDismember(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDismember);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDismember(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDismember);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDismember
 
@@ -13682,8 +13688,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDism
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismember;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismember(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismember);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismember(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismember);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismember
 
@@ -13691,8 +13697,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismember(v
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSDismember;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSDismember(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSDismember);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSDismember(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSDismember);
 }
 
 // @f4 0x1429bfb50  bsresource/bsresourcestreamer.h:162
@@ -13700,8 +13706,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDismem
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDismember;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDismember(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDismember);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDismember(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDismember);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDismember
 
@@ -13710,8 +13716,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismember {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismember;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismember(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismember);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismember(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismember);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismember
 
@@ -13887,10 +13893,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BSDismember {
 extern float fHk2BSScaleSC_BSDismember;
 extern float fBS2HkScaleSC_BSDismember;
 
-float init_bhkConvert_fBS2HkScaleSC_BSDismember()
+void init_bhkConvert_fBS2HkScaleSC_BSDismember()
 {
     fBS2HkScaleSC_BSDismember = 1.0f / fHk2BSScaleSC_BSDismember;
-    return 1.0f / fHk2BSScaleSC_BSDismember;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSDismember
 
@@ -13943,7 +13948,7 @@ extern "C" float vBS2HkScaleSC_BSDismember;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BSDismember;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BSDismember;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BSDismember()
 {
     float v = fBS2HkScaleSC_BSDismember;
@@ -13960,7 +13965,7 @@ extern "C" float vHk2BSScaleSC_BSDismember;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BSDismember;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BSDismember;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BSDismember()
 {
     float v = fHk2BSScaleSC_BSDismember;
@@ -13973,7 +13978,7 @@ void init_bhkConvert_vHk2BSScaleSC_BSDismember()
 // @f4 0x142b61f40
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -13988,7 +13993,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b61fa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismember {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismember()
 {
@@ -13997,7 +14002,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismember
 
 // @f4 0x142b61fb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDismember {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDismember()
 {
@@ -14005,7 +14010,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDis
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDismember
 
 // @f4 0x142b61fc0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismember()
 {
@@ -14013,7 +14018,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismember(
 
 // @f4 0x142b61fd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSDismember {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSDismember()
 {
@@ -14022,7 +14027,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSDismember()
 
 // @f4 0x142b61fe0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDismember {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDismember()
 {
@@ -14031,7 +14036,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDismember()
 
 // @f4 0x142b61ff0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismember {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismember()
 {
@@ -14136,7 +14141,7 @@ void DestroyINISetting_iNumSteps_Dismemberment()
 
 // @f4 0x142b62080
 namespace ns_atexit_BSDismembermentExtraData_sTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSDismembermentExtraData::sTag'
 
 extern char BSDismembermentExtraData_sTag;
 void BSFixedString_dtor(void *object);
@@ -14146,7 +14151,7 @@ void atexit_BSDismembermentExtraData_sTag() { BSFixedString_dtor(&BSDismembermen
 
 // @f4 0x142b62090
 namespace ns_atexit_BSDismembermentLimbExtraData_sTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSDismembermentLimbExtraData::sTag'
 
 extern char BSDismembermentLimbExtraData_sTag;
 void BSFixedString_dtor(void *object);

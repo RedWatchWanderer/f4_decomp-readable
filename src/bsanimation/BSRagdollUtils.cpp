@@ -539,7 +539,7 @@ void hkbRagdollInterface_operator_delete(GameObject* object, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)nbytes);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141735810
@@ -910,7 +910,7 @@ struct HKClassEnum;
 struct HKClassMember;
 
 // Fills in a class description in place.
-// src: reasoned name (twin of 0x142b01ea0 RegisterHkClass_hkcdPlanarGeometryPrimitivesPlane)
+// Original: dynamic initializer for 'hkbnpRagdollSkeletonRemapDataClass::sInstance'. src: reasoned name (twin of 0x142b01ea0 RegisterHkClass_hkcdPlanarGeometryPrimitivesPlane)
 extern void hkClass_ctor(HKClass* self, const char* name, const HKClass* parent, int objectSize,
                           const HKClass** interfaces, int numInterfaces,
                           const HKClassEnum* enums, int numEnums,

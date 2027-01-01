@@ -78,11 +78,11 @@ struct LightEffect
 	volatile unsigned __int64 uiValue;
 };
 extern void* LightEffect_vftable[];
-void ActiveEffect_ctor(LightEffect* apThis);
+void ActiveEffect_ctor(LightEffect* apThis, Actor*, MagicItem*, EffectItem*);
 
-LightEffect* LightEffect_ctor(LightEffect* apThis)
+LightEffect* LightEffect_ctor(LightEffect* apThis, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-	ActiveEffect_ctor(apThis);
+	ActiveEffect_ctor(apThis, apCaster, apSpell, apEffect);
 	apThis->pVtable = LightEffect_vftable;
 	apThis->uiValue = 0;
 	return apThis;
@@ -479,7 +479,7 @@ class Actor;
 
 struct ActorVTable {
     char padding[0x460];
-    NiAVObject* (*GetAttachNode)(Actor* actor);
+    NiAVObject* (*Get3D)(Actor* actor);
 };
 
 class Actor {
@@ -560,7 +560,7 @@ void LightEffect::AttachLight() {
     if (light->lightType != 0x22) {
         return;
     }
-    NiAVObject* const parent = ptargetActor->vtable->GetAttachNode(ptargetActor);
+    NiAVObject* const parent = ptargetActor->vtable->Get3D(ptargetActor);
     NiAVObject* const pattachNode = FindAttachNode(this, parent);
     if (!pattachNode) {
         return;
@@ -856,7 +856,7 @@ struct MagicItem {
 
 struct MagicItemVtbl {
     void* slots[0x6b];
-    int (*GetLightType)(MagicItem* self);
+    int (*GetDelivery)(MagicItem* self);
 };
 
 struct CheckTargetArgs {
@@ -885,7 +885,7 @@ void PlayerCharacter_SetLightTarget(PlayerCharacter* self, LocalActor* actor) th
 
 bool CheckLightTarget(CheckTargetArgs& arArgs) {
     LocalActor* ptarget = arArgs.pTarget ? MagicTarget_GetTargetAsActor(arArgs.pTarget) : 0;
-    if (ptarget && (*(MagicItemVtbl**)arArgs.pSpell)->GetLightType(arArgs.pSpell)) {
+    if (ptarget && (*(MagicItemVtbl**)arArgs.pSpell)->GetDelivery(arArgs.pSpell)) {
         BSPointerHandle handle = pPlayer->hLightTarget;
         LocalNiPointer<LocalActor> spcurrentLightTarget;
         {
@@ -1139,7 +1139,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_LightEffect_AttachBestLightVisitor(
 
 // @f4 0x140c62500  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_LightEffect_AttachBestLightVisitor {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -1553,7 +1553,7 @@ void init_bhkConvert_vHk2BSScaleSC_LightEffect()
 // @f4 0x142bd5350
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1568,7 +1568,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd53b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LightEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LightEffect()
 {
@@ -1576,7 +1576,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LightEffect
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LightEffect
 
 // @f4 0x142bd53c0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LightEffect()
 {
@@ -1584,7 +1584,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LightEffect(
 
 // @f4 0x142bd53d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LightEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LightEffect()
 {

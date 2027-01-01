@@ -48,6 +48,9 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 
+class BSMultisound;
+class BSSoundInfo;
+
 // @f4 0x141ae28c0  bscore/bstlist.inl:1314
 namespace ns_BSTListHeapAllocator_BSGameSound_Deallocate {
 class MemoryManager;
@@ -577,6 +580,7 @@ void QueuedResourceTask::GenerateKey() {
 }
 
 // @f4 0x141ae3320  bscore/BSTArray.inl:481
+// src: PDB 1.10.155 name BSTArray::GetAt.
 // name: inline/heap storage flag 0x80000000
 
 struct BSSimpleArray {
@@ -585,8 +589,8 @@ struct BSSimpleArray {
     void* data;
 };
 
-// src: reasoned name (returns a pointer to element `index`, inline or heap storage)
-void* SmallArray_GetElementPtr(BSSimpleArray* array, uint32_t index)
+// description (ours): (returns a pointer to element `index`, inline or heap storage)
+void* BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_GetAt(BSSimpleArray* array, uint32_t index)
 {
     char* base;
     if (array->flags & 0x80000000) {
@@ -1738,7 +1742,7 @@ struct BSGameSound {
     void* GetSize() const;
 };
 
-// src: reasoned; slot 1 of the voice when it has one of the 0x3000000 flags, else null. Name unknown.
+// src: reasoned; slot 1 of the voice when it has one of the 0x3000000 flags, else null.
 void* BSGameSound::GetSize() const
 {
     BSAudioDataSrcBase* voice = this->spSource;
@@ -1776,7 +1780,7 @@ struct BSGameSound {
     unsigned long long GetSoundHash() const;
 };
 
-// src: reasoned; the 64-bit id (high half at +0x50, low half at +0x48). Name unknown.
+// src: reasoned; the 64-bit id (high half at +0x50, low half at +0x48).
 unsigned long long BSGameSound::GetSoundHash() const
 {
     return ((unsigned long long)File_uiDir << 32) | File_uiFile;
@@ -1797,7 +1801,7 @@ int BSGameSound::GetSoundType() { return uiSoundTypeFlags; }
 // @f4 0x141ae4b70  bsaudio/BSGameSound.h:277
 namespace ns_BSGameSound_GetStaticAttenuation {
 // BSGameSound_GetStaticAttenuation: returns the 16-bit value at +0xB4.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BSGameSound {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -1893,16 +1897,15 @@ struct vc0 {
 };
 
 
-void BSISoundOutputModel_GetUseSoSDelay(__int64 self)
+bool BSISoundOutputModel_GetUseSoSDelay(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->DoGetUseSoSDelay();
-    return;
+    return ((vc0*)((__int64)(self)))->DoGetUseSoSDelay();
 }
 
 // @f4 0x141ae4bc0  bsaudio/BSSoundMessage.h:73
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDword0To0And4To4And8To8(const uint32_t* src, uint32_t* dest) {
+// src: PDB 1.10.155 name BSSoundMessage::GetVector3; description (ours): copies the observed fields in order.
+uint32_t* BSSoundMessage_GetVector3(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[0];
     dest[1] = src[1];
     dest[2] = src[2];
@@ -1933,7 +1936,7 @@ float BSSoundInfo_GetVolume(FloatAt14* self)
 
 // @f4 0x141ae4c00  bsaudio/BSGameSound.h:153
 namespace ns_BSGameSound_HasBeenOpened {
-// An object with packed flags at +0x98.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -1950,7 +1953,7 @@ uint32_t BSGameSound::BSGameSound_HasBeenOpened() const
 
 // @f4 0x141ae4c10  bsaudio/BSGameSound.h:209
 namespace ns_BSGameSound_HasPlayed {
-// An object with packed flags at +0x98.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -2085,7 +2088,7 @@ struct SoundMessageList {
     bool IsEmpty() const;
 };
 
-// src: reasoned; true when both pointers are null. Name unknown.
+// src: reasoned; true when both pointers are null.
 bool SoundMessageList::IsEmpty() const
 {
     return pHead == 0 && pTail == 0;
@@ -2139,15 +2142,15 @@ unsigned BSGameSound::IsInaudible() { return (uiStateFlags >> 13) & 1; }
 }   // namespace ns_BSGameSound_IsInaudible
 
 // @f4 0x141ae54f0  bsaudio/BSAudioManager.h:375
-// src: reasoned - checks whether the unsigned value is one or two.
-bool IsOneOrTwo(const void*, unsigned int aMsg)
+// src: PDB 1.10.155 name BSAudioManager::IsInitializationMessage; description (ours): checks whether the unsigned value is one or two.
+bool BSAudioManager_IsInitializationMessage(const void*, unsigned int aMsg)
 {
     return aMsg - 1u <= 1u;
 }
 
 // @f4 0x141ae5500  bsaudio/BSGameSound.h:234
 namespace ns_BSGameSound_IsOneShot {
-// An object with packed flags at +0x94.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x94];
     uint32_t uiSoundTypeFlags;
@@ -2163,14 +2166,14 @@ uint32_t BSGameSound::BSGameSound_IsOneShot() const
 }   // namespace ns_BSGameSound_IsOneShot
 
 // @f4 0x141ae5510  bsaudio/BSGameSound.h:156
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskDwordAt98By1(const uint32_t* fields) {
+// src: PDB 1.10.155 name BSGameSound::IsOpening; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t BSGameSound_IsOpening(const uint32_t* fields) {
     return static_cast<uint32_t>(fields[38]) & 0x1;
 }
 
 // @f4 0x141ae5520  bsaudio/BSGameSound.h:186
 namespace ns_BSGameSound_IsPaused {
-// An object with packed flags at +0x98.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -2205,7 +2208,7 @@ unsigned int BSSoundInfo::IsPaused() {
 
 // @f4 0x141ae5540  bsaudio/BSGameSound.h:164
 namespace ns_BSGameSound_IsPlayable {
-// An object with packed flags at +0x98.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -2222,7 +2225,7 @@ uint32_t BSGameSound::BSGameSound_IsPlayable() const
 
 // @f4 0x141ae5550  bsaudio/BSGameSound.h:172
 namespace ns_BSGameSound_IsPlaying {
-// An object with packed flags at +0x98.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -2292,7 +2295,7 @@ unsigned int BSAudioManagerThread::IsSuspended() {
 
 // @f4 0x141ae5590  bsaudio/BSGameSound.h:168
 namespace ns_BSGameSound_IsValid {
-// An object with packed flags at +0x98.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -2309,7 +2312,7 @@ uint32_t BSGameSound::BSGameSound_IsValid() const
 
 // @f4 0x141ae55a0  bsaudio/BSGameSound.h:309
 namespace ns_BSGameSound_IsValidBeam {
-// An object with packed flags at +0x98.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -4227,7 +4230,7 @@ struct BSAudioManagerThread {
     void Resume() const;
 };
 
-// src: Windows import (ReleaseSemaphore); releases the semaphore once when the flag is set. Name unknown.
+// src: Windows import (ReleaseSemaphore); releases the semaphore once when the flag is set.
 void BSAudioManagerThread::Resume() const
 {
     if (bSuspended) {
@@ -5116,7 +5119,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface_6e {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 uint64_t NiObjectGarbage_Add(uint64_t);
 class DispatchInterface_44 {
@@ -5159,7 +5162,7 @@ uint64_t BSSoundMessage_SetSPData(BSSoundMessage* self, layout::NiPointer_NiAVOb
                 return reinterpret_cast<uint64_t>(value751);
             } else {
                 const uint64_t value1071 = *reinterpret_cast<const uint64_t*>(value711);
-                const uint64_t callResult1101 = reinterpret_cast<DispatchInterface_6e*>(value711)->Invoke();
+                const uint64_t callResult1101 = reinterpret_cast<DispatchInterface_6e*>(value711)->DeleteThis();
                 return callResult1101;
             }
         }
@@ -5496,7 +5499,7 @@ struct BSAudioManagerThread {
     void Suspend();
 };
 
-// src: Windows import (ReleaseSemaphore, WaitForSingleObject); wakes the worker and waits until it signals done. Name unknown.
+// src: Windows import (ReleaseSemaphore, WaitForSingleObject); wakes the worker and waits until it signals done.
 void BSAudioManagerThread::Suspend()
 {
     bSuspended = true;
@@ -5510,8 +5513,8 @@ namespace BSAudioUtil { struct MasterVolumeChangedEvent; }
 template void BSTEventSource<BSAudioUtil::MasterVolumeChangedEvent>::UnregisterSink(BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>*);
 
 // @f4 0x141aeb6f0  bscore/BSTObjectArena.h:555
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];
@@ -5638,7 +5641,7 @@ void BSTArrayHeapAllocator_ctor(void *object);
 void BSTArrayBase_ctor(void *object);
 void atexit_atonexit(void *object);
 
-// src: reasoned name: initializes a group of global engine objects.
+// Original: dynamic initializer for '(anonymous namespace)::MasterVolumeChangedEventSource'. src: reasoned name: initializes a group of global engine objects.
 void init_MasterVolumeChangedEventSource() {
   MasterVolumeChangedEventSource_mLock_uiLockCount = 0;
   (void)MasterVolumeChangedEventSource;
@@ -5784,7 +5787,7 @@ void init_VolumeFadeMap()
 
 // @f4 0x142bfcb50
 namespace ns_atexit_CallBackMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CallBackMap'
 
 extern char CallBackMap_at_8;
 void BSTScatterTableBase_dtor_SndCallbackEntry(void *object);
@@ -5822,7 +5825,7 @@ void atexit_CategoryFadeMap()
 
 // @f4 0x142bfcbc0
 namespace ns_atexit_DeferredMessages {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DeferredMessages'
 
 extern char DeferredMessages;
 void SoundMessageList_dtor(void *object);
@@ -5832,7 +5835,7 @@ void atexit_DeferredMessages() { SoundMessageList_dtor(&DeferredMessages); }
 
 // @f4 0x142bfcbd0
 namespace ns_atexit_MasterVolumeChangedEventSource {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MasterVolumeChangedEventSource'
 
 extern char MasterVolumeChangedEventSource;
 void BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_dtor(void *object);
@@ -5842,7 +5845,7 @@ void atexit_MasterVolumeChangedEventSource() { BSTEventSource_BSAudioUtil_Master
 
 // @f4 0x142bfcbe0
 namespace ns_atexit_NullAudioPlatform {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::NullAudioPlatform'
 
 extern char NullAudioPlatform;
 void BSAudio_dtor(void *object);
@@ -5852,7 +5855,7 @@ void atexit_NullAudioPlatform() { BSAudio_dtor(&NullAudioPlatform); }
 
 // @f4 0x142bfcc80
 namespace ns_atexit_PendingIOA {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PendingIOA'
 
 extern char PendingIOA;
 void BSTArray_PendingAudioIO_BSTArrayHeapAllocator_dtor(void *object);
@@ -5890,7 +5893,7 @@ void atexit_VolumeFadeMap()
 
 // @f4 0x142bfccf0
 namespace ns_atexit_BSTSingletonImplicit_instance_BSAudio {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<BSAudio>,4,BSTSingletonImplicit> >::QInstance::instance'
 
 extern char instance_at_8_BSAudioManager;
 void BSTScatterTableBase_dtor_BSAudio(void *object);

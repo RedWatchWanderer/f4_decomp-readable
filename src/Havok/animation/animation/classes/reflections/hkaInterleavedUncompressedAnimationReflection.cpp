@@ -8,7 +8,7 @@
 
 // @f4 0x141e131c0  Havok/animation/animation/classes/reflections/hkaInterleavedUncompressedAnimationReflection.cpp:70
 namespace ns_finishLoadedObjecthkaInterleavedUncompressedAnimation {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkaInterleavedUncompressedAnimation_vftable;
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkaInterleavedUncompressedAnimation(void* p)
 
 // @f4 0x141e131e0  Havok/animation/animation/classes/reflections/hkaInterleavedUncompressedAnimationReflection.cpp:76
 namespace ns_cleanupLoadedObjecthkaInterleavedUncompressedAnimation {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkaInterleavedUncompressedAnimation;
 

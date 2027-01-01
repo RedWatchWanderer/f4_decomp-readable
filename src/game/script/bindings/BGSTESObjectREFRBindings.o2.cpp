@@ -11234,7 +11234,7 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(void* manager, void* state);
 extern "C" void MemoryManager_Deallocate(void* manager, void* object, bool unk);
 
-// One std::function implementation object.  src: reasoned name
+// One std::function implementation object.  Original: std::_Func_impl<std::_Callable_obj<<lambda>,0>,BSTThreadScrapSTLAllocator<void>,void,ExtraDataList &,std::_Nil,std::_.... src: reasoned name
 struct FuncImpl
 {
     void* m_pVtable;       // 0x00
@@ -12295,7 +12295,7 @@ struct MoveToBaseFunctor
     void BaseDataLoaded(uint32_t type, uint16_t flags);
 };
 
-// src: reasoned name — assigns the shared reference and clears the dirty byte.
+// src: PDB 1.10.155 (name) — assigns the shared reference and clears the dirty byte.
 void MoveToBaseFunctor::BaseDataLoaded(uint32_t aRefOrContainer, uint16_t aUniqueID)
 {
     RefOrContainer = aRefOrContainer;

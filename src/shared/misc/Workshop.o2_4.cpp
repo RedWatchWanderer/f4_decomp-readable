@@ -387,7 +387,7 @@ extern "C" void* BSTSingletonImplicit_ActorValue_QInstance(void* aSelf);
 struct InnerVtbl
 {
     char pad000[0x18];
-    float (*m_pfn18)(void* aSelf, void* aArg);  // 0x18
+    float (*GetBaseActorValue)(void* aSelf, void* aArg);  // 0x18
 };
 
 // The inner object at 0x58.  src: reasoned name
@@ -415,7 +415,7 @@ struct Object
 int Workshop_GetBeds(TESObjectREFR* arWorkshop)
 {
     Object* obj = (Object*)BSTSingletonImplicit_ActorValue_QInstance(arWorkshop);
-    float value = arWorkshop->m_inner.m_pVtbl->m_pfn18(&arWorkshop->m_inner, obj->m_p370);
+    float value = arWorkshop->m_inner.m_pVtbl->GetBaseActorValue(&arWorkshop->m_inner, obj->m_p370);
     return (int)value;
 }
 }   // namespace ns_Workshop_GetBeds
@@ -429,7 +429,7 @@ extern "C" void* BSTSingletonImplicit_ActorValue_QInstance(void* aSelf);
 struct InnerVtbl
 {
     char pad000[0x08];
-    float (*m_pfn8)(void* aSelf, void* aArg);  // 0x08
+    float (*GetActorValue)(void* aSelf, void* aArg);  // 0x08
 };
 
 // The inner object at 0x58.  src: reasoned name
@@ -457,7 +457,7 @@ struct Object
 int Workshop_GetSafety(TESObjectREFR* arWorkshop)
 {
     Object* obj = (Object*)BSTSingletonImplicit_ActorValue_QInstance(arWorkshop);
-    float value = arWorkshop->m_inner.m_pVtbl->m_pfn8(&arWorkshop->m_inner, obj->m_p368);
+    float value = arWorkshop->m_inner.m_pVtbl->GetActorValue(&arWorkshop->m_inner, obj->m_p368);
     return (int)value;
 }
 }   // namespace ns_Workshop_GetSafety
@@ -1003,6 +1003,11 @@ void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 bool TESObjectREFR_IsSpline(void*);
 Result Workshop_UpdateForegroundReference_Workshop_FindCurrentPowerGenerator(void*, bool);
 
+struct NiRefObject {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 void Workshop_UpdateForegroundReferenceJob(void* arContext)
 {
     void* spworkshopRef;
@@ -1027,7 +1032,7 @@ void Workshop_UpdateForegroundReferenceJob(void* arContext)
             Inner* inner = (Inner*)((uint8_t*)obj + 0x20);
             if (((_InterlockedExchangeAdd(&inner->refCount, -1) - 1) & 0x3ff) == 0)
             {
-                ((void(*)(Inner*))inner->vtbl[1])(inner);
+                reinterpret_cast<NiRefObject*>(inner)->DeleteThis();
             }
         }
     }
@@ -1863,7 +1868,7 @@ void Workshop_EnumerateLoadedWorkshops(void* arg)
 
 // @f4 0x1401f5770  shared/misc/Workshop.cpp:16632
 namespace ns_Workshop_SetIsWorkshopItem {
-// Workshop_SetIsWorkshopItem: 127 bytes.
+// Workshop::SetIsWorkshopItem: 127 bytes.
 // Real name (PC_PDB_2019): Workshop::SetIsWorkshopItem
 // Declaration: void Workshop::SetIsWorkshopItem(TESObjectREFR& arRefr, bool abValue, TESObjectREFR* apWorkshop)
 // Decorated: ?SetIsWorkshopItem@Workshop@@YAXAEAVTESObjectREFR@@_NPEAV2@@Z
@@ -1923,7 +1928,7 @@ extern "C" void* Workshop_WorkshopKeyword_pForm;
 // The virtual table of the sub-object at 0x50.  src: reasoned name
 struct SubVTable {
     void* unused00;                                          // 0x00
-    bool (*check)(void* sub, void* table, int32_t mode);     // 0x08
+    bool (*HasKeyword)(void* sub, void* table, int32_t mode);     // 0x08
 };
 
 // A sub-object embedded at 0x50 of the host.  src: reasoned name
@@ -1945,7 +1950,7 @@ int* Workshop_GetMapMarkerFromWorkshop(int* result, Host* arRefr)
     *result = 0;
 
     if (pworkshopLocation != NULL && Workshop_WorkshopKeyword_pForm != NULL) {
-        if (arRefr->sub.vtable->check(&arRefr->sub, Workshop_WorkshopKeyword_pForm, 0)) {
+        if (arRefr->sub.vtable->HasKeyword(&arRefr->sub, Workshop_WorkshopKeyword_pForm, 0)) {
             int* slot = result;
             BGSLocation_ForEachSpecialRef_lambda_420da21a(pworkshopLocation, &slot);
         }
@@ -2423,9 +2428,10 @@ bool CheckWire(BGSConstructibleObject* apObj) {
 }   // namespace ns_Workshop_CheckWire
 
 // @f4 0x1401f6540  shared/misc/Workshop.cpp:14132
+// src: PDB 1.10.155 name Workshop::GetIsWireArt.
 extern void *WorkshopIconWire_pForm;
 // src: reasoned — dispatches an optional object's embedded observer interface.
-bool DispatchOptionalObjectObserver(void *object) {
+bool Workshop_GetIsWireArt(void *object) {
   if (object) {
     void *component = static_cast<uint8_t *>(object) + 0x70;
     typedef bool (*Dispatch)(void *, void *, uint32_t);
@@ -3116,7 +3122,7 @@ inline BSTArrayConstIterator<T> ArrayEnd(const BSTArray<T, Allocator>& arArray)
     return BSTArrayConstIterator<T>(arArray.size == 0 ? 0 : static_cast<const T*>(arArray.data) + arArray.size);
 }
 
-void* ResolveExtraOrBaseReferenceData(const void* apReference);
+void* TESObjectREFR_GetOriginalObjectReference(const void* apReference);
 
 namespace PowerUtils
 {
@@ -3149,7 +3155,7 @@ inline const TESForm* GetBaseObject(const TESObjectREFR& arRef)
 {
     const TESObjectREFR* pActor = arRef.cFormType == ACHR_ID ? &arRef : 0;   // an actor
     if (pActor)
-        return static_cast<const TESForm*>(ResolveExtraOrBaseReferenceData(&arRef));
+        return static_cast<const TESForm*>(TESObjectREFR_GetOriginalObjectReference(&arRef));
     return reinterpret_cast<const TESForm*>(arRef.data.pObjectReference);
 }
 
@@ -3169,6 +3175,7 @@ unsigned int Workshop::ExtraData::FindDeletedItem(const TESObjectREFR& arRefr) c
 }   // namespace ns_Workshop_ExtraData_FindDeletedItem_TESObjectREFR
 
 // @f4 0x1401f7e50  shared/misc/Workshop.cpp:17301
+// src: PDB 1.10.155 name Workshop::ExtraData::UseDeletedItem.
 // A slot in the reference table: the key it stands for and how many references are still held.
 struct RefEntry {
     uint32_t uiFormID;
@@ -3189,8 +3196,8 @@ uint32_t Workshop_ExtraData_FindDeletedItem_TESObjectREFR(RefTable* table, void*
 
 // Releases one reference to key. The slot is dropped from the table when its count reaches zero,
 // by overwriting it with the last slot and shrinking the array.
-// src: reasoned name (table layout and refcount/size updates at the two call sites).
-bool ReleaseReference(RefTable* table, void* key)
+// description (ours): (table layout and refcount/size updates at the two call sites).
+bool Workshop_ExtraData_UseDeletedItem(RefTable* table, void* key)
 {
     bool released = false;
     uint32_t index = Workshop_ExtraData_FindDeletedItem_TESObjectREFR(table, key);
@@ -3575,12 +3582,12 @@ uint64_t ClearArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator(uint64_t, uin
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern uint32_t Workshop_hLastWorkshop;
 
-uint64_t Workshop_ExtraData_Revert(uint64_t self)
+void Workshop_ExtraData_Revert(uint64_t self)
 {
     const uint32_t value1 = BSUntypedPointerHandle_21_5_hNull;
     Workshop_hLastWorkshop = value1;
     ClearArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator((self + 0x20), 1);
-    return ClearArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator(self + 0x38, 1);
+    ClearArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator(self + 0x38, 1);
 }
 }   // namespace ns_Workshop_ExtraData_Revert
 
@@ -3790,7 +3797,7 @@ struct WorldSpace;
 struct SpatialDispatch
 {
     const void* inheritedMethods[0x738 / sizeof(void*)];
-    void (*getBounds)(Actor*, Point3*, Point3*, bool);
+    void (*GetEyeVector)(Actor*, Point3*, Point3*, bool);
 };
 
 struct Actor
@@ -3828,7 +3835,7 @@ ContextData* ContextData::Workshop_ContextData_ctor(Actor* arActor)
     fZAngle = arActor->data_Angle_z;
     pParentCell = arActor->pParentCell;
     pWorldSpace = TESObjectREFR_GetWorldSpace(arActor);
-    arActor->dispatch->getBounds(arActor, &LookPos, &LookDir, false);
+    arActor->dispatch->GetEyeVector(arActor, &LookPos, &LookDir, false);
     return this;
 }
 }   // namespace ns_Workshop_ContextData_ctor
@@ -3836,7 +3843,7 @@ ContextData* ContextData::Workshop_ContextData_ctor(Actor* arActor)
 // @f4 0x1401f8940  shared/misc/Workshop.cpp:7034
 uint64_t ClearArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator(uint64_t, uint8_t);
 
-uint64_t Workshop_WorkshopMenuNode_Clear(layout::Workshop_WorkshopMenuNode* self)
+void Workshop_WorkshopMenuNode_Clear(layout::Workshop_WorkshopMenuNode* self)
 {
     self->pFilterKeyword = nullptr;
     self->pParent = nullptr;
@@ -3846,9 +3853,9 @@ uint64_t Workshop_WorkshopMenuNode_Clear(layout::Workshop_WorkshopMenuNode* self
     self->bSelected = false;
     const uint32_t value6 = self->ChildA.iSize;
     if (value6 <= 0) {
-        return static_cast<uint64_t>(0);
+        return;
     }
-    return ClearArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator((reinterpret_cast<uint64_t>(&self->ChildA)), 1);
+    ClearArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator((reinterpret_cast<uint64_t>(&self->ChildA)), 1);
 }
 
 // @f4 0x1401f8970  shared/misc/Workshop.cpp:7055
@@ -4336,7 +4343,7 @@ namespace ns_PowerUtils_GetLogicOperation {
 struct ActorValueOwner;
 struct ActorValueOwnerTable {
   const void *unknown00;
-  float (*GetValue)(ActorValueOwner *owner, const void *value);
+  float (*GetActorValue)(ActorValueOwner *owner, const void *value);
 };
 struct ActorValueOwner {
   const ActorValueOwnerTable *vtable;
@@ -4349,7 +4356,7 @@ int32_t QueryEmbeddedActorValue(void *apRefr) {
     const void *value = *reinterpret_cast<void *const *>(definitions + 0x408);
     ActorValueOwner *owner = reinterpret_cast<ActorValueOwner *>(
         static_cast<uint8_t *>(apRefr) + 0x58);
-    return static_cast<int32_t>(owner->vtable->GetValue(owner, value));
+    return static_cast<int32_t>(owner->vtable->GetActorValue(owner, value));
   }
   return LOGIC_NOOP;
 }
@@ -5262,11 +5269,11 @@ public:
 	unsigned __int64 spExtraList;
 };
 
-void ExtraDataList_AddPowerLink(unsigned __int64);
+void ExtraDataList_AddPowerLink(unsigned __int64, TESObjectREFR&, unsigned int);
 
-void SplineUtils_AddPowerLink(TESObjectREFR* arParent)
+void SplineUtils_AddPowerLink(TESObjectREFR* arParent, TESObjectREFR& arChild, unsigned int aLinkType)
 {
-	ExtraDataList_AddPowerLink(arParent->spExtraList);
+	ExtraDataList_AddPowerLink(arParent->spExtraList, arChild, aLinkType);
 	arParent->AddChange(0x200);
 }
 }   // namespace ns_SplineUtils_AddPowerLink
@@ -5602,7 +5609,7 @@ struct ExtraDataGuard
 struct ReferenceChanges
 {
     void (*precedingMethods[13])(TESObjectREFR*);
-    void (*MarkChanged)(TESObjectREFR*, uint32_t);
+    void (*AddChange)(TESObjectREFR*, uint32_t);
 };
 
 struct TESObjectREFR
@@ -5623,10 +5630,10 @@ void SplineUtils_DisconnectSpline(TESObjectREFR& reference)
     BaseExtraList_RemoveExtra_uchar(&inventory->extraData, EXTRA_POWER_LINKS);
     guard.Leave();
 
-    reference.methods->MarkChanged(&reference, 0x200);
+    reference.methods->AddChange(&reference, 0x200);
     TESObjectREFR* pworkshop = ExtraDataList_GetLinkedRef(reference.spExtraList, Workshop_WorkshopItemKeyword_pForm, true);
     if (pworkshop)
-        pworkshop->methods->MarkChanged(pworkshop, 0x200);
+        pworkshop->methods->AddChange(pworkshop, 0x200);
 }
 }   // namespace ns_SplineUtils_DisconnectSpline
 
@@ -9633,7 +9640,7 @@ void DynamicNavmesh_RemoveNavmeshesForObject(void* manager, TESObjectREFR* ref);
 void TaskQueueInterface_QueueSet3DNull(void* manager, TESObjectREFR* ref);
 bool TESForm_IsCreated(TESObjectREFR* ref);
 void SoundUtils_DestroyAcousticSpaceForRef(TESObjectREFR* ref);
-void SetReferenceWantsDelete(TESObjectREFR* ref, bool value);
+void TESObjectREFR_SetWantsDelete(TESObjectREFR* ref, bool value);
 bool TESObjectREFR_GetRefPersists(TESObjectREFR* ref);
 void* TESObjectREFR_GetHandle(TESObjectREFR* ref, Tmp* out);
 void DeferredDeleter_Add_BSPointerHandle(void* value);
@@ -9649,7 +9656,7 @@ void Workshop_DeleteWorkshopItem(TESObjectREFR* ref)
         if (TESForm_IsCreated(ref))
         {
             SoundUtils_DestroyAcousticSpaceForRef(ref);
-            SetReferenceWantsDelete(ref, true);
+            TESObjectREFR_SetWantsDelete(ref, true);
             actor = ref->cFormType == 0x41 ? ref : 0;
             if (actor)
                 ref->SetDelete(true);
@@ -10515,14 +10522,14 @@ bool Workshop_HasActiveEditItem()
 }   // namespace ns_Workshop_HasActiveEditItem
 
 // @f4 0x14020b6c0  shared/misc/Workshop.cpp:14076
-// Compares two global counters for inequality. // src: reasoned name
+// Compares two global counters for inequality. // src: PDB 1.10.155 name Workshop::HasPlacementItem.
 
 extern "C" {
     extern int BSUntypedPointerHandle_21_5_hNull;
     extern int Workshop_hPlacementItem;
 }
 
-bool CountersDiffer()
+bool Workshop_HasPlacementItem()
 {
     return Workshop_hPlacementItem != BSUntypedPointerHandle_21_5_hNull;
 }
@@ -11249,7 +11256,7 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& hash, unsigned int value, unsigned int seed);
 }
 
-void* ResolveExtraOrBaseReferenceData(const void* reference);
+void* TESObjectREFR_GetOriginalObjectReference(const void* reference);
 
 extern "C" unsigned Workshop_ScrappableItemsMap_uiSize;
 extern "C" unsigned __int64 Workshop_ScrappableItemsMap_pTerminator;
@@ -11308,7 +11315,7 @@ bool ItemCanBeMoved(TESObjectREFR& arItem) // src: PC_PDB_2019 0x14020e4d0
 {
     TESObjectREFR* ref = (arItem.cFormType == ACHR_ID) ? &arItem : nullptr;
 
-    TESBoundObject* original = ref ? static_cast<TESBoundObject*>(ResolveExtraOrBaseReferenceData(&arItem))
+    TESBoundObject* original = ref ? static_cast<TESBoundObject*>(TESObjectREFR_GetOriginalObjectReference(&arItem))
                                    : arItem.data.pObjectReference;
 
     unsigned int formID = original->iFormID;
@@ -11927,6 +11934,11 @@ extern "C" void* Workshop_hLastWorkshop;
 class PlayerCharacter;
 extern "C" PlayerCharacter* pPlayer;
 
+struct NiRefObject {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" bool Workshop_GetPlayerInPlayableArea()
 {
     void* spworkshopRef = nullptr;
@@ -11938,8 +11950,7 @@ extern "C" bool Workshop_GetPlayerInPlayableArea()
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
         if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
+            reinterpret_cast<NiRefObject*>(rc)->DeleteThis();
         }
         return r;
     }
@@ -13030,7 +13041,7 @@ extern "C" int Workshop_lambda_f87b9cb6_operator_call(lambda_f87b9cb6* self, Cls
 
 // @f4 0x140215210  shared/misc/Workshop.cpp:10145
 namespace ns_Workshop_GetNavcutCollisionLayer {
-// The engine string used as the lookup key.  src: reasoned name (BSFixedString)
+// The engine string used as the lookup key.  src: PDB 1.10.155 (name) (BSFixedString)
 struct BSFixedString
 {
     void* pData;   // 0x00
@@ -13863,7 +13874,7 @@ struct Visitor {
 
 struct VTableStub {
     char pad[0x460];
-    void* (*getCollision)(void*);
+    void* (*Get3D)(void*);
 };
 
 struct TESObjectREFR {
@@ -13900,7 +13911,7 @@ int Workshop_lambda_e48c2df3_operator_call(LambdaState* self, TESObjectREFR* apR
         ExtraDataList_ForEachLinkedRefChild_lambda_2babbac5(apRefr->spExtraList, &visitor, keyword);
     }
 
-    SetHightlightedItem(apRefr->vtbl->getCollision(apRefr));
+    SetHightlightedItem(apRefr->vtbl->Get3D(apRefr));
 
     Arena scrapBodyA;
     BSTObjectArenaScrapAllocBase_ctor(&scrapBodyA);
@@ -13914,7 +13925,7 @@ int Workshop_lambda_e48c2df3_operator_call(LambdaState* self, TESObjectREFR* apR
     scrapBodyA.array.spare2 = nullptr;
     scrapBodyA.array.count = 0;
 
-    bhkUtilFunctions_GatherNPCollisionObjects(apRefr->vtbl->getCollision(apRefr), &scrapBodyA);
+    bhkUtilFunctions_GatherNPCollisionObjects(apRefr->vtbl->Get3D(apRefr), &scrapBodyA);
     BSTObjectArena_AppendTo_bhkNPCollisionObject(&scrapBodyA, &Workshop_CurrentPlacementItemData_BodyA_pBuffer);
     BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_dtor(&scrapBodyA);
     return BSContainer::Continue;
@@ -14217,7 +14228,7 @@ uint32_t RefCountFunctor::Workshop_lambda_f7600202_operator_call(uint32_t& handl
 extern "C" {
     struct Workshop_lambda_21945b2c_operator_call_VTable {
         uint8_t unk00[0x168];
-        void (*func_168)(void* param_r8, void* param_rdx);
+        void (*CreateInstance)(void* param_r8, void* param_rdx);
     };
 
     struct Workshop_lambda_21945b2c_operator_call_Base {
@@ -14233,7 +14244,7 @@ int32_t Workshop_lambda_21945b2c_operator_call(Workshop_lambda_21945b2c_operator
     void* rdx_val = *(void**)self;
     void* rdx_deref = *(void**)rdx_val;
 
-    vtable->func_168(r8, rdx_deref);
+    vtable->CreateInstance(r8, rdx_deref);
 
     return 0;
 }
@@ -14650,7 +14661,7 @@ public:
     virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 
-uint64_t ReadReference(layout::BSFile* arFile, uint64_t arFormID, uint64_t arBaseObjectID, uint64_t arParentCellID, uint64_t arWorldSpaceID, uint64_t arTransform)
+void ReadReference(layout::BSFile* arFile, uint64_t arFormID, uint64_t arBaseObjectID, uint64_t arParentCellID, uint64_t arWorldSpaceID, uint64_t arTransform)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_21*>(arFile)->DoRead(arFormID, 4);
     arFile->m_uiAbsoluteCurrentPos = (arFile->m_uiAbsoluteCurrentPos + callResult1);
@@ -14666,7 +14677,6 @@ uint64_t ReadReference(layout::BSFile* arFile, uint64_t arFormID, uint64_t arBas
     arFile->uiResult = callResult4;
     const uint64_t callResult5 = reinterpret_cast<DispatchInterface_99*>(arFile)->DoRead(arTransform, 0x40);
     arFile->m_uiAbsoluteCurrentPos = (arFile->m_uiAbsoluteCurrentPos + callResult5);
-    return callResult5;
 }
 
 // @f4 0x14021ba50  shared/misc/Workshop.cpp:17602

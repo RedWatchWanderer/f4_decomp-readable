@@ -181,7 +181,7 @@ struct Holder {
 // Reports entry 4 as "Keyword".  src: STRING "Keyword"
 void GameScript_BindBGSKeywordTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(4, "Keyword");
+    holder->pPtr->RegisterObjectType(4, "Keyword");
 }
 
 // @f4 0x1413a86f0  bsmain/BSQueuedResourceCollection.h:216
@@ -460,7 +460,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x6bu, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x6bu, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -469,7 +469,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x6bu, handle);
             }
         }
@@ -1041,7 +1041,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSKeywordBindings(
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSKeywordBindings
 
 // @f4 0x142bf8990
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSKeywordBindings;
 void BSFixedString_dtor(void *object);
@@ -1050,7 +1050,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSKeywordBindings() { BSFixe
 
 // @f4 0x142bf89a0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSKeywordBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSKeywordBindings;
 void BSFixedString_dtor(void *object);
@@ -1060,7 +1060,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSKeywordBindings() { BSFixe
 
 // @f4 0x142bf89b0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSKeywordBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSKeywordBindings;
 void BSFixedString_dtor(void *object);
@@ -1070,7 +1070,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSKeywordBindings() { BSFixedSt
 
 // @f4 0x142bf89c0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSKeywordBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSKeywordBindings;
 void BSFixedString_dtor(void *object);
@@ -1079,7 +1079,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSKeywordBindings() { BSFixedS
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSKeywordBindings
 
 // @f4 0x142bf89d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSKeywordBindings;
 void BSFixedString_dtor(void *object);

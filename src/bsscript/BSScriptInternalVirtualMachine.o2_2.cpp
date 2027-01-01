@@ -5051,7 +5051,7 @@ void BSScriptInternalVirtualMachine_lambda_94a0b9b0_operator_call(lambda_6f50e4a
 
 // @f4 0x14274bcc0  bsscript/BSScriptInternalVirtualMachine.cpp:1509
 namespace ns_BSScript_Internal_VMProcess {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: BSScript::Internal::VMProcess
 void BSScript_Internal_CodeTasklet_Process();
 
 void BSScript_Internal_VMProcess(void)
@@ -8828,7 +8828,7 @@ struct BSTCommonStaticMessageQueue
     void ForEach(DumpEmptyWaitingCallsFunctor& akFunctor) const;
 };
 
-SuspendedStack* BSTLocklessQueue_PtrMultiProdCons_Next_BSScript(BSTLocklessQueue_PtrMultiProdCons* queue);
+SuspendedStack* BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next(BSTLocklessQueue_PtrMultiProdCons* queue);
 void BSTLocklessQueue_PtrMultiProdCons_Add_BSScript(BSTLocklessQueue_PtrMultiProdCons* queue, SuspendedStack* item);
 void BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet(void* map, const unsigned int* key, const unsigned int* value);
 void BSScript_Stack_DumpDebugInfo_BSTSmartPointer(BSScript_Stack* stack, void* funcCallQuery, void* logger);
@@ -8857,7 +8857,7 @@ void BSTCommonStaticMessageQueue::ForEach(DumpEmptyWaitingCallsFunctor& akFuncto
     bool bHaveEntry;
     do
     {
-        SuspendedStack* pSuspended = BSTLocklessQueue_PtrMultiProdCons_Next_BSScript(&this->pLLQueue->Queued);
+        SuspendedStack* pSuspended = BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next(&this->pLLQueue->Queued);
         if (pSuspended)
         {
             if (pSuspended->pStack->uiFrames == 0)
@@ -8883,7 +8883,7 @@ void BSTCommonStaticMessageQueue::ForEach(DumpEmptyWaitingCallsFunctor& akFuncto
         if (!bKeepRotating)
             break;
 
-        SuspendedStack* pmessage = BSTLocklessQueue_PtrMultiProdCons_Next_BSScript(&this->pLLQueue->Queued);
+        SuspendedStack* pmessage = BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next(&this->pLLQueue->Queued);
         if (pmessage)
             BSTLocklessQueue_PtrMultiProdCons_Add_BSScript(&this->pLLQueue->Queued, pmessage);
         else
@@ -9147,7 +9147,7 @@ namespace Internal {
 class IFuncCallQuery;
 }
 }
-void * PopPointer(LockFreePointerRing *);
+void * BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next(LockFreePointerRing *);
 void BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor(int64_t a1,uint64_t *a2);
 namespace BSScript {
 namespace Internal {
@@ -9191,7 +9191,7 @@ void BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor(int64_t self,uint64_t *a
     }
     if (v5 != 0) {
         do {
-            v2 = ((uint8_t *)(PopPointer((LockFreePointerRing *)((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800))))) ;
+            v2 = ((uint8_t *)(BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next((LockFreePointerRing *)((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800))))) ;
             if (v2 != (uint8_t *)0x0) {
                 if (*(uint8_t **)(v2 + 8) != (uint8_t *)0x0) {
                     ((BSScript::Internal::IFuncCallQuery *)(*(uint8_t **)(v2 + 8)))->PreSave(*(BSScript::IVMSaveLoadInterface *)((uint8_t *)*akFunctor));
@@ -9206,7 +9206,7 @@ void BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor(int64_t self,uint64_t *a
         } while ((v5 != 0) && (bcontinue));
         bcontinue = true;
         while ((v5 != 0 && (v5 = v5 + -1, bcontinue))) {
-            v2 = ((uint8_t *)(PopPointer((LockFreePointerRing *)((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800))))) ;
+            v2 = ((uint8_t *)(BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next((LockFreePointerRing *)((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800))))) ;
             if (v2 != (uint8_t *)0x0) {
                 BSTLocklessQueue_PtrMultiProdCons_Add_BSScript((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800),v2);
             }
@@ -19234,11 +19234,11 @@ BSTCommonStaticMessageQueue* BSTCommonStaticMessageQueue_BSScript_Internal_Suspe
 
 // @f4 0x1427582d0  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_Stack {
-void BSTScatterTableBase_ctor_Stack(void* apThis);
+void BSTScatterTableBase_ctor_Stack(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_Stack(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_Stack(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_Stack(apThis);
+	BSTScatterTableBase_ctor_Stack(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_Stack
@@ -19300,12 +19300,12 @@ BSTEventSource_BSScript_StatsEvent* BSTEventSource_BSScript_StatsEvent::BSTEvent
 
 // @f4 0x142758510  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_Stack {
-void BSTScatterTableBase_ctor_Stack(void*);
+void BSTScatterTableBase_ctor_Stack(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_Stack(void* apArg1)
+void* BSTHashMapBase_ctor_Stack(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_Stack(ptr);
+    BSTScatterTableBase_ctor_Stack(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_Stack
@@ -19650,12 +19650,12 @@ void* BSTScatterTableScrapAllocator_ctor_Stack(BSTScatterTableScrapAllocator* ap
 
 // @f4 0x142759100  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_ctor_Stack {
-void BSTScatterTableBase_ctor_Stack(void*);
+void BSTScatterTableBase_ctor_Stack(void*, unsigned int);
 
-void* BSTScrapHashMap_ctor_Stack(void* apArg1)
+void* BSTScrapHashMap_ctor_Stack(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_Stack(ptr);
+    BSTScatterTableBase_ctor_Stack(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_ctor_Stack

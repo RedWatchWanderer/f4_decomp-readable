@@ -17723,7 +17723,7 @@ void hknpExternMeshShapeBuildContext_operator_new(void)
 
 // @f4 0x14168ddf0  Havok/physics/internal/collide/shape/composite/mesh/extern/hknpExternMeshShapeInternals.h:45
 namespace ns_hknpExternMeshShapeData_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

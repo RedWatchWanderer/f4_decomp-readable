@@ -419,6 +419,20 @@ inline uint8_t *GetF8_hkbCharacter_deactivate(uint8_t *p)
     return p == 0 ? 0 : *(uint8_t **)(p + 0xf8);
 }
 
+struct hkbBehaviorGraph {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void deactivate(uint8_t *);
+};
+
 // src: PC_PDB_2019 0x14187e9c0
 void hkbCharacter::deactivate(bool cleanupOutput)
 {
@@ -436,7 +450,7 @@ void hkbCharacter::deactivate(bool cleanupOutput)
         v6 = *(int64_t *)(self + 0xa0);
         hkbContext_ctor_hkbCharacter(context,self,GetF8_hkbCharacter_deactivate(*(uint8_t **)(self + 0xa0)),GetF0_hkbCharacter_deactivate(*(uint8_t **)(self + 0xa0)));
         ((hkbCharacter *)(self))->deactivateInternal((hkbContext const *)(context));
-        (*(void (**)(int64_t *, uint8_t *))(**(int64_t **)(self + 0x80) + 0x50))(*(int64_t **)(self + 0x80),context);
+        reinterpret_cast<hkbBehaviorGraph*>(*(int64_t **)(self + 0x80))->deactivate(context);
         if (*(uint8_t **)(self + 0x58) != (uint8_t *)0x0) {
             ((hkbFootIkDriver *)(*(uint8_t **)(self + 0x58)))->reset();
         }
@@ -1972,7 +1986,7 @@ void* hkbDockingDriver_dtor(hkbDockingDriver* apArg1)
 
 // @f4 0x141880460  Havok/animation/animation/rig/hkaBoneAttachment.h:24
 namespace ns_hkaBoneAttachment_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2002,7 +2016,7 @@ void hkaBoneAttachment_operator_new(unsigned long long nbytes)
 
 // @f4 0x141880490  Havok/behavior/behavior/driver/charactercontroller/hkbCharacterControllerDriver.h:23
 namespace ns_hkbCharacterControllerDriver_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2078,7 +2092,7 @@ void hkbEventQueue_operator_new(void)
 
 // @f4 0x141880520  Havok/behavior/behavior/driver/footik/hkbFootIkDriver.h:28
 namespace ns_hkbFootIkDriver_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2108,7 +2122,7 @@ void hkbFootIkDriver_operator_new(unsigned long long nbytes)
 
 // @f4 0x141880550  Havok/behavior/behavior/driver/handik/hkbHandIkDriver.h:32
 namespace ns_hkbHandIkDriver_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2138,7 +2152,7 @@ void hkbHandIkDriver_operator_new(unsigned long long nbytes)
 
 // @f4 0x141880580  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.h:27
 namespace ns_hkbRagdollDriver_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2178,7 +2192,7 @@ void hkaBoneAttachment_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141880600  Havok/behavior/behavior/character/hkbCharacter.h:44
@@ -2259,7 +2273,7 @@ void hkbDockingDriver_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbDockingDriver_operator_delete
 

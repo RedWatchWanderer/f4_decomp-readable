@@ -344,7 +344,7 @@ uint32_t* ViewCasterBase_QActivatePickRef(Self* self, uint32_t* out)
 // @f4 0x1409dde50  game/ai/ViewCaster.cpp:198
 namespace ns_ViewCasterBase_QMagnetismRef {
 // The value the inner lookup returns; the dword of interest is at +0x04.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct ViewCasterData {
     uint32_t pad00;
     uint32_t hMagnetismRef;   // +0x04
@@ -1900,7 +1900,7 @@ uint32_t ViewCaster_lambda_f4ea12b0_operator_call(VisitedItem* const& item)
 // @f4 0x1409e2330  game/ai/ViewCaster.cpp:231
 bool TESContainer_ContainerCanHoldForm(void* object);  // the test
 
-// src: reasoned name. True when the first object passes 0x14014f2a0 and the second does not.
+// src: PDB 1.10.155 (name). True when the first object passes 0x14014f2a0 and the second does not.
 bool IsPreferrablePickTarget(void* apRef1, void* apRef2)
 {
     if (TESContainer_ContainerCanHoldForm(apRef1) && !TESContainer_ContainerCanHoldForm(apRef2)) {
@@ -3023,7 +3023,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name. A heap object whose only non-trivial member is an optional value with its flag at +0x30.
+// Original: ViewCasterUpdateData::scalar deleting destructor. src: reasoned name. A heap object whose only non-trivial member is an optional value with its flag at +0x30.
 struct ViewCasterUpdateData {
     char unk00[0x30];
     bool eActorLifeState_hasValue;  // 30
@@ -3306,7 +3306,7 @@ struct BSTValueRequestEvent_ViewCasterUpdateEvent;
 struct SinkDispatch
 {
     void (*destroy)(BSTValueRequestEvent_ViewCasterUpdateEvent*);
-    void (*receive)(BSTValueRequestEvent_ViewCasterUpdateEvent*, const RequestSnapshot*, uint32_t);
+    void (*ProcessEvent)(BSTValueRequestEvent_ViewCasterUpdateEvent*, const RequestSnapshot*, uint32_t);
 };
 struct BSTValueRequestEvent_ViewCasterUpdateEvent
 {
@@ -3331,12 +3331,12 @@ uint32_t RequestState::BSTValueEventSource_ViewCasterUpdateEvent_ProcessEvent(BS
     if (active)
     {
         RequestSnapshot snapshot(request);
-        sink->rValueEventSink->receive(sink, &snapshot, 0);
+        sink->rValueEventSink->ProcessEvent(sink, &snapshot, 0);
     }
     else
     {
         RequestSnapshot snapshot;
-        sink->rValueEventSink->receive(sink, &snapshot, 0);
+        sink->rValueEventSink->ProcessEvent(sink, &snapshot, 0);
     }
     guard.Leave();
     return Continue;
@@ -3803,7 +3803,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_V
 // @f4 0x142a74b20  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -4090,7 +4090,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Vie
 
 // @f4 0x142bc6890
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster()
 {
@@ -4098,7 +4098,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster(
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster
 
 // @f4 0x142bc68a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ViewCaster()
 {
@@ -4106,7 +4106,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ViewC
 
 // @f4 0x142bc68b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ViewCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ViewCaster()
 {
@@ -4115,7 +4115,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ViewCaster()
 
 // @f4 0x142bc68c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ViewCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ViewCaster()
 {
@@ -4124,7 +4124,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ViewCaster()
 
 // @f4 0x142bc68d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ViewCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ViewCaster()
 {
@@ -4133,7 +4133,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ViewCaster()
 
 // @f4 0x142bc68e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ViewCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ViewCaster()
 {

@@ -153,7 +153,7 @@ bool LocalMap_lambda_4b841932_operator_call(void* context, ManagedObject* const&
 
 // @f4 0x1401dcb10  shared/misc/LocalMap.cpp:273
 namespace ns_LocalMapCamera_Reset {
-// LocalMapCamera_Reset: calls virtual function 9 of the object held at +0x28.
+// LocalMapCamera_Reset: calls Begin of the object held at +0x28.
 // src: reasoned (name unknown)
 class TESCameraState {
 public:
@@ -1732,7 +1732,7 @@ namespace ns_NiPointer_BSShaderAccumulator_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1753,7 +1753,7 @@ NiPointer_BSShaderAccumulator* NiPointer_BSShaderAccumulator_operator_assign(NiP
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1769,7 +1769,7 @@ namespace ns_NiPointer_NiCamera_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1790,7 +1790,7 @@ NiPointer_NiCamera* NiPointer_NiCamera_operator_assign(NiPointer_NiCamera* self,
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3046,8 +3046,8 @@ void BSShaderManager_SetCurrentSceneGraph(unsigned char acSceneGraph)
 }
 
 // @f4 0x1401e0e80  bsgraphics/win32/bsgraphicsrenderer_win32.h:842
-// src: reasoned - sets the indexed bit in a 32-bit flag word.
-void SetIndexedFlag(layout::BSGraphics_RendererShadowState* flags, unsigned int aiFlag)
+// src: PDB 1.10.155 name BSGraphics::RendererShadowState::SetDirty; description (ours): sets the indexed bit in a 32-bit flag word.
+void BSGraphics_RendererShadowState_SetDirty(layout::BSGraphics_RendererShadowState* flags, unsigned int aiFlag)
 {
     flags->uiDirty |= 1u << aiFlag;
 }
@@ -3668,7 +3668,7 @@ extern "C" float vBS2HkScaleSC_LocalMap;
 extern "C" float vBS2HkScaleSC_m128_f32_1_LocalMap;
 extern "C" float vBS2HkScaleSC_m128_f32_2_LocalMap;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_LocalMap()
 {
     float v = fBS2HkScaleSC_LocalMap;
@@ -3685,7 +3685,7 @@ extern "C" float vHk2BSScaleSC_LocalMap;
 extern "C" float vHk2BSScaleSC_m128_f32_1_LocalMap;
 extern "C" float vHk2BSScaleSC_m128_f32_2_LocalMap;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_LocalMap()
 {
     float v = fHk2BSScaleSC_LocalMap;
@@ -3713,7 +3713,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;

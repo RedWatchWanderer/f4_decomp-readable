@@ -838,7 +838,7 @@ struct ItemArray
     uint32_t m_uiSize;                    // 0x10
 };
 
-bool HasIndexedStackActivity(const void* apItem, unsigned int aiIndex);
+bool BGSInventoryItem_IsEquipped(const void* apItem, unsigned int aiIndex);
 
 ForEachResult BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a69386e2(const ItemArray* apArray, Lambda& functor)
 {
@@ -848,7 +848,7 @@ ForEachResult BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a69
     for (; pIter != pEnd; ++pIter)
     {
         eResult = Continue;
-        if (HasIndexedStackActivity(pIter, 0))
+        if (BGSInventoryItem_IsEquipped(pIter, 0))
         {
             LocalCaptures& rCap = *functor.arFunctor;
             if (pIter->pObject == *rCap.arEquippedWeapon)
@@ -902,7 +902,7 @@ struct BGSInventoryList {
     void ForEach(LockedVisitor& visitor);
 };
 
-// src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
+// src: PDB 1.10.155 (name) (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
 void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
@@ -1320,7 +1320,7 @@ void init_bhkConvert_vHk2BSScaleSC_HUDAmmoCountModel()
 // @f4 0x142bc80f0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

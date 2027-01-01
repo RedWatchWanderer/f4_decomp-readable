@@ -251,7 +251,7 @@ struct __declspec(align(16)) NiTransform {
 struct IMovementState;
 struct MovementActorOperations {
   void *basicOperations[4];
-  void (*getAngles)(IMovementState *, MovementVector &);
+  void (*DoGetEulerAngles)(IMovementState *, MovementVector &);
 };
 struct IMovementState {
   MovementActorOperations *ops;
@@ -280,7 +280,7 @@ bool MovementCorrection_ComputeCorrectionFixedDelta(const MovementCorrection *sa
   arOutCorrection.TranslationCorrection = sample->position;
   IMovementState_GetCCTransform(arState, currentCCXForm);
   MovementVector currentRot;
-  arState->ops->getAngles(arState, currentRot);
+  arState->ops->DoGetEulerAngles(arState, currentRot);
   {
     PackedMovementVector delta;
     delta.coordinates[0] = sample->position.x;

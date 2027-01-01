@@ -1965,7 +1965,7 @@ struct ClusterTree {
 
 extern "C" {
 int32_t Umbra_KDTree_rank(const SplitData* splitData, int32_t nodeIndex);
-void Umbra_RuntimeSpatialSubdivision_Constructor_constructRight(NodeWriter* writer, NodeWriter* outChild);
+void constructRight(NodeWriter* writer, NodeWriter* outChild);
 void Umbra_RuntimeSpatialSubdivision_Constructor_finish(NodeWriter* writer);
 bool Umbra_RuntimeSpatialSubdivision_Constructor_kdSplit(NodeWriter* writer, uint32_t axis, float splitPos);
 bool Umbra_Array_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_Node_resize(NodeArray* nodes, int32_t newSize);
@@ -2150,7 +2150,7 @@ bool TreeBuilder::Umbra_RuntimeTomeGenerator_constructInputTree(
         return false;
     }
 
-    Umbra_RuntimeSpatialSubdivision_Constructor_constructRight(writer, &childWriter);
+    constructRight(writer, &childWriter);
     int32_t rightRank = Umbra_KDTree_rank(splitData, nodeIndex);
     if (Umbra_RuntimeTomeGenerator_constructInputTree(&childWriter, treeIndex, splitData, rightRank * 2, &rightBounds, nextParentId, rightFaceMask, filterMask)) {
         Umbra_RuntimeSpatialSubdivision_Constructor_finish(writer);
@@ -5977,7 +5977,7 @@ private:
 
 }
 
-// src: reasoned name (Umbra::RuntimeTomeGenerator split-plane selection on an axis, ordered between resize and store)
+// src: PDB 1.10.155 (name) (Umbra::RuntimeTomeGenerator split-plane selection on an axis, ordered between resize and store)
 bool Umbra::RuntimeTomeGenerator::selectSplit(const int* indices, int count, const AABB& bounds, int axis, float& bestSplit, bool& separated)
 {
     separated = true;

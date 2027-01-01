@@ -2847,7 +2847,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ContainerMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: ContainerMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *ContainerMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -3360,7 +3360,7 @@ void init_bhkConvert_vHk2BSScaleSC_ContainerMenu()
 // @f4 0x142bf0f10
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3393,7 +3393,7 @@ void DestroyINISetting_fPackratRatio_Interface()
 
 // @f4 0x142bf1010
 namespace ns_atexit_nsContainerMenu_strSwitchLeft {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsContainerMenu::strSwitchLeft'
 
 extern char nsContainerMenu_strSwitchLeft;
 void BSFixedString_dtor(void *object);
@@ -3403,7 +3403,7 @@ void atexit_nsContainerMenu_strSwitchLeft() { BSFixedString_dtor(&nsContainerMen
 
 // @f4 0x142bf1020
 namespace ns_atexit_nsContainerMenu_strSwitchRight {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsContainerMenu::strSwitchRight'
 
 extern char nsContainerMenu_strSwitchRight;
 void BSFixedString_dtor(void *object);
@@ -3413,7 +3413,7 @@ void atexit_nsContainerMenu_strSwitchRight() { BSFixedString_dtor(&nsContainerMe
 
 // @f4 0x142bf1030
 namespace ns_atexit_nsContainerMenu_strTakeAllTheThings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsContainerMenu::strTakeAllTheThings'
 
 extern char strTakeAllTheThings;
 void BSFixedString_dtor(void *object);

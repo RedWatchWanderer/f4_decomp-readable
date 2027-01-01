@@ -10,7 +10,7 @@
 
 // @f4 0x141e08900  Havok/physics/physics/classes/reflections/hknpVehicleDefaultSteeringReflection.cpp:72
 namespace ns_finishLoadedObjecthknpVehicleDefaultSteering {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hknpVehicleDefaultSteering_vftable;
 
@@ -25,7 +25,7 @@ void finishLoadedObjecthknpVehicleDefaultSteering(void* p)
 
 // @f4 0x141e08920  Havok/physics/physics/classes/reflections/hknpVehicleDefaultSteeringReflection.cpp:78
 namespace ns_cleanupLoadedObjecthknpVehicleDefaultSteering {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpVehicleDefaultSteering;
 
@@ -138,7 +138,7 @@ void hknpVehicleDefaultSteering_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpVehicleDefaultSteering_operator_delete
 
@@ -154,7 +154,7 @@ void hknpVehicleSteering_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141e08b20

@@ -301,7 +301,7 @@ public:
     TESObjectCELL* pParentCell;
 };
 
-void* ResolveExtraOrBaseReferenceData(const void* apRef);
+void* TESObjectREFR_GetOriginalObjectReference(const void* apRef);
 
 class TES {
 public:
@@ -430,7 +430,7 @@ unsigned int BGSSaveLoadGame::CheckInitialData(BGSSaveLoadFile* apFile, BGSLoadF
             if (pForm) {
                 pRef = pForm->IsReference();
                 if (einitialDataType == INITIAL_DATA_CREATED
-                    && (!pRef || pRef->IsFlagSet(5) || static_cast<TESForm*>(ResolveExtraOrBaseReferenceData(pRef))->iFormID != refData.iBoundID)) {
+                    && (!pRef || pRef->IsFlagSet(5) || static_cast<TESForm*>(TESObjectREFR_GetOriginalObjectReference(pRef))->iFormID != refData.iBoundID)) {
                     ClearForm(pForm);
                     apLoadFormData->pForm = 0;
                     apLoadFormData->iOldChangeFlags = 0;

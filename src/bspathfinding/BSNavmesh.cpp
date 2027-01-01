@@ -82,17 +82,22 @@ struct BSNavmeshWaypoint {
     uint32_t uiFlags;
 };
 
+struct BSPathingStreamWrite {
+    virtual void Unk00();
+    virtual void DoWrite(float);
+};
+
 extern "C" void BSNavmeshWaypoint_Write(const BSNavmeshWaypoint* self, void* arStream)
 {
     void** vtbl = *reinterpret_cast<void***>(arStream);
     typedef void (*SetFloatFn)(void*, float);
     typedef void (*SetWordFn)(void*, uint16_t);
     typedef void (*SetDwordFn)(void*, uint32_t);
-    reinterpret_cast<SetFloatFn>(vtbl[1])(arStream, self->Position_x);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(self->Position_x);
     vtbl = *reinterpret_cast<void***>(arStream);
-    reinterpret_cast<SetFloatFn>(vtbl[1])(arStream, self->Position_y);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(self->Position_y);
     vtbl = *reinterpret_cast<void***>(arStream);
-    reinterpret_cast<SetFloatFn>(vtbl[1])(arStream, self->Position_z);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(self->Position_z);
     vtbl = *reinterpret_cast<void***>(arStream);
     reinterpret_cast<SetWordFn>(vtbl[6])(arStream, self->usTriangleIndex);
     vtbl = *reinterpret_cast<void***>(arStream);
@@ -110,17 +115,22 @@ struct BSNavmeshWaypoint {
     uint32_t uiFlags;
 };
 
+struct BSPathingStreamRead {
+    virtual void Unk00();
+    virtual void DoRead(void*);
+};
+
 extern "C" void BSNavmeshWaypoint_Read(BSNavmeshWaypoint* self, void* arStream)
 {
     void** vtbl = *reinterpret_cast<void***>(arStream);
     typedef void (*Fn8)(void*, void*);
     typedef void (*Fn30)(void*, void*);
     typedef void (*Fn20)(void*, void*);
-    reinterpret_cast<Fn8>(vtbl[1])(arStream, &self->Position_x);
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(&self->Position_x);
     vtbl = *reinterpret_cast<void***>(arStream);
-    reinterpret_cast<Fn8>(vtbl[1])(arStream, &self->Position_y);
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(&self->Position_y);
     vtbl = *reinterpret_cast<void***>(arStream);
-    reinterpret_cast<Fn8>(vtbl[1])(arStream, &self->Position_z);
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(&self->Position_z);
     vtbl = *reinterpret_cast<void***>(arStream);
     reinterpret_cast<Fn30>(vtbl[6])(arStream, &self->unk0c);
     vtbl = *reinterpret_cast<void***>(arStream);
@@ -1913,12 +1923,12 @@ int32_t BSNavmesh::GetDoorPortalArrayIndex(uint16_t aiTriangleIndex)
 namespace ns_BSNavmesh_Write {
 class BSPathingStreamWrite {
 public:
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
     virtual bool WriteBytes(const void*, uint32_t) = 0;
     virtual bool WriteByte(uint8_t) = 0;
     virtual bool WriteShort(uint16_t) = 0;
     virtual bool WriteInt(uint32_t) = 0;
-    virtual bool WriteVersion(uint32_t) = 0;
+    virtual bool DoWrite(uint32_t) = 0;
 };
 
 class BSPathingCell {
@@ -2009,7 +2019,7 @@ static void WriteArray(BSPathingStreamWrite& stream, const BSTArray<T>& array)
 // src: PC_PDB_2019 0x1424af810
 void BSNavmesh::Write(BSPathingStreamWrite& aStream)
 {
-    aStream.WriteVersion(15);
+    aStream.DoWrite(15);
     if (spParentCell) {
         const uint32_t extensionType = spParentCell->GetType();
         aStream.WriteInt(extensionType);
@@ -4494,7 +4504,7 @@ private:
     BSTScatterTable<BSTArray<unsigned short>*> precuts;
 };
 
-// src: reasoned name, confirmed by the registered symbol
+// src: PDB 1.10.155 (name), confirmed by the registered symbol
 void BSNavmesh::RemovePrecutsForID(unsigned int aPrecutID)
 {
     BSTArray<unsigned short>* triangles = 0;
@@ -8215,11 +8225,11 @@ BSTBTreePolicy* BSTBTreePolicy_ctor_ushort_BSTScrapSet(BSTBTreePolicy* allocator
 }   // namespace ns_BSTBTreePolicy_ctor_ushort_BSTScrapSet
 
 // @f4 0x1424bd380  bscore/bstscraphashmap.h:63
-void BSTScatterTableBase_ctor_ushort_uint_BSTScatterTableScrapAllocator(void* apThis);
+void BSTScatterTableBase_ctor_ushort_uint_BSTScatterTableScrapAllocator(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_unsigned_short_unsigned_int_ctor(void* apThis)
+void* BSTDefaultScrapScatterTable_unsigned_short_unsigned_int_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_ushort_uint_BSTScatterTableScrapAllocator(apThis);
+	BSTScatterTableBase_ctor_ushort_uint_BSTScatterTableScrapAllocator(apThis, auiSize);
 	return apThis;
 }
 
@@ -8841,7 +8851,7 @@ struct BSTObjectArena {
 };
 
 // Releases remaining smart pointers and frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) { pCurrHeadPos->~SmartPtr(); ++pCurrHeadPos; if (pCurrHeadPos >= &pHead->cBuffer[128]) PopFront(); --Size; }
     while (pHead != NULL) { PopFront(); }
@@ -9407,7 +9417,7 @@ struct BSTObjectArena {
 };
 
 // Releases remaining smart-pointer items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -10035,7 +10045,7 @@ namespace ns_BSPathingStream_Trait_BSNavmeshWaypoint_Read {
 class BSPathingStreamRead {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DoRead() = 0;
 };
 class DispatchInterface_20 {
 public:
@@ -10068,7 +10078,7 @@ public:
 
 uint8_t BSPathingStream_Trait_BSNavmeshWaypoint_Read(uint64_t arStream, uint64_t arVal)
 {
-    reinterpret_cast<BSPathingStreamRead*>(arStream)->Invoke();
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead();
     reinterpret_cast<DispatchInterface_20*>(arStream)->DoRead(arVal + 0x4);
     reinterpret_cast<DispatchInterface_2d*>(arStream)->DoRead(arVal + 0x8);
     reinterpret_cast<DispatchInterface_3a*>(arStream)->DoRead(arVal + 0xc);
@@ -10939,7 +10949,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t DoWrite(uint32_t) = 0;
 };
 class DispatchInterface_4c {
 public:
@@ -10959,7 +10969,7 @@ uint8_t BSPathingStream_Trait_BSNavmeshWaypoint_Write(uint64_t arStream, BSNavme
     const float value8 = arVal->Position.z;
     reinterpret_cast<DispatchInterface_33*>(arStream)->DoWrite(value8);
     const uint16_t value11 = arVal->usTriangleIndex;
-    reinterpret_cast<DispatchInterface_40*>(arStream)->Invoke(static_cast<uint32_t>(value11));
+    reinterpret_cast<DispatchInterface_40*>(arStream)->DoWrite(static_cast<uint32_t>(value11));
     const uint32_t value14 = arVal->uiFlags;
     reinterpret_cast<DispatchInterface_4c*>(arStream)->DoWrite(value14);
     return 1;
@@ -11342,7 +11352,7 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 class BSPathingStreamWrite
 {
 public:
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
     virtual void FUN_vslot01();
     virtual void FUN_vslot02();
     virtual void FUN_vslot03();

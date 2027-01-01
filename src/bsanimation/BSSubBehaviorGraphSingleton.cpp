@@ -2475,7 +2475,7 @@ extern unsigned char BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingletonD
 
 __int64 BSTObjectArena_dtor_BSSubBehaviorGraphSingletonData(__int64) throw();
 unsigned char QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_Pop(__int64, __int64);
-int IDDQueueCollection_UnregisterQueue(__int64, __int64);
+void IDDQueueCollection_UnregisterQueue(__int64, __int64);
 
 __int64 CleanupQueue_dtor_BSSubBehaviorGraphSingletonDataQueuePolicy(__int64 self)
 {
@@ -3139,7 +3139,7 @@ static inline void* GetMemMgr() {
 
 // Releases the queued handles, drops the handle block reference and
 // optionally frees the collection itself.
-// src: reasoned name
+// Original: BSAutoQueuedResourceCollection<(anonymous namespace)::QueuedSubBehaviorHandles>::scalar deleting destructor. src: reasoned name
 void* QueuedCollection::DeletingDtor(uint32_t flags)
 {
     vtbl = BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_vftable;
@@ -4131,11 +4131,11 @@ struct Object
     unsigned char m800; // +0x800
 };
 
-void BSTLocklessQueue_PtrMultiProdCons_Add_BSSubBehaviorGraphSingletonData(void*);
+void BSTLocklessQueue_PtrMultiProdCons_Add_BSSubBehaviorGraphSingletonData(void*, NiPointer<BSSubBehaviorGraphSingletonData>*);
 
-void BSTLocklessQueue_ObjQueueBase_FreeObject_NiPointer(Object* apArg1)
+void BSTLocklessQueue_ObjQueueBase_FreeObject_NiPointer(Object* apArg1, NiPointer<BSSubBehaviorGraphSingletonData>* apObj)
 {
-    BSTLocklessQueue_PtrMultiProdCons_Add_BSSubBehaviorGraphSingletonData(&apArg1->m800);
+    BSTLocklessQueue_PtrMultiProdCons_Add_BSSubBehaviorGraphSingletonData(&apArg1->m800, apObj);
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_FreeObject_NiPointer
 
@@ -4516,7 +4516,7 @@ struct AutoLock {
     ~AutoLock() { if (lock) UnlockSpin(lock); }
 };
 
-// A reference-counted object.  src: reasoned name
+// A reference-counted object.  src: PDB 1.10.155 (name)
 struct BSSubBehaviorGraphSingletonData {
     char unknown000[0x30];
     volatile long iRefCount;
@@ -4792,15 +4792,15 @@ public:
     uint64_t unk140;
     uint64_t SharedData_StateMachineTemplateMap_pTable;
     uint64_t SharedData_spGlobalTransitionData_pPtr;
-    BShkbHkxDB::QueuedHandles* spSubBehaviorHandles;                         // 158  src: reasoned name
-    BSTArray<BSFixedString, BSTArrayHeapAllocator> LoadedBehaviorFileA;  // 160  src: reasoned name
+    BShkbHkxDB::QueuedHandles* spSubBehaviorHandles;                         // 158  src: PDB 1.10.155 (name)
+    BSTArray<BSFixedString, BSTArrayHeapAllocator> LoadedBehaviorFileA;  // 160  src: PDB 1.10.155 (name)
     uint64_t AnimationPathA_pBuffer;
     uint64_t unk180;
     uint64_t unk188;
     uint64_t GraphNameC_pData;
-    SubgraphIdentifier IdentifierC;                                 // 198  src: reasoned name
+    SubgraphIdentifier IdentifierC;                                 // 198  src: PDB 1.10.155 (name)
     uint32_t unk1A0;
-    bool bFoundSubgraphFilenames;                                          // 1A4  src: reasoned name
+    bool bFoundSubgraphFilenames;                                          // 1A4  src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x141717270
@@ -4896,7 +4896,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 
 // @f4 0x142bfc9a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSSubBehaviorGraphSingleton {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSSubBehaviorGraphSingleton()
 {

@@ -214,7 +214,7 @@ public:
     virtual void vf010();
     virtual void vf018();
     virtual void vf020();
-    virtual const Render::Rect<float>& GetRectBound(Render::Rect<float>* apTemp) const;
+    virtual const Render::Rect<float>& GetIdentityBounds(Render::Rect<float>* apTemp) const;
 };
 
 class ShapeHolderBase {
@@ -251,7 +251,7 @@ Render::Rect<float> SwfShapeCharacterDef::GetBoundsLocal(float) const
         temp.y2 = bnd.y2;
         result = &temp;
     } else {
-        result = &pShapeMeshProvider->GetRectBound(&temp);
+        result = &pShapeMeshProvider->GetIdentityBounds(&temp);
     }
     float y2 = result->y2;
     float x2 = result->x2;

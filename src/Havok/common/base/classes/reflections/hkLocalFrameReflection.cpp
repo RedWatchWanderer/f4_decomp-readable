@@ -141,7 +141,7 @@ void finishLoadedObjecthkSimpleLocalFrame(Object* p)
 
 // @f4 0x1419bed70  Havok/common/base/classes/reflections/hkLocalFrameReflection.cpp:174
 namespace ns_cleanupLoadedObjecthkSimpleLocalFrame {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkSimpleLocalFrame;
 
@@ -263,7 +263,7 @@ void hkLocalFrame_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkLocalFrame_operator_delete
 
@@ -280,7 +280,7 @@ void hkLocalFrameGroup_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkLocalFrameGroup_operator_delete
 

@@ -1457,7 +1457,7 @@ extern "C" void BSGraphics_Renderer_SetClearColor(void* aLog, float aX, float aY
 // The log channel.  src: reasoned name
 extern "C" char BSGraphics_gRenderer[];
 
-// The four-float point.  src: reasoned name
+// The four-float point.  src: PDB 1.10.155 (name)
 struct NiColorA
 {
     float r;  // 0x00
@@ -2629,7 +2629,7 @@ class NiAVObject {
 public:
   struct Dispatch {
     void *objectMethods[4];
-    NiAVObject *(*AsNode)(const NiAVObject *);
+    NiAVObject *(*IsNode)(const NiAVObject *);
     void *nodeMethod;
     NiAVObject *(*AsFadeNode)(NiAVObject *);
     void *sceneMethods[39];
@@ -2870,7 +2870,7 @@ bool CreateCustomizationRemapData(BSTriShape *apDestTriShape,
     if (index == 0xff) {
       if (!root) {
         NiAVObject *last =
-            dst->BoneA.data[0]->vtable->AsNode(dst->BoneA.data[0]);
+            dst->BoneA.data[0]->vtable->IsNode(dst->BoneA.data[0]);
         for (root = dst->BoneA.data[0]->parent;
              root && !root->vtable->AsFadeNode(root); root = root->parent)
           last = root;
@@ -4345,7 +4345,7 @@ struct Instance {
 };
 struct GeometryMethods {
     void *objectQueries[11];
-    BSDynamicTriShape *(*AsDynamicTriShape)(BSGeometry *);
+    BSDynamicTriShape *(*IsDynamicTriShape)(BSGeometry *);
 };
 class BSGeometry {
 public:
@@ -4401,7 +4401,7 @@ void PrepareSkinningData(BSTriShape *apTriShape, SoftwareSkinningData *apSkinnin
     apSkinningData->ptridata = apTriShape->type != 4
         ? BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(&BSGraphics_gRenderer, apTriShape->rendererData, true)
         : BSGraphics_Renderer_GetDynamicTriShapeStaticDataAccess(&BSGraphics_gRenderer, apTriShape->rendererData, true);
-    apSkinningData->pdtrishape = apTriShape->methods->AsDynamicTriShape(apTriShape);
+    apSkinningData->pdtrishape = apTriShape->methods->IsDynamicTriShape(apTriShape);
     apSkinningData->uivertcount = apTriShape->VertexCount;
     apSkinningData->pvertices = apSkinningData->ptridata->pData;
     apSkinningData->uiposstream = ((uivertdesc >> 44) & 1) == 0;
@@ -5402,11 +5402,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -5424,9 +5424,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_9468df09(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
+        if (Leaf* leaf = apAVObject->IsGeometry()) {
             result = BSGraphicsUtility_lambda_9468df09_operator_call(visitor, leaf);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -6996,7 +6996,7 @@ void InitializeCustomizationRemapNewBonesDataFixedString()
 }   // namespace ns_init_BSGraphics_Utility_CustomizationRemapNewBonesExtraDataKey
 
 // @f4 0x142bff6c0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSGraphics::Utility::CustomizationRemapExtraDataKey'
 
 extern char CustomizationRemapExtraDataKey;
 void BSFixedString_dtor(void *object);
@@ -7005,7 +7005,7 @@ void atexit_BSGraphics_Utility_CustomizationRemapExtraDataKey() { BSFixedString_
 
 // @f4 0x142bff6d0
 namespace ns_atexit_BSGraphics_Utility_CustomizationRemapNewBonesExtraDataKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSGraphics::Utility::CustomizationRemapNewBonesExtraDataKey'
 
 extern char CustomizationRemapNewBonesExtraDataKey;
 void BSFixedString_dtor(void *object);

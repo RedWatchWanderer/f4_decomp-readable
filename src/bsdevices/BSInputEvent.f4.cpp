@@ -6,6 +6,7 @@
 #include "types/BSInputEventQueue.h"
 
 // @f4 0x141b2d300  bsdevices/BSInputEvent.cpp:296
+// src: PDB 1.10.155 name BSInputEventQueue::StartInputProcessing.
 extern "C" {
 void BSReadWriteLock_LockForRead(void*);
 void BSReadWriteLock_UnlockRead(void*);
@@ -30,7 +31,7 @@ struct BSInputEventReceiver {
 
 
 // src: PC_PDB_2019 0x141b2d300
-void LocalFn(BSInputEventQueue* self, BSInputEventReceiver& arReceiver) {
+void BSInputEventQueue_StartInputProcessing(BSInputEventQueue* self, BSInputEventReceiver& arReceiver) {
     BSAutoReadLock guard(&self->InputLock);
     if (arReceiver.uiCurrInputTimeCount == -1) {
         BSAutoReadLock inner(&self->InputLock);

@@ -816,7 +816,7 @@ namespace BSRandom
     float Float(float afMin, float afMax);
 }
 
-float MapRangeClamped(float afValue, float afInMin, float afInMax, float afOutMin, float afOutMax);
+float CombatAIFormulas_Interpolate(float afValue, float afInMin, float afInMax, float afOutMin, float afOutMax);
 
 class CombatAIFormulas
 {
@@ -905,7 +905,7 @@ float CombatAIFormulas::CalcRangedGunBurstFireTime(Actor* apActor, Actor* apTarg
         * fCombatRangedGunBurstFireTimeMaxDistanceMult.uValue.f;
     if (fmaxDistance >= fCombatRangedGunBurstFireTimeMaxDistance.uValue.f)
         fmaxDistance = fCombatRangedGunBurstFireTimeMaxDistance.uValue.f;
-    float fmult = MapRangeClamped(fdistanceSquared, fminDistance * fminDistance,
+    float fmult = CombatAIFormulas_Interpolate(fdistanceSquared, fminDistance * fminDistance,
         fmaxDistance * fmaxDistance, fCombatRangedGunBurstFireTimeDistanceMult.uValue.f,
         -fCombatRangedGunBurstFireTimeDistanceMult.uValue.f);
 
@@ -1291,7 +1291,7 @@ namespace BSRandom {
 }
 
 float LerpByFactor(float factor, float max, float min);
-float MapRangeClamped(float value, float min, float max, float minResult, float maxResult);
+float CombatAIFormulas_Interpolate(float value, float min, float max, float minResult, float maxResult);
 
 extern const float TESObjectWEAP_fDefaultFireSeconds;
 
@@ -1384,7 +1384,7 @@ float CombatAIFormulas::CalcRangedGunCooldownTime(Actor* apActor, const BGSObjec
     float fmovementSpeedMult = 0.0f;
     if (fcurrentSpeed >= fCombatRangedGunMovementSpeedThreshold.uValue.f) {
         const float minMultiplier = fCombatRangedGunCooldownMovementSpeedMultMin.uValue.f;
-        const float maxMultiplier = MapRangeClamped(fcurrentSpeed, fCombatRangedGunMovementSpeedMin.uValue.f,
+        const float maxMultiplier = CombatAIFormulas_Interpolate(fcurrentSpeed, fCombatRangedGunMovementSpeedMin.uValue.f,
             fCombatRangedGunMovementSpeedMax.uValue.f, minMultiplier, fCombatRangedGunCooldownMovementSpeedMultMax.uValue.f);
         fmovementSpeedMult = BSRandom::Float(minMultiplier, maxMultiplier);
     }
@@ -2172,7 +2172,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatAIFormulas_Ranged()
 // @f4 0x142bee320
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2186,7 +2186,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bee380
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Ranged()
 {
@@ -2194,7 +2194,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFor
 
 // @f4 0x142bee390
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Ranged {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Ranged()
 {
@@ -2202,7 +2202,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIForm
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Ranged
 
 // @f4 0x142bee3a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAIFormulas_Ranged()
 {
@@ -2210,7 +2210,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAIFormulas_
 
 // @f4 0x142bee3b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Ranged {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Ranged()
 {

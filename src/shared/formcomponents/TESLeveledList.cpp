@@ -480,8 +480,8 @@ void TESLeveledList_dtor(void** apThis)
 }   // namespace ns_TESLeveledList_dtor
 
 // @f4 0x14015b670  shared/formcomponents/TESLeveledList.cpp:87
-// src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFields18And28And2CAnd20And8And10(uint8_t* fields) {
+// src: PDB 1.10.155 name TESLeveledList::InitializeDataComponent; description (ours): initializes the selected object fields to their observed default values.
+void TESLeveledList_InitializeDataComponent(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 24) = 0;
     *reinterpret_cast<uint32_t*>(fields + 40) = 0;
     fields[44] = 0;
@@ -638,8 +638,8 @@ bool TESLeveledList_GetCalcAllBelow(Self* self)
 }
 
 // @f4 0x14015b7b0  shared/formcomponents/TESLeveledList.cpp:147
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt2BMask1(uint8_t* fields, bool abAllBelow) {
+// src: PDB 1.10.155 name TESLeveledList::SetCalcAllBelow; description (ours): sets or clears one field bit according to the requested state.
+void TESLeveledList_SetCalcAllBelow(uint8_t* fields, bool abAllBelow) {
     if (abAllBelow) {
         fields[43] |= 0x1;
     } else {
@@ -682,8 +682,8 @@ bool TESLeveledList::GetMultCalc() const
 }   // namespace ns_TESLeveledList_GetMultCalc
 
 // @f4 0x14015b7e0  shared/formcomponents/TESLeveledList.cpp:169
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt2BMask2(uint8_t* fields, bool abVal) {
+// src: PDB 1.10.155 name TESLeveledList::SetMultCalc; description (ours): sets or clears one field bit according to the requested state.
+void TESLeveledList_SetMultCalc(uint8_t* fields, bool abVal) {
     if (abVal) {
         fields[43] |= 0x2;
     } else {
@@ -705,8 +705,8 @@ bool TESLeveledList_GetUseAll(const Flags* apThis)
 }
 
 // @f4 0x14015b810  shared/formcomponents/TESLeveledList.cpp:190
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt2BMask4(uint8_t* fields, bool abVal) {
+// src: PDB 1.10.155 name TESLeveledList::SetUseAll; description (ours): sets or clears one field bit according to the requested state.
+void TESLeveledList_SetUseAll(uint8_t* fields, bool abVal) {
     if (abVal) {
         fields[43] |= 0x4;
     } else {
@@ -1648,6 +1648,7 @@ bool BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator::CompareArr
 }   // namespace ns_CompareArrays_BSTTuple_BGSKeyword_uint_BSScrapArrayAllocator
 
 // @f4 0x14015e050  bscore/BSTScatterTable.h:606
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -1664,8 +1665,8 @@ struct ScatterTable64 {
     ScatterTableEntry64* sentinel;
 };
 
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+// description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
+bool BSTScatterTableKernel_TESLeveledList_ptr_TESGlobal_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
 {
     bool removed = false;
     if (entries) {
@@ -3135,7 +3136,7 @@ struct UnkOwner
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_TESLeveledList(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+void BSTScatterTableKernel_TESLeveledList_ptr_TESGlobal_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
 void BSTHashMapBase_Remove_TESLeveledList(UnkOwner* owner, uint64_t* aKey)
 {
@@ -3143,18 +3144,18 @@ void BSTHashMapBase_Remove_TESLeveledList(UnkOwner* owner, uint64_t* aKey)
     uint32_t hash;
     bool result;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_TESLeveledList(table, table->pTable, hash, aKey, &result);
+    BSTScatterTableKernel_TESLeveledList_ptr_TESGlobal_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(table, table->pTable, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_TESLeveledList
 
 // @f4 0x14015f870  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_TESLeveledList {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESLeveledList(void* self, void* a, void* b, void* c, void* scratch);
+uintptr_t BSTScatterTableKernel_TESLeveledList_ptr_TESGlobal_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_TESLeveledList(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_TESLeveledList(self, apTable, auiHashValue, aKey, functor);
+    return BSTScatterTableKernel_TESLeveledList_ptr_TESGlobal_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_TESLeveledList
 
@@ -3173,14 +3174,14 @@ struct HashTable
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_TESLeveledList(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, bool* removed);
+bool BSTScatterTableKernel_TESLeveledList_ptr_TESGlobal_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, bool* removed);
 
 bool BSTScatterTableBase_RemoveImpl_TESLeveledList(HashTable* table, const uint64_t* aKey)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     bool removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_TESLeveledList(table, table->entries, hash, aKey, &removed);
+    return BSTScatterTableKernel_TESLeveledList_ptr_TESGlobal_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(table, table->entries, hash, aKey, &removed);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_TESLeveledList
 
@@ -3480,7 +3481,7 @@ extern "C" float vBS2HkScaleSC_TESLeveledList;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESLeveledList;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESLeveledList;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESLeveledList()
 {
     float v = fBS2HkScaleSC_TESLeveledList;
@@ -3496,7 +3497,7 @@ extern "C" float vHk2BSScaleSC_TESLeveledList;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESLeveledList;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESLeveledList;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESLeveledList()
 {
     float v = fHk2BSScaleSC_TESLeveledList;
@@ -3545,7 +3546,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 
 // @f4 0x142b57df0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList()
 {
@@ -3553,7 +3554,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledL
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList
 
 // @f4 0x142b57e00
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledList()
 {
@@ -3561,7 +3562,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledLi
 
 // @f4 0x142b57e10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList()
 {
@@ -3569,7 +3570,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList
 
 // @f4 0x142b57e20
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllSpecialChanceGlobalsMap'
 
 extern char AllSpecialChanceGlobalsMap_at_8;
 void BSTScatterTableBase_dtor_TESLeveledList(void *object);
@@ -3578,7 +3579,7 @@ void atexit_AllSpecialChanceGlobalsMap() { BSTScatterTableBase_dtor_TESLeveledLi
 
 // @f4 0x142b57e30
 namespace ns_atexit_EpicLootEpicKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'EpicLootEpicKeyword'
 
 extern char EpicLootEpicKeyword;
 void BGSDefaultObject_dtor(void *object);

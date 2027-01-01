@@ -77,7 +77,7 @@ public:
     EffectArray EffectA;  // 0x28
 };
 
-// src: reasoned name — constructs the audio effect chain form.
+// src: PDB 1.10.155 (name) — constructs the audio effect chain form.
 BGSAudioEffectChain::BGSAudioEffectChain()
 {
     cFormType = 0x95;
@@ -1271,11 +1271,12 @@ void* ConcreteFormFactory_BGSAudioEffectChain_149_GetFormName(ConcreteFormFactor
 }   // namespace ns_ConcreteFormFactory_BGSAudioEffectChain_149_GetFormName
 
 // @f4 0x1402cb0a0  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSAudioEffectChain factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSAudioEffectChainFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSAudioEffectChain_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
 }
@@ -1447,7 +1448,7 @@ void init_sAudioEffectChainFactory()
 
 // @f4 0x142b623f0
 namespace ns_atexit_BSTSingletonImplicit_instance_BSIAudioEffectParameters {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSIAudioEffectParameters>,3,BSTSingletonImplicit> >::...'
 
 extern char instance_at_8_BGSAudioEffectChain;
 void BSTScatterTableBase_dtor_BSIAudioEffectParameters(void *object);

@@ -420,14 +420,14 @@ typedef void (*VFn_vtable_entry)(void* self);
 
 struct VTable {
     uint8_t unk00[0x90];
-    VFn_vtable_entry func_0x90;
+    VFn_vtable_entry WarnMinimumDiskSpaceNotMet;
 };
 
 extern "C" void BGSSaveLoadManager_CheckAvailableDiskSpace(BGSSaveLoadManager* self)
 {
     void* ptr = BSSaveDataSystemUtility_QInstance();
     VTable* vt = *(VTable**)ptr;
-    vt->func_0x90(ptr);
+    vt->WarnMinimumDiskSpaceNotMet(ptr);
 }
 }   // namespace ns_BGSSaveLoadManager_CheckAvailableDiskSpace
 
@@ -658,7 +658,7 @@ extern "C" bool BGSSaveLoadManager_SaveGameOnMemory(BGSSaveLoadManager* apThis, 
 namespace ns_BGSSaveLoadManager_SaveGameOnDisk {
 struct Item;
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSSaveLoadManager {
     char unknown000[0x130];
     Item* pSaveLoadFile;
@@ -4967,21 +4967,21 @@ class GridCellArray;
 struct TES {
     char pad[0x18];
     GridCellArray* pGridCellA;
-    int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
+    int ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell);
 };
 
 extern "C" TES* tes;
-extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_50a8b7ee(void* apGrid, ForEachReferenceFunc& arFunc);
+extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_50a8b7ee(void* apGrid, ForEachReferenceFunc& arFunc, TESObjectCELL*);
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_50a8b7ee(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
+int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell) {
     int iResult;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes + 0x58);
     if (pInterior) {
         iResult = TESObjectCELL_ForEachReference_lambda_50a8b7ee(pInterior, arFunc);
     } else {
-        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_50a8b7ee(pGridCellA, arFunc);
+        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_50a8b7ee(pGridCellA, arFunc, apStartCell);
         if (iResult == 1) {
             TESObjectCELL* pSky = TES_GetSkyCell(this);
             if (pSky && pSky->cCellState == 8)
@@ -8024,7 +8024,7 @@ void BGSSaveLoadFileEntry_GetPlayerLevelProgress(char* self, char* afProgress, c
 
 // @f4 0x140cfa5f0  game/savegame/BGSSaveLoadFile.h:76
 namespace ns_BGSSaveLoadFileEntry_GetPlayerTitle {
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSSaveLoadFileEntry {
     char unknown000[0x10];
     void* pPlayerTitle;
@@ -8064,7 +8064,7 @@ struct BGSSaveLoadFileEntry {
 
 void BGSSaveLoadFileEntry_LoadData(BGSSaveLoadFileEntry* self);
 
-// BGSSaveLoadFileEntry_GetSaveGameNumber: returns the index, computing it on first use (-1 means not computed).  src: reasoned name (placeholder kept)
+// BGSSaveLoadFileEntry::GetSaveGameNumber: returns the index, computing it on first use (-1 means not computed).  src: PDB 1.10.155 (name)
 int BGSSaveLoadFileEntry::GetSaveGameNumber()
 {
     if (uiSaveGameNumber == -1)
@@ -8218,7 +8218,7 @@ template void BSTArray<BGSSaveLoadFileEntry*, BSTArrayHeapAllocator>::MoveItems(
 // @f4 0x140cfabf0  bscore/bstlocklessqueue.h:289
 // Lock-free bounded ring queue: claim a slot at the head index with a CAS,
 // detach the entry, then advance the reclaim index while released slots are empty.
-// src: reasoned name
+// src: PDB 1.10.155 name BSTLocklessQueue::PtrMultiProdCons::Next.
 struct DshRing {
     void* QueueA[16];
     volatile long uiQueueStart;
@@ -8228,7 +8228,7 @@ struct DshRing {
     volatile long uiQueueEnd;
 };
 
-void* RingQueuePop(DshRing* q)
+void* BSTLocklessQueue_PtrMultiProdCons_AsyncRequest_16_Next(DshRing* q)
 {
     unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
@@ -8760,7 +8760,7 @@ template bool BSTDefaultScatterTable<unsigned __int64, BSFixedString>::TableBase
 
 // @f4 0x140cfc5d0  bssystem/BSTMessageQueue.h:279
 namespace ns_BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_TryPop {
-extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_BGSSaveLoadThread(void* ring);
+extern "C" void* BSTLocklessQueue_PtrMultiProdCons_AsyncRequest_16_Next(void* ring);
 extern "C" void BSFixedString_operator_assign(void* dst, void* src);
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BGSSaveLoadThread(void* self, void* item);
@@ -8782,7 +8782,7 @@ extern "C" bool BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_Try
 {
     void* pmessage;
     if (self->pLLQueue != nullptr) {
-        pmessage = BSTLocklessQueue_PtrMultiProdCons_Next_BGSSaveLoadThread(self->pLLQueue + 0x100);
+        pmessage = BSTLocklessQueue_PtrMultiProdCons_AsyncRequest_16_Next(self->pLLQueue + 0x100);
     } else {
         pmessage = nullptr;
     }
@@ -8802,7 +8802,7 @@ extern "C" bool BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_Try
 
 // @f4 0x140cfc680  bssystem/BSTMessageQueue.h:253
 namespace ns_BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_TryPush {
-extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_BGSSaveLoadThread(void* self);
+extern "C" void* BSTLocklessQueue_PtrMultiProdCons_AsyncRequest_16_Next(void* self);
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BGSSaveLoadThread(void* self, void* item);
 
@@ -8821,7 +8821,7 @@ struct AsyncRequest {
 
 extern "C" bool BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_TryPush(BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8* self, AsyncRequest* aMessage)
 {
-    void* rax = BSTLocklessQueue_PtrMultiProdCons_Next_BGSSaveLoadThread(self->pLLQueue + 0x380);
+    void* rax = BSTLocklessQueue_PtrMultiProdCons_AsyncRequest_16_Next(self->pLLQueue + 0x380);
     bool bresult = rax != nullptr;
     if (bresult) {
         AsyncRequest* rbx;
@@ -8872,7 +8872,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 // @f4 0x142a9cea0  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -9219,7 +9219,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bd8430
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadManager()
 {
@@ -9228,7 +9228,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoad
 
 // @f4 0x142bd8440
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadManager()
 {
@@ -9237,7 +9237,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSa
 
 // @f4 0x142bd8450
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadManager()
 {
@@ -9246,7 +9246,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadM
 
 // @f4 0x142bd8460
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BGSSaveLoadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BGSSaveLoadManager()
 {
@@ -9255,7 +9255,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BGSSaveLoadManage
 
 // @f4 0x142bd8470
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSaveLoadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSaveLoadManager()
 {
@@ -9264,7 +9264,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSaveLoadManage
 
 // @f4 0x142bd8480
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadManager()
 {
@@ -9273,7 +9273,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadMan
 
 // @f4 0x142bd8490
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BGSSaveLoadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BGSSaveLoadManager()
 {
@@ -9282,7 +9282,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BGSSaveLoadMa
 
 // @f4 0x142bd84a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BGSSaveLoadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BGSSaveLoadManager()
 {
@@ -9291,7 +9291,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BGSSaveLoa
 
 // @f4 0x142bd84b0
 namespace ns_atexit_IDUpdater {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::IDUpdater'
 
 extern char BSTEventSink_PlayerDifficultySettingChanged_Event_vftable;
 extern void* IDUpdater;
@@ -9304,7 +9304,7 @@ void atexit_IDUpdater()
 
 // @f4 0x142bd84c0
 namespace ns_atexit_LoadGameJob_JList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LoadGameJob::JList'
 
 extern char LoadGameJob_JList;
 void BSJobs_JobList_dtor(void *object);
@@ -9343,7 +9343,7 @@ void SettingDestructor_bOutputSaveGameScreenshot_SaveGame()
 
 // @f4 0x142bd8890
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSSaveLoadManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSSaveLoadManager;
 void BSFixedString_dtor(void *object);
@@ -9352,7 +9352,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSSaveLoadManager() { BSFixedSt
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSSaveLoadManager
 
 // @f4 0x142bd88a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSSaveLoadManager;
 void BSFixedString_dtor(void *object);
@@ -9361,7 +9361,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSSaveLoadManager() { BSFixedSt
 
 // @f4 0x142bd8930
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSSaveLoadManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSSaveLoadManager;
 void BSFixedString_dtor(void *object);
@@ -9371,7 +9371,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSSaveLoadManager() { BSFixedStrin
 
 // @f4 0x142bd8940
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSSaveLoadManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSSaveLoadManager;
 void BSFixedString_dtor(void *object);
@@ -9381,7 +9381,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSSaveLoadManager() { BSFixedStri
 
 // @f4 0x142bd8950
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSSaveLoadManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSSaveLoadManager;
 void BSFixedString_dtor(void *object);

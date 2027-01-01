@@ -181,7 +181,7 @@ struct ObjectstoAcquire {
 
 struct ActorVirtuals {
     void* otherFunctions[0x758 / 8];
-    ObjectRefHandle* (*AddObjectToContainer)(Actor*, ObjectRefHandle*, BGSObjectInstance&, ExtraDataList*, int, const NiPoint3*, const NiPoint3*);   // 0x758
+    ObjectRefHandle* (*DropObject)(Actor*, ObjectRefHandle*, BGSObjectInstance&, ExtraDataList*, int, const NiPoint3*, const NiPoint3*);   // 0x758
 };
 
 struct PackageVirtuals {
@@ -345,7 +345,7 @@ bool AIProcess_ProcessEscortOneHour_MiddleHigh(AIProcess* apProcess, Actor* apAc
                         iCount = TESPackage_GetInitialTargetCount(pPack);
                     BGSObjectInstance kInstance(pObject, nullptr);
                     ObjectRefHandle hDropped;
-                    (*reinterpret_cast<const ActorVirtuals* const*>(apActor))->AddObjectToContainer(apActor, &hDropped, kInstance, nullptr, iCount, pDropLoc, nullptr);
+                    (*reinterpret_cast<const ActorVirtuals* const*>(apActor))->DropObject(apActor, &hDropped, kInstance, nullptr, iCount, pDropLoc, nullptr);
                 }
                 if (PackageTarget_GetTargObjectType(ppacktarg) == POTYPE_WEAP || (PackageTarget_GetTargObjectType(ppacktarg) >= 0x10 && PackageTarget_GetTargObjectType(ppacktarg) <= 0x14)) {
                     while (!IsListEmpty(&apProcess->ObjectList)) {
@@ -366,7 +366,7 @@ bool AIProcess_ProcessEscortOneHour_MiddleHigh(AIProcess* apProcess, Actor* apAc
                                 iCount = TESPackage_GetInitialTargetCount(pPack);
                             BGSObjectInstance kInstance(pItem, nullptr);
                             ObjectRefHandle hDropped;
-                            (*reinterpret_cast<const ActorVirtuals* const*>(apActor))->AddObjectToContainer(apActor, &hDropped, kInstance, nullptr, iCount, pDropLoc, nullptr);
+                            (*reinterpret_cast<const ActorVirtuals* const*>(apActor))->DropObject(apActor, &hDropped, kInstance, nullptr, iCount, pDropLoc, nullptr);
                         }
                     }
                     ActorPackage* pactorPack = apProcess->CurrentPackage.pPackage ? &apProcess->CurrentPackage : nullptr;

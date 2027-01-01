@@ -13,6 +13,7 @@
 #include "types/NiStream.h"
 #include "types/NiQuatTransform.h"
 #include "shared/NiAnimationKey.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c49c10  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:76
 void NiKeyBasedInterpolator_LinkObject();
@@ -65,25 +66,6 @@ bool RegisterStreamables(BSTreadTransfInterpolator* interpolator, NiStream& arSt
 
 // @f4 0x141c49cb0  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:106
 namespace ns_BSTreadTransfInterpolator_SaveBinary {
-class NiBinaryStream {
-public:
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(const void* buffer, uint32_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 class NiStream {
 public:
     virtual void Unk_00();

@@ -636,8 +636,8 @@ struct Functor
 void TESFurniture_InitItemImpl(BGSTerminal* self) throw();
 void TESCondition_InitItem(void* condition, BGSTerminal* owner) throw();
 void BSTArray_ForEach_lambda_9ea1470d(void* table, Functor* functor) throw();
-void SetDwordBitAt17CMask40000000(uint32_t* object, bool value) throw();
-void SetDwordBitAt10Mask8(uint32_t* object, bool value) throw();
+void TESFurniture_SetCanSitOn(uint32_t* object, bool value) throw();
+void TESForm_SetInitialized(uint32_t* object, bool value) throw();
 
 struct BGSTerminal
 {
@@ -672,8 +672,8 @@ void BGSTerminal::BGSTerminal_InitItemImpl()
     int iindex = 0;
     Functor functor = { this, itempint, &iindex };
     BSTArray_ForEach_lambda_9ea1470d(MenuItemA_pBuffer, &functor);
-    SetDwordBitAt17CMask40000000((uint32_t*)this, true);
-    SetDwordBitAt10Mask8((uint32_t*)this, true);
+    TESFurniture_SetCanSitOn((uint32_t*)this, true);
+    TESForm_SetInitialized((uint32_t*)this, true);
 }
 }   // namespace ns_BGSTerminal_InitItemImpl
 
@@ -800,7 +800,7 @@ public:
     const char* c_str() const { return pString ? pString : ""; }
 };
 
-int FormatFixedString260(BSStaticStringT_260* out, const char* format, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* out, const char* format, ...);
 
 class ObjectRefHandle
 {
@@ -1009,7 +1009,7 @@ bool BGSTerminal::Activate(TESObjectREFR* apItemActivated, Actor_BGSTerminal_Act
                         else if (plock->pKey)
                         {
                             const char* format = sHackingKeyOnly_uValue_str;
-                            FormatFixedString260(&message, format, plock->pKey->name.GetFullName());
+                            BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&message, format, plock->pKey->name.GetFullName());
                         }
                         else if (elockLevel == 4)
                             BSStringT_char_260_FixedLengthMemoryManagementPol_Set(&message, sTerminalPasswordRequired_uValue_str, 0);
@@ -1571,7 +1571,7 @@ ConcreteFormFactory<BGSTerminal, 55>::ConcreteFormFactory(const char* name)
 // @f4 0x140308e40  shared/tesforms/objects/BGSTerminal.h:74
 namespace ns_BGSTerminal_BodyTextItem_ctor_2 {
 // BGSTerminal_BodyTextItem_ctor_2: runs BGSLocalizedString_ctor on itself and TESCondition_ctor on its part at +0x08; returns itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct TESCondition {
     uint64_t pHead;  // 00
 
@@ -2637,7 +2637,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTerminal() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTerminal() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2646,21 +2646,21 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTer
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTerminal);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTerminal);
 }
 
 // @f4 0x1429c2b10  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSTerminal(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSTerminal(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429c2b20  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -2676,8 +2676,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTe
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerminal;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerminal(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerminal);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerminal(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerminal);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerminal
 
@@ -2686,8 +2686,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTer
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTerminal;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTerminal(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTerminal);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTerminal(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTerminal);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTerminal
 
@@ -2696,8 +2696,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTerminal
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTerminal;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTerminal(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTerminal);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTerminal(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTerminal);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTerminal
 
@@ -2706,8 +2706,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTerminal {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTerminal;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTerminal(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTerminal);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTerminal(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTerminal);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTerminal
 
@@ -2759,10 +2759,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSTerminal {
 extern float fHk2BSScaleSC_BGSTerminal;
 extern float fBS2HkScaleSC_BGSTerminal;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSTerminal()
+void init_bhkConvert_fBS2HkScaleSC_BGSTerminal()
 {
     fBS2HkScaleSC_BGSTerminal = 1.0f / fHk2BSScaleSC_BGSTerminal;
-    return 1.0f / fHk2BSScaleSC_BGSTerminal;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSTerminal
 
@@ -2831,7 +2830,7 @@ extern "C" float vBS2HkScaleSC_BGSTerminal;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSTerminal;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSTerminal;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSTerminal()
 {
     float v = fBS2HkScaleSC_BGSTerminal;
@@ -2848,7 +2847,7 @@ extern "C" float vHk2BSScaleSC_BGSTerminal;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSTerminal;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSTerminal;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSTerminal()
 {
     float v = fHk2BSScaleSC_BGSTerminal;
@@ -2861,7 +2860,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSTerminal()
 // @f4 0x142b63800
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2876,7 +2875,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b63860
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerminal {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerminal()
 {
@@ -2885,7 +2884,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerminal
 
 // @f4 0x142b63870
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTerminal {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTerminal()
 {
@@ -2894,7 +2893,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTerminal(
 
 // @f4 0x142b63880
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTerminal {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTerminal()
 {
@@ -2903,7 +2902,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTerminal()
 
 // @f4 0x142b63890
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTerminal {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTerminal()
 {

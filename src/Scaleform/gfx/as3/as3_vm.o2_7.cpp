@@ -40,6 +40,10 @@
 #include "layout/fl_display_DisplayObject.h"
 #include "layout/fl_display_Loader.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_display { class DisplayObject; } } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { class Traits; } } }
+namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
+
 // @f4 0x1420cdae0  Scaleform/kernel/sf_hash.h:1295
 namespace ns_Scaleform_Hash_Set_ASString_ASStringHashFunctor {
 // src: PC_PDB_2019 0x1420cdae0
@@ -765,11 +769,11 @@ struct AvmDisplayObj
     void* pAS3RawPtr; // +0x10
 };
 
-void Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(void*);
+void Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(void*, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject*);
 
-void Scaleform_GFx_AS3_AvmDisplayObj_SetAS3ObjCollectible(AvmDisplayObj* apArg1)
+void Scaleform_GFx_AS3_AvmDisplayObj_SetAS3ObjCollectible(AvmDisplayObj* apArg1, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject* p)
 {
-    Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(&apArg1->m8);
+    Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(&apArg1->m8, p);
     apArg1->pAS3RawPtr = 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_SetAS3ObjCollectible
@@ -1155,7 +1159,7 @@ struct MemoryManagerVtbl
     void* unk48;
     void* unk50;
     void* unk58;
-    void (*unk60)(MemoryManager* self, void* block);
+    void (*Free)(MemoryManager* self, void* block);
 };
 
 struct WeakPtrProxy
@@ -1182,14 +1186,14 @@ void MouseState::SetActiveEntity(void* pch)
         WeakPtrProxy* incoming = Scaleform_RefCountWeakSupportImpl_CreateWeakProxy(pch);
         WeakPtrProxy* previous = ActiveEntity;
         if (previous != 0 && --previous->RefCount == 0)
-            Scaleform_Memory_pGlobalHeap->vtbl->unk60(Scaleform_Memory_pGlobalHeap, previous);
+            Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, previous);
         ActiveEntity = incoming;
     }
     else
     {
         WeakPtrProxy* previous = ActiveEntity;
         if (previous != 0 && --previous->RefCount == 0)
-            Scaleform_Memory_pGlobalHeap->vtbl->unk60(Scaleform_Memory_pGlobalHeap, previous);
+            Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, previous);
         ActiveEntity = 0;
     }
 }
@@ -3140,13 +3144,13 @@ struct Image
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13();
+    virtual void SetMatrix();
 };
 
 
 void Scaleform_Render_ImageDelegate_SetMatrix(ImageDelegate* apArg1)
 {
-    apArg1->pImage->vf13();
+    apArg1->pImage->SetMatrix();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_SetMatrix
 
@@ -3168,7 +3172,7 @@ struct Image {
     virtual void GetUse();
     virtual void unk68();
     virtual void unk70();
-    virtual void unk78();
+    virtual void SetMatrixInverse();
 };
 
 struct ImageDelegate {
@@ -3182,7 +3186,7 @@ struct ImageDelegate {
 
 void Scaleform_Render_ImageDelegate_SetMatrixInverse(ImageDelegate* holder)
 {
-    holder->pImage->unk78();
+    holder->pImage->SetMatrixInverse();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_SetMatrixInverse
 
@@ -3836,14 +3840,14 @@ struct Traits
 {
     uint8_t pad0[0x90];
     unsigned char m90; // +0x90
-    void SetParentTraits();
+    void SetParentTraits(const Scaleform::GFx::AS3::Traits* pt);
 };
 
-void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Traits_SetPtr(void*);
+void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Traits_SetPtr(void*, const Scaleform::GFx::AS3::Traits*);
 
-void Traits::SetParentTraits()
+void Traits::SetParentTraits(const Scaleform::GFx::AS3::Traits* pt)
 {
-    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Traits_SetPtr(&m90);
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Traits_SetPtr(&m90, pt);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Traits_SetParentTraits
 
@@ -5724,7 +5728,7 @@ struct MemoryManagerVtbl
     void* unk48;
     void* unk50;
     void* unk58;
-    void (*unk60)(MemoryManager* self, void* block);
+    void (*Free)(MemoryManager* self, void* block);
 };
 
 struct Value
@@ -5751,7 +5755,7 @@ void Scaleform_GFx_AS3_Value_SetUndefined(Value* object)
             if (--block->RefCount == 0)
             {
                 MemoryManager* manager = Scaleform_Memory_pGlobalHeap;
-                manager->vtbl->unk60(manager, block);
+                manager->vtbl->Free(manager, block);
             }
             object->Bonus = 0;
             object->Flags &= 0xfffffde0;
@@ -8515,13 +8519,13 @@ struct Image
     virtual void vf21();
     virtual void vf22();
     virtual void vf23();
-    virtual void vf24();
+    virtual void TextureLost();
 };
 
 
 void Scaleform_Render_ImageDelegate_TextureLost(ImageDelegate* apArg1)
 {
-    apArg1->pImage->vf24();
+    apArg1->pImage->TextureLost();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_TextureLost
 
@@ -8535,15 +8539,15 @@ struct VM
     unsigned char ma8; // +0xa8
     uint8_t pada9[0x7];
     unsigned char mb0; // +0xb0
-    void Throw();
+    void Throw(const Scaleform::GFx::AS3::Value& e);
 };
 
-void Scaleform_GFx_AS3_Value_Assign_AS3_All(void*);
+void Scaleform_GFx_AS3_Value_Assign_AS3_All(void*, const Scaleform::GFx::AS3::Value&);
 
-void VM::Throw()
+void VM::Throw(const Scaleform::GFx::AS3::Value& e)
 {
     ma8 = 1;
-    Scaleform_GFx_AS3_Value_Assign_AS3_All(&mb0);
+    Scaleform_GFx_AS3_Value_Assign_AS3_All(&mb0, e);
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_Throw
 
@@ -11279,9 +11283,9 @@ struct Image
 };
 
 
-void Scaleform_Render_ImageDelegate_Unmap(ImageDelegate* apArg1)
+bool Scaleform_Render_ImageDelegate_Unmap(ImageDelegate* apArg1)
 {
-    apArg1->pImage->Unmap();
+    return apArg1->pImage->Unmap();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_Unmap
 
@@ -11720,7 +11724,7 @@ struct ImageDelegate {
     Image* pImage;
 };
 
-void Scaleform_Render_ImageDelegate_Update_AS3_All(ImageDelegate* self) { self->pImage->Update(); }
+bool Scaleform_Render_ImageDelegate_Update_AS3_All(ImageDelegate* self) { return self->pImage->Update(); }
 }   // namespace ns_Scaleform_Render_ImageDelegate_Update_AS3_All
 
 // @f4 0x1420daa60  Scaleform/gfx/as3/as3_movieroot.cpp:1523
@@ -12412,13 +12416,27 @@ struct Cls {
     uint32_t count18;
 };
 
+namespace Scaleform {
+struct File {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Write(uint32_t*, uint32_t);
+};
+}
+
 extern "C" void Scaleform_GFx_AS3_SocketBuffer_Write_File(Cls* self, void* obj)
 {
     uint32_t count = self->count18;
-    void** vtable = *reinterpret_cast<void***>(obj);
     uint32_t local = count;
     typedef void (*Fn)(void*, uint32_t*, uint32_t);
-    reinterpret_cast<Fn>(vtable[9])(obj, &local, 4);
+    reinterpret_cast<Scaleform::File*>(obj)->Write(&local, 4);
     if (count != 0) {
         void** vtable2 = *reinterpret_cast<void***>(obj);
         reinterpret_cast<Fn>(vtable2[9])(obj, static_cast<uint32_t*>(self->Data_Data_Data), self->count18);
@@ -13754,7 +13772,7 @@ struct State {
     void exec_add_i();
 };
 
-// Walks the object chain and issues the update.  src: reasoned name
+// Walks the object chain and issues the update.  src: PDB 1.10.155 (name)
 void State::exec_add_i()
 {
     const uint32_t value = 0x79;
@@ -14457,7 +14475,7 @@ struct VM {
     void exec_decrement_i();
 };
 
-// Releases the held resource when the status flag is set.  src: reasoned name
+// Releases the held resource when the status flag is set.  src: PDB 1.10.155 (name)
 void VM::exec_decrement_i()
 {
     HeldObject* pObject = OpStack_pCurrent;
@@ -19508,7 +19526,7 @@ extern "C" bool* Scaleform_GFx_AS3_Value_Convert2Int32(Sub* p, bool* found, uint
 // Applies the looked-up value.  src: reasoned name
 extern "C" void Scaleform_GFx_AS3_Value_SetSInt32(Sub* p, uint32_t value);
 
-// Looks up and applies the value.  src: reasoned name
+// Looks up and applies the value.  src: PDB 1.10.155 (name)
 void VM::exec_increment_i()
 {
     Sub* p = OpStack_pCurrent;
@@ -24819,10 +24837,11 @@ void State::exec_setlocal0()
 }   // namespace ns_Scaleform_GFx_AS3_TR_State_exec_setlocal0
 
 // @f4 0x1420ecdf0  Scaleform/gfx/as3/as3_codeexecute.cpp:1813
+// src: PDB 1.10.155 name Scaleform::GFx::AS3::VM::exec_setlocal0.
 extern void Scaleform_GFx_AS3_Value_Pick_AS3_All(void* owner, void* entry);
 
-// src: reasoned name; releases the current entry and rewinds a thirty-two-byte cursor.
-void ReleaseAndRewindEntryCursor(void* state)
+// description (ours): releases the current entry and rewinds a thirty-two-byte cursor.
+void Scaleform_GFx_AS3_VM_exec_setlocal0(void* state)
 {
     char** cursor = reinterpret_cast<char**>(static_cast<char*>(state) + 0x40);
     void* owner = *reinterpret_cast<void**>(static_cast<char*>(state) + 0x68);

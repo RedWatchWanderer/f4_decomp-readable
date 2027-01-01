@@ -16,7 +16,7 @@ struct Holder {
 // Reports entry 30 as "Book".  src: STRING "Book"
 void GameScript_BindTESObjectBOOKTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(30, "Book");
+    holder->pPtr->RegisterObjectType(30, "Book");
 }
 
 // @f4 0x142adb5e0  bsscript/bsscriptconstants.h:46
@@ -41,7 +41,7 @@ extern void BSFixedString_ctor_char(void* string, const char* text);
 extern void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectBOOKBindings();
 extern int atexit_atonexit(void (*callback)());
 
-// src: reasoned name; initializes an empty static string and registers its cleanup.
+// Original: dynamic initializer for 'BSScript::Constants::sEmptyStateNameC'. src: reasoned name; initializes an empty static string and registers its cleanup.
 void InitializeStaticEmptyString()
 {
     BSFixedString_ctor_char(&sEmptyStateNameC_BGSTESObjectBOOKBindings, "");
@@ -93,7 +93,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectBOOKBindin
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectBOOKBindings
 
 // @f4 0x142bfa4d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESObjectBOOKBindings;
 void BSFixedString_dtor(void *object);
@@ -102,7 +102,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESObjectBOOKBindings() { BSF
 
 // @f4 0x142bfa4e0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectBOOKBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESObjectBOOKBindings;
 void BSFixedString_dtor(void *object);
@@ -111,7 +111,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectBOOKBindings() { BSF
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectBOOKBindings
 
 // @f4 0x142bfa4f0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESObjectBOOKBindings;
 void BSFixedString_dtor(void *object);
@@ -120,7 +120,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESObjectBOOKBindings() { BSFixe
 
 // @f4 0x142bfa500
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectBOOKBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESObjectBOOKBindings;
 void BSFixedString_dtor(void *object);
@@ -129,7 +129,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectBOOKBindings() { BSFix
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectBOOKBindings
 
 // @f4 0x142bfa510
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESObjectBOOKBindings;
 void BSFixedString_dtor(void *object);

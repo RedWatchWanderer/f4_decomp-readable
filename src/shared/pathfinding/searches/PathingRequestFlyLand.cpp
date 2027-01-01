@@ -715,14 +715,14 @@ struct BSPathingStreamRead {
     virtual void s3();
     virtual void s4();
     virtual void s5();
-    virtual void s6();
+    virtual void DoRead();
 };
 
 
 void BSPathingStream_Trait_unsigned_short_Read(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamRead*)((__int64)(arStream)))->s6();
+    ((BSPathingStreamRead*)((__int64)(arStream)))->DoRead();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_unsigned_short_Read
@@ -736,14 +736,14 @@ struct BSPathingStreamWrite {
     virtual void s3();
     virtual void s4();
     virtual void s5();
-    virtual void s6();
+    virtual void DoWrite();
 };
 
 
 void BSPathingStream_Trait_unsigned_short_Write(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamWrite*)((__int64)(arStream)))->s6();
+    ((BSPathingStreamWrite*)((__int64)(arStream)))->DoWrite();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_unsigned_short_Write
@@ -780,7 +780,7 @@ void init_autoRegisterPathingRequestFlyLand()
 // @f4 0x142bbe4e0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -794,7 +794,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bbe560
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequestFlyLand'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequestFlyLand;

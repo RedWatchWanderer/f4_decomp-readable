@@ -159,6 +159,7 @@ wchar_t* bnet_Fingerprint_allocateBSTR_Owner::bnet_Fingerprint_allocateBSTR(cons
 }   // namespace ns_bnet_Fingerprint_allocateBSTR
 
 // @f4 0x142648db0
+// src: PDB 1.10.155 name bnet::Fingerprint::c_str.
 struct WideTextBuffer
 {
     uint64_t unk00;
@@ -169,11 +170,11 @@ struct WideTextBuffer
     size_t length;
     wchar_t buffer[32];
 
-    const wchar_t* GetText() const;
+    const wchar_t* c_str() const;
 };
 
 // src: PC_PDB_2019 0x142648db0
-const wchar_t* WideTextBuffer::GetText() const
+const wchar_t* WideTextBuffer::c_str() const
 {
     if (heap.capacity() > 0)
         return &heap[0];

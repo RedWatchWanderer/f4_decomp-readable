@@ -14,6 +14,10 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+class Actor;
+class MagicItem;
+class EffectItem;
+
 // @f4 0x140c78850  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_OpenEffect_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -52,17 +56,18 @@ bool OpenEffect_lambda_4b841932_operator_call(void* context, ManagedObject* cons
 // @f4 0x140c788f0  game/magic/OpenEffect.cpp:52
 namespace ns_OpenEffect_ctor {
 extern const char OpenEffect_vftable[];
-void ActiveEffect_ctor(DispatchObject* self);
+void ActiveEffect_ctor(DispatchObject* self, Actor*, MagicItem*, EffectItem*);
 
-DispatchObject* OpenEffect_ctor(DispatchObject* self)
+DispatchObject* OpenEffect_ctor(DispatchObject* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ActiveEffect_ctor(self);
+    ActiveEffect_ctor(self, apCaster, apSpell, apEffect);
     self->dispatch = OpenEffect_vftable;
     return self;
 }
 }   // namespace ns_OpenEffect_ctor
 
 // @f4 0x140c78920  game/magic/OpenEffect.cpp:80
+// src: PDB 1.10.155 name OpenEffect::Instantiate.
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -84,8 +89,7 @@ struct Obj {
 };
 
 // Allocates and constructs an active effect instance under guarded TLS state.
-// src: reasoned name
-void* CreateEffect(void* a, void* b, void* c) {
+void* OpenEffect_Instantiate(void* a, void* b, void* c) {
     Tls guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -160,7 +164,7 @@ struct ActiveEffectFactory_CheckTargetArgs
 extern "C" bool TESObjectREFR_IsReferenceFormType(int code);
 
 // Whether the owner's service is present and active, is not blocked, and one
-// of the two input buttons is held.  src: reasoned name
+// of the two input buttons is held.  src: PDB 1.10.155 (name)
 extern "C" bool CheckOpenEffectTarget(ActiveEffectFactory_CheckTargetArgs* arArgs)
 {
     return arArgs->pTarget
@@ -568,7 +572,7 @@ void init_bhkConvert_vHk2BSScaleSC_OpenEffect()
 // @f4 0x142bd5a70
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -583,7 +587,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd5ad0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_OpenEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_OpenEffect()
 {
@@ -592,7 +596,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_OpenEffect(
 
 // @f4 0x142bd5ae0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_OpenEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_OpenEffect()
 {
@@ -601,7 +605,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_OpenEffect()
 
 // @f4 0x142bd5af0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_OpenEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_OpenEffect()
 {
@@ -609,7 +613,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_OpenEffect()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_OpenEffect
 
 // @f4 0x142bd5b00
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_OpenEffect()
 {

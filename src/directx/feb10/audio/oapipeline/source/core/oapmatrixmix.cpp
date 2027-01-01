@@ -612,7 +612,7 @@ namespace OAPIPELINE
     };
 #pragma pack(pop)
 
-    // src: reasoned name (one input channel to two output channels, next to MatrixMixFromInt16MonoTo5Point1Safe)
+    // src: PDB 1.10.155 (name) (one input channel to two output channels, next to MatrixMixFromInt16MonoTo5Point1Safe)
     void MatrixMixFromInt16MonoToStereoSafe(const SMatrixMixParameters* __restrict pMatrixMixParameters)
     {
         const float kInt16Scale = 3.0517578125e-05f;
@@ -1295,7 +1295,7 @@ namespace OAPIPELINE
     };
 #pragma pack(pop)
 
-    // src: reasoned name (one input channel to two output channels, next to MatrixMixFromFl32MonoTo5Point1Safe)
+    // src: PDB 1.10.155 (name) (one input channel to two output channels, next to MatrixMixFromFl32MonoTo5Point1Safe)
     void MatrixMixFromFl32MonoToStereoSafe(const SMatrixMixParameters* __restrict pMatrixMixParameters)
     {
         const float* input = static_cast<const float*>(pMatrixMixParameters->input);

@@ -167,8 +167,8 @@ class IStackCallbackFunctor : public BSIntrusiveRefCounted {
 public:
     virtual ~IStackCallbackFunctor();
     // Slots 1 and 2 bracket failed calls. Slot 5 takes the result.
-    virtual void OnStart();
-    virtual void OnFailure();
+    virtual void CallQueued();
+    virtual void CallCanceled();
     virtual void Slot3();
     virtual void Slot4();
     virtual void operator()(Variable aResult);
@@ -264,7 +264,7 @@ bool VirtualMachine::DispatchMethodCallImpl(const BSTSmartPointer<Object> &aspSe
                                             bool aUnbindSelfAfterCall) {
     bool retVal = false;
     if (aspCallback.ptr)
-        aspCallback.ptr->OnStart();
+        aspCallback.ptr->CallQueued();
     if (aspSelf.ptr) {
         BSTSmartPointer<ObjectTypeInfo> spobjType;
         spobjType = aspSelf.ptr->pType;
@@ -308,7 +308,7 @@ bool VirtualMachine::DispatchMethodCallImpl(const BSTSmartPointer<Object> &aspSe
     }
     if (!retVal) {
         if (aspCallback.ptr)
-            aspCallback.ptr->OnFailure();
+            aspCallback.ptr->CallCanceled();
         if (aUnbindSelfAfterCall)
             UnbindObject(aspSelf);
     }

@@ -28,6 +28,8 @@
 #include "types/hkMonitorStreamAnalyzer.h"
 #include "layout/hkArray_char.h"
 
+class Dummy;
+
 // @f4 0x141a9e400  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:24
 struct hkMonitorStreamStringMap;
 
@@ -4016,7 +4018,7 @@ public:
 class hkMonitorStreamAnalyzer
 {
 public:
-    // src: reasoned name
+    // src: PDB 1.10.155 (name)
     struct Node
     {
         uint64_t unk00; // src: reasoned name
@@ -4031,10 +4033,10 @@ public:
         uint64_t unk48; // src: reasoned name
         uint64_t unk50; // src: reasoned name
         uint64_t unk58; // src: reasoned name
-        hkArrayBase<Node*> m_children; // src: reasoned name
-        double m_absoluteStartTime; // src: reasoned name
-        uint64_t m_parent; // src: reasoned name
-        uint64_t m_name; // src: reasoned name
+        hkArrayBase<Node*> m_children; // src: PDB 1.10.155 (name)
+        double m_absoluteStartTime; // src: PDB 1.10.155 (name)
+        uint64_t m_parent; // src: PDB 1.10.155 (name)
+        uint64_t m_name; // src: PDB 1.10.155 (name)
         uint64_t unk88; // src: reasoned name
         uint64_t unk90; // src: reasoned name
     };
@@ -5212,11 +5214,11 @@ void hkMonitorStreamAnalyzer_TimerCollector_init(int64_t self,uint64_t timerName
 }   // namespace ns_hkMonitorStreamAnalyzer_TimerCollector_init
 
 // @f4 0x141aa8c30  Havok/common/base/container/stringmap/hkstringmap.h:161
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, Dummy*);
 
-void* hkStringMap_isValid_hkMonitorStreamAnalyzerPrintByTypeInfo(void* apArg1, void* apArg2)
+void* hkStringMap_isValid_hkMonitorStreamAnalyzerPrintByTypeInfo(void* apArg1, void* apArg2, Dummy* i)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2, i);
     return apArg2;
 }
 

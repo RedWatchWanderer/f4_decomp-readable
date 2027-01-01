@@ -421,7 +421,7 @@ class BSCubeMapCamera : public NiCamera
 public:
     BSCubeMapCamera();   // map 0x14288aba0
     void AddCubeMapScene(NiAVObject* pScene);   // map 0x1407e4b50
-    virtual void RenderFaces(unsigned int uiFaceMask, bool bSilhouette, bool bSecondPass, bool bSkyOnly);   // slot 58, src: reasoned name
+    virtual void Click(unsigned int uiFaceMask, bool bSilhouette, bool bSecondPass, bool bSkyOnly);   // slot 58, src: reasoned name
 
     char pad_1a0[0x30];
     NiColorA kSilhouetteColor;   // 0x1d0
@@ -936,7 +936,7 @@ bool TESWaterReflections::Update()
                     unsigned int uiflags = 1u << pside->uiSide;
                     __int64 iStart = BSPrecisionTimer::GetTimer();
                     bool bSkyOnly = !(QFlag(12) || TESWaterSystem_bReflectSky_uValue_str);
-                    spCubeMapCamera->RenderFaces(uiflags, QFlag(4), bSecondPass, bSkyOnly);
+                    spCubeMapCamera->Click(uiflags, QFlag(4), bSecondPass, bSkyOnly);
                     pside->fRenderTime = static_cast<float>(BSPrecisionTimer::GetTimer() - iStart) * BSPrecisionTimer_fFrequencyMSRecip;
                 }
                 ++uiCurrentCubeMapFace;

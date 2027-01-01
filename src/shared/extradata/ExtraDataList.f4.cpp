@@ -3344,9 +3344,9 @@ class BSExtraData {
 public:
     virtual ~BSExtraData();
 
-    BSExtraData* pNext; // src: reasoned name
-    uint16_t usFlags; // src: reasoned name
-    uint8_t cEtype; // src: reasoned name
+    BSExtraData* pNext; // src: PDB 1.10.155 (name)
+    uint16_t usFlags; // src: PDB 1.10.155 (name)
+    uint8_t cEtype; // src: PDB 1.10.155 (name)
 };
 
 // src: RTTI
@@ -3395,9 +3395,9 @@ public:
         return false;
     }
 
-    BSExtraData* pHead; // src: reasoned name
-    BSExtraData** ppTail; // src: reasoned name
-    ExtraPresence* pFlags; // src: reasoned name
+    BSExtraData* pHead; // src: PDB 1.10.155 (name)
+    BSExtraData** ppTail; // src: PDB 1.10.155 (name)
+    ExtraPresence* pFlags; // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x140089b00

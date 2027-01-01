@@ -2678,7 +2678,7 @@ struct BSStaticStringT_260
     {
     }
 
-    void BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(const char* format, ...) throw();
+    void BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(const char* format, ...) throw();
 
     const char* c_str() const
     {
@@ -2857,7 +2857,7 @@ void CreationClubPluginUtility_GetManifestFilepath(const Value* arModDataObj, BS
     {
         const char* prefix = sCreationsDownloadDirectory_uValue_str;
         const char* dataPath = BSGameDataSystemUtility_QInstance()->cModsStagingDirectory;
-        strmanifestFilename.BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF("%s%s/%s-%d.manifest", dataPath, prefix, id, number);
+        strmanifestFilename.BSStringT_char_FixedLengthMemoryManagementPol_SPrintF("%s%s/%s-%d.manifest", dataPath, prefix, id, number);
     }
     arManifestFile.BSFixedString_operator_shl(strmanifestFilename.c_str());
 }
@@ -5485,7 +5485,7 @@ extern const char* sCreationsDownloadDirectory_uValue_str;
 extern unsigned char CreationClub_strCKMDownloadFolder[];
 
 extern BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance();
-extern void BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(void* dst, const char* fmt, ...);
+extern void BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(void* dst, const char* fmt, ...);
 extern bool BSSystemDir_MakeDir(const char* path);
 extern void BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(void* dst, const char* fmt, ...);
 
@@ -5494,12 +5494,12 @@ void CreationClub_InitCreationStagingFolders(void* this_ptr) {
     const char* str = sCreationsDownloadDirectory_uValue_str;
     BSStaticStringT_260 strPath;
     BSGameDataSystemUtility* utility = BSGameDataSystemUtility_QInstance();
-    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%s%s", utility->cModsStagingDirectory, str);
+    BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%s%s", utility->cModsStagingDirectory, str);
     const char* fallback = "";
     const char* pString = strPath.pString != nullptr ? strPath.pString : fallback;
     BSSystemDir_MakeDir(pString);
     utility = BSGameDataSystemUtility_QInstance();
-    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%sdata", utility->cModsStagingDirectory);
+    BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%sdata", utility->cModsStagingDirectory);
     pString = strPath.pString != nullptr ? strPath.pString : fallback;
     BSSystemDir_MakeDir(pString);
     const char* downloadDir = sCreationsDownloadDirectory_uValue_str;
@@ -9248,7 +9248,7 @@ void CreationChanged_ConfirmResetCallback::CreationClub_CreationChanged_ConfirmR
 // @f4 0x140b5bd50
 namespace ns_CreationClub_DownloadedTextureData_vector_deleting_dtor {
 // CreationClub_DownloadedTextureData_vector_deleting_dtor: destroys one object or a counted run of objects, then releases the
-// storage through the global manager.  // src: reasoned name
+// storage through the global manager.  // Original: CreationClub::DownloadedTextureData::vector deleting destructor. src: reasoned name
 void BSScaleformExternalTexture_dtor(void* object);
 void MemoryManager_UpdateInitState(void* manager, BSSpinLock* lock);
 void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
@@ -9925,7 +9925,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct CreationClubMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: CreationClubMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *CreationClubMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -11268,12 +11268,12 @@ bool BSLegalDocumentArray::SetSize(uint32_t aiNewSize)
 
 // @f4 0x140b5ded0  game/interface/menus/CreationClubMenu.cpp:430
 namespace ns_CreationClub_DownloadedTextureData_SetTexture {
-void BSScaleformExternalTexture_SetTexture(void*);
+void BSScaleformExternalTexture_SetTexture(void*, NiTexture*);
 void BSScaleformExternalTexture_QGamebryoTexture(void*);
 
-void CreationClub_DownloadedTextureData_SetTexture(void* apArg1)
+void CreationClub_DownloadedTextureData_SetTexture(void* apArg1, NiTexture* apNewTexture)
 {
-    BSScaleformExternalTexture_SetTexture(apArg1);
+    BSScaleformExternalTexture_SetTexture(apArg1, apNewTexture);
     BSScaleformExternalTexture_QGamebryoTexture(apArg1);
 }
 }   // namespace ns_CreationClub_DownloadedTextureData_SetTexture
@@ -12640,7 +12640,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -12659,7 +12659,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_int_CreationClubMenu(std__
     OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
+        block->_Delete_this(static_cast<const void*>(block) != self);
         self->_Impl = NULL;
     }
 }
@@ -12706,7 +12706,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -12725,7 +12725,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_CreationClubMenu(std__Func
     OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
+        block->_Delete_this(static_cast<const void*>(block) != self);
         self->_Impl = NULL;
     }
 }
@@ -13260,7 +13260,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 // @f4 0x142a85900  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -13596,7 +13596,7 @@ void init_CreationClub_strLastUsername()
 // @f4 0x142bcd0d0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -13611,7 +13611,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bcd130
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CreationClubMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CreationClubMenu()
 {
@@ -13620,7 +13620,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CreationClu
 
 // @f4 0x142bcd140
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CreationClubMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CreationClubMenu()
 {
@@ -13629,7 +13629,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CreationClub
 
 // @f4 0x142bcd150
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CreationClubMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CreationClubMenu()
 {
@@ -13703,7 +13703,7 @@ void atexit_CreationClub_CreationDataMap()
 
 // @f4 0x142bcd260
 namespace ns_atexit_CreationClub_CurrentCreation {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CreationClub::CurrentCreation'
 
 extern char CreationClub_CurrentCreation;
 void BSPlatform_BSCreation_dtor(void *object);

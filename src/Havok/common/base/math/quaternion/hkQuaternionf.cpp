@@ -752,13 +752,14 @@ hkBool32 hkQuaternionf::isOk(float epsilon) const
 }   // namespace ns_hkQuaternionf_isOk
 
 // @f4 0x14169bac0  Havok/common/base/math/quaternion/hkQuaternionf.cpp:143
+// src: PDB 1.10.155 name hkQuaternionf::setFlippedRotation.
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
 // src: PC_PDB_2019 0x14169bac0
-void setQuaternionfFlippedRotation(hkQuaternionf& rotation, hkVector4fParameter axis)
+void hkQuaternionf_setFlippedRotation(hkQuaternionf& rotation, hkVector4fParameter axis)
 {
     hkVector4f perpendicular;
     hkVector4fUtil::calculatePerpendicularVector(axis, perpendicular);

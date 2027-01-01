@@ -562,9 +562,9 @@ uint64_t GameScript_HandlePolicy_EmptyHandle()
 
 // @f4 0x1412e2630  game/script/BGSGameScriptHandlePolicy.cpp:961
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
-void GameScript_HandlePolicy_HasParent(char* self, void* ahChildHandle)
+bool GameScript_HandlePolicy_HasParent(char* self, void* ahChildHandle)
 {
-    reinterpret_cast<GameScript::HandlePolicy*>(self)->HandleIsType(0x40, reinterpret_cast<unsigned __int64>(ahChildHandle));
+    return reinterpret_cast<GameScript::HandlePolicy*>(self)->HandleIsType(0x40, reinterpret_cast<unsigned __int64>(ahChildHandle));
 }
 
 // @f4 0x1412e2730  game/script/BGSGameScriptHandlePolicy.cpp:1014
@@ -1797,7 +1797,7 @@ struct Object {
     void* pCurrentObj;   // +0x08
 };
 
-// The source argument whose first pointer is stored.  src: reasoned name
+// The source argument whose first pointer is stored.  src: PDB 1.10.155 (name)
 struct BGSInventoryItem {
     void* pObject;   // +0x00
 };
@@ -4175,7 +4175,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSGameScriptHandlePolicy()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptHandlePolicy {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -4249,7 +4249,7 @@ void atexit_GameScript_kPersistedInputLayers()
 
 // @f4 0x142bf7080
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptHandlePolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptHandlePolicy;
 void BSFixedString_dtor(void *object);
@@ -4259,7 +4259,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptHandlePolicy() { BS
 
 // @f4 0x142bf7090
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptHandlePolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptHandlePolicy;
 void BSFixedString_dtor(void *object);
@@ -4269,7 +4269,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptHandlePolicy() { BS
 
 // @f4 0x142bf70a0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptHandlePolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSGameScriptHandlePolicy;
 void BSFixedString_dtor(void *object);
@@ -4278,7 +4278,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptHandlePolicy() { BSFix
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptHandlePolicy
 
 // @f4 0x142bf70b0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSGameScriptHandlePolicy;
 void BSFixedString_dtor(void *object);
@@ -4287,7 +4287,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptHandlePolicy() { BSFi
 
 // @f4 0x142bf70c0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptHandlePolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptHandlePolicy;
 void BSFixedString_dtor(void *object);
@@ -4297,7 +4297,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptHandleP
 
 // @f4 0x142bf70d0
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSGameScriptHandlePolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSGameScriptHandlePolicy;
 void BSFixedString_dtor(void *object);

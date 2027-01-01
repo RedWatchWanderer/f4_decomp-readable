@@ -378,7 +378,7 @@ namespace ns_MovementErrorFrame_Read {
 class BSPathingStreamRead
 {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual void Read(float& arValue);
 
     void Read(NiPoint3& arPoint)
@@ -413,6 +413,7 @@ void MovementErrorFrame::Read(BSPathingStreamRead& arStream)
 }   // namespace ns_MovementErrorFrame_Read
 
 // @f4 0x14256b110  bscore/BSTArray.inl:1352
+// src: PDB 1.10.155 name BSTArray::ConstructItems.
 struct Vector3 {
     float x, y, z;
     Vector3(const Vector3& other) : x(other.x), y(other.y), z(other.z) {}
@@ -425,7 +426,7 @@ struct MovementSample {
 };
 
 // src: reasoned from the movement history buffer that appends a sample
-void ConstructMovementHistorySamples(BSTArrayHeapAllocator* storage, unsigned aiStartIndex, unsigned aiCount,
+void BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_ConstructItems_MovementErrorFrame(BSTArrayHeapAllocator* storage, unsigned aiStartIndex, unsigned aiCount,
                    const MovementSample& value)
 {
     MovementSample* ploc = static_cast<MovementSample*>(storage->data) + aiStartIndex;
@@ -570,16 +571,17 @@ uint32_t BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_Add(Item34Array* arra
 }
 
 // @f4 0x14256b760  bscore/BSTArray.inl:584
-extern void BSTArray_ConstructItems_MovementErrorFrame(uint8_t*, uint32_t, uint32_t, const void*);
+// src: PDB 1.10.155 name BSTArray::Add.
+extern void BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_ConstructItems_MovementErrorFrame(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
-uint32_t InsertHeapArrayValueOfSize34(uint8_t* fields, const void* value) {
+uint32_t BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_Add(uint8_t* fields, const void* value) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t iindex = entries->AddUninitialized(callback, heap->capacity, 0x34);
     if (iindex != UINT32_MAX) {
-        BSTArray_ConstructItems_MovementErrorFrame(fields, iindex, 1, value);
+        BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_ConstructItems_MovementErrorFrame(fields, iindex, 1, value);
     }
     return iindex;
 }

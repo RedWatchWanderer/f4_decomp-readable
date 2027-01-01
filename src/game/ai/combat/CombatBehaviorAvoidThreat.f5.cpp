@@ -196,7 +196,7 @@ public:
   virtual void CalculatePathLocation();
   virtual void v13();
   virtual void v14();
-  virtual void SetSpeeds(float, float);
+  virtual void SetAccelerationDecelerationMult(float, float);
   static float CalculateSpeed(Actor *apActor, SPEED aeSpeed, DIRECTION aeDirection);
 };
 
@@ -548,7 +548,7 @@ void CombatBehaviorDodgeThreat::Enter() {
             spPath = CombatPathUtilities::CreateStraightPath(attacker, dodgeLocationArray[iBest], CombatPath_DEFAULT_RADIUS, 5);
             float fAccel = fCombatDodgeAccelerationMult_uValue_str;
             float fDecel = fCombatDodgeDecelerationMult_uValue_str;
-            spPath->SetSpeeds(fAccel, fDecel);
+            spPath->SetAccelerationDecelerationMult(fAccel, fDecel);
             spPath->Start();
           } else if (dodgeAnimationArray[iBest].Execute()) {
             spPath = CombatPathUtilities::CreateAnimatedPath(attacker, dodgeLocationArray[iBest], 0);

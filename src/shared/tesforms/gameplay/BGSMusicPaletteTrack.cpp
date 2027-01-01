@@ -1398,14 +1398,14 @@ struct BSIMusicTrack {
     virtual void s1();
     virtual void s2();
     virtual void s3();
-    virtual void s4();
+    virtual void DoFinish();
 };
 
 
 void BSIMusicTrack_Finish(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSIMusicTrack*)((__int64)(self)))->s4();
+    ((BSIMusicTrack*)((__int64)(self)))->DoFinish();
     return;
 }
 }   // namespace ns_BSIMusicTrack_Finish
@@ -2003,7 +2003,7 @@ void BSTScatterTableBase_Rehash_BSIMusicTrack(Registry* registry);
 int atexit_atonexit(void* function);
 
 // Registers a creator with the factory manager during static initialisation.
-int init_registerBGSMusicPaletteTrack() {
+void init_registerBGSMusicPaletteTrack() {
     if (uiPaletteClassKey == 0) {
         BSCRC32_GenerateCRC_char_ForceCaseMode(&uiPaletteClassKey, "BGSMusicPaletteTrack", BSCRC32::FORCE_CASE_NONE, 0);
     }
@@ -2021,13 +2021,13 @@ int init_registerBGSMusicPaletteTrack() {
         }
     }
     registerBGSMusicPaletteTrack = &AutoRegisterCreator_vftable_BGSMusicPaletteTrack;
-    return atexit_atonexit(&atexit_registerBGSMusicPaletteTrack);
+    atexit_atonexit(&atexit_registerBGSMusicPaletteTrack);
 }
 }   // namespace ns_init_registerBGSMusicPaletteTrack
 
 // @f4 0x142b6bc50
 namespace ns_atexit_BSTSingletonImplicit_instance_BSIMusicTrack {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSIMusicTrack>,8,BSTSingletonImplicit> >::QInstance::...'
 
 extern char instance_at_8_BGSMusicPaletteTrack;
 void BSTScatterTableBase_dtor_BSIMusicTrack(void *object);
@@ -2036,7 +2036,7 @@ void atexit_BSTSingletonImplicit_instance_BSIMusicTrack() { BSTScatterTableBase_
 }   // namespace ns_atexit_BSTSingletonImplicit_instance_BSIMusicTrack
 
 // @f4 0x142b6bc60
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'registerBGSMusicPaletteTrack'
 
 extern char IBSTCreator_BSIMusicTrack_vftable;
 extern void* registerBGSMusicPaletteTrack;

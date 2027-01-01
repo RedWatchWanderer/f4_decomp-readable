@@ -11,8 +11,8 @@
 #include <xutility>
 
 // @f4 0x142689470
-// src: REASONED sets the field to the observed constant.
-void SetByteAt1B8To1(uint8_t* fields) {
+// src: PDB 1.10.155 name bnet::UgcMtxPurchaseFlow::Cancel; description (ours): sets the field to the observed constant.
+void bnet_UgcMtxPurchaseFlow_Cancel(uint8_t* fields) {
     fields[440] = 0x1;
 }
 
