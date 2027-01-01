@@ -137,10 +137,10 @@ void NiSingleInterpController_LinkObject(void)
 }
 
 // @f4 0x141c1f8c0  gamebryo/corelibs/nianimation/NiSingleInterpController.cpp:138
-struct SceneObject;
+struct NiSingleInterpController;
 struct UpdateContext;
 
-typedef void (*UpdateCallback)(SceneObject* object, UpdateContext* context);
+typedef void (*UpdateCallback)(NiSingleInterpController* object, UpdateContext* context);
 
 struct SceneDispatch
 {
@@ -148,23 +148,23 @@ struct SceneDispatch
     UpdateCallback RegisterStreamables;
 };
 
-struct SceneObject
+struct NiSingleInterpController
 {
     const SceneDispatch* dispatch;
     uint8_t objectState[0x40];
-    SceneObject* attachedObject;
+    NiSingleInterpController* attachedObject;
 };
 
-bool NiInterpController_RegisterStreamables(SceneObject* object, UpdateContext* context);
+bool NiInterpController_RegisterStreamables(NiSingleInterpController* object, UpdateContext* context);
 
-bool NiSingleInterpController_RegisterStreamables(SceneObject* object, UpdateContext* context)
+bool NiSingleInterpController_RegisterStreamables(NiSingleInterpController* object, UpdateContext* context)
 {
     const bool updated = NiInterpController_RegisterStreamables(object, context);
     if (!updated)
     {
         return updated;
     }
-    SceneObject* attached = object->attachedObject;
+    NiSingleInterpController* attached = object->attachedObject;
     if (attached)
     {
         attached->dispatch->RegisterStreamables(attached, context);

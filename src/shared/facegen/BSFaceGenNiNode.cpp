@@ -1,4 +1,6 @@
 // Functions of shared/facegen/BSFaceGenNiNode in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include "NiTransform.h"
@@ -41,6 +43,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
 #include "MemoryManager.h"
+#include "BSTScrapHashMap.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x140685150  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenNiNode_lambda_3917b636_operator_call {
@@ -389,7 +393,7 @@ BSFaceGenNiNode::~BSFaceGenNiNode() {
 
 // @f4 0x140685560  shared/facegen/BSFaceGenNiNode.cpp:105
 // A reference-counted object that frees itself.  src: reasoned name
-struct RefObject {
+struct BSFaceGenAnimationData {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
@@ -398,15 +402,15 @@ struct RefObject {
 // An object holding a counted pointer at +0x170.  src: reasoned name
 struct Holder {
     char unknown000[0x170];
-    RefObject* spAnimationData;
+    BSFaceGenAnimationData* spAnimationData;
 
-    void BSFaceGenNiNode_SetAnimationData(RefObject* apData);
+    void BSFaceGenNiNode_SetAnimationData(BSFaceGenAnimationData* apData);
 };
 
 // Takes a reference to the new object and releases the old one.
-void Holder::BSFaceGenNiNode_SetAnimationData(RefObject* apData)
+void Holder::BSFaceGenNiNode_SetAnimationData(BSFaceGenAnimationData* apData)
 {
-    RefObject* old = spAnimationData;
+    BSFaceGenAnimationData* old = spAnimationData;
     if (old != apData) {
         if (apData)
             _InterlockedIncrement(&apData->m_uiRefCount);
@@ -597,7 +601,7 @@ namespace ns_BSFaceGenNiNode_FixSkinInstances_BSTScrapHashMap {
 // src: public symbol name, PC_PDB_2019 0x140685980
 // BSFaceGenNiNode::FixSkinInstances(apRoot, apTri, arBoneMap, abWarnOnFail)
 
-class NiNode_140685980;
+class NiNode;
 class NiAVObject_140685980;
 class NiExtraData_140685980;
 class BoneMap_140685980;
@@ -641,7 +645,7 @@ struct FixSkinLambda_140685980
     NiExtraData_140685980** pextra;
     int* I;
     BoneMap_140685980* arBoneMap;
-    NiNode_140685980** apRoot;
+    NiNode** apRoot;
     Instance** pskin;
 };
 
@@ -659,10 +663,10 @@ public:
 class BSFaceGenNiNode
 {
 public:
-    void BSFaceGenNiNode_FixSkinInstances_BSTScrapHashMap(NiNode_140685980* apRoot, BSTriShape* apTri, BoneMap_140685980& arBoneMap, bool abWarnOnFail);
+    void BSFaceGenNiNode_FixSkinInstances_BSTScrapHashMap(NiNode* apRoot, BSTriShape* apTri, BoneMap_140685980& arBoneMap, bool abWarnOnFail);
 };
 
-void BSFaceGenNiNode::BSFaceGenNiNode_FixSkinInstances_BSTScrapHashMap(NiNode_140685980* apRoot, BSTriShape* apTri, BoneMap_140685980& arBoneMap, bool abWarnOnFail)
+void BSFaceGenNiNode::BSFaceGenNiNode_FixSkinInstances_BSTScrapHashMap(NiNode* apRoot, BSTriShape* apTri, BoneMap_140685980& arBoneMap, bool abWarnOnFail)
 {
     if (apTri)
     {
@@ -709,7 +713,7 @@ struct FaceMorphSource {
 };
 
 // The morph target: what is applied and where.
-struct FaceMorphTarget {
+struct FaceGenUpdateData {
     void* ptri;            // 00
     char unk08[0x18];       // 08
     void* pmorph;           // 20
@@ -719,7 +723,7 @@ void BSFaceGenMorphDataHead_ApplyMorphs(void* target, int64_t count, const uint3
 
 // src: reasoned name (applies a face's active morphs; the real name is not known yet).
 // Collects the morphs whose weight is above zero and at most one, then applies them to the target.
-void BSFaceGenNiNode_ApplyFacialMorphs(FaceMorphSource* source, FaceMorphTarget* arObjData)
+void BSFaceGenNiNode_ApplyFacialMorphs(FaceMorphSource* source, FaceGenUpdateData* arObjData)
 {
     uint32_t morphsA[0x36];
     float morphValuesA[0x36];
@@ -1200,220 +1204,16 @@ int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_2e2ed5c7(ElementLis
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_2e2ed5c7
 
 // @f4 0x140686680  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode {
-struct BSTScatterTableEntry_BSFixedString_NiAVObject_ptr {
-    uint64_t Key;
-    uint64_t Value;
-    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pNext;
-};
-
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t unk08;
-    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pTerminator;
-
-    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* buckets, uint32_t hash, const BSFixedString* key, uint64_t* outVal);
-};
-
-bool BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* apTable, uint32_t auiHashValue, const BSFixedString* aKey, uint64_t* aValue) {
-    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* found = 0;
-    if (apTable) {
-        BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* nd = &apTable[(uiSize - 1) & auiHashValue];
-        if (nd && nd->pNext) {
-            do {
-                if (nd->Key == reinterpret_cast<uint64_t>(aKey->pData)) {
-                    found = nd;
-                    break;
-                }
-                nd = nd->pNext;
-            } while (nd && nd != pTerminator);
-        }
-    }
-    bool ok = (found != 0);
-    if (ok) {
-        *aValue = found->Value;
-    }
-    return ok;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode
+template bool BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableKernel::GetAt(const BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableEntry*, unsigned int, const BSFixedString&, NiAVObject*&) const;
 
 // @f4 0x140686710  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_NiAVObject_BSTScatterTableScrapAllocator {
-struct BSTScatterTableEntry_BSFixedString_NiAVObject_ptr {
-    void* Key;
-    uint64_t Value;
-    void* pNext;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    void* pTerminator;
-    void* pThreadScrapHeap;
-    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pTable;
-};
-
-typedef void (*Callback)(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* entry, uint64_t* value);
-
-extern void ScrapHeap_Deallocate(void* allocator, void* memory);
-extern void BSFixedString_dtor(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* entry);
-
-// Runs a callback on each live entry, releases it and optionally frees the entry storage.
-void BSTScatterTableBase_KillTable_NiAVObject_BSTScatterTableScrapAllocator(BSTScatterTableBase* table, Callback aFunctor, bool abFreeMemory)
-{
-    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pentry = table->pTable;
-    if (pentry) {
-        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
-            if (pentry->pNext) {
-                aFunctor(pentry, &pentry->Value);
-                pentry->pNext = 0;
-                BSFixedString_dtor(pentry);
-            }
-            ++pentry;
-        }
-        if (abFreeMemory) {
-            ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
-            table->uiSize = 0;
-            table->pTable = 0;
-        }
-    } else {
-        table->uiSize = 0;
-    }
-    table->uiFree = table->uiSize;
-    table->uiLastFree = table->uiSize;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_NiAVObject_BSTScatterTableScrapAllocator
+template void BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableBase::KillTable(void (&)(const BSFixedString&, NiAVObject* const&), bool);
 
 // @f4 0x1406867b0  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode {
-// BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& a_other) throw();
-
-	const char* pData;
-};
-
-// One slot of a scatter table keyed by an engine string: key, value, next in chain (the sentinel ends a chain,
-// null marks a free slot).
-struct BSTScatterTableEntry_BSFixedString_NiAVObject_ptr
-{
-	BSFixedString Key;           // 00
-	void* Value;                 // 08
-	BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pNext;     // 10
-
-	BSTScatterTableEntry_BSFixedString_NiAVObject_ptr(const BSFixedString& a_key, void* const& a_value, BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* a_next) :
-		Key(a_key), Value(a_value), pNext(a_next)
-	{
-	}
-};
-
-// CRC-32 of a 64-bit value into a_result.
-void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
-
-// Builds an entry in place (null-tested) from its next link, key and value.
-void BSTScatterTableKernel_ConstructEntry_NiAVObject_BSTScatterTableScrapAllocator(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* a_entry, BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* a_next, const BSFixedString& a_key, void* const& a_value);
-
-struct ScatterTable
-{
-	uint32_t unk00;                // 00
-	uint32_t m_size;               // 04
-	uint32_t m_free;               // 08
-	uint32_t m_lastFree;           // 0C
-	BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* m_eolPtr;   // 10
-
-	BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTScatterTableScrapAllocator(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* a_entries);
-
-	// The entry holding the key in the chain that starts at a_start, or null.
-	BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* Find(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* a_start, const BSFixedString& a_key) const
-	{
-		BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* iter = a_start;
-		do {
-			if (iter->Key.pData == a_key.pData) {
-				return iter;
-			}
-			iter = iter->pNext;
-		} while (iter != m_eolPtr);
-		return 0;
-	}
-	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
-};
-
-// Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
-{
-	bool inserted = false;
-	if (a_entries) {
-		BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* entry = &a_entries[auiHashValue & (m_size - 1)];
-		if (!entry->pNext) {
-			new (entry) BSTScatterTableEntry_BSFixedString_NiAVObject_ptr(aKey, aValue, m_eolPtr);
-			--m_free;
-			inserted = true;
-		} else {
-			BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* found = Find(entry, aKey);
-			if (found) {
-				found->Value = aValue;
-				inserted = true;
-			} else {
-				BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTScatterTableScrapAllocator(a_entries);
-				if (freeEntry) {
-					unsigned int hash;
-					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
-					BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* home = &a_entries[hash & (m_size - 1)];
-					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_NiAVObject_BSTScatterTableScrapAllocator(freeEntry, entry->pNext, aKey, aValue);
-						entry->pNext = freeEntry;
-					} else {
-						BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* prev = home;
-						while (prev->pNext != entry) {
-							prev = prev->pNext;
-						}
-						memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr), entry, sizeof(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr));
-						prev->pNext = freeEntry;
-						BSTScatterTableKernel_ConstructEntry_NiAVObject_BSTScatterTableScrapAllocator(entry, m_eolPtr, aKey, aValue);
-					}
-					inserted = true;
-				}
-			}
-		}
-	}
-	return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode
+template bool BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableKernel::SetAt(BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableEntry*, unsigned int, const BSFixedString&, NiAVObject* const&, BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140686920  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode {
-// Header of a scatter (open hash) table: only the slot array pointer is used here.
-struct BSTScatterTableBase {
-    uint8_t pad00[0x20];  // 00
-    void* pTable;      // 20  slot array
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);  // hashes a 64-bit key
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(BSTScatterTableBase* table, void* entries, uint32_t hash, const uint64_t* key, void* arg1, void* arg2);  // tries to insert
-void BSTScatterTableBase_Rehash_NiAVObject_BSTScatterTableScrapAllocator(BSTScatterTableBase* table);  // grows the table
-
-// The table's hash of a key.
-inline uint32_t HashKey(uint64_t key)
-{
-    uint32_t result;
-    BSCRC32_GenerateCRC_uint64(&result, key, 0);
-    return result;
-}
-
-// src: reasoned name (real name unknown). Hashes the key, then inserts it, growing the table until the insert finds room.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(BSTScatterTableBase* table, const uint64_t* aKey, void* aValue, void* arPreviousValue)
-{
-    const uint32_t hash = HashKey(*aKey);
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(table, table->pTable, hash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_NiAVObject_BSTScatterTableScrapAllocator(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode
+template bool BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableBase::SetAtImpl(const BSFixedString&, NiAVObject* const&, BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1406869b0  bsmain/bsnodevisitation.h:130
 namespace ns_BSVisit_TraverseScenegraphGeometries_DoClearMorphingData {
@@ -1567,207 +1367,36 @@ template BSVisitControl TraverseScenegraphGeometries<DoClearMorphingData>(NiAVOb
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_DoClearMorphingData
 
 // @f4 0x140686a90  bscore/bstscraphashmap.h:63
-void BSTScatterTableBase_ctor_BSFixedString_NiAVObject(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_NiAVObject(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_BSFixedString_NiAVObject_ctor(void* apThis)
+void* BSTDefaultScrapScatterTable_BSFixedString_NiAVObject_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_NiAVObject(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_NiAVObject(apThis, auiSize);
 	return apThis;
 }
 
 // @f4 0x140686ab0  bscore/bsthashmap.h:153
-namespace ns_BSTHashMapBase_ctor_BSFixedString_NiAVObject {
-void BSTScatterTableBase_ctor_BSFixedString_NiAVObject(void*);
-
-void* BSTHashMapBase_ctor_BSFixedString_NiAVObject(void* apArg1)
-{
-    void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_NiAVObject(ptr);
-    return apArg1;
-}
-}   // namespace ns_BSTHashMapBase_ctor_BSFixedString_NiAVObject
+template BSTHashMapBase<BSTHashMapTraits<BSFixedString, NiAVObject*, BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>>>::BSTHashMapBase(unsigned int);
 
 // @f4 0x140686ad0  bscore/BSTScatterTable.h:1012
-namespace ns_BSTScatterTableBase_ctor_BSFixedString_NiAVObject {
-struct MemoryManager {
-    ScrapHeap* GetThreadScrapHeap();
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t BSTScatterTableKernel_deadbeef_NiAVObject_BSTScatterTableScrapAllocator;
-extern void MemoryManager_UpdateInitState(MemoryManager* mgr, int32_t* initFlag);
-extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, uint32_t align);
-
-struct BSTScatterTableEntry_BSFixedString_NiAVObject_ptr {
-    uint64_t payload[2];
-    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pNext;
-};
-
-struct ScrapStorage {
-    ScrapHeap* pThreadScrapHeap;
-    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pTable;
-
-    ScrapStorage() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        pThreadScrapHeap = MemoryManager_Instance_cbuffer.GetThreadScrapHeap();
-    }
-};
-
-struct ScrapTable {
-    uint32_t headerFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    void* sentinel;
-    ScrapStorage storage;
-
-    void ClearEntries() {
-        BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* e = storage.pTable;
-        if (e != 0) {
-            for (uint32_t n = capacity; n != 0; --n, ++e) {
-                e->pNext = 0;
-            }
-        }
-    }
-
-    // src: reasoned name (construct BSTScrapHashMap on thread scrap heap, entry stride 0x18)
-    ScrapTable(uint32_t initialSize);
-};
-
-static inline uint32_t CalcPow2Cap(uint32_t initialSize) {
-    uint32_t cap;
-    if (initialSize != 0) {
-        cap = 1;
-        uint32_t shifts = 0x1f;
-        while (cap < initialSize && shifts-- != 0) {
-            cap += cap;
-        }
-    } else {
-        cap = 0;
-    }
-    return cap;
-}
-
-ScrapTable::ScrapTable(uint32_t auiSize)
-    : capacity(CalcPow2Cap(auiSize)),
-      freeCount(capacity),
-      sentinel(&BSTScatterTableKernel_deadbeef_NiAVObject_BSTScatterTableScrapAllocator),
-      lastFreeIndex(capacity)
-{
-    storage.pTable = auiSize != 0
-        ? static_cast<BSTScatterTableEntry_BSFixedString_NiAVObject_ptr*>(ScrapHeap_Allocate(storage.pThreadScrapHeap, static_cast<size_t>(capacity) * sizeof(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr), 0x10))
-        : 0;
-    if (auiSize != 0) {
-        ClearEntries();
-    }
-}
-}   // namespace ns_BSTScatterTableBase_ctor_BSFixedString_NiAVObject
+template BSTScatterTableBase<BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableTraits>::BSTScatterTableBase(unsigned int);
 
 // @f4 0x140686bc0  bscore/BSTScatterTable.h:1611
 void BSFixedString_ctor_2(void*, void*, void*);
-
-void* BSTScatterTableDefaultKVStorage_BSFixedString_NiAVObject_ctor(void* apArg1, void* aKey, void* aValue)
-{
-    BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
-    return apArg1;
-}
+template BSTScatterTableDefaultKVStorage<BSFixedString, NiAVObject*>::BSTScatterTableDefaultKVStorage(const BSFixedString&, NiAVObject* const&);
 
 // @f4 0x140686bf0  bscore/BSTScatterTable.h:70
-extern "C" {
-void BSFixedString_ctor_2(void* dst, const void* src);
-}
-
-struct PairItem {
-    const char* name;
-    uint64_t Value;
-    uint64_t pNext;
-
-    PairItem* BSTScatterTableEntry_ctor_NiAVObject(uint64_t apNext, const void* aKey, const uint64_t& aValue);
-};
-
-PairItem* PairItem::BSTScatterTableEntry_ctor_NiAVObject(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
-    BSFixedString_ctor_2(&name, aKey);
-    Value = aValue;
-    pNext = apNext;
-    return this;
-}
+template BSTScatterTableEntry<BSFixedString, NiAVObject*, BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry*, const BSFixedString&, NiAVObject* const&);
 
 // @f4 0x140686c80  bscore/bstscraphashmap.h:32
-namespace ns_BSTScatterTableScrapAllocator_ctor_BSFixedString_NiAVObject {
-struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
-
-void* BSTScatterTableScrapAllocator_ctor_BSFixedString_NiAVObject(BSTScatterTableScrapAllocator* apArg1)
-{
-    apArg1->pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
-    return apArg1;
-}
-}   // namespace ns_BSTScatterTableScrapAllocator_ctor_BSFixedString_NiAVObject
+template BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, NiAVObject*, BSTScatterTableDefaultKVStorage>>::BSTScatterTableScrapAllocator();
 
 // @f4 0x140686cc0  bscore/bstscraphashmap.h:83
 void BSTScatterTableBase_ctor_BSFixedString_NiAVObject(void*);
-
-void* BSTScrapHashMap_BSFixedString_NiAVObject_ctor(void* apArg1)
-{
-    void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_NiAVObject(ptr);
-    return apArg1;
-}
+template BSTScrapHashMap<BSFixedString, NiAVObject*>::BSTScrapHashMap(unsigned int);
 
 // @f4 0x140686d70  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_NiAVObject_BSTScatterTableScrapAllocator {
-struct Entry
-{
-    void* key;
-    void* value;
-    Entry* next;
-};
-
-struct EntryPool;
-void BSTScatterTableKernel_NoOpFunctor_NiAVObject_BSTScatterTableScrapAllocator(Entry* entry, void** value);
-void BSFixedString_dtor(Entry* entry);
-void ScrapHeap_Deallocate(EntryPool* pool, Entry* entries);
-
-struct EntryTable
-{
-    uint32_t policy;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t nextProbe;
-    const Entry* chainEnd;
-    EntryPool* pool;
-    Entry* entries;
-};
-
-void BSTScatterTableBase_dtor_NiAVObject_BSTScatterTableScrapAllocator(EntryTable* table)
-{
-    Entry* entry = table->entries;
-    if (entry)
-    {
-        for (uint32_t remaining = table->capacity; remaining-- != 0;)
-        {
-            if (entry->next)
-            {
-                BSTScatterTableKernel_NoOpFunctor_NiAVObject_BSTScatterTableScrapAllocator(entry, &entry->value);
-                entry->next = 0;
-                BSFixedString_dtor(entry);
-            }
-            ++entry;
-        }
-        ScrapHeap_Deallocate(table->pool, table->entries);
-        table->capacity = table->freeCount = 0;
-        table->entries = 0;
-        table->nextProbe = 0;
-    }
-    else
-    {
-        table->capacity = table->freeCount = 0;
-        table->nextProbe = 0;
-    }
-}
-}   // namespace ns_BSTScatterTableBase_dtor_NiAVObject_BSTScatterTableScrapAllocator
+template BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140686e80  gamebryo/corelibs/nimain/nismartpointer.h:143
 // Private stand-in for NiPointer_BSFaceGenAnimationData_operator_assign_BSFaceGenNiNode (Q5 debt until a shared header lands):
@@ -1902,8 +1531,6 @@ void* BSFaceGenNiNode_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140687040  bscore/BSTScatterTable.h:209
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
-
-// Stores the key, links the target and copies the value the caller points at.
 void BSTScatterTableKernel_ConstructEntry_NiAVObject_BSTScatterTableScrapAllocator(ChainTarget* target, void* payload, void* key, void** link)
 {
     if (target == 0)
@@ -1912,103 +1539,13 @@ void BSTScatterTableKernel_ConstructEntry_NiAVObject_BSTScatterTableScrapAllocat
     target->unk08 = *link;
     target->pNext = payload;
 }
+template void BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableKernel::ConstructEntry(BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableEntry*, BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableEntry*, const BSFixedString&, NiAVObject* const&);
 
 // @f4 0x1406870c0  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2 {
-// One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct BSTScatterTableEntry_BSFixedString_NiAVObject_ptr {
-    uint64_t Key;          // 00
-    uint64_t Value;        // 08
-    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pNext;  // 10  NULL = free slot; the table's sentinel ends a chain
-};
-
-// Header of the table (only the members these functions touch).
-struct BSTScatterTableKernel {
-    uint32_t pad00;            // 00
-    uint32_t uiSize;         // 04  power of two
-    uint32_t uiFree;        // 08
-    uint32_t uiLastFree;        // 0C  where the search for a free slot resumes
-    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pTerminator;  // 10  end-of-chain marker
-};
-
-// The slot a hash maps to.
-inline BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* SlotFor(const BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* entries, uint32_t hash)
-{
-    return &entries[hash & (table->uiSize - 1)];
-}
-
-// src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* apTable, uint32_t aHashValue, const BSFixedString* aKey)
-{
-    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* presult = NULL;
-    if (apTable) {
-        BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pentry = SlotFor(table, apTable, aHashValue);
-        if (pentry && pentry->pNext) {
-            do {
-                if (pentry->Key == reinterpret_cast<uint64_t>(aKey->pData)) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->pNext;
-            } while (pentry && pentry != table->pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2
+template const BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableEntry* BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableKernel::GetAt(const BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableEntry*, unsigned int, const BSFixedString&) const;
 
 // @f4 0x140687120  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_NiAVObject_BSTScatterTableScrapAllocator {
-void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
-
-// One chained entry of the map: the key, the value and the next entry.
-struct BSTScatterTableEntry_BSFixedString_NiAVObject_ptr {
-    const void *Key;    // +0x00
-    uint64_t Value;     // +0x08
-    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr *pNext;    // +0x10
-};
-
-// The map: a bucket array of chained entries plus the end marker it stops at.
-struct BSTScatterTableBase {
-    uint32_t unk000;      // +0x00
-    uint32_t uiSize;        // +0x04
-    uint32_t uiFree;      // +0x08
-    uint32_t uiLastFree;      // +0x0c
-    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr *pTerminator;       // +0x10
-    uint64_t pThreadScrapHeap;      // +0x18
-    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr *pTable;   // +0x20
-};
-
-bool BSTScatterTableBase_GetAtImpl_NiAVObject_BSTScatterTableScrapAllocator(BSTScatterTableBase *table, const BSFixedString* aKey, uint64_t *aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, aKey->pData, 0);
-
-    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr *found = 0;
-    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr *buckets = table->pTable;
-    if (buckets) {
-        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
-        BSTScatterTableEntry_BSFixedString_NiAVObject_ptr *entry = &buckets[index];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == reinterpret_cast<void*>(aKey->pData)) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry)
-                    break;
-            } while (entry != table->pTerminator);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        *aValue = found->Value;
-
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_NiAVObject_BSTScatterTableScrapAllocator
+template bool BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableBase::GetAtImpl(const BSFixedString&, NiAVObject*&) const;
 
 // @f4 0x1406871d0  shared/facegen/BSFaceGenModel.h:177
 // Shared data and callees of this function (the unit supplies the same declarations).
@@ -2048,42 +1585,7 @@ const BSFixedString* BSFaceGenModelExtraData::GetBoneName(unsigned int auiBone)
 }
 
 // @f4 0x140687270  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTScatterTableScrapAllocator {
-// One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct BSTScatterTableEntry_BSFixedString_NiAVObject_ptr {
-    uint64_t Key;          // 00
-    uint64_t Value;        // 08
-    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pNext;  // 10  NULL = free slot; the table's sentinel ends a chain
-};
-
-// Header of the table (only the members these functions touch).
-struct BSTScatterTableKernel {
-    uint32_t pad00;            // 00
-    uint32_t uiSize;         // 04  power of two
-    uint32_t uiFree;        // 08
-    uint32_t uiLastFree;        // 0C  where the search for a free slot resumes
-    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pTerminator;  // 10  end-of-chain marker
-};
-
-// src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTScatterTableScrapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* apTable)
-{
-    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* presult = NULL;
-    const uint32_t freeCount = table->uiFree;
-    if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
-        do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
-            BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pentry = &apTable[table->uiLastFree];
-            if (!pentry->pNext) {
-                presult = pentry;
-            }
-        } while (!presult);
-        table->uiFree = freeCount - 1;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTScatterTableScrapAllocator
+template BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableEntry* BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableKernel::GetNewEntry(BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableEntry*);
 
 // @f4 0x1406872d0  shared/facegen/BSFaceGenNiNode.h:45
 namespace ns_BSFaceGenNiNode_GetRTTI {
@@ -2103,7 +1605,7 @@ const NiRTTI* BSFaceGenNiNode::GetRTTI() const
 
 // @f4 0x1406872e0  shared/facegen/BSFaceGenNiNode.h:96
 // An object that keeps part of its state packed into a single word. Only that word is read here.
-struct Flagged {
+struct BSFaceGenNiNode {
     uint8_t unknown00[0x17c];   // +0x00  the rest of the object, untouched here
     uint16_t usFlags;             // +0x17c  the packed state, several flags to a word
 };
@@ -2111,79 +1613,35 @@ struct Flagged {
 // Whether this one flag is raised. The flag is the fourteenth bit of the packed word, so the word is
 // read as it stands and brought down until the flag is the low bit of what remains, and the bit left
 // over is the answer. Raised reads as one, anything else as zero.
-uint32_t BSFaceGenNiNode_GetSex(Flagged* self)
+uint32_t BSFaceGenNiNode_GetSex(BSFaceGenNiNode* self)
 {
     uint8_t lowered = self->usFlags >> 13;
     return lowered & 1;
 }
 
 // @f4 0x1406872f0  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
-
-    uint64_t mask = static_cast<uint64_t>(auiHashValue);
-    uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
-
-    uint64_t offset = intermediate + (intermediate * 2);
-
-    return apTable + (offset * 8);
-}
+template BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableEntry* BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableKernel::HashToEntry(BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableEntry*, unsigned int);
 
 // @f4 0x140687310  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
-
-    uint64_t mask = static_cast<uint64_t>(auiHashValue);
-    uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
-
-    uint64_t offset = intermediate + (intermediate * 2);
-
-    return apTable + (offset * 8);
-}
+template const BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableEntry* BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableKernel::HashToEntry(const BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableEntry*, unsigned int) const;
 
 // @f4 0x140687330  bscore/BSTScatterTable.h:213
-// Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_NiAVObject_BSTScatterTableScrapAllocator(unsigned int* ring, unsigned int auiHashValue)
-{
-    return (ring[1] - 1) & auiHashValue;
-}
+template unsigned int BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableKernel::HashToIndex(unsigned int) const;
 
 // @f4 0x140687340  bscore/BSTScatterTable.h:701
-struct ArrayObject
-{
-    int32_t unk0;
-    int32_t uiSize;
-};
-
-void BSTScatterTableKernel_InitializeTable_NiAVObject_BSTScatterTableScrapAllocator(ArrayObject* obj, void** apTable)
-{
-    if (!apTable)
-        return;
-    if (obj->uiSize == 0)
-        return;
-
-    void** p = (void**)((uint8_t*)apTable + 0x10);
-    unsigned int uisize = obj->uiSize;
-    while (uisize--)
-    {
-        *p = nullptr;
-        p = (void**)((uint8_t*)p + 0x18);
-    }
-}
+template void BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableKernel::InitializeTable(BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableEntry*);
 
 // @f4 0x140687360  bscore/BSTScatterTable.h:148
-// Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_NiAVObject_BSTScatterTableScrapAllocator()
 {
 }
+template void BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableKernel::NoOpFunctor(const BSFixedString&, NiAVObject* const&);
 
 // @f4 0x140687370  bscore/BSTScatterTable.h:1615
-// Returns the object itself.
-void* BSTScatterTableDefaultKVStorage_BSFixedString_NiAVObject_QKey(void* self) { return self; }
+template const BSFixedString& BSTScatterTableDefaultKVStorage<BSFixedString, NiAVObject*>::QKey() const;
 
 // @f4 0x140687380  bscore/BSTScatterTable.h:77
-// Returns the object itself.
-void* BSTScatterTableEntry_QKey_BSFixedString_NiAVObject(void* self) { return self; }
+template const BSFixedString& BSTScatterTableEntry<BSFixedString, NiAVObject*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x140687390  shared/facegen/BSFaceGenManager.h:168
 extern float BSFaceGenManager_fLodDistance_uValue_str;
@@ -2202,107 +1660,20 @@ float BSFaceGenManager_QTalkingLodDistance()
 }
 
 // @f4 0x1406873b0  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_NiAVObject_BSTScatterTableScrapAllocator {
-extern void* BSTScatterTableKernel_deadbeef_NiAVObject_BSTScatterTableScrapAllocator;
-
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1437341e0.
-void* BSTScatterTableKernel_QTerminatorAddr_NiAVObject_BSTScatterTableScrapAllocator()
-{
-    return &BSTScatterTableKernel_deadbeef_NiAVObject_BSTScatterTableScrapAllocator;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_NiAVObject_BSTScatterTableScrapAllocator
+template BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableEntry* BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableKernel::QTerminatorAddr();
 
 // @f4 0x1406873c0  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_NiAVObject_QValue {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_BSFixedString_NiAVObject_QValue(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_NiAVObject_QValue
+template NiAVObject* const& BSTScatterTableDefaultKVStorage<BSFixedString, NiAVObject*>::QValue() const;
 
 // @f4 0x1406873d0  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_BSFixedString_NiAVObject {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_BSFixedString_NiAVObject(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_BSFixedString_NiAVObject
+template NiAVObject* const& BSTScatterTableEntry<BSFixedString, NiAVObject*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x1406873e0  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_NiAVObject_BSTScatterTableScrapAllocator {
-// Element of the hashed array (0x18 bytes).
-struct BSTScatterTableEntry_BSFixedString_NiAVObject_ptr {
-    void* Key;
-    void* Value;
-    void* pNext;
-};
-
-// Stand-in (Q5 flagged until include/ has the class).
-class BSTScatterTableBase {
-public:
-    uint32_t unk00;         // +0x00
-    uint32_t uiSize;           // +0x04 count
-    uint32_t uiFree;           // +0x08
-    uint32_t uiLastFree;           // +0x0c
-    uint32_t unk10;         // +0x10
-    uint32_t unk14;         // +0x14
-    void* pThreadScrapHeap;              // +0x18 allocator context
-    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pTable;     // +0x20 data
-
-    void BSTScatterTableBase_Rehash_NiAVObject_BSTScatterTableScrapAllocator();
-};
-
-extern void* ScrapHeap_Allocate(void*, uint64_t, int);
-extern void BSCRC32_GenerateCRC_uint64(int*, void*, int);
-extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2(BSTScatterTableBase*, BSTScatterTableEntry_BSFixedString_NiAVObject_ptr*, int, BSTScatterTableEntry_BSFixedString_NiAVObject_ptr*);
-extern void ScrapHeap_Deallocate(void*, void*);
-
-void BSTScatterTableBase::BSTScatterTableBase_Rehash_NiAVObject_BSTScatterTableScrapAllocator()
-{
-    uint32_t count = uiSize;
-    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* poldTable = pTable;
-    uint32_t uinewsize = count ? count * 2 : 8;
-    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* data = (BSTScatterTableEntry_BSFixedString_NiAVObject_ptr*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)uinewsize * sizeof(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr), 16);
-    uiSize = uinewsize;
-    uiFree = uinewsize;
-    pTable = data;
-    uiLastFree = uinewsize;
-    if (data) {
-        BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* q = data;
-        for (uint32_t i = uinewsize; i != 0; --i) {
-            q->pNext = 0;
-            ++q;
-        }
-    }
-    if (poldTable) {
-        BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pentry = poldTable;
-        uint32_t uioldsize = count;
-        while (uioldsize != 0) {
-            --uioldsize;
-            if (pentry->pNext) {
-                int h;
-                BSCRC32_GenerateCRC_uint64(&h, pentry->Key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2(this, pTable, h, pentry);
-            }
-            ++pentry;
-        }
-        ScrapHeap_Deallocate(pThreadScrapHeap, poldTable);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_NiAVObject_BSTScatterTableScrapAllocator
+template void BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableBase::Rehash();
 
 // @f4 0x140687510  bscore/BSTScatterTable.h:370
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTScatterTableScrapAllocator(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
     bool inserted = false;
@@ -2334,23 +1705,10 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_
     }
     return inserted;
 }
+template bool BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableKernel::SetAt(BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableEntry*, unsigned int, BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableEntry*);
 
 // @f4 0x140687660  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2 {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_NiAVObject_BSTScatterTableScrapAllocator(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_NiAVObject_BSTScatterTableScrapAllocator(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2
+template bool BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableBase::SetAtImpl(const BSFixedString&, NiAVObject* const&);
 
 // @f4 0x142a541e0  shared/facegen/BSFaceGenNiNode.cpp:83
 extern "C" {

@@ -22,6 +22,7 @@
 #include "layout/NiNode.h"
 #include "layout/NiTObjectArray_NiAVObject.h"
 #include "NiPointer.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x140266160  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -922,21 +923,23 @@ OwnedRef** NiPointer_NVFlex_DebrisNode_operator_assign_DebrisRenderer(OwnedRef**
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+namespace NVFlex {
+struct DebrisNode {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
+}
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    NVFlex::DebrisNode* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NVFlex_DebrisNode_operator_assign_DebrisRenderer_2(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NVFlex_DebrisNode_operator_assign_DebrisRenderer_2(RefCell42a* self, NVFlex::DebrisNode* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    NVFlex::DebrisNode* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -1254,13 +1257,7 @@ BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_D
 
 // @f4 0x1402677d0  bscore/BSTScatterTable.h:1634
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
-
-uint32_t BSTScatterTableDefaultHashPolicy_TESObjectCELL_Hash_DebrisRenderer(void* unused, const uint64_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    return hash;
-}
+template unsigned int BSTScatterTableDefaultHashPolicy<TESObjectCELL*>::Hash(TESObjectCELL* const&) const;
 
 // @f4 0x140267860  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_DebrisNode {
@@ -1438,8 +1435,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debri
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRenderer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRenderer(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRenderer);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRenderer(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRenderer);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRenderer
 
@@ -1447,8 +1444,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRender
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisRenderer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisRenderer(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisRenderer);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisRenderer(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisRenderer);
 }
 
 // @f4 0x1429bd5f0  bsresource/bsresourcestreamer.h:162
@@ -1456,8 +1453,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer
 
@@ -1466,8 +1463,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRe
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer
 
@@ -1549,10 +1546,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_DebrisRenderer {
 extern float fHk2BSScaleSC_DebrisRenderer;
 extern float fBS2HkScaleSC_DebrisRenderer;
 
-float init_bhkConvert_fBS2HkScaleSC_DebrisRenderer()
+void init_bhkConvert_fBS2HkScaleSC_DebrisRenderer()
 {
     fBS2HkScaleSC_DebrisRenderer = 1.0f / fHk2BSScaleSC_DebrisRenderer;
-    return 1.0f / fHk2BSScaleSC_DebrisRenderer;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DebrisRenderer
 
@@ -1563,7 +1559,7 @@ extern "C" float vBS2HkScaleSC_DebrisRenderer;
 extern "C" float vBS2HkScaleSC_m128_f32_1_DebrisRenderer;
 extern "C" float vBS2HkScaleSC_m128_f32_2_DebrisRenderer;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_DebrisRenderer()
 {
     float v = fBS2HkScaleSC_DebrisRenderer;
@@ -1580,7 +1576,7 @@ extern "C" float vHk2BSScaleSC_DebrisRenderer;
 extern "C" float vHk2BSScaleSC_m128_f32_1_DebrisRenderer;
 extern "C" float vHk2BSScaleSC_m128_f32_2_DebrisRenderer;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_DebrisRenderer()
 {
     float v = fHk2BSScaleSC_DebrisRenderer;
@@ -1592,7 +1588,7 @@ void init_bhkConvert_vHk2BSScaleSC_DebrisRenderer()
 
 // @f4 0x142b60cf0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRenderer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRenderer()
 {
@@ -1601,7 +1597,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRende
 
 // @f4 0x142b60d00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisRenderer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisRenderer()
 {
@@ -1610,7 +1606,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Debri
 
 // @f4 0x142b60d10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer()
 {
@@ -1618,7 +1614,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRender
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer
 
 // @f4 0x142b60d20
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer()
 {

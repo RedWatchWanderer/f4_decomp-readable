@@ -19,7 +19,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x1413b5900  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -30,7 +30,7 @@ struct Owner6 {
 };
 
 // BGSBGSSceneBindings_lambda_df608cef_operator_call: notify the optional object, then report success.
-int BGSBGSSceneBindings_lambda_df608cef_operator_call(void* self, Owner6* apAlias)
+int BGSBGSSceneBindings_lambda_df608cef_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -123,7 +123,7 @@ extern "C" void GameScript_LogFormError_TESForm(void* object, const char* messag
                               uint32_t value, uint32_t kind);
 
 // The state object the third argument may carry at +0xa8.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct TESQuest {
     char pad0[0xf4];
     // The flag byte is also observed from other threads, so the shared view is
@@ -137,7 +137,7 @@ struct TESQuest {
 };
 
 // The object the caller passes third.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSScene {
     char pad0[0xa8];
     TESQuest* pParentQuest;  // +0xa8
@@ -1902,7 +1902,7 @@ void init_ScriptShared_sUserFlagConditional_BGSBGSSceneBindings()
 
 // @f4 0x142bf9030
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSSceneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSSceneBindings;
 void BSFixedString_dtor(void *object);
@@ -1912,7 +1912,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSSceneBindings() { BSFixedS
 
 // @f4 0x142bf9040
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSceneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSSceneBindings;
 void BSFixedString_dtor(void *object);
@@ -1922,7 +1922,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSceneBindings() { BSFixedS
 
 // @f4 0x142bf9050
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSSceneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSSceneBindings;
 void BSFixedString_dtor(void *object);
@@ -1932,7 +1932,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSSceneBindings() { BSFixedStri
 
 // @f4 0x142bf9060
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSSceneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSSceneBindings;
 void BSFixedString_dtor(void *object);
@@ -1942,7 +1942,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSSceneBindings() { BSFixedStr
 
 // @f4 0x142bf9070
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSceneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSSceneBindings;
 void BSFixedString_dtor(void *object);
@@ -1952,7 +1952,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSceneBindings(
 
 // @f4 0x142bf9080
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSBGSSceneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSBGSSceneBindings;
 void BSFixedString_dtor(void *object);

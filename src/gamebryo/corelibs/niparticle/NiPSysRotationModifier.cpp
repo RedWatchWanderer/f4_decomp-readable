@@ -466,7 +466,7 @@ NiPSysRotationModifier::NiPSysRotationModifier()
 }   // namespace ns_NiPSysRotationModifier_ctor
 
 // @f4 0x141c78c30  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:170
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysRotationModifier::Create
 void NiPSysRotationModifier_CreateObject();
 
 void CreateNS_NiPSysRotationModifier_Create(void)
@@ -483,7 +483,7 @@ extern "C" unsigned char MemoryManager_Instance_cbuffer[8];
 
 struct ObjStub
 {
-    // src: reasoned name - runs the base teardown, then returns the block to the pool when the flag asks for it.
+    // Original: NiPSysRotationModifier::scalar deleting destructor. src: reasoned name - runs the base teardown, then returns the block to the pool when the flag asks for it.
     void *DestroyAndRelease(unsigned int mode);
 };
 

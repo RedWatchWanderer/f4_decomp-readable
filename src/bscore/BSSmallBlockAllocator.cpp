@@ -68,15 +68,17 @@ struct ListNode {
     uint16_t FreeElem;
 };
 
-struct ListHead {
+namespace BSSmallBlockAllocatorUtil {
+struct Pool {
     ListNode* pPageList;
     ListNode* pCurrAlloc;
     uint32_t TotalFreeBlocks;
     uint32_t TotalAllocatedBlocks;
     uint32_t TotalBytes;
 };
+}
 
-void BSSmallBlockAllocatorUtil_Pool_RemovePage(ListHead* list, ListNode* node)
+void BSSmallBlockAllocatorUtil_Pool_RemovePage(BSSmallBlockAllocatorUtil::Pool* list, ListNode* node)
 {
     ListNode* prightPage = node->pRight;
 
@@ -456,7 +458,7 @@ struct UserPoolBase {
     void* BaseAllocate();
 };
 
-// src: reasoned; BSSmallBlockAllocator_AllocateFromPool on the owner with the +8 part and true. Name unknown.
+// src: reasoned; BSSmallBlockAllocator_AllocateFromPool on the owner with the +8 part and true.
 void* UserPoolBase::BaseAllocate()
 {
     return BSSmallBlockAllocator_AllocateFromPool(pOwner, MyPool, true);
@@ -474,7 +476,7 @@ struct UserPoolBase {
     void BaseDeallocate(void* value);
 };
 
-// src: reasoned; BSSmallBlockAllocator_DeallocateToUserPool on the owner with this object and the value. Name unknown.
+// src: reasoned; BSSmallBlockAllocator_DeallocateToUserPool on the owner with this object and the value.
 void UserPoolBase::BaseDeallocate(void* apPtr)
 {
     BSSmallBlockAllocator_DeallocateToUserPool(pOwner, this, apPtr);

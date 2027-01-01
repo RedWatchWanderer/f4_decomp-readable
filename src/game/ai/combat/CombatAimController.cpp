@@ -162,9 +162,9 @@ public:
 	virtual bool CheckAim(unsigned __int64);
 };
 
-void CombatAimController_CheckAim_ActorStance(CombatAimController* apThis, void*, unsigned __int64 arLocation)
+bool CombatAimController_CheckAim_ActorStance(CombatAimController* apThis, void*, unsigned __int64 arLocation)
 {
-	apThis->CheckAim(arLocation);
+	return apThis->CheckAim(arLocation);
 }
 }   // namespace ns_CombatAimController_CheckAim_ActorStance_NiPoint3
 
@@ -187,9 +187,9 @@ public:
 	virtual bool CheckAim(unsigned __int64, unsigned __int64);
 };
 
-void CombatAimController_CheckAim_ActorStance_2(CombatAimController* apThis, void*, unsigned __int64 arLocation, unsigned __int64 arTargetLocation)
+bool CombatAimController_CheckAim_ActorStance_2(CombatAimController* apThis, void*, unsigned __int64 arLocation, unsigned __int64 arTargetLocation)
 {
-	apThis->CheckAim(arLocation, arTargetLocation);
+	return apThis->CheckAim(arLocation, arTargetLocation);
 }
 }   // namespace ns_CombatAimController_CheckAim_ActorStance_NiPoint3_2
 
@@ -224,9 +224,9 @@ struct Arg3
 	Memberd0_Arg3 kd0;
 };
 
-void CombatAimController_CheckAim_TESObjectREFR(CombatAimController* apThis, void*, unsigned __int64 arLocation, Arg3* arTarget)
+bool CombatAimController_CheckAim_TESObjectREFR(CombatAimController* apThis, void*, unsigned __int64 arLocation, Arg3* arTarget)
 {
-	apThis->CheckAim(arLocation, &arTarget->kd0);
+	return apThis->CheckAim(arLocation, &arTarget->kd0);
 }
 }   // namespace ns_CombatAimController_CheckAim_TESObjectREFR
 
@@ -249,9 +249,9 @@ public:
 	virtual bool CheckAim(unsigned __int64, unsigned __int64);
 };
 
-void CombatAimController_CheckExactAim(CombatAimController* apThis, void*, unsigned __int64 arLocation, void*, unsigned __int64 arAimLocation)
+bool CombatAimController_CheckExactAim(CombatAimController* apThis, void*, unsigned __int64 arLocation, void*, unsigned __int64 arAimLocation)
 {
-	apThis->CheckAim(arLocation, arAimLocation);
+	return apThis->CheckAim(arLocation, arAimLocation);
 }
 }   // namespace ns_CombatAimController_CheckExactAim
 
@@ -1194,14 +1194,14 @@ void CombatAimController::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 
 // @f4 0x140ff0d40  game/ai/combat/CombatAimController.cpp:498
 namespace ns_CombatAimController_LoadGame {
-struct SaveStream;
+struct BGSLoadGameBuffer;
 struct CombatAimController;
 
-void CombatObjectT_LoadGame_CombatObject(CombatAimController* component, SaveStream* stream);
-void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* destination, uint32_t size, uint32_t alignment);
-void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(SaveStream* stream, void* destination);
-void CombatFlagsT_int_LoadGame(void* member, SaveStream* stream);
-void AITimer_LoadGame(void* member, SaveStream* stream);
+void CombatObjectT_LoadGame_CombatObject(CombatAimController* component, BGSLoadGameBuffer* stream);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* stream, void* destination, uint32_t size, uint32_t alignment);
+void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(BGSLoadGameBuffer* stream, void* destination);
+void CombatFlagsT_int_LoadGame(void* member, BGSLoadGameBuffer* stream);
+void AITimer_LoadGame(void* member, BGSLoadGameBuffer* stream);
 
 class CombatController;
 struct CombatAimController
@@ -1217,11 +1217,11 @@ struct CombatAimController
     uint32_t Flags;
     uint32_t UpdateTimer_fStartTime;
 
-    void CombatAimController_LoadGame(SaveStream* stream);
+    void CombatAimController_LoadGame(BGSLoadGameBuffer* stream);
 };
 
 // Reads the component's saved fields from the stream.
-void CombatAimController::CombatAimController_LoadGame(SaveStream* apLoadGameBuffer)
+void CombatAimController::CombatAimController_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatObject(this, apLoadGameBuffer);
     pCombatController = 0;
@@ -2266,9 +2266,9 @@ public:
 
 // src: RTTI (slot 6 of CombatProjectileAimController's vtable) and a reasoned name. Aims at the given point shifted by
 // the controller's aim offset, with no limit on the vertical spread.
-void AimAtOffset(CombatProjectileAimController* controller, void* arStance, void* arLocation, const NiPoint3& arTargetLocation)
+bool AimAtOffset(CombatProjectileAimController* controller, void* arStance, void* arLocation, const NiPoint3& arTargetLocation)
 {
-    controller->CheckExactAim(arStance, arLocation, NiPoint3(0.0f, 0.0f, FLT_MAX), arTargetLocation + controller->TargetLocationOffset);
+    return controller->CheckExactAim(arStance, arLocation, NiPoint3(0.0f, 0.0f, FLT_MAX), arTargetLocation + controller->TargetLocationOffset);
 }
 }   // namespace ns_CombatProjectileAimController_CheckAim_ActorStance_NiPoint3_CombatAimController_2
 
@@ -2832,12 +2832,12 @@ CombatDisableAimController::CombatDisableAimController(void* apCombatController,
 
 // @f4 0x140ff4c10  game/ai/combat/CombatAimController.cpp:1516
 namespace ns_CombatDisableAimController_dtor {
-struct CombatAimState;
+struct CombatController;
 struct CombatAimController
 {
     const void* dispatch;
     uintptr_t referenceState;
-    CombatAimState* pCombatController;
+    CombatController* pCombatController;
     uint8_t controllerState[0x1c];
     uint32_t Flags;
 };
@@ -2847,7 +2847,7 @@ extern const void* CombatAimController_vftable[];
 extern const void* CombatAimControllerBase_vftable[];
 
 void CombatDisableAimController_SetAttackingDisabled(CombatAimController* controller, uint32_t state);
-void CombatController_RemoveAimController(CombatAimState* aimState, CombatAimController* controller);
+void CombatController_RemoveAimController(CombatController* aimState, CombatAimController* controller);
 void CombatObjectBase_dtor(CombatAimController* controller);
 
 void CombatDisableAimController_dtor(CombatAimController* controller)
@@ -2859,7 +2859,7 @@ void CombatDisableAimController_dtor(CombatAimController* controller)
     }
 
     controller->dispatch = CombatAimController_vftable;
-    CombatAimState* aimState = controller->pCombatController;
+    CombatController* aimState = controller->pCombatController;
     if (aimState)
     {
         CombatController_RemoveAimController(aimState, controller);
@@ -9001,7 +9001,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatAimController()
 // @f4 0x142be9ce0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -9016,7 +9016,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be9d40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAimController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAimController()
 {
@@ -9025,7 +9025,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAimCo
 
 // @f4 0x142be9d50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAimController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAimController()
 {
@@ -9034,7 +9034,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAimCon
 
 // @f4 0x142be9d60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAimController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAimController()
 {
@@ -9043,7 +9043,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAimControll
 
 // @f4 0x142be9d70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAimController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAimController()
 {
@@ -9052,7 +9052,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAimController(
 
 // @f4 0x142be9d80
 namespace ns_atexit_registerCombatAimController {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatAimController'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatAimController;
@@ -9065,7 +9065,7 @@ void atexit_registerCombatAimController()
 
 // @f4 0x142be9d90
 namespace ns_atexit_registerCombatDisableAimController {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatDisableAimController'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatDisableAimController;
@@ -9078,7 +9078,7 @@ void atexit_registerCombatDisableAimController()
 
 // @f4 0x142be9da0
 namespace ns_atexit_registerCombatMatchTargetAimController {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatMatchTargetAimController'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatMatchTargetAimController;
@@ -9091,7 +9091,7 @@ void atexit_registerCombatMatchTargetAimController()
 
 // @f4 0x142be9db0
 namespace ns_atexit_registerCombatMeleeAimController {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatMeleeAimController'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatMeleeAimController;
@@ -9104,7 +9104,7 @@ void atexit_registerCombatMeleeAimController()
 
 // @f4 0x142be9dc0
 namespace ns_atexit_registerCombatProjectileAimController {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatProjectileAimController'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatProjectileAimController;
@@ -9117,7 +9117,7 @@ void atexit_registerCombatProjectileAimController()
 
 // @f4 0x142be9dd0
 namespace ns_atexit_registerCombatProjectileDebugData {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatProjectileDebugData'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatProjectileDebugData;
@@ -9130,7 +9130,7 @@ void atexit_registerCombatProjectileDebugData()
 
 // @f4 0x142be9de0
 namespace ns_atexit_registerCombatTrackTargetAimController {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatTrackTargetAimController'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatTrackTargetAimController;

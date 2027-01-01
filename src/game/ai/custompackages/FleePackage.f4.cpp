@@ -647,7 +647,7 @@ struct ActorMethods {
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
-extern Actor *TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 template <class T> class NiPointer {
 public:
   T *m_pObject;

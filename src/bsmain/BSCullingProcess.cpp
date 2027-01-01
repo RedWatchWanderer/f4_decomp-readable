@@ -39,6 +39,7 @@
 #include "types/BSCullingProcess.h"
 #include "layout/BSTScatterTableKernel_NiAVObject_bool.h"
 #include "BSTArray.inl"
+#include "BSTScatterTable.h"
 
 // @f4 0x141ccb850  bsmain/BSCullingProcess.cpp:1119
 namespace ns_CullingJob_QBatchEnabled {
@@ -1516,7 +1517,7 @@ BSCullingProcess::BSCullingProcess(NiVisibleArray* apVisibleSet)
 // @f4 0x141ccdf10  bsmain/BSCullingProcess.cpp:1680
 namespace ns_BSCullingProcess_dtor {
 // A polymorphic object owned by the culling process: the first virtual slot
-// destroys it, the second releases the last reference.  src: reasoned name
+// destroys it, the second releases the last reference.  src: PDB 1.10.155 (name)
 class BSPortalGraphEntry {
 public:
     virtual ~BSPortalGraphEntry();      // vtable +0x00
@@ -1563,7 +1564,7 @@ void BSCullingProcess_dtor(BSCullingProcess* self)
 
 // @f4 0x141ccdf70  bsmain/BSCullingProcess.cpp:1686
 // A reference-counted object that frees itself.  src: reasoned name
-struct RefObject {
+struct NiAccumulator {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
@@ -1572,15 +1573,15 @@ struct RefObject {
 // An object holding a counted pointer at +0x190.  src: reasoned name
 struct Holder {
     char unknown000[0x190];
-    RefObject* spAccumulator;
+    NiAccumulator* spAccumulator;
 
-    void BSCullingProcess_SetAccumulator(RefObject* other);
+    void BSCullingProcess_SetAccumulator(NiAccumulator* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-void Holder::BSCullingProcess_SetAccumulator(RefObject* other)
+void Holder::BSCullingProcess_SetAccumulator(NiAccumulator* other)
 {
-    RefObject* old = spAccumulator;
+    NiAccumulator* old = spAccumulator;
     if (old != other) {
         if (other)
             _InterlockedIncrement(&other->m_uiRefCount);
@@ -1941,7 +1942,7 @@ void BSCullingProcess::ProcessNonRecurse(const NiCamera* apCamera, NiAVObject* a
 
 // @f4 0x141cce540  bsmain/BSCullingProcess.cpp:1965
 namespace ns_BSCullingProcess_AppendVirtual {
-struct Arg;
+struct BSGeometry;
 // Takes the forwarded argument.  src: reasoned name
 struct NiAccumulator {
     virtual void Unknown00();
@@ -1989,19 +1990,19 @@ struct NiAccumulator {
     virtual void RegisterObjectArray();
     virtual void StartGroupingAlphas();
     virtual void StopGroupingAlphas();
-    virtual bool RegisterObject(Arg* arg) = 0;  // vtable +0x168
+    virtual bool RegisterObject(BSGeometry* arg) = 0;  // vtable +0x168
 };
 
-// An object with an optional part at +0x190.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSCullingProcess {
     char unknown000[0x190];
     NiAccumulator* spAccumulator;
 
-    void BSCullingProcess_AppendVirtual(Arg* arg);
+    void BSCullingProcess_AppendVirtual(BSGeometry* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void BSCullingProcess::BSCullingProcess_AppendVirtual(Arg* kVisible)
+void BSCullingProcess::BSCullingProcess_AppendVirtual(BSGeometry* kVisible)
 {
     if (spAccumulator)
         spAccumulator->RegisterObject(kVisible);
@@ -2039,7 +2040,7 @@ struct BSCullingProcess {
     void PopCullMode();
 };
 
-// src: reasoned; pops one level and restores the saved value of the level below. Name unknown.
+// src: reasoned; pops one level and restores the saved value of the level below.
 void BSCullingProcess::PopCullMode()
 {
     --iCTStackIndex;
@@ -2786,207 +2787,19 @@ void BSFadeNode_ForEachGeomArrayItem_lambda_b7c0f22d(BSFadeNode* owner, Context*
 }   // namespace ns_BSFadeNode_ForEachGeomArrayItem_lambda_b7c0f22d
 
 // @f4 0x141ccf5c0  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess {
-// Scatter-table lookup: finds the entry for a key in a bucket chain and copies out its byte value.
-
-
-struct BSTScatterTableKernel
-{
-    unsigned int unk00;
-    unsigned int uiSize;
-    unsigned int uiFree;
-    unsigned int uiLastFree;
-    ScatterEntry* pTerminator;
-
-    ScatterEntry* FindEntry(ScatterEntry* entries, unsigned int hash, const unsigned long long& key) const
-    {
-        ScatterEntry* result = 0;
-        if (entries) {
-            ScatterEntry* entry = &entries[hash & (uiSize - 1)];
-            if (entry && entry->next) {
-                do {
-                    if (entry->key == key) {
-                        result = entry;
-                        break;
-                    }
-                    entry = entry->next;
-                    if (!entry)
-                        break;
-                } while (entry != pTerminator);
-            }
-        }
-        return result;
-    }
-};
-
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess(BSTScatterTableKernel* table, ScatterEntry* apTable, unsigned int auiHashValue, const unsigned long long* aKey, unsigned char* aValue)
-{
-    ScatterEntry* entry = table->FindEntry(apTable, auiHashValue, *aKey);
-    bool found = entry != 0;
-    if (found)
-        *aValue = entry->value;
-    return found;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess
+template bool BSTDefaultScatterTable<NiAVObject*, bool>::TableKernel::GetAt(const BSTDefaultScatterTable<NiAVObject*, bool>::TableEntry*, unsigned int, NiAVObject* const&, bool&) const;
 
 // @f4 0x141ccf630  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_NiAVObject_BSTScatterTableHeapAllocator {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* a, void* b, int c);
-
-// One 0x18-byte entry in the owner's array.
-struct BSTScatterTableEntry_NiAVObject_ptr_bool {
-    uint64_t Key;
-    void* unk08;
-    void* pNext;   // +0x10
-};
-
-// The owning container.
-struct BSTScatterTableBase {
-    uint32_t unk00;
-    int uiSize;      // +4
-    int uiFree;      // +8
-    int uiLastFree;      // +0xc
-    uint64_t pTerminator;
-    uint64_t unk18;
-    BSTScatterTableEntry_NiAVObject_ptr_bool* pTable; // +0x20
-};
-
-typedef void (*EntryCallback)(BSTScatterTableEntry_NiAVObject_ptr_bool*, void*);
-
-void BSTScatterTableBase_KillTable_NiAVObject_BSTScatterTableHeapAllocator(BSTScatterTableBase* self, EntryCallback aFunctor, bool abFreeMemory)
-{
-    BSTScatterTableEntry_NiAVObject_ptr_bool* pentry = self->pTable;
-    if (pentry)
-    {
-        for (unsigned int uisize = self->uiSize; uisize-- != 0;)
-        {
-            if (pentry->pNext)
-            {
-                aFunctor(pentry, &pentry->unk08);
-                pentry->pNext = 0;
-            }
-            ++pentry;
-        }
-        if (abFreeMemory)
-        {
-            BSTScatterTableEntry_NiAVObject_ptr_bool* pending = self->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pending, 0);
-            self->uiSize = 0;
-            self->pTable = 0;
-        }
-    }
-    else
-    {
-        self->uiSize = 0;
-    }
-    int v = self->uiSize;
-    self->uiFree = v;
-    self->uiLastFree = v;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_NiAVObject_BSTScatterTableHeapAllocator
+template void BSTDefaultScatterTable<NiAVObject*, bool>::TableBase::KillTable(void (&)(NiAVObject* const&, const bool&), bool);
 
 // @f4 0x141ccf6f0  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor {
-struct BSTScatterTableEntry_NiAVObject_ptr_bool
-{
-    uint64_t Key;
-    uint8_t Value;
-    BSTScatterTableEntry_NiAVObject_ptr_bool* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_NiAVObject_ptr_bool* pTerminator;
-};
-
-extern BSTScatterTableEntry_NiAVObject_ptr_bool* BSTScatterTableKernel_GetNewEntry_NiAVObject_bool(BSTScatterTableKernel* table, BSTScatterTableEntry_NiAVObject_ptr_bool* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-inline void Fill(BSTScatterTableEntry_NiAVObject_ptr_bool* entry, BSTScatterTableEntry_NiAVObject_ptr_bool* next, const uint64_t* key, const uint8_t* value)
-{
-    entry->Key = *key;
-    entry->Value = *value;
-    entry->pNext = next;
-}
-
-inline BSTScatterTableEntry_NiAVObject_ptr_bool* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_NiAVObject_ptr_bool* start, const uint64_t* key)
-{
-    BSTScatterTableEntry_NiAVObject_ptr_bool* entry = start;
-    do {
-        if (entry->Key == *key) {
-            return entry;
-        }
-        entry = entry->pNext;
-    } while (entry != table->pTerminator);
-    return 0;
-}
-
-// Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_NiAVObject_ptr_bool* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint8_t* aValue)
-{
-    bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_NiAVObject_ptr_bool* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->pNext) {
-            Fill(phead, table->pTerminator, aKey, aValue);
-            --table->uiFree;
-            inserted = true;
-        } else {
-            BSTScatterTableEntry_NiAVObject_ptr_bool* found = Find(table, phead, aKey);
-            if (found) {
-                found->Value = *aValue;
-                inserted = true;
-            } else {
-                BSTScatterTableEntry_NiAVObject_ptr_bool* pentry = BSTScatterTableKernel_GetNewEntry_NiAVObject_bool(table, entries);
-                if (pentry) {
-                    uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_NiAVObject_ptr_bool* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == pcoll) {
-                        Fill(pentry, phead->pNext, aKey, aValue);
-                        phead->pNext = pentry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        pcoll->pNext = pentry;
-                        Fill(phead, table->pTerminator, aKey, aValue);
-                    }
-                    inserted = true;
-                }
-            }
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor
+template bool BSTDefaultScatterTable<NiAVObject*, bool>::TableKernel::SetAt(BSTDefaultScatterTable<NiAVObject*, bool>::TableEntry*, unsigned int, NiAVObject* const&, const bool&, BSTDefaultScatterTable<NiAVObject*, bool>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x141ccf860  bscore/BSTScatterTable.h:1058
 void BSTScatterTableBase_Rehash_NiAVObject_bool(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_NiAVObject_bool_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_NiAVObject_bool(table);
-    }
-}
+template bool BSTDefaultScatterTable<NiAVObject*, bool>::TableBase::SetAtImpl(NiAVObject* const&, const bool&, BSTDefaultScatterTable<NiAVObject*, bool>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x141ccf8f0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_CullingJob_BatchCull_BatchParam_BSTArrayHeapAllocator_ctor {
@@ -3245,56 +3058,7 @@ void CullingJob_BatchCull_CullParamArray::BSTArray_CullingJob_BatchCull_CullPara
 }   // namespace ns_BSTArray_CullingJob_BatchCull_CullParam_BSTArrayHeapAllocator_dtor
 
 // @f4 0x141ccffe0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_NiAVObject_bool {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_NiAVObject_bool(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_NiAVObject_bool(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_NiAVObject_bool(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_NiAVObject_bool
+template BSTDefaultScatterTable<NiAVObject*, bool>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x141cd0180  bsmain/BSCullingProcess.cpp:873
 namespace ns_CullingJob_BatchCull_dtor {
@@ -3938,25 +3702,7 @@ template <> BSCuller* BSTObjectArena<BSCuller, CullingJob::SubGroupAlloc, 1>::Al
 }   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_Allocate
 
 // @f4 0x141cd0b30  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_NiAVObject_bool {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_NiAVObject_bool(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiAVObject_bool
+template BSTScatterTableEntry<NiAVObject*, bool, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject*, bool, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x141cd0b80  bsmain/BSCullingProcess.cpp:92
 namespace ns_CullerArenaScrapHeap_Allocate {
@@ -4923,7 +4669,7 @@ void BSTObjectArena<BSCuller, CullingJob::SubGroupAlloc, 1>::Clear(bool abFreeMe
 
 // @f4 0x141cd1920  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_ClearFront {
-extern "C" void BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(void* self);
+extern "C" void BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(void* self, bool);
 
 // A 0x3a70-byte block header; the fields below are the ones this unit touches.
 struct Block {
@@ -4936,12 +4682,12 @@ struct Block {
     uint32_t unk30;
 };
 
-void BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_ClearFront(Block* self) {
+void BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_ClearFront(Block* self, bool abFreeMemory) {
     uint64_t base = self->unk00;
     self->unk28 += 0x3a70;
     uint64_t limit = base + 0x3a70;
     if (self->unk28 >= limit) {
-        BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(self);
+        BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(self, abFreeMemory);
     }
     --self->unk30;
 }
@@ -4986,23 +4732,7 @@ void* BSTSingletonSDMOpStaticBuffer_CullingJob_SubGroupScrapHeap_Create()
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_CullingJob_SubGroupScrapHeap_Create
 
 // @f4 0x141cd1aa0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiAVObject_bool {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_NiAVObject_bool(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiAVObject_bool
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject*, bool, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<NiAVObject*, bool, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x141cd1ae0  bsmain/BSCullingProcess.cpp:102
 namespace ns_CullerArenaScrapHeap_Deallocate {
@@ -5148,113 +4878,13 @@ void ItemArray::BSTArray_DestructItems_CullingJob(uint32_t aiStartIndex, uint32_
 }
 
 // @f4 0x141cd2540  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess_2 {
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* presult = 0;
-    if (apTable) {
-        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = aKey;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess_2
+template const BSTDefaultScatterTable<NiAVObject*, bool>::TableEntry* BSTDefaultScatterTable<NiAVObject*, bool>::TableKernel::GetAt(const BSTDefaultScatterTable<NiAVObject*, bool>::TableEntry*, unsigned int, NiAVObject* const&) const;
 
 // @f4 0x141cd25a0  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_NiAVObject_bool {
-struct BSTScatterTableEntry_NiAVObject_ptr_bool {
-    uint64_t Key;
-    uint8_t Value;
-    BSTScatterTableEntry_NiAVObject_ptr_bool* pNext;
-};
-
-struct BSTScatterTableBase {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t unk08;
-    BSTScatterTableEntry_NiAVObject_ptr_bool* pTerminator;
-    uint64_t unk18;
-    BSTScatterTableEntry_NiAVObject_ptr_bool* pTable;
-
-    bool BSTScatterTableBase_GetAtImpl_NiAVObject_bool(const uint64_t* key, uint8_t* outVal);
-};
-
-extern "C" {
-void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-}
-
-bool BSTScatterTableBase::BSTScatterTableBase_GetAtImpl_NiAVObject_bool(const uint64_t* aKey, uint8_t* aValue) {
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableEntry_NiAVObject_ptr_bool* found = 0;
-    if (pTable) {
-        BSTScatterTableEntry_NiAVObject_ptr_bool* nd = &pTable[(uiSize - 1) & hash];
-        if (nd && nd->pNext) {
-            do {
-                if (nd->Key == *aKey) {
-                    found = nd;
-                    break;
-                }
-                nd = nd->pNext;
-            } while (nd && nd != pTerminator);
-        }
-    }
-    bool ok = (found != 0);
-    if (ok) {
-        *aValue = found->Value;
-    }
-    return ok;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_NiAVObject_bool
+template bool BSTDefaultScatterTable<NiAVObject*, bool>::TableBase::GetAtImpl(NiAVObject* const&, bool&) const;
 
 // @f4 0x141cd2660  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_NiAVObject_bool {
-struct ScatterTable
-{
-    uint32_t entryCount;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeHint;
-
-    ScatterEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_bool(ScatterEntry* entries);
-};
-
-ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_NiAVObject_bool(ScatterEntry* apTable)
-{
-    ScatterEntry* presult = 0;
-    if (freeCount)
-    {
-        const uint32_t mask = capacity - 1;
-        do
-        {
-            freeHint = (freeHint - 1) & mask;
-            ScatterEntry* pentry = &apTable[freeHint];
-            if (pentry->next == 0)
-                presult = pentry;
-        }
-        while (!presult);
-        --freeCount;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiAVObject_bool
+template BSTDefaultScatterTable<NiAVObject*, bool>::TableEntry* BSTDefaultScatterTable<NiAVObject*, bool>::TableKernel::GetNewEntry(BSTDefaultScatterTable<NiAVObject*, bool>::TableEntry*);
 
 // @f4 0x141cd26c0  bsmain/BSCullingProcess.h:381
 namespace ns_BSCullingProcess_GetRTTI {
@@ -5274,39 +4904,13 @@ const void* BGSProcedureRangeExecState::BSCullingProcess_GetRTTI() const
 }   // namespace ns_BSCullingProcess_GetRTTI
 
 // @f4 0x141cd26d0  bscore/BSTScatterTable.h:217
-namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess(layout::BSTScatterTableKernel_NiAVObject_bool* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = rcx->uiSize;
-
-    uint64_t mask = static_cast<uint64_t>(auiHashValue);
-    uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
-
-    uint64_t offset = intermediate + (intermediate * 2);
-
-    return apTable + (offset * 8);
-}
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess
+template BSTDefaultScatterTable<NiAVObject*, bool>::TableEntry* BSTDefaultScatterTable<NiAVObject*, bool>::TableKernel::HashToEntry(BSTDefaultScatterTable<NiAVObject*, bool>::TableEntry*, unsigned int);
 
 // @f4 0x141cd26f0  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess_2(layout::BSTScatterTableKernel_NiAVObject_bool* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = rcx->uiSize;
-
-    uint64_t mask = static_cast<uint64_t>(auiHashValue);
-    uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
-
-    uint64_t offset = intermediate + (intermediate * 2);
-
-    return apTable + (offset * 8);
-}
+template const BSTDefaultScatterTable<NiAVObject*, bool>::TableEntry* BSTDefaultScatterTable<NiAVObject*, bool>::TableKernel::HashToEntry(const BSTDefaultScatterTable<NiAVObject*, bool>::TableEntry*, unsigned int) const;
 
 // @f4 0x141cd2710  bscore/BSTScatterTable.h:213
-namespace ns_BSTScatterTableKernel_HashToIndex_NiAVObject_bool {
-// Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_NiAVObject_bool(layout::BSTScatterTableKernel_NiAVObject_bool* ring, unsigned int auiHashValue)
-{
-    return (ring->uiSize - 1) & auiHashValue;
-}
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_NiAVObject_bool
+template unsigned int BSTDefaultScatterTable<NiAVObject*, bool>::TableKernel::HashToIndex(unsigned int) const;
 
 // @f4 0x141cd2720  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BatchCull {
@@ -5553,12 +5157,7 @@ void BSTSingletonSDMBase_KillSDM_SubGroupScrapHeap()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_SubGroupScrapHeap
 
 // @f4 0x141cd2af0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_NiAVObject_bool {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_NiAVObject_bool()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiAVObject_bool
+template void BSTDefaultScatterTable<NiAVObject*, bool>::TableKernel::NoOpFunctor(NiAVObject* const&, const bool&);
 
 // @f4 0x141cd2b00  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_PageEnd_CullingJob {
@@ -5623,7 +5222,7 @@ struct BSCuller {
     unsigned char QBeginGroupingAlphas(unsigned int i) const;
 };
 
-// src: reasoned; the first byte of entry i. Name unknown.
+// src: reasoned; the first byte of entry i.
 unsigned char BSCuller::QBeginGroupingAlphas(unsigned int auiObj) const
 {
     return entries[auiObj].a;
@@ -5782,7 +5381,7 @@ struct BSCuller {
     uint8_t QEndGroupingAlphas(uint32_t index);
 };
 
-// Returns the first byte of the indexed table entry.  src: reasoned name
+// Returns the first byte of the indexed table entry.  src: PDB 1.10.155 (name)
 uint8_t BSCuller::QEndGroupingAlphas(uint32_t auiObj)
 {
     return (&entries[0])[auiObj].bytes[0];
@@ -5905,18 +5504,10 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_SubGrou
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_SubGroupScrapHeap
 
 // @f4 0x141cd2cb0  bscore/BSTScatterTable.h:1615
-void* BSTScatterTableDefaultKVStorage_NiAVObject_bool_QKey(void* value)
-{
-    return value;
-}
+template NiAVObject* const& BSTScatterTableDefaultKVStorage<NiAVObject*, bool>::QKey() const;
 
 // @f4 0x141cd2cc0  bscore/BSTScatterTable.h:77
-namespace ns_BSTScatterTableEntry_QKey_NiAVObject_bool {
-void* BSTScatterTableEntry_QKey_NiAVObject_bool(void* value)
-{
-    return value;
-}
-}   // namespace ns_BSTScatterTableEntry_QKey_NiAVObject_bool
+template NiAVObject* const& BSTScatterTableEntry<NiAVObject*, bool, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x141cd2cd0  bsmain/BSCullingProcess.h:125
 namespace ns_BSCuller_QObj {
@@ -6005,20 +5596,7 @@ int BSCuller::QSize() { return uiSize; }
 }   // namespace ns_BSCuller_QSize
 
 // @f4 0x141cd2d20  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_NiAVObject_bool {
-extern char BSTScatterTableKernel_deadbeef_NiAVObject_bool;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_NiAVObject_bool() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_NiAVObject_bool() const
-{
-    return &BSTScatterTableKernel_deadbeef_NiAVObject_bool;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_NiAVObject_bool
+template BSTDefaultScatterTable<NiAVObject*, bool>::TableEntry* BSTDefaultScatterTable<NiAVObject*, bool>::TableKernel::QTerminatorAddr();
 
 // @f4 0x141cd2d30  gamebryo/corelibs/nimain/NiCullingProcess.h:134
 namespace ns_NiCullingProcess_QUseCustomCullPlanes {
@@ -6031,22 +5609,10 @@ unsigned char NiCullingProcess_QUseCustomCullPlanes(void* self, void* a2)
 }   // namespace ns_NiCullingProcess_QUseCustomCullPlanes
 
 // @f4 0x141cd2d40  bscore/BSTScatterTable.h:1616
-// lea rax, [rcx + 8]. // src: reasoned name
-
-void* BSTScatterTableDefaultKVStorage_NiAVObject_bool_QValue(void* self)
-{
-    return (char*)self + 8;
-}
+template const bool& BSTScatterTableDefaultKVStorage<NiAVObject*, bool>::QValue() const;
 
 // @f4 0x141cd2d50  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_NiAVObject_bool {
-// lea rax, [rcx + 8]. // src: reasoned name
-
-void* BSTScatterTableEntry_QValue_NiAVObject_bool(void* self)
-{
-    return (char*)self + 8;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_NiAVObject_bool
+template const bool& BSTScatterTableEntry<NiAVObject*, bool, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x141cd2d60  bsmain/BSCullingProcess.h:116
 namespace ns_BSCuller_QVis {
@@ -6079,77 +5645,7 @@ BSCombinedTriShape* BSCombinedTriShape::QWorldDatas() { return (BSCombinedTriSha
 }   // namespace ns_BSCombinedTriShape_QWorldDatas
 
 // @f4 0x141cd2d90  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_NiAVObject_bool {
-struct BSTScatterTableEntry_NiAVObject_ptr_bool
-{
-	void* Key;
-	void* value;
-	BSTScatterTableEntry_NiAVObject_ptr_bool* pNext;
-};
-
-struct BSTScatterTableBase
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint32_t uiFree;
-	uint32_t uiLastFree;
-	BSTScatterTableEntry_NiAVObject_ptr_bool* pTerminator;
-	void* unk18;
-	BSTScatterTableEntry_NiAVObject_ptr_bool* pTable;
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_NiAVObject_bool_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, BSTScatterTableEntry_NiAVObject_ptr_bool* entries, uint32_t hash, BSTScatterTableEntry_NiAVObject_ptr_bool* entry);
-
-// Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_NiAVObject_bool(BSTScatterTableBase* table)
-{
-	uint32_t oldCapacity = table->uiSize;
-	BSTScatterTableEntry_NiAVObject_ptr_bool* poldTable = table->pTable;
-	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	BSTScatterTableEntry_NiAVObject_ptr_bool* entries = static_cast<BSTScatterTableEntry_NiAVObject_ptr_bool*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_NiAVObject_ptr_bool), 0, false));
-	table->uiSize = uinewsize;
-	table->uiFree = uinewsize;
-	table->pTable = entries;
-	table->uiLastFree = uinewsize;
-	if (entries)
-	{
-		BSTScatterTableEntry_NiAVObject_ptr_bool* slot = entries;
-		for (uint32_t n = uinewsize; n != 0; --n)
-		{
-			slot->pNext = NULL;
-			++slot;
-		}
-	}
-	if (!poldTable)
-		return;
-	BSTScatterTableEntry_NiAVObject_ptr_bool* pentry = poldTable;
-	uint32_t uioldsize = oldCapacity;
-	while (uioldsize)
-	{
-		--uioldsize;
-		if (pentry->pNext)
-		{
-			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
-			BSTScatterTableKernel_SetAt_NiAVObject_bool_BSTScatterTableHeapAllocator(table, table->pTable, hash, pentry);
-		}
-		++pentry;
-	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_NiAVObject_bool
+template void BSTDefaultScatterTable<NiAVObject*, bool>::TableBase::Rehash();
 
 // @f4 0x141cd2ec0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage {
@@ -6319,71 +5815,10 @@ void* BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_Reserve(BSTObjectArena_
 }   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_Reserve
 
 // @f4 0x141cd3080  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_bool_BSTScatterTableHeapAllocator {
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_bool(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_NiAVObject_bool_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_NiAVObject_bool(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_bool_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<NiAVObject*, bool>::TableKernel::SetAt(BSTDefaultScatterTable<NiAVObject*, bool>::TableEntry*, unsigned int, BSTDefaultScatterTable<NiAVObject*, bool>::TableEntry*);
 
 // @f4 0x141cd31d0  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_bool_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_NiAVObject_bool(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_NiAVObject_bool_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_NiAVObject_bool(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_bool_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<NiAVObject*, bool>::TableBase::SetAtImpl(NiAVObject* const&, const bool&);
 
 // @f4 0x141cd3300  bsmain/BSCullingProcess.cpp:1022
 namespace ns_CullingJob_BatchCull_WaitBatch {

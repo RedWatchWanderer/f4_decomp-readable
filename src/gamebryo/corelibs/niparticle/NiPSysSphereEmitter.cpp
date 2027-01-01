@@ -219,7 +219,7 @@ NiPSysSphereEmitter::NiPSysSphereEmitter() : m_fEmitterRadius(0)
 }   // namespace ns_NiPSysSphereEmitter_ctor
 
 // @f4 0x141c79a40  gamebryo/corelibs/niparticle/NiPSysSphereEmitter.cpp:91
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysSphereEmitter::Create
 void NiPSysSphereEmitter_CreateObject();
 
 void CreateNS_NiPSysSphereEmitter_Create(void)

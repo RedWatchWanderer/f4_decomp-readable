@@ -553,7 +553,7 @@ public:
     BSShaderProperty* GetShaderProperty();
 
     uint32_t uiRefCount;
-    uint32_t eLightingShader;  // src: reasoned name
+    uint32_t eLightingShader;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x1427bdea0

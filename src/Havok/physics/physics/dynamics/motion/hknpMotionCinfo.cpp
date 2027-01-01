@@ -152,7 +152,7 @@ struct Setup {
     float unk08;
 };
 
-struct Holder;
+struct hkRefCountedProperties;
 
 struct Found {
     uint8_t unk00[0x10];
@@ -190,19 +190,19 @@ struct Object {
     virtual void buildMassProperties(Setup* setup, Object2* result) = 0;
 
     uint8_t unk08data[0x18];
-    Holder* m_properties;
+    hkRefCountedProperties* m_properties;
 };
 
 extern "C" {
 
-Found* hkRefCountedProperties_accessProperty(Holder* holder, uint32_t code);
+Found* hkRefCountedProperties_accessProperty(hkRefCountedProperties* holder, uint32_t code);
 void hkCompressedMassProperties_unpack_hkMassProperties(Object2* location, void* arg);
 void hkDiagonalizedMassProperties_unpack(Object2* result, void* arg);
 }
 
 void getOrBuildMassProperties(Object* object, void* arg)
 {
-    Holder* holder = object->m_properties;
+    hkRefCountedProperties* holder = object->m_properties;
     Found* found;
     if (holder != 0) {
         found = hkRefCountedProperties_accessProperty(holder, 0xf100);

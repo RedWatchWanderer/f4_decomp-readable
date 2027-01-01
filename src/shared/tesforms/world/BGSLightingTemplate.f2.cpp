@@ -39,11 +39,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -125,7 +129,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -183,7 +187,7 @@ public:
 
 class BGSGodRays;
 
-// DATA of a lighting template (0x8c bytes).  src: reasoned name (the fallbacks after loading fill the "far" and
+// DATA of a lighting template (0x8c bytes).  src: PDB 1.10.155 (name) (the fallbacks after loading fill the "far" and
 // "high" fog values from the near ones)
 struct INTERIOR_DATA
 {
@@ -242,7 +246,7 @@ bool BGSLightingTemplate::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;

@@ -2508,7 +2508,7 @@ public:
     uint16_t count;
 };
 
-struct Leaf
+struct BSGeometry
 {
     uint8_t pad000[0x138];
     ShaderProperty* shaderProperty;
@@ -2521,7 +2521,7 @@ struct Captures
 };
 
 // src: PC_PDB_2019 0x140183ac0
-int BGSDecalManager_lambda_25264f67_operator_call(void* self, Leaf* apGeometry)
+int BGSDecalManager_lambda_25264f67_operator_call(void* self, BSGeometry* apGeometry)
 {
     Captures* captures = (Captures*)self;
     ShaderProperty* pprop = apGeometry->shaderProperty;
@@ -2829,13 +2829,13 @@ struct RawHolder {
     NiRefObject* object;
     uint64_t extra;
 };
-bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(Source* source, RawHolder* result);
+bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(Source* source, RawHolder* result, bool, bool);
 
 // Fetches the object into result.
-bool BSLoadGameAVObject_NiAVObject(Source* apLoadGameBuffer, NiPointer<NiRefObject>& arObject) {
+bool BSLoadGameAVObject_NiAVObject(Source* apLoadGameBuffer, NiPointer<NiRefObject>& arObject, bool aIgnoreDecal, bool aIgnoreSkinnedDecal) {
     RawHolder pobject;
     pobject.object = 0;
-    bool found = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(apLoadGameBuffer, &pobject);
+    bool found = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(apLoadGameBuffer, &pobject, aIgnoreDecal, aIgnoreSkinnedDecal);
     arObject = pobject.object;
     return found;
 }
@@ -4127,7 +4127,7 @@ void BSTLocklessQueue_ObjQueueBase::BSTLocklessQueue_ObjQueueBase_dtor_BGSDecalM
 
 // @f4 0x1401860a0  shared/misc/BGSDecalManager.cpp:140
 namespace ns_BSTempEffectScreenSpaceDecal_dtor {
-// A reference-counted object; the count sits after the vtable pointer.  src: reasoned name
+// A reference-counted object; the count sits after the vtable pointer.  src: PDB 1.10.155 (name)
 class NiRefObject {
 public:
     virtual void Destroy();     // vtable +0
@@ -5433,7 +5433,7 @@ void BSTLocklessQueue_ObjQueueBase_FreeObject_BGSDecalManager(Object* apArg1)
 
 // @f4 0x140187450  shared/tempeffects/BSTempEffect.h:150
 namespace ns_BSTempEffect_GetAge {
-// src: reasoned name (reads a float member). A small object that keeps a float
+// src: PDB 1.10.155 (name) (reads a float member). A small object that keeps a float
 // at offset 0x20.
 struct BSTempEffect {
     uint64_t unk00;
@@ -5534,7 +5534,7 @@ bool DecalData::GetAlphaTesting() const
 
 // @f4 0x1401874b0  gamebryo/corelibs/nimain/NiAlphaProperty.inl:72
 namespace ns_NiAlphaProperty_GetAlphaTesting {
-// An object with packed flags at +0x28.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiAlphaProperty {
     char unknown000[0x28];
     uint16_t m_uFlags;
@@ -8594,7 +8594,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BGSDecalManager {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -9148,7 +9148,7 @@ extern "C" float vBS2HkScaleSC_BGSDecalManager;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSDecalManager;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSDecalManager;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSDecalManager()
 {
     float v = fBS2HkScaleSC_BGSDecalManager;
@@ -9165,7 +9165,7 @@ extern "C" float vHk2BSScaleSC_BGSDecalManager;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSDecalManager;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSDecalManager;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSDecalManager()
 {
     float v = fHk2BSScaleSC_BGSDecalManager;
@@ -9193,7 +9193,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -9210,7 +9210,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b589a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDecalManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDecalManager()
 {
@@ -9219,7 +9219,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDecalMan
 
 // @f4 0x142b589b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDecalManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDecalManager()
 {
@@ -9228,7 +9228,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDe
 
 // @f4 0x142b589c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDecalManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDecalManager()
 {
@@ -9236,7 +9236,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDecalMana
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDecalManager
 
 // @f4 0x142b589d0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDecalManager()
 {
@@ -9244,7 +9244,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDecalManage
 
 // @f4 0x142b589e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDecalManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDecalManager()
 {

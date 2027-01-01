@@ -140,9 +140,9 @@ const char* GetWardStateName(int aeState)
 
 // @f4 0x14007ba40  shared/magic/MagicSystem.cpp:419
 struct Inner7040 { char pad[0x70]; unsigned int data_iFlags; };
-struct Obj7040 { char pad[0x10]; Inner7040* pEffectSetting; };
+struct EffectItem { char pad[0x10]; Inner7040* pEffectSetting; };
 __inline bool bit18(unsigned int f) { unsigned int s = f >> 18; return (s & 1) != 0; }
-bool MagicSystem_CheckBoundItemEffects(Obj7040* a, Obj7040* b)
+bool MagicSystem_CheckBoundItemEffects(EffectItem* a, EffectItem* b)
 {
     return a && b && bit18(a->pEffectSetting->data_iFlags) && bit18(b->pEffectSetting->data_iFlags);
 }
@@ -1033,7 +1033,7 @@ extern "C" float vBS2HkScaleSC_MagicSystem;
 extern "C" float vBS2HkScaleSC_m128_f32_1_MagicSystem;
 extern "C" float vBS2HkScaleSC_m128_f32_2_MagicSystem;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_MagicSystem()
 {
     float v = fBS2HkScaleSC_MagicSystem;
@@ -1050,7 +1050,7 @@ extern "C" float vHk2BSScaleSC_MagicSystem;
 extern "C" float vHk2BSScaleSC_m128_f32_1_MagicSystem;
 extern "C" float vHk2BSScaleSC_m128_f32_2_MagicSystem;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_MagicSystem()
 {
     float v = fHk2BSScaleSC_MagicSystem;
@@ -1078,7 +1078,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -1095,7 +1095,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b53350
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicSystem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicSystem()
 {
@@ -1104,7 +1104,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicSystem
 
 // @f4 0x142b53360
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicSystem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicSystem()
 {
@@ -1113,7 +1113,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicSystem(
 
 // @f4 0x142b53370
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicSystem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicSystem()
 {

@@ -652,7 +652,7 @@ void NiColorInterpolator::NiColorInterpolator_GuaranteeTimeRange(float fStartTim
 }   // namespace ns_NiColorInterpolator_GuaranteeTimeRange
 
 // @f4 0x141c1f5f0  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:242
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiColorInterpolator::Create
 void NiColorInterpolator_CreateObject();
 
 void CreateNS_NiColorInterpolator_Create(void)

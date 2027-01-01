@@ -27,7 +27,7 @@ struct NiAVObject {
 };
 
 // The owner keeps an array of elements at +0x50 with a word count at +0x58.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSTransCon {
     char pad00[0x50];
     NiAVObject** m_ppkTargets;  // +0x50

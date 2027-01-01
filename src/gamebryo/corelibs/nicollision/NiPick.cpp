@@ -777,13 +777,13 @@ public:
     virtual void DeleteThis() = 0;
 };
 
-struct ObservedLayout1 {
+struct NiPick_Record {
     uint64_t m_spObject;
     uint8_t unknown8[40];
     uint64_t m_spProxyParent;
 };
 
-void NiPick_Record_Initialize(ObservedLayout1* typed1, uint64_t pObject)
+void NiPick_Record_Initialize(NiPick_Record* typed1, uint64_t pObject)
 {
     const uint64_t value131 = typed1->m_spObject;
     if (value131 != pObject) {

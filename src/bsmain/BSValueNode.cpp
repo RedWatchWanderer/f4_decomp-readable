@@ -139,7 +139,7 @@ public:
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
     PairBinaryStream* m_pkIstr;   // 398
     PairBinaryStream* m_pkOstr;  // 3A0
@@ -147,14 +147,14 @@ struct PairStream {
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
     PairBinaryStream* input = stream.m_pkIstr;
     reinterpret_cast<NiBinaryStream*>(input)->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.m_pkOstr;
     output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
@@ -207,11 +207,11 @@ struct ValueNodeStreamView {
     int iValue;           // 144
 };
 
-void NiNode_LoadBinary(ValueNodeStreamView* node, PairStream& stream);  // NiNode::LoadBinary
+void NiNode_LoadBinary(ValueNodeStreamView* node, NiStream& stream);  // NiNode::LoadBinary
 
 // src: modding community (NiObject::LoadBinary, slot 27, overridden by BSValueNode) and RTTI. Loads the node, then
 // the value (through a local) and its flags byte.
-void LoadBinary(ValueNodeStreamView* node, PairStream& arStream)
+void LoadBinary(ValueNodeStreamView* node, NiStream& arStream)
 {
     NiNode_LoadBinary(node, arStream);
     int ival;
@@ -667,14 +667,14 @@ void BSValueNode::BSValueNode_SetAppCulled(bool bAppCulled)
 
 // @f4 0x141cae580  bsmain/BSValueNode.cpp:61
 namespace ns_BSValueNode_ReserveAssociatedObject {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct NiObject {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x148.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSValueNode {
     char unknown000[0x148];
     NiObject* spReservedObject;
@@ -757,7 +757,7 @@ void BSValueNode::UpdateWorldData(NiUpdateData* apData)
 
 // @f4 0x141cae700  bsmain/BSValueNode.cpp:187
 namespace ns_CreateNS_BSValueNode_Create {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSValueNode::Create
 void BSValueNode_CreateObject();
 
 void CreateNS_BSValueNode_Create(void)
@@ -950,7 +950,7 @@ void NiBinaryStreamSave_NiTFlags_unsigned_char_BSValueNode(NiBinaryStream* os, c
 
 // @f4 0x141cae980  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_char_BSValueNode {
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -968,7 +968,7 @@ void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_char_BSValueNode(void* value
 
 // @f4 0x141cae9b0  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_char_BSValueNode {
-// A byte stream.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -980,7 +980,7 @@ struct NiBinaryStream {
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
@@ -1148,7 +1148,7 @@ void init_BSValueNode_ms_RTTI()
 
 // @f4 0x142bfe4f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSValueNode {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSValueNode()
 {

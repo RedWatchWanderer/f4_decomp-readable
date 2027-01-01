@@ -105,11 +105,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -191,7 +195,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void TESForm_LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -263,7 +267,7 @@ bool TESGlobal::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* objectTemplate = GetObjectTemplate();
+            BGSMod::Template::Items* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
                 objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -714,7 +718,7 @@ void init_sGlobalFactory()
 }   // namespace ns_init_sGlobalFactory
 
 // @f4 0x142b6c370
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ValueIntSubTag'
 
 extern char ValueIntSubTag;
 void BSFixedString_dtor(void *object);
@@ -723,7 +727,7 @@ void atexit_ValueIntSubTag() { BSFixedString_dtor(&ValueIntSubTag); }
 
 // @f4 0x142b6c380
 namespace ns_atexit_ValueSubTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ValueSubTag'
 
 extern char ValueSubTag;
 void BSFixedString_dtor(void *object);

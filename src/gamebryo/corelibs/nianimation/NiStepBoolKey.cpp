@@ -177,7 +177,7 @@ void* NiStepBoolKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
 
 // @f4 0x141c50550  gamebryo/corelibs/nianimation/NiStepBoolKey.inl:28
 namespace ns_NiStepBoolKey_Equal {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: NiStepBoolKey::Equal
 void NiBoolKey_Equal();
 
 void NiStepBoolKey_Equal(void)
@@ -188,7 +188,7 @@ void NiStepBoolKey_Equal(void)
 
 // @f4 0x141c50560  gamebryo/corelibs/nianimation/NiStepBoolKey.inl:34
 namespace ns_NiStepBoolKey_FillDerivedVals {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiStepBoolKey::FillDerivedVals
 
 void NiStepBoolKey_FillDerivedVals()
 {

@@ -24,7 +24,7 @@ void finishLoadedObjecthkbModifierWrapper(uint64_t *p)
 
 // @f4 0x141de5850  Havok/behavior/behavior/classes/reflections/hkbModifierWrapperReflection.cpp:85
 namespace ns_cleanupLoadedObjecthkbModifierWrapper {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbModifierWrapper;
 

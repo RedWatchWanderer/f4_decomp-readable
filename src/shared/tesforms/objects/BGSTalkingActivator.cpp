@@ -428,7 +428,7 @@ extern "C" void BGSTalkingActivator_Revert(BGSTalkingActivator* self, BGSLoadFor
 
 // @f4 0x1403064a0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -439,7 +439,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSTalkingActivator_lambda_f1fb2522_operator_call(void* self, Closable21e* apAlias)
+int BGSTalkingActivator_lambda_f1fb2522_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -1067,13 +1067,13 @@ void BGSTalkingActivator::SetObjectVoiceType(BGSVoiceType* apVoiceType)
 
 // @f4 0x140306cb0  game/dialogue/MenuTopic.h:137
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct MenuTopicManager {
     uint8_t unknown0[86];
     bool b3rdPersonCameraReady;
 };
 
 // Stores the incoming value into the object's field.
-void MenuTopicManager_SetReady3rdPersonCamera(Owner* p, bool abReady) { p->b3rdPersonCameraReady = abReady; }
+void MenuTopicManager_SetReady3rdPersonCamera(MenuTopicManager* p, bool abReady) { p->b3rdPersonCameraReady = abReady; }
 
 // @f4 0x140306cc0  game/ai/PlayerCharacter.h:1315
 extern "C" void PlayerCharacter_SetSayingHello(void* rcx, uint32_t edx)
@@ -1112,7 +1112,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTalkingActivator() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTalkingActivator() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1121,7 +1121,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTal
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTalkingActivator);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTalkingActivator);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTalkingActivator
 
@@ -1129,8 +1129,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTal
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSTalkingActivator(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSTalkingActivator(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429c2920  bsresource/bsresourcestreamer.h:162
@@ -1138,8 +1138,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTa
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTalkingActivator;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTalkingActivator(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTalkingActivator);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTalkingActivator(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTalkingActivator);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTalkingActivator
 
@@ -1148,8 +1148,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTal
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTalkingActivator;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTalkingActivator(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTalkingActivator);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTalkingActivator(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTalkingActivator);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTalkingActivator
 
@@ -1158,8 +1158,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTalkingA
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTalkingActivator;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTalkingActivator(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTalkingActivator);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTalkingActivator(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTalkingActivator);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTalkingActivator
 
@@ -1168,8 +1168,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTalkingActi
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTalkingActivator;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTalkingActivator(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTalkingActivator);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTalkingActivator(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTalkingActivator);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTalkingActivator
 
@@ -1207,10 +1207,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSTalkingActivator {
 extern float fHk2BSScaleSC_BGSTalkingActivator;
 extern float fBS2HkScaleSC_BGSTalkingActivator;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSTalkingActivator()
+void init_bhkConvert_fBS2HkScaleSC_BGSTalkingActivator()
 {
     fBS2HkScaleSC_BGSTalkingActivator = 1.0f / fHk2BSScaleSC_BGSTalkingActivator;
-    return 1.0f / fHk2BSScaleSC_BGSTalkingActivator;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSTalkingActivator
 
@@ -1268,11 +1267,11 @@ __int64 atexit_atonexit(__int64 func); // src: PDB 1.10.155 (atexit)
 void atexit_sTalkingActivatorFactory(void); // src: PDB 1.10.155 (dynamic atexit destructor for sTalkingActivatorFactory)
 
 // src: PDB 1.10.155 (anonymous namespace dynamic initializer for sTalkingActivatorFactory)
-__int64 init_sTalkingActivatorFactory()
+void init_sTalkingActivatorFactory()
 {
     IFormFactory_RegisterFormFactory(0x1Cu, &sTalkingActivatorFactory);
     sTalkingActivatorFactory = (unsigned __int64)ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0_vftable;
-    return atexit_atonexit((__int64)atexit_sTalkingActivatorFactory);
+    atexit_atonexit((__int64)atexit_sTalkingActivatorFactory);
 }
 }   // namespace ns_init_sTalkingActivatorFactory
 
@@ -1282,7 +1281,7 @@ extern "C" float vBS2HkScaleSC_BGSTalkingActivator;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSTalkingActivator;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSTalkingActivator;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSTalkingActivator()
 {
     float v = fBS2HkScaleSC_BGSTalkingActivator;
@@ -1298,7 +1297,7 @@ extern "C" float vHk2BSScaleSC_BGSTalkingActivator;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSTalkingActivator;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSTalkingActivator;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSTalkingActivator()
 {
     float v = fHk2BSScaleSC_BGSTalkingActivator;
@@ -1311,7 +1310,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSTalkingActivator()
 // @f4 0x142b63730
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1326,7 +1325,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b63790
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTalkingActivator {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTalkingActivator()
 {
@@ -1335,7 +1334,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTalkingA
 
 // @f4 0x142b637a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTalkingActivator {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTalkingActivator()
 {
@@ -1344,7 +1343,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTalkingAc
 
 // @f4 0x142b637b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTalkingActivator {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTalkingActivator()
 {
@@ -1353,7 +1352,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTalkingActivat
 
 // @f4 0x142b637c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTalkingActivator {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTalkingActivator()
 {

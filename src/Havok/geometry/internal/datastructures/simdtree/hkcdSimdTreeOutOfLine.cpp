@@ -7,22 +7,24 @@
 #include <cstdint>
 
 // @f4 0x14184be40  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:421
-struct CallbackTarget
+struct hkcdSimdTree {
+struct LeafCollector
 {
     virtual void unk00() = 0;
     virtual void addLeaves(void* buffer, int32_t count) = 0;
+};
 };
 
 struct WorkBuffer
 {
     uint8_t data[0x100];
     int32_t count;
-    CallbackTarget* target;
+    hkcdSimdTree::LeafCollector* target;
 };
 
 void hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_hkAabb(void* arg0, void* arg1, WorkBuffer* buffer);
 
-void hkcdSimdTree_aabbOverlaps_OutOfLine(void* self, void* aabb, CallbackTarget* collector)
+void hkcdSimdTree_aabbOverlaps_OutOfLine(void* self, void* aabb, hkcdSimdTree::LeafCollector* collector)
 {
     WorkBuffer buffer;
     buffer.target = collector;
@@ -34,7 +36,7 @@ void hkcdSimdTree_aabbOverlaps_OutOfLine(void* self, void* aabb, CallbackTarget*
 }
 
 // @f4 0x14184be90  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:429
-struct Handler {
+struct hkcdSimdTree_LeafCollector {
     virtual void unk00() = 0;
     virtual void addLeaves(void* data, int32_t count) = 0;
 };
@@ -42,12 +44,12 @@ struct Handler {
 struct Context {
     uint8_t m_leaves[0x100];
     int32_t m_numLeaves;
-    Handler* m_collector;
+    hkcdSimdTree_LeafCollector* m_collector;
 };
 
 extern "C" void hkcdSimdTree_aabbOverlapsNearMiss_hkcdSimdTreeUtils_LeafCollectorQuery(void* first, void* second, void* buffer, void* fourth, uint32_t value);
 
-void hkcdSimdTree_aabbOverlapsNearMiss_OutOfLine(void* first, void* aabb, Handler* collector, void* nmp, uint32_t root)
+void hkcdSimdTree_aabbOverlapsNearMiss_OutOfLine(void* first, void* aabb, hkcdSimdTree_LeafCollector* collector, void* nmp, uint32_t root)
 {
     Context query;
     query.m_collector = collector;

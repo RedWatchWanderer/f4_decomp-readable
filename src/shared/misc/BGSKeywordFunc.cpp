@@ -1813,7 +1813,7 @@ void init_BGSKeywordFunc_Process3DFunctionsM(void) {
 
 // @f4 0x142b59800
 namespace ns_atexit_BGSKeywordFunc_Process3DFunctionsM {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSKeywordFunc::Process3DFunctionsM'
 
 extern char Process3DFunctionsM_at_8;
 void BSTScatterTableBase_dtor_BGSKeywordFunc(void *object);
@@ -1822,7 +1822,7 @@ void atexit_BGSKeywordFunc_Process3DFunctionsM() { BSTScatterTableBase_dtor_BGSK
 }   // namespace ns_atexit_BGSKeywordFunc_Process3DFunctionsM
 
 // @f4 0x142b59810
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSKeywordFunc::RemapNode::sDefaultRemapSource'
 
 extern char sDefaultRemapSource;
 void BSFixedString_dtor(void *object);
@@ -1831,7 +1831,7 @@ void atexit_BGSKeywordFunc_RemapNode_sDefaultRemapSource() { BSFixedString_dtor(
 
 // @f4 0x142b59820
 namespace ns_atexit_BGSKeywordFunc_RemapNode_sDefaultRemapTarget {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSKeywordFunc::RemapNode::sDefaultRemapTarget'
 
 extern char sDefaultRemapTarget;
 void BSFixedString_dtor(void *object);

@@ -172,7 +172,7 @@ struct NiKeyframeManager
     bool Add(NiSequence* object);
 };
 
-// src: reasoned name — adds a referenced value to the container at +0x48.
+// src: PDB 1.10.155 (name) — adds a referenced value to the container at +0x48.
 bool NiKeyframeManager::Add(NiSequence* pkSequence)
 {
     void* pcName = pkSequence->m_pcName;
@@ -184,7 +184,7 @@ bool NiKeyframeManager::Add(NiSequence* pkSequence)
 }   // namespace ns_NiKeyframeManager_Add_NiSequence
 
 // @f4 0x141c3b670  gamebryo/corelibs/nianimation/NiKeyframeManager.cpp:67
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiKeyframeManager::Create
 void NiKeyframeManager_CreateObject();
 
 void CreateNS_NiKeyframeManager_Create(void)

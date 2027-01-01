@@ -48,7 +48,7 @@ void MapMarkerData_dtor(MapMarkerData* apThis)
 }   // namespace ns_MapMarkerData_dtor
 
 // @f4 0x1400de860  shared/extradata/MapMarkerData.cpp:148
-struct RecordReader;
+struct TESFile;
 
 struct MarkerData
 {
@@ -65,12 +65,12 @@ inline uint32_t RecordTag(char first, char second, char third, char fourth)
            (uint32_t(third) << 16) | (uint32_t(fourth) << 24);
 }
 
-uint32_t TESFile_GetTESChunk(RecordReader* reader);
-bool TESFile_NextChunk(RecordReader* reader);
-bool TESFile_GetChunkData_uint(RecordReader* reader, void* output, uint32_t size);
-void TESFullName_LoadFullNameChunk(MarkerData* marker, RecordReader* reader);
+uint32_t TESFile_GetTESChunk(TESFile* reader);
+bool TESFile_NextChunk(TESFile* reader);
+bool TESFile_GetChunkData_uint(TESFile* reader, void* output, uint32_t size);
+void TESFullName_LoadFullNameChunk(MarkerData* marker, TESFile* reader);
 
-bool MapMarkerData_Load(MarkerData* marker, RecordReader* apFile)
+bool MapMarkerData_Load(MarkerData* marker, TESFile* apFile)
 {
     if (!apFile || TESFile_GetTESChunk(apFile) != RecordTag('X', 'M', 'R', 'K') || !TESFile_NextChunk(apFile))
         return false;
@@ -455,7 +455,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MapMarkerData()
 
 // @f4 0x142b55190
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MapMarkerData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MapMarkerData()
 {
@@ -464,7 +464,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MapMarkerDa
 
 // @f4 0x142b551a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MapMarkerData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MapMarkerData()
 {

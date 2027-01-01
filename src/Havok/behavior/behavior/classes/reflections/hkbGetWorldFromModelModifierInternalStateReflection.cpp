@@ -12,7 +12,7 @@
 
 // @f4 0x141de4430  Havok/behavior/behavior/classes/reflections/hkbGetWorldFromModelModifierInternalStateReflection.cpp:67
 namespace ns_finishLoadedObjecthkbGetWorldFromModelModifierInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbGetWorldFromModelModifierInternalState_vftable;
 
@@ -27,7 +27,7 @@ void finishLoadedObjecthkbGetWorldFromModelModifierInternalState(void* p)
 
 // @f4 0x141de4450  Havok/behavior/behavior/classes/reflections/hkbGetWorldFromModelModifierInternalStateReflection.cpp:73
 namespace ns_cleanupLoadedObjecthkbGetWorldFromModelModifierInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbGetWorldFromModelModifierInternalState;
 

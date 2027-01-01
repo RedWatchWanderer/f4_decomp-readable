@@ -915,7 +915,7 @@ struct A2
     uint32_t eEventType;
 };
 
-struct Self
+struct ButtonBarMenu
 {
     uint8_t m_auGap00[0x48];
     uint8_t m_uFlags48;
@@ -923,7 +923,7 @@ struct Self
 
 extern "C" bool IMenu_ShouldHandleEvent(void* self, A2* a2);
 
-bool ButtonBarMenu_ShouldHandleEvent(Self* self, A2* apEvent)
+bool ButtonBarMenu_ShouldHandleEvent(ButtonBarMenu* self, A2* apEvent)
 {
     return (self->m_uFlags48 & 4) > 0
         && (IMenu_ShouldHandleEvent(self, apEvent)
@@ -1379,16 +1379,18 @@ int32_t Find_BSTEventSink_ButtonBarMenuUpdateEvent(BSTArray_BSTEventSink_ButtonB
 
 // @f4 0x140b06950  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_ButtonBarMenuUpdateEvent {
-struct GlobalEventRegistry;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 struct ButtonBarMenuUpdateEventSource
 {
-    ButtonBarMenuUpdateEventSource* BSTGlobalEvent_EventSource_ButtonBarMenuUpdateEvent_ctor(GlobalEventRegistry* registry);
+    ButtonBarMenuUpdateEventSource* BSTGlobalEvent_EventSource_ButtonBarMenuUpdateEvent_ctor(BSTGlobalEvent::KillSDMEventSource* registry);
 };
 
 extern ButtonBarMenuUpdateEventSource* BSTSingletonSDMBase_pinstanceS_ButtonBarMenuUpdateEvent;
 extern ButtonBarMenuUpdateEventSource BSTSingletonSDMOpStaticBuffer_cBuffer_ButtonBarMenuUpdateEvent;
 
-void BSTSingletonSDM_InitSDM_ButtonBarMenuUpdateEvent(GlobalEventRegistry* aArg1)
+void BSTSingletonSDM_InitSDM_ButtonBarMenuUpdateEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_ButtonBarMenuUpdateEvent)
         BSTSingletonSDMBase_pinstanceS_ButtonBarMenuUpdateEvent = BSTSingletonSDMOpStaticBuffer_cBuffer_ButtonBarMenuUpdateEvent.BSTGlobalEvent_EventSource_ButtonBarMenuUpdateEvent_ctor(aArg1);

@@ -75,7 +75,7 @@ float hknpBreakableConstraintData_getBreakingThreshold(Unk* object)
 
 // @f4 0x1418de740  Havok/physics/physics/dynamics/constraint/breakable/hknpBreakableConstraintData.cpp:30
 // Object touched by this setter; only the field at offset 0x20 is known.
-struct Unk563990 {
+struct hknpBreakableConstraintData {
     void* unk00;
     void* unk08;
     void* m_userData;
@@ -83,10 +83,10 @@ struct Unk563990 {
     float m_threshold;
 };
 
-static_assert(offsetof(Unk563990, m_threshold) == 0x20, "field offset");
+static_assert(offsetof(hknpBreakableConstraintData, m_threshold) == 0x20, "field offset");
 
 // Stores the float argument into the object's field at offset 0x20.
-void hknpBreakableConstraintData_setBreakingThreshold(Unk563990* obj, float value)
+void hknpBreakableConstraintData_setBreakingThreshold(hknpBreakableConstraintData* obj, float value)
 {
     obj->m_threshold = value;
 }
@@ -174,7 +174,7 @@ hkpWrappedConstraintData::~hkpWrappedConstraintData() throw()
 
 // @f4 0x1418de8f0  Havok/physics/physics/dynamics/constraint/breakable/hknpBreakableConstraintData.h:25
 namespace ns_hknpBreakableConstraintData_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

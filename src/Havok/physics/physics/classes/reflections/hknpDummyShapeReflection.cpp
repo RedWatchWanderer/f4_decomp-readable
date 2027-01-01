@@ -6,7 +6,7 @@
 #include <stddef.h>
 
 // @f4 0x141e06030  Havok/physics/physics/classes/reflections/hknpDummyShapeReflection.cpp:72
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hknpDummyShape_ctor(void* apThis);
 
@@ -18,7 +18,7 @@ void finishLoadedObjecthknpDummyShape(void* apThis)
 
 // @f4 0x141e06050  Havok/physics/physics/classes/reflections/hknpDummyShapeReflection.cpp:78
 namespace ns_cleanupLoadedObjecthknpDummyShape {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpDummyShape;
 
@@ -57,7 +57,7 @@ void init_hknpDummyShapeClass()
 
 // @f4 0x142b107d0  Havok/physics/physics/classes/reflections/hknpDummyShapeReflection.cpp:104
 namespace ns_init_hknpDummyShapeTypeInfo {
-// The class information registered for the dummy shape.  src: reasoned name
+// The class information registered for the dummy shape.  Original: dynamic initializer for 'hknpDummyShapeTypeInfo'. src: reasoned name
 struct ClassInfo {
     const char* name;      // 0x00
     const char* typeName;  // 0x08

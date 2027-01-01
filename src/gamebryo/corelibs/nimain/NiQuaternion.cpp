@@ -60,8 +60,8 @@ Vector4 Vector4::NiQuaternion_operator_add(const Vector4& right) const
 }
 
 // @f4 0x141ba8b70  gamebryo/corelibs/nimain/NiQuaternion.cpp:42
-struct Float4 { float m_fW, m_fX, m_fY, m_fZ; Float4(float a, float b, float c, float d) : m_fW(a), m_fX(b), m_fY(c), m_fZ(d) {} Float4 operator-(const Float4& o) const; };
-Float4 Float4::operator-(const Float4& q) const { return Float4(m_fW - q.m_fW, m_fX - q.m_fX, m_fY - q.m_fY, m_fZ - q.m_fZ); }
+struct NiQuaternion { float m_fW, m_fX, m_fY, m_fZ; NiQuaternion(float a, float b, float c, float d) : m_fW(a), m_fX(b), m_fY(c), m_fZ(d) {} NiQuaternion operator-(const NiQuaternion& o) const; };
+NiQuaternion NiQuaternion::operator-(const NiQuaternion& q) const { return NiQuaternion(m_fW - q.m_fW, m_fX - q.m_fX, m_fY - q.m_fY, m_fZ - q.m_fZ); }
 
 // @f4 0x141ba8bc0  gamebryo/corelibs/nimain/NiQuaternion.cpp:48
 namespace ns_NiQuaternion_operator_sub_2 {

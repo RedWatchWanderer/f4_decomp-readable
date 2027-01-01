@@ -24,6 +24,8 @@
 #include "types/hkDataArray_Value.h"
 #include "types/hkXmlStreamParser.h"
 
+class Dummy;
+
 // @f4 0x1417ecdb0  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:1289
 namespace ns_hkXmlTagfileReader_load {
 void Reader_ctor_hkXmlTagfileReader(__int64, __int64, __int64);
@@ -2676,11 +2678,11 @@ void* hkStorageStringMap_int_hkContainerHeapAllocator_insert(void* context, void
 }
 
 // @f4 0x1417f09a0  Havok/common/base/container/stringmap/hkstringmap.h:161
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, Dummy*);
 
-void* hkStringMap_ReferenceInfo_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
+void* hkStringMap_ReferenceInfo_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2, Dummy* i)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2, i);
     return apArg2;
 }
 

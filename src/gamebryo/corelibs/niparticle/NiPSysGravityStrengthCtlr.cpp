@@ -97,11 +97,11 @@ void NiPSysGravityStrengthCtlr_IsEqual(void)
 
 // @f4 0x141c736f0  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:25
 extern const char NiPSysGravityStrengthCtlr_vftable[];
-void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
+void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self, const char*);
 
-DispatchObject* NiPSysGravityStrengthCtlr_ctor_char(DispatchObject* self)
+DispatchObject* NiPSysGravityStrengthCtlr_ctor_char(DispatchObject* self, const char* pcModifierName)
 {
-    NiPSysModifierFloatCtlr_ctor_char(self);
+    NiPSysModifierFloatCtlr_ctor_char(self, pcModifierName);
     self->dispatch = NiPSysGravityStrengthCtlr_vftable;
     return self;
 }

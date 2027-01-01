@@ -1146,12 +1146,14 @@ public:
     hkArray<ActiveTransitionInfo> m_activeTransitions;
 };
 
-struct StateSnapshot {
+namespace BShkbUtils {
+struct SavedManualSelectorGeneratorData {
     hkUint8 m_pad0[8];
     hkInt16 CurrentGeneratorIndex;
     hkUint16 ActiveTransitionInfoArrayIndex;
     hkUint16 NumActiveTransitions;
 };
+}
 
 struct BShkbUtils_SavedActiveTransitionInfo {
     hkUint8 m_pad0[8];
@@ -1175,7 +1177,7 @@ extern "C" int GetManualSelectorIndexFromIndexAndName(hkbManualSelectorGenerator
 void restoreStateMachineTransitions(
     const hkbContext& arContext,
     hkbManualSelectorGenerator* arManualSelector,
-    const StateSnapshot* arManualSelectorData,
+    const BShkbUtils::SavedManualSelectorGeneratorData* arManualSelectorData,
     const BSScrapArray_BShkbUtils_SavedActiveTransitionInfo* arSavedTransitionA)
 {
     hkUint32 endIdx = (hkUint32)arManualSelectorData->ActiveTransitionInfoArrayIndex + (hkUint32)arManualSelectorData->NumActiveTransitions;
@@ -1248,7 +1250,7 @@ struct FloatBlock48
 };
 
 // The destination: the parts written by CopyToLookAtModifierBoneData at their offsets.
-struct StateTarget
+struct BSLookAtModifierBoneData
 {
 	uint64_t     unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038;  // 000-03F
 	uint64_t     unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;  // 040-07F
@@ -1290,10 +1292,10 @@ struct PackedState
 	float     fCurrentOffsetFwd;  // F4
 	float     fCurrentOffsetVert;  // F8
 
-	void CopyToLookAtModifierBoneData(StateTarget* arBone);
+	void CopyToLookAtModifierBoneData(BSLookAtModifierBoneData* arBone);
 };
 
-void PackedState::CopyToLookAtModifierBoneData(StateTarget* arBone)
+void PackedState::CopyToLookAtModifierBoneData(BSLookAtModifierBoneData* arBone)
 {
 	memcpy_s(&arBone->m_currentFwdAxisLS, sizeof(FloatBlock16), &CurrentFwdAxisLS, sizeof(FloatBlock16));
 	memcpy_s(&arBone->m_currentRotMS, sizeof(FloatBlock16), &CurrentRotMS, sizeof(FloatBlock16));
@@ -4252,7 +4254,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BShkbSaveLoadUtils()
 
 // @f4 0x142bfca30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BShkbSaveLoadUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BShkbSaveLoadUtils()
 {

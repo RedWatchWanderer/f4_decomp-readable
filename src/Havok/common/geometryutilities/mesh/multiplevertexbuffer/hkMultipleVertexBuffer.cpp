@@ -898,7 +898,9 @@ namespace ns_hkAlgorithm_quickSortRecursive_hkMultipleVertexBuffer {
 // src: PDB 1.10.155
 
 #pragma pack(push, 1)
-struct LockedElem { uint8_t b[7]; };
+struct hkMultipleVertexBuffer {
+struct LockedElement { uint8_t b[7]; };
+};
 #pragma pack(pop)
 
 template <class T>
@@ -909,13 +911,13 @@ static __forceinline void hkSwapB(T& a, T& b) {
 }
 
 void quickSortRecursive(
-    LockedElem* pArr,
+    hkMultipleVertexBuffer::LockedElement* pArr,
     int d,
     int h,
-    bool (*cmpLess)(const LockedElem&, const LockedElem&))
+    bool (*cmpLess)(const hkMultipleVertexBuffer::LockedElement&, const hkMultipleVertexBuffer::LockedElement&))
 {
     int i, j;
-    __declspec(align(16)) LockedElem str;
+    __declspec(align(16)) hkMultipleVertexBuffer::LockedElement str;
 
     for (;;) {
         i = h;
@@ -928,9 +930,9 @@ void quickSortRecursive(
 
             if (i >= j) {
                 if (i != j) {
-                    LockedElem& a = pArr[i];
-                    LockedElem& b = pArr[j];
-                    __declspec(align(16)) LockedElem t = a;
+                    hkMultipleVertexBuffer::LockedElement& a = pArr[i];
+                    hkMultipleVertexBuffer::LockedElement& b = pArr[j];
+                    __declspec(align(16)) hkMultipleVertexBuffer::LockedElement t = a;
                     a = b;
                     b = t;
                 }
@@ -1228,7 +1230,7 @@ void hkMeshVertexBuffer_LockedVertices_operator_new(void)
 
 // @f4 0x141f60fa0  Havok/common/geometryutilities/mesh/multiplevertexbuffer/hkMultipleVertexBuffer.h:61
 namespace ns_hkMultipleVertexBuffer_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

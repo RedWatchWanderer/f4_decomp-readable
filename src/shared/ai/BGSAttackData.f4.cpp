@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSAttackData in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
@@ -9,9 +10,6 @@
 #include "NiPointer.h"
 #include "MemoryManager.h"
 #include <intrin.h>
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/BGSKeyword.h"
 #include "types/BGSEquipSlot.h"
 #include "types/BGSSkinForm.h"
@@ -21,10 +19,12 @@
 #include "types/AttackData.h"
 #include "types/BGSAttackData.h"
 #include "types/TESDescription.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x1406a4140  shared/ai/BGSAttackData.cpp:358
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BGSAttackDataMap_InitItem {
+struct BSTScatterTableDefaultKVStorage {};
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
 namespace BSCRC32
@@ -793,6 +793,14 @@ void BGSAttackDataMap::Copy(BGSAttackDataMap* apCopy, TESForm* apOwner)
 
 // @f4 0x1406a4990  shared/ai/BGSAttackData.cpp:195
 namespace ns_BGSAttackDataMap_HasAttackData {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // src: PC_PDB_2019 0x1406a4990
 // Shared/AI/BGSAttackData.cpp
 
@@ -987,6 +995,7 @@ bool BGSAttackDataMap::HasAttackData(const BSFixedString& arEvent) const
 
 // @f4 0x1406a4a90  shared/ai/BGSAttackData.cpp:214
 namespace ns_BGSAttackDataMap_GetBestAttackData {
+struct BSTScatterTableDefaultKVStorage {};
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
 }
@@ -1171,6 +1180,7 @@ bool BGSAttackDataMap::GetBestAttackData(NiPointer<BGSAttackData>& arspAttackDat
 
 // @f4 0x1406a5410  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BGSAttackData {
+struct BSTScatterTableDefaultKVStorage {};
 // The engine heap.  src: PC_PDB_2019
 class MemoryManager {
 public:
@@ -1290,92 +1300,4 @@ template void BSTScatterTableBase<TableTraits>::KillTable(
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSAttackData
 
 // @f4 0x1406a58f0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_BGSAttackData {
-// MemoryManager::UpdateInitState (protected static).
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-
-
-
-
-template <class Key>
-struct BSTScatterTableDefaultHashPolicy {
-};
-
-template <class Key, class T, class Storage>
-struct BSTScatterTableEntry {
-    Key key;                        // 00
-    T value;                        // 08
-    BSTScatterTableEntry* pNext;    // 10
-};
-
-template <class Key, class T, class Storage, class HashPolicy, class Allocator, int N>
-struct BSTScatterTableTraits {
-    typedef Key KeyType;
-    typedef T ValueType;
-    typedef BSTScatterTableEntry<Key, T, Storage> EntryType;
-};
-
-template <class Traits>
-class BSTScatterTableKernel {
-public:
-    static void NoOpFunctor(const typename Traits::KeyType& key, const typename Traits::ValueType& value);
-
-    uint32_t unk00;          // 00
-    uint32_t uiSize;         // 04
-    uint32_t uiFreeCount;    // 08
-    uint32_t uiFreeOffset;   // 0C
-    void* eolValue;          // 10
-    uint64_t unk18;          // 18
-};
-
-template <class Traits>
-class BSTScatterTableBase : public BSTScatterTableKernel<Traits> {
-protected:
-    ~BSTScatterTableBase();
-
-    static void FreeMemory(void* memory)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(memory, false);
-    }
-
-    typename Traits::EntryType* pTable;  // 20
-};
-
-typedef BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, BSTScatterTableDefaultKVStorage> AttackDataEntry;
-typedef BSTScatterTableTraits<BSFixedString, NiPointer<BGSAttackData>, BSTScatterTableDefaultKVStorage,
-    BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<AttackDataEntry>, 8> AttackDataTraits;
-
-// src: PC_PDB_2019 0x1406a58f0
-template <>
-BSTScatterTableBase<AttackDataTraits>::~BSTScatterTableBase()
-{
-    if (pTable) {
-        AttackDataEntry* entry = pTable;
-        uint32_t remaining = uiSize;
-        while (remaining) {
-            --remaining;
-            if (entry->pNext) {
-                NoOpFunctor(entry->key, entry->value);
-                entry->pNext = 0;
-                entry->~BSTScatterTableEntry();
-            }
-            ++entry;
-        }
-        FreeMemory(pTable);
-        uiSize = 0;
-        uiFreeCount = 0;
-        pTable = 0;
-    } else {
-        uiSize = 0;
-        uiFreeCount = 0;
-    }
-    uiFreeOffset = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_BGSAttackData
+template BSTDefaultScatterTable<BSFixedString, NiPointer<BGSAttackData>>::TableBase::~BSTScatterTableBase();

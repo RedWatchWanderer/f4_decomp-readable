@@ -1365,7 +1365,7 @@ struct AllocAddr
 	char pad00[0x8];
 	Member8_Object k8;
 	Member10_Object k10;
-    unsigned __int64 pullBest();
+    unsigned __int64 pullBest(unsigned __int64 size);
 };
 
 struct Result0
@@ -1374,13 +1374,13 @@ struct Result0
 	unsigned __int64 u8;
 };
 
-Result0* Scaleform_RadixTree_FindGrEq_AllocAddrNode_AllocAddr(void*);
+Result0* Scaleform_RadixTree_FindGrEq_AllocAddrNode_AllocAddr(void*, unsigned __int64);
 void Scaleform_RadixTreeMulti_Remove_AllocAddrNode(void*, unsigned __int64);
 void Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_AddrAccessor(void*, unsigned __int64);
 
-unsigned __int64 AllocAddr::pullBest()
+unsigned __int64 AllocAddr::pullBest(unsigned __int64 size)
 {
-	Result0* r0 = Scaleform_RadixTree_FindGrEq_AllocAddrNode_AllocAddr(&k8);
+	Result0* r0 = Scaleform_RadixTree_FindGrEq_AllocAddrNode_AllocAddr(&k8, size);
 	unsigned __int64 v1 = (unsigned __int64)r0;
 	if (r0)
 	{

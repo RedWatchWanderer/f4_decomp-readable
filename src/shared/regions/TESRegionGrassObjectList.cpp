@@ -167,12 +167,12 @@ bool TESRegionGrassObjectList::RemoveTOL(TESRegionGrassObject *apObject) {
 
 // @f4 0x140291870  shared/regions/TESRegionGrassObjectList.cpp:96
 namespace ns_TESRegionGrassObjectList_RemoveTOL_uint {
-extern "C" void* TESRegionGrassObjectList_Find(void* param);
+extern "C" void* TESRegionGrassObjectList_Find(void* param, unsigned int, int);
 extern "C" void TESRegionGrassObjectList_RemoveTOL_TESRegionGrassObject(void* param, void* param2);
 
-void TESRegionGrassObjectList_RemoveTOL_uint(void* param)
+void TESRegionGrassObjectList_RemoveTOL_uint(void* param, unsigned int aiFind, int aiParentFind)
 {
-    void* result = TESRegionGrassObjectList_Find(param);
+    void* result = TESRegionGrassObjectList_Find(param, aiFind, aiParentFind);
     TESRegionGrassObjectList_RemoveTOL_TESRegionGrassObject(param, result);
 }
 }   // namespace ns_TESRegionGrassObjectList_RemoveTOL_uint

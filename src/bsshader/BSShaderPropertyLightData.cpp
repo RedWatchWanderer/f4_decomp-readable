@@ -313,11 +313,11 @@ int BSShaderPropertyLightData_GetNumberofShadowLights()
 }
 
 // @f4 0x1428b9c00  bsshader/BSShaderPropertyLightData.cpp:224
-struct Obj {
+struct BSShaderPropertyLightData {
     int uiLightListFence;
 };
 
-void BSShaderPropertyLightData_FenceAllLights(Obj* self) { self->uiLightListFence = 0; }
+void BSShaderPropertyLightData_FenceAllLights(BSShaderPropertyLightData* self) { self->uiLightListFence = 0; }
 
 // @f4 0x1428b9c10  bsshader/BSShaderPropertyLightData.cpp:236
 namespace ns_BSShaderPropertyLightData_RemoveFencedLights {
@@ -559,7 +559,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderPropertyLightData()
 
 // @f4 0x142c0b710
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderPropertyLightData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderPropertyLightData()
 {

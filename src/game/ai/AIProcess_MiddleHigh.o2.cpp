@@ -1671,7 +1671,7 @@ struct OwnedMember140e8 {
     char member[8];
 };
 
-// src: reasoned name (scalar deleting destructor: destroys the member at +8, then frees to the heap pool)
+// Original: BSTTuple<unsigned int,AnimationStanceFireLocationData<NiPoint3> >::scalar deleting destructor. src: reasoned name (scalar deleting destructor: destroys the member at +8, then frees to the heap pool)
 OwnedMember140e8* BSTTuple_scalar_deleting_dtor_AnimationStanceFireLocationData_NiPoint3(OwnedMember140e8* obj, unsigned int flags)
 {
     AnimationStanceFireLocationData_NiPoint3_dtor(obj->member);
@@ -2680,14 +2680,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class ActorInventoryEvent;
 class BSTEventSource_ActorInventoryEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ActorInventoryEvent* source) = 0;
+    virtual int ProcessEvent(const ActorInventoryEvent* event, BSTEventSource_ActorInventoryEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -2700,12 +2700,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ActorInventoryEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_ActorInventoryEvent_Notify(const ActorInventoryEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ActorInventoryEvent::BSTEventSource_ActorInventoryEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ActorInventoryEvent::BSTEventSource_ActorInventoryEvent_Notify(const ActorInventoryEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -3429,7 +3429,7 @@ namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_AIProce
 // init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_AIProcess_MiddleHigh: 32 bytes.
 // One-time registration hook: registers the global state object, then hands
 // the dispatcher its work item in tail position.
-// src: reasoned name from call graph (init hook -> dispatch).
+// Original: dynamic initializer for 'BGSTypedItem<BGSProcedureTreeStackedExecState,BGSProcedureTreeOneChildExecState>::TypeName'. src: reasoned name from call graph (init hook -> dispatch).
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState;
 extern char atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_AIProcess_MiddleHigh;
@@ -3694,7 +3694,7 @@ void atexit_MiddleHighProcessData_DoorRefListCrime()
 
 // @f4 0x142bdf9f0
 namespace ns_atexit_EditorDeadClothCacheExtraData_ExtraDataStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::EditorDeadClothCacheExtraData::ExtraDataStr'
 
 extern char EditorDeadClothCacheExtraData_ExtraDataStr;
 void BSFixedString_dtor(void *object);
@@ -3705,7 +3705,7 @@ void atexit_EditorDeadClothCacheExtraData_ExtraDataStr() { BSFixedString_dtor(&E
 // @f4 0x142bdfa00
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3720,7 +3720,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bdfac0
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_AIProcess_MiddleHigh {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
 void BSFixedString_dtor(void *object);
@@ -3730,7 +3730,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_AIProce
 
 // @f4 0x142bdfad0
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_AIProcess_MiddleHigh {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureSandboxParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes;
 void BSFixedString_dtor(void *object);
@@ -3740,7 +3740,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_AIPr
 
 // @f4 0x142bdfae0
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_AIProcess_MiddleHigh {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName;
 void BSFixedString_dtor(void *object);
@@ -3750,7 +3750,7 @@ void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeN
 
 // @f4 0x142bdfaf0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureSandboxExecState_AIProcess_MiddleHigh {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureSandboxExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureSandboxExecState;
 void BSFixedString_dtor(void *object);
@@ -3759,7 +3759,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureSandboxExecState_AIProcess_MiddleH
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureSandboxExecState_AIProcess_MiddleHigh
 
 // @f4 0x142bdfb00
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeProcedure,BGSProcedureTreeConditionalItem>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeProcedure;
 void BSFixedString_dtor(void *object);
@@ -3768,7 +3768,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_AIProcess_MiddleHigh
 
 // @f4 0x142bdfb10
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_AIProcess_MiddleHigh {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeRandom,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -3778,7 +3778,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_
 
 // @f4 0x142bdfb20
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_AIProcess_MiddleHigh {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeRandomExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState;
 void BSFixedString_dtor(void *object);
@@ -3788,7 +3788,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_AIProcess_Midd
 
 // @f4 0x142bdfb30
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_AIProcess_MiddleHigh {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSequence,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -3798,7 +3798,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeNam
 
 // @f4 0x142bdfb40
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_AIProcess_MiddleHigh {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSequenceExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState;
 void BSFixedString_dtor(void *object);
@@ -3808,7 +3808,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_AIProcess_Mi
 
 // @f4 0x142bdfb50
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_AIProcess_MiddleHigh {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSimultaneous,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous;
 void BSFixedString_dtor(void *object);
@@ -3818,7 +3818,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_AIProcess_MiddleH
 
 // @f4 0x142bdfb60
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_AIProcess_MiddleHigh {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSimultaneousExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState;
 void BSFixedString_dtor(void *object);
@@ -3828,7 +3828,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_AIProces
 
 // @f4 0x142bdfb70
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_AIProcess_MiddleHigh {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeStacked,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -3838,7 +3838,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName
 
 // @f4 0x142bdfb80
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_AIProcess_MiddleHigh {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeStackedExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState;
 void BSFixedString_dtor(void *object);

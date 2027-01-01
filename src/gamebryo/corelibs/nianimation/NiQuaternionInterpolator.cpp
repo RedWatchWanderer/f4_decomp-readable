@@ -114,7 +114,7 @@ void NiQuaternionInterpolator_LinkObject(void)
 
 // @f4 0x141c435d0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:266
 namespace ns_NiQuaternionInterpolator_RegisterStreamables {
-class BinaryStream;
+class NiStream;
 class NiRotData {
 public:
     virtual void Slot0();
@@ -146,7 +146,7 @@ public:
     virtual void CreateClone();
     virtual void LoadBinary();
     virtual void LinkObject();
-    virtual bool RegisterStreamables(BinaryStream* stream);
+    virtual bool RegisterStreamables(NiStream* stream);
 };
 
 struct NiQuaternionInterpolator {
@@ -154,9 +154,9 @@ struct NiQuaternionInterpolator {
     NiRotData* m_spQuaternionData;
 };
 
-extern bool NiKeyBasedInterpolator_RegisterStreamables(NiQuaternionInterpolator* interpolator, BinaryStream* stream);
+extern bool NiKeyBasedInterpolator_RegisterStreamables(NiQuaternionInterpolator* interpolator, NiStream* stream);
 
-bool NiQuaternionInterpolator_RegisterStreamables(NiQuaternionInterpolator* interpolator, BinaryStream* kStream)
+bool NiQuaternionInterpolator_RegisterStreamables(NiQuaternionInterpolator* interpolator, NiStream* kStream)
 {
     if (!NiKeyBasedInterpolator_RegisterStreamables(interpolator, kStream))
         return false;
@@ -319,7 +319,7 @@ extern "C" const uint32_t NiInterpolator_INVALID_QUATERNION_m_fZ;
 // The base interpolator constructor.  src: reasoned name
 extern "C" void NiKeyBasedInterpolator_ctor(void* self);
 
-// A reference-counted engine object with its count at +0x08.  src: reasoned name
+// A reference-counted engine object with its count at +0x08.  src: PDB 1.10.155 (name)
 struct NiRotData
 {
     virtual void Slot0();
@@ -523,7 +523,7 @@ void NiQuaternionInterpolator_GuaranteeTimeRange(Record* record, float fStartTim
 }
 
 // @f4 0x141c43db0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:250
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiQuaternionInterpolator::Create
 void NiQuaternionInterpolator_CreateObject();
 
 void CreateNS_NiQuaternionInterpolator_Create(void)
@@ -792,7 +792,7 @@ extern unsigned char NiKeyBasedInterpolator_ms_RTTI[];  // NiQuaternionInterpola
 
 void *NiRTTI_ctor(void *thisPtr, const char *name, void *parentRTTI);
 
-void *init_NiQuaternionInterpolator_ms_RTTI(void)
+void init_NiQuaternionInterpolator_ms_RTTI(void)
 {
-    return NiRTTI_ctor(NiQuaternionInterpolator_ms_RTTI, "NiQuaternionInterpolator", NiKeyBasedInterpolator_ms_RTTI);
+    NiRTTI_ctor(NiQuaternionInterpolator_ms_RTTI, "NiQuaternionInterpolator", NiKeyBasedInterpolator_ms_RTTI);
 }

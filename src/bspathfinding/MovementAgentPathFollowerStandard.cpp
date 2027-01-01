@@ -3675,7 +3675,7 @@ public:
     void PlayActionAtNode(const PathFollowerStateUpdateData& arUpdateData, unsigned int auiNodeIndex);
 };
 
-extern unsigned char IMovementMessageInterface_TypeString[]; // IMovementMessageInterface::TypeString
+extern BSFixedString IMovementMessageInterface_TypeString; // IMovementMessageInterface::TypeString
 extern void BSPathingLocation_ctor(BSPathingLocation* self);   // BSPathingLocation::BSPathingLocation
 extern void BSPathingLocation_dtor(BSPathingLocation* self);   // BSPathingLocation::~BSPathingLocation
 
@@ -3701,7 +3701,7 @@ void MovementAgentPathFollowerStandard::PlayActionAtNode(const PathFollowerState
                 IMovementControllerRegisterInterface* pRegisterInterface = this->pRegisterInterface;
                 if (pRegisterInterface != nullptr) {
                     IMovementMessageInterface* pmessageInterface = pRegisterInterface->GetInterface_2(
-                        (const BSFixedString*)IMovementMessageInterface_TypeString);
+                        &IMovementMessageInterface_TypeString);
                     if (pmessageInterface != nullptr) {
                         IPathFollowerAction* paction = (IPathFollowerAction*)((void*(__fastcall*)(MovementMessage*))
                             spactionAtNode.pPtr->__vftable[6])(spactionAtNode.pPtr);
@@ -5240,7 +5240,7 @@ extern BSSpinLock MemoryManager_Instance_uiinitFence;
 
 // ReleaseSubobjectsAndFree: tears down the two owned subobjects of a tracked
 // allocation and, when the caller requests it, returns that allocation to the
-// global block manager.  // src: reasoned name
+// global block manager.  // Original: PathIdleData::scalar deleting destructor. src: reasoned name
 void* ReleaseSubobjectsAndFree(void* object, uint32_t flags)
 {
     char* self = static_cast<char*>(object);
@@ -5653,7 +5653,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementAgentPathFollowerStandard
 
 // @f4 0x142c02820
 namespace ns_atexit_IMovementQueryPathFollowing_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementQueryPathFollowing::TypeString'
 
 extern char IMovementQueryPathFollowing_TypeString;
 void BSFixedString_dtor(void *object);
@@ -5663,7 +5663,7 @@ void atexit_IMovementQueryPathFollowing_TypeString() { BSFixedString_dtor(&IMove
 
 // @f4 0x142c02830
 namespace ns_atexit_IMovementSetPathFollowing_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementSetPathFollowing::TypeString'
 
 extern char IMovementSetPathFollowing_TypeString;
 void BSFixedString_dtor(void *object);
@@ -5672,7 +5672,7 @@ void atexit_IMovementSetPathFollowing_TypeString() { BSFixedString_dtor(&IMoveme
 }   // namespace ns_atexit_IMovementSetPathFollowing_TypeString
 
 // @f4 0x142c02840
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementAgentPathFollowerStandard'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementAgentPathFollowerStandard;
@@ -5762,7 +5762,7 @@ void DestroyINISetting_fPathEndIdlePickLocationDistanceMult_Pathfinding()
 
 // @f4 0x142c02a50
 namespace ns_atexit_MovementAgentPathFollowerStandard_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementAgentPathFollowerStandard::QClassAgentType::typeString'
 
 extern char typeString_MovementAgentPathFollowerStandard;
 void BSFixedString_dtor(void *object);

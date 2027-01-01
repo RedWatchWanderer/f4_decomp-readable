@@ -376,7 +376,7 @@ void* hkThreadPool::hkThreadPool_scalar_deleting_dtor(unsigned int auiFlags)
 }   // namespace ns_hkThreadPool_scalar_deleting_dtor
 
 // @f4 0x141db9700  bshavok/bhkMultithreadedSystem.cpp:158
-// Same code as 0x140390920 (matched). Original name unknown.
+// Same code as 0x140390920 (matched). Original: bhkThreadPool::ProcessJobQueueFn
 extern void hkJobQueue_processAllJobs(void* context, bool flag);
 void bhkThreadPool_ProcessJobQueueFn(void* context)
 {

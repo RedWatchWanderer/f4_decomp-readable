@@ -8,7 +8,7 @@
 
 // @f4 0x141de1720  Havok/behavior/behavior/classes/reflections/hkbDampingModifierInternalStateReflection.cpp:71
 namespace ns_finishLoadedObjecthkbDampingModifierInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbDampingModifierInternalState_vftable;
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkbDampingModifierInternalState(void* p)
 
 // @f4 0x141de1740  Havok/behavior/behavior/classes/reflections/hkbDampingModifierInternalStateReflection.cpp:77
 namespace ns_cleanupLoadedObjecthkbDampingModifierInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbDampingModifierInternalState;
 

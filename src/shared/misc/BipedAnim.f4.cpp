@@ -7814,7 +7814,7 @@ struct ScopedReadLock {
     }
 };
 
-struct Obj01c7db0 {
+struct FindEquippedExtraDataFunctor {
     void* pExtraData;
     uint32_t uiStackIndex;
     uint8_t cExtraType;
@@ -7836,7 +7836,7 @@ struct Arg2 {
 extern void* BaseExtraList_GetExtraData(void* sub, uint8_t key);
 
 // src: PC_PDB_2019 0x1401c7db0
-uint32_t LocalFn(Obj01c7db0* self, Arg2* a2) {
+uint32_t LocalFn(FindEquippedExtraDataFunctor* self, Arg2* a2) {
     if (a2->flags24 & 7) {
         uint8_t k = self->cExtraType;
         Inner18* o = a2->spExtra;

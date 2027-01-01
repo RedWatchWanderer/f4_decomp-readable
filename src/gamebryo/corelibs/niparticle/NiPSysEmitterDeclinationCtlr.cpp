@@ -119,15 +119,15 @@ extern const void* const NiPSysEmitterDeclinationCtlr_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysEmitterDeclinationCtlr_ctor_char();
+    CombatInventoryItem* NiPSysEmitterDeclinationCtlr_ctor_char(const char* pcModifierName);
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item);
+void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item, const char*);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysEmitterDeclinationCtlr_ctor_char()
+CombatInventoryItem* CombatInventoryItem::NiPSysEmitterDeclinationCtlr_ctor_char(const char* pcModifierName)
 {
-    NiPSysModifierFloatCtlr_ctor_char(this);
+    NiPSysModifierFloatCtlr_ctor_char(this, pcModifierName);
     vftable = NiPSysEmitterDeclinationCtlr_vftable;
     return this;
 }
@@ -415,13 +415,13 @@ const NiRTTI* NiPSysEmitterDeclinationCtlr::GetRTTI() const
 }   // namespace ns_NiPSysEmitterDeclinationCtlr_GetRTTI
 
 // @f4 0x141c70630  gamebryo/corelibs/niparticle/NiPSysEmitter.inl:41
-struct Self {
+struct NiPSysEmitter {
     void* f000; void* f008; void* m_kName; void* f018; void* m_pkTarget; void* f028; void* f030; float m_fSpeedVar;
     float m_fDeclination;
 };
 
 // src: reasoned - float accessor at offset 0x3c
-void NiPSysEmitter_SetDeclination(Self* self, float fDeclination)
+void NiPSysEmitter_SetDeclination(NiPSysEmitter* self, float fDeclination)
 {
     self->m_fDeclination = fDeclination;
 }

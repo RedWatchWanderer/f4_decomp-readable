@@ -2246,7 +2246,7 @@ void init_ZetaInvaders_HolotapeGame_DO()
 
 // @f4 0x142ba91e0
 namespace ns_atexit_AtomicCommand_HolotapeGame_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AtomicCommand_HolotapeGame_DO'
 
 extern char AtomicCommand_HolotapeGame_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2256,7 +2256,7 @@ void atexit_AtomicCommand_HolotapeGame_DO() { BGSDefaultObject_dtor(&AtomicComma
 
 // @f4 0x142ba91f0
 namespace ns_atexit_AutoLoadHolotape_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'AutoLoadHolotape_DO'
 
 extern char AutoLoadHolotape_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2265,7 +2265,7 @@ void atexit_AutoLoadHolotape_DO() { BGSDefaultObject_dtor(&AutoLoadHolotape_DO);
 }   // namespace ns_atexit_AutoLoadHolotape_DO
 
 // @f4 0x142ba9200
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DLC_HolotapeGame1_DO'
 
 extern char DLC_HolotapeGame1_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2274,7 +2274,7 @@ void atexit_DLC_HolotapeGame1_DO() { BGSDefaultObject_dtor(&DLC_HolotapeGame1_DO
 
 // @f4 0x142ba9210
 namespace ns_atexit_FastTravelSkipEncumberanceTest_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FastTravelSkipEncumberanceTest_DO'
 
 extern char FastTravelSkipEncumberanceTest_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2284,7 +2284,7 @@ void atexit_FastTravelSkipEncumberanceTest_DO() { BGSDefaultObject_dtor(&FastTra
 
 // @f4 0x142ba9220
 namespace ns_atexit_Grognak_HolotapeGame_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::Grognak_HolotapeGame_DO'
 
 extern char Grognak_HolotapeGame_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2294,7 +2294,7 @@ void atexit_Grognak_HolotapeGame_DO() { BGSDefaultObject_dtor(&Grognak_HolotapeG
 
 // @f4 0x142ba9230
 namespace ns_atexit_HC_ActorValueCausesAlchemyItemRepopulateList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HC_ActorValueCausesAlchemyItemRepopulateList'
 
 extern char HC_ActorValueCausesAlchemyItemRepopulateList;
 void BGSDefaultObject_dtor(void *object);
@@ -2304,7 +2304,7 @@ void atexit_HC_ActorValueCausesAlchemyItemRepopulateList() { BGSDefaultObject_dt
 
 // @f4 0x142ba9240
 namespace ns_atexit_HardcoreAdrenalineEffectKeyword_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HardcoreAdrenalineEffectKeyword_DO'
 
 extern char HardcoreAdrenalineEffectKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2314,7 +2314,7 @@ void atexit_HardcoreAdrenalineEffectKeyword_DO() { BGSDefaultObject_dtor(&Hardco
 
 // @f4 0x142ba9250
 namespace ns_atexit_HardcoreAllowFastTravelGlobal_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HardcoreAllowFastTravelGlobal_DO'
 
 extern char HardcoreAllowFastTravelGlobal_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2324,7 +2324,7 @@ void atexit_HardcoreAllowFastTravelGlobal_DO() { BGSDefaultObject_dtor(&Hardcore
 
 // @f4 0x142ba9260
 namespace ns_atexit_HardcoreAllowFastTravelList_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HardcoreAllowFastTravelList_DO'
 
 extern char HardcoreAllowFastTravelList_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2334,7 +2334,7 @@ void atexit_HardcoreAllowFastTravelList_DO() { BGSDefaultObject_dtor(&HardcoreAl
 
 // @f4 0x142ba9270
 namespace ns_atexit_HardcoreDiseaseEffectKeyword_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HardcoreDiseaseEffectKeyword_DO'
 
 extern char HardcoreDiseaseEffectKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2343,7 +2343,7 @@ void atexit_HardcoreDiseaseEffectKeyword_DO() { BGSDefaultObject_dtor(&HardcoreD
 }   // namespace ns_atexit_HardcoreDiseaseEffectKeyword_DO
 
 // @f4 0x142ba9280
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HardcoreHungerEffectKeyword_DO'
 
 extern char HardcoreHungerEffectKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2352,7 +2352,7 @@ void atexit_HardcoreHungerEffectKeyword_DO() { BGSDefaultObject_dtor(&HardcoreHu
 
 // @f4 0x142ba9290
 namespace ns_atexit_HardcoreIconColorKeywordOrange_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HardcoreIconColorKeywordOrange_DO'
 
 extern char HardcoreIconColorKeywordOrange_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2362,7 +2362,7 @@ void atexit_HardcoreIconColorKeywordOrange_DO() { BGSDefaultObject_dtor(&Hardcor
 
 // @f4 0x142ba92a0
 namespace ns_atexit_HardcoreIconColorKeywordRed_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HardcoreIconColorKeywordRed_DO'
 
 extern char HardcoreIconColorKeywordRed_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2372,7 +2372,7 @@ void atexit_HardcoreIconColorKeywordRed_DO() { BGSDefaultObject_dtor(&HardcoreIc
 
 // @f4 0x142ba92b0
 namespace ns_atexit_HardcoreIconColorKeywordYellow_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HardcoreIconColorKeywordYellow_DO'
 
 extern char HardcoreIconColorKeywordYellow_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2382,7 +2382,7 @@ void atexit_HardcoreIconColorKeywordYellow_DO() { BGSDefaultObject_dtor(&Hardcor
 
 // @f4 0x142ba92c0
 namespace ns_atexit_HardcoreModeSettingsFormList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HardcoreModeSettingsFormList'
 
 extern char HardcoreModeSettingsFormList;
 void BGSDefaultObject_dtor(void *object);
@@ -2392,7 +2392,7 @@ void atexit_HardcoreModeSettingsFormList() { BGSDefaultObject_dtor(&HardcoreMode
 
 // @f4 0x142ba92d0
 namespace ns_atexit_HardcoreSleepEffectKeyword_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HardcoreSleepEffectKeyword_DO'
 
 extern char HardcoreSleepEffectKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2402,7 +2402,7 @@ void atexit_HardcoreSleepEffectKeyword_DO() { BGSDefaultObject_dtor(&HardcoreSle
 
 // @f4 0x142ba92e0
 namespace ns_atexit_HardcoreThirstEffectKeyword_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HardcoreThirstEffectKeyword_DO'
 
 extern char HardcoreThirstEffectKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2412,7 +2412,7 @@ void atexit_HardcoreThirstEffectKeyword_DO() { BGSDefaultObject_dtor(&HardcoreTh
 
 // @f4 0x142ba92f0
 namespace ns_atexit_HoloTapeFSound_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HoloTapeFSound_DO'
 
 extern char HoloTapeFSound_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2421,7 +2421,7 @@ void atexit_HoloTapeFSound_DO() { BGSDefaultObject_dtor(&HoloTapeFSound_DO); }
 }   // namespace ns_atexit_HoloTapeFSound_DO
 
 // @f4 0x142ba9300
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ImmortalModeKillSound_DO'
 
 extern char ImmortalModeKillSound_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2430,7 +2430,7 @@ void atexit_ImmortalModeKillSound_DO() { BGSDefaultObject_dtor(&ImmortalModeKill
 
 // @f4 0x142ba9310
 namespace ns_atexit_IronSightsSoundDefaultIn {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IronSightsSoundDefaultIn'
 
 extern char IronSightsSoundDefaultIn;
 void BGSDefaultObject_dtor(void *object);
@@ -2440,7 +2440,7 @@ void atexit_IronSightsSoundDefaultIn() { BGSDefaultObject_dtor(&IronSightsSoundD
 
 // @f4 0x142ba9320
 namespace ns_atexit_IronSightsSoundDefaultOut {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IronSightsSoundDefaultOut'
 
 extern char IronSightsSoundDefaultOut;
 void BGSDefaultObject_dtor(void *object);
@@ -2450,7 +2450,7 @@ void atexit_IronSightsSoundDefaultOut() { BGSDefaultObject_dtor(&IronSightsSound
 
 // @f4 0x142ba9330
 namespace ns_atexit_IronSightsSoundWeaponAIn {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IronSightsSoundWeaponAIn'
 
 extern char IronSightsSoundWeaponAIn;
 void BGSDefaultObject_dtor(void *object);
@@ -2460,7 +2460,7 @@ void atexit_IronSightsSoundWeaponAIn() { BGSDefaultObject_dtor(&IronSightsSoundW
 
 // @f4 0x142ba9340
 namespace ns_atexit_IronSightsSoundWeaponAKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IronSightsSoundWeaponAKeyword'
 
 extern char IronSightsSoundWeaponAKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -2470,7 +2470,7 @@ void atexit_IronSightsSoundWeaponAKeyword() { BGSDefaultObject_dtor(&IronSightsS
 
 // @f4 0x142ba9350
 namespace ns_atexit_IronSightsSoundWeaponAOut {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IronSightsSoundWeaponAOut'
 
 extern char IronSightsSoundWeaponAOut;
 void BGSDefaultObject_dtor(void *object);
@@ -2480,7 +2480,7 @@ void atexit_IronSightsSoundWeaponAOut() { BGSDefaultObject_dtor(&IronSightsSound
 
 // @f4 0x142ba9360
 namespace ns_atexit_IronSightsSoundWeaponBIn {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IronSightsSoundWeaponBIn'
 
 extern char IronSightsSoundWeaponBIn;
 void BGSDefaultObject_dtor(void *object);
@@ -2490,7 +2490,7 @@ void atexit_IronSightsSoundWeaponBIn() { BGSDefaultObject_dtor(&IronSightsSoundW
 
 // @f4 0x142ba9370
 namespace ns_atexit_IronSightsSoundWeaponBKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IronSightsSoundWeaponBKeyword'
 
 extern char IronSightsSoundWeaponBKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -2499,7 +2499,7 @@ void atexit_IronSightsSoundWeaponBKeyword() { BGSDefaultObject_dtor(&IronSightsS
 }   // namespace ns_atexit_IronSightsSoundWeaponBKeyword
 
 // @f4 0x142ba9380
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IronSightsSoundWeaponBOut'
 
 extern char IronSightsSoundWeaponBOut;
 void BGSDefaultObject_dtor(void *object);
@@ -2508,7 +2508,7 @@ void atexit_IronSightsSoundWeaponBOut() { BGSDefaultObject_dtor(&IronSightsSound
 
 // @f4 0x142ba9390
 namespace ns_atexit_IronSightsSoundWeaponCIn {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IronSightsSoundWeaponCIn'
 
 extern char IronSightsSoundWeaponCIn;
 void BGSDefaultObject_dtor(void *object);
@@ -2518,7 +2518,7 @@ void atexit_IronSightsSoundWeaponCIn() { BGSDefaultObject_dtor(&IronSightsSoundW
 
 // @f4 0x142ba93a0
 namespace ns_atexit_IronSightsSoundWeaponCKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IronSightsSoundWeaponCKeyword'
 
 extern char IronSightsSoundWeaponCKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -2528,7 +2528,7 @@ void atexit_IronSightsSoundWeaponCKeyword() { BGSDefaultObject_dtor(&IronSightsS
 
 // @f4 0x142ba93b0
 namespace ns_atexit_IronSightsSoundWeaponCOut {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IronSightsSoundWeaponCOut'
 
 extern char IronSightsSoundWeaponCOut;
 void BGSDefaultObject_dtor(void *object);
@@ -2538,7 +2538,7 @@ void atexit_IronSightsSoundWeaponCOut() { BGSDefaultObject_dtor(&IronSightsSound
 
 // @f4 0x142ba93c0
 namespace ns_atexit_IronSightsSoundWeaponDIn {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IronSightsSoundWeaponDIn'
 
 extern char IronSightsSoundWeaponDIn;
 void BGSDefaultObject_dtor(void *object);
@@ -2548,7 +2548,7 @@ void atexit_IronSightsSoundWeaponDIn() { BGSDefaultObject_dtor(&IronSightsSoundW
 
 // @f4 0x142ba93d0
 namespace ns_atexit_IronSightsSoundWeaponDKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IronSightsSoundWeaponDKeyword'
 
 extern char IronSightsSoundWeaponDKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -2558,7 +2558,7 @@ void atexit_IronSightsSoundWeaponDKeyword() { BGSDefaultObject_dtor(&IronSightsS
 
 // @f4 0x142ba93e0
 namespace ns_atexit_IronSightsSoundWeaponDOut {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IronSightsSoundWeaponDOut'
 
 extern char IronSightsSoundWeaponDOut;
 void BGSDefaultObject_dtor(void *object);
@@ -2568,7 +2568,7 @@ void atexit_IronSightsSoundWeaponDOut() { BGSDefaultObject_dtor(&IronSightsSound
 
 // @f4 0x142ba93f0
 namespace ns_atexit_IronSightsSoundWeaponEIn {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IronSightsSoundWeaponEIn'
 
 extern char IronSightsSoundWeaponEIn;
 void BGSDefaultObject_dtor(void *object);
@@ -2577,7 +2577,7 @@ void atexit_IronSightsSoundWeaponEIn() { BGSDefaultObject_dtor(&IronSightsSoundW
 }   // namespace ns_atexit_IronSightsSoundWeaponEIn
 
 // @f4 0x142ba9400
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IronSightsSoundWeaponEKeyword'
 
 extern char IronSightsSoundWeaponEKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -2586,7 +2586,7 @@ void atexit_IronSightsSoundWeaponEKeyword() { BGSDefaultObject_dtor(&IronSightsS
 
 // @f4 0x142ba9410
 namespace ns_atexit_IronSightsSoundWeaponEOut {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IronSightsSoundWeaponEOut'
 
 extern char IronSightsSoundWeaponEOut;
 void BGSDefaultObject_dtor(void *object);
@@ -2596,7 +2596,7 @@ void atexit_IronSightsSoundWeaponEOut() { BGSDefaultObject_dtor(&IronSightsSound
 
 // @f4 0x142ba9420
 namespace ns_atexit_IronSightsSoundWeaponFIn {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IronSightsSoundWeaponFIn'
 
 extern char IronSightsSoundWeaponFIn;
 void BGSDefaultObject_dtor(void *object);
@@ -2606,7 +2606,7 @@ void atexit_IronSightsSoundWeaponFIn() { BGSDefaultObject_dtor(&IronSightsSoundW
 
 // @f4 0x142ba9430
 namespace ns_atexit_IronSightsSoundWeaponFKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IronSightsSoundWeaponFKeyword'
 
 extern char IronSightsSoundWeaponFKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -2616,7 +2616,7 @@ void atexit_IronSightsSoundWeaponFKeyword() { BGSDefaultObject_dtor(&IronSightsS
 
 // @f4 0x142ba9440
 namespace ns_atexit_IronSightsSoundWeaponFOut {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IronSightsSoundWeaponFOut'
 
 extern char IronSightsSoundWeaponFOut;
 void BGSDefaultObject_dtor(void *object);
@@ -2626,7 +2626,7 @@ void atexit_IronSightsSoundWeaponFOut() { BGSDefaultObject_dtor(&IronSightsSound
 
 // @f4 0x142ba9450
 namespace ns_atexit_IsCircularTerminal_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IsCircularTerminal_DO'
 
 extern char IsCircularTerminal_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2636,7 +2636,7 @@ void atexit_IsCircularTerminal_DO() { BGSDefaultObject_dtor(&IsCircularTerminal_
 
 // @f4 0x142ba9460
 namespace ns_atexit_Keyword1HMeleeWeap_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Keyword1HMeleeWeap_DO'
 
 extern char Keyword1HMeleeWeap_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2646,7 +2646,7 @@ void atexit_Keyword1HMeleeWeap_DO() { BGSDefaultObject_dtor(&Keyword1HMeleeWeap_
 
 // @f4 0x142ba9470
 namespace ns_atexit_Keyword2HMeleeWeap_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Keyword2HMeleeWeap_DO'
 
 extern char Keyword2HMeleeWeap_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2655,7 +2655,7 @@ void atexit_Keyword2HMeleeWeap_DO() { BGSDefaultObject_dtor(&Keyword2HMeleeWeap_
 }   // namespace ns_atexit_Keyword2HMeleeWeap_DO
 
 // @f4 0x142ba9480
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordAlienBlaster_DO'
 
 extern char KeywordAlienBlaster_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2664,7 +2664,7 @@ void atexit_KeywordAlienBlaster_DO() { BGSDefaultObject_dtor(&KeywordAlienBlaste
 
 // @f4 0x142ba9490
 namespace ns_atexit_KeywordAssaultRifle_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordAssaultRifle_DO'
 
 extern char KeywordAssaultRifle_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2674,7 +2674,7 @@ void atexit_KeywordAssaultRifle_DO() { BGSDefaultObject_dtor(&KeywordAssaultRifl
 
 // @f4 0x142ba94a0
 namespace ns_atexit_KeywordBasicPistol_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordBasicPistol_DO'
 
 extern char KeywordBasicPistol_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2684,7 +2684,7 @@ void atexit_KeywordBasicPistol_DO() { BGSDefaultObject_dtor(&KeywordBasicPistol_
 
 // @f4 0x142ba94b0
 namespace ns_atexit_KeywordBasicRifle_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordBasicRifle_DO'
 
 extern char KeywordBasicRifle_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2694,7 +2694,7 @@ void atexit_KeywordBasicRifle_DO() { BGSDefaultObject_dtor(&KeywordBasicRifle_DO
 
 // @f4 0x142ba94c0
 namespace ns_atexit_KeywordBottlecapMine_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordBottlecapMine_DO'
 
 extern char KeywordBottlecapMine_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2704,7 +2704,7 @@ void atexit_KeywordBottlecapMine_DO() { BGSDefaultObject_dtor(&KeywordBottlecapM
 
 // @f4 0x142ba94d0
 namespace ns_atexit_KeywordBroadsider_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordBroadsider_DO'
 
 extern char KeywordBroadsider_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2714,7 +2714,7 @@ void atexit_KeywordBroadsider_DO() { BGSDefaultObject_dtor(&KeywordBroadsider_DO
 
 // @f4 0x142ba94e0
 namespace ns_atexit_KeywordCryoGrenade_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordCryoGrenade_DO'
 
 extern char KeywordCryoGrenade_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2724,7 +2724,7 @@ void atexit_KeywordCryoGrenade_DO() { BGSDefaultObject_dtor(&KeywordCryoGrenade_
 
 // @f4 0x142ba94f0
 namespace ns_atexit_KeywordCryoMine_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordCryoMine_DO'
 
 extern char KeywordCryoMine_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2733,7 +2733,7 @@ void atexit_KeywordCryoMine_DO() { BGSDefaultObject_dtor(&KeywordCryoMine_DO); }
 }   // namespace ns_atexit_KeywordCryoMine_DO
 
 // @f4 0x142ba9500
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordCryolator_DO'
 
 extern char KeywordCryolator_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2742,7 +2742,7 @@ void atexit_KeywordCryolator_DO() { BGSDefaultObject_dtor(&KeywordCryolator_DO);
 
 // @f4 0x142ba9510
 namespace ns_atexit_KeywordFatman_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordFatman_DO'
 
 extern char KeywordFatman_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2752,7 +2752,7 @@ void atexit_KeywordFatman_DO() { BGSDefaultObject_dtor(&KeywordFatman_DO); }
 
 // @f4 0x142ba9520
 namespace ns_atexit_KeywordFlamer_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordFlamer_DO'
 
 extern char KeywordFlamer_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2762,7 +2762,7 @@ void atexit_KeywordFlamer_DO() { BGSDefaultObject_dtor(&KeywordFlamer_DO); }
 
 // @f4 0x142ba9530
 namespace ns_atexit_KeywordFlareGun_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordFlareGun_DO'
 
 extern char KeywordFlareGun_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2772,7 +2772,7 @@ void atexit_KeywordFlareGun_DO() { BGSDefaultObject_dtor(&KeywordFlareGun_DO); }
 
 // @f4 0x142ba9540
 namespace ns_atexit_KeywordGammaGun_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordGammaGun_DO'
 
 extern char KeywordGammaGun_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2782,7 +2782,7 @@ void atexit_KeywordGammaGun_DO() { BGSDefaultObject_dtor(&KeywordGammaGun_DO); }
 
 // @f4 0x142ba9550
 namespace ns_atexit_KeywordGatlingLaser_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordGatlingLaser_DO'
 
 extern char KeywordGatlingLaser_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2792,7 +2792,7 @@ void atexit_KeywordGatlingLaser_DO() { BGSDefaultObject_dtor(&KeywordGatlingLase
 
 // @f4 0x142ba9560
 namespace ns_atexit_KeywordGaussRifle_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordGaussRifle_DO'
 
 extern char KeywordGaussRifle_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2802,7 +2802,7 @@ void atexit_KeywordGaussRifle_DO() { BGSDefaultObject_dtor(&KeywordGaussRifle_DO
 
 // @f4 0x142ba9570
 namespace ns_atexit_KeywordH2HWeap_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordH2HWeap_DO'
 
 extern char KeywordH2HWeap_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2811,7 +2811,7 @@ void atexit_KeywordH2HWeap_DO() { BGSDefaultObject_dtor(&KeywordH2HWeap_DO); }
 }   // namespace ns_atexit_KeywordH2HWeap_DO
 
 // @f4 0x142ba9580
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordJunkJet_DO'
 
 extern char KeywordJunkJet_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2820,7 +2820,7 @@ void atexit_KeywordJunkJet_DO() { BGSDefaultObject_dtor(&KeywordJunkJet_DO); }
 
 // @f4 0x142ba9590
 namespace ns_atexit_KeywordLaserMusket_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordLaserMusket_DO'
 
 extern char KeywordLaserMusket_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2830,7 +2830,7 @@ void atexit_KeywordLaserMusket_DO() { BGSDefaultObject_dtor(&KeywordLaserMusket_
 
 // @f4 0x142ba95a0
 namespace ns_atexit_KeywordLaserType_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordLaserType_DO'
 
 extern char KeywordLaserType_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2840,7 +2840,7 @@ void atexit_KeywordLaserType_DO() { BGSDefaultObject_dtor(&KeywordLaserType_DO);
 
 // @f4 0x142ba95b0
 namespace ns_atexit_KeywordMinigun_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordMinigun_DO'
 
 extern char KeywordMinigun_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2850,7 +2850,7 @@ void atexit_KeywordMinigun_DO() { BGSDefaultObject_dtor(&KeywordMinigun_DO); }
 
 // @f4 0x142ba95c0
 namespace ns_atexit_KeywordMissileLauncher_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordMissileLauncher_DO'
 
 extern char KeywordMissileLauncher_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2860,7 +2860,7 @@ void atexit_KeywordMissileLauncher_DO() { BGSDefaultObject_dtor(&KeywordMissileL
 
 // @f4 0x142ba95d0
 namespace ns_atexit_KeywordMolotovCocktail_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordMolotovCocktail_DO'
 
 extern char KeywordMolotovCocktail_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2870,7 +2870,7 @@ void atexit_KeywordMolotovCocktail_DO() { BGSDefaultObject_dtor(&KeywordMolotovC
 
 // @f4 0x142ba95e0
 namespace ns_atexit_KeywordNukaGrenade_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordNukaGrenade_DO'
 
 extern char KeywordNukaGrenade_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2880,7 +2880,7 @@ void atexit_KeywordNukaGrenade_DO() { BGSDefaultObject_dtor(&KeywordNukaGrenade_
 
 // @f4 0x142ba95f0
 namespace ns_atexit_KeywordNukaMine_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordNukaMine_DO'
 
 extern char KeywordNukaMine_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2889,7 +2889,7 @@ void atexit_KeywordNukaMine_DO() { BGSDefaultObject_dtor(&KeywordNukaMine_DO); }
 }   // namespace ns_atexit_KeywordNukaMine_DO
 
 // @f4 0x142ba9600
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordPlasmaGrenade_DO'
 
 extern char KeywordPlasmaGrenade_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2898,7 +2898,7 @@ void atexit_KeywordPlasmaGrenade_DO() { BGSDefaultObject_dtor(&KeywordPlasmaGren
 
 // @f4 0x142ba9610
 namespace ns_atexit_KeywordPlasmaMine_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordPlasmaMine_DO'
 
 extern char KeywordPlasmaMine_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2908,7 +2908,7 @@ void atexit_KeywordPlasmaMine_DO() { BGSDefaultObject_dtor(&KeywordPlasmaMine_DO
 
 // @f4 0x142ba9620
 namespace ns_atexit_KeywordPlasmaType_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordPlasmaType_DO'
 
 extern char KeywordPlasmaType_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2918,7 +2918,7 @@ void atexit_KeywordPlasmaType_DO() { BGSDefaultObject_dtor(&KeywordPlasmaType_DO
 
 // @f4 0x142ba9630
 namespace ns_atexit_KeywordPlayerCanRepairKit {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordPlayerCanRepairKit'
 
 extern char KeywordPlayerCanRepairKit;
 void BGSDefaultObject_dtor(void *object);
@@ -2928,7 +2928,7 @@ void atexit_KeywordPlayerCanRepairKit() { BGSDefaultObject_dtor(&KeywordPlayerCa
 
 // @f4 0x142ba9640
 namespace ns_atexit_KeywordPulseGrenade_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordPulseGrenade_DO'
 
 extern char KeywordPulseGrenade_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2938,7 +2938,7 @@ void atexit_KeywordPulseGrenade_DO() { BGSDefaultObject_dtor(&KeywordPulseGrenad
 
 // @f4 0x142ba9650
 namespace ns_atexit_KeywordPulseMine_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordPulseMine_DO'
 
 extern char KeywordPulseMine_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2948,7 +2948,7 @@ void atexit_KeywordPulseMine_DO() { BGSDefaultObject_dtor(&KeywordPulseMine_DO);
 
 // @f4 0x142ba9660
 namespace ns_atexit_KeywordRailwayRifle_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordRailwayRifle_DO'
 
 extern char KeywordRailwayRifle_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2958,7 +2958,7 @@ void atexit_KeywordRailwayRifle_DO() { BGSDefaultObject_dtor(&KeywordRailwayRifl
 
 // @f4 0x142ba9670
 namespace ns_atexit_KeywordRepairKitObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordRepairKitObject'
 
 extern char KeywordRepairKitObject;
 void BGSDefaultObject_dtor(void *object);
@@ -2967,7 +2967,7 @@ void atexit_KeywordRepairKitObject() { BGSDefaultObject_dtor(&KeywordRepairKitOb
 }   // namespace ns_atexit_KeywordRepairKitObject
 
 // @f4 0x142ba9680
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordRipper_DO'
 
 extern char KeywordRipper_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2976,7 +2976,7 @@ void atexit_KeywordRipper_DO() { BGSDefaultObject_dtor(&KeywordRipper_DO); }
 
 // @f4 0x142ba9690
 namespace ns_atexit_KeywordShishkebab_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordShishkebab_DO'
 
 extern char KeywordShishkebab_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2986,7 +2986,7 @@ void atexit_KeywordShishkebab_DO() { BGSDefaultObject_dtor(&KeywordShishkebab_DO
 
 // @f4 0x142ba96a0
 namespace ns_atexit_KeywordShotgun_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordShotgun_DO'
 
 extern char KeywordShotgun_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2996,7 +2996,7 @@ void atexit_KeywordShotgun_DO() { BGSDefaultObject_dtor(&KeywordShotgun_DO); }
 
 // @f4 0x142ba96b0
 namespace ns_atexit_KeywordStimpakObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordStimpakObject'
 
 extern char KeywordStimpakObject;
 void BGSDefaultObject_dtor(void *object);
@@ -3006,7 +3006,7 @@ void atexit_KeywordStimpakObject() { BGSDefaultObject_dtor(&KeywordStimpakObject
 
 // @f4 0x142ba96c0
 namespace ns_atexit_KeywordSyringer_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordSyringer_DO'
 
 extern char KeywordSyringer_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3016,7 +3016,7 @@ void atexit_KeywordSyringer_DO() { BGSDefaultObject_dtor(&KeywordSyringer_DO); }
 
 // @f4 0x142ba96d0
 namespace ns_atexit_MapMarkerAlwaysExclude_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MapMarkerAlwaysExclude_DO'
 
 extern char MapMarkerAlwaysExclude_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3026,7 +3026,7 @@ void atexit_MapMarkerAlwaysExclude_DO() { BGSDefaultObject_dtor(&MapMarkerAlways
 
 // @f4 0x142ba96e0
 namespace ns_atexit_MapMarkerRaider_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MapMarkerRaider_DO'
 
 extern char MapMarkerRaider_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3036,7 +3036,7 @@ void atexit_MapMarkerRaider_DO() { BGSDefaultObject_dtor(&MapMarkerRaider_DO); }
 
 // @f4 0x142ba96f0
 namespace ns_atexit_MapMarkerRefType_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MapMarkerRefType_DO'
 
 extern char MapMarkerRefType_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3045,7 +3045,7 @@ void atexit_MapMarkerRefType_DO() { BGSDefaultObject_dtor(&MapMarkerRefType_DO);
 }   // namespace ns_atexit_MapMarkerRefType_DO
 
 // @f4 0x142ba9700
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MapMarkerVassal_DO'
 
 extern char MapMarkerVassal_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3054,7 +3054,7 @@ void atexit_MapMarkerVassal_DO() { BGSDefaultObject_dtor(&MapMarkerVassal_DO); }
 
 // @f4 0x142ba9710
 namespace ns_atexit_ModMenuSlotKeywordList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ModMenuSlotKeywordList'
 
 extern char ModMenuSlotKeywordList;
 void BGSDefaultObject_dtor(void *object);
@@ -3064,7 +3064,7 @@ void atexit_ModMenuSlotKeywordList() { BGSDefaultObject_dtor(&ModMenuSlotKeyword
 
 // @f4 0x142ba9720
 namespace ns_atexit_ModdableBotKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ModdableBotKeyword'
 
 extern char ModdableBotKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -3074,7 +3074,7 @@ void atexit_ModdableBotKeyword() { BGSDefaultObject_dtor(&ModdableBotKeyword); }
 
 // @f4 0x142ba9730
 namespace ns_atexit_NoDetachKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'NoDetachKeyword'
 
 extern char NoDetachKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -3084,7 +3084,7 @@ void atexit_NoDetachKeyword() { BGSDefaultObject_dtor(&NoDetachKeyword); }
 
 // @f4 0x142ba9740
 namespace ns_atexit_NoFirstTimeLootKeyword_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'NoFirstTimeLootKeyword_DO'
 
 extern char NoFirstTimeLootKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3094,7 +3094,7 @@ void atexit_NoFirstTimeLootKeyword_DO() { BGSDefaultObject_dtor(&NoFirstTimeLoot
 
 // @f4 0x142ba9750
 namespace ns_atexit_PerkBulletPenetration {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PerkBulletPenetration'
 
 extern char PerkBulletPenetration;
 void BGSDefaultObject_dtor(void *object);
@@ -3104,7 +3104,7 @@ void atexit_PerkBulletPenetration() { BGSDefaultObject_dtor(&PerkBulletPenetrati
 
 // @f4 0x142ba9760
 namespace ns_atexit_PerkImmuneCold {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PerkImmuneCold'
 
 extern char PerkImmuneCold;
 void BGSDefaultObject_dtor(void *object);
@@ -3114,7 +3114,7 @@ void atexit_PerkImmuneCold() { BGSDefaultObject_dtor(&PerkImmuneCold); }
 
 // @f4 0x142ba9770
 namespace ns_atexit_PerkImmuneFire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PerkImmuneFire'
 
 extern char PerkImmuneFire;
 void BGSDefaultObject_dtor(void *object);
@@ -3123,7 +3123,7 @@ void atexit_PerkImmuneFire() { BGSDefaultObject_dtor(&PerkImmuneFire); }
 }   // namespace ns_atexit_PerkImmuneFire
 
 // @f4 0x142ba9780
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PerkImmunePoison'
 
 extern char PerkImmunePoison;
 void BGSDefaultObject_dtor(void *object);
@@ -3132,7 +3132,7 @@ void atexit_PerkImmunePoison() { BGSDefaultObject_dtor(&PerkImmunePoison); }
 
 // @f4 0x142ba9790
 namespace ns_atexit_PerkImmuneRadiation {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PerkImmuneRadiation'
 
 extern char PerkImmuneRadiation;
 void BGSDefaultObject_dtor(void *object);
@@ -3142,7 +3142,7 @@ void atexit_PerkImmuneRadiation() { BGSDefaultObject_dtor(&PerkImmuneRadiation);
 
 // @f4 0x142ba97a0
 namespace ns_atexit_PipboyClean {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyClean'
 
 extern char PipboyClean;
 void BGSDefaultObject_dtor(void *object);
@@ -3152,7 +3152,7 @@ void atexit_PipboyClean() { BGSDefaultObject_dtor(&PipboyClean); }
 
 // @f4 0x142ba97b0
 namespace ns_atexit_PipboyDusty {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyDusty'
 
 extern char PipboyDusty;
 void BGSDefaultObject_dtor(void *object);
@@ -3162,7 +3162,7 @@ void atexit_PipboyDusty() { BGSDefaultObject_dtor(&PipboyDusty); }
 
 // @f4 0x142ba97c0
 namespace ns_atexit_Pipfall_HolotapeGame_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::Pipfall_HolotapeGame_DO'
 
 extern char Pipfall_HolotapeGame_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3172,7 +3172,7 @@ void atexit_Pipfall_HolotapeGame_DO() { BGSDefaultObject_dtor(&Pipfall_HolotapeG
 
 // @f4 0x142ba97d0
 namespace ns_atexit_PlayAnimOnActivateKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PlayAnimOnActivateKeyword'
 
 extern char PlayAnimOnActivateKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -3182,7 +3182,7 @@ void atexit_PlayAnimOnActivateKeyword() { BGSDefaultObject_dtor(&PlayAnimOnActiv
 
 // @f4 0x142ba97e0
 namespace ns_atexit_PlayerCannotEquipKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PlayerCannotEquipKeyword'
 
 extern char PlayerCannotEquipKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -3192,7 +3192,7 @@ void atexit_PlayerCannotEquipKeyword() { BGSDefaultObject_dtor(&PlayerCannotEqui
 
 // @f4 0x142ba97f0
 namespace ns_atexit_RadAwayObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RadAwayObject'
 
 extern char RadAwayObject;
 void BGSDefaultObject_dtor(void *object);
@@ -3201,7 +3201,7 @@ void atexit_RadAwayObject() { BGSDefaultObject_dtor(&RadAwayObject); }
 }   // namespace ns_atexit_RadAwayObject
 
 // @f4 0x142ba9800
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RadXObject'
 
 extern char RadXObject;
 void BGSDefaultObject_dtor(void *object);
@@ -3210,7 +3210,7 @@ void atexit_RadXObject() { BGSDefaultObject_dtor(&RadXObject); }
 
 // @f4 0x142ba9810
 namespace ns_atexit_RedMenace_HolotapeGame_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::RedMenace_HolotapeGame_DO'
 
 extern char RedMenace_HolotapeGame_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3220,7 +3220,7 @@ void atexit_RedMenace_HolotapeGame_DO() { BGSDefaultObject_dtor(&RedMenace_Holot
 
 // @f4 0x142ba9820
 namespace ns_atexit_RepairKitObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RepairKitObject'
 
 extern char RepairKitObject;
 void BGSDefaultObject_dtor(void *object);
@@ -3230,7 +3230,7 @@ void atexit_RepairKitObject() { BGSDefaultObject_dtor(&RepairKitObject); }
 
 // @f4 0x142ba9830
 namespace ns_atexit_RobotModMenuBaseBot {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RobotModMenuBaseBot'
 
 extern char RobotModMenuBaseBot;
 void BGSDefaultObject_dtor(void *object);
@@ -3240,7 +3240,7 @@ void atexit_RobotModMenuBaseBot() { BGSDefaultObject_dtor(&RobotModMenuBaseBot);
 
 // @f4 0x142ba9840
 namespace ns_atexit_RobotWorkBench_Codsworth {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RobotWorkBench_Codsworth'
 
 extern char RobotWorkBench_Codsworth;
 void BGSDefaultObject_dtor(void *object);
@@ -3250,7 +3250,7 @@ void atexit_RobotWorkBench_Codsworth() { BGSDefaultObject_dtor(&RobotWorkBench_C
 
 // @f4 0x142ba9850
 namespace ns_atexit_RobotWorkBench_CodsworthOriginalModList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RobotWorkBench_CodsworthOriginalModList'
 
 extern char RobotWorkBench_CodsworthOriginalModList;
 void BGSDefaultObject_dtor(void *object);
@@ -3260,7 +3260,7 @@ void atexit_RobotWorkBench_CodsworthOriginalModList() { BGSDefaultObject_dtor(&R
 
 // @f4 0x142ba9860
 namespace ns_atexit_RobotWorkBench_CodsworthReplacementModList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RobotWorkBench_CodsworthReplacementModList'
 
 extern char RobotWorkBench_CodsworthReplacementModList;
 void BGSDefaultObject_dtor(void *object);
@@ -3270,7 +3270,7 @@ void atexit_RobotWorkBench_CodsworthReplacementModList() { BGSDefaultObject_dtor
 
 // @f4 0x142ba9870
 namespace ns_atexit_RobotWorkBench_Curie {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RobotWorkBench_Curie'
 
 extern char RobotWorkBench_Curie;
 void BGSDefaultObject_dtor(void *object);
@@ -3279,7 +3279,7 @@ void atexit_RobotWorkBench_Curie() { BGSDefaultObject_dtor(&RobotWorkBench_Curie
 }   // namespace ns_atexit_RobotWorkBench_Curie
 
 // @f4 0x142ba9880
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RobotWorkBench_CurieOriginalModList'
 
 extern char RobotWorkBench_CurieOriginalModList;
 void BGSDefaultObject_dtor(void *object);
@@ -3288,7 +3288,7 @@ void atexit_RobotWorkBench_CurieOriginalModList() { BGSDefaultObject_dtor(&Robot
 
 // @f4 0x142ba9890
 namespace ns_atexit_RobotWorkBench_CurieReplacementModList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RobotWorkBench_CurieReplacementModList'
 
 extern char RobotWorkBench_CurieReplacementModList;
 void BGSDefaultObject_dtor(void *object);
@@ -3298,7 +3298,7 @@ void atexit_RobotWorkBench_CurieReplacementModList() { BGSDefaultObject_dtor(&Ro
 
 // @f4 0x142ba98a0
 namespace ns_atexit_RobotWorkBench_DefaultBotRecipe {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RobotWorkBench_DefaultBotRecipe'
 
 extern char RobotWorkBench_DefaultBotRecipe;
 void BGSDefaultObject_dtor(void *object);
@@ -3308,7 +3308,7 @@ void atexit_RobotWorkBench_DefaultBotRecipe() { BGSDefaultObject_dtor(&RobotWork
 
 // @f4 0x142ba98b0
 namespace ns_atexit_RobotWorkBench_EquipWeapFirstKeywordList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RobotWorkBench_EquipWeapFirstKeywordList'
 
 extern char RobotWorkBench_EquipWeapFirstKeywordList;
 void BGSDefaultObject_dtor(void *object);
@@ -3318,7 +3318,7 @@ void atexit_RobotWorkBench_EquipWeapFirstKeywordList() { BGSDefaultObject_dtor(&
 
 // @f4 0x142ba98c0
 namespace ns_atexit_RobotWorkBench_LegsKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RobotWorkBench_LegsKeyword'
 
 extern char RobotWorkBench_LegsKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -3328,7 +3328,7 @@ void atexit_RobotWorkBench_LegsKeyword() { BGSDefaultObject_dtor(&RobotWorkBench
 
 // @f4 0x142ba98d0
 namespace ns_atexit_RobotWorkBench_ModExclusionList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RobotWorkBench_ModExclusionList'
 
 extern char RobotWorkBench_ModExclusionList;
 void BGSDefaultObject_dtor(void *object);
@@ -3338,7 +3338,7 @@ void atexit_RobotWorkBench_ModExclusionList() { BGSDefaultObject_dtor(&RobotWork
 
 // @f4 0x142ba98e0
 namespace ns_atexit_RobotWorkBench_ModExclusionRemovalList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RobotWorkBench_ModExclusionRemovalList'
 
 extern char RobotWorkBench_ModExclusionRemovalList;
 void BGSDefaultObject_dtor(void *object);
@@ -3348,7 +3348,7 @@ void atexit_RobotWorkBench_ModExclusionRemovalList() { BGSDefaultObject_dtor(&Ro
 
 // @f4 0x142ba98f0
 namespace ns_atexit_RobotWorkBench_ModIndexAssignmentList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RobotWorkBench_ModIndexAssignmentList'
 
 extern char RobotWorkBench_ModIndexAssignmentList;
 void BGSDefaultObject_dtor(void *object);
@@ -3357,7 +3357,7 @@ void atexit_RobotWorkBench_ModIndexAssignmentList() { BGSDefaultObject_dtor(&Rob
 }   // namespace ns_atexit_RobotWorkBench_ModIndexAssignmentList
 
 // @f4 0x142ba9900
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RobotWorkBench_ModIndexPrefixLists'
 
 extern char RobotWorkBench_ModIndexPrefixLists;
 void BGSDefaultObject_dtor(void *object);
@@ -3366,7 +3366,7 @@ void atexit_RobotWorkBench_ModIndexPrefixLists() { BGSDefaultObject_dtor(&RobotW
 
 // @f4 0x142ba9910
 namespace ns_atexit_RobotWorkBench_ModIndexPrefix_ModSlotOnly {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RobotWorkBench_ModIndexPrefix_ModSlotOnly'
 
 extern char RobotWorkBench_ModIndexPrefix_ModSlotOnly;
 void BGSDefaultObject_dtor(void *object);
@@ -3376,7 +3376,7 @@ void atexit_RobotWorkBench_ModIndexPrefix_ModSlotOnly() { BGSDefaultObject_dtor(
 
 // @f4 0x142ba9920
 namespace ns_atexit_RobotWorkBench_ModRaceChangeList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RobotWorkBench_ModRaceChangeList'
 
 extern char RobotWorkBench_ModRaceChangeList;
 void BGSDefaultObject_dtor(void *object);
@@ -3386,7 +3386,7 @@ void atexit_RobotWorkBench_ModRaceChangeList() { BGSDefaultObject_dtor(&RobotWor
 
 // @f4 0x142ba9930
 namespace ns_atexit_RobotWorkBench_RaceChangeList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RobotWorkBench_RaceChangeList'
 
 extern char RobotWorkBench_RaceChangeList;
 void BGSDefaultObject_dtor(void *object);
@@ -3396,7 +3396,7 @@ void atexit_RobotWorkBench_RaceChangeList() { BGSDefaultObject_dtor(&RobotWorkBe
 
 // @f4 0x142ba9940
 namespace ns_atexit_RobotWorkBench_SlotSubLists {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RobotWorkBench_SlotSubLists'
 
 extern char RobotWorkBench_SlotSubLists;
 void BGSDefaultObject_dtor(void *object);
@@ -3406,7 +3406,7 @@ void atexit_RobotWorkBench_SlotSubLists() { BGSDefaultObject_dtor(&RobotWorkBenc
 
 // @f4 0x142ba9950
 namespace ns_atexit_RobotWorkBench_TopSlotList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RobotWorkBench_TopSlotList'
 
 extern char RobotWorkBench_TopSlotList;
 void BGSDefaultObject_dtor(void *object);
@@ -3416,7 +3416,7 @@ void atexit_RobotWorkBench_TopSlotList() { BGSDefaultObject_dtor(&RobotWorkBench
 
 // @f4 0x142ba9960
 namespace ns_atexit_RobotWorkBench_TorsoKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RobotWorkBench_TorsoKeyword'
 
 extern char RobotWorkBench_TorsoKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -3426,7 +3426,7 @@ void atexit_RobotWorkBench_TorsoKeyword() { BGSDefaultObject_dtor(&RobotWorkBenc
 
 // @f4 0x142ba9970
 namespace ns_atexit_ShowWornItemsKeyword_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ShowWornItemsKeyword_DO'
 
 extern char ShowWornItemsKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3435,7 +3435,7 @@ void atexit_ShowWornItemsKeyword_DO() { BGSDefaultObject_dtor(&ShowWornItemsKeyw
 }   // namespace ns_atexit_ShowWornItemsKeyword_DO
 
 // @f4 0x142ba9980
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'StealthBoyObject'
 
 extern char StealthBoyObject;
 void BGSDefaultObject_dtor(void *object);
@@ -3444,7 +3444,7 @@ void atexit_StealthBoyObject() { BGSDefaultObject_dtor(&StealthBoyObject); }
 
 // @f4 0x142ba9990
 namespace ns_atexit_StimpakObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'StimpakObject'
 
 extern char StimpakObject;
 void BGSDefaultObject_dtor(void *object);
@@ -3454,7 +3454,7 @@ void atexit_StimpakObject() { BGSDefaultObject_dtor(&StimpakObject); }
 
 // @f4 0x142ba99a0
 namespace ns_atexit_SuperStimpakObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'SuperStimpakObject'
 
 extern char SuperStimpakObject;
 void BGSDefaultObject_dtor(void *object);
@@ -3464,7 +3464,7 @@ void atexit_SuperStimpakObject() { BGSDefaultObject_dtor(&SuperStimpakObject); }
 
 // @f4 0x142ba99b0
 namespace ns_atexit_UltraLegendaryObject_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UltraLegendaryObject_DO'
 
 extern char UltraLegendaryObject_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3474,7 +3474,7 @@ void atexit_UltraLegendaryObject_DO() { BGSDefaultObject_dtor(&UltraLegendaryObj
 
 // @f4 0x142ba99c0
 namespace ns_atexit_UnarmedPlayerWeapon_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UnarmedPlayerWeapon_DO'
 
 extern char UnarmedPlayerWeapon_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3484,7 +3484,7 @@ void atexit_UnarmedPlayerWeapon_DO() { BGSDefaultObject_dtor(&UnarmedPlayerWeapo
 
 // @f4 0x142ba99d0
 namespace ns_atexit_UnscrappableObject_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UnscrappableObject_DO'
 
 extern char UnscrappableObject_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3494,7 +3494,7 @@ void atexit_UnscrappableObject_DO() { BGSDefaultObject_dtor(&UnscrappableObject_
 
 // @f4 0x142ba99e0
 namespace ns_atexit_VATSApplyCriticalImageSpaceModifier {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'VATSApplyCriticalImageSpaceModifier'
 
 extern char VATSApplyCriticalImageSpaceModifier;
 void BGSDefaultObject_dtor(void *object);
@@ -3504,7 +3504,7 @@ void atexit_VATSApplyCriticalImageSpaceModifier() { BGSDefaultObject_dtor(&VATSA
 
 // @f4 0x142ba99f0
 namespace ns_atexit_VATSCriticalButtonImageSpaceModifier {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'VATSCriticalButtonImageSpaceModifier'
 
 extern char VATSCriticalButtonImageSpaceModifier;
 void BGSDefaultObject_dtor(void *object);
@@ -3513,7 +3513,7 @@ void atexit_VATSCriticalButtonImageSpaceModifier() { BGSDefaultObject_dtor(&VATS
 }   // namespace ns_atexit_VATSCriticalButtonImageSpaceModifier
 
 // @f4 0x142ba9a00
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'VATSGlassOccludeMaterial'
 
 extern char VATSGlassOccludeMaterial;
 void BGSDefaultObject_dtor(void *object);
@@ -3522,7 +3522,7 @@ void atexit_VATSGlassOccludeMaterial() { BGSDefaultObject_dtor(&VATSGlassOcclude
 
 // @f4 0x142ba9a10
 namespace ns_atexit_VATSLongBurstKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'VATSLongBurstKeyword'
 
 extern char VATSLongBurstKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -3532,7 +3532,7 @@ void atexit_VATSLongBurstKeyword() { BGSDefaultObject_dtor(&VATSLongBurstKeyword
 
 // @f4 0x142ba9a20
 namespace ns_atexit_VATSMenuImageSpaceModifier {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'VATSMenuImageSpaceModifier'
 
 extern char VATSMenuImageSpaceModifier;
 void BGSDefaultObject_dtor(void *object);
@@ -3542,7 +3542,7 @@ void atexit_VATSMenuImageSpaceModifier() { BGSDefaultObject_dtor(&VATSMenuImageS
 
 // @f4 0x142ba9a30
 namespace ns_atexit_VATSMysteriousStranger {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'VATSMysteriousStranger'
 
 extern char VATSMysteriousStranger;
 void BGSDefaultObject_dtor(void *object);
@@ -3552,7 +3552,7 @@ void atexit_VATSMysteriousStranger() { BGSDefaultObject_dtor(&VATSMysteriousStra
 
 // @f4 0x142ba9a40
 namespace ns_atexit_VATSMysteriousStrangerPerk {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'VATSMysteriousStrangerPerk'
 
 extern char VATSMysteriousStrangerPerk;
 void BGSDefaultObject_dtor(void *object);
@@ -3562,7 +3562,7 @@ void atexit_VATSMysteriousStrangerPerk() { BGSDefaultObject_dtor(&VATSMysterious
 
 // @f4 0x142ba9a50
 namespace ns_atexit_VATSMysteriousStrangerSoundCategorySnapshot {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'VATSMysteriousStrangerSoundCategorySnapshot'
 
 extern char VATSMysteriousStrangerSoundCategorySnapshot;
 void BGSDefaultObject_dtor(void *object);
@@ -3572,7 +3572,7 @@ void atexit_VATSMysteriousStrangerSoundCategorySnapshot() { BGSDefaultObject_dto
 
 // @f4 0x142ba9a60
 namespace ns_atexit_VATSRestrictedTarget_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'VATSRestrictedTarget_DO'
 
 extern char VATSRestrictedTarget_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3582,7 +3582,7 @@ void atexit_VATSRestrictedTarget_DO() { BGSDefaultObject_dtor(&VATSRestrictedTar
 
 // @f4 0x142ba9a70
 namespace ns_atexit_VATSWeakSpotPerk {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'VATSWeakSpotPerk'
 
 extern char VATSWeakSpotPerk;
 void BGSDefaultObject_dtor(void *object);
@@ -3591,7 +3591,7 @@ void atexit_VATSWeakSpotPerk() { BGSDefaultObject_dtor(&VATSWeakSpotPerk); }
 }   // namespace ns_atexit_VATSWeakSpotPerk
 
 // @f4 0x142ba9a80
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'VaultSuit_DO'
 
 extern char VaultSuit_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3600,7 +3600,7 @@ void atexit_VaultSuit_DO() { BGSDefaultObject_dtor(&VaultSuit_DO); }
 
 // @f4 0x142ba9a90
 namespace ns_atexit_WorkbenchScrappableKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkbenchScrappableKeyword'
 
 extern char WorkbenchScrappableKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -3610,7 +3610,7 @@ void atexit_WorkbenchScrappableKeyword() { BGSDefaultObject_dtor(&WorkbenchScrap
 
 // @f4 0x142ba9aa0
 namespace ns_atexit_WorkshopBonusHappiness_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopBonusHappiness_DO'
 
 extern char WorkshopBonusHappiness_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3620,7 +3620,7 @@ void atexit_WorkshopBonusHappiness_DO() { BGSDefaultObject_dtor(&WorkshopBonusHa
 
 // @f4 0x142ba9ab0
 namespace ns_atexit_WorkshopHappiness_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopHappiness_DO'
 
 extern char WorkshopHappiness_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3630,7 +3630,7 @@ void atexit_WorkshopHappiness_DO() { BGSDefaultObject_dtor(&WorkshopHappiness_DO
 
 // @f4 0x142ba9ac0
 namespace ns_atexit_WorkshopLocRefType_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopLocRefType_DO'
 
 extern char WorkshopLocRefType_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3640,7 +3640,7 @@ void atexit_WorkshopLocRefType_DO() { BGSDefaultObject_dtor(&WorkshopLocRefType_
 
 // @f4 0x142ba9ad0
 namespace ns_atexit_WorkshopPopulationNoBed_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopPopulationNoBed_DO'
 
 extern char WorkshopPopulationNoBed_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3650,7 +3650,7 @@ void atexit_WorkshopPopulationNoBed_DO() { BGSDefaultObject_dtor(&WorkshopPopula
 
 // @f4 0x142ba9ae0
 namespace ns_atexit_WorkshopPopulation_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopPopulation_DO'
 
 extern char WorkshopPopulation_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3660,7 +3660,7 @@ void atexit_WorkshopPopulation_DO() { BGSDefaultObject_dtor(&WorkshopPopulation_
 
 // @f4 0x142ba9af0
 namespace ns_atexit_WorkshopRatingHappinessTarget_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopRatingHappinessTarget_DO'
 
 extern char WorkshopRatingHappinessTarget_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3669,7 +3669,7 @@ void atexit_WorkshopRatingHappinessTarget_DO() { BGSDefaultObject_dtor(&Workshop
 }   // namespace ns_atexit_WorkshopRatingHappinessTarget_DO
 
 // @f4 0x142ba9b00
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopRatingMissingFood_DO'
 
 extern char WorkshopRatingMissingFood_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3678,7 +3678,7 @@ void atexit_WorkshopRatingMissingFood_DO() { BGSDefaultObject_dtor(&WorkshopRati
 
 // @f4 0x142ba9b10
 namespace ns_atexit_WorkshopRatingMissingWater_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopRatingMissingWater_DO'
 
 extern char WorkshopRatingMissingWater_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3688,7 +3688,7 @@ void atexit_WorkshopRatingMissingWater_DO() { BGSDefaultObject_dtor(&WorkshopRat
 
 // @f4 0x142ba9b20
 namespace ns_atexit_ZetaInvaders_HolotapeGame_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ZetaInvaders_HolotapeGame_DO'
 
 extern char ZetaInvaders_HolotapeGame_DO;
 void BGSDefaultObject_dtor(void *object);

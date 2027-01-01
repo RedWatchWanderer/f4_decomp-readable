@@ -180,17 +180,17 @@ struct NiCloningProcess {
     CloneMap cloneMap;  // +0x08
 };
 
-struct Owner {
+struct NiPSysVolumeEmitter {
     char pad00[0x70];
     NiObject* m_pkEmitterObj; // +0x70
 };
 
-void NiPSysVolumeEmitter_ProcessClone(Owner* self, NiCloningProcess* cloning)
+void NiPSysVolumeEmitter_ProcessClone(NiPSysVolumeEmitter* self, NiCloningProcess* cloning)
 {
     NiPSysModifier_ProcessClone((NiObject*)self, cloning);
     NiObject* clone = 0;
     cloning->cloneMap.Lookup((NiObject*)self, clone);
-    Owner* dest = (Owner*)clone;
+    NiPSysVolumeEmitter* dest = (NiPSysVolumeEmitter*)clone;
     if (self->m_pkEmitterObj) {
         NiObject* fieldClone;
         bool cloned = cloning->cloneMap.Lookup(self->m_pkEmitterObj, fieldClone);

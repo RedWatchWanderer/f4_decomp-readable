@@ -191,11 +191,11 @@ void Scaleform_DelegatedFile_Read(Object* apArg1)
 
 // @f4 0x14219aef0  Scaleform/kernel/sf_allocator.h:158
 namespace ns_Scaleform_AllocatorBaseLH_328_Realloc {
-extern int64_t * Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_AllocatorBaseLH_328_Realloc(uint64_t p,uint64_t newSize, const char*, unsigned int)
+void* Scaleform_AllocatorBaseLH_328_Realloc(uint64_t p,uint64_t newSize, const char*, unsigned int)
 {
-                     ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Realloc((void *)p, (uint64_t)(newSize));
+                     return Scaleform_Memory_pGlobalHeap->Realloc((void *)p, (uint64_t)(newSize));
 }
 }   // namespace ns_Scaleform_AllocatorBaseLH_328_Realloc
 
@@ -10313,7 +10313,7 @@ void Scaleform_GFx_AS3_Classes_fl_Domain_currentDomainGet(uint8_t* self, uint8_t
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_Domain_currentDomainGet
 
 // @f4 0x1421a4600  Scaleform/gfx/as3/obj/as3_obj_date.cpp:516
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl::Date::dateGet
 void Scaleform_GFx_AS3_Instances_fl_Date_AS3getDate();
 
 void Scaleform_GFx_AS3_Instances_fl_Date_dateGet(void)
@@ -10452,7 +10452,7 @@ void Date::dateUTCSet(const Value&, double value)
 
 // @f4 0x1421a46c0  Scaleform/gfx/as3/obj/as3_obj_date.cpp:692
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_dayGet {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl::Date::dayGet
 void Scaleform_GFx_AS3_Instances_fl_Date_AS3getDay();
 
 void Scaleform_GFx_AS3_Instances_fl_Date_dayGet(void)
@@ -10462,7 +10462,7 @@ void Scaleform_GFx_AS3_Instances_fl_Date_dayGet(void)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_dayGet
 
 // @f4 0x1421a46d0  Scaleform/gfx/as3/obj/as3_obj_date.cpp:698
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl::Date::dayUTCGet
 void Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCDay();
 
 void Scaleform_GFx_AS3_Instances_fl_Date_dayUTCGet(void)
@@ -10871,7 +10871,7 @@ namespace Scaleform
 
 // @f4 0x1421a4ad0  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:4889
 namespace ns_Scaleform_GFx_AS3_Classes_fl_XML_defaultSettings {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Classes::fl::XML::defaultSettings
 void Scaleform_GFx_AS3_Classes_fl_XML_AS3defaultSettings();
 
 void Scaleform_GFx_AS3_Classes_fl_XML_defaultSettings(void)
@@ -10961,7 +10961,7 @@ struct GlobalObjectCPP { char pad00[0x28]; Scaleform_GFx_AS3_SPtr_Scaleform_GFx_
 
 // src: PC_PDB_2019 0x1421a4be0 (declaration types; members are read and written at byte offsets)
 
-extern uint64_t Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 uint8_t* Scaleform_String_ctor_SF_String_2(uint8_t*);
 ASStringNode* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(uint8_t*, uint8_t*, uint64_t);
 void Scaleform_GFx_ASStringNode_ReleaseNode(uint8_t*);
@@ -10992,9 +10992,9 @@ void Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_encodeURIComponent(GlobalObj
     if ((t9 - 1) == 0) {
         Scaleform_GFx_ASStringNode_ReleaseNode(reinterpret_cast<uint8_t*>(uint));
     }
-    uint64_t t10 = h8;
-    if (_InterlockedDecrement((long*)((uint8_t*)(uint8_t*)(t10 & 0xfffffffffffffffcull) + 0x8)) == 0) {
-        ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)(t10 & 0xfffffffffffffffcull));
+    uint64_t    t10 = h8;
+    if(_InterlockedDecrement((long*)((uint8_t*)(uint8_t*)(t10 & 0xfffffffffffffffcull) + 0x8)) == 0) {
+        Scaleform_Memory_pGlobalHeap->Free((void *)(t10 & 0xfffffffffffffffcull));
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_encodeURIComponent
@@ -11088,7 +11088,7 @@ void Scaleform_GFx_AS3_Classes_fl_Math_floor(void* pThis, double& result, double
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_Math_floor
 
 // @f4 0x1421a5260  Scaleform/gfx/as3/obj/as3_obj_string.cpp:1154
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Classes::fl::String::fromCharCode
 void Scaleform_GFx_AS3_Classes_fl_String_AS3fromCharCode();
 
 void Scaleform_GFx_AS3_Classes_fl_String_fromCharCode(void)
@@ -11098,7 +11098,7 @@ void Scaleform_GFx_AS3_Classes_fl_String_fromCharCode(void)
 
 // @f4 0x1421a5390  Scaleform/gfx/as3/obj/as3_obj_date.cpp:490
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_fullYearGet {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl::Date::fullYearGet
 void Scaleform_GFx_AS3_Instances_fl_Date_AS3getFullYear();
 
 void Scaleform_GFx_AS3_Instances_fl_Date_fullYearGet(void)
@@ -11705,7 +11705,7 @@ void RegExp::globalGet(bool& result)
 
 // @f4 0x1421a58a0  Scaleform/gfx/as3/obj/as3_obj_date.cpp:529
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_hoursGet {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl::Date::hoursGet
 void Scaleform_GFx_AS3_Instances_fl_Date_AS3getHours();
 
 void Scaleform_GFx_AS3_Instances_fl_Date_hoursGet(void)
@@ -11726,7 +11726,7 @@ void Scaleform_GFx_AS3_Instances_fl_Date_hoursSet(void* self, double value, doub
 
 // @f4 0x1421a58f0  Scaleform/gfx/as3/obj/as3_obj_date.cpp:620
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_hoursUTCGet {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl::Date::hoursUTCGet
 void Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCHours();
 
 void Scaleform_GFx_AS3_Instances_fl_Date_hoursUTCGet(void)
@@ -14490,7 +14490,7 @@ void QName::localNameGet(ASStringNode** result)
 
 // @f4 0x1421a6690  Scaleform/gfx/as3/obj/as3_obj_date.cpp:568
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_millisecondsGet {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl::Date::millisecondsGet
 void Scaleform_GFx_AS3_Instances_fl_Date_AS3getMilliseconds();
 
 void Scaleform_GFx_AS3_Instances_fl_Date_millisecondsGet(void)
@@ -14568,7 +14568,7 @@ void Scaleform_GFx_AS3_Instances_fl_Date_millisecondsUTCSet(Scaleform::GFx::AS3:
 
 // @f4 0x1421a68a0  Scaleform/gfx/as3/obj/as3_obj_date.cpp:542
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_minutesGet {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl::Date::minutesGet
 void Scaleform_GFx_AS3_Instances_fl_Date_AS3getMinutes();
 
 void Scaleform_GFx_AS3_Instances_fl_Date_minutesGet(void)
@@ -14605,7 +14605,7 @@ void Scaleform::GFx::AS3::Instances::fl::Date::minutesSet(const Value& result, d
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_minutesSet
 
 // @f4 0x1421a68f0  Scaleform/gfx/as3/obj/as3_obj_date.cpp:633
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl::Date::minutesUTCGet
 void Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCMinutes();
 
 void Scaleform_GFx_AS3_Instances_fl_Date_minutesUTCGet(void)
@@ -14639,7 +14639,7 @@ void Scaleform_GFx_AS3_Instances_fl_Date_minutesUTCSet(Scaleform::GFx::AS3::Inst
 
 // @f4 0x1421a6910  Scaleform/gfx/as3/obj/as3_obj_date.cpp:503
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_monthGet {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl::Date::monthGet
 void Scaleform_GFx_AS3_Instances_fl_Date_AS3getMonth();
 
 void Scaleform_GFx_AS3_Instances_fl_Date_monthGet(void)
@@ -15247,7 +15247,7 @@ void Math_1a7040::pow(double& result, double x, double y)
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_Math_pow
 
 // @f4 0x1421a70c0  Scaleform/gfx/as3/obj/as3_obj_global.cpp:826
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl::GlobalObjectCPP::print
 void Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_trace();
 
 void Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_print(void)
@@ -15547,7 +15547,7 @@ void XMLList::prototypeGet(Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl
 
 // @f4 0x1421a7330  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:3484
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_prototypeSet {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl::XML::prototypeSet
 
 void Scaleform_GFx_AS3_Instances_fl_XML_prototypeSet()
 {
@@ -15555,7 +15555,7 @@ void Scaleform_GFx_AS3_Instances_fl_XML_prototypeSet()
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_prototypeSet
 
 // @f4 0x1421a7340  Scaleform/gfx/as3/obj/as3_obj_xmllist.cpp:135
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl::XMLList::prototypeSet
 
 void Scaleform_GFx_AS3_Instances_fl_XMLList_prototypeSet()
 {
@@ -15685,7 +15685,7 @@ void Math::round(double& result, double x)
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_Math_round
 
 // @f4 0x1421a7460  Scaleform/gfx/as3/obj/as3_obj_date.cpp:555
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl::Date::secondsGet
 void Scaleform_GFx_AS3_Instances_fl_Date_AS3getSeconds();
 
 void Scaleform_GFx_AS3_Instances_fl_Date_secondsGet(void)
@@ -15731,7 +15731,7 @@ namespace Scaleform
 
 // @f4 0x1421a74b0  Scaleform/gfx/as3/obj/as3_obj_date.cpp:646
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_secondsUTCGet {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl::Date::secondsUTCGet
 void Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCSeconds();
 
 void Scaleform_GFx_AS3_Instances_fl_Date_secondsUTCGet(void)
@@ -16899,7 +16899,7 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
 }   // namespace ns_Scaleform_HashSetBase_setRawCapacity_Value_HashFunctor_AllocatorGH
 
 // @f4 0x1421a7bd0  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:4868
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Classes::fl::XML::setSettings
 void Scaleform_GFx_AS3_Classes_fl_XML_AS3setSettings();
 
 void Scaleform_GFx_AS3_Classes_fl_XML_setSettings(void)
@@ -16909,7 +16909,7 @@ void Scaleform_GFx_AS3_Classes_fl_XML_setSettings(void)
 
 // @f4 0x1421a7d50  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:4826
 namespace ns_Scaleform_GFx_AS3_Classes_fl_XML_settings {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Classes::fl::XML::settings
 void Scaleform_GFx_AS3_Classes_fl_XML_AS3settings();
 
 void Scaleform_GFx_AS3_Classes_fl_XML_settings(void)
@@ -17272,7 +17272,7 @@ void Date::SetTimeClip(void*, double value) {
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_timeSet
 
 // @f4 0x1421a7fa0  Scaleform/gfx/as3/obj/as3_obj_date.cpp:686
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl::Date::timezoneOffsetGet
 void Scaleform_GFx_AS3_Instances_fl_Date_AS3getTimezoneOffset();
 
 void Scaleform_GFx_AS3_Instances_fl_Date_timezoneOffsetGet(void)
@@ -17294,7 +17294,7 @@ double Scaleform_GFx_AS3_Instances_fl_toInt(double value)
 namespace ns_Scaleform_GFx_AS3_Instances_fl_RegExp_toStringProto {
 struct RefCounted;
 
-struct LocalRefCounted {
+struct Scaleform_GFx_ASStringNode {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -17307,17 +17307,17 @@ struct Value {
     void* unk10;
 };
 
-void* Scaleform_GFx_AS3_Instances_fl_RegExp_ToString(void* source, LocalRefCounted** out);
+void* Scaleform_GFx_AS3_Instances_fl_RegExp_ToString(void* source, Scaleform_GFx_ASStringNode** out);
 void Scaleform_GFx_AS3_Value_Assign_ASString(void* context, void* value);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted*);
 
 void Scaleform_GFx_AS3_Instances_fl_RegExp_toStringProto(void* ti, void* vm, Value* source, void* result, unsigned int argc,
     const Scaleform::GFx::AS3::Value* argv)
 {
-    LocalRefCounted* local;
+    Scaleform_GFx_ASStringNode* local;
     void* value = Scaleform_GFx_AS3_Instances_fl_RegExp_ToString(source->unk10, &local);
     Scaleform_GFx_AS3_Value_Assign_ASString(result, value);
-    LocalRefCounted* object = local;
+    Scaleform_GFx_ASStringNode* object = local;
     if (--object->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefCounted*)object);
 }
@@ -18144,7 +18144,7 @@ void* Scaleform_GFx_AS3_Instances_fl_Array_AS3reverse();
 
 extern HavokCreateEntry Scaleform_GFx_AS3_ThunkFunc0_Method_Array_5;
 
-// src: reasoned name (static initializer storing a create function and cleared flags)
+// Original: dynamic initializer for 'Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Instances::fl::Array,5,Scaleform::GFx::AS3::SPtr<Scaleform::GFx:...'. src: reasoned name (static initializer storing a create function and cleared flags)
 void InitHavokCreateEntry()
 {
     HavokCreateEntry entry = {Scaleform_GFx_AS3_Instances_fl_Array_AS3reverse, HavokCreateFlags()};
@@ -19202,7 +19202,7 @@ void* Scaleform_GFx_AS3_Instances_fl_RegExp_sourceGet_ASString();
 
 extern HavokCreateEntry Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_0;
 
-// src: reasoned name (static initializer storing a create function and cleared flags)
+// Original: dynamic initializer for 'Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Instances::fl::RegExp,0,Scaleform::GFx::ASString>::Method'. src: reasoned name (static initializer storing a create function and cleared flags)
 void init_Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_0()
 {
     HavokCreateEntry entry = {Scaleform_GFx_AS3_Instances_fl_RegExp_sourceGet_ASString, HavokCreateFlags()};

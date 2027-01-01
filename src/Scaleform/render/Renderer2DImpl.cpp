@@ -1536,7 +1536,7 @@ void Renderer2DImpl::EntryFlush(ContextImpl::Entry* p)
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_EntryFlush
 
 // @f4 0x142324ed0  Scaleform/render/Render_Context.h:498
-// Scaleform_Render_ContextImpl_RenderNotify_ServiceCommand_Execute: calls virtual function 3 of the object held at +0x10.
+// Scaleform_Render_ContextImpl_RenderNotify_ServiceCommand_Execute: calls ServiceQueues of the object held at +0x10.
 // src: reasoned (name unknown)
 class RenderNotify {
 public:
@@ -1561,7 +1561,7 @@ void ServiceCommand::Scaleform_Render_ContextImpl_RenderNotify_ServiceCommand_Ex
 
 // @f4 0x142324ee0  Scaleform/render/Renderer2DImpl.cpp:99
 namespace ns_Scaleform_Render_Renderer2DImpl_FinishFrame {
-// Scaleform_Render_Renderer2DImpl_FinishFrame: calls virtual function 7 of the object held at +0x50.
+// Scaleform_Render_Renderer2DImpl_FinishFrame: calls FinishFrame of the object held at +0x50.
 // src: reasoned (name unknown)
 class HAL {
 public:

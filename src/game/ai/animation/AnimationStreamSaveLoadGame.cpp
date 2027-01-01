@@ -41,12 +41,12 @@ struct AnimationStreamLoadGame {
     uint64_t unk00;  // 00
     BGSLoadGameBuffer* apLoadGameBuffer;  // 08
 
-    void AnimationStreamLoadGame_DoGetVersion();
+    unsigned char AnimationStreamLoadGame_DoGetVersion();
 };
 
-void AnimationStreamLoadGame::AnimationStreamLoadGame_DoGetVersion()
+unsigned char AnimationStreamLoadGame::AnimationStreamLoadGame_DoGetVersion()
 {
-    apLoadGameBuffer->GetVersion();
+    return apLoadGameBuffer->GetVersion();
 }
 }   // namespace ns_AnimationStreamLoadGame_DoGetVersion
 
@@ -508,7 +508,7 @@ bool AnimationStreamSaveGame::WriteImpl(const uint16_t& arsInt)
 
 // @f4 0x140f8fe90  game/ai/animation/AnimationStreamSaveLoadGame.cpp:216
 namespace ns_AnimationStreamSaveGame_WriteImpl_uchar {
-// The growing byte buffer.  src: reasoned name
+// The growing byte buffer.  src: PDB 1.10.155 (name)
 struct BGSSaveGameBuffer {
     char pad00[0x08];
     uint8_t* Buffer;       // +0x08
@@ -516,7 +516,7 @@ struct BGSSaveGameBuffer {
     uint32_t iBufferPosition;      // +0x14
 };
 
-// The owner of the buffer.  src: reasoned name
+// The owner of the buffer.  src: PDB 1.10.155 (name)
 struct AnimationStreamSaveGame {
     char pad00[0x08];
     BGSSaveGameBuffer* apSaveGameBuffer;  // +0x08
@@ -606,8 +606,8 @@ namespace BSResource
 {
     struct FileID
     {
-        unsigned int uiFile;   // name guessed: file name hash
-        unsigned int uiExt;    // name guessed: extension
+        unsigned int uiFile;   // src: PDB 1.10.155 (name): file name hash
+        unsigned int uiExt;    // src: PDB 1.10.155 (name): extension
     };
 
     struct ID : public FileID

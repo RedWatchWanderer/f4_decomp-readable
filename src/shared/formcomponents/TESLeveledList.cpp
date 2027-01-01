@@ -2879,22 +2879,24 @@ void BSTScatterTableKernel_NoOpFunctor_TESLeveledList()
 }
 
 // @f4 0x14015f650  shared/tesforms/objects/TESObjectWEAP.h:999
-struct TESObjectWEAP_QAddAmmoList_Item
+struct TESObjectWEAP {
+struct InstanceData
 {
     uint8_t unk00[0x60];
     void*    pNPCAddAmmoList; // 0x60
+};
 };
 
 // Reasoned: the item's value, or this object's default (0x1f8) without an item.
 struct TESObjectWEAP_QAddAmmoList_Owner
 {
-    void* TESObjectWEAP_QAddAmmoList(const TESObjectWEAP_QAddAmmoList_Item* item) const;
+    void* TESObjectWEAP_QAddAmmoList(const TESObjectWEAP::InstanceData* item) const;
 
     uint8_t unk000[0x1f8];
     void*    WeaponData_pNPCAddAmmoList; // 0x1f8
 };
 
-void* TESObjectWEAP_QAddAmmoList_Owner::TESObjectWEAP_QAddAmmoList(const TESObjectWEAP_QAddAmmoList_Item* item) const
+void* TESObjectWEAP_QAddAmmoList_Owner::TESObjectWEAP_QAddAmmoList(const TESObjectWEAP::InstanceData* item) const
 {
     if (item)
         return item->pNPCAddAmmoList;
@@ -3480,7 +3482,7 @@ extern "C" float vBS2HkScaleSC_TESLeveledList;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESLeveledList;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESLeveledList;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESLeveledList()
 {
     float v = fBS2HkScaleSC_TESLeveledList;
@@ -3496,7 +3498,7 @@ extern "C" float vHk2BSScaleSC_TESLeveledList;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESLeveledList;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESLeveledList;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESLeveledList()
 {
     float v = fHk2BSScaleSC_TESLeveledList;
@@ -3545,7 +3547,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 
 // @f4 0x142b57df0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList()
 {
@@ -3553,7 +3555,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledL
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList
 
 // @f4 0x142b57e00
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledList()
 {
@@ -3561,7 +3563,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledLi
 
 // @f4 0x142b57e10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList()
 {
@@ -3569,7 +3571,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList
 
 // @f4 0x142b57e20
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllSpecialChanceGlobalsMap'
 
 extern char AllSpecialChanceGlobalsMap_at_8;
 void BSTScatterTableBase_dtor_TESLeveledList(void *object);
@@ -3578,7 +3580,7 @@ void atexit_AllSpecialChanceGlobalsMap() { BSTScatterTableBase_dtor_TESLeveledLi
 
 // @f4 0x142b57e30
 namespace ns_atexit_EpicLootEpicKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'EpicLootEpicKeyword'
 
 extern char EpicLootEpicKeyword;
 void BGSDefaultObject_dtor(void *object);

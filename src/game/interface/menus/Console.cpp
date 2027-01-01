@@ -2262,21 +2262,21 @@ struct ForEachReferenceFunc {
 struct TES {
     char pad[0x18];
     GridCellArray* pGridCellA;
-    int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
+    int ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell);
 };
 
 extern "C" void* tes;
-extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(void* apGrid, ForEachReferenceFunc& arFunc);
+extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(void* apGrid, ForEachReferenceFunc& arFunc, TESObjectCELL*);
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_059ee313(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
+int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell) {
     int result;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes + 0x58);
     if (pInterior) {
         result = TESObjectCELL_ForEachReference_lambda_059ee313(pInterior, arFunc);
     } else {
-        result = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(pGridCellA, arFunc);
+        result = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(pGridCellA, arFunc, apStartCell);
         if (result == 1) {
             TESObjectCELL* pskyCell = TES_GetSkyCell(this);
             if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED)
@@ -3218,7 +3218,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 extern char ConsoleHotkeyManager_vftable[];
 extern char* BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// Original: (anonymous namespace)::ConsoleHotkeyManager::scalar deleting destructor. src: reasoned name (a short helper written out from its behaviour).
 char* ConsoleHotkeyManager_scalar_deleting_dtor(char* arg0, uint8_t arg1)
 {
     *reinterpret_cast<char**>(arg0) = ConsoleHotkeyManager_vftable;
@@ -4630,7 +4630,7 @@ void atexit_ConsoleMacroArray()
 
 // @f4 0x142bf0bf0
 namespace ns_atexit_UserEvents_QPickNext_PickNextStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QPickNext::PickNextStr'
 
 extern char UserEvents_QPickNext_PickNextStr;
 void BSFixedString_dtor(void *object);
@@ -4640,7 +4640,7 @@ void atexit_UserEvents_QPickNext_PickNextStr() { BSFixedString_dtor(&UserEvents_
 
 // @f4 0x142bf0c00
 namespace ns_atexit_UserEvents_QPickPrevious_PickPreviousStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QPickPrevious::PickPreviousStr'
 
 extern char UserEvents_QPickPrevious_PickPreviousStr;
 void BSFixedString_dtor(void *object);
@@ -4788,7 +4788,7 @@ public:
 
 extern SettingT<INISettingCollection> rConsoleHistoryTextColor;
 
-// Exit-time destructor of one INI setting; its name is not known yet.
+// Original: dynamic atexit destructor for '(anonymous namespace)::rConsoleHistoryTextColor'. Exit-time destructor of one INI setting.
 void atexit_rConsoleHistoryTextColor()
 {
     rConsoleHistoryTextColor.~SettingT();

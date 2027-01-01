@@ -226,7 +226,7 @@ void XML_SetCdataSectionHandler(Object* apThis, unsigned __int64 auiArg1, unsign
 }   // namespace ns_XML_SetCdataSectionHandler
 
 // @f4 0x142355c30
-// mov qword ptr [rcx + 0x90], rdx. // src: reasoned name
+// mov qword ptr [rcx + 0x90], rdx. // src: PDB 1.10.155 (name)
 
 void XML_SetStartCdataSectionHandler(void* self, void* a2, void* a3, void* a4)
 {

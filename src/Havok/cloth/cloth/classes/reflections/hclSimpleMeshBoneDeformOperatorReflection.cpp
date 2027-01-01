@@ -17,7 +17,7 @@ void cleanupLoadedObjecthclSimpleMeshBoneDeformOperatorTriangleBonePair()
 
 // @f4 0x141e00d80  Havok/cloth/cloth/classes/reflections/hclSimpleMeshBoneDeformOperatorReflection.cpp:126
 namespace ns_cleanupLoadedObjecthclSimpleMeshBoneDeformOperator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclSimpleMeshBoneDeformOperator;
 

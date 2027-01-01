@@ -191,11 +191,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -277,7 +281,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -421,7 +425,7 @@ bool BGSTextureSet::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -498,12 +502,12 @@ void BGSTextureSet_InitItemImpl(void)
 
 // @f4 0x1404c3560  shared/tesforms/gameplay/BGSTextureSet.cpp:284
 namespace ns_BGSTextureSet_UnClone3D {
-struct Form;
+struct BGSTextureSet;
 struct Reference;
 
 extern __declspec(thread) int32_t etMemContextS;
 
-void TESObject_ClearRequesterHandle(Form* form, Reference* reference);
+void TESObject_ClearRequesterHandle(BGSTextureSet* form, Reference* reference);
 
 struct AllocationContextScope
 {
@@ -521,7 +525,7 @@ struct AllocationContextScope
     }
 };
 
-void BGSTextureSet_UnClone3D(Form* form, Reference* apRequester)
+void BGSTextureSet_UnClone3D(BGSTextureSet* form, Reference* apRequester)
 {
     AllocationContextScope context;
     context.Enter(0x5c);
@@ -1625,7 +1629,7 @@ void init_sTextureSetFactory()
 
 // @f4 0x142b6c090
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTextureSet {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTextureSet()
 {
@@ -1634,7 +1638,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTextureS
 
 // @f4 0x142b6c0a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTextureSet {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTextureSet()
 {
@@ -1642,7 +1646,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTextureSe
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTextureSet
 
 // @f4 0x142b6c0b0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTextureSet()
 {

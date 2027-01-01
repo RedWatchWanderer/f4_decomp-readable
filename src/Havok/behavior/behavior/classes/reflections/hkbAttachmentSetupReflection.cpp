@@ -12,7 +12,7 @@
 
 // @f4 0x141ddfba0  Havok/behavior/behavior/classes/reflections/hkbAttachmentSetupReflection.cpp:214
 namespace ns_finishLoadedObjecthkbAttachmentSetup {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbAttachmentSetup_vftable;
 
@@ -27,7 +27,7 @@ void finishLoadedObjecthkbAttachmentSetup(void* p)
 
 // @f4 0x141ddfbc0  Havok/behavior/behavior/classes/reflections/hkbAttachmentSetupReflection.cpp:220
 namespace ns_cleanupLoadedObjecthkbAttachmentSetup {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbAttachmentSetup;
 

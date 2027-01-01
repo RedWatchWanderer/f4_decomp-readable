@@ -77,7 +77,7 @@ public:
     EffectArray EffectA;  // 0x28
 };
 
-// src: reasoned name — constructs the audio effect chain form.
+// src: PDB 1.10.155 (name) — constructs the audio effect chain form.
 BGSAudioEffectChain::BGSAudioEffectChain()
 {
     cFormType = 0x95;
@@ -1446,7 +1446,7 @@ void init_sAudioEffectChainFactory()
 
 // @f4 0x142b623f0
 namespace ns_atexit_BSTSingletonImplicit_instance_BSIAudioEffectParameters {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSIAudioEffectParameters>,3,BSTSingletonImplicit> >::...'
 
 extern char instance_at_8_BGSAudioEffectChain;
 void BSTScatterTableBase_dtor_BSIAudioEffectParameters(void *object);

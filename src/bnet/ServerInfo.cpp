@@ -35,7 +35,7 @@ static inline bool IsBethesdaHost(const char* apHost)
 	return bnet_impl_StringUtil_FindString_2(apHost, "bnet.run") || bnet_impl_StringUtil_FindString_2(apHost, "api.bethesda.net");
 }
 
-// src: reasoned name (bnet::ServerInfo ctor)
+// src: PDB 1.10.155 (name) (bnet::ServerInfo ctor)
 bnet::ServerInfo::ServerInfo(const char* apHost, uint16_t ausPort)
 {
 	unk2bc0 = 8;

@@ -1119,12 +1119,14 @@ void* GameScript_SleepEventHandler_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x141355540  bsscript/bsscripttypetraitsobject.inl:519
 namespace ns_BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_BGSGameScriptSleepEventHandler {
-struct ScriptObject;
+namespace BSScript {
+struct Variable;
+}
 
-void BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptSleepEventHandler(ScriptObject* object);
+void BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptSleepEventHandler(BSScript::Variable* object);
 
 // Initializes the object and returns it.
-ScriptObject* BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_BGSGameScriptSleepEventHandler(ScriptObject* object)
+BSScript::Variable* BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_BGSGameScriptSleepEventHandler(BSScript::Variable* object)
 {
     BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptSleepEventHandler(object);
     return object;

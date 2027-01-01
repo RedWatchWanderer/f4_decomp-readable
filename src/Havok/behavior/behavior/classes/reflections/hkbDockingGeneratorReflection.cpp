@@ -4,7 +4,7 @@
 #include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141de1b90  Havok/behavior/behavior/classes/reflections/hkbDockingGeneratorReflection.cpp:226
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbDockingGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -16,7 +16,7 @@ void finishLoadedObjecthkbDockingGenerator(void* apThis)
 
 // @f4 0x141de1bb0  Havok/behavior/behavior/classes/reflections/hkbDockingGeneratorReflection.cpp:232
 namespace ns_cleanupLoadedObjecthkbDockingGenerator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbDockingGenerator;
 

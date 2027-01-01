@@ -35,11 +35,11 @@ struct Arg1
 	unsigned int m_kColorA_a;
 };
 
-void NiExtraData_CopyMembers();
+void NiExtraData_CopyMembers(Object*, Arg1*, NiCloningProcess&);
 
-void NiColorExtraData_CopyMembers(Object* apThis, Arg1* pDest)
+void NiColorExtraData_CopyMembers(Object* apThis, Arg1* pDest, NiCloningProcess& kCloning)
 {
-	NiExtraData_CopyMembers();
+	NiExtraData_CopyMembers(apThis, pDest, kCloning);
 	pDest->m_kColorA_r = apThis->m_kColorA_r;
 	pDest->m_kColorA_g = apThis->m_kColorA_g;
 	pDest->m_kColorA_b = apThis->m_kColorA_b;
@@ -103,7 +103,7 @@ void Owner::NiColorExtraData_SaveBinary(Arg* kStream)
 
 // @f4 0x141bd1080  gamebryo/corelibs/nimain/NiColorExtraData.cpp:24
 namespace ns_NiColorExtraData_ctor_NiColorA {
-// A colour with four floating-point channels.  src: reasoned name
+// A colour with four floating-point channels.  src: PDB 1.10.155 (name)
 struct NiColorA {
     float r;    // 0x00
     float g;  // 0x04

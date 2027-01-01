@@ -428,7 +428,7 @@ struct hkbSymbolLinker
 	int m_idToNameMap_m_size;
 	unsigned int m_idToNameMap_m_capacityAndFlags;
 	Member10_Object k10;
-    unsigned int addSymbol();
+    unsigned int addSymbol(const char* name);
 };
 
 struct Local8
@@ -442,17 +442,17 @@ struct hkStringPtr
 };
 
 extern char hkContainerHeapAllocator_s_alloc[];
-void hkStringPtr_ctor_char(void*);
+void hkStringPtr_ctor_char(void*, const char*);
 void hkArrayUtil_reserveMore(void*, hkbSymbolLinker*, unsigned int);
 void hkStringPtr_ctor_2(hkStringPtr*, void*);
 void hkStringPtr_dtor(void*);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void*, unsigned __int64, unsigned __int64);
 
-unsigned int hkbSymbolLinker::addSymbol()
+unsigned int hkbSymbolLinker::addSymbol(const char* name)
 {
 	Local8 kLocal8;
 	int v0 = m_idToNameMap_m_size;
-	hkStringPtr_ctor_char(&kLocal8);
+	hkStringPtr_ctor_char(&kLocal8, name);
 	if (m_idToNameMap_m_size == (m_idToNameMap_m_capacityAndFlags & 0x3fffffff))
 	{
 	hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, this, 8);

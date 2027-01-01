@@ -480,18 +480,20 @@ void* UnpackScriptForm(const void* akVar) {
 
 // @f4 0x1413a9180  bsscript/bsscripttypetraitsobject.inl:340
 // Private stand-in for BSScript_TypeTraits_BGSLocation_GetFromStackFrame (Q5 debt until shared headers land).
-struct ElementHolder {
+namespace BSScript {
+struct StackFrame {
     void* rkParent;                // 0x00
     char pad0008[0x30];
     unsigned int uiSize;          // 0x38
 };
+}
 
 void* BSScript_Stack_GetStackFrameVariable(void* lookup, void* holder, unsigned int index, unsigned int extra);
 void* BSScript_TypeTraits_BGSLocation_ExtractFromVariable(void* found, void* link);
 
 // Bounds-checks the index, locates the entry through the lookup side, then
 // hands it to the shared completion step along with the caller's link.
-void* BSScript_TypeTraits_BGSLocation_GetFromStackFrame(ElementHolder* akFrame, unsigned int auiIndex, unsigned int auiPageHint, void* arVM)
+void* BSScript_TypeTraits_BGSLocation_GetFromStackFrame(BSScript::StackFrame* akFrame, unsigned int auiIndex, unsigned int auiPageHint, void* arVM)
 {
     if (auiIndex < akFrame->uiSize) {
         return BSScript_TypeTraits_BGSLocation_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(akFrame->rkParent, akFrame, auiIndex, auiPageHint), arVM);
@@ -1041,7 +1043,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSKeywordBindings(
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSKeywordBindings
 
 // @f4 0x142bf8990
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSKeywordBindings;
 void BSFixedString_dtor(void *object);
@@ -1050,7 +1052,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSKeywordBindings() { BSFixe
 
 // @f4 0x142bf89a0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSKeywordBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSKeywordBindings;
 void BSFixedString_dtor(void *object);
@@ -1060,7 +1062,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSKeywordBindings() { BSFixe
 
 // @f4 0x142bf89b0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSKeywordBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSKeywordBindings;
 void BSFixedString_dtor(void *object);
@@ -1070,7 +1072,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSKeywordBindings() { BSFixedSt
 
 // @f4 0x142bf89c0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSKeywordBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSKeywordBindings;
 void BSFixedString_dtor(void *object);
@@ -1079,7 +1081,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSKeywordBindings() { BSFixedS
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSKeywordBindings
 
 // @f4 0x142bf89d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSKeywordBindings;
 void BSFixedString_dtor(void *object);

@@ -792,13 +792,13 @@ extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(void* manager, void* state);
 
-// Destroys the interned string at +0x18.  src: reasoned name
+// Destroys the interned string at +0x18.  Original: BGShkPhonemeController::scalar deleting destructor. src: reasoned name
 extern "C" void BSFixedString_dtor(void* string);
 
 // The base class's vtable, restored by the destructor.  src: RTTI
 extern "C" char BShkNonTransformController_vftable[];  // ??_7BShkNonTransformController@@6B@
 
-// One reference-counted object held by the controller.  src: reasoned name
+// One reference-counted object held by the controller.  src: PDB 1.10.155 (name)
 class NiRefObject {
 public:
     virtual void Slot0();
@@ -1137,13 +1137,13 @@ void BSTScatterTableKernel_NoOpFunctor_BShkNonTransformController()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BShkNonTransformController
 
 // @f4 0x140667830  shared/facegen/BGShkPhonemeController.cpp:63
-struct UnkObject {
+struct BGShkPhonemeController {
     uint64_t unk00;
     uint64_t unk08;
     void* spTarget;
 };
 
-void* BGShkPhonemeController_QFaceGenNiNodeTarget(UnkObject* self) {
+void* BGShkPhonemeController_QFaceGenNiNodeTarget(BGShkPhonemeController* self) {
     return self->spTarget;
 }
 
@@ -1354,7 +1354,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreat
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2
 
 // @f4 0x142bb6190
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<BShkNonTransformController>,32,BSTSingletonImplicit>...'
 
 extern char instance_at_8_BGShkPhonemeController;
 void BSTScatterTableBase_dtor_BShkNonTransformController(void *object);
@@ -1362,7 +1362,7 @@ void BSTScatterTableBase_dtor_BShkNonTransformController(void *object);
 void atexit_BSTSingletonImplicit_instance_BShkNonTransformController() { BSTScatterTableBase_dtor_BShkNonTransformController(&instance_at_8_BGShkPhonemeController); }
 
 // @f4 0x142bb61a0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'registerPhonemeController'
 
 extern char IBSTCreator_BShkNonTransformController_vftable;
 extern void* registerPhonemeController;

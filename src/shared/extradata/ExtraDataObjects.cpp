@@ -1,4 +1,5 @@
 // Functions of shared/extradata/ExtraDataObjects in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -40,8 +41,6 @@
 #include "shared/ActorHandle.h"
 #include "shared/BGSLoadFormData.h"
 #include "shared/BGSSaveLoadBuffer.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/ManagedObject.h"
 #include "shared/Member18_Object.h"
 #include "shared/ReferenceHandle.h"
@@ -121,6 +120,8 @@
 #include "types/TESQuest.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "layout/NiPointer_QueuedFile.h"
+#include "BSTSmartPointer.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x1400b7040  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExtraDataObjects_lambda_3917b636_operator_call {
@@ -201,7 +202,7 @@ namespace ns_ExtraAnimGraphManager_ctor {
 // The class vtable.  src: RTTI (??_7ExtraAnimGraphManager@@6B@)
 extern "C" void* ExtraAnimGraphManager_vftable[];
 
-// The reference-counted object held by the argument.  src: reasoned name
+// The reference-counted object held by the argument.  src: PDB 1.10.155 (name)
 struct BSAnimationGraphManager {
     uint8_t m_pad00[8];
     volatile long uiRefCount;   // +0x08
@@ -476,7 +477,7 @@ struct ExtraDismemberedLimbs {
 };
 
 // Reports whether two entry lists hold the same entries in the same order.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool ExtraDismemberedLimbs::CheckDismemberedLimbsIdentical(ExtraDismemberedLimbs* apDismemberedLimbs)
 {
     if (apDismemberedLimbs->sLimbs != sLimbs)
@@ -2115,7 +2116,7 @@ ExtraSoul* ExtraSoul_ctor(ExtraSoul* self, uint8_t aeSoul) {
 
 // @f4 0x1400b8900  shared/extradata/ExtraDataObjects.cpp:1191
 namespace ns_ExtraSoul_CompareImpl {
-// The object whose byte at +0x18 is compared.  src: reasoned name
+// The object whose byte at +0x18 is compared.  src: PDB 1.10.155 (name)
 struct ExtraSoul {
     char pad00[0x18];
     uint8_t cSoul;   // +0x18
@@ -3328,7 +3329,7 @@ ExtraDistantData* ExtraDistantData_ctor_NiPoint3(ExtraDistantData* self, const N
 // @f4 0x1400b9af0  shared/extradata/ExtraDataObjects.cpp:1695
 namespace ns_ExtraDistantData_UpdateFromLand {
 struct NavigationQuery;
-struct NavigationMesh;
+struct TESObjectLAND;
 
 struct ExtraData
 {
@@ -3341,14 +3342,14 @@ struct ExtraData
 struct ExtraDistantData : ExtraData
 {
     NiPoint3 LandNormal;
-    void UpdateFromLand(NavigationMesh* mesh, const NavigationQuery& query);
+    void UpdateFromLand(TESObjectLAND* mesh, const NavigationQuery& query);
 };
 
-bool TESObjectLAND_IsLoaded(const NavigationMesh* mesh);
-bool TESObjectLAND_GetLandNormal_TESLand(NavigationMesh* mesh, const NavigationQuery& query, NiPoint3* position,
+bool TESObjectLAND_IsLoaded(const TESObjectLAND* mesh);
+bool TESObjectLAND_GetLandNormal_TESLand(TESObjectLAND* mesh, const NavigationQuery& query, NiPoint3* position,
                    NiPoint3* alternatePosition);
 
-void ExtraDistantData::UpdateFromLand(NavigationMesh* apLand, const NavigationQuery& aCoord)
+void ExtraDistantData::UpdateFromLand(TESObjectLAND* apLand, const NavigationQuery& aCoord)
 {
     if (apLand && TESObjectLAND_IsLoaded(apLand))
     {
@@ -5288,7 +5289,7 @@ extern __declspec(thread) int etMemContextS[1];
 // invoked with the removed entry and the context instead of the default free.
 extern void BSSimpleList_TESObjectREFR_Remove(void* list, const void* key, void (*callback)(void*, void*), void* context);
 
-// src: reasoned name (guard-wrapped list removal, no RTTI provenance)
+// src: PDB 1.10.155 (name) (guard-wrapped list removal, no RTTI provenance)
 void ExtraLitWaterRefs::RemoveReference(uint64_t apRef)
 {
     int saved = etMemContextS[0];
@@ -6644,15 +6645,15 @@ void ConstructBSExtraData(BSExtraData* object)
 
 // @f4 0x1400bd190  shared/extradata/ExtraDataObjects.cpp:3057
 // src: PDB 1.10.155 name ExtraCreatureAwakeSound::SaveGame.
-struct SaveBuffer;
+struct BGSSaveFormBuffer;
 
 extern "C" {
-void BGSSaveGameBuffer_ExpandBuffer(SaveBuffer* buffer, uint32_t requiredCapacity);
-void BGSSaveGameBuffer_SaveDataEndian(SaveBuffer* buffer, const void* data, uint32_t size,
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t requiredCapacity);
+void BGSSaveGameBuffer_SaveDataEndian(BGSSaveFormBuffer* buffer, const void* data, uint32_t size,
                    uint32_t elementSize, uint32_t flags);
 }
 
-void ExtraCreatureAwakeSound_SaveGame(const ExtraCreatureAwakeSound* object, SaveBuffer* apSaveGameBuffer)
+void ExtraCreatureAwakeSound_SaveGame(const ExtraCreatureAwakeSound* object, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     const ExtraCreatureAwakeSound* fields = object;
     uint8_t* storage = reinterpret_cast<uint8_t*>(apSaveGameBuffer);
@@ -8152,9 +8153,9 @@ void ExtraGuardedRefData::NotifyGuardsAboutActivation(UpdateContext* apObject, T
 
 // @f4 0x1400be490  shared/extradata/ExtraDataObjects.cpp:807
 namespace ns_ExtraGuardedRefData_GuardInfo_LoadGame {
-struct SaveReader;
-void BGSLoadGameBuffer_LoadFormID(SaveReader* reader, uint32_t* formId);
-void BGSLoadGameBuffer_LoadDataEndian(SaveReader* reader, void* destination, uint32_t bytes, uint32_t fieldSize);
+struct BGSLoadFormBuffer;
+void BGSLoadGameBuffer_LoadFormID(BGSLoadFormBuffer* reader, uint32_t* formId);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* reader, void* destination, uint32_t bytes, uint32_t fieldSize);
 
 struct GuardInfo
 {
@@ -8162,10 +8163,10 @@ struct GuardInfo
     uint64_t iGuardActiveTimeStamp;
     uint8_t bOldStyleGuardPackage;
 
-    void ExtraGuardedRefData_GuardInfo_LoadGame(SaveReader* reader);
+    void ExtraGuardedRefData_GuardInfo_LoadGame(BGSLoadFormBuffer* reader);
 };
 
-void GuardInfo::ExtraGuardedRefData_GuardInfo_LoadGame(SaveReader* apLoadGameBuffer)
+void GuardInfo::ExtraGuardedRefData_GuardInfo_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &GuardFormID);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iGuardActiveTimeStamp, sizeof(iGuardActiveTimeStamp), sizeof(iGuardActiveTimeStamp));
@@ -8981,7 +8982,7 @@ struct ExtraAliasInstanceArray {
 
 void BSTArray_ConditionalRemove_BGSRefAliasInstanceData(void* items, void** item, uint32_t flags) throw();
 
-// src: reasoned name (adds an item to the list under its write lock, in memory context 0x5e)
+// src: PDB 1.10.155 (name) (adds an item to the list under its write lock, in memory context 0x5e)
 void ExtraAliasInstanceArray::RemoveAlias(void* apAlias)
 {
     ScopedMemoryContext context(0x5e);
@@ -10240,7 +10241,7 @@ extern "C" void BGSQuestInstanceText_ParseString(void* target, void* payload, ui
 extern "C" void ReplaceTagsWithText_TextPairParserFunc(void* target, void* payload);
 
 // Forwards both payloads of the owner to the given target.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void ExtraTextDisplayData::ReplaceTagsInString(void* arInOutString)
 {
     if (pOwnerQuest != NULL)
@@ -10855,7 +10856,7 @@ extern "C" void ExtraAttachedArrows3D_DataItem_LoadGame(DataItem* element, void*
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* reader, void* destination, uint32_t size, uint32_t size2);
 
 // Reads the element array and the two trailing words from the stream.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void ExtraAttachedArrows3D::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     uint32_t count = (uint32_t)BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
@@ -12268,12 +12269,14 @@ bool ExtraInteraction_CompareImpl(const uint8_t* left, const uint8_t* right)
 
 // @f4 0x1400c3e40  shared/extradata/ExtraDataObjects.cpp:5323
 namespace ns_ExtraWaterData_ctor {
-class RefTarget
+namespace BGSWaterCollisionManager {
+class BGSWaterUpdateI
 {
 public:
-    virtual ~RefTarget() throw();
+    virtual ~BGSWaterUpdateI() throw();
     volatile long refCount;
 };
+}
 
 class Block;
 
@@ -12301,14 +12304,14 @@ public:
 class ExtraWaterData : public BSExtraData
 {
 public:
-    ExtraWaterData(RefTarget* water) throw();
+    ExtraWaterData(BGSWaterCollisionManager::BGSWaterUpdateI* water) throw();
     virtual ~ExtraWaterData() throw();
 
-    NiPointer<RefTarget> ref;      // 0x18
+    NiPointer<BGSWaterCollisionManager::BGSWaterUpdateI> ref;      // 0x18
     Block* pCurrentArray;        // 0x20
 };
 
-ExtraWaterData::ExtraWaterData(RefTarget* apWater) throw()
+ExtraWaterData::ExtraWaterData(BGSWaterCollisionManager::BGSWaterUpdateI* apWater) throw()
     : BSExtraData(0xaa), ref(apWater), pCurrentArray(0)
 {
 }
@@ -14517,7 +14520,7 @@ static inline void WriteValue(BGSSaveFormBuffer* writer, T value)
     writer->iBufferPosition = next;
 }
 
-// src: reasoned name — serialises the payload.
+// src: PDB 1.10.155 (name) — serialises the payload.
 void ExtraRadioReceiver::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     WriteValue(apSaveGameBuffer, Data_fFrequency);
@@ -14572,7 +14575,7 @@ void ExtraRadioReceiver::ExtraRadioReceiver_LoadGame(BGSLoadFormBuffer* apLoadGa
 
 // @f4 0x1400c6490  shared/extradata/ExtraDataObjects.cpp:6004
 namespace ns_ExtraRadioRepeater_LoadGame {
-struct SaveReader;
+struct BGSLoadFormBuffer;
 
 struct ExtraRadioRepeater
 {
@@ -14583,19 +14586,19 @@ struct ExtraRadioRepeater
     uint32_t InnerRadius;
     uint32_t OuterRadius;
     uint8_t UnlimitedRange;
-    void LoadGame(SaveReader* reader);
+    void LoadGame(BGSLoadFormBuffer* reader);
 };
 
-bool BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(SaveReader* reader, uint32_t* handle);
-void BGSLoadGameBuffer_LoadDataEndian(SaveReader* reader, void* destination, uint32_t size, uint32_t capacity);
+bool BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(BGSLoadFormBuffer* reader, uint32_t* handle);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* reader, void* destination, uint32_t size, uint32_t capacity);
 
 template <class Value>
-inline void ReadSavedValue(SaveReader* reader, Value& value)
+inline void ReadSavedValue(BGSLoadFormBuffer* reader, Value& value)
 {
     BGSLoadGameBuffer_LoadDataEndian(reader, &value, sizeof(value), sizeof(value));
 }
 
-void ExtraRadioRepeater::LoadGame(SaveReader* apLoadGameBuffer)
+void ExtraRadioRepeater::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &TransmitterToRepeat);
     ReadSavedValue(apLoadGameBuffer, InnerRadius);
@@ -14675,6 +14678,8 @@ void CollectRangeEntries(void* self, void* apSaveGameBuffer)
 
 // @f4 0x1400c6600  shared/extradata/ExtraDataObjects.cpp:6048
 namespace ns_ExtraAnimSounds_LoadGame {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 void MemoryManager_UpdateInitState(MemoryManager* apInstance, uint32_t* apState);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;     // the memory manager singleton
 extern uint32_t MemoryManager_Instance_uiinitFence;          // its initialization state (2 = ready)
@@ -15618,7 +15623,7 @@ struct NiAVObject {
     virtual void* GetObjectByName(void*);
 };
 
-extern char DestructionNodeNameSC;
+extern BSFixedString DestructionNodeNameSC;
 
 bool ExtraObjectBreakable_ContainsBreakableData(NiAVObject& ar3d)
 {
@@ -16347,7 +16352,7 @@ bool ExtraObjectBreakable::CompareImpl(const BSExtraData& arCompare) const {
 // @f4 0x1400c7970  shared/extradata/ExtraDataObjects.cpp:6299
 // src: PDB 1.10.155 name ExtraObjectBreakable::Initialize.
 extern "C" {
-extern uint8_t DestructionNodeNameSC;
+extern BSFixedString DestructionNodeNameSC;
 void BSVisit_TraverseScenegraphNPCollision_lambda_75d33986(void* source, void** context);
 void ExtraObjectBreakable_AttachBodiesBasedOnHealth(void* self, void* owner);
 }
@@ -16355,7 +16360,7 @@ void ExtraObjectBreakable_AttachBodiesBasedOnHealth(void* self, void* owner);
 bool ExtraObjectBreakable_Initialize(void* self, void* owner)
 {
     bool bvalidBreakableData = true;
-    NiAVObject* pdestructionNode = ((NiAVObject *)owner)->GetObjectByName(*(const BSFixedString *)&DestructionNodeNameSC);
+    NiAVObject* pdestructionNode = ((NiAVObject *)owner)->GetObjectByName(DestructionNodeNameSC);
 
     void* context[2] = { self, &bvalidBreakableData };
     BSVisit_TraverseScenegraphNPCollision_lambda_75d33986(pdestructionNode, context);
@@ -16607,88 +16612,12 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_Allocate(BSTArrayAl
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_Allocate
 
 // @f4 0x1400d8890  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BSMagicShaderParticles {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
-// BSTScatterTableEntry<BGSMaterialType*, BSTSmallArray<BSMagicShaderParticles*,5>*>: one slot of the hash table.
-struct BGSMaterialTypeBSTSmallArrayBSMagicShaderParticles5Entry {
-    void* key;
-    void* value;
-    BGSMaterialTypeBSTSmallArrayBSMagicShaderParticles5Entry* next;
-};
-
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSMaterialType*, BSTSmallArray<BSMagicShaderParticles*,5>*>>
-struct BGSMaterialTypeBSTSmallArrayBSMagicShaderParticles5EntryAllocator {
-    // BSTScatterTableHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-    void* BSTScatterTableHeapAllocator_Allocate_BSMagicShaderParticles(uint32_t count);
-};
-
-// Allocates the entry block for count entries.
-void* BGSMaterialTypeBSTSmallArrayBSMagicShaderParticles5EntryAllocator::BSTScatterTableHeapAllocator_Allocate_BSMagicShaderParticles(uint32_t auiCount)
-{
-    return GetMemoryManager().Allocate(auiCount * sizeof(BGSMaterialTypeBSTSmallArrayBSMagicShaderParticles5Entry), 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSMagicShaderParticles
+class BSMagicShaderParticles;
+template BSTScatterTableEntry<BGSMaterialType const*, BSTSmallArray<BSMagicShaderParticles*, 5>*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSMaterialType const*, BSTSmallArray<BSMagicShaderParticles*, 5>*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1400d88e0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_ExtraAnimSounds {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
-// BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
-struct BSFixedStringBSTSmartPointerExtraAnimSounds_SoundDataBSTSmartPointerIntrusiveRefCountEntry {
-    void* key;
-    void* value;
-    BSFixedStringBSTSmartPointerExtraAnimSounds_SoundDataBSTSmartPointerIntrusiveRefCountEntry* next;
-};
-
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData,BSTSmartPointerIntrusiveRefCount>>>
-struct BSFixedStringBSTSmartPointerExtraAnimSounds_SoundDataBSTSmartPointerIntrusiveRefCountEntryAllocator {
-    // BSTScatterTableHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-    void* BSTScatterTableHeapAllocator_Allocate_ExtraAnimSounds(uint32_t count);
-};
-
-// Allocates the entry block for count entries.
-void* BSFixedStringBSTSmartPointerExtraAnimSounds_SoundDataBSTSmartPointerIntrusiveRefCountEntryAllocator::BSTScatterTableHeapAllocator_Allocate_ExtraAnimSounds(uint32_t auiCount)
-{
-    return GetMemoryManager().Allocate(auiCount * sizeof(BSFixedStringBSTSmartPointerExtraAnimSounds_SoundDataBSTSmartPointerIntrusiveRefCountEntry), 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_ExtraAnimSounds
+namespace ns_BSTScatterTableHeapAllocator_Allocate_ExtraAnimSounds { class SoundData; }   // ExtraAnimSounds::SoundData
+template BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ns_BSTScatterTableHeapAllocator_Allocate_ExtraAnimSounds::SoundData, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ns_BSTScatterTableHeapAllocator_Allocate_ExtraAnimSounds::SoundData, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1400d8a00  bscore/BSTObjectArena.h:554
 // Two-pointer value handed back by the cursor walk below.

@@ -314,7 +314,7 @@ void unregisteredCacheCreator()
 }
 
 // @f4 0x14176a4f0  Havok/physics/physics/collide/dispatcher/hknpCollisionDispatcher.cpp:34
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched).
 
 void nullCacheCreator()
 {

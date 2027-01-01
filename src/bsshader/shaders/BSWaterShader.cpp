@@ -510,7 +510,7 @@ struct BSWaterShader {
     unsigned uiCurrentTechniqueID;
     void SetupMaterial(const BSShaderMaterial *material);
 };
-struct WaterLayout {
+struct BSGraphics_VertexShader {
     unsigned char shaderData[0x58];
     unsigned char offsets[0x18];
 };
@@ -553,13 +553,13 @@ extern ShaderManager BSGraphics_gRenderer;
 extern WaterRenderer *BSGraphics_pDefaultContext;
 extern __declspec(thread) DeviceContext *BSGraphics_pContext;
 extern __declspec(thread) WaterRenderer *BSGraphics_pCurContext;
-extern WaterLayout *BSShader_pCurrentVertexShader, *BSShader_pCurrentPixelShader;
+extern BSGraphics_VertexShader *BSShader_pCurrentVertexShader, *BSShader_pCurrentPixelShader;
 extern NiColorA BSGraphics_Renderer_GetShaderConstantPointer_tmp_2, BSWaterShaderProperty_WaterColorMult;
 extern NiColorA BSWaterShader_HorizonSkyColor, BSWaterShader_LowerSkyColor, BSWaterShader_UpperSkyColor, BSWaterShader_WorldSpaceDeepWaterColor;
 extern bool BSWaterShader_bUnderWater;
 extern void BSGraphics_CheckCurrentThread();
-extern ConstantGroup *BSGraphics_Context_GetConstantBuffer_VertexShader(WaterRenderer *, WaterLayout *, unsigned);
-extern ConstantGroup *BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(ShaderManager *, WaterLayout *, unsigned);
+extern ConstantGroup *BSGraphics_Context_GetConstantBuffer_VertexShader(WaterRenderer *, BSGraphics_VertexShader *, unsigned);
+extern ConstantGroup *BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(ShaderManager *, BSGraphics_VertexShader *, unsigned);
 extern void BSGraphics_Renderer_FlushConstantGroup(ShaderManager *, ConstantGroup *, ConstantGroup *);
 
 static inline WaterBindings &currentBindings() {
@@ -580,7 +580,7 @@ void BSWaterShader::SetupMaterial(const BSShaderMaterial *apMaterial) {
         hasPixelShader = false;
     if (uniqueFeature == 9 || uniqueFeature == 10)
         hasStencilPixelShader = true;
-    WaterLayout *layout = BSShader_pCurrentVertexShader;
+    BSGraphics_VertexShader *layout = BSShader_pCurrentVertexShader;
     BSGraphics_CheckCurrentThread();
     ConstantGroup &vertex = *BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_MATERIAL);
     if (vertex.pBuffer) {
@@ -1246,7 +1246,7 @@ BSWaterShader* BSWaterShader_ScalarDeletingDestructor(BSWaterShader* object, uin
 }   // namespace ns_BSWaterShader_scalar_deleting_dtor
 
 // @f4 0x142b4e380  bsresource/bsresourcestreamer.h:162
-// src: reasoned name (thin registration thunk: forwards the address of a
+// Original: dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'. src: reasoned name (thin registration thunk: forwards the address of a
 // callback object/function to a registrar)
 void atexit_atonexit(void (*callback)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSWaterShader();
@@ -1258,7 +1258,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSWaterShader()
 
 // @f4 0x142c0aeb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSWaterShader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSWaterShader()
 {

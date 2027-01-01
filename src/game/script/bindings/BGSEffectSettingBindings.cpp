@@ -553,7 +553,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSEffectSettingBindin
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSEffectSettingBindings
 
 // @f4 0x142bf9520
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEffectSettingBindings()
 {
@@ -561,7 +561,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEffectSe
 
 // @f4 0x142bf9530
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEffectSettingBindings {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEffectSettingBindings()
 {
@@ -570,7 +570,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEffectSettingBind
 
 // @f4 0x142bf9540
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSEffectSettingBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSEffectSettingBindings;
 void BSFixedString_dtor(void *object);
@@ -580,7 +580,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSEffectSettingBindings() { BSF
 
 // @f4 0x142bf9550
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSEffectSettingBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSEffectSettingBindings;
 void BSFixedString_dtor(void *object);
@@ -589,7 +589,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSEffectSettingBindings() { BSF
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSEffectSettingBindings
 
 // @f4 0x142bf9560
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSEffectSettingBindings;
 void BSFixedString_dtor(void *object);
@@ -598,7 +598,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSEffectSettingBindings() { BSFixe
 
 // @f4 0x142bf9570
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSEffectSettingBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSEffectSettingBindings;
 void BSFixedString_dtor(void *object);
@@ -608,7 +608,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSEffectSettingBindings() { BSFix
 
 // @f4 0x142bf9580
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSEffectSettingBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSEffectSettingBindings;
 void BSFixedString_dtor(void *object);

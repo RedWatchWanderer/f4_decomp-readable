@@ -2676,14 +2676,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class BGSAppPausedEvent;
 class BSTEventSource_BGSAppPausedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BGSAppPausedEvent* source) = 0;
+    virtual int ProcessEvent(const BGSAppPausedEvent* event, BSTEventSource_BGSAppPausedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -2696,12 +2696,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BGSAppPausedEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_BGSAppPausedEvent_Notify(const BGSAppPausedEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BGSAppPausedEvent::BSTEventSource_BGSAppPausedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BGSAppPausedEvent::BSTEventSource_BGSAppPausedEvent_Notify(const BGSAppPausedEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -3708,7 +3708,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 // @f4 0x142ace450  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -3906,7 +3906,7 @@ void init_bhkConvert_vHk2BSScaleSC_MenuControls()
 // @f4 0x142bf4f20
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3920,7 +3920,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bf4f80
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MenuControls()
 {
@@ -3928,7 +3928,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MenuControl
 
 // @f4 0x142bf4f90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MenuControls {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MenuControls()
 {
@@ -3937,7 +3937,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MenuControls
 
 // @f4 0x142bf4fa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_MenuControls {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_MenuControls()
 {
@@ -3946,7 +3946,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_MenuControls()
 
 // @f4 0x142bf4fb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MenuControls {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MenuControls()
 {
@@ -3955,7 +3955,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MenuControls()
 
 // @f4 0x142bf4fc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_MenuControls {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_MenuControls()
 {
@@ -3964,7 +3964,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_MenuControls(
 
 // @f4 0x142bf4fd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_MenuControls {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_MenuControls()
 {
@@ -3973,7 +3973,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_MenuContro
 
 // @f4 0x142bf4fe0
 namespace ns_atexit_UserEvents_QCameraPath_CameraPathStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QCameraPath::CameraPathStr'
 
 extern char UserEvents_QCameraPath_CameraPathStr;
 void BSFixedString_dtor(void *object);
@@ -3983,7 +3983,7 @@ void atexit_UserEvents_QCameraPath_CameraPathStr() { BSFixedString_dtor(&UserEve
 
 // @f4 0x142bf4ff0
 namespace ns_atexit_UserEvents_QConsole_ConsoleStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QConsole::ConsoleStr'
 
 extern char UserEvents_QConsole_ConsoleStr;
 void BSFixedString_dtor(void *object);
@@ -3992,7 +3992,7 @@ void atexit_UserEvents_QConsole_ConsoleStr() { BSFixedString_dtor(&UserEvents_QC
 }   // namespace ns_atexit_UserEvents_QConsole_ConsoleStr
 
 // @f4 0x142bf5000
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QConsoleToggles::ConsoleTogglesStr'
 
 extern char UserEvents_QConsoleToggles_ConsoleTogglesStr;
 void BSFixedString_dtor(void *object);
@@ -4001,7 +4001,7 @@ void atexit_UserEvents_QConsoleToggles_ConsoleTogglesStr() { BSFixedString_dtor(
 
 // @f4 0x142bf5010
 namespace ns_atexit_UserEvents_QLand_LandStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QLand::LandStr'
 
 extern char UserEvents_QLand_LandStr;
 void BSFixedString_dtor(void *object);
@@ -4011,7 +4011,7 @@ void atexit_UserEvents_QLand_LandStr() { BSFixedString_dtor(&UserEvents_QLand_La
 
 // @f4 0x142bf5020
 namespace ns_atexit_UserEvents_QPageDown_PageDownStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QPageDown::PageDownStr'
 
 extern char UserEvents_QPageDown_PageDownStr;
 void BSFixedString_dtor(void *object);
@@ -4021,7 +4021,7 @@ void atexit_UserEvents_QPageDown_PageDownStr() { BSFixedString_dtor(&UserEvents_
 
 // @f4 0x142bf5030
 namespace ns_atexit_UserEvents_QPageUp_PageUpStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QPageUp::PageUpStr'
 
 extern char UserEvents_QPageUp_PageUpStr;
 void BSFixedString_dtor(void *object);
@@ -4031,7 +4031,7 @@ void atexit_UserEvents_QPageUp_PageUpStr() { BSFixedString_dtor(&UserEvents_QPag
 
 // @f4 0x142bf5040
 namespace ns_atexit_UserEvents_QPause_PauseStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QPause::PauseStr'
 
 extern char UserEvents_QPause_PauseStr;
 void BSFixedString_dtor(void *object);
@@ -4041,7 +4041,7 @@ void atexit_UserEvents_QPause_PauseStr() { BSFixedString_dtor(&UserEvents_QPause
 
 // @f4 0x142bf5050
 namespace ns_atexit_UserEvents_QQuickload_QuickloadStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickload::QuickloadStr'
 
 extern char UserEvents_QQuickload_QuickloadStr;
 void BSFixedString_dtor(void *object);
@@ -4051,7 +4051,7 @@ void atexit_UserEvents_QQuickload_QuickloadStr() { BSFixedString_dtor(&UserEvent
 
 // @f4 0x142bf5060
 namespace ns_atexit_UserEvents_QQuicksave_QuicksaveStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuicksave::QuicksaveStr'
 
 extern char UserEvents_QQuicksave_QuicksaveStr;
 void BSFixedString_dtor(void *object);
@@ -4061,7 +4061,7 @@ void atexit_UserEvents_QQuicksave_QuicksaveStr() { BSFixedString_dtor(&UserEvent
 
 // @f4 0x142bf5070
 namespace ns_atexit_UserEvents_QScreenshot_ScreenshotStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QScreenshot::ScreenshotStr'
 
 extern char UserEvents_QScreenshot_ScreenshotStr;
 void BSFixedString_dtor(void *object);
@@ -4070,7 +4070,7 @@ void atexit_UserEvents_QScreenshot_ScreenshotStr() { BSFixedString_dtor(&UserEve
 }   // namespace ns_atexit_UserEvents_QScreenshot_ScreenshotStr
 
 // @f4 0x142bf5080
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '<lambda>::operator()::blockPipboy'
 
 extern char blockPipboy;
 void BSFixedString_dtor(void *object);

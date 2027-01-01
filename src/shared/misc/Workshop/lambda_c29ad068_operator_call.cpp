@@ -140,7 +140,7 @@ public:
     uintptr_t unknown000;
 };
 
-template <class T, class TPolicy>
+template <class T, template <class> class TPolicy>
 class BSTSet
 {
 public:

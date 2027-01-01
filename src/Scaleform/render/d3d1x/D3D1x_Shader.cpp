@@ -1168,7 +1168,13 @@ struct ResetTarget {
 };
 
 // Owner of the reset target.  src: reasoned name
-struct ResetOwner;
+namespace Scaleform {
+namespace Render {
+namespace D3D1x {
+struct ShaderInterface;
+}
+}
+}
 
 // Subsystem that holds the reset target.  src: reasoned name
 struct ResetSubsystem {
@@ -1177,7 +1183,10 @@ struct ResetSubsystem {
 };
 
 // Owner of the subsystem.  src: reasoned name
-struct ResetOwner {
+namespace Scaleform {
+namespace Render {
+namespace D3D1x {
+struct ShaderInterface {
     char pad000[0x1148];
     ResetSubsystem* pHal;
     char pad1150[0x28];
@@ -1185,9 +1194,12 @@ struct ResetOwner {
     void* pLastFS;   // +0x1180
     void* pLastDecl;   // +0x1188
 };
+}
+}
+}
 
 // Clears the target's virtual state and the owner's handles.  src: reasoned name
-void Scaleform_Render_D3D1x_ShaderInterface_BeginScene(ResetOwner* self)
+void Scaleform_Render_D3D1x_ShaderInterface_BeginScene(Scaleform::Render::D3D1x::ShaderInterface* self)
 {
     ResetSubsystem* subsystem = *(ResetSubsystem**)((char*)self + 0x1148);
     ResetTarget* target = subsystem->pDeviceContext;
@@ -2415,18 +2427,22 @@ struct HashKey16
 };
 
 // 24-byte mapped value.
-struct HashValue24
+namespace Scaleform {
+namespace Render {
+struct ResultFormat
 {
     uint64_t single;
     uint64_t batch;
     uint64_t instanced;
 };
+}
+}
 
 // Key/value reference pair handed to the set.
 struct HashNodeRef
 {
     const HashKey16* pFirst;
-    const HashValue24* pSecond;
+    const Scaleform::Render::ResultFormat* pSecond;
 };
 
 // Open-addressing set of key/value nodes.
@@ -2442,11 +2458,11 @@ struct HashMap16
 {
     HashNodeSet nodes;
 
-    void Scaleform_Hash_Set_SourceFormatHash(const HashKey16& key, const HashValue24& value);
+    void Scaleform_Hash_Set_SourceFormatHash(const HashKey16& key, const Scaleform::Render::ResultFormat& value);
 };
 
 // Adds the pair or replaces the value stored for the key.
-void HashMap16::Scaleform_Hash_Set_SourceFormatHash(const HashKey16& key, const HashValue24& value)
+void HashMap16::Scaleform_Hash_Set_SourceFormatHash(const HashKey16& key, const Scaleform::Render::ResultFormat& value)
 {
     HashNodeRef node = {&key, &value};
     nodes.Scaleform_HashSetBase_Set_SourceFormatHash(&nodes, node);

@@ -3269,7 +3269,7 @@ struct DrawTextManager
 {
     uint8_t pad0[0x18];
     DrawTextManagerImpl* m18; // +0x18
-    void ShutdownRendering();
+    void ShutdownRendering(bool wait);
 };
 
 struct DrawTextManagerImpl
@@ -3278,11 +3278,11 @@ struct DrawTextManagerImpl
     unsigned char m70; // +0x70
 };
 
-void Scaleform_Render_ContextImpl_Context_Shutdown(void*);
+void Scaleform_Render_ContextImpl_Context_Shutdown(void*, bool);
 
-void DrawTextManager::ShutdownRendering()
+void DrawTextManager::ShutdownRendering(bool wait)
 {
-    Scaleform_Render_ContextImpl_Context_Shutdown(&m18->m70);
+    Scaleform_Render_ContextImpl_Context_Shutdown(&m18->m70, wait);
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_ShutdownRendering
 
@@ -3294,14 +3294,14 @@ struct DrawTextManagerImpl
 {
     uint8_t pad0[0x70];
     unsigned char m70; // +0x70
-    void ShutdownRendering();
+    void ShutdownRendering(bool wait);
 };
 
-void Scaleform_Render_ContextImpl_Context_Shutdown(void*);
+void Scaleform_Render_ContextImpl_Context_Shutdown(void*, bool);
 
-void DrawTextManagerImpl::ShutdownRendering()
+void DrawTextManagerImpl::ShutdownRendering(bool wait)
 {
-    Scaleform_Render_ContextImpl_Context_Shutdown(&m70);
+    Scaleform_Render_ContextImpl_Context_Shutdown(&m70, wait);
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManagerImpl_ShutdownRendering
 

@@ -461,23 +461,23 @@ void BSFaceGenManager::UnloadPresetsTextures() {
 
 // @f4 0x140678fa0  shared/facegen/BSFaceGenManager.cpp:471
 namespace ns_BSFaceGenManager_ApplyHairMorph {
-struct Obj;
-struct Handler;
+struct BSTriShape;
+struct BSFaceGenMorphDataHair;
 
-Handler* BSFaceGenUtils_GetFaceGenMorphDataHair(Obj* obj);
-void BSFaceGenManager_RefreshMeshFromBaseMorphExtraData(void* self, Obj* obj);
-void BSFaceGenMorphDataHair_ApplyMorph(Handler* h, Obj* obj, float t);
+BSFaceGenMorphDataHair* BSFaceGenUtils_GetFaceGenMorphDataHair(BSTriShape* obj);
+void BSFaceGenManager_RefreshMeshFromBaseMorphExtraData(void* self, BSTriShape* obj);
+void BSFaceGenMorphDataHair_ApplyMorph(BSFaceGenMorphDataHair* h, BSTriShape* obj, float t);
 
 struct BSFaceGenManager
 {
-    void BSFaceGenManager_ApplyHairMorph(Obj* obj, float t);
+    void BSFaceGenManager_ApplyHairMorph(BSTriShape* obj, float t);
 };
 
-void BSFaceGenManager::BSFaceGenManager_ApplyHairMorph(Obj* apGeom, float afModifierValue)
+void BSFaceGenManager::BSFaceGenManager_ApplyHairMorph(BSTriShape* apGeom, float afModifierValue)
 {
     if (apGeom && afModifierValue >= 0.0f)
     {
-        Handler* pmorphHair = BSFaceGenUtils_GetFaceGenMorphDataHair(apGeom);
+        BSFaceGenMorphDataHair* pmorphHair = BSFaceGenUtils_GetFaceGenMorphDataHair(apGeom);
         if (pmorphHair)
         {
             BSFaceGenManager_RefreshMeshFromBaseMorphExtraData(this, apGeom);
@@ -690,7 +690,7 @@ struct NiCamera {
     NiPoint3 m_kWorld_m_Translate;
 };
 
-// An object with an optional part at +0x34a8.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSFaceGenManager {
     char unknown000[0x34a8];
     NiCamera* pWorldCamera;
@@ -1241,7 +1241,7 @@ BSFaceGenPendingHeadData::BSFaceGenPendingHeadData(TESNPC* apNPC, BSPointerHandl
 // @f4 0x14067aca0  shared/facegen/BSFaceGenManager.cpp:1473
 namespace ns_BSFaceGenPendingHeadData_GetDescription {
 // The reference header every form carries at +0x20: the deleting virtual and
-// the reference count.  src: reasoned name (shared release code)
+// the reference count.  src: PDB 1.10.155 (name) (shared release code)
 struct NiRefObject {
     virtual void Unknown00();
     virtual void DeleteThis();
@@ -3391,7 +3391,7 @@ static inline void* GetMemMgr() {
 
 // Releases the queued handles, drops the handle block reference and
 // optionally frees the collection itself.
-// src: reasoned name
+// Original: BSAutoQueuedResourceCollection<BSFaceGenDB::TRI::QueuedHandles>::scalar deleting destructor. src: reasoned name
 void* BSAutoQueuedResourceCollection_BSFaceGenDB_TRI_QueuedHandles::DeletingDtor(uint32_t flags)
 {
     vtbl = BSAutoQueuedResourceCollection_BSFaceGenDB_TRI_QueuedHandles_vftable;
@@ -3779,7 +3779,7 @@ struct QueueBase {
     char unknown008[0x58];
 };
 
-// src: reasoned name
+// Original: BSFaceGenDB::TRI::QueuedHandles::scalar deleting destructor. src: reasoned name
 struct LockBase {
     ~LockBase() { BSResource_IEntryDB_PostFlushNotify_dtor(this); }
     void** vtable;
@@ -4196,7 +4196,7 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>,
 }   // namespace ns_BSQueuedResourceCollection_GenerateKey_BSFaceGenDB
 
 // @f4 0x14067e0a0  gamebryo/corelibs/nimain/nigeometrydataiterators.h:424
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiGeometryDataIteratorNiPoint3 {
     const NiPoint3* m_pvCurrentPosition;
 
@@ -5258,7 +5258,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSF
 
 // @f4 0x142bb6fd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSFaceGenManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSFaceGenManager()
 {
@@ -5266,7 +5266,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSFaceGenMa
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSFaceGenManager
 
 // @f4 0x142bb6fe0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSFaceGenManager()
 {
@@ -5274,7 +5274,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSFac
 
 // @f4 0x142bb6ff0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenManager()
 {
@@ -5283,7 +5283,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenMan
 
 // @f4 0x142bb7000
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSFaceGenManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSFaceGenManager()
 {
@@ -5292,7 +5292,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSFaceGenManager(
 
 // @f4 0x142bb7010
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_BSFaceGenManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_BSFaceGenManager()
 {
@@ -5301,7 +5301,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedV
 
 // @f4 0x142bb7020
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_BSFaceGenManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::FG::CoordData,BSTSm...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_BSFaceGenManager()
 {
@@ -5310,7 +5310,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG
 
 // @f4 0x142bb7030
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_BSFaceGenManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData,BSTSma...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_BSFaceGenManager()
 {
@@ -5319,7 +5319,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TR
 
 // @f4 0x142bb7040
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenManager()
 {
@@ -5856,7 +5856,7 @@ void DestroyINISetting_uiNumActorsAllowedToMorph_FaceGen()
 
 // @f4 0x142bb7310
 namespace ns_atexit_HeadModelArgs {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::HeadModelArgs'
 
 void atexit_HeadModelArgs()
 {
@@ -5864,7 +5864,7 @@ void atexit_HeadModelArgs()
 }   // namespace ns_atexit_HeadModelArgs
 
 // @f4 0x142bb7320
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::UpdateLock'
 
 void atexit_UpdateLock()
 {
@@ -5872,7 +5872,7 @@ void atexit_UpdateLock()
 
 // @f4 0x142bb73f0
 namespace ns_atexit_lambda_b137e7bb_operator_nodeName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '<lambda>::operator()::nodeName'
 
 extern char nodeName;
 void BSFixedString_dtor(void *object);

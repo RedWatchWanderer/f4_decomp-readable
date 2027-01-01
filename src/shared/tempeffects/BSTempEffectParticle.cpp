@@ -670,7 +670,7 @@ void BSTempEffectParticle::StopSounds()
 
 // @f4 0x140734e10  shared/tempeffects/BSTempEffectParticle.cpp:356
 class ParticleEffectNode;
-struct ParticleSystem;
+struct NiNode;
 struct ParticleEffectRegistry;
 
 class ParticleEffectParent {
@@ -745,7 +745,7 @@ public:
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual ParticleSystem* IsNode();
+    virtual NiNode* IsNode();
 
     char base[0x20];
     ParticleEffectParent* m_pkParent;
@@ -758,7 +758,7 @@ struct TempParticleEffect {
 
 extern ParticleEffectRegistry* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 extern void BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(ParticleEffectRegistry*, ParticleEffectNode*);
-extern void TESObjectREFR_RemoveMasterParticleAddonNodes(ParticleSystem*);
+extern void TESObjectREFR_RemoveMasterParticleAddonNodes(NiNode*);
 
 void BSTempEffectParticle_Detach(TempParticleEffect* effect)
 {
@@ -769,7 +769,7 @@ void BSTempEffectParticle_Detach(TempParticleEffect* effect)
     if (effect->spParticleObject->m_pkParent)
         effect->spParticleObject->m_pkParent->DetachChild(effect->spParticleObject);
 
-    ParticleSystem* pnode = effect->spParticleObject->IsNode();
+    NiNode* pnode = effect->spParticleObject->IsNode();
     if (pnode)
         TESObjectREFR_RemoveMasterParticleAddonNodes(pnode);
 }
@@ -2547,7 +2547,7 @@ float NiTimeController_GetEndKeyTime(NiTimeController* fields)
 }
 
 // @f4 0x140736cb0  gamebryo/corelibs/niparticle/NiPSysGravityModifier.inl:16
-struct UnkObject {
+struct NiPSysGravityModifier {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t m_kName;
@@ -2557,7 +2557,7 @@ struct UnkObject {
     void* m_pkGravityObj;
 };
 
-void* NiPSysGravityModifier_GetGravityObj(UnkObject* self) {
+void* NiPSysGravityModifier_GetGravityObj(NiPSysGravityModifier* self) {
     return self->m_pkGravityObj;
 }
 

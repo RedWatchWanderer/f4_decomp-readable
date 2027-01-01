@@ -884,7 +884,7 @@ template void BSTArray<BSLog*, BSTArrayHeapAllocator>::Remove(unsigned int, unsi
 
 // @f4 0x142bfebc0
 namespace ns_atexit_BSTSingletonImplicit_instance_LogWriteThread {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<(anonymous namespace)::LogWriteThread>::QInstance::instance'
 
 extern char BSTSingletonImplicit_LogWriteThread_QInstance_instance;
 void LogWriteThread_dtor(void *object);

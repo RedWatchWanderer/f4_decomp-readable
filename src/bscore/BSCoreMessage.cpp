@@ -724,7 +724,7 @@ void RemoveTrackedPointer(BSTEventSource_BSCoreMessage_Event* lists, void* pSink
 
 // @f4 0x142bfd3a0
 namespace ns_atexit_BSTSingletonImplicit_instance_BSCoreMessage {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSCoreMessage::MessageSource>::QInstance::instance'
 
 extern char BSTSingletonImplicit_BSCoreMessage_MessageSource_QInstance_instance;
 void BSTEventSource_BSCoreMessage_Event_dtor(void *object);

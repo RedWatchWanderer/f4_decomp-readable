@@ -3942,17 +3942,21 @@ GlyphNode* GlyphQueue::evictOldSlot(unsigned w, unsigned h, unsigned pass)
 
 // @f4 0x142475660  Scaleform/render/Render_GlyphQueue.cpp:924
 namespace ns_Scaleform_Render_GlyphQueue_findFontInSlot {
-struct NodeKey;
+namespace Scaleform {
+namespace Render {
+struct FontCacheHandle;
+}
+}
 
 struct GlyphNode
 {
-    const NodeKey* Param_pFont;
+    const Scaleform::Render::FontCacheHandle* Param_pFont;
     std::aligned_storage<0x18, 8>::type nodeState;
     GlyphNode* pNext;
     GlyphNode* pNex2; // here a list link: next sibling
 };
 
-GlyphNode* Scaleform_Render_GlyphQueue_findFontInSlot(GlyphNode* glyph, const NodeKey* font)
+GlyphNode* Scaleform_Render_GlyphQueue_findFontInSlot(GlyphNode* glyph, const Scaleform::Render::FontCacheHandle* font)
 {
     while (glyph)
     {

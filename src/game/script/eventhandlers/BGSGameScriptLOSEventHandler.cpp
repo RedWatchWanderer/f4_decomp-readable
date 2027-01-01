@@ -3801,7 +3801,7 @@ struct LOSDirectEventData {
     void ChangeNodes(void* pFirst, void* pSecond);
 };
 
-// Copies the two fixed strings into the object.  src: reasoned name
+// Copies the two fixed strings into the object.  src: PDB 1.10.155 (name)
 //
 // The second source is saved in rdi across the first assignment, and the
 // second assignment becomes the tail `lea rcx,[rbx+0x38]; mov rdx,rdi; jmp`.
@@ -5350,7 +5350,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bf76c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptLOSEventHandler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptLOSEventHandler()
 {
@@ -5359,7 +5359,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScri
 
 // @f4 0x142bf76d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptLOSEventHandler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptLOSEventHandler()
 {
@@ -5367,7 +5367,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScrip
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptLOSEventHandler
 
 // @f4 0x142bf76e0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptLOSEventHandler()
 {
@@ -5375,7 +5375,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptLOSEven
 
 // @f4 0x142bf76f0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptLOSEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptLOSEventHandler;
 void BSFixedString_dtor(void *object);

@@ -443,7 +443,7 @@ void Watcher::CombatBehaviorResource_ForceReleaseResource(Actor* apThread)
 
 // @f4 0x1410c5c40  game/ai/combat/CombatBehaviorResource.cpp:116
 namespace ns_CombatBehaviorResource_ResetResource {
-struct ScriptRequest;
+struct CombatBehaviorThread;
 struct ScriptThread;
 struct RequestAllocator;
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -451,9 +451,9 @@ extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[
 struct PendingRequest
 {
     uint32_t stackId;
-    ScriptRequest* request;
+    CombatBehaviorThread* request;
 
-    explicit PendingRequest(ScriptRequest* pending) : stackId(UINT32_MAX), request(pending) {}
+    explicit PendingRequest(CombatBehaviorThread* pending) : stackId(UINT32_MAX), request(pending) {}
 };
 
 struct PendingRequests
@@ -463,7 +463,7 @@ struct PendingRequests
     uint32_t allocatorFlags;
     uint32_t count;
 
-    void Push(ScriptRequest* request);
+    void Push(CombatBehaviorThread* request);
 };
 
 struct RequestAllocator
@@ -475,7 +475,7 @@ struct RequestAllocator
 uint32_t BSTArrayBase_AddUninitialized(uint32_t* count, RequestAllocator* allocator,
     uint32_t capacity, uint32_t entrySize);
 
-inline void PendingRequests::Push(ScriptRequest* request)
+inline void PendingRequests::Push(CombatBehaviorThread* request)
 {
     RequestAllocator allocator = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, this };
     uint32_t index = BSTArrayBase_AddUninitialized(&count, &allocator, capacity, sizeof(PendingRequest));
@@ -493,12 +493,12 @@ struct CombatBehaviorResource
     uint32_t InterruptedThreadStack_iSize;
     PendingRequests ThreadArray;
 
-    bool CombatBehaviorResource_ResetResource(ScriptRequest* request);
+    bool CombatBehaviorResource_ResetResource(CombatBehaviorThread* request);
 };
 
 void CombatBehaviorResource_ClearOwner(CombatBehaviorResource* queue, ScriptThread* activeThread);
 
-bool CombatBehaviorResource::CombatBehaviorResource_ResetResource(ScriptRequest* apThread)
+bool CombatBehaviorResource::CombatBehaviorResource_ResetResource(CombatBehaviorThread* apThread)
 {
     ThreadArray.Push(apThread);
     bool wasIdle = InterruptedThreadStack_iSize == 0;
@@ -1603,14 +1603,14 @@ void CombatBehaviorChangeResourcePriority::CombatBehaviorChangeResourcePriority_
 
 // @f4 0x1410c6bc0  game/ai/combat/CombatBehaviorResource.cpp:464
 namespace ns_CombatBehaviorChangeResourcePriority_LoadGame {
-struct SaveStream;
+struct BGSLoadFormBuffer;
 struct Owner { char pad[0x158]; void* handler; };
 struct Thread;
 
 void BSFixedString_ctor(BSFixedString* key);
 void BSFixedString_dtor(BSFixedString* key);
-void BGSLoadGameBuffer_LoadStringA_BSFixedString(SaveStream* stream, BSFixedString* key);
-void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* buffer, uint32_t size, uint32_t elementSize);
+void BGSLoadGameBuffer_LoadStringA_BSFixedString(BGSLoadFormBuffer* stream, BSFixedString* key);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* stream, void* buffer, uint32_t size, uint32_t elementSize);
 
 void CombatBehaviorController_GetResource(Handler* h, BSFixedString* key, void* obj);
 
@@ -1618,13 +1618,13 @@ struct ThreadCtx { char pad[0x158]; Handler* handler; };
 extern __declspec(thread) ThreadCtx* CombatBehaviorController_pCurrentThread;
 
 struct CombatBehaviorChangeResourcePriority {
-    void CombatBehaviorChangeResourcePriority_LoadGame(SaveStream* stream);
+    void CombatBehaviorChangeResourcePriority_LoadGame(BGSLoadFormBuffer* stream);
     char pad[8];
     float uiPriority;
     float uiPreviousPriority;
 };
 
-void CombatBehaviorChangeResourcePriority::CombatBehaviorChangeResourcePriority_LoadGame(SaveStream* apLoadGameBuffer)
+void CombatBehaviorChangeResourcePriority::CombatBehaviorChangeResourcePriority_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     BSFixedString resourceID;
     BSFixedString_ctor(&resourceID);
@@ -2207,7 +2207,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorResource()
 // @f4 0x142beb480
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2221,7 +2221,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142beb4e0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorResource()
 {
@@ -2229,7 +2229,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142beb4f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorResource {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorResource()
 {
@@ -2238,7 +2238,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142beb500
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorResource {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorResource()
 {

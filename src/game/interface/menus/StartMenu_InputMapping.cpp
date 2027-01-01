@@ -1,4 +1,6 @@
 // Functions of game/interface/menus/StartMenu_InputMapping in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -16,6 +18,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/Ptr_Movie.h"
+#include "BSTSet.h"
 
 // @f4 0x140bbf720  game/interface/menus/StartMenu_InputMapping.cpp:181
 namespace ns_StartMenuBase_SendInputMappings {
@@ -333,54 +336,7 @@ void ControlMap::ControlMap_ForEachRemappableEntry(InputMappingCollector* arFunc
 }   // namespace ns_ControlMap_ForEachRemappableEntry
 
 // @f4 0x140bbff00  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BSFixedString_BSTSetKeyValuePolicy {
-struct BSTScatterTableEntry
-{
-    uint64_t Item;                     // 0x00
-    BSTScatterTableEntry* pNext;        // 0x08: null when the slot is empty
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t pad00;
-    uint32_t uiSize;                // 0x04: power of two
-    char pad08[0x8];
-    BSTScatterTableEntry* pTerminator;    // 0x10: end of a chain
-};
-
-void BSFixedString_operator_assign(void* dst, const void* src) throw();
-
-inline BSTScatterTableEntry* Find(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t hash, const uint64_t* key)
-{
-    BSTScatterTableEntry* result = 0;
-    if (entries)
-    {
-        BSTScatterTableEntry* entry = &entries[hash & (table->uiSize - 1)];
-        if (entry && entry->pNext)
-        {
-            do
-            {
-                if (entry->Item == *key)
-                {
-                    result = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
-        }
-    }
-    return result;
-}
-
-bool BSTScatterTableKernel_GetAt_BSFixedString_BSTSetKeyValuePolicy(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, void* aValue)
-{
-    BSTScatterTableEntry* found = Find(table, apTable, auiHashValue, aKey);
-    bool result = found != 0;
-    if (result)
-        BSFixedString_operator_assign(aValue, &found->Item);
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSFixedString_BSTSetKeyValuePolicy
+template bool BSTSet<BSFixedString>::TableKernel::GetAt(const BSTSet<BSFixedString>::TableEntry*, unsigned int, const BSFixedString&, BSFixedString&) const;
 
 // @f4 0x140bbff70  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_ControlsRemappedEvent {
@@ -415,128 +371,10 @@ void BSTGlobalEvent_Notify_ControlsRemappedEvent(void* arEvent)
 }   // namespace ns_BSTGlobalEvent_Notify_ControlsRemappedEvent
 
 // @f4 0x140bbffc0  bscore/BSTScatterTable.h:527
-namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_BSFixedString_BSTSetKeyValuePolicy {
-extern "C" {
-void* __fastcall BSFixedString_ctor_2(void* dst, const void* src);
-void* __fastcall BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy(void* table, void* entries);
-void __fastcall BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-}
-
-struct BSFixedString {
-    const char* pData;
-    __forceinline BSFixedString(const BSFixedString& o) { BSFixedString_ctor_2(this, &o); }
-};
-struct BSTScatterTableEntry {
-    BSFixedString Item;
-    BSTScatterTableEntry* pNext;
-    __forceinline BSTScatterTableEntry(const BSFixedString& k, BSTScatterTableEntry* n) : Item(k), pNext(n) {}
-};
-
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t pad0c;
-    BSTScatterTableEntry* pTerminator;
-
-    // src: PC_PDB_2019 0x140bbffc0
-    int SetAtIfNotPresent(BSTScatterTableEntry* entries, uint32_t hash, const BSFixedString& key, const BSFixedString& val, void* functor);
-};
-
-int BSTScatterTableKernel::SetAtIfNotPresent(BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSFixedString& aKey, const BSFixedString& aValue, void* arPreviousValueHandler) {
-    (void)aValue;
-    (void)arPreviousValueHandler;
-    int result = 0;
-    if (entries) {
-        BSTScatterTableEntry* slot = &entries[(uiSize - 1) & auiHashValue];
-        if (!slot->pNext) {
-            new (slot) BSTScatterTableEntry(aKey, pTerminator);
-            --uiFree;
-            result = 1;
-        } else {
-            BSTScatterTableEntry* cur = slot;
-            const char* k = aKey.pData;
-            bool found = false;
-            do {
-                if (cur->Item.pData == k) {
-                    found = true;
-                    break;
-                }
-                cur = cur->pNext;
-            } while (cur != pTerminator);
-            if (found) {
-                result = -1;
-            } else {
-                BSTScatterTableEntry* spare = reinterpret_cast<BSTScatterTableEntry*>(BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy(this, entries));
-                if (spare) {
-                    uint32_t homeHash;
-                    BSCRC32_GenerateCRC_uint64(&homeHash, reinterpret_cast<uint64_t>(slot->Item.pData), 0);
-                    BSTScatterTableEntry* home = &entries[(uiSize - 1) & homeHash];
-                    if (slot == home) {
-                        new (spare) BSTScatterTableEntry(aKey, slot->pNext);
-                        slot->pNext = spare;
-                    } else {
-                        BSTScatterTableEntry* prev = home;
-                        while (prev->pNext != slot) {
-                            prev = prev->pNext;
-                        }
-                        memcpy_s(spare, sizeof(BSTScatterTableEntry), slot, sizeof(BSTScatterTableEntry));
-                        prev->pNext = spare;
-                        new (slot) BSTScatterTableEntry(aKey, pTerminator);
-                    }
-                    result = 1;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_BSFixedString_BSTSetKeyValuePolicy
+template int BSTSet<BSFixedString>::TableKernel::SetAtIfNotPresent(BSTSet<BSFixedString>::TableEntry*, unsigned int, const BSFixedString&, const BSFixedString&, BSTSet<BSFixedString>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140bc0110  bscore/BSTScatterTable.h:1098
-namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableKernel {
-// BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableKernel: inserts a key and its value into a scatter table keyed by 64-bit values, growing the table while an
-// attempt reports it full (0); the caller's out flag is passed on to each attempt. Returns whether the final attempt
-// reported 1.
-
-typedef unsigned int uint32_t;
-typedef unsigned long long uint64_t;
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);  // the engine's hash of a 64-bit key
-
-inline uint32_t HashKey(const uint64_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-    return hash;
-}
-
-class TableValue;  // the value type, passed through by reference only
-
-// A BSTScatterTable keyed by 64-bit values; a private stand-in until include/ has the type.
-class BSTScatterTableBase
-{
-public:
-    struct Entry;
-
-    // Inserts into a table with room; 0 when it has none. The last argument is a one-byte out flag.
-    uint32_t BSTScatterTableKernel_SetAtIfNotPresent_BSFixedString_BSTSetKeyValuePolicy(Entry* table, uint32_t hash, const uint64_t& key, const TableValue& value, bool& flag);
-    void BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy();  // grows the table
-    bool BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableKernel(const uint64_t& key, const TableValue& value, bool& flag);
-
-    unsigned char unknown000[0x20];
-    Entry* pTable;
-};
-
-bool BSTScatterTableBase::BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableKernel(const uint64_t& aKey, const TableValue& aValue, bool& arPreviousValue)
-{
-    uint32_t hash = HashKey(aKey);
-    int iresult;
-    while ((iresult = BSTScatterTableKernel_SetAtIfNotPresent_BSFixedString_BSTSetKeyValuePolicy(pTable, hash, aKey, aValue, arPreviousValue)) == 0)
-        BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy();
-    return iresult == 1;
-}
-}   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableKernel
+template bool BSTSet<BSFixedString>::TableBase::SetAtIfNotPresentImpl(const BSFixedString&, const BSFixedString&, BSTSet<BSFixedString>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140bc02a0  game/interface/menus/GameMenuBase.h:34
 struct OptionalByte
@@ -673,54 +511,7 @@ Scaleform_Ptr_Scaleform_GFx_Movie* Scaleform_Ptr_Scaleform_GFx_Movie::Scaleform_
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_StartMenu_InputMapping
 
 // @f4 0x140bc0790  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_BSTSetKeyValuePolicy {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const void* key, uint32_t seed);
-void BSFixedString_operator_assign(void* dest, void* entry);
-
-struct HashEntry {
-    const void* key;
-    HashEntry* next;
-};
-
-struct BSTScatterTableBase {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    HashEntry* pTerminator;
-    uint64_t unk18;
-    HashEntry* pTable;
-};
-
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_BSTSetKeyValuePolicy(BSTScatterTableBase* table, const BSFixedString* aKey, void* aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, aKey->pData, 0);
-
-    HashEntry* found = 0;
-    HashEntry* buckets = table->pTable;
-    if (buckets) {
-        HashEntry* entry = &buckets[(table->uiSize - 1) & (uint64_t)hash];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == reinterpret_cast<void*>(aKey->pData)) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-                if (!entry)
-                    break;
-            } while (entry != table->pTerminator);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        BSFixedString_operator_assign(aValue, found);
-
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_BSTSetKeyValuePolicy
+template bool BSTSet<BSFixedString>::TableBase::GetAtImpl(const BSFixedString&, BSFixedString&) const;
 
 // @f4 0x140bc08f0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_ControlsRemappedEvent_Notify {
@@ -807,14 +598,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class ControlsRemappedEvent;
 class BSTEventSource_ControlsRemappedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ControlsRemappedEvent* source) = 0;
+    virtual int ProcessEvent(const ControlsRemappedEvent* event, BSTEventSource_ControlsRemappedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -827,12 +618,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ControlsRemappedEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_ControlsRemappedEvent_Notify(const ControlsRemappedEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ControlsRemappedEvent::BSTEventSource_ControlsRemappedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ControlsRemappedEvent::BSTEventSource_ControlsRemappedEvent_Notify(const ControlsRemappedEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -865,50 +656,7 @@ void BSTEventSource_ControlsRemappedEvent::BSTEventSource_ControlsRemappedEvent_
 }   // namespace ns_BSTEventSource_ControlsRemappedEvent_Notify
 
 // @f4 0x140bc0e10  bscore/BSTScatterTable.h:1120
-namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy {
-// Folds an eight-byte value into a CRC-32 hash, writing the result.
-void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned __int64 a_value, unsigned int a_seed);
-
-
-// A scatter (open hash) table keyed by an eight-byte value, its entries at +0x20.
-struct BSTScatterTableBase
-{
-	unsigned int m_unk00;                  // 00
-	unsigned int uiSize;               // 04
-	unsigned int uiFree;                   // 08
-	unsigned int uiLastFree;                   // 0C
-	ScatterEntry* pTerminator;    // 10
-	void* m_unk18;                         // 18
-	ScatterEntry* pTable;     // 20
-
-	// Places the key in the entries: 0 when the table is full (the table is grown and the call repeated), 1 when
-	// inserted, otherwise already present. The value and the flag are not read by this table kind.
-	int BSTScatterTableKernel_SetAtIfNotPresent_BSFixedString_BSTSetKeyValuePolicy(ScatterEntry* a_entries, unsigned int a_hash, const unsigned __int64& a_key,
-		void* a_value, bool* a_inserted);
-	void BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy();  // grows the table
-
-	bool BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy(const unsigned __int64& a_key, void* a_value);
-};
-
-// The key's CRC-32 hash.
-inline unsigned int HashKey(const unsigned __int64& a_key)
-{
-	unsigned int hash;
-	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
-	return hash;
-}
-
-// Inserts the key with its value, growing the table while it is full; true when the key was new.
-bool BSTScatterTableBase::BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy(const unsigned __int64& aKey, void* aValue)
-{
-	unsigned int hash = HashKey(aKey);
-	bool functor;
-	int result;
-	while ((result = BSTScatterTableKernel_SetAtIfNotPresent_BSFixedString_BSTSetKeyValuePolicy(pTable, hash, aKey, aValue, &functor)) == 0)
-		BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy();
-	return result == 1;
-}
-}   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy
+template bool BSTSet<BSFixedString>::TableBase::SetAtIfNotPresentImpl(const BSFixedString&, const BSFixedString&);
 
 // @f4 0x140bc0eb0  game/interface/menus/StartMenu_InputMapping.cpp:115
 namespace ns_nsStartMenu_InputMapping_RemapHandler_StartRemapMode {
@@ -1125,7 +873,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 // @f4 0x142a8af00  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -1229,7 +977,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sta
 
 // @f4 0x142bd0320
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenu_InputMapping {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenu_InputMapping()
 {
@@ -1238,7 +986,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenu_I
 
 // @f4 0x142bd0330
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StartMenu_InputMapping {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StartMenu_InputMapping()
 {
@@ -1246,7 +994,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StartMenu_In
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StartMenu_InputMapping
 
 // @f4 0x142bd0340
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsStartMenu_InputMapping::CurrentMappingsA'
 
 extern char nsStartMenu_InputMapping_CurrentMappingsA_at_8;
 void BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(void *object);

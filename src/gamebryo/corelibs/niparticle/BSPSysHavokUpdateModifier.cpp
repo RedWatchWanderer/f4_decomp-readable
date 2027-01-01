@@ -125,19 +125,19 @@ void BSPSysHavokUpdateModifier_LoadBinary(void* apArg1, void* arStream)
 // @f4 0x141c60670  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:185
 
 
-struct LoadSource;
+struct NiStream;
 
-NiRefObject* NiStream_GetObjectFromLinkID(LoadSource* a_source);
+NiRefObject* NiStream_GetObjectFromLinkID(NiStream* a_source);
 
 class LoadedObject;
 
-void NiPSysMeshUpdateModifier_LinkObject(LoadedObject* a_object, LoadSource* a_source);
+void NiPSysMeshUpdateModifier_LinkObject(LoadedObject* a_object, NiStream* a_source);
 
 // Loads the first part through NiPSysMeshUpdateModifier_LinkObject, then the object pointer at +0x50 from the source.
 class LoadedObject
 {
 public:
-	void BSPSysHavokUpdateModifier_LinkObject(LoadSource* arStream);
+	void BSPSysHavokUpdateModifier_LinkObject(NiStream* arStream);
 
 	void*                  unk00;     // 00
 	void*                  unk08;     // 08
@@ -152,7 +152,7 @@ public:
 	NiPointer<NiRefObject> m_object;  // 50
 };
 
-void LoadedObject::BSPSysHavokUpdateModifier_LinkObject(LoadSource* arStream)
+void LoadedObject::BSPSysHavokUpdateModifier_LinkObject(NiStream* arStream)
 {
 	NiPSysMeshUpdateModifier_LinkObject(this, arStream);
 	m_object = NiStream_GetObjectFromLinkID(arStream);
@@ -1041,7 +1041,7 @@ void BSPSysHavokUpdateModifier_CopyUpdateModifier(__int64 self, NiPSysMeshUpdate
 }   // namespace ns_BSPSysHavokUpdateModifier_CopyUpdateModifier
 
 // @f4 0x141c60e60  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:171
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSPSysHavokUpdateModifier::Create
 void BSPSysHavokUpdateModifier_CreateObject();
 
 void CreateNS_BSPSysHavokUpdateModifier_Create(void)
@@ -1338,7 +1338,7 @@ void init_BSPSysHavokUpdateModifier_ms_RTTI()
 
 // @f4 0x142bfe280
 namespace ns_atexit_BSPSysHavokUpdateModifier_HavokUpdateModTagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSPSysHavokUpdateModifier::HavokUpdateModTagS'
 
 extern char BSPSysHavokUpdateModifier_HavokUpdateModTagS;
 void BSFixedString_dtor(void *object);

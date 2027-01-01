@@ -2432,9 +2432,11 @@ namespace Scaleform
 // @f4 0x1422ffc60  Scaleform/gfx/GFx_StaticText.cpp:592
 // Forward declarations for Scaleform types
 
-struct GString // src: PDB 1.10.155
+namespace Scaleform {
+struct String // src: PDB 1.10.155
 {
 };
+}
 
 struct GFxStaticTextSnapshotData // src: PDB 1.10.155
 {
@@ -2443,12 +2445,12 @@ struct GFxStaticTextSnapshotData // src: PDB 1.10.155
 };
 
 extern "C" {
-  void Scaleform_String_ctor_SF_String_2(GString* result); // String::String // src: PDB 1.10.155
-  void Scaleform_String_AppendChar(GString* str, unsigned int ch); // String::AppendChar // src: PDB 1.10.155
+  void Scaleform_String_ctor_SF_String_2(Scaleform::String* result); // String::String // src: PDB 1.10.155
+  void Scaleform_String_AppendChar(Scaleform::String* str, unsigned int ch); // String::AppendChar // src: PDB 1.10.155
   unsigned int Scaleform_UTF8Util_DecodeNextChar_Advance0(const char** pchar); // UTF8Util::DecodeNextChar_Advance0 // src: PDB 1.10.155
 }
 
-GString* Scaleform_GFx_StaticTextSnapshotData_GetSubString(GFxStaticTextSnapshotData* pThis, GString* result, unsigned __int64 start, unsigned __int64 end, bool inclNewLines)
+Scaleform::String* Scaleform_GFx_StaticTextSnapshotData_GetSubString(GFxStaticTextSnapshotData* pThis, Scaleform::String* result, unsigned __int64 start, unsigned __int64 end, bool inclNewLines)
 {
   Scaleform_String_ctor_SF_String_2(result);
   const char* pchar = (const char*)((pThis->SnapshotString & 0xFFFFFFFFFFFFFFFCULL) + 12);

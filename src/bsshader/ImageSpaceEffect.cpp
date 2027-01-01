@@ -1232,21 +1232,21 @@ void ImageSpaceEffect::SetTexture(uint32_t aiIndex, ImageSpaceTexture* apTex, ui
 
 // @f4 0x1428cf340  bsshader/ImageSpaceEffect.cpp:436
 namespace ns_ImageSpaceEffect_SetVSTexture {
-struct IndexedEntry;
-void ImageSpaceTexture_SetFilterMode(IndexedEntry* entry, uint32_t ownerIndex);
+struct ImageSpaceTexture;
+void ImageSpaceTexture_SetFilterMode(ImageSpaceTexture* entry, uint32_t ownerIndex);
 
 struct ImageSpaceEffect
 {
     std::aligned_storage<0x60, 8>::type ownerState;
-    IndexedEntry** pVSTextures_m_pBase;
+    ImageSpaceTexture** pVSTextures_m_pBase;
     uint16_t pVSTextures_m_usMaxSize;
     uint16_t pVSTextures_m_usSize;
     uint16_t pVSTextures_m_usESize;
 
-    void ImageSpaceEffect_SetVSTexture(uint32_t slot, IndexedEntry* entry, uint32_t ownerIndex);
+    void ImageSpaceEffect_SetVSTexture(uint32_t slot, ImageSpaceTexture* entry, uint32_t ownerIndex);
 };
 
-void ImageSpaceEffect::ImageSpaceEffect_SetVSTexture(uint32_t aiIndex, IndexedEntry* apTex, uint32_t aiFilterMode)
+void ImageSpaceEffect::ImageSpaceEffect_SetVSTexture(uint32_t aiIndex, ImageSpaceTexture* apTex, uint32_t aiFilterMode)
 {
     if (aiIndex >= pVSTextures_m_usSize)
     {

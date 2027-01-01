@@ -284,22 +284,22 @@ struct ObjectBufferRange {
     void* data;
     uint32_t size;
 };
-struct OwnedObjectNodes {
+struct TESCondition {
     void* pHead;
 };
 struct EffectItem {
     ObjectBufferRange primary;
     ObjectBufferRange secondary;
-    OwnedObjectNodes Conditions;
+    TESCondition Conditions;
 };
 
-extern void TESCondition_ClearAllConditionItems(OwnedObjectNodes* nodes);
-extern void TESCondition_dtor(OwnedObjectNodes* nodes);
+extern void TESCondition_ClearAllConditionItems(TESCondition* nodes);
+extern void TESCondition_dtor(TESCondition* nodes);
 
 // src: reasoned name; clears the owned nodes before destroying their list storage.
 void DestroyDualBufferContext(EffectItem* context)
 {
-    OwnedObjectNodes* nodes = &context->Conditions;
+    TESCondition* nodes = &context->Conditions;
     TESCondition_ClearAllConditionItems(nodes);
     TESCondition_dtor(nodes);
 }
@@ -526,7 +526,7 @@ public:
 };
 extern void EffectItem_RecalculateRawCost(EffectItem* effect);
 
-// src: reasoned name; updates the effect parameter when the base effect permits it.
+// src: PDB 1.10.155 (name); updates the effect parameter when the base effect permits it.
 bool EffectItem::SetMagnitude(float afMagnitude)
 {
     if (!pEffectSetting->HasNoMagnitude() && afMagnitude >= 0.0f) {
@@ -583,7 +583,7 @@ public:
 };
 extern void EffectItem_RecalculateRawCost(EffectItem* effect);
 
-// src: reasoned name; updates the effect parameter when the base effect permits it.
+// src: PDB 1.10.155 (name); updates the effect parameter when the base effect permits it.
 bool EffectItem::SetArea(int32_t aiArea)
 {
     if (!pEffectSetting->HasNoArea() && aiArea >= 0) {
@@ -640,7 +640,7 @@ public:
 };
 extern void EffectItem_RecalculateRawCost(EffectItem* effect);
 
-// src: reasoned name; updates the effect parameter when the base effect permits it.
+// src: PDB 1.10.155 (name); updates the effect parameter when the base effect permits it.
 bool EffectItem::SetDuration(int32_t aiDuration)
 {
     if (!pEffectSetting->HasNoDuration() && aiDuration >= 0) {
@@ -1457,7 +1457,7 @@ const ActorValueInfo* EffectSetting::QPrimaryAV()
 
 // @f4 0x14006e470  shared/magic/EffectItem.h:181
 namespace ns_EffectItem_QRawCost {
-// EffectItem_QRawCost: float getter at offset 0x18.
+// EffectItem::QRawCost: float getter at offset 0x18.
 // src: reasoned â€” movss getter shape.
 class EffectSetting;
 struct EffectItem {
@@ -1666,7 +1666,7 @@ extern "C" float vHk2BSScaleSC_EffectItem;
 extern "C" float vHk2BSScaleSC_m128_f32_1_EffectItem;
 extern "C" float vHk2BSScaleSC_m128_f32_2_EffectItem;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_EffectItem()
 {
     float v = fHk2BSScaleSC_EffectItem;
@@ -1693,7 +1693,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;

@@ -189,7 +189,7 @@ struct Main {
     void* pPageCache;
 };
 extern Main* appMain;
-extern void* hInst;
+extern HINSTANCE__* hInst;
 extern int uESMPageCacheMaxPageCount_uValue_str;
 extern char BSGraphics_gRenderer;
 extern float fActorAlphaFadeSeconds_uValue_str;

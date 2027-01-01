@@ -651,7 +651,7 @@ void init_BSPositionData_ms_RTTI()
 
 // @f4 0x142bfe050
 namespace ns_atexit_BSPositionData_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSPositionData::TagS'
 
 extern char BSPositionData_TagS;
 void BSFixedString_dtor(void *object);

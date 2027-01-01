@@ -734,7 +734,7 @@ class Actor;
 
 float Actor_GetWidth(void* object);  // the measured value
 
-// src: reasoned name (the first parameter is the unused owner). Returns the object's value scaled by real_3f000000.
+// src: PDB 1.10.155 (name) (the first parameter is the unused owner). Returns the object's value scaled by real_3f000000.
 float CombatPositionMap::CalculateLOFRadius(Actor* apActor) const
 {
     return Actor_GetWidth(apActor) * 0.5f;
@@ -797,12 +797,12 @@ struct Actor
 };
 
 
-struct SaveWriter;
+struct BGSSaveGameBuffer;
 struct CombatPositionTracker;
 
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const ActorHandle* handle, Actor** actor);
-void BGSSaveGameBuffer_SaveFormID_TESForm(SaveWriter* writer, Actor* actor, unsigned flags);
-void CombatObjectT_SaveGame_CombatObject(CombatPositionTracker* tracker, SaveWriter* writer);
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* writer, Actor* actor, unsigned flags);
+void CombatObjectT_SaveGame_CombatObject(CombatPositionTracker* tracker, BGSSaveGameBuffer* writer);
 
 struct CombatPositionTracker
 {
@@ -810,10 +810,10 @@ struct CombatPositionTracker
     uint64_t trackerState;
     ActorHandle hActor;
 
-    void CombatPositionTracker_SaveGame(SaveWriter* writer);
+    void CombatPositionTracker_SaveGame(BGSSaveGameBuffer* writer);
 };
 
-void CombatPositionTracker::CombatPositionTracker_SaveGame(SaveWriter* apSaveGameBuffer)
+void CombatPositionTracker::CombatPositionTracker_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatObjectT_SaveGame_CombatObject(this, apSaveGameBuffer);
     ActorHandle handle = hActor;
@@ -2522,12 +2522,12 @@ void BSTScatterTableKernel_NoOpFunctor_CombatPositionMap()
 
 // @f4 0x1408c3db0  game/ai/combat/CombatEvents.h:137
 // src: reasoned name. An object with a void* field at +0x0.
-struct FieldHolder_ptr_0 {
+struct CombatMovementEvent {
     void* pActor;  // 0
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-void* CombatMovementEvent_QActor(const FieldHolder_ptr_0* holder)
+void* CombatMovementEvent_QActor(const CombatMovementEvent* holder)
 {
     return holder->pActor;
 }
@@ -2564,7 +2564,7 @@ struct PlayerCharacter {
     void* QBulletAutoAim();
 };
 
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
+// src: PDB 1.10.155 (name) (one instance of a member getter). Returns the address of the embedded member.
 void* PlayerCharacter::QBulletAutoAim()
 {
     return member;
@@ -3140,7 +3140,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatPositionMap()
 // @f4 0x142bc5b30
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3155,7 +3155,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc5b90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPositionMap {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPositionMap()
 {
@@ -3164,7 +3164,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPosit
 
 // @f4 0x142bc5ba0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPositionMap {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPositionMap()
 {
@@ -3173,7 +3173,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPositi
 
 // @f4 0x142bc5bb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPositionMap {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPositionMap()
 {
@@ -3182,7 +3182,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPositionMap()
 
 // @f4 0x142bc5c00
 namespace ns_atexit_registerCombatPositionTracker {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatPositionTracker'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatPositionTracker;

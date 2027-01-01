@@ -934,12 +934,12 @@ struct Holder {
     hkDebugDisplayHandler* handler;   // +0x00
 };
 
-struct SubObject {
+struct hkDebugDisplayProcess {
     unsigned long long opaque;
 };
 
 // src: PC_PDB_2019 0x1418ea570
-void* hkDebugDisplayProcess_displayAnnotation(SubObject* self, void* arg2, int text, int id, int tag)
+void* hkDebugDisplayProcess_displayAnnotation(hkDebugDisplayProcess* self, void* arg2, int text, int id, int tag)
 {
     Holder* holder = (Holder*)((char*)self - 0x10);
     holder->handler->displayAnnotation(arg2, text, id, tag);
@@ -1134,7 +1134,7 @@ void* hkDebugDisplayProcess_holdImmediate(Holder* holder, void* arg)
 
 // @f4 0x1418ea6d0  Havok/common/visualize/process/hkDebugDisplayProcess.h:22
 namespace ns_hkDebugDisplayProcess_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

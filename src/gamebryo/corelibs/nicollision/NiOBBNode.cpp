@@ -802,13 +802,13 @@ struct NiOBBNode
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
-    void TransformBox();
+    void TransformBox(const NiTransform& xform);
 };
 
-void NiOBBox_Transform(void*);
+void NiOBBox_Transform(void*, const NiTransform&);
 
-void NiOBBNode::TransformBox()
+void NiOBBNode::TransformBox(const NiTransform& xform)
 {
-    NiOBBox_Transform(&m8);
+    NiOBBox_Transform(&m8, xform);
 }
 }   // namespace ns_NiOBBNode_TransformBox

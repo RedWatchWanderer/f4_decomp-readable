@@ -62,7 +62,7 @@ struct HeapArray {
     BSTArrayBase base;                // +0x10
 };
 
-// The owner of the optional array.  src: reasoned name
+// The owner of the optional array.  src: PDB 1.10.155 (name)
 struct BGSTerrainVisibilityData {
     HeapArray* pVisData;   // +0x00
 };

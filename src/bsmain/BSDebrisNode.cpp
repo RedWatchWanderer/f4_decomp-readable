@@ -114,7 +114,7 @@ NiObject* BSDebrisNode_CreateObject()
 }   // namespace ns_BSDebrisNode_CreateObject
 
 // @f4 0x141cc06e0  bsmain/BSDebrisNode.cpp:134
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSDebrisNode::Create
 void BSDebrisNode_CreateObject();
 
 void CreateNS_BSDebrisNode_Create(void)

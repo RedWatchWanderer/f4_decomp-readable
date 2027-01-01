@@ -3245,7 +3245,7 @@ void DocView::AppendHtml(
 }   // namespace ns_Scaleform_Render_Text_DocView_AppendHtml_char
 
 // @f4 0x1422840e0  Scaleform/render/text/Text_DocView.cpp:511
-struct DispatchObject
+struct Scaleform_Render_Text_DocView
 {
     virtual void unk00();
     virtual void OnDocumentChanged(int code);
@@ -3258,7 +3258,7 @@ struct DispatchObject
 int64_t Scaleform_SFwcslen(void* source);
 void Scaleform_Render_Text_StyledText_ParseHtml_wchar_t(void* target, void* source, int64_t index, void* arg5, uint8_t bit, uint8_t flag, uint64_t zero1, uint64_t zero2, uint64_t zero3);
 
-void Scaleform_Render_Text_DocView_AppendHtml_wchar_t(DispatchObject* object, void* source, int64_t index, uint8_t flag, void* pimgInfoArr)
+void Scaleform_Render_Text_DocView_AppendHtml_wchar_t(Scaleform_Render_Text_DocView* object, void* source, int64_t index, uint8_t flag, void* pimgInfoArr)
 {
     if (index == -1)
         index = Scaleform_SFwcslen(source);
@@ -4625,7 +4625,10 @@ struct SubC_142288660
     uint8_t RTFlags;
 };
 
-struct Obj_142288660
+namespace Scaleform {
+namespace Render {
+namespace Text {
+struct ParagraphFormatter
 {
     SubC_142288660* pDocView;
     uint8_t unk08[0x198 - 0x08];
@@ -4633,8 +4636,11 @@ struct Obj_142288660
     uint8_t unk1a0[0x1a8 - 0x1a0];
     SubB_142288660* FindFontInfo_pCurrentFont;
 };
+}
+}
+}
 
-float Scaleform_Render_Text_ParagraphFormatter_GetActualFontSize(Obj_142288660* obj)
+float Scaleform_Render_Text_ParagraphFormatter_GetActualFontSize(Scaleform::Render::Text::ParagraphFormatter* obj)
 {
     float scale = 0.05f;
     float result = (float)(int)obj->FindFontInfo_pCurrentFormat->FontSize * scale;
@@ -4702,11 +4708,19 @@ int DocView::GetAlignment()
 }   // namespace ns_Scaleform_Render_Text_DocView_GetAlignment
 
 // @f4 0x1422886f0  Scaleform/render/text/Text_LineBuffer.h:695
-struct UnkObject_1422886f0 {
+namespace Scaleform {
+namespace Render {
+namespace Text {
+struct LineBuffer {
+struct Line {
     uint32_t MemSize;
 };
+};
+}
+}
+}
 
-uint32_t Scaleform_Render_Text_LineBuffer_Line_GetAlignment(UnkObject_1422886f0* obj)
+uint32_t Scaleform_Render_Text_LineBuffer_Line_GetAlignment(Scaleform::Render::Text::LineBuffer::Line* obj)
 {
     return (obj->MemSize >> 0x1b) & 3;
 }
@@ -4732,20 +4746,24 @@ void DocView::GetAllocator()
 
 // @f4 0x142288710  Scaleform/render/Render_Font.h:298
 // Scaleform::Render::Font layout (relevant prefix): Ascent is a float at offset 0x10.
-struct FontFields
+namespace Scaleform {
+namespace Render {
+struct Font
 {
     char     _pad[0x10];
     float    Ascent;
 };
+}
+}
 
 // Return the Font's ascent metric.
-float Scaleform_Render_Font_GetAscent(const FontFields* thisPtr)
+float Scaleform_Render_Font_GetAscent(const Scaleform::Render::Font* thisPtr)
 {
     return thisPtr->Ascent;
 }
 
 // @f4 0x142288720  Scaleform/render/text/Text_LineBuffer.h:715
-struct ValueState_142288720
+struct Scaleform_Render_Text_LineBuffer_Line
 {
     uint32_t MemSize;
     uint8_t unk04[0x1a - 0x04];
@@ -4754,7 +4772,7 @@ struct ValueState_142288720
     uint16_t valueB;
 };
 
-float Scaleform_Render_Text_LineBuffer_Line_GetAscent(const ValueState_142288720* state)
+float Scaleform_Render_Text_LineBuffer_Line_GetAscent(const Scaleform_Render_Text_LineBuffer_Line* state)
 {
     uint32_t shifted = state->MemSize >> 31;
     if ((uint8_t)shifted & 1)
@@ -4843,23 +4861,23 @@ float Scaleform_Render_Text_LineBuffer_Line_GetBaseLineOffset(const ValueState_1
 }
 
 // @f4 0x1422887c0  Scaleform/render/text/Text_LineBuffer.h:507
-struct Rec1422887c0_1422887c0 {
+struct Scaleform_Render_Text_LineBuffer_LineData32 {
     uint8_t unk00[0x22];
     uint16_t BaseLineOffset;
 };
 
-float Scaleform_Render_Text_LineBuffer_LineData32_GetBaseLineOffset(Rec1422887c0_1422887c0* self)
+float Scaleform_Render_Text_LineBuffer_LineData32_GetBaseLineOffset(Scaleform_Render_Text_LineBuffer_LineData32* self)
 {
     return (float)self->BaseLineOffset;
 }
 
 // @f4 0x1422887d0  Scaleform/render/text/Text_LineBuffer.h:600
-struct Rec1422887d0_1422887d0 {
+struct Scaleform_Render_Text_LineBuffer_LineData8 {
     uint8_t unk00[0x16];
     uint16_t BaseLineOffset;
 };
 
-float Scaleform_Render_Text_LineBuffer_LineData8_GetBaseLineOffset(Rec1422887d0_1422887d0* self)
+float Scaleform_Render_Text_LineBuffer_LineData8_GetBaseLineOffset(Scaleform_Render_Text_LineBuffer_LineData8* self)
 {
     return (float)self->BaseLineOffset;
 }
@@ -9065,13 +9083,13 @@ bool GlyphInserter::IsFinished()
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphInserter_IsFinished
 
 // @f4 0x14228bd80  Scaleform/render/text/Text_LineBuffer.h:342
-struct UnknownData
+struct Scaleform_Render_Text_LineBuffer_GlyphIterator
 {
     uint64_t pGlyphs;
     uint64_t pEndGlyphs;
 };
 
-bool Scaleform_Render_Text_LineBuffer_GlyphIterator_IsFinished(const UnknownData* object)
+bool Scaleform_Render_Text_LineBuffer_GlyphIterator_IsFinished(const Scaleform_Render_Text_LineBuffer_GlyphIterator* object)
 {
     if (object->pGlyphs == 0 || object->pGlyphs >= object->pEndGlyphs)
         return true;
@@ -10791,15 +10809,21 @@ void DocView::SetAutoSizeY()
 }   // namespace ns_Scaleform_Render_Text_DocView_SetAutoSizeY
 
 // @f4 0x14228d060  Scaleform/render/text/Text_Highlight.h:115
-struct FlaggedValue
+namespace Scaleform {
+namespace Render {
+namespace Text {
+struct HighlightInfo
 {
     uint32_t BackgroundColor;
     uint32_t TextColor;
     uint32_t UnderlineColor;
     uint8_t Flags;
 };
+}
+}
+}
 
-void Scaleform_Render_Text_HighlightInfo_SetBackgroundColor(FlaggedValue* target, const uint32_t* source)
+void Scaleform_Render_Text_HighlightInfo_SetBackgroundColor(Scaleform::Render::Text::HighlightInfo* target, const uint32_t* source)
 {
     target->Flags |= 8;
     target->BackgroundColor = *source;

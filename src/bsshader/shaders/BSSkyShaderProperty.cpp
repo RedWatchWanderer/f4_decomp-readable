@@ -419,18 +419,20 @@ unsigned int BSSkyShaderProperty_QShader(const BSSkyShaderProperty*)
 
 // @f4 0x14287c620  bsshader/shaders/BSSkyShaderProperty.cpp:258
 struct SkyTexture;
-class SkyTextureVisitor {
+struct BSShaderProperty {
+class ForEachVisitor {
 public:
     virtual void Slot0();
     virtual int Visit(SkyTexture* texture);
 };
+};
 
-struct SkyShaderProperty {
+struct BSSkyShaderProperty {
     char base[0x80];
     SkyTexture* spTexture[3];
 };
 
-int BSSkyShaderProperty_ForEachTexture(SkyShaderProperty* property, SkyTextureVisitor* arVisitor)
+int BSSkyShaderProperty_ForEachTexture(BSSkyShaderProperty* property, BSShaderProperty::ForEachVisitor* arVisitor)
 {
     int ires;
     for (int i = 0; i < 3; ++i) {
@@ -442,7 +444,7 @@ int BSSkyShaderProperty_ForEachTexture(SkyShaderProperty* property, SkyTextureVi
 }
 
 // @f4 0x14287c680  bsshader/shaders/BSSkyShaderProperty.cpp:19
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSSkyShaderProperty::Create
 void BSSkyShaderProperty_CreateObject();
 
 void CreateNS_BSSkyShaderProperty_Create(void)

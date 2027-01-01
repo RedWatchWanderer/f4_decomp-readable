@@ -3708,12 +3708,14 @@ void Scaleform_String_GetNextChar(uint64_t self,int64_t *offset)
 }
 
 // @f4 0x142125020  Scaleform/kernel/SF_String.cpp:1140
-struct ByteRange {
+namespace Scaleform {
+struct StringDataPtr {
     const uint8_t* pStr;
     uint64_t Size;
 };
+}
 
-ByteRange* Scaleform_StringDataPtr_GetNextToken(const ByteRange* input, ByteRange* result, uint8_t searchChar)
+Scaleform::StringDataPtr* Scaleform_StringDataPtr_GetNextToken(const Scaleform::StringDataPtr* input, Scaleform::StringDataPtr* result, uint8_t searchChar)
 {
     uint64_t index = 0;
     const uint8_t* data = input->pStr;

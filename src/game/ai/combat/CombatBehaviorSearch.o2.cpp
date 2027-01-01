@@ -667,7 +667,7 @@ Object* CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoalPolicySearch_
 
 // @f4 0x1411a7700
 namespace ns_CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyStandard {
-// The sub-object destroyed before the owning object.  src: reasoned name
+// The sub-object destroyed before the owning object.  Original: CombatNavmeshSearchT<CombatPathingGoalPolicySearch,CombatPathingSearchPolicyStandard>::scalar deleting destructor. src: reasoned name
 struct OwnedPart {
     char data[0x100];
 };
@@ -768,7 +768,7 @@ Object* CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoalPolicySearchW
 
 // @f4 0x1411a7850
 namespace ns_CombatNavmeshSearchTunnel_scalar_deleting_dtor_CombatPathingGoalPolicyInvestigateLocation {
-// The engine memory manager with its one-time-init state.  src: reasoned name
+// The engine memory manager with its one-time-init state.  Original: CombatNavmeshSearchTunnel<CombatPathingGoalPolicyInvestigateLocation,CombatPathingSearchPolicyStandard>::scalar delet.... src: reasoned name
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);
@@ -776,7 +776,7 @@ extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);
 // Tears down the search tunnel's own members.  src: reasoned name
 extern "C" void CombatNavmeshSearch_dtor(void* self);
 
-// A reference-counted engine object.  src: reasoned name
+// A reference-counted engine object.  src: PDB 1.10.155 (name)
 struct CombatCoverSearch
 {
     virtual ~CombatCoverSearch();
@@ -1482,12 +1482,12 @@ CombatPathT* CombatPathT_scalar_deleting_dtor_CombatPathingGoalPolicySearchWande
 
 // @f4 0x1411a8180
 namespace ns_CombatPathingRequestGeneric_scalar_deleting_dtor_CombatPathingGoalPolicyInvestigateLocation {
-// The engine memory manager with its one-time-init state.  src: reasoned name
+// The engine memory manager with its one-time-init state.  Original: CombatPathingRequestGeneric<CombatPathingGoalPolicyInvestigateLocation,CombatPathingSearchPolicyStandard>::scalar del.... src: reasoned name
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);
 
-// A reference-counted engine object.  src: reasoned name
+// A reference-counted engine object.  src: PDB 1.10.155 (name)
 struct CombatCoverSearch
 {
     virtual ~CombatCoverSearch();
@@ -1675,7 +1675,7 @@ struct CombatBehaviorSearchCenter {
     NiRefObject* spPath;
 };
 
-// src: reasoned name (scalar deleting destructor: drops the held reference, then frees the block when asked)
+// Original: CombatBehaviorSearchCenter::scalar deleting destructor. src: reasoned name (scalar deleting destructor: drops the held reference, then frees the block when asked)
 CombatBehaviorSearchCenter* ReferenceHolder_ScalarDeletingDestructor(CombatBehaviorSearchCenter* holder,
                                                                             uint32_t flags)
 {
@@ -1878,7 +1878,7 @@ CombatSearchLockData* DeleteCombatSearchLockData(CombatSearchLockData* object,
 
 // @f4 0x1411a8690  game/ai/combat/CombatBehaviorContext.inl:23
 namespace ns_CombatBehaviorContext_CombatBehaviorContextSearch_Abort {
-// Per-thread state with a pending mode and its parent's state.  src: reasoned name
+// Per-thread state with a pending mode and its parent's state.  src: PDB 1.10.155 (name)
 struct CombatBehaviorThread {
     void ClearAborted() { Flags &= ~8u; }
     char unknown000[0x148];
@@ -13259,7 +13259,7 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextSearch(void* 
 
 // @f4 0x1411b5ec0  game/ai/combat/CombatBehaviorSearch.h:51
 namespace ns_CombatBehaviorContextSearch_QCurrentSearchPriority {
-// Same code as 0x142136180 (matched). Original name unknown.
+// Same code as 0x142136180 (matched).
 
 struct CombatBehaviorContextSearch
 {

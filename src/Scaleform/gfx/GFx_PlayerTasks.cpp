@@ -859,7 +859,7 @@ struct String
     char data[1];
 };
 
-struct Holder
+struct Scaleform_String
 {
     String* string;
 };
@@ -874,7 +874,7 @@ int Scaleform_String_CompareNoCase_SF_String(const char* text, const char* suffi
 void Scaleform_String_Clear(void* context);
 void Scaleform_String_AppendString_char(void* context, const char* data, uint64_t length);
 
-void* Scaleform_GFx_GetUrlStrGfx(void* context, Holder* url)
+void* Scaleform_GFx_GetUrlStrGfx(void* context, Scaleform_String* url)
 {
     Scaleform_String_ctor_SF_String_2(context);
     String* first = (String*)((uintptr_t)url->string & ~3ULL);
@@ -945,7 +945,7 @@ bool LoadQueueEntryMT::IsPreloadingFinished() // src: PC_PDB_2019 0x142273240
 // @f4 0x142b212d0  Scaleform/kernel/sf_array.h:100
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer setting a global 3x4 matrix to identity)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer setting a global 3x4 matrix to identity)
 void InitIdentityMatrix()
 {
     memset(Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

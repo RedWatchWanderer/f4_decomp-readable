@@ -3932,12 +3932,12 @@ void BSFixedString_operator_shl(BSFixedString*, const char*);
 void BSFixedString_dtor(BSFixedString*);
 
 struct DataHandler;
-struct ModFile;
+struct TESFile;
 extern DataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-ModFile* TESDataHandler_GetListFile(DataHandler*, const char*);
-void TESFile_SetChecked(ModFile*, bool);
-void TESFile_CloseTES(ModFile*, bool);
-void TESDataHandler_RemoveListFile(DataHandler*, ModFile*);
+TESFile* TESDataHandler_GetListFile(DataHandler*, const char*);
+void TESFile_SetChecked(TESFile*, bool);
+void TESFile_CloseTES(TESFile*, bool);
+void TESDataHandler_RemoveListFile(DataHandler*, TESFile*);
 void TESDataHandler_CloseRegisteredArchive(DataHandler*, BSFixedString*);
 
 struct ModService;
@@ -4000,7 +4000,7 @@ void ModManager_DoDeleteModFromLibrary(Value* args) {
             ModManagerPluginUtility_DeleteFilesUsingManifest(strfoundManifest.Get());
             BSSystemFile_DeleteFileA(strfoundManifest.Get());
         } else {
-            ModFile* pfile = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, filenameVal.String());
+            TESFile* pfile = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, filenameVal.String());
             if (pfile) {
                 TESFile_SetChecked(pfile, false);
                 TESFile_CloseTES(pfile, true);
@@ -8578,7 +8578,7 @@ void ModManager_ReportMod_CategoryCallback_operator_call(uint64_t arg1, uint64_t
 // @f4 0x140b78760
 namespace ns_ModManager_DownloadedTextureData_vector_deleting_dtor {
 // DestroyAndFreeBlock: destroys one object or a counted run of objects, then releases the
-// storage through the global manager.  // src: reasoned name
+// storage through the global manager.  // Original: ModManager::DownloadedTextureData::vector deleting destructor. src: reasoned name
 void BSScaleformExternalTexture_dtor(void* object);
 void MemoryManager_UpdateInitState(void* manager, BSSpinLock* lock);
 void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
@@ -10276,12 +10276,12 @@ template bool BSTArray<BSPlatform::BSUserContent, BSTArrayHeapAllocator>::SetSiz
 
 // @f4 0x140b79f80  game/interface/menus/MainMenu_ModManager.cpp:442
 namespace ns_ModManager_DownloadedTextureData_SetTexture {
-void BSScaleformExternalTexture_SetTexture(void*);
+void BSScaleformExternalTexture_SetTexture(void*, NiTexture*);
 void BSScaleformExternalTexture_QGamebryoTexture(void*);
 
-void ModManager_DownloadedTextureData_SetTexture(void* apArg1)
+void ModManager_DownloadedTextureData_SetTexture(void* apArg1, NiTexture* apNewTexture)
 {
-    BSScaleformExternalTexture_SetTexture(apArg1);
+    BSScaleformExternalTexture_SetTexture(apArg1, apNewTexture);
     BSScaleformExternalTexture_QGamebryoTexture(apArg1);
 }
 }   // namespace ns_ModManager_DownloadedTextureData_SetTexture
@@ -11027,7 +11027,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 // @f4 0x142a86060  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -11375,7 +11375,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mai
 
 // @f4 0x142bcdab0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MainMenu_ModManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MainMenu_ModManager()
 {
@@ -11384,7 +11384,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MainMenu_Mo
 
 // @f4 0x142bcdac0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MainMenu_ModManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MainMenu_ModManager()
 {
@@ -11393,7 +11393,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MainMenu_Mod
 
 // @f4 0x142bcdad0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MainMenu_ModManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MainMenu_ModManager()
 {
@@ -11501,7 +11501,7 @@ void atexit_ModManager_LoginObj()
 
 // @f4 0x142bcdc30
 namespace ns_atexit_ModManager_ManagerObj {
-// src: reasoned name — releases a globally cached block, then clears its state word.
+// Original: dynamic atexit destructor for 'ModManager::ManagerObj'. src: reasoned name — releases a globally cached block, then clears its state word.
 extern void* ModManager_ManagerObj;
 extern volatile uint32_t ModManager_ManagerObj_Type;   // shared state: bit 6 says the block is live
 extern void* ModManager_ManagerObj_mValue_IValue;
@@ -11614,7 +11614,7 @@ void atexit_ModManager_PendingRequests()
 
 // @f4 0x142bcdde0
 namespace ns_atexit_ModManager_BlacklistedModsA {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ModManager::_BlacklistedModsA'
 
 extern char ModManager_BlacklistedModsA;
 void BSTArray_dtor_CreationClubMenu(void *object);

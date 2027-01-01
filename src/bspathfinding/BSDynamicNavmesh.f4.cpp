@@ -1277,7 +1277,7 @@ public:
         void IncRef() { _InterlockedIncrement(&uiRefCount); }
         long DecRef() { return _InterlockedDecrement(&uiRefCount); }
 
-        long uiRefCount; // src: reasoned name, intrusive task reference count
+        long uiRefCount; // src: PDB 1.10.155 (name), intrusive task reference count
         BSTArray<OperationRecord> BuildOperationsA; // src: PDB 1.10.155
         BSTArray<PrecutActivationRecord> BuildPrecutTogglesA; // src: PDB 1.10.155
         BSTArray<unsigned int> BuildNewNavmeshesToPrecutA; // src: PDB 1.10.155

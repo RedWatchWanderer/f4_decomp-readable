@@ -785,7 +785,7 @@ void NiBinaryStream::NiBinaryStreamLoad_NiPoint3(void* apValue, uint32_t auiNumE
 
 // @f4 0x1416af3c0  gamebryo/corelibs/nisystem/NiBinaryStream.h:151
 namespace ns_NiStreamLoadBinary_char_NiBinaryStream {
-// A byte stream.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -807,7 +807,7 @@ void NiBinaryStream::NiStreamLoadBinary_char_AnimationStanceData(void* value)
 
 // @f4 0x1416af3e0  gamebryo/corelibs/nisystem/NiBinaryStream.h:151
 namespace ns_NiStreamLoadBinary_AnimationBoneTransform {
-// A byte stream.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -829,7 +829,7 @@ void NiBinaryStream::NiStreamLoadBinary_AnimationBoneTransform(void* value)
 
 // @f4 0x1416af400  gamebryo/corelibs/nisystem/NiBinaryStream.h:151
 namespace ns_NiStreamLoadBinary_NiPoint3 {
-// A byte stream.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -3908,7 +3908,7 @@ void InitializeNiPoint3FixedString()
 
 // @f4 0x142bfc6b0
 namespace ns_atexit_AnimationStanceDataType_AnimationBoneTransform {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AnimationStanceDataType_AnimationBoneTransform'
 
 extern char AnimationStanceDataType_AnimationBoneTransform;
 void BSFixedString_dtor(void *object);
@@ -3918,7 +3918,7 @@ void atexit_AnimationStanceDataType_AnimationBoneTransform() { BSFixedString_dto
 
 // @f4 0x142bfc6c0
 namespace ns_atexit_AnimationStanceDataType_NiPoint3 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AnimationStanceDataType_NiPoint3'
 
 extern char AnimationStanceDataType_NiPoint3;
 void BSFixedString_dtor(void *object);
@@ -3927,7 +3927,7 @@ void atexit_AnimationStanceDataType_NiPoint3() { BSFixedString_dtor(&AnimationSt
 }   // namespace ns_atexit_AnimationStanceDataType_NiPoint3
 
 // @f4 0x142bfc6d0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationStanceDataUtils::InitSDM::registerAnimationStanceData_AnimationBoneTransform'
 
 extern char IBSTCreator_IAnimationStanceData_vftable;
 extern void* registerAnimationStanceData_AnimationBoneTransform;
@@ -3939,7 +3939,7 @@ void atexit_AnimationStanceDataUtils_InitSDM_registerAnimationStanceData_Animati
 
 // @f4 0x142bfc6e0
 namespace ns_atexit_AnimationStanceDataUtils_InitSDM_registerAnimationStanceData_NiPoint3 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationStanceDataUtils::InitSDM::registerAnimationStanceData_NiPoint3'
 
 extern char IBSTCreator_IAnimationStanceData_vftable;
 extern void* registerAnimationStanceData_NiPoint3;

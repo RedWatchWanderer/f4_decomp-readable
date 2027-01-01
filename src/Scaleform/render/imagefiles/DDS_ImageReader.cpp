@@ -146,7 +146,10 @@ void** Scaleform_Render_DDS_FileReader_scalar_deleting_dtor(void** apThis, unsig
 }   // namespace ns_Scaleform_Render_DDS_FileReader_scalar_deleting_dtor
 
 // @f4 0x142420750  Scaleform/render/imagefiles/DDS_ImageReader.cpp:121
-struct BitWidths {
+namespace Scaleform {
+namespace Render {
+namespace DDS {
+struct DDSDescr {
     uint32_t RGBBitCount;
     uint32_t RBitMask;
     uint32_t GBitMask;
@@ -158,6 +161,9 @@ struct BitWidths {
     uint8_t ShiftB;
     uint8_t ShiftA;
 };
+}
+}
+}
 
 static inline uint32_t bit_width(uint32_t value)
 {
@@ -188,7 +194,7 @@ static inline uint32_t bit_width(uint32_t value)
     return shift;
 }
 
-void Scaleform_Render_DDS_DDSDescr_CalcShifts(BitWidths* self)
+void Scaleform_Render_DDS_DDSDescr_CalcShifts(Scaleform::Render::DDS::DDSDescr* self)
 {
     self->ShiftR = (uint8_t)bit_width(self->RBitMask);
     self->ShiftG = (uint8_t)bit_width(self->GBitMask);
@@ -485,7 +491,7 @@ void init_Scaleform_Render_DDS_FileReader_Instance()
 }   // namespace ns_init_Scaleform_Render_DDS_FileReader_Instance
 
 // @f4 0x142c01ba0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::DDS::FileReader::Instance'
 
 extern char Scaleform_Render_ImageFileHandler_vftable;
 extern void* Scaleform_Render_DDS_FileReader_Instance;

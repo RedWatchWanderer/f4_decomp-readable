@@ -125,11 +125,6 @@ hkStringBuf* hkStringBuf_ctor_int(hkStringBuf* apArg1, void* b, int apArg3)
 
 // @f4 0x14175ba20  Havok/common/base/container/string/hkStringBuf.cpp:69
 namespace ns_hkStringBuf_ctor {
-struct StringSource
-{
-    char* m_string_m_data;
-    int m_string_m_size;
-};
 
 struct hkStringBuf
 {
@@ -148,7 +143,7 @@ struct AllocatorVtbl
 
 extern uint8_t hkContainerTempAllocator_s_alloc;
 
-hkStringBuf* hkStringBuf_ctor(hkStringBuf* dest, StringSource* s)
+hkStringBuf* hkStringBuf_ctor(hkStringBuf* dest, hkStringBuf* s)
 {
     dest->m_string_m_data = (char*)(dest + 1);
     dest->m_string_m_size = 0;

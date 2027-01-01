@@ -1090,7 +1090,7 @@ void init_bhkConvert_vHk2BSScaleSC_MovementHandlerAgentPlayerControlsAction()
 // @f4 0x142be51a0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1105,7 +1105,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be5200
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentPlayerControlsAction {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentPlayerControlsAction()
 {
@@ -1114,7 +1114,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHan
 
 // @f4 0x142be5210
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentPlayerControlsAction {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentPlayerControlsAction()
 {
@@ -1123,7 +1123,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHand
 
 // @f4 0x142be5220
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgentPlayerControlsAction {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgentPlayerControlsAction()
 {
@@ -1131,7 +1131,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgent
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgentPlayerControlsAction
 
 // @f4 0x142be5230
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementHandlerAgentPlayerControlsActionTrigger'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementHandlerAgentPlayerControlsActionTrigger;
@@ -1143,7 +1143,7 @@ void atexit_autoRegisterMovementHandlerAgentPlayerControlsActionTrigger()
 
 // @f4 0x142be5240
 namespace ns_atexit_MovementHandlerAgentPlayerControlsActionTrigger_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementHandlerAgentPlayerControlsActionTrigger::QClassAgentType::typeString'
 
 extern char typeString_MovementHandlerAgentPlayerControlsAction;
 void BSFixedString_dtor(void *object);

@@ -1113,15 +1113,17 @@ void GetMipSizes(unsigned int* apOutSizes, TextureHeader const& aHeader)
 }   // namespace ns_BSGraphics_GetMipSizes
 
 // @f4 0x141d36800  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:317
-struct BSGraphics_GetChunkSizes_Entry
+namespace BSTextureStreamer {
+struct ChunkDesc
 {
     uint8_t  unk00[0xc];
     uint32_t uiUncompressedSize; // 0x0c
     uint8_t  unk10[8];
 };
+}
 
 // Reasoned: gathers the value of each entry.
-void BSGraphics_GetChunkSizes(uint32_t* apuiOutSizes, const BSGraphics_GetChunkSizes_Entry* apSrcA, uint32_t auiChunkCount)
+void BSGraphics_GetChunkSizes(uint32_t* apuiOutSizes, const BSTextureStreamer::ChunkDesc* apSrcA, uint32_t auiChunkCount)
 {
     for (uint32_t i = 0; i < auiChunkCount; ++i)
         apuiOutSizes[i] = apSrcA[i].uiUncompressedSize;

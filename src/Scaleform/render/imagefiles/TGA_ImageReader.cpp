@@ -996,7 +996,7 @@ void init_Scaleform_Render_TGA_FileReader_Instance()
 
 // @f4 0x142c01b90
 namespace ns_atexit_Scaleform_Render_TGA_FileReader_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::TGA::FileReader::Instance'
 
 extern char Scaleform_Render_ImageFileHandler_vftable;
 extern void* Scaleform_Render_TGA_FileReader_Instance;

@@ -901,7 +901,7 @@ struct BGSInventoryList {
     void ForEach(LockedVisitor& visitor);
 };
 
-// src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
+// src: PDB 1.10.155 (name) (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
 void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
@@ -1319,7 +1319,7 @@ void init_bhkConvert_vHk2BSScaleSC_HUDAmmoCountModel()
 // @f4 0x142bc80f0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

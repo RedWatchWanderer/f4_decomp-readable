@@ -1,4 +1,6 @@
 // Functions of game/misc/ChargenUtils in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -15,7 +17,6 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "SEX.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/NiBinaryStream.h"
 #include "shared/BGSLocalizedString.h"
 #include "NiPointer.h"
@@ -27,10 +28,12 @@
 #include "enums/BGSCharacterTint.h"
 #include "enums/BGSCharacterTint_EntryType.h"
 #include "enums/BSResource_EntryDBBaseUtil_RequestAction.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x140cab620  game/misc/ChargenUtils.cpp:1991
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSChargenUtils_Initialize {
+struct BSTScatterTableDefaultKVStorage {};
 #define BSTARRAY_SPECIAL_MEMBERS
 
 class Actor;
@@ -1178,72 +1181,7 @@ bool BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_baecf9f4(
 }   // namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_baecf9f4
 
 // @f4 0x140cb51c0  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_float_NoOpPreviousValueFunctor {
-struct BSTScatterTableEntry_BSFixedString_ptr_float {
-    const FixedStr* Key;
-    uint32_t Value;
-    BSTScatterTableEntry_BSFixedString_ptr_float* pNext;
-    BSTScatterTableEntry_BSFixedString_ptr_float(const FixedStr* newKey, const uint32_t& newValue, BSTScatterTableEntry_BSFixedString_ptr_float* nextEntry)
-        : Key(newKey), Value(newValue), pNext(nextEntry) {}
-};
-
-struct ScatterTable;
-extern BSTScatterTableEntry_BSFixedString_ptr_float* BSTScatterTableKernel_GetNewEntry_BSFixedString_float(ScatterTable* table, BSTScatterTableEntry_BSFixedString_ptr_float* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, void* key, uint32_t seed);
-
-struct ScatterTable {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    BSTScatterTableEntry_BSFixedString_ptr_float* sentinel;
-    bool SetAt(BSTScatterTableEntry_BSFixedString_ptr_float* entries, uint32_t hash, const FixedStr* key, const uint32_t* value);
-};
-
-// src: PC_PDB_2019 0x140cb51c0
-bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedString_ptr_float* entries, uint32_t auiHashValue, const FixedStr* aKey, const uint32_t* aValue) {
-    bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_BSFixedString_ptr_float* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->pNext) {
-            new (phead) BSTScatterTableEntry_BSFixedString_ptr_float(aKey, *aValue, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            BSTScatterTableEntry_BSFixedString_ptr_float* cur = phead;
-            do {
-                if (cur->Key->pData == aKey->pData) {
-                    cur->Value = *aValue;
-                    result = true;
-                    break;
-                }
-                cur = cur->pNext;
-            } while (cur != sentinel);
-            if (!result) {
-                BSTScatterTableEntry_BSFixedString_ptr_float* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedString_float(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key->pData, 0);
-                    BSTScatterTableEntry_BSFixedString_ptr_float* pcoll = &entries[existingHash & (capacity - 1)];
-                    if (phead == pcoll) {
-                        new (freeEntry) BSTScatterTableEntry_BSFixedString_ptr_float(aKey, *aValue, phead->pNext);
-                        phead->pNext = freeEntry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSFixedString_ptr_float), phead, sizeof(BSTScatterTableEntry_BSFixedString_ptr_float));
-                        pcoll->pNext = freeEntry;
-                        new (phead) BSTScatterTableEntry_BSFixedString_ptr_float(aKey, *aValue, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_float_NoOpPreviousValueFunctor
+template bool BSTDefaultScatterTable<BSFixedString const&, float>::TableKernel::SetAt(BSTDefaultScatterTable<BSFixedString const&, float>::TableEntry*, unsigned int, const BSFixedString&, const float&, BSTDefaultScatterTable<BSFixedString const&, float>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140cb5620  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSChargenUtils_AxisRemappingData_NoOpPreviousValueFunctor {

@@ -370,7 +370,7 @@ struct BSInputDeviceManager {
     void ProcessGamepadEnabledChange();
 };
 
-// src: reasoned; publishes the pending byte to the global once. Name unknown.
+// src: reasoned; publishes the pending byte to the global once.
 void BSInputDeviceManager::ProcessGamepadEnabledChange()
 {
     if (bValueQueued) {

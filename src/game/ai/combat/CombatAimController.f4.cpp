@@ -1880,8 +1880,8 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3
 
 struct OBJ_REFR
 {
-    NiPoint3A Angle;     // +00 name guessed
-    NiPoint3A Location;  // +10 name guessed
+    NiPoint3A Angle;     // +00 src: PDB 1.10.155 (name)
+    NiPoint3A Location;  // +10 src: PDB 1.10.155 (name)
 };
 
 // Only the members this function needs; the other bases of TESObjectREFR are not used here.

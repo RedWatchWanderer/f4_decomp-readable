@@ -43,7 +43,7 @@ void cleanupLoadedObjecthclStandardLinkConstraintSetLink()
 
 // @f4 0x141e021c0  Havok/cloth/cloth/classes/reflections/hclStandardLinkConstraintSetReflection.cpp:124
 namespace ns_cleanupLoadedObjecthclStandardLinkConstraintSet {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclStandardLinkConstraintSet;
 

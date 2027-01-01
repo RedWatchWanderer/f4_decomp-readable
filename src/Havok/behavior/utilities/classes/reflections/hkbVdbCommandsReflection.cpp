@@ -406,7 +406,7 @@ const void* getVtablehkbAuxiliaryNodeInfo()
 
 // @f4 0x141dea700  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:294
 namespace ns_finishLoadedObjecthkbBehaviorEventsInfo {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbBehaviorEventsInfo_vftable;
 
@@ -421,7 +421,7 @@ void finishLoadedObjecthkbBehaviorEventsInfo(void* p)
 
 // @f4 0x141dea720  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:300
 namespace ns_cleanupLoadedObjecthkbBehaviorEventsInfo {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbBehaviorEventsInfo;
 
@@ -529,7 +529,7 @@ void cleanupLoadedObjecthkbBehaviorInfoIdToNamePair(Object* p)
 
 // @f4 0x141dea7f0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:490
 namespace ns_finishLoadedObjecthkbBehaviorInfo {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbBehaviorInfo_vftable;
 
@@ -544,7 +544,7 @@ void finishLoadedObjecthkbBehaviorInfo(void* p)
 
 // @f4 0x141dea810  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:496
 namespace ns_cleanupLoadedObjecthkbBehaviorInfo {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbBehaviorInfo;
 
@@ -646,7 +646,7 @@ void finishLoadedObjecthkbCharacterAddedInfo(Object* p, int finishing)
 
 // @f4 0x141dea8e0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:643
 namespace ns_cleanupLoadedObjecthkbCharacterAddedInfo {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbCharacterAddedInfo;
 
@@ -699,7 +699,7 @@ void* getVtablehkbCharacterAddedInfo()
 
 // @f4 0x141dea960  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:720
 namespace ns_finishLoadedObjecthkbCharacterControlCommand {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbCharacterControlCommand_vftable;
 
@@ -714,7 +714,7 @@ void finishLoadedObjecthkbCharacterControlCommand(void* p)
 
 // @f4 0x141dea980  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:726
 namespace ns_cleanupLoadedObjecthkbCharacterControlCommand {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbCharacterControlCommand;
 
@@ -947,7 +947,7 @@ const void* getVtablehkbEventRaisedInfo()
 
 // @f4 0x141deab10  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1159
 namespace ns_finishLoadedObjecthkbLinkedSymbolInfo {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbLinkedSymbolInfo_vftable;
 
@@ -962,7 +962,7 @@ void finishLoadedObjecthkbLinkedSymbolInfo(void* p)
 
 // @f4 0x141deab30  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1165
 namespace ns_cleanupLoadedObjecthkbLinkedSymbolInfo {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbLinkedSymbolInfo;
 
@@ -1196,7 +1196,7 @@ void finishLoadedObjecthkbSetNodePropertyCommand(void* p, int finishing)
 
 // @f4 0x141deaca0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1519
 namespace ns_cleanupLoadedObjecthkbSetNodePropertyCommand {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbSetNodePropertyCommand;
 
@@ -1239,7 +1239,7 @@ void* getVtablehkbSetNodePropertyCommand()
 
 // @f4 0x141deacf0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1581
 namespace ns_finishLoadedObjecthkbSetSelectedCharacterCommand {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbSetSelectedCharacterCommand_vftable;
 
@@ -1254,7 +1254,7 @@ void finishLoadedObjecthkbSetSelectedCharacterCommand(void* p)
 
 // @f4 0x141dead10  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1587
 namespace ns_cleanupLoadedObjecthkbSetSelectedCharacterCommand {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbSetSelectedCharacterCommand;
 
@@ -1369,7 +1369,7 @@ void* getVtablehkbSetWordVariableCommand() {
 
 // @f4 0x141deada0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1739
 namespace ns_finishLoadedObjecthkbSimulationControlCommand {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbSimulationControlCommand_vftable;
 
@@ -1384,7 +1384,7 @@ void finishLoadedObjecthkbSimulationControlCommand(void* p)
 
 // @f4 0x141deadc0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1745
 namespace ns_cleanupLoadedObjecthkbSimulationControlCommand {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbSimulationControlCommand;
 

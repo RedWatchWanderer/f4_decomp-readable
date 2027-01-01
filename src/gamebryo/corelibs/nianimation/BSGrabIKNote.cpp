@@ -336,7 +336,7 @@ BSGrabIKNote::BSGrabIKNote()
 }   // namespace ns_BSGrabIKNote_ctor
 
 // @f4 0x141c489b0  gamebryo/corelibs/nianimation/BSGrabIKNote.cpp:51
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSGrabIKNote::Create
 void BSGrabIKNote_CreateObject();
 
 void CreateNS_BSGrabIKNote_Create(void)

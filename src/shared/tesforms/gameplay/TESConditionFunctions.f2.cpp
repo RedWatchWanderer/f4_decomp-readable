@@ -2428,26 +2428,26 @@ bool Cmd_HasFamilyRelationship_Eval(ConditionCheckParams& arData, void* apParam1
 
 // @f4 0x1404d45d0  shared/tesforms/gameplay/TESConditionFunctions.cpp:9718
 namespace ns_Script_HasParentRelationshipConditionFunction {
-struct RelationshipParticipant;
+struct TESBoundObject;
 struct DiagnosticOutput;
 
 struct TESObjectREFR {
     uint8_t field_00[0x1a];
     uint8_t cFormType;
     uint8_t field_1b[0xe0 - 0x1b];
-    RelationshipParticipant* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
 };
 
 struct Relationship {
     uint8_t field_00[0x20];
-    RelationshipParticipant* pNPC1;
+    TESBoundObject* pNPC1;
 };
 
 struct ConditionCheckParams {
     TESObjectREFR* pActionRef;
 };
 
-extern Relationship* BGSRelationship_GetRelationship(RelationshipParticipant*, RelationshipParticipant*);
+extern Relationship* BGSRelationship_GetRelationship(TESBoundObject*, TESBoundObject*);
 extern const char* TESObjectREFR_GetBaseFullName(TESObjectREFR*);
 extern void ConsoleLog_PrintLine(DiagnosticOutput*, const char*, ...);
 extern DiagnosticOutput* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -2467,7 +2467,7 @@ bool Script_HasParentRelationshipConditionFunction(ConditionCheckParams* arData,
 
     TESObjectREFR* first = AsParticipantForm(arData->pActionRef);
     if (first && apParam1) {
-        RelationshipParticipant* pnpc1 = first->data_pObjectReference;
+        TESBoundObject* pnpc1 = first->data_pObjectReference;
         Relationship* prelationship = BGSRelationship_GetRelationship(pnpc1, apParam1->data_pObjectReference);
         if (prelationship && prelationship->pNPC1 == pnpc1)
             *afReturnValue = 1.0f;

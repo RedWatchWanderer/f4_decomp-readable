@@ -347,7 +347,7 @@ struct BSThreadStagesManager {
     void Signal(unsigned int group, unsigned int index) const;
 };
 
-// src: Windows import (SetEvent); signals event j of group i. Name unknown.
+// src: Windows import (SetEvent); signals event j of group i.
 void BSThreadStagesManager::Signal(unsigned int auiThread, unsigned int auiStage) const
 {
     SetEvent(pElements[auiThread]->pElements[auiStage]);
@@ -368,7 +368,7 @@ struct Event {
     void* handle;  // 00
 };
 
-// src: Windows import (CreateEventA); creates an unnamed manual-reset event, initially clear. Name unknown.
+// src: Windows import (CreateEventA); creates an unnamed manual-reset event, initially clear.
 void CreateEventF(Event* arHandle)
 {
     arHandle->handle = CreateEventA(0, 1, 0, 0);
@@ -916,7 +916,7 @@ struct BSThreadStages {
     bool Test(unsigned int i) const;
 };
 
-// src: Windows import (WaitForSingleObject with a zero timeout); true when event i is signalled. Name unknown.
+// src: Windows import (WaitForSingleObject with a zero timeout); true when event i is signalled.
 bool BSThreadStages::Test(unsigned int auiIndex) const
 {
     void* const& handle = pElements[auiIndex];

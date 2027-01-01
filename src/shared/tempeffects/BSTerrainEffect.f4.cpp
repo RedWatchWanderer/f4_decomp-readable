@@ -549,7 +549,7 @@ public:
     uint64_t unk50;
     BSTArray<BoneAdjustment, BSTArrayHeapAllocator> TerrainAdjustmentsA;
     BSTArray<BoneAdjustment, BSTArrayHeapAllocator> DynamicAdjustmentsA;
-    NiPointer<NiAVObject> spModel;    // 88  src: reasoned name
+    NiPointer<NiAVObject> spModel;    // 88  src: PDB 1.10.155 (name)
     uint64_t unk90;
     uint64_t unk98;
     NiPointer<NiAVObject> spPhysWorld;

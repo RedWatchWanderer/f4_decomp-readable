@@ -84,7 +84,7 @@ bool PipboyMenu_lambda_4b841932_operator_call(void* context, ManagedObject* cons
 }   // namespace ns_PipboyMenu_lambda_4b841932_operator_call
 
 // @f4 0x140b92fc0  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -95,7 +95,7 @@ struct Owner6 {
 };
 
 // PipboyMenu_lambda_2c66d7b2_operator_call: notify the optional object, then report success.
-int PipboyMenu_lambda_2c66d7b2_operator_call(void* self, Owner6* apAlias)
+int PipboyMenu_lambda_2c66d7b2_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -253,7 +253,7 @@ extern void* volatile BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 extern void* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 extern void* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
-extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
+extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern "C" bool TESObjectREFR_GetInterior(void*);
 void* BSTEventSource_MenuOpenCloseEvent_RegisterSink(void*, void*);
 void* HUDMode_QPipboy();

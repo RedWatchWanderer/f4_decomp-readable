@@ -693,7 +693,7 @@ int WeightedRandom_BinarySearch(float* apCDF, int auiCount)
 }   // namespace ns_WeightedRandom_BinarySearch
 
 // @f4 0x141c5aeb0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:637
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysMeshEmitter::Create
 void NiPSysMeshEmitter_CreateObject();
 
 void CreateNS_NiPSysMeshEmitter_Create(void)
@@ -1264,7 +1264,7 @@ namespace ns_NiTArray_scalar_deleting_dtor_NiGeometry {
 // The NiTArray vtable address installed by the deleting destructor.  src: RTTI (class key) via the shared symbol map
 extern "C" uint8_t NiTArray_vftable_NiGeometry[];
 
-// Releases the array's elements and its backing block.  src: reasoned name
+// Releases the array's elements and its backing block.  Original: NiTArray<NiPointer<NiGeometry>,NiTNewInterface<NiPointer<NiGeometry> > >::scalar deleting destructor. src: reasoned name
 extern "C" void NiTNewInterface_NiPointer_NiGeometry_Deallocate(void* elements);
 
 extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -1693,13 +1693,13 @@ void NiUnitRandom(void)
 }   // namespace ns_NiUnitRandom
 
 // @f4 0x141c5c000  gamebryo/corelibs/nimain/BSPositionData.h:68
-struct Self {
+struct BSPositionData {
     long long unk00, unk08, m_kName;
     long long pData;
 };
 
 // src: reasoned - trivial 8-byte field getter at offset 0x18
-long long BSPositionData_QData(Self* self)
+long long BSPositionData_QData(BSPositionData* self)
 {
     return self->pData;
 }

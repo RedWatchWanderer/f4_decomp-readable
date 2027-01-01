@@ -2855,7 +2855,7 @@ bool AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3::AdvanceSearc
 }   // namespace ns_AStarSearch_BuildPathStep_CombatNavmeshSearchNode
 
 // @f4 0x14086c010  game/ai/combat/CombatTargetMap.h:41
-float GetAngleDelta_BGSProcedureActivate(float value);  // the measured offset
+float GetAngleDelta_BGSProcedureActivate(float value, float);  // the measured offset
 
 // src: reasoned name. A value and its allowed range.
 struct ToleranceCheck {
@@ -2864,9 +2864,9 @@ struct ToleranceCheck {
 };
 
 // src: reasoned name. Whether the measured offset is within half the range.
-bool CombatTargetLocationAngle_CheckAngle_CombatBehaviorChargingMovement(const ToleranceCheck* check)
+bool CombatTargetLocationAngle_CheckAngle_CombatBehaviorChargingMovement(const ToleranceCheck* check, float afAngle)
 {
-    return check->range * 0.5f > fabsf(GetAngleDelta_BGSProcedureActivate(check->value));
+    return check->range * 0.5f > fabsf(GetAngleDelta_BGSProcedureActivate(check->value, afAngle));
 }
 
 // @f4 0x14086d6e0  game/ai/combat/CombatPathBuilder.inl:503

@@ -197,7 +197,7 @@ void PathingDoor_Read(PathingDoor* object, BSPathingStreamRead& arStream)
 // @f4 0x140777b10  shared/pathfinding/pathing/PathingDoor.cpp:120
 struct PathingDoor_FixupNumericID_Data;
 
-class PathingDoor_FixupNumericID_Visitor
+class BSPathingNumericIDVisitor
 {
 public:
     virtual void Unk00();
@@ -207,13 +207,13 @@ public:
 // Reasoned: hands this object's data (at 0x10) to a visitor.
 struct PathingDoor_FixupNumericID_Owner
 {
-    void PathingDoor_FixupNumericID(PathingDoor_FixupNumericID_Visitor* arVisitor);
+    void PathingDoor_FixupNumericID(BSPathingNumericIDVisitor* arVisitor);
 
     uint8_t unk00[0x10];
     uint8_t data[8]; // 0x10
 };
 
-void PathingDoor_FixupNumericID_Owner::PathingDoor_FixupNumericID(PathingDoor_FixupNumericID_Visitor* arVisitor)
+void PathingDoor_FixupNumericID_Owner::PathingDoor_FixupNumericID(BSPathingNumericIDVisitor* arVisitor)
 {
     arVisitor->FixupNumericID(reinterpret_cast<PathingDoor_FixupNumericID_Data*>(data));
 }
@@ -2018,7 +2018,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pat
 
 // @f4 0x142bbe100
 namespace ns_atexit_ExpensivePathingDoorDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ExpensivePathingDoorDO_SC'
 
 extern char ExpensivePathingDoorDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -2073,7 +2073,7 @@ void DestroyINISetting_fExpensiveDoorCost_Pathfinding()
 }
 
 // @f4 0x142bbe150
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSPathingDoor>,64,BSTSingletonImplicit> >::QInstance:...'
 
 extern char instance_at_8_PathingDoor;
 void BSTScatterTableBase_dtor_BSPathingDoor(void *object);
@@ -2082,7 +2082,7 @@ void atexit_BSTSingletonImplicit_instance_BSPathingDoor() { BSTScatterTableBase_
 
 // @f4 0x142bbe160
 namespace ns_atexit_registerPathingDoor {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'registerPathingDoor'
 
 extern char IBSTCreator_BSPathingDoor_vftable;
 extern void* registerPathingDoor;

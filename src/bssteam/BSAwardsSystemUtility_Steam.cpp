@@ -26,7 +26,7 @@ void* BSAwardsSystemUtility_QInstance()
 }   // namespace ns_BSAwardsSystemUtility_QInstance
 
 // @f4 0x142bfbe70
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAwardsSystemUtility::QInstance::stawardsSystemUtility'
 
 extern char stawardsSystemUtility;
 void BSAwardsSystemUtility_dtor(void *object);

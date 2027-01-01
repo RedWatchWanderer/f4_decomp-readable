@@ -7,7 +7,7 @@
 #include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141dedc40  Havok/behavior/utilities/classes/reflections/hkbAnimatedSkeletonGeneratorReflection.cpp:69
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbAnimatedSkeletonGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -19,7 +19,7 @@ void finishLoadedObjecthkbAnimatedSkeletonGenerator(void* apThis)
 
 // @f4 0x141dedc60  Havok/behavior/utilities/classes/reflections/hkbAnimatedSkeletonGeneratorReflection.cpp:75
 namespace ns_cleanupLoadedObjecthkbAnimatedSkeletonGenerator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbAnimatedSkeletonGenerator;
 

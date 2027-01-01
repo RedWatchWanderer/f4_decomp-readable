@@ -87,7 +87,7 @@ extern "C" uint8_t fLowHealthIModStrengthMax[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fLowHealthIModStrengthMax'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -173,7 +173,7 @@ extern "C" uint8_t fMaxDistanceToPathToFurnitureS[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fMaxDistanceToPathToFurnitureS'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -219,7 +219,7 @@ extern "C" uint8_t fPlayerDisableSprintingLoadingCellDistance[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'fPlayerDisableSprintingLoadingCellDistance'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -240,7 +240,7 @@ extern "C" uint8_t fPlayerFirstAccelerationDampenTimeS[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fPlayerFirstAccelerationDampenTimeS'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -261,7 +261,7 @@ extern "C" uint8_t fPlayerFirstDecelerationDampenTimeS[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fPlayerFirstDecelerationDampenTimeS'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -282,7 +282,7 @@ extern "C" uint8_t fPlayerFirstPowerArmorAccelerationDampenTimeS[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fPlayerFirstPowerArmorAccelerationDampenTimeS'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -333,7 +333,7 @@ extern "C" uint8_t fPlayerThirdDecelerationDampenTimeS[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fPlayerThirdDecelerationDampenTimeS'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

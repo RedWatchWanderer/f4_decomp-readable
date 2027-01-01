@@ -95,13 +95,13 @@ private:
         ImplHandle() : impl(nullptr) {}
     };
 
-    bool bMounted; // src: reasoned name, initially clear location state
+    bool bMounted; // src: PDB 1.10.155 (name), initially clear location state
     ImplHandle spImpl;
-    uint32_t uiMinimumAsyncPacketSize; // src: reasoned name, default cache block size
-    uint64_t pPartitions; // src: reasoned name, initially empty cache
-    uint32_t uiNumPartitions; // src: reasoned name, initially empty cache
-    bool bAsyncSupported; // src: reasoned name, initially clear cache state
-    bool bAvailable; // src: reasoned name, state queried for the drive
+    uint32_t uiMinimumAsyncPacketSize; // src: PDB 1.10.155 (name), default cache block size
+    uint64_t pPartitions; // src: PDB 1.10.155 (name), initially empty cache
+    uint32_t uiNumPartitions; // src: PDB 1.10.155 (name), initially empty cache
+    bool bAsyncSupported; // src: PDB 1.10.155 (name), initially clear cache state
+    bool bAvailable; // src: PDB 1.10.155 (name), state queried for the drive
 };
 
 // src: RTTI class name and constructor initialization
@@ -324,7 +324,7 @@ static __forceinline void ReleaseThread(Impl* t, CacheDrive* h)
         return t->vtbl->destroy(t, 1);
 }
 // Releases the thread held by the owner, shutting it down when it is
-// still running.  src: reasoned name
+// still running.  src: PDB 1.10.155 (name)
 void CacheDrive::Exit()
 {
     if (!spImpl)
@@ -836,7 +836,7 @@ public:
     void InitialCachingComplete();
 };
 
-// src: reasoned; runs vtable slot 7 once and marks the object started. Name unknown.
+// src: reasoned; runs vtable slot 7 once and marks the object started.
 void Task::InitialCachingComplete()
 {
     if (!bInitialCachingCompleted) {
@@ -4367,7 +4367,7 @@ void init_BSResource_CacheEventSource()
 
 // @f4 0x142bfdf60
 namespace ns_atexit_BSResource_AllocNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSResource::AllocNameC'
 
 extern char AllocNameC_BSResourceCacheDrive;
 void BSFixedString_dtor(void *object);
@@ -4376,7 +4376,7 @@ void atexit_BSResource_AllocNameC() { BSFixedString_dtor(&AllocNameC_BSResourceC
 }   // namespace ns_atexit_BSResource_AllocNameC
 
 // @f4 0x142bfdf70
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSResource::CacheEventSource'
 
 extern char BSResource_CacheEventSource;
 void BSTEventSource_BSResource_CacheEvent_dtor(void *object);

@@ -18,7 +18,7 @@ struct hkpConstraintQueryParameters
     float m_invMicroStepDeltaTime;
 };
 
-struct hkpMotorSolverInput
+struct hkpConstraintMotorInput
 {
     float m_effMass;
     const hkpConstraintQueryParameters* m_stepInfo;
@@ -28,7 +28,7 @@ struct hkpMotorSolverInput
     float m_deltaTarget;
 };
 
-struct hkpMotorSolverOutput
+struct hkpConstraintMotorOutput
 {
     float m_targetPosition;
     float m_targetVelocity;
@@ -80,12 +80,12 @@ struct hkpSpringDamperConstraintMotor : hkpConstraintMotor
 
 struct hkpCallbackConstraintMotor : hkpConstraintMotor
 {
-    void (*m_callback)(const hkpConstraintMotor*, const hkpMotorSolverInput*, hkpMotorSolverOutput*);
+    void (*m_callback)(const hkpConstraintMotor*, const hkpConstraintMotorInput*, hkpConstraintMotorOutput*);
 };
 
 // src: PC_PDB_2019 0x141a7ac90
 extern "C" void hkCalcMotorData(const hkpConstraintMotor* someMotor,
-    const hkpMotorSolverInput* input, hkpMotorSolverOutput* output)
+    const hkpConstraintMotorInput* input, hkpConstraintMotorOutput* output)
 {
     float targetPosition;
     float targetVelocity;
@@ -248,7 +248,7 @@ void hk1dLinearVelocityMotorBeginJacobian(const hkVector4f& directionOfConstrain
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141a7b000  Havok/physics/constraintsolver/constraint/motor/hkpMotorBuildJacobian.cpp:179
-struct hk1dLinearVelocityMotorInfo {
+struct hkp1dConstraintMotorInfo {
     float m_targetPosition;
     float m_targetVelocity;
     float m_maxForce;
@@ -257,7 +257,7 @@ struct hk1dLinearVelocityMotorInfo {
     float m_damping;
 };
 
-struct hkConstraintQueryIn {
+struct hkpConstraintQueryIn {
     float pad00;
     float m_microStepDeltaTime;
     float m_subStepInvDeltaTime;
@@ -279,16 +279,16 @@ struct hkJacobian {
     uint8_t pad44[0x0c];
 };
 
-struct hkConstraintQueryOut {
+struct hkpConstraintQueryOut {
     hkJacobian* m_jacobianSchemas;
 };
 
 // src: PC_PDB_2019 0x141a7b000
 extern "C" void hk1dLinearVelocityMotorCommitJacobian(
-    const hk1dLinearVelocityMotorInfo* info,
-    const hkConstraintQueryIn* in,
+    const hkp1dConstraintMotorInfo* info,
+    const hkpConstraintQueryIn* in,
     hkJacobian* jac,
-    hkConstraintQueryOut* out)
+    hkpConstraintQueryOut* out)
 {
     jac->rhs = in->m_subStepInvDeltaTime * info->m_targetPosition;
     hkJacobian* schema = out->m_jacobianSchemas;

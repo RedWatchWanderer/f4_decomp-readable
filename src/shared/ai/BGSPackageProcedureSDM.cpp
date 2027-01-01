@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSPackageProcedureSDM in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -39,6 +40,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
+#include "BSTScatterTable.h"
 
 // @f4 0x1406b2da0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -4190,106 +4192,22 @@ Obj* BSTArray_ctor_BGSProcedureTreeSimultaneousExecState(Obj* self)
 }   // namespace ns_BSTArray_ctor_BGSProcedureTreeSimultaneousExecState
 
 // @f4 0x1406b82b0  bscore/BSTScatterTable.h:1611
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_IAIWorldLocation {
-void BSFixedString_ctor_2(void*, void*, void*);
-
-void* BSTScatterTableDefaultKVStorage_ctor_IAIWorldLocation(void* apArg1, void* aKey, void* aValue)
-{
-    BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
-    return apArg1;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_IAIWorldLocation
+template BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<IAIWorldLocation> const*>::BSTScatterTableDefaultKVStorage(const BSFixedString&, const IBSTCreator<IAIWorldLocation>* const&);
 
 // @f4 0x1406b82e0  bscore/BSTScatterTable.h:1611
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeExecState {
-void BSFixedString_ctor_2(void*, void*, void*);
-
-void* BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeExecState(void* apArg1, void* aKey, void* aValue)
-{
-    BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
-    return apArg1;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeExecState
+template BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<IProcedureTreeExecState> const*>::BSTScatterTableDefaultKVStorage(const BSFixedString&, const IBSTCreator<IProcedureTreeExecState>* const&);
 
 // @f4 0x1406b8310  bscore/BSTScatterTable.h:1611
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeItem {
-void BSFixedString_ctor_2(void*, void*, void*);
-
-void* BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeItem(void* apArg1, void* aKey, void* aValue)
-{
-    BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
-    return apArg1;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeItem
+template BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<IProcedureTreeItem> const*>::BSTScatterTableDefaultKVStorage(const BSFixedString&, const IBSTCreator<IProcedureTreeItem>* const&);
 
 // @f4 0x1406b8340  bscore/BSTScatterTable.h:70
-namespace ns_BSTScatterTableEntry_ctor_IAIWorldLocation {
-extern "C" {
-void BSFixedString_ctor_2(void* dst, const void* src);
-}
-
-struct BSTScatterTableEntry {
-    const char* name;
-    uint64_t Value;
-    uint64_t pNext;
-
-    BSTScatterTableEntry* BSTScatterTableEntry_ctor_IAIWorldLocation(uint64_t a, const void* s, const uint64_t& v);
-};
-
-BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_ctor_IAIWorldLocation(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
-    BSFixedString_ctor_2(&name, aKey);
-    Value = aValue;
-    pNext = apNext;
-    return this;
-}
-}   // namespace ns_BSTScatterTableEntry_ctor_IAIWorldLocation
+template BSTScatterTableEntry<BSFixedString, IBSTCreator<IAIWorldLocation> const*, BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry*, const BSFixedString&, const IBSTCreator<IAIWorldLocation>* const&);
 
 // @f4 0x1406b8380  bscore/BSTScatterTable.h:70
-namespace ns_BSTScatterTableEntry_ctor_IProcedureTreeExecState {
-extern "C" {
-void BSFixedString_ctor_2(void* dst, const void* src);
-}
-
-struct BSTScatterTableEntry {
-    const char* name;
-    uint64_t Value;
-    uint64_t pNext;
-
-    BSTScatterTableEntry* BSTScatterTableEntry_ctor_IProcedureTreeExecState(uint64_t a, const void* s, const uint64_t& v);
-};
-
-BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_ctor_IProcedureTreeExecState(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
-    BSFixedString_ctor_2(&name, aKey);
-    Value = aValue;
-    pNext = apNext;
-    return this;
-}
-}   // namespace ns_BSTScatterTableEntry_ctor_IProcedureTreeExecState
+template BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedureTreeExecState> const*, BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry*, const BSFixedString&, const IBSTCreator<IProcedureTreeExecState>* const&);
 
 // @f4 0x1406b83c0  bscore/BSTScatterTable.h:70
-namespace ns_BSTScatterTableEntry_ctor_IProcedureTreeItem {
-extern "C" {
-void BSFixedString_ctor_2(void* dst, const void* src);
-}
-
-struct BSTScatterTableEntry {
-    const char* name;
-    uint64_t Value;
-    uint64_t pNext;
-
-    BSTScatterTableEntry* BSTScatterTableEntry_ctor_IProcedureTreeItem(uint64_t a, const void* s, const uint64_t& v);
-};
-
-BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_ctor_IProcedureTreeItem(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
-    BSFixedString_ctor_2(&name, aKey);
-    Value = aValue;
-    pNext = apNext;
-    return this;
-}
-}   // namespace ns_BSTScatterTableEntry_ctor_IProcedureTreeItem
+template BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedureTreeItem> const*, BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry*, const BSFixedString&, const IBSTCreator<IProcedureTreeItem>* const&);
 
 // @f4 0x1406b8510  shared/ai/BGSProcedureDialogue.h:77
 extern "C" void* BGSProcedureDialogueExecState_vftable;
@@ -5187,7 +5105,7 @@ void MemoryManager_Deallocate(void* pool, void* block, int flags);
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
-// src: reasoned name (an exec-state creator scalar deleting destructor; the base IBSTCreator destructor is inline)
+// Original: AutoRegisterCreator<BGSProcedureEatExecState,BGSProcedureTreeExecStateFactory>::scalar deleting destructor. src: reasoned name (an exec-state creator scalar deleting destructor; the base IBSTCreator destructor is inline)
 IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureEatExecState(IBSTCreator<IProcedureTreeExecState>* creator, uint32_t flags)
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
@@ -10363,12 +10281,12 @@ struct VirtualObject {
   virtual void CleanUp();
 };
 
-struct Holder {
+struct BGSProcedureTreeOneChildExecState {
   void *unk00;
   VirtualObject *object;
 };
 
-void BGSProcedureTreeOneChildExecState_CleanUp(Holder *holder) {
+void BGSProcedureTreeOneChildExecState_CleanUp(BGSProcedureTreeOneChildExecState *holder) {
   VirtualObject *object = holder->object;
   if (object) {
     object->CleanUp();

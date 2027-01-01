@@ -385,12 +385,12 @@ void hkArray_hkResource_ptr::hkArray_hkResource_hkContainerHeapAllocator_clearAn
 }   // namespace ns_hkArray_hkResource_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x1414ae700  bsanimation/BShkbHkxDB.cpp:179
-struct Obj {
+struct BShkbHkxDB_StreamAdaptor {
     char m_pad_0x0[0x10];
     void* pStream;
 };
 
-bool* BShkbHkxDB_StreamAdaptor_isOk(Obj* self, bool* out) { out[0] = self->pStream != 0; return out; }
+bool* BShkbHkxDB_StreamAdaptor_isOk(BShkbHkxDB_StreamAdaptor* self, bool* out) { out[0] = self->pStream != 0; return out; }
 
 // @f4 0x1414ae710  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkResource_hkContainerHeapAllocator_pushBack {

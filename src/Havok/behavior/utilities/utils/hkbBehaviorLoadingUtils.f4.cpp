@@ -97,7 +97,7 @@ public:
     uint64_t m_mirroredExternalIdMap_m_data;
     uint64_t unkB0;
     uint64_t m_pseudoRandomGenerator;
-    hkbGenerator* m_rootGenerator;  // src: reasoned name
+    hkbGenerator* m_rootGenerator;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 (class name)
@@ -121,7 +121,7 @@ public:
     uint64_t unk70;
     uint64_t m_syncInfo;
     uint64_t unk80;
-    hkStringPtr m_behaviorName;  // src: reasoned name
+    hkStringPtr m_behaviorName;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 (class name)

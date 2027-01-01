@@ -2624,7 +2624,7 @@ struct BSPathingCell {
     virtual bool QAttached() = 0;  // vtable +0x48
 };
 
-// An object with an optional part at +0x50.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSNavmeshInfo {
     char unknown000[0x50];
     BSPathingCell* spCell;
@@ -2655,7 +2655,7 @@ struct BSPathingCell {
     virtual bool QAttached() = 0;  // vtable +0x48
 };
 
-// An object with an optional part at +0x20.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSPathingLocation {
     char unknown000[0x20];
     BSPathingCell* spCell;

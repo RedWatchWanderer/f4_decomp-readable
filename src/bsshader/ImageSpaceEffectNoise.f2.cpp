@@ -5,7 +5,7 @@
 
 
 // @f4 0x1428d6360  bsshader/ImageSpaceEffectNoise.cpp:266
-// src: reasoned name — evaluates the transfer curve.
+// src: PDB 1.10.155 (name) — evaluates the transfer curve.
 float ImageSpaceEffectNoise::Gain(float a, float b)
 {
     if (a < 0.001f)

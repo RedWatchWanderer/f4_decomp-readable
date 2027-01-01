@@ -850,7 +850,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_Mov
 
 // @f4 0x142c032c0
 namespace ns_atexit_anonymous_namespace_QRegisteredArbiterTypesMap_kRegisteredTypes {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QRegisteredArbiterTypesMap::kRegisteredTypes'
 
 extern char kRegisteredTypes_at_8_MovementArbiter;
 void BSTScatterTableBase_dtor_uchar_6(void *object);

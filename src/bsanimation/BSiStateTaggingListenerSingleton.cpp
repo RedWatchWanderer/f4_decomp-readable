@@ -202,7 +202,7 @@ bool BSiStateTaggingListenerSingleton_lambda_de6effba_helper_func_cdecl(ManagedO
 
 // @f4 0x1416fd800
 namespace ns_BSiStateTaggingListenerSingleton_scalar_deleting_dtor {
-// The singleton's virtual interface.  src: reasoned name
+// The singleton's virtual interface.  Original: BSiStateTaggingListenerSingleton::scalar deleting destructor. src: reasoned name
 struct BSiStateTaggingListenerSingletonVtable {
     void* slot0;
 };
@@ -294,7 +294,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSiStateTaggingListenerSingleton()
 }
 
 // @f4 0x142bfc890
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSiStateTaggingListenerSingleton()
 {

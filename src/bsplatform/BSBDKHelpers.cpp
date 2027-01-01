@@ -32,6 +32,7 @@
 #include "enums/bnet_Status_ExtServerStatusResult_StatusEntry_Value.h"
 #include "enums/bnet_UgcType_AbuseType.h"
 #include "enums/bnet_UgcType_Sort.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x14259bba0
 namespace ns_FormatWideStringV {
@@ -4349,10 +4350,7 @@ void* BSTScatterTableDefaultHashPolicy_bnet_BNetError_ctor(void* object)
 }
 
 // @f4 0x1425a6180  bscore/BSTScatterTable.h:1631
-void* BSTScatterTableDefaultHashPolicy_BSPlatform_BNetResult_ctor(void* value)
-{
-    return value;
-}
+template BSTScatterTableDefaultHashPolicy<BSPlatform::BNetResult>::BSTScatterTableDefaultHashPolicy();
 
 // @f4 0x1425a6190  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_bnet {
@@ -4368,12 +4366,7 @@ extern "C" void* BSTScatterTableDefaultKVStorage_ctor_bnet(BSTScatterTableDefaul
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_bnet
 
 // @f4 0x1425a61a0  bscore/BSTScatterTable.h:1611
-// src: PDB 1.10.155 name BSTScatterTableDefaultKVStorage::BSTScatterTableDefaultKVStorage; description (ours): initializes two fields from separate caller-provided inputs.
-uint8_t* BSTScatterTableDefaultKVStorage_BNetResult_char_ptr_ctor(uint8_t* fields, const uint32_t* aKey, const uint64_t* aValue) {
-    *reinterpret_cast<uint32_t*>(fields + 0) = aKey[0];
-    *reinterpret_cast<uint64_t*>(fields + 8) = aValue[0];
-    return fields;
-}
+template BSTScatterTableDefaultKVStorage<BSPlatform::BNetResult, char const*>::BSTScatterTableDefaultKVStorage(const BSPlatform::BNetResult&, const char* const&);
 
 // @f4 0x1425a61b0  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_bnet {
@@ -4410,14 +4403,7 @@ BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* BSTScatterTableEntry_
 }   // namespace ns_BSTScatterTableEntry_ctor_bnet
 
 // @f4 0x1425a61d0  bscore/BSTScatterTable.h:70
-// src: PDB 1.10.155 name BSTScatterTableEntry::BSTScatterTableEntry; description (ours): initializes one value field and the fields supplied through both input pointers.
-uint8_t* BSTScatterTableEntry_BNetResult_char_ptr_ctor(uint8_t* fields, uintptr_t apNext, const uint32_t* aKey, const uintptr_t* aValue) {
-    *reinterpret_cast<uint32_t*>(fields + 0) = aKey[0];
-    const uintptr_t extra = aValue[0];
-    *reinterpret_cast<uint64_t*>(fields + 16) = apNext;
-    *reinterpret_cast<uint64_t*>(fields + 8) = extra;
-    return fields;
-}
+template BSTScatterTableEntry<BSPlatform::BNetResult, char const*, BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry*, const BSPlatform::BNetResult&, const char* const&);
 
 // @f4 0x1425a61f0  bscore/BSTScatterTable.h:726
 namespace ns_BSTScatterTableKernel_ctor_bnet {
@@ -5106,16 +5092,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_bnet_BNetError_Hash(void* unused, cons
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_bnet_BNetError_Hash
 
 // @f4 0x1425a6930  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_BSPlatform_BNetResult_Hash {
-void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
-
-uint32_t BSTScatterTableDefaultHashPolicy_BSPlatform_BNetResult_Hash(void* self, const uint32_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    return hash;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_BSPlatform_BNetResult_Hash
+template unsigned int BSTScatterTableDefaultHashPolicy<BSPlatform::BNetResult>::Hash(const BSPlatform::BNetResult&) const;
 
 // @f4 0x1425a6a30  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
@@ -5138,12 +5115,7 @@ void* BSTScatterTableDefaultKVStorage_QKey_bnet(void* value)
 }
 
 // @f4 0x1425a6a60  bscore/BSTScatterTable.h:1615
-namespace ns_BSTScatterTableDefaultKVStorage_BSPlatform_BNetResult_char_QKey {
-void* BSTScatterTableDefaultKVStorage_BSPlatform_BNetResult_char_QKey(void* value)
-{
-    return value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSPlatform_BNetResult_char_QKey
+template const BSPlatform::BNetResult& BSTScatterTableDefaultKVStorage<BSPlatform::BNetResult, char const*>::QKey() const;
 
 // @f4 0x1425a6a70  bscore/BSTScatterTable.h:77
 // Returns its argument unchanged.
@@ -5153,10 +5125,7 @@ void* BSTScatterTableEntry_QKey_bnet(void* object)
 }
 
 // @f4 0x1425a6a80  bscore/BSTScatterTable.h:77
-void* BSTScatterTableEntry_QKey_BSPlatform_BNetResult(void* value)
-{
-    return value;
-}
+template const BSPlatform::BNetResult& BSTScatterTableEntry<BSPlatform::BNetResult, char const*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x1425a6a90  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_bnet {
@@ -5204,11 +5173,7 @@ void** BSTScatterTableDefaultKVStorage_QValue_bnet(OwnedBlockC* self)
 }
 
 // @f4 0x1425a6ac0  bscore/BSTScatterTable.h:1616
-// src: reasoned name: accessor returning the address of the member at offset 0x08.
-
-void** BSTScatterTableDefaultKVStorage_BSPlatform_BNetResult_char_QValue(Accessor* self) {
-    return &self->m_value;
-}
+template const char* const& BSTScatterTableDefaultKVStorage<BSPlatform::BNetResult, char const*>::QValue() const;
 
 // @f4 0x1425a6ad0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_bnet {
@@ -5220,11 +5185,7 @@ void** BSTScatterTableEntry_QValue_bnet(Accessor* self) {
 }   // namespace ns_BSTScatterTableEntry_QValue_bnet
 
 // @f4 0x1425a6ae0  bscore/BSTScatterTable.h:78
-// src: reasoned name: accessor returning the address of the member at offset 0x08.
-
-void** BSTScatterTableEntry_QValue_BSPlatform_BNetResult(Accessor* self) {
-    return &self->m_value;
-}
+template const char* const& BSTScatterTableEntry<BSPlatform::BNetResult, char const*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x1425a6af0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_bnet {
@@ -6723,7 +6684,7 @@ void std_forward_bnet_StringCountryPair_caller_2()
 
 // @f4 0x142c043c0
 namespace ns_atexit_BSPlatform_GetBNetResult_mapBNetResultMapping {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSPlatform::GetBNetResult::mapBNetResultMapping'
 
 extern char mapBNetResultMapping_at_8_BSBDKHelpers;
 void BSTScatterTableBase_dtor_bnet(void *object);
@@ -6733,7 +6694,7 @@ void atexit_BSPlatform_GetBNetResult_mapBNetResultMapping() { BSTScatterTableBas
 
 // @f4 0x142c043d0
 namespace ns_atexit_BSPlatform_GetBNetResultString_mapBNetResultMapping {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSPlatform::GetBNetResultString::mapBNetResultMapping'
 
 extern char mapBNetResultMapping_at_8_BSBDKHelpers_2;
 void BSTScatterTableBase_dtor_BSPlatform_324(void *object);
@@ -6742,7 +6703,7 @@ void atexit_BSPlatform_GetBNetResultString_mapBNetResultMapping() { BSTScatterTa
 }   // namespace ns_atexit_BSPlatform_GetBNetResultString_mapBNetResultMapping
 
 // @f4 0x142c043e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSPlatform::GetBNetResultUserMessage::mapBNetResultMapping'
 
 extern char mapBNetResultMapping_at_8_BSBDKHelpers_3;
 void BSTScatterTableBase_dtor_BSPlatform_324(void *object);

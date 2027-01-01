@@ -237,14 +237,14 @@ struct TESForm {
     uint8_t cFormType; // +0x1A
 };
 
-struct ChangeFlags {
+struct BGSChangeFlags {
     volatile uint32_t iFlags;
     bool HasBit(uint32_t shift) const {
         return (iFlags >> shift) & 1;
     }
 };
 
-bool BGSChangeFlags_ReduceToForcedChanges(ChangeFlags* flagsPtr, TESForm* form) {
+bool BGSChangeFlags_ReduceToForcedChanges(BGSChangeFlags* flagsPtr, TESForm* form) {
     int32_t eformType = form->cFormType;
     uint32_t newFlags = 0;
     bool bcreated = false;
@@ -451,7 +451,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSChangeFlags()
 }
 
 // @f4 0x142bd7df0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSChangeFlags()
 {
@@ -459,7 +459,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSChangeFl
 
 // @f4 0x142bd7e00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSChangeFlags {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSChangeFlags()
 {

@@ -1205,16 +1205,16 @@ void hknpSolverData::addImmediateContactConstraintUsingJacobian(const hknpContac
 }   // namespace ns_hknpSolverData_addImmediateContactConstraintUsingJacobian
 
 // @f4 0x1418f5130  Havok/physics/physics/dynamics/solver/hknpSolverData.cpp:68
-struct SolverData
+struct hknpSingleThreadedSolverData
 {
     const void* vtable;
 };
 
 extern const char hknpSingleThreadedSolverData_vftable;
 
-void hknpSolverData_ctor(SolverData* self, void* arg2, void* arg3, void* arg4, int arg5, int arg6, int arg7);
+void hknpSolverData_ctor(hknpSingleThreadedSolverData* self, void* arg2, void* arg3, void* arg4, int arg5, int arg6, int arg7);
 
-SolverData* hknpSingleThreadedSolverData_ctor(SolverData* self, void* tl, void* jacobianAllocator, void* tempAllocator)
+hknpSingleThreadedSolverData* hknpSingleThreadedSolverData_ctor(hknpSingleThreadedSolverData* self, void* tl, void* jacobianAllocator, void* tempAllocator)
 {
     hknpSolverData_ctor(self, tl, jacobianAllocator, tempAllocator, 1, 1, 1);
     self->vtable = &hknpSingleThreadedSolverData_vftable;

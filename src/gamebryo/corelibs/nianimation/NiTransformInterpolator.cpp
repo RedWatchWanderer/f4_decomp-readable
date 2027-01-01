@@ -833,7 +833,7 @@ void NiTransformInterpolator::GuaranteeTimeRange(float fStartTime, float fEndTim
 }   // namespace ns_NiTransformInterpolator_GuaranteeTimeRange
 
 // @f4 0x141c20c00  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:542
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiTransformInterpolator::Create
 void NiTransformInterpolator_CreateObject();
 
 void CreateNS_NiTransformInterpolator_Create(void)

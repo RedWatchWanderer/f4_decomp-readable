@@ -19,7 +19,7 @@ struct Self
     ReadFunc m_pReadFunction;  // 0x128
 };
 
-// src: reasoned name — calls the installed read function.
+// src: PDB 1.10.155 (name) — calls the installed read function.
 int png_read_data(Self* self, void* buffer, uint32_t size, uint32_t offset)
 {
     if (!self->m_pReadFunction)

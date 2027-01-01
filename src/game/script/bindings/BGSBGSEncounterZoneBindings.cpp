@@ -1238,12 +1238,18 @@ bool NiObject::BSScript_SelfTraits_BGSEncounterZone_IsValid()
 
 // @f4 0x1413a7fb0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_BGSEncounterZone_void_MarshallAndDispatch {
-struct ScriptVM;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 struct ScriptArguments;
-struct ScriptOutput;
+namespace BSScript {
+struct Variable;
+}
 struct ScratchAllocator;
 struct ScriptResult;
-typedef void (*ScriptCallback)(ScriptVM*, uint32_t stackId, ScriptArguments*);
+typedef void (*ScriptCallback)(BSScript::Internal::VirtualMachine*, uint32_t stackId, ScriptArguments*);
 
 struct StackFrame
 {
@@ -1251,7 +1257,7 @@ struct StackFrame
 };
 
 uint32_t BSScript_Stack_GetPageForFrame(ScratchAllocator* allocator, const StackFrame* block);
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSEncounterZone_0(ScriptOutput* output, ScriptCallback callback, ScriptVM* vm, uint32_t stackId, ScriptResult* result);
+bool BSScript_NativeFunction0_StubHandler_CallStub_BGSEncounterZone_0(BSScript::Variable* output, ScriptCallback callback, BSScript::Internal::VirtualMachine* vm, uint32_t stackId, ScriptResult* result);
 
 struct BSScript_NativeFunction0_BGSEncounterZone
 {
@@ -1259,7 +1265,7 @@ struct BSScript_NativeFunction0_BGSEncounterZone
     ScriptCallback pStub;
 };
 
-bool BSScript_NativeFunction0_BGSEncounterZone_void_MarshallAndDispatch(BSScript_NativeFunction0_BGSEncounterZone* call, ScriptOutput* arSelf, ScriptVM* arVM,
+bool BSScript_NativeFunction0_BGSEncounterZone_void_MarshallAndDispatch(BSScript_NativeFunction0_BGSEncounterZone* call, BSScript::Variable* arSelf, BSScript::Internal::VirtualMachine* arVM,
                     uint32_t auiStackID, ScriptResult* arRetVal, const StackFrame* arStackFrame)
 {
     BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
@@ -1633,7 +1639,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSBGSEncounterZoneBindings()
 // @f4 0x142bf87a0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1648,7 +1654,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf8830
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSEncounterZoneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSEncounterZoneBindings;
 void BSFixedString_dtor(void *object);
@@ -1658,7 +1664,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSEncounterZoneBindings() { 
 
 // @f4 0x142bf8840
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSEncounterZoneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSEncounterZoneBindings;
 void BSFixedString_dtor(void *object);
@@ -1668,7 +1674,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSEncounterZoneBindings() { 
 
 // @f4 0x142bf8850
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSEncounterZoneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSEncounterZoneBindings;
 void BSFixedString_dtor(void *object);
@@ -1678,7 +1684,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSEncounterZoneBindings() { BSF
 
 // @f4 0x142bf8860
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSEncounterZoneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSEncounterZoneBindings;
 void BSFixedString_dtor(void *object);
@@ -1688,7 +1694,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSEncounterZoneBindings() { BS
 
 // @f4 0x142bf8870
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSEncounterZoneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSEncounterZoneBindings;
 void BSFixedString_dtor(void *object);

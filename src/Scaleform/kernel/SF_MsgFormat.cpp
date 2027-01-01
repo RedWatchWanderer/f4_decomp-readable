@@ -15,11 +15,11 @@ struct Container {
     uint8_t* data;
 };
 
-int64_t Scaleform_HashSetBase_findIndexAlt_StringDataPtr(Container* self);
+int64_t Scaleform_HashSetBase_findIndexAlt_StringDataPtr(Container* self, const int&);
 
-void* Scaleform_HashSetBase_GetAlt_StringDataPtr(Container* self)
+void* Scaleform_HashSetBase_GetAlt_StringDataPtr(Container* self, const int& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndexAlt_StringDataPtr(self);
+    int64_t index = Scaleform_HashSetBase_findIndexAlt_StringDataPtr(self, key);
     if (index >= 0)
         return self->data + (index * 5) * 8 + 0x20;
     return 0;
@@ -5710,7 +5710,8 @@ template unsigned __int64 StackArray<fmt_record, 16, ArrayPOD<fmt_record, 2, Arr
 
 // @f4 0x1421b8700  Scaleform/kernel/SF_MsgFormat.cpp:391
 // An object whose 8-byte field at offset 0x28 is read and returned.
-struct Word28Holder
+namespace Scaleform {
+struct BoolFormatter
 {
     uint64_t unk00; // 000
     uint64_t pParentFmt; // 008
@@ -5719,8 +5720,9 @@ struct Word28Holder
     uint64_t result_pStr; // 020
     uint64_t result_Size; // 028
 };
+}
 
-uint64_t Scaleform_BoolFormatter_GetSize(Word28Holder* object)
+uint64_t Scaleform_BoolFormatter_GetSize(Scaleform::BoolFormatter* object)
 {
     return object->result_Size;
 }

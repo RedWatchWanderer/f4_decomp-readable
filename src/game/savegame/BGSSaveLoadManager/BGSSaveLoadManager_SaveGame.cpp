@@ -75,7 +75,7 @@ public:
 };
 
 typedef BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent> MessageSource;
-extern MessageSource* BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent;
+extern BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>* BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent;
 extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern std::aligned_storage<104,8>::type BSTSingletonSDMOpStaticBuffer_cBuffer_SaveLoadMessageTypeEvent;
 

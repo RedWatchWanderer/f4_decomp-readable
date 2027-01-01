@@ -688,13 +688,13 @@ int hkbParametricMotionGenerator_getNumGenerators(const Record* record)
 }
 
 // @f4 0x1419b1c40  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.cpp:329
-struct TableHolder
+struct hkbParametricMotionGenerator
 {
     uint8_t unk00[0x98];
     void** m_generators_m_data;
 };
 
-void* hkbParametricMotionGenerator_getGenerator(TableHolder* holder, int index)
+void* hkbParametricMotionGenerator_getGenerator(hkbParametricMotionGenerator* holder, int index)
 {
     return holder->m_generators_m_data[index];
 }
@@ -1199,7 +1199,7 @@ template hkArray<hkRefPtr<hkbGenerator>, hkContainerHeapAllocator>::~hkArray();
 
 // @f4 0x1419b2640  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.h:29
 namespace ns_hkbParametricMotionGenerator_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

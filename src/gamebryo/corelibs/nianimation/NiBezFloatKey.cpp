@@ -191,7 +191,7 @@ void NiBezFloatKey_SaveBinary(NiStream* stream, uint64_t pkKey)
 }   // namespace ns_NiBezFloatKey_SaveBinary
 
 // @f4 0x141c4afb0  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:70
-// Same code as 0x141d28110 (matched). Original name unknown.
+// Same code as 0x141d28110 (matched). Original: NiBezFloatKey::Copy
 
 struct FourU32 {
     uint32_t a;
@@ -254,7 +254,7 @@ float NiBezFloatKey_Interpolate(float fTime, const Float4 *pKey0, const Float4 *
 }   // namespace ns_NiBezFloatKey_Interpolate
 
 // @f4 0x141c4b450  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:40
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiBezFloatKey::FillDerivedVals
 
 void NiBezFloatKey_FillDerivedVals()
 {

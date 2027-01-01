@@ -2248,7 +2248,7 @@ void NiControllerSequence::ProcessClone(NiCloningProcess& kCloning)
 
 // @f4 0x141c16910  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2573
 namespace ns_NiControllerSequence_PostLinkObject {
-struct BinaryStream;
+struct NiStream;
 
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -2265,7 +2265,7 @@ struct IDTag
     char data[0x28];
 };
 
-void NiControllerSequence_IDTag_HandleDeprecatedExtraData(IDTag* item, NiStringPalette* palette, BinaryStream* stream);
+void NiControllerSequence_IDTag_HandleDeprecatedExtraData(IDTag* item, NiStringPalette* palette, NiStream* stream);
 
 struct NiControllerSequence
 {
@@ -2277,12 +2277,12 @@ struct NiControllerSequence
     char pad30[0x98 - 0x30];
     NiStringPalette* m_spDeprecatedStringPalette;   // 0x98
 
-    void NiControllerSequence_PostLinkObject(BinaryStream* stream);
+    void NiControllerSequence_PostLinkObject(NiStream* stream);
 };
 
-void NiObject_PostLinkObject(NiControllerSequence* self, BinaryStream* stream);
+void NiObject_PostLinkObject(NiControllerSequence* self, NiStream* stream);
 
-void NiControllerSequence::NiControllerSequence_PostLinkObject(BinaryStream* kStream)
+void NiControllerSequence::NiControllerSequence_PostLinkObject(NiStream* kStream)
 {
     NiObject_PostLinkObject(this, kStream);
     if (m_spDeprecatedStringPalette)
@@ -2852,7 +2852,7 @@ struct NiControllerSequence {
     void AttachInterpolators(char flag);
 };
 
-// Stand-in for the object reached through Entry::field10; only slot 0x1e0 is known.
+// Stand-in for the object reached through InterpArrayItem::m_pkBlendInterp; only slot 0x1e0 is known.
 struct NiBlendInterpolator {
     virtual void vm00();
     virtual void vm01();
@@ -3242,7 +3242,7 @@ bool NiControllerSequence::VerifyMatchingMorphKeys(NiControllerSequence* pkTimeS
 }   // namespace ns_NiControllerSequence_VerifyMatchingMorphKeys
 
 // @f4 0x141c189e0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2488
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiControllerSequence::Create
 void NiControllerSequence_CreateObject();
 
 void CreateNS_NiControllerSequence_Create(void)
@@ -4772,7 +4772,7 @@ void init_NiControllerSequence_ms_RTTI()
 }
 
 // @f4 0x142bfe1e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'NiControllerSequence::IDTag::IsTreadController::pc'
 
 extern char NiControllerSequence_IDTag_IsTreadController_pc;
 void BSFixedString_dtor(void *object);

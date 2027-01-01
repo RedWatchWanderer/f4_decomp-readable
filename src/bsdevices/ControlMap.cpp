@@ -1713,7 +1713,7 @@ LinkedMapping* LinkedMapping::ControlMap_LinkedMapping_ctor(const LinkedMapping&
 // @f4 0x141b2af10
 namespace ns_ControlMap_LinkedMapping_ctor_2 {
 // ControlMap_LinkedMapping_ctor_2: runs BSFixedString_ctor on itself and BSFixedString_ctor on its part at +0x18; returns itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BSFixedString {
     uint64_t pData;  // 00
 

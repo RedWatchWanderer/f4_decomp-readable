@@ -454,7 +454,7 @@ struct CombatBehaviorAccessors
 void CombatBehaviorThread_SetFailed(CombatContext* context, bool flag);
 void CombatBehaviorThread_Ascend(CombatContext* context);
 
-// A combat state machine; state 6 ends it, 1..4 are running.  src: reasoned name
+// A combat state machine; state 6 ends it, 1..4 are running.  src: PDB 1.10.155 (name)
 class CombatPath {
 public:
     virtual void Unknown00();
@@ -471,7 +471,7 @@ public:
     bool IsRunning() const { return eState >= 1 && eState <= 4; }
 };
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct CombatBehaviorSearchWander {
     CombatPath* spPath;
 
@@ -494,7 +494,7 @@ void CombatBehaviorSearchWander::CombatBehaviorSearchWander_Update()
 
 // @f4 0x141197170  game/ai/combat/CombatBehaviorSearch.cpp:627
 namespace ns_CombatBehaviorSearchWander_LoadGame {
-struct ObjectReader;
+struct BGSLoadFormBuffer;
 
 struct CombatObject
 {
@@ -506,12 +506,12 @@ struct CombatObject
 struct CombatBehaviorSearchWander
 {
     CombatObject* spPath;
-    void LoadGame(ObjectReader* reader);
+    void LoadGame(BGSLoadFormBuffer* reader);
 };
 
-CombatObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(ObjectReader* reader);
+CombatObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadFormBuffer* reader);
 
-void CombatBehaviorSearchWander::LoadGame(ObjectReader* apLoadGameBuffer)
+void CombatBehaviorSearchWander::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     CombatObject* replacement = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     CombatObject* previous = spPath;
@@ -587,7 +587,7 @@ struct CombatBehaviorAccessors
 void CombatBehaviorThread_SetFailed(CombatContext* context, bool flag);
 void CombatBehaviorThread_Ascend(CombatContext* context);
 
-// A combat state machine; state 6 ends it, 1..4 are running.  src: reasoned name
+// A combat state machine; state 6 ends it, 1..4 are running.  src: PDB 1.10.155 (name)
 class CombatPath {
 public:
     virtual void Unknown00();
@@ -604,7 +604,7 @@ public:
     bool IsRunning() const { return eState >= 1 && eState <= 4; }
 };
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct CombatBehaviorSearchCenter {
     CombatPath* spPath;
 
@@ -998,14 +998,14 @@ extern "C" {
     void CombatObjectT_Save_CombatObject(void* param1, void* param2);
 }
 
-struct TargetObject {
+struct CombatBehaviorSearchInvestigateFromCover {
     void* vtable;
     void* spAimController;
 };
 
-void CombatBehaviorSearchInvestigateFromCover_SaveGame(TargetObject* self, void* apSaveGameBuffer) {
+void CombatBehaviorSearchInvestigateFromCover_SaveGame(CombatBehaviorSearchInvestigateFromCover* self, void* apSaveGameBuffer) {
     void* param_rdi = apSaveGameBuffer;
-    TargetObject* param_rbx = self;
+    CombatBehaviorSearchInvestigateFromCover* param_rbx = self;
 
     CombatBehaviorIdle_SaveGame(self);
 
@@ -1048,25 +1048,25 @@ public:
 	T* m_pObject;
 };
 
-struct LoadSource;
+struct BGSLoadFormBuffer;
 
-NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadSource* a_source);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadFormBuffer* a_source);
 
 class CombatBehaviorSearchInvestigateFromCover;
 
-void CombatBehaviorIdle_LoadGame(CombatBehaviorSearchInvestigateFromCover* a_object, LoadSource* a_source);
+void CombatBehaviorIdle_LoadGame(CombatBehaviorSearchInvestigateFromCover* a_object, BGSLoadFormBuffer* a_source);
 
 // Loads the first part through CombatBehaviorIdle_LoadGame, then the object pointer at +0x8 from the source.
 class CombatBehaviorSearchInvestigateFromCover
 {
 public:
-	void CombatBehaviorSearchInvestigateFromCover_LoadGame(LoadSource* a_source);
+	void CombatBehaviorSearchInvestigateFromCover_LoadGame(BGSLoadFormBuffer* a_source);
 
 	void*                  Timer;     // 00
 	NiPointer<NiRefObject> spAimController;  // 08
 };
 
-void CombatBehaviorSearchInvestigateFromCover::CombatBehaviorSearchInvestigateFromCover_LoadGame(LoadSource* apLoadGameBuffer)
+void CombatBehaviorSearchInvestigateFromCover::CombatBehaviorSearchInvestigateFromCover_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
 	CombatBehaviorIdle_LoadGame(this, apLoadGameBuffer);
 	NiRefObject* object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
@@ -1322,7 +1322,7 @@ int CombatBehaviorSearch_lambda_98afc5d1_operator_call(Node** a, Node* arShape) 
 
 // @f4 0x14119a1f0  game/ai/combat/CombatBehaviorSearch.cpp:97
 namespace ns_CombatBehaviorTreeSearch_Initialize {
-struct BehaviorTree;
+struct CombatBehaviorTreeSearch;
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -1353,12 +1353,14 @@ struct TargetExpression { bool (*evaluate)(const CombatGroup*, Actor*); Target t
 struct TargetCondition : TreeNode { TargetExpression expression; bool inverted; };
 struct ActorPairNode : TreeNode { ActorPairExpression expression; };
 
-struct TreeBranch : BSTArrayHeapAllocator, BSTArrayBase {
+struct CombatBehaviorTree {
+struct TreeBuilder : BSTArrayHeapAllocator, BSTArrayBase {
     void Release();
+};
 };
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 void BSTArrayBase_dtor(BSTArrayBase*);
-inline void TreeBranch::Release() {
+inline void CombatBehaviorTree::TreeBuilder::Release() {
     if (data) {
         Deallocate();
         size = 0;
@@ -1373,12 +1375,12 @@ void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
 void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
 void CombatBehaviorTreeNode_ctor(TreeNode*);
 TreeNode* CombatBehaviorTree_CreateLink(const char*);
-TreeBranch* CombatBehaviorTree_AddNode(TreeBranch*, const char*, TreeNode*);
-TreeBranch* CombatBehaviorTree_TreeBuilder_operator_comma(TreeBranch*, TreeBranch*);
-TreeBranch* CombatBehaviorTree_TreeBuilder_operator_index(TreeBranch*, TreeBranch*);
-TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(TreeBranch*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_AddNode(CombatBehaviorTree::TreeBuilder*, const char*, TreeNode*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_TreeBuilder_operator_comma(CombatBehaviorTree::TreeBuilder*, CombatBehaviorTree::TreeBuilder*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_TreeBuilder_operator_index(CombatBehaviorTree::TreeBuilder*, CombatBehaviorTree::TreeBuilder*);
+TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(CombatBehaviorTree::TreeBuilder*);
 void CombatBehaviorTreeNode_AddChild(TreeNode*, TreeNode*);
-void CombatBehaviorTree_CreateTree(BehaviorTree*, TreeNode*);
+void CombatBehaviorTree_CreateTree(CombatBehaviorTreeSearch*, TreeNode*);
 FixedString* BSFixedString_ctor_char(FixedString*, const char*);
 void BSFixedString_operator_assign_2(FixedString*, const FixedString*);
 void BSFixedString_dtor(FixedString*);
@@ -1425,7 +1427,7 @@ extern const char CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorFunc2;
 bool CombatGroup_GetTargetObserved(const CombatGroup*, Actor*);
 extern const char CombatBehaviorTreeCreateContextNode_CombatBehaviorContextSearch_vftable;
 
-void CombatBehaviorTreeSearch_Initialize(BehaviorTree* tree) {
+void CombatBehaviorTreeSearch_Initialize(CombatBehaviorTreeSearch* tree) {
     PredicateNode* findSearchLocationNode;
     if (PredicateNode* storage = AllocateNode<PredicateNode>()) {
         CombatBehaviorTreeNode_ctor(storage);
@@ -1483,7 +1485,7 @@ void CombatBehaviorTreeSearch_Initialize(BehaviorTree* tree) {
     BSFixedString_operator_assign_2(&conditionNode->name, BSFixedString_ctor_char(&temporaryName, investigatingName));
     BSFixedString_dtor(&temporaryName);
     CombatBehaviorTreeNode_AddChild(conditionNode, investigatingNode);
-    TreeBranch investigatingBranch;
+    CombatBehaviorTree::TreeBuilder investigatingBranch;
     CombatBehaviorTree_AddNode(&investigatingBranch, "Investigating", investigatingNode);
     TreeNode* investigatingDoorNode;
     if (TreeNode* storage = AllocateNode<TreeNode>()) {
@@ -1519,7 +1521,7 @@ void CombatBehaviorTreeSearch_Initialize(BehaviorTree* tree) {
     BSFixedString_operator_assign_2(&conditionNode2->name, BSFixedString_ctor_char(&temporaryName2, investigatingFromCoverName));
     BSFixedString_dtor(&temporaryName2);
     CombatBehaviorTreeNode_AddChild(conditionNode2, investigatingFromCoverNode);
-    TreeBranch investigatingFromCoverBranch;
+    CombatBehaviorTree::TreeBuilder investigatingFromCoverBranch;
     CombatBehaviorTree_AddNode(&investigatingFromCoverBranch, "Investigating From Cover", investigatingFromCoverNode);
     TreeNode* investigateSelectorNode;
     if (TreeNode* storage = AllocateNode<TreeNode>()) {
@@ -1664,7 +1666,7 @@ void CombatBehaviorTreeSearch_Initialize(BehaviorTree* tree) {
     BSFixedString_operator_assign_2(&conditionNode3->name, BSFixedString_ctor_char(&temporaryName3, takeCoverName));
     BSFixedString_dtor(&temporaryName3);
     CombatBehaviorTreeNode_AddChild(conditionNode3, takeCoverNode);
-    TreeBranch takeCoverBranch;
+    CombatBehaviorTree::TreeBuilder takeCoverBranch;
     CombatBehaviorTree_AddNode(&takeCoverBranch, "Take Cover", takeCoverNode);
     ActorPairExpression waitToStartSearchNodeExpression;
     waitToStartSearchNodeExpression.evaluate = CombatAIFormulas_CalcSearchStartWaitTime;
@@ -1694,7 +1696,7 @@ void CombatBehaviorTreeSearch_Initialize(BehaviorTree* tree) {
     BSFixedString_operator_assign_2(&conditionNode4->name, BSFixedString_ctor_char(&temporaryName4, waitToStartSearchName));
     BSFixedString_dtor(&temporaryName4);
     CombatBehaviorTreeNode_AddChild(conditionNode4, waitToStartSearchNode);
-    TreeBranch waitToStartSearchBranch;
+    CombatBehaviorTree::TreeBuilder waitToStartSearchBranch;
     CombatBehaviorTree_AddNode(&waitToStartSearchBranch, "Wait to Start Search", waitToStartSearchNode);
     TreeNode* searchStartSelectorNode;
     if (TreeNode* storage = AllocateNode<TreeNode>()) {
@@ -1720,72 +1722,72 @@ void CombatBehaviorTreeSearch_Initialize(BehaviorTree* tree) {
     } else {
         searchContextNode = 0;
     }
-    TreeBranch findSearchLocationBranch;
-    TreeBranch* findSearchLocationBranchResult = CombatBehaviorTree_AddNode(&findSearchLocationBranch, "!Find Search Location", findSearchLocationNode);
-    TreeBranch clearCoverLocationBranch;
-    TreeBranch* clearCoverLocationBranchResult = CombatBehaviorTree_AddNode(&clearCoverLocationBranch, "!Clear Cover Location", clearCoverLocationNode);
-    TreeBranch lookingBranch;
-    TreeBranch* lookingBranchResult = CombatBehaviorTree_AddNode(&lookingBranch, "Looking", lookingNode);
-    TreeBranch investigatingDoorBranch;
-    TreeBranch* investigatingDoorBranchResult = CombatBehaviorTree_AddNode(&investigatingDoorBranch, "Investigating Door", investigatingDoorNode);
-    TreeBranch* investigatingFromCoverBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(&investigatingFromCoverBranch, investigatingDoorBranchResult);
+    CombatBehaviorTree::TreeBuilder findSearchLocationBranch;
+    CombatBehaviorTree::TreeBuilder* findSearchLocationBranchResult = CombatBehaviorTree_AddNode(&findSearchLocationBranch, "!Find Search Location", findSearchLocationNode);
+    CombatBehaviorTree::TreeBuilder clearCoverLocationBranch;
+    CombatBehaviorTree::TreeBuilder* clearCoverLocationBranchResult = CombatBehaviorTree_AddNode(&clearCoverLocationBranch, "!Clear Cover Location", clearCoverLocationNode);
+    CombatBehaviorTree::TreeBuilder lookingBranch;
+    CombatBehaviorTree::TreeBuilder* lookingBranchResult = CombatBehaviorTree_AddNode(&lookingBranch, "Looking", lookingNode);
+    CombatBehaviorTree::TreeBuilder investigatingDoorBranch;
+    CombatBehaviorTree::TreeBuilder* investigatingDoorBranchResult = CombatBehaviorTree_AddNode(&investigatingDoorBranch, "Investigating Door", investigatingDoorNode);
+    CombatBehaviorTree::TreeBuilder* investigatingFromCoverBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(&investigatingFromCoverBranch, investigatingDoorBranchResult);
     investigatingFromCoverBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(investigatingFromCoverBranchTree, &investigatingBranch);
     investigatingFromCoverBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(investigatingFromCoverBranchTree, lookingBranchResult);
-    TreeBranch investigateSelectorBranch;
-    TreeBranch* investigateSelectorBranchResult = CombatBehaviorTree_AddNode(&investigateSelectorBranch, "Investigate Selector", investigateSelectorNode);
-    TreeBranch* investigateSelectorBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(investigateSelectorBranchResult, investigatingFromCoverBranchTree);
-    TreeBranch failSearchBranch;
-    TreeBranch* failSearchBranchResult = CombatBehaviorTree_AddNode(&failSearchBranch, "Fail Search", failSearchNode);
-    TreeBranch searchIdleBranch;
-    TreeBranch* searchIdleBranchResult = CombatBehaviorTree_AddNode(&searchIdleBranch, "Search Idle", searchIdleNode);
-    TreeBranch* searchIdleBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(searchIdleBranchResult, failSearchBranchResult);
-    TreeBranch idleSequenceBranch;
-    TreeBranch* idleSequenceBranchResult = CombatBehaviorTree_AddNode(&idleSequenceBranch, "Idle Sequence", idleSequenceNode);
-    TreeBranch* idleSequenceBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(idleSequenceBranchResult, searchIdleBranchTree);
-    TreeBranch searchCenterBranch;
-    TreeBranch* searchCenterBranchResult = CombatBehaviorTree_AddNode(&searchCenterBranch, "Search Center", searchCenterNode);
-    TreeBranch searchWanderBranch;
-    TreeBranch* searchWanderBranchResult = CombatBehaviorTree_AddNode(&searchWanderBranch, "Search Wander", searchWanderNode);
-    TreeBranch searchUnimportantLocationBranch;
-    TreeBranch* searchUnimportantLocationBranchResult = CombatBehaviorTree_AddNode(&searchUnimportantLocationBranch, "Search Unimportant Location", searchUnimportantLocationNode);
-    TreeBranch searchBranch;
-    TreeBranch* searchBranchResult = CombatBehaviorTree_AddNode(&searchBranch, "Search", searchNode);
-    TreeBranch searchLocationBranch;
-    TreeBranch* searchLocationBranchResult = CombatBehaviorTree_AddNode(&searchLocationBranch, "Search Location", searchLocationNode);
-    TreeBranch* searchLocationBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(searchLocationBranchResult, searchBranchResult);
+    CombatBehaviorTree::TreeBuilder investigateSelectorBranch;
+    CombatBehaviorTree::TreeBuilder* investigateSelectorBranchResult = CombatBehaviorTree_AddNode(&investigateSelectorBranch, "Investigate Selector", investigateSelectorNode);
+    CombatBehaviorTree::TreeBuilder* investigateSelectorBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(investigateSelectorBranchResult, investigatingFromCoverBranchTree);
+    CombatBehaviorTree::TreeBuilder failSearchBranch;
+    CombatBehaviorTree::TreeBuilder* failSearchBranchResult = CombatBehaviorTree_AddNode(&failSearchBranch, "Fail Search", failSearchNode);
+    CombatBehaviorTree::TreeBuilder searchIdleBranch;
+    CombatBehaviorTree::TreeBuilder* searchIdleBranchResult = CombatBehaviorTree_AddNode(&searchIdleBranch, "Search Idle", searchIdleNode);
+    CombatBehaviorTree::TreeBuilder* searchIdleBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(searchIdleBranchResult, failSearchBranchResult);
+    CombatBehaviorTree::TreeBuilder idleSequenceBranch;
+    CombatBehaviorTree::TreeBuilder* idleSequenceBranchResult = CombatBehaviorTree_AddNode(&idleSequenceBranch, "Idle Sequence", idleSequenceNode);
+    CombatBehaviorTree::TreeBuilder* idleSequenceBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(idleSequenceBranchResult, searchIdleBranchTree);
+    CombatBehaviorTree::TreeBuilder searchCenterBranch;
+    CombatBehaviorTree::TreeBuilder* searchCenterBranchResult = CombatBehaviorTree_AddNode(&searchCenterBranch, "Search Center", searchCenterNode);
+    CombatBehaviorTree::TreeBuilder searchWanderBranch;
+    CombatBehaviorTree::TreeBuilder* searchWanderBranchResult = CombatBehaviorTree_AddNode(&searchWanderBranch, "Search Wander", searchWanderNode);
+    CombatBehaviorTree::TreeBuilder searchUnimportantLocationBranch;
+    CombatBehaviorTree::TreeBuilder* searchUnimportantLocationBranchResult = CombatBehaviorTree_AddNode(&searchUnimportantLocationBranch, "Search Unimportant Location", searchUnimportantLocationNode);
+    CombatBehaviorTree::TreeBuilder searchBranch;
+    CombatBehaviorTree::TreeBuilder* searchBranchResult = CombatBehaviorTree_AddNode(&searchBranch, "Search", searchNode);
+    CombatBehaviorTree::TreeBuilder searchLocationBranch;
+    CombatBehaviorTree::TreeBuilder* searchLocationBranchResult = CombatBehaviorTree_AddNode(&searchLocationBranch, "Search Location", searchLocationNode);
+    CombatBehaviorTree::TreeBuilder* searchLocationBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(searchLocationBranchResult, searchBranchResult);
     searchLocationBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(searchLocationBranchTree, searchUnimportantLocationBranchResult);
     searchLocationBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(searchLocationBranchTree, searchWanderBranchResult);
     searchLocationBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(searchLocationBranchTree, searchCenterBranchResult);
     searchLocationBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(searchLocationBranchTree, idleSequenceBranchTree);
-    TreeBranch searchSelectorBranch;
-    TreeBranch* searchSelectorBranchResult = CombatBehaviorTree_AddNode(&searchSelectorBranch, "Search Selector", searchSelectorNode);
-    TreeBranch* searchSelectorBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(searchSelectorBranchResult, searchLocationBranchTree);
+    CombatBehaviorTree::TreeBuilder searchSelectorBranch;
+    CombatBehaviorTree::TreeBuilder* searchSelectorBranchResult = CombatBehaviorTree_AddNode(&searchSelectorBranch, "Search Selector", searchSelectorNode);
+    CombatBehaviorTree::TreeBuilder* searchSelectorBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(searchSelectorBranchResult, searchLocationBranchTree);
     searchSelectorBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(searchSelectorBranchTree, investigateSelectorBranchTree);
     searchSelectorBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(searchSelectorBranchTree, clearCoverLocationBranchResult);
-    TreeBranch searchSequenceBranch;
-    TreeBranch* searchSequenceBranchResult = CombatBehaviorTree_AddNode(&searchSequenceBranch, "Search Sequence", searchSequenceNode);
-    TreeBranch* searchSequenceBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(searchSequenceBranchResult, searchSelectorBranchTree);
+    CombatBehaviorTree::TreeBuilder searchSequenceBranch;
+    CombatBehaviorTree::TreeBuilder* searchSequenceBranchResult = CombatBehaviorTree_AddNode(&searchSequenceBranch, "Search Sequence", searchSequenceNode);
+    CombatBehaviorTree::TreeBuilder* searchSequenceBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(searchSequenceBranchResult, searchSelectorBranchTree);
     searchSequenceBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(searchSequenceBranchTree, findSearchLocationBranchResult);
-    TreeBranch searchParallelBranch;
-    TreeBranch* searchParallelBranchResult = CombatBehaviorTree_AddNode(&searchParallelBranch, "Search Parallel", searchParallelNode);
-    TreeBranch* searchParallelBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(searchParallelBranchResult, searchSequenceBranchTree);
-    TreeBranch searchRepeatBranch;
-    TreeBranch* searchRepeatBranchResult = CombatBehaviorTree_AddNode(&searchRepeatBranch, "Search Repeat", searchRepeatNode);
-    TreeBranch* searchRepeatBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(searchRepeatBranchResult, searchParallelBranchTree);
-    TreeBranch forceSuccessBranch;
-    TreeBranch* forceSuccessBranchResult = CombatBehaviorTree_AddNode(&forceSuccessBranch, "Force Success", forceSuccessNode);
-    TreeBranch* waitToStartSearchBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(&waitToStartSearchBranch, &takeCoverBranch);
+    CombatBehaviorTree::TreeBuilder searchParallelBranch;
+    CombatBehaviorTree::TreeBuilder* searchParallelBranchResult = CombatBehaviorTree_AddNode(&searchParallelBranch, "Search Parallel", searchParallelNode);
+    CombatBehaviorTree::TreeBuilder* searchParallelBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(searchParallelBranchResult, searchSequenceBranchTree);
+    CombatBehaviorTree::TreeBuilder searchRepeatBranch;
+    CombatBehaviorTree::TreeBuilder* searchRepeatBranchResult = CombatBehaviorTree_AddNode(&searchRepeatBranch, "Search Repeat", searchRepeatNode);
+    CombatBehaviorTree::TreeBuilder* searchRepeatBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(searchRepeatBranchResult, searchParallelBranchTree);
+    CombatBehaviorTree::TreeBuilder forceSuccessBranch;
+    CombatBehaviorTree::TreeBuilder* forceSuccessBranchResult = CombatBehaviorTree_AddNode(&forceSuccessBranch, "Force Success", forceSuccessNode);
+    CombatBehaviorTree::TreeBuilder* waitToStartSearchBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(&waitToStartSearchBranch, &takeCoverBranch);
     waitToStartSearchBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(waitToStartSearchBranchTree, forceSuccessBranchResult);
-    TreeBranch searchStartSelectorBranch;
-    TreeBranch* searchStartSelectorBranchResult = CombatBehaviorTree_AddNode(&searchStartSelectorBranch, "Search Start Selector", searchStartSelectorNode);
-    TreeBranch* searchStartSelectorBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(searchStartSelectorBranchResult, waitToStartSearchBranchTree);
+    CombatBehaviorTree::TreeBuilder searchStartSelectorBranch;
+    CombatBehaviorTree::TreeBuilder* searchStartSelectorBranchResult = CombatBehaviorTree_AddNode(&searchStartSelectorBranch, "Search Start Selector", searchStartSelectorNode);
+    CombatBehaviorTree::TreeBuilder* searchStartSelectorBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(searchStartSelectorBranchResult, waitToStartSearchBranchTree);
     searchStartSelectorBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(searchStartSelectorBranchTree, searchRepeatBranchTree);
-    TreeBranch searchSequenceBranch2;
-    TreeBranch* searchSequenceBranch2Result = CombatBehaviorTree_AddNode(&searchSequenceBranch2, "Search Sequence", searchSequenceNode2);
-    TreeBranch* searchSequenceBranch2Tree = CombatBehaviorTree_TreeBuilder_operator_index(searchSequenceBranch2Result, searchStartSelectorBranchTree);
-    TreeBranch searchContextBranch;
-    TreeBranch* searchContextBranchResult = CombatBehaviorTree_AddNode(&searchContextBranch, "Search Context", searchContextNode);
-    TreeBranch* searchContextBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(searchContextBranchResult, searchSequenceBranch2Tree);
+    CombatBehaviorTree::TreeBuilder searchSequenceBranch2;
+    CombatBehaviorTree::TreeBuilder* searchSequenceBranch2Result = CombatBehaviorTree_AddNode(&searchSequenceBranch2, "Search Sequence", searchSequenceNode2);
+    CombatBehaviorTree::TreeBuilder* searchSequenceBranch2Tree = CombatBehaviorTree_TreeBuilder_operator_index(searchSequenceBranch2Result, searchStartSelectorBranchTree);
+    CombatBehaviorTree::TreeBuilder searchContextBranch;
+    CombatBehaviorTree::TreeBuilder* searchContextBranchResult = CombatBehaviorTree_AddNode(&searchContextBranch, "Search Context", searchContextNode);
+    CombatBehaviorTree::TreeBuilder* searchContextBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(searchContextBranchResult, searchSequenceBranch2Tree);
     TreeNode* root = CombatBehaviorTree_TreeBuilder_GetNode(searchContextBranchTree);
     CombatBehaviorTree_CreateTree(tree, root);
     searchContextBranch.Release();
@@ -4422,7 +4424,7 @@ void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicySearch(void* 
 
 // @f4 0x14119e670  game/ai/combat/CombatPathUtilities.inl:19
 namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicySearch_CombatPathDestinationNone {
-// A reference-counted object (count at +8).  src: reasoned name
+// A reference-counted object (count at +8).  src: PDB 1.10.155 (name)
 struct CombatPathingRequest {
     virtual void DeleteThis(uint32_t flags);
     volatile long uiRefCount;
@@ -5265,7 +5267,7 @@ void CombatBehaviorStack::CombatBehaviorStack_Deallocate_CombatBehaviorSearchCen
 
 // @f4 0x14119ed90  game/ai/combat/CombatBehaviorStack.inl:138
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorSearchInvestigateDoor {
-// src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
+// src: PDB 1.10.155 (name). A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -5274,7 +5276,7 @@ public:
     long m_uiRefCount;  // 08
 };
 
-// src: reasoned name. A byte stack of fixed-size entries: the block and the byte offset past the top entry.
+// src: PDB 1.10.155 (name). A byte stack of fixed-size entries: the block and the byte offset past the top entry.
 struct CombatBehaviorStack {
     char* pBuffer;      // 00
     uint32_t uiBufferSize;  // 08
@@ -5296,7 +5298,7 @@ struct ObjectStackEntry {
     NiRefObject* object;  // 00
 };
 
-// src: reasoned name (one instance of a template). Destroys the top 0x18-byte entry, which releases the object it
+// src: PDB 1.10.155 (name) (one instance of a template). Destroys the top 0x18-byte entry, which releases the object it
 // holds, then pops it.
 void CombatBehaviorStack::Deallocate()
 {
@@ -10046,15 +10048,18 @@ extern const void* const CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPoli
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicySearch();
+    CombatInventoryItem* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicySearch(CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest);
 };
 // Base class constructor.
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyTunnel(CombatInventoryItem* item);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyTunnel(CombatInventoryItem* item, CombatPathBuilder*,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicySearch()
+CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicySearch(CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest)
 {
-    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyTunnel(this);
+    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyTunnel(this, apBuilder, arspRequest);
     vftable = CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicySearch;
     return this;
 }
@@ -10068,15 +10073,18 @@ extern const void* const CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPoli
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicySearchWander();
+    CombatInventoryItem* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicySearchWander(CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest);
 };
 // Base class constructor.
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyTunnel(CombatInventoryItem* item);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyTunnel(CombatInventoryItem* item, CombatPathBuilder*,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicySearchWander()
+CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicySearchWander(CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest)
 {
-    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyTunnel(this);
+    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyTunnel(this, apBuilder, arspRequest);
     vftable = CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicySearchWander;
     return this;
 }
@@ -10090,15 +10098,20 @@ extern const void* const CombatPathBuilderT_vftable_CombatPathingGoalPolicyInves
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyInvestigateLocation();
+    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyInvestigateLocation(
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution);
 };
 // Base class constructor.
-void CombatPathBuilderOpen_ctor(CombatInventoryItem* item);
+void CombatPathBuilderOpen_ctor(CombatInventoryItem* item, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyInvestigateLocation()
+CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyInvestigateLocation(
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderOpen_ctor(this);
+    CombatPathBuilderOpen_ctor(this, arspRequest, arspSolution);
     vftable = CombatPathBuilderT_vftable_CombatPathingGoalPolicyInvestigateLocation;
     return this;
 }
@@ -10112,13 +10125,16 @@ namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicySearch {
 extern "C" char CombatPathBuilderT_vftable_CombatPathingGoalPolicySearch[];
 
 // Base constructor, bound by its address in the executable's symbol map.
-extern "C" void CombatPathBuilderOpen_ctor(void* self);
+extern "C" void CombatPathBuilderOpen_ctor(void* self, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
 // Constructor of the CombatPathBuilderT specialization: run the engine base
 // constructor, then install this specialization's own vftable.
-void* CombatPathBuilderT_ctor_CombatPathingGoalPolicySearch(void* self)
+void* CombatPathBuilderT_ctor_CombatPathingGoalPolicySearch(void* self,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderOpen_ctor(self);
+    CombatPathBuilderOpen_ctor(self, arspRequest, arspSolution);
     *(void**)self = &CombatPathBuilderT_vftable_CombatPathingGoalPolicySearch;
     return self;
 }
@@ -10132,15 +10148,20 @@ extern const void* const CombatPathBuilderT_vftable_CombatPathingGoalPolicySearc
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicySearchWander();
+    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicySearchWander(
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution);
 };
 // Base class constructor.
-void CombatPathBuilderOpen_ctor(CombatInventoryItem* item);
+void CombatPathBuilderOpen_ctor(CombatInventoryItem* item, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicySearchWander()
+CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicySearchWander(
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderOpen_ctor(this);
+    CombatPathBuilderOpen_ctor(this, arspRequest, arspSolution);
     vftable = CombatPathBuilderT_vftable_CombatPathingGoalPolicySearchWander;
     return this;
 }
@@ -12763,11 +12784,11 @@ struct CombatBehaviorSearchInvestigateFromCover
     uintptr_t spAimController; // +0x8
 };
 
-void CombatBehaviorIdle_ctor(void*);
+void CombatBehaviorIdle_ctor(void*, float);
 
-void* CombatBehaviorSearchInvestigateFromCover_ctor(void* apArg1)
+void* CombatBehaviorSearchInvestigateFromCover_ctor(void* apArg1, float afTime)
 {
-    CombatBehaviorIdle_ctor(apArg1);
+    CombatBehaviorIdle_ctor(apArg1, afTime);
     ((CombatBehaviorSearchInvestigateFromCover*)apArg1)->spAimController = 0;
     return apArg1;
 }
@@ -14631,7 +14652,7 @@ void CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicyInvestigateLocation
 // @f4 0x1411a4e50
 namespace ns_CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicySearch {
 // CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicySearch: runs CombatPathingGoalPolicySearch_dtor on its part at +0x168, then CombatPathingRequest_dtor on itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct CombatPathingGoalPolicySearch {
     uint64_t pSearch;  // 00
 
@@ -14700,7 +14721,7 @@ void Object::CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicySearch()
 // @f4 0x1411a4e80
 namespace ns_CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicySearchWander {
 // CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicySearchWander: runs CombatPathingGoalPolicySearchWander_dtor on its part at +0x168, then CombatPathingRequest_dtor on itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct CombatPathingGoalPolicySearchWander {
     uint64_t pSearch;  // 00
 

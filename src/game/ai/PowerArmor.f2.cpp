@@ -44,11 +44,11 @@ public:
 };
 
 class TESObjectARMO;
-class ArmorInstanceData;
+class TESObjectARMO_InstanceData;
 
 extern ActorValue& BSTSingletonImplicit_ActorValue_QInstance();
 extern float GetArmorDamageResistance(const HitData& arHitData, TESObjectARMO& arArmorObj,
-                           const ArmorInstanceData& arArmorInstance);
+                           const TESObjectARMO_InstanceData& arArmorInstance);
 
 extern SettingT<GameSettingCollection> fPowerArmorLimbDamageFactor;
 extern SettingT<GameSettingCollection> fPowerArmorLimbDamageBase;
@@ -61,7 +61,7 @@ extern SettingT<GameSettingCollection> fPowerArmorLimbMaxDamageReduction;
 // src: public symbol name, PC_PDB_2019 0x1409d06a0
 // CalculateLimbArmorDamage(arHitActor, arHitData, arArmorObj, arArmorInstance)
 float CalculateLimbArmorDamage(Actor& arHitActor, const HitData& arHitData,
-                    TESObjectARMO& arArmorObj, const ArmorInstanceData& arArmorInstance) {
+                    TESObjectARMO& arArmorObj, const TESObjectARMO_InstanceData& arArmorInstance) {
     float fArmorResist = GetArmorDamageResistance(arHitData, arArmorObj, arArmorInstance);
     ActorValueInfo* pValueInfo = BSTSingletonImplicit_ActorValue_QInstance().pDamageResistance;
     float ftotalResistance = arHitActor.kValueOwner.GetActorValue(*pValueInfo) + fArmorResist;

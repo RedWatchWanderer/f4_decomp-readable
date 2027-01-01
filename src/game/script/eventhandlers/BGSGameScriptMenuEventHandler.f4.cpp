@@ -379,15 +379,19 @@ struct Unknown_RefArray
 
 void BSTArray_Clear_BSScript_Object(Unknown_RefArray* array, bool release);
 
-class Unknown_HandleSource;
-class Unknown_Argument;
-class Unknown_Storage;
+namespace BSScript {
+class IVMSaveLoadInterface;
+}
+namespace BSScript {
+class IHandleReaderWriter;
+}
+class BSStorage;
 class Unknown_Extra;
 
 // The stream the table loaders read the registration keys from.
 struct Unknown_KeyReader
 {
-    Unknown_Storage* aStorage;
+    BSStorage* aStorage;
 };
 
 // A hash table of registrations.
@@ -403,9 +407,9 @@ struct Unknown_Table
     void* pTable;
 };
 
-bool GameScript_LoadMap_EventRegistrationObjectList(Unknown_Table* table, Unknown_KeyReader* reader, Unknown_HandleSource* handles,
-                   Unknown_Argument* argument, Unknown_Storage* storage, Unknown_Extra* extra);
-bool GameScript_LoadGameHelper_LoadListeners(Unknown_HandleSource* handles, Unknown_Storage* storage, Unknown_RefArray* array,
+bool GameScript_LoadMap_EventRegistrationObjectList(Unknown_Table* table, Unknown_KeyReader* reader, BSScript::IVMSaveLoadInterface* handles,
+                   BSScript::IHandleReaderWriter* argument, BSStorage* storage, Unknown_Extra* extra);
+bool GameScript_LoadGameHelper_LoadListeners(BSScript::IVMSaveLoadInterface* handles, BSStorage* storage, Unknown_RefArray* array,
                    Unknown_Extra* extra);
 
 // Holds a spin lock for its lifetime.
@@ -433,7 +437,7 @@ struct Unknown_ContextScope
 class MenuEventHandler
 {
 public:
-    bool GameScript_MenuEventHandler_LoadGame(Unknown_HandleSource* handles, Unknown_Argument* argument, Unknown_Storage* storage,
+    bool GameScript_MenuEventHandler_LoadGame(BSScript::IVMSaveLoadInterface* handles, BSScript::IHandleReaderWriter* argument, BSStorage* storage,
                        uint16_t version, Unknown_Extra* extra);
 
     uint64_t unk00;
@@ -449,7 +453,7 @@ public:
     Unknown_Table secondTable;
 };
 
-bool MenuEventHandler::GameScript_MenuEventHandler_LoadGame(Unknown_HandleSource* aSaveLoadInterface, Unknown_Argument* aHandleReaderWriter, Unknown_Storage* storage,
+bool MenuEventHandler::GameScript_MenuEventHandler_LoadGame(BSScript::IVMSaveLoadInterface* aSaveLoadInterface, BSScript::IHandleReaderWriter* aHandleReaderWriter, BSStorage* storage,
                                           uint16_t aLoadedVersion, Unknown_Extra* arDataValid)
 {
     Unknown_ContextScope context(18);
@@ -1103,10 +1107,12 @@ namespace ns_GameScript_Internal_EventRegistrationObjectList_HandleEvent_BGSMess
 // Visits every entry of a hash table with a callback, then empties the table.
 
 // A reference-counted object; the class is not identified yet.
-class Unknown_Object;
+namespace BSScript {
+class Object;
+}
 
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1121,7 +1127,7 @@ struct ContextScope {
 
 // One slot of the table; `next` is null while the slot is free.
 struct Entry {
-    Unknown_Object* value;
+    BSScript::Object* value;
     Entry* next;
 };
 
@@ -1157,13 +1163,15 @@ struct Iterator {
     Entry* end;
 };
 
-class Unknown_Vm;
+namespace BSScript {
+class IVirtualMachine;
+}
 class Unknown_Arg;
 class Unknown_Value;
 
 // The state the callback reads.
 struct Visitor {
-    Unknown_Vm* aVM;
+    BSScript::IVirtualMachine* aVM;
     Unknown_Arg* arEventName;
     Unknown_Value** apAssocMessage;
 };
@@ -1189,10 +1197,10 @@ public:
     uint64_t unk28;
     Entry* RegistrationSet_pTable;
 public:
-    void HandleEvent(Unknown_Vm* vm, Unknown_Arg* argument, Unknown_Value* value);
+    void HandleEvent(BSScript::IVirtualMachine* vm, Unknown_Arg* argument, Unknown_Value* value);
 };
 
-void EventRegistrationObjectList::HandleEvent(Unknown_Vm* aVM, Unknown_Arg* arEventName, Unknown_Value* apAssocMessage)
+void EventRegistrationObjectList::HandleEvent(BSScript::IVirtualMachine* aVM, Unknown_Arg* arEventName, Unknown_Value* apAssocMessage)
 {
     ContextScope context(18);
     Visitor visitor = { aVM, arEventName, &apAssocMessage };
@@ -1209,7 +1217,7 @@ void EventRegistrationObjectList::HandleEvent(Unknown_Vm* aVM, Unknown_Arg* arEv
             --i;
             if (entry->next) {
                 BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy(entry, entry);
-                Unknown_Object* held = entry->value;
+                BSScript::Object* held = entry->value;
                 entry->next = 0;
                 if (held && !BSScript_Object_DecRef(held)) {
                     BSScript_Object_dtor(held);

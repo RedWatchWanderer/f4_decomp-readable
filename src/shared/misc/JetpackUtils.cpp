@@ -162,7 +162,7 @@ void init_JetpackThrustSoundDO_SC()
 
 // @f4 0x142b5aab0
 namespace ns_atexit_ActionJetpackDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ActionJetpackDO_SC'
 
 extern char ActionJetpackDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -171,7 +171,7 @@ void atexit_ActionJetpackDO_SC() { BGSDefaultObject_dtor(&ActionJetpackDO_SC); }
 }   // namespace ns_atexit_ActionJetpackDO_SC
 
 // @f4 0x142b5aac0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ActionPostJetpackDO_SC'
 
 extern char ActionPostJetpackDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -180,7 +180,7 @@ void atexit_ActionPostJetpackDO_SC() { BGSDefaultObject_dtor(&ActionPostJetpackD
 
 // @f4 0x142b5aad0
 namespace ns_atexit_JetpackThrustSoundDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'JetpackThrustSoundDO_SC'
 
 extern char JetpackThrustSoundDO_SC;
 void BGSDefaultObject_dtor(void *object);

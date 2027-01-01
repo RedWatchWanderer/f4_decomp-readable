@@ -499,15 +499,19 @@ void Scaleform_Render_RenderSync_dtor(RenderSync* object)
 
 // @f4 0x142326a20  Scaleform/render/Render_Sync.cpp:55
 // Reasoned: orders two entries by the 64-bit key at 0x18 (greater first).
-struct Scaleform_Render_FenceImpl_operator_gt_Entry
+namespace Scaleform {
+namespace Render {
+struct FenceImpl
 {
-    bool Scaleform_Render_FenceImpl_operator_gt(const Scaleform_Render_FenceImpl_operator_gt_Entry* other) const;
+    bool Scaleform_Render_FenceImpl_operator_gt(const FenceImpl* other) const;
 
     uint8_t  unk00[0x18];
     uint64_t FenceID; // 0x18
 };
+}
+}
 
-bool Scaleform_Render_FenceImpl_operator_gt_Entry::Scaleform_Render_FenceImpl_operator_gt(const Scaleform_Render_FenceImpl_operator_gt_Entry* other) const
+bool Scaleform::Render::FenceImpl::Scaleform_Render_FenceImpl_operator_gt(const Scaleform::Render::FenceImpl* other) const
 {
     return FenceID > other->FenceID;
 }

@@ -2191,7 +2191,7 @@ void BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112::Clear() {
 
 // @f4 0x1424a3040
 namespace ns_BSVirtualPathingNode_operator_assign {
-// A reference-counted engine object.  src: reasoned name
+// A reference-counted engine object.  src: PDB 1.10.155 (name)
 struct MovementMessage
 {
     virtual ~MovementMessage();
@@ -3482,7 +3482,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSPathingSolution()
 
 // @f4 0x142c02010
 namespace ns_atexit_autoRegisterBSPathingSolution {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterBSPathingSolution'
 
 extern char IBSTCreator_BSPathingSolution_vftable;
 extern void* autoRegisterBSPathingSolution;

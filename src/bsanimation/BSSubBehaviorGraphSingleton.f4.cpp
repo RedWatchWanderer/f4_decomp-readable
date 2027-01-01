@@ -30,11 +30,6 @@
 
 // @f4 0x141710dc0  bsanimation/BSSubBehaviorGraphSingleton.cpp:398
 namespace ns_BSSubBehaviorGraphSingleton_RemoveSubGraph {
-inline bool operator==(const SubgraphHandle& arLeft, const SubgraphHandle& arRight)
-{
-    return arLeft.ulHandle == arRight.ulHandle;
-}
-
 enum IO_TASK_PRIORITY
 {
     IO_TASK_PRIORITY_HIGH = 2

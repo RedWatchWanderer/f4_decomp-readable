@@ -2760,7 +2760,7 @@ extern "C" char libpadFreeHandle_data[];
 extern "C" char libpadCreateDevice_data[];
 
 // Finds the entry with the id, optionally only among the enabled ones.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 TableEntry* getDeviceByHandle(int aId, bool aOnlyEnabled)
 {
     TableEntry* entry = (TableEntry*)libpadFreeHandle_data;
@@ -2958,7 +2958,7 @@ namespace ns_myCrc32 {
 // The 256-entry CRC table.  src: reasoned name
 extern "C" uint32_t myCrc32_data[256];
 
-// Updates the CRC over the byte range.  src: reasoned name
+// Updates the CRC over the byte range.  src: PDB 1.10.155 (name)
 uint32_t myCrc32(uint32_t crc, const uint8_t* data, int32_t count)
 {
     while (count-- > 0)

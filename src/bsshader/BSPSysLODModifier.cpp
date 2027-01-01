@@ -203,7 +203,7 @@ BSPSysLODModifier* BSPSysLODModifier_ctor(BSPSysLODModifier* apThis)
 }   // namespace ns_BSPSysLODModifier_ctor
 
 // @f4 0x1428c8090  bsshader/BSPSysLODModifier.cpp:111
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSPSysLODModifier::Create
 void BSPSysLODModifier_CreateObject();
 
 void CreateNS_BSPSysLODModifier_Create(void)

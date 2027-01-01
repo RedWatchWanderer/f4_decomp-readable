@@ -29,7 +29,7 @@ void* BSCacheDriveSystemUtility_QInstance()
 }   // namespace ns_BSCacheDriveSystemUtility_QInstance
 
 // @f4 0x142c0be20
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSCacheDriveSystemUtility::QInstance::stCacheDriveSystemUtility'
 
 extern char stCacheDriveSystemUtility;
 void BSCacheDriveSystemUtility_dtor(void *object);

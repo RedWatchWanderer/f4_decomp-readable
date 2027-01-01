@@ -37,13 +37,13 @@ void NiBlendBoolInterpolator::CopyMembers(Arg1* pkDest)
 
 // @f4 0x141c313a0  gamebryo/corelibs/nianimation/NiBlendBoolInterpolator.cpp:172
 namespace ns_NiBlendBoolInterpolator_LoadBinary {
-// The file's stream sits at +0x398.  src: reasoned name
+// The file's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
 };
 
-// A record with a 1-byte field at +0x48.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiBlendBoolInterpolator {
     char unknown000[0x48];
     uint8_t m_bBoolValue;
@@ -80,13 +80,13 @@ void NiBlendBoolInterpolator_RegisterStreamables(void)
 
 // @f4 0x141c31410  gamebryo/corelibs/nianimation/NiBlendBoolInterpolator.cpp:189
 namespace ns_NiBlendBoolInterpolator_SaveBinary {
-// The file's stream sits at +0x3a0.  src: reasoned name
+// The file's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
 };
 
-// A record with a 1-byte field at +0x48.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiBlendBoolInterpolator {
     char unknown000[0x48];
     uint8_t m_bBoolValue;
@@ -315,7 +315,7 @@ NiBlendBoolInterpolator* NiBlendBoolInterpolator_ctor(NiBlendBoolInterpolator* a
 }   // namespace ns_NiBlendBoolInterpolator_ctor
 
 // @f4 0x141c316a0  gamebryo/corelibs/nianimation/NiBlendBoolInterpolator.cpp:43
-// NiBlendBoolInterpolator_InterpolatorIsCorrectType: calls virtual function 46 of the given object (this object is not used).
+// NiBlendBoolInterpolator_InterpolatorIsCorrectType: calls IsBoolValueSupported of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner_141c316a0 {
 public:
@@ -371,16 +371,16 @@ public:
 struct Object_141c316a0 {
     uint64_t unk00;  // 00
 
-    void NiBlendBoolInterpolator_InterpolatorIsCorrectType(Inner_141c316a0* a_object);
+    bool NiBlendBoolInterpolator_InterpolatorIsCorrectType(Inner_141c316a0* a_object);
 };
 
-void Object_141c316a0::NiBlendBoolInterpolator_InterpolatorIsCorrectType(Inner_141c316a0* a_object)
+bool Object_141c316a0::NiBlendBoolInterpolator_InterpolatorIsCorrectType(Inner_141c316a0* a_object)
 {
-    a_object->IsBoolValueSupported();
+    return a_object->IsBoolValueSupported();
 }
 
 // @f4 0x141c318b0  gamebryo/corelibs/nianimation/NiBlendBoolInterpolator.cpp:169
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiBlendBoolInterpolator::Create
 void NiBlendBoolInterpolator_CreateObject();
 
 void CreateNS_NiBlendBoolInterpolator_Create(void)

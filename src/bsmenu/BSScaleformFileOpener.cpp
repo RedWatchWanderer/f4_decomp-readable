@@ -25,6 +25,8 @@
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 #include "types/BSSafeSleep.h"
 
+namespace BSResource { struct ID; }
+
 // @f4 0x142114650  bsmenu/BSScaleformFileOpener.cpp:139
 extern "C" void* Scaleform_RefCountImplCore_vftable;
 extern "C" void* BSScaleformFileOpener_vftable;
@@ -241,12 +243,12 @@ struct FileID {
     uint32_t uiExt;
 };
 
-struct LocalID : public FileID {
+struct ID : public FileID {
     uint32_t uiDir;
 };
 
 struct Entry {
-    LocalID id;
+    ID id;
     volatile long refCount;
     uint64_t pad10;
     void* pData18;
@@ -270,12 +272,12 @@ extern uint32_t BSResource_REntryCache_deadbeef_ScaleformFile;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-extern BSResource::Entry* BSResource_REntryCache_Create_ScaleformFile(void* self, const BSResource::LocalID& arID);
+extern BSResource::Entry* BSResource_REntryCache_Create_ScaleformFile(void* self, const BSResource::ID& arID);
 extern void BSResource_REntryCache_RemoveTombstones_ScaleformFile(void* self);
-extern BSResource::Entry** BSResource_REntryCache_Search_ScaleformFile(void* self, const BSResource::LocalID& arID, void* sentinel);
+extern BSResource::Entry** BSResource_REntryCache_Search_ScaleformFile(void* self, const BSResource::ID& arID, void* sentinel);
 extern void* MemoryManager_Allocate(void* memMgr, uint64_t size, uint32_t align, bool aligned);
 extern void MemoryManager_UpdateInitState(void* memMgr, uint32_t* fence);
-extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::LocalID& arID);
+extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::ID& arID);
 extern void* BSResource_DAP_Allocate(uint32_t size);
 extern void BSResource_DAP_Deallocate(void* ptr);
 
@@ -352,12 +354,12 @@ struct REntryCache {
         } while (--probes != 0);
     }
 
-    Entry* Acquire(const LocalID& arID, void (&arFunctor)(const Entry&));
+    Entry* Acquire(const ID& arID, void (&arFunctor)(const Entry&));
 };
 
 // Acquires or creates a cached resource entry by ID, growing or purging tombstones as needed.
 // src: PC_PDB_2019 0x142114cc0
-Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)) {
+Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
     Entry* pEntry = 0;
     struct { uint32_t n; } uiSpins = { 0 };
 
@@ -1460,11 +1462,11 @@ struct Object
     unsigned int UserFlags; // +0x28
 };
 
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
-void* BSResource_Entry_ctor_ScaleformFile(Object* apArg1)
+void* BSResource_Entry_ctor_ScaleformFile(Object* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     apArg1->pNext = 0;
     apArg1->Data = 0;
     apArg1->UserFlags = 0;
@@ -1729,11 +1731,11 @@ namespace BSResource
 
 // @f4 0x142116320  bsmenu/BSScaleformFileOpener.cpp:67
 namespace ns_ScaleformFile_DBTraits_ArgsType_ctor_char {
-void BSFixedString_ctor_char(void*);
+void BSFixedString_ctor_char(void*, const char*);
 
-void* ScaleformFile_DBTraits_ArgsType_ctor_char(void* apArg1)
+void* ScaleformFile_DBTraits_ArgsType_ctor_char(void* apArg1, const char* apRealPath)
 {
-    BSFixedString_ctor_char(apArg1);
+    BSFixedString_ctor_char(apArg1, apRealPath);
     return apArg1;
 }
 }   // namespace ns_ScaleformFile_DBTraits_ArgsType_ctor_char
@@ -6370,7 +6372,8 @@ void BSResource_StreamerTraits_StreamRequest::BSTIntrusiveRBTree_RightLeft_SetTh
 }   // namespace ns_BSTIntrusiveRBTree_RightLeft_SetThisSide_ScaleformFile
 
 // @f4 0x14211a3b0  Scaleform/src/kernel/SF_File.h:469
-struct BufferState {
+namespace Scaleform {
+struct MemoryFile {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t FilePath;
@@ -6378,8 +6381,9 @@ struct BufferState {
     uint32_t FileSize;
     uint32_t FileIndex;
 };
+}
 
-uint32_t Scaleform_MemoryFile_SkipBytes(BufferState* state, uint32_t numBytes)
+uint32_t Scaleform_MemoryFile_SkipBytes(Scaleform::MemoryFile* state, uint32_t numBytes)
 {
     uint32_t size = state->FileIndex;
     uint32_t capacity = state->FileSize;
@@ -6578,7 +6582,7 @@ void init_ScaleformFile_SWFExt()
 
 // @f4 0x142c01560
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ScaleformFile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<ScaleformFile::FileData *,BSResource::EntryDBTra...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_ScaleformFile()
 {
@@ -6587,7 +6591,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_ScaleformFile()
 
 // @f4 0x142c01570
 namespace ns_atexit_ScaleformFile_FileData_QEmptyFileData_instance {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScaleformFile::FileData::QEmptyFileData::instance'
 
 extern char instance_TextName_pData;
 void BSFixedString_dtor(void *object);

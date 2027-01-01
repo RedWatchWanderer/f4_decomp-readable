@@ -332,7 +332,7 @@ public:
     uint32_t unk1C;
     uint64_t pPass;
     uint64_t pMaterial;
-    uint32_t uiGeomCount;  // src: reasoned name
+    uint32_t uiGeomCount;  // src: PDB 1.10.155 (name)
 };
 
 // Releases the block with the given handle and removes it from its mesh.
@@ -1525,7 +1525,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSDistantObjectInstanceRenderer(
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSDistantObjectInstanceRenderer
 
 // @f4 0x142c093a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSDistantObjectInstanceRenderer()
 {

@@ -1419,7 +1419,7 @@ void atexit_BSMTAManager_Data()
 
 // @f4 0x142c09fd0
 namespace ns_atexit_BSMTAManager_JobListNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSMTAManager::JobListNameC'
 
 extern char JobListNameC_BSMTAManager;
 void BSFixedString_dtor(void *object);

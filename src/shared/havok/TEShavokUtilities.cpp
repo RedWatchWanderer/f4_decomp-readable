@@ -287,11 +287,11 @@ struct Result0
 	float fBuoyancy;
 };
 
-Result0* BGSMaterialType_GetMaterialFromID();
+Result0* BGSMaterialType_GetMaterialFromID(unsigned int);
 
-float TESHavokUtilities_GetMaterialBuoyancy()
+float TESHavokUtilities_GetMaterialBuoyancy(unsigned int aeMaterial)
 {
-	Result0* pmat = BGSMaterialType_GetMaterialFromID();
+	Result0* pmat = BGSMaterialType_GetMaterialFromID(aeMaterial);
 	Result0* v0 = pmat;
 	if (v0)
 	{
@@ -1020,13 +1020,13 @@ bool TESHavokUtilities_IsNonSelfDamagingThrownObject(bhkNPCollisionObject* apBod
 }   // namespace ns_TESHavokUtilities_IsNonSelfDamagingThrownObject
 
 // @f4 0x14063c390  shared/havok/TEShavokUtilities.cpp:520
-struct TESHavokUtilities_GetNonSelfDamagingThrownObjectSource_Object;
+struct bhkNPCollisionObject;
 
-bool bhkNPCollisionObject_HasProperty_unsigned_int(TESHavokUtilities_GetNonSelfDamagingThrownObjectSource_Object* object, uint32_t actorValue);
-void bhkNPCollisionObject_GetProperty_unsigned_int(TESHavokUtilities_GetNonSelfDamagingThrownObjectSource_Object* object, uint32_t actorValue, uint32_t* result);
+bool bhkNPCollisionObject_HasProperty_unsigned_int(bhkNPCollisionObject* object, uint32_t actorValue);
+void bhkNPCollisionObject_GetProperty_unsigned_int(bhkNPCollisionObject* object, uint32_t actorValue, uint32_t* result);
 
 // Reads actor value 0xcb31 from the object when it has one, otherwise 0.
-uint32_t TESHavokUtilities_GetNonSelfDamagingThrownObjectSource(TESHavokUtilities_GetNonSelfDamagingThrownObjectSource_Object* apBody)
+uint32_t TESHavokUtilities_GetNonSelfDamagingThrownObjectSource(bhkNPCollisionObject* apBody)
 {
     uint32_t iresult = 0;
     if (apBody && bhkNPCollisionObject_HasProperty_unsigned_int(apBody, 0xcb31)) {
@@ -3362,7 +3362,7 @@ struct hknpBodyManager_PropertyBuffer
 // Resolves the table for the id.  src: reasoned name
 void* hkMapBase_getWithDefault_ushort(void* aOwner, unsigned int aId, unsigned int aFlags);
 
-// The index the lookup uses.  src: reasoned name
+// The index the lookup uses.  src: PDB 1.10.155 (name)
 struct hknpBodyId
 {
     int m_value;  // +0x00
@@ -4214,7 +4214,7 @@ void init_bhkConvert_vHk2BSScaleSC_TEShavokUtilities()
 // @f4 0x142b70600
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -4229,7 +4229,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b70660
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TEShavokUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TEShavokUtilities()
 {
@@ -4237,7 +4237,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TEShavokUti
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TEShavokUtilities
 
 // @f4 0x142b70670
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TEShavokUtilities()
 {
@@ -4245,7 +4245,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TEShavokUtil
 
 // @f4 0x142b70680
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TEShavokUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TEShavokUtilities()
 {

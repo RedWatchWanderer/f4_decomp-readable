@@ -883,7 +883,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentStorePlannerO
 
 // @f4 0x142c03cc0
 namespace ns_atexit_autoRegisterMovementHandlerAgentStorePlannerOutput {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementHandlerAgentStorePlannerOutput'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementHandlerAgentStorePlannerOutput;
@@ -896,7 +896,7 @@ void atexit_autoRegisterMovementHandlerAgentStorePlannerOutput()
 
 // @f4 0x142c03cd0
 namespace ns_atexit_MovementHandlerAgentStorePlannerOutput_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementHandlerAgentStorePlannerOutput::QClassAgentType::typeString'
 
 extern char typeString_MovementHandlerAgentStorePlannerOutput;
 void BSFixedString_dtor(void *object);

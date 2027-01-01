@@ -712,7 +712,7 @@ namespace Scaleform
 namespace ns_Scaleform_Ptr_Scaleform_Render_Palette_operator_assign_Render_Image_2 {
 struct LocalObject;
 
-struct RefObject {
+struct Scaleform_Render_Palette {
     long RefCount;
 };
 
@@ -729,17 +729,17 @@ struct MemoryHeap {
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void Free(RefObject* obj);
+    virtual void Free(Scaleform_Render_Palette* obj);
 };
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-RefObject** Scaleform_Ptr_Scaleform_Render_Palette_operator_assign_Render_Image(RefObject** slot, RefObject* psrc)
+Scaleform_Render_Palette** Scaleform_Ptr_Scaleform_Render_Palette_operator_assign_Render_Image(Scaleform_Render_Palette** slot, Scaleform_Render_Palette* psrc)
 {
     if (psrc != 0)
         _InterlockedExchangeAdd(&psrc->RefCount, 1);
 
-    RefObject* old = *slot;
+    Scaleform_Render_Palette* old = *slot;
     if (old != 0 && _InterlockedDecrement(&old->RefCount) == 0)
         (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(old);
 
@@ -4464,15 +4464,19 @@ void Scaleform_Render_ImageData_GetPlane(const Scaleform::Render::ImageData* ima
 }   // namespace ns_Scaleform_Render_ImageData_GetPlane
 
 // @f4 0x14213ad60  Scaleform/render/Render_Image.cpp:286
-struct Dims
+namespace Scaleform {
+namespace Render {
+struct ImageData
 {
     uint64_t unk00;
     uint8_t Flags;
     uint8_t LevelCount;
     uint16_t RawPlaneCount;
 };
+}
+}
 
-int Scaleform_Render_ImageData_GetPlaneCount(const Dims* dims)
+int Scaleform_Render_ImageData_GetPlaneCount(const Scaleform::Render::ImageData* dims)
 {
     int count;
     if ((dims->Flags & 1) != 0)
@@ -5104,9 +5108,9 @@ struct Image
 };
 
 
-void Scaleform_Render_SubImage_GetUse(SubImage* apArg1)
+unsigned int Scaleform_Render_SubImage_GetUse(SubImage* apArg1)
 {
-    apArg1->pImage->GetUse();
+    return apArg1->pImage->GetUse();
 }
 }   // namespace ns_Scaleform_Render_SubImage_GetUse
 
@@ -7715,9 +7719,9 @@ struct Texture
 };
 
 
-void Scaleform_Render_TextureImage_Unmap(TextureImage* apArg1)
+bool Scaleform_Render_TextureImage_Unmap(TextureImage* apArg1)
 {
-    apArg1->pTexture->Unmap();
+    return apArg1->pTexture->Unmap();
 }
 }   // namespace ns_Scaleform_Render_TextureImage_Unmap
 
@@ -8207,13 +8211,13 @@ struct Item {
     virtual int GetImageFormat();
 };
 
-struct ItemList {
+struct Scaleform_Render_TextureManager {
     uint8_t unk00[0x68];
     Item** TextureFormats_Data_Data;
     uint64_t TextureFormats_Data_Size;
 };
 
-Item* Scaleform_Render_TextureManager_getTextureFormat(ItemList* list, int id)
+Item* Scaleform_Render_TextureManager_getTextureFormat(Scaleform_Render_TextureManager* list, int id)
 {
     uint32_t index = 0;
     if (list->TextureFormats_Data_Size > index)
@@ -8569,7 +8573,7 @@ void Scaleform_Render_TextureManager_unmapTexture(TextureManager* apArg1, Textur
 }   // namespace ns_Scaleform_Render_TextureManager_unmapTexture
 
 // @f4 0x142c016b0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::TextureManager::GetImageSwizzler::swizzler'
 
 extern char Scaleform_Render_ImageSwizzler_vftable;
 extern void* swizzler;

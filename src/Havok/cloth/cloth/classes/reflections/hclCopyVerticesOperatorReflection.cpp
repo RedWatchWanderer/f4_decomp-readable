@@ -25,7 +25,7 @@ const void* BGSProcedureRangeExecState::hclCopyVerticesOperator_staticClass() co
 
 // @f4 0x141dfb6a0  Havok/cloth/cloth/classes/reflections/hclCopyVerticesOperatorReflection.cpp:78
 namespace ns_cleanupLoadedObjecthclCopyVerticesOperator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclCopyVerticesOperator;
 

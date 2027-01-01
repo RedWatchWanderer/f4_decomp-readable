@@ -13,7 +13,7 @@
 
 // @f4 0x141e12710  Havok/animation/animation/classes/reflections/hkaAnimationPreviewColorReflection.cpp:66
 namespace ns_finishLoadedObjecthkaAnimationPreviewColorContainer {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkaAnimationPreviewColorContainer_vftable;
 
@@ -28,7 +28,7 @@ void finishLoadedObjecthkaAnimationPreviewColorContainer(void* p)
 
 // @f4 0x141e12730  Havok/animation/animation/classes/reflections/hkaAnimationPreviewColorReflection.cpp:72
 namespace ns_cleanupLoadedObjecthkaAnimationPreviewColorContainer {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkaAnimationPreviewColorContainer;
 

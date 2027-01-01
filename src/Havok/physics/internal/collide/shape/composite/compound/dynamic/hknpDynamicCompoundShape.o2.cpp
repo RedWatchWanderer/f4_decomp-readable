@@ -269,7 +269,7 @@ void explicitStackQuickSort(T* values, int count, Compare less);
 
 typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::SAHBin::Sorter NodeSorter;
 
-// src: reasoned name, from the decorated specialization at 0x141528fc0
+// src: PDB 1.10.155 (name), from the decorated specialization at 0x141528fc0
 template <>
 void explicitStackQuickSort(hkUint16* base, int numMem, NodeSorter cmpLess)
 {

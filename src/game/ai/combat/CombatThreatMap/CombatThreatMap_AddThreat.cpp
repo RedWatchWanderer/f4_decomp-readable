@@ -130,8 +130,8 @@ public:
     HealthDamageFunctor() : pCaster(0), pTarget(0) {}
     virtual BSContainer::ForEachResult operator()(EffectItem* apEffectItem);
 
-    TESObjectREFR* pCaster;   // 0x10  src: reasoned name (second argument of EffectSetting::CheckConditions)
-    TESObjectREFR* pTarget;   // 0x18  src: reasoned name (first argument of EffectSetting::CheckConditions)
+    TESObjectREFR* pCaster;   // 0x10  src: PDB 1.10.155 (name) (second argument of EffectSetting::CheckConditions)
+    TESObjectREFR* pTarget;   // 0x18  src: PDB 1.10.155 (name) (first argument of EffectSetting::CheckConditions)
 };
 
 class MagicItem

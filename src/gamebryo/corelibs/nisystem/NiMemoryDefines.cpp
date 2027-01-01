@@ -1330,7 +1330,7 @@ extern "C" __declspec(dllimport) void __cdecl free(void* memory);
 
 extern void (*std_Alloc_destroy_Fn_data)(void* memory);
 
-// src: CRT import (free); installs the free hook, or the CRT free when none is given. Name unknown.
+// src: CRT import (free); installs the free hook, or the CRT free when none is given.
 void registerFreeFunction(void (*hook)(void* memory))
 {
     std_Alloc_destroy_Fn_data = hook ? hook : free;
@@ -1343,7 +1343,7 @@ extern "C" __declspec(dllimport) void* __cdecl malloc(unsigned long long size);
 
 extern void* (*libpadDisconnect_data_3)(unsigned long long size);
 
-// src: CRT import (malloc); installs the allocation hook, or the CRT malloc when none is given. Name unknown.
+// src: CRT import (malloc); installs the allocation hook, or the CRT malloc when none is given.
 void registerMallocFunction(void* (*hook)(unsigned long long size))
 {
     libpadDisconnect_data_3 = hook ? hook : malloc;
@@ -1672,7 +1672,7 @@ void libpadDeviceLock_caller_2(void* object, void* object2)
 namespace ns_setTimerResolution {
 extern unsigned int uPeriod;
 
-// src: reasoned; replaces the global setting with the value unless it is zero. Name unknown.
+// src: reasoned; replaces the global setting with the value unless it is zero.
 void setTimerResolution(unsigned int value)
 {
     uPeriod = value ? value : uPeriod;
@@ -1840,7 +1840,7 @@ int ThreadHandle::libpadGetSystemTime_caller()
 namespace ns_wmemcpy {
 extern "C" void* __cdecl memcpy(void* destination, const void* source, unsigned long long size);
 
-// src: reasoned; copies count wide characters without a zero check, returning the destination. Name unknown.
+// src: reasoned; copies count wide characters without a zero check, returning the destination.
 wchar_t* wmemcpy(wchar_t* destination, const wchar_t* source, unsigned long long count)
 {
     memcpy(destination, source, count * 2);
@@ -2145,7 +2145,7 @@ inline float StepLength(int32_t iDelta, int32_t iSteps)
     fDistance = fDistance < 0.0f ? -fDistance : fDistance;
     return fDistance / static_cast<float>(iSteps);
 }
-// src: reasoned name unknown; kept as the placeholder.
+// src: PDB 1.10.155 (name).
 void gbeSetup(SegmentStepper* apStepper, const PackedSegment* apSegment)
 {
     if (apSegment->sSteps == 0 || apSegment->sCount == 0)
@@ -2506,7 +2506,7 @@ public:
 
 extern NiAllocator** NiMemManager_ms_pkMemManager;
 
-// src: reasoned; frees the memory through slot 2 of the global allocator (tag 10, unknown size). Name unknown.
+// src: reasoned; frees the memory through slot 2 of the global allocator (tag 10, unknown size).
 void _NiAlignedFree(void* pvMem)
 {
     if (pvMem) {
@@ -2787,7 +2787,7 @@ public:
 
 extern NiAllocator** NiMemManager_ms_pkMemManager;
 
-// src: reasoned; frees the memory through slot 5 of the global allocator (tag 16, unknown size). Name unknown.
+// src: reasoned; frees the memory through slot 5 of the global allocator (tag 16, unknown size).
 void _NiExternalAlignedFree(void* pvMem)
 {
     if (pvMem) {
@@ -2833,12 +2833,12 @@ public:
                          void* seventh);
 };
 
-struct ForwardingWrapper {
+struct NiMemManager {
     ForwardedInterface* m_pkAllocator;
 };
 
 // Forwards the call to the wrapped interface, passing the first two arguments by reference.
-void NiMemManager_AllocateExternal(ForwardingWrapper* wrapper, void* stSizeInBytes, void* stAlignment, void* eEventType, bool bProvideAccurateSizeOnDeallocate, void* pcSourceFile,
+void NiMemManager_AllocateExternal(NiMemManager* wrapper, void* stSizeInBytes, void* stAlignment, void* eEventType, bool bProvideAccurateSizeOnDeallocate, void* pcSourceFile,
                    uint32_t iSourceLine, void* pcFunction)
 {
     wrapper->m_pkAllocator->Forward(stSizeInBytes, stAlignment, eEventType, bProvideAccurateSizeOnDeallocate, pcSourceFile, iSourceLine, pcFunction);

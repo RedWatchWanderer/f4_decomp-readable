@@ -1919,7 +1919,10 @@ int Scaleform_ArrayConstPolicy_8_8_0_GetGranularity()
 
 // @f4 0x142143b10  Scaleform/render/d3d1x/D3D1x_Texture.h:110
 // An object whose 8-byte field at offset 0x28 is read and returned.
-struct Word28Holder
+namespace Scaleform {
+namespace Render {
+namespace D3D1x {
+struct Texture
 {
     uint64_t unk00; // 000
     uint64_t unk08; // 008
@@ -1928,8 +1931,11 @@ struct Word28Holder
     uint64_t pManagerLocks; // 020
     uint64_t pImage; // 028
 };
+}
+}
+}
 
-uint64_t Scaleform_Render_D3D1x_Texture_GetImage(Word28Holder* object)
+uint64_t Scaleform_Render_D3D1x_Texture_GetImage(Scaleform::Render::D3D1x::Texture* object)
 {
     return object->pImage;
 }

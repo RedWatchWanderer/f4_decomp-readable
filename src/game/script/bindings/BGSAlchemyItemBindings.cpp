@@ -398,7 +398,9 @@ bool BSScript_SelfTraits_AlchemyItem_IsValid(void* arSelf)
 
 // @f4 0x1413a5530  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_AlchemyItem_bool_MarshallAndDispatch {
-struct VMValue;
+namespace BSScript {
+struct Variable;
+}
 struct VMStack;
 struct VirtualMachine;
 
@@ -411,7 +413,7 @@ struct StackFrame
 typedef bool (*AlchemyItemCallback)();
 
 uint32_t BSScript_Stack_GetPageForFrame(VMStack* stack, StackFrame* frame);
-bool BSScript_NativeFunction0_StubHandler_CallStub_AlchemyItem(VMValue* result, AlchemyItemCallback callback, VirtualMachine* vm, uint32_t stackID, void* baseValue);
+bool BSScript_NativeFunction0_StubHandler_CallStub_AlchemyItem(BSScript::Variable* result, AlchemyItemCallback callback, VirtualMachine* vm, uint32_t stackID, void* baseValue);
 
 // Papyrus native function binding on an AlchemyItem taking no arguments and returning a bool.
 struct BSScript_NativeFunction0_AlchemyItem_bool
@@ -419,11 +421,11 @@ struct BSScript_NativeFunction0_AlchemyItem_bool
     uint8_t pad00[0x50];
     AlchemyItemCallback pStub;  // 0x50
 
-    bool BSScript_NativeFunction0_AlchemyItem_bool_MarshallAndDispatch(VMValue* result, VirtualMachine* vm, uint32_t stackID, void* baseValue, StackFrame* frame);
+    bool BSScript_NativeFunction0_AlchemyItem_bool_MarshallAndDispatch(BSScript::Variable* result, VirtualMachine* vm, uint32_t stackID, void* baseValue, StackFrame* frame);
 };
 
 // Sets up the frame's arguments (there are none) and invokes the bound callback.
-bool BSScript_NativeFunction0_AlchemyItem_bool::BSScript_NativeFunction0_AlchemyItem_bool_MarshallAndDispatch(VMValue* arSelf, VirtualMachine* arVM, uint32_t auiStackID, void* arRetVal,
+bool BSScript_NativeFunction0_AlchemyItem_bool::BSScript_NativeFunction0_AlchemyItem_bool_MarshallAndDispatch(BSScript::Variable* arSelf, VirtualMachine* arVM, uint32_t auiStackID, void* arRetVal,
                                               StackFrame* arStackFrame)
 {
     BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
@@ -537,7 +539,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSAlchemyItemBindings
 
 // @f4 0x142bf8610
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSAlchemyItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSAlchemyItemBindings;
 void BSFixedString_dtor(void *object);
@@ -547,7 +549,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSAlchemyItemBindings() { BSFix
 
 // @f4 0x142bf8620
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSAlchemyItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSAlchemyItemBindings;
 void BSFixedString_dtor(void *object);
@@ -556,7 +558,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSAlchemyItemBindings() { BSFix
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSAlchemyItemBindings
 
 // @f4 0x142bf8630
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSAlchemyItemBindings;
 void BSFixedString_dtor(void *object);
@@ -565,7 +567,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSAlchemyItemBindings() { BSFixedS
 
 // @f4 0x142bf8640
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSAlchemyItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSAlchemyItemBindings;
 void BSFixedString_dtor(void *object);
@@ -575,7 +577,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSAlchemyItemBindings() { BSFixed
 
 // @f4 0x142bf8650
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSAlchemyItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSAlchemyItemBindings;
 void BSFixedString_dtor(void *object);

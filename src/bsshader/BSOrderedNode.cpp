@@ -343,7 +343,7 @@ void BSOrderedNode::UpdateOrderedBound()
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
 // @f4 0x1428bede0  bsshader/BSOrderedNode.cpp:143
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSOrderedNode::Create
 void BSOrderedNode_CreateObject();
 
 void CreateNS_BSOrderedNode_Create(void)

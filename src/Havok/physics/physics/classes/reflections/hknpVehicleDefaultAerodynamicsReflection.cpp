@@ -10,7 +10,7 @@
 
 // @f4 0x141e07ce0  Havok/physics/physics/classes/reflections/hknpVehicleDefaultAerodynamicsReflection.cpp:71
 namespace ns_finishLoadedObjecthknpVehicleDefaultAerodynamics {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hknpVehicleDefaultAerodynamics_vftable;
 
@@ -25,7 +25,7 @@ void finishLoadedObjecthknpVehicleDefaultAerodynamics(void* p)
 
 // @f4 0x141e07d00  Havok/physics/physics/classes/reflections/hknpVehicleDefaultAerodynamicsReflection.cpp:77
 namespace ns_cleanupLoadedObjecthknpVehicleDefaultAerodynamics {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpVehicleDefaultAerodynamics;
 

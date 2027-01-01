@@ -970,7 +970,7 @@ bool CombatBehaviorContextCover::UpdateCoverLocationData() {
 namespace ns_CombatBehaviorContextCover_CheckAtCoverLocation {
 struct CombatBehaviorContextCover { layout::NiPointer_CombatCoverLocation spCoverLocation; };   // the members used here
 
-// Same code as 0x14042bb70 (matched). Original name unknown.
+// Same code as 0x14042bb70 (matched). Original: CombatBehaviorContextCover::CheckAtCoverLocation
 
 bool CombatBehaviorContextCover_CheckAtCoverLocation(const CombatBehaviorContextCover* block)
 {
@@ -3507,7 +3507,7 @@ int32_t CombatBehaviorUseCover_lambda_89ff3d09_operator_call(void** owner)
 
 // @f4 0x1411c3560  game/ai/combat/CombatBehaviorUseCover.cpp:195
 namespace ns_CombatBehaviorMoveInCover_Initialize {
-struct BehaviorTree;
+struct CombatBehaviorMoveInCover;
 struct MemoryManager;
 struct TreeNode {
     const void* dispatch;
@@ -3525,12 +3525,14 @@ struct SettingExpression { float (*evaluate)(GameSetting*); GameSetting* setting
 struct SettingNode : TreeNode { SettingExpression expression; };
 template<class Value> struct ComputedValueNode : TreeNode { TreeNode* child; Value (*evaluate)(const CoverContext*); };
 
-struct TreeBranch : BSTArrayHeapAllocator, BSTArrayBase {
+struct CombatBehaviorTree {
+struct TreeBuilder : BSTArrayHeapAllocator, BSTArrayBase {
     void Release();
+};
 };
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 void BSTArrayBase_dtor(BSTArrayBase*);
-inline void TreeBranch::Release() {
+inline void CombatBehaviorTree::TreeBuilder::Release() {
     if (data) {
         Deallocate();
         size = 0;
@@ -3544,12 +3546,12 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
 void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
 void CombatBehaviorTreeNode_ctor(TreeNode*);
-TreeBranch* CombatBehaviorTree_AddNode(TreeBranch*, const char*, TreeNode*);
-TreeBranch* CombatBehaviorTree_TreeBuilder_operator_comma(TreeBranch*, TreeBranch*);
-TreeBranch* CombatBehaviorTree_TreeBuilder_operator_index(TreeBranch*, TreeBranch*);
-TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(TreeBranch*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_AddNode(CombatBehaviorTree::TreeBuilder*, const char*, TreeNode*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_TreeBuilder_operator_comma(CombatBehaviorTree::TreeBuilder*, CombatBehaviorTree::TreeBuilder*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_TreeBuilder_operator_index(CombatBehaviorTree::TreeBuilder*, CombatBehaviorTree::TreeBuilder*);
+TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(CombatBehaviorTree::TreeBuilder*);
 void CombatBehaviorTreeNode_AddChild(TreeNode*, TreeNode*);
-void CombatBehaviorTree_CreateTree(BehaviorTree*, TreeNode*);
+void CombatBehaviorTree_CreateTree(CombatBehaviorMoveInCover*, TreeNode*);
 FixedString* BSFixedString_ctor_char(FixedString*, const char*);
 void BSFixedString_operator_assign_2(FixedString*, const FixedString*);
 void BSFixedString_dtor(FixedString*);
@@ -3592,7 +3594,7 @@ extern const char CombatBehaviorTreeNodeEvaluateFunction_vftable_CombatBehaviorC
 bool CombatBehaviorContextCover_UpdateCoverLocationData(const CoverContext*);
 extern const char CombatBehaviorTreeNodeObject_CombatBehaviorSequence_vftable;
 
-void CombatBehaviorMoveInCover_Initialize(BehaviorTree* tree) {
+void CombatBehaviorMoveInCover_Initialize(CombatBehaviorMoveInCover* tree) {
     TreeNode* forceSuccessNode;
     if (TreeNode* storage = AllocateNode<TreeNode>()) {
         CombatBehaviorTreeNode_ctor(storage);
@@ -3617,7 +3619,7 @@ void CombatBehaviorMoveInCover_Initialize(BehaviorTree* tree) {
     BSFixedString_operator_assign_2(&conditionNode->name, BSFixedString_ctor_char(&temporaryName, forceSuccessName));
     BSFixedString_dtor(&temporaryName);
     CombatBehaviorTreeNode_AddChild(conditionNode, forceSuccessNode);
-    TreeBranch forceSuccessBranch;
+    CombatBehaviorTree::TreeBuilder forceSuccessBranch;
     CombatBehaviorTree_AddNode(&forceSuccessBranch, "Force Success", forceSuccessNode);
     TreeNode* changeDirectionNode;
     if (TreeNode* storage = AllocateNode<TreeNode>()) {
@@ -3652,7 +3654,7 @@ void CombatBehaviorMoveInCover_Initialize(BehaviorTree* tree) {
     BSFixedString_dtor(&temporaryName2);
     char changeCoverName[260];
     FormatTextBuffer(changeCoverName, sizeof(changeCoverName), "ValueNode - %s", "Change Cover");
-    TreeBranch changeCoverBranch;
+    CombatBehaviorTree::TreeBuilder changeCoverBranch;
     CombatBehaviorTree_AddNode(&changeCoverBranch, changeCoverName, changeCoverNode);
     TreeNode* changeCoverPositionNode;
     if (TreeNode* storage = AllocateNode<TreeNode>()) {
@@ -3677,7 +3679,7 @@ void CombatBehaviorMoveInCover_Initialize(BehaviorTree* tree) {
     BSFixedString_dtor(&temporaryName3);
     char changeCoverPositionName[260];
     FormatTextBuffer(changeCoverPositionName, sizeof(changeCoverPositionName), "ValueNode - %s", "Change Cover Position");
-    TreeBranch changeCoverPositionBranch;
+    CombatBehaviorTree::TreeBuilder changeCoverPositionBranch;
     CombatBehaviorTree_AddNode(&changeCoverPositionBranch, changeCoverPositionName, changeCoverPositionNode2);
     TreeNode* changeCoverStanceNode;
     if (TreeNode* storage = AllocateNode<TreeNode>()) {
@@ -3702,7 +3704,7 @@ void CombatBehaviorMoveInCover_Initialize(BehaviorTree* tree) {
     BSFixedString_dtor(&temporaryName4);
     char changeCoverStanceName[260];
     FormatTextBuffer(changeCoverStanceName, sizeof(changeCoverStanceName), "ValueNode - %s", "Change Cover Stance");
-    TreeBranch changeCoverStanceBranch;
+    CombatBehaviorTree::TreeBuilder changeCoverStanceBranch;
     CombatBehaviorTree_AddNode(&changeCoverStanceBranch, changeCoverStanceName, changeCoverStanceNode2);
     TreeNode* rushFromCoverNode;
     if (TreeNode* storage = AllocateNode<TreeNode>()) {
@@ -3728,7 +3730,7 @@ void CombatBehaviorMoveInCover_Initialize(BehaviorTree* tree) {
     BSFixedString_operator_assign_2(&conditionNode2->name, BSFixedString_ctor_char(&temporaryName5, rushFromCoverName));
     BSFixedString_dtor(&temporaryName5);
     CombatBehaviorTreeNode_AddChild(conditionNode2, rushFromCoverNode);
-    TreeBranch rushFromCoverBranch;
+    CombatBehaviorTree::TreeBuilder rushFromCoverBranch;
     CombatBehaviorTree_AddNode(&rushFromCoverBranch, "Rush From Cover", rushFromCoverNode);
     TreeNode* advanceCoverNode;
     if (TreeNode* storage = AllocateNode<TreeNode>()) {
@@ -3761,7 +3763,7 @@ void CombatBehaviorMoveInCover_Initialize(BehaviorTree* tree) {
     BSFixedString_dtor(&temporaryName6);
     char advanceRushSelectorName[260];
     FormatTextBuffer(advanceRushSelectorName, sizeof(advanceRushSelectorName), "ValueNode - %s", "Advance/Rush Selector");
-    TreeBranch advanceRushSelectorBranch;
+    CombatBehaviorTree::TreeBuilder advanceRushSelectorBranch;
     CombatBehaviorTree_AddNode(&advanceRushSelectorBranch, advanceRushSelectorName, advanceRushSelectorNode);
     TreeNode* coverFlankNode;
     if (TreeNode* storage = AllocateNode<TreeNode>()) {
@@ -3786,7 +3788,7 @@ void CombatBehaviorMoveInCover_Initialize(BehaviorTree* tree) {
     BSFixedString_dtor(&temporaryName7);
     char flankCoverName[260];
     FormatTextBuffer(flankCoverName, sizeof(flankCoverName), "ValueNode - %s", "Flank Cover");
-    TreeBranch flankCoverBranch;
+    CombatBehaviorTree::TreeBuilder flankCoverBranch;
     CombatBehaviorTree_AddNode(&flankCoverBranch, flankCoverName, flankCoverNode);
     TreeNode* coverPairedRushNode;
     if (TreeNode* storage = AllocateNode<TreeNode>()) {
@@ -3811,7 +3813,7 @@ void CombatBehaviorMoveInCover_Initialize(BehaviorTree* tree) {
     BSFixedString_dtor(&temporaryName8);
     char pairedRushName[260];
     FormatTextBuffer(pairedRushName, sizeof(pairedRushName), "ValueNode - %s", "Paired Rush");
-    TreeBranch pairedRushBranch;
+    CombatBehaviorTree::TreeBuilder pairedRushBranch;
     CombatBehaviorTree_AddNode(&pairedRushBranch, pairedRushName, pairedRushNode);
     TreeNode* moveInCoverChanceSelectorNode;
     if (TreeNode* storage = AllocateNode<TreeNode>()) {
@@ -3868,7 +3870,7 @@ void CombatBehaviorMoveInCover_Initialize(BehaviorTree* tree) {
     BSFixedString_dtor(&temporaryName9);
     char checkShouldMoveInCoverName[260];
     FormatTextBuffer(checkShouldMoveInCoverName, sizeof(checkShouldMoveInCoverName), "ValueNode - %s", "Check Should Move In Cover");
-    TreeBranch checkShouldMoveInCoverBranch;
+    CombatBehaviorTree::TreeBuilder checkShouldMoveInCoverBranch;
     CombatBehaviorTree_AddNode(&checkShouldMoveInCoverBranch, checkShouldMoveInCoverName, checkShouldMoveInCoverNode);
     PredicateNode* updateCoverLocationDataNode;
     if (PredicateNode* storage = AllocateNode<PredicateNode>()) {
@@ -3887,38 +3889,38 @@ void CombatBehaviorMoveInCover_Initialize(BehaviorTree* tree) {
     } else {
         moveInCoverSequenceNode = 0;
     }
-    TreeBranch changeDirectionBranch;
-    TreeBranch* changeDirectionBranchResult = CombatBehaviorTree_AddNode(&changeDirectionBranch, "Change Direction", changeDirectionNode);
-    TreeBranch advanceCoverBranch;
-    TreeBranch* advanceCoverBranchResult = CombatBehaviorTree_AddNode(&advanceCoverBranch, "Advance Cover", advanceCoverNode);
-    TreeBranch* advanceCoverBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(advanceCoverBranchResult, &rushFromCoverBranch);
-    TreeBranch* advanceRushSelectorBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(&advanceRushSelectorBranch, advanceCoverBranchTree);
-    TreeBranch* pairedRushBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(&pairedRushBranch, &flankCoverBranch);
+    CombatBehaviorTree::TreeBuilder changeDirectionBranch;
+    CombatBehaviorTree::TreeBuilder* changeDirectionBranchResult = CombatBehaviorTree_AddNode(&changeDirectionBranch, "Change Direction", changeDirectionNode);
+    CombatBehaviorTree::TreeBuilder advanceCoverBranch;
+    CombatBehaviorTree::TreeBuilder* advanceCoverBranchResult = CombatBehaviorTree_AddNode(&advanceCoverBranch, "Advance Cover", advanceCoverNode);
+    CombatBehaviorTree::TreeBuilder* advanceCoverBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(advanceCoverBranchResult, &rushFromCoverBranch);
+    CombatBehaviorTree::TreeBuilder* advanceRushSelectorBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(&advanceRushSelectorBranch, advanceCoverBranchTree);
+    CombatBehaviorTree::TreeBuilder* pairedRushBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(&pairedRushBranch, &flankCoverBranch);
     pairedRushBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(pairedRushBranchTree, advanceRushSelectorBranchTree);
     pairedRushBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(pairedRushBranchTree, &changeCoverStanceBranch);
     pairedRushBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(pairedRushBranchTree, &changeCoverPositionBranch);
     pairedRushBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(pairedRushBranchTree, &changeCoverBranch);
-    TreeBranch moveInCoverChanceSelectorBranch;
-    TreeBranch* moveInCoverChanceSelectorBranchResult = CombatBehaviorTree_AddNode(&moveInCoverChanceSelectorBranch, "Move In Cover Chance Selector", moveInCoverChanceSelectorNode);
-    TreeBranch* moveInCoverChanceSelectorBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(moveInCoverChanceSelectorBranchResult, pairedRushBranchTree);
+    CombatBehaviorTree::TreeBuilder moveInCoverChanceSelectorBranch;
+    CombatBehaviorTree::TreeBuilder* moveInCoverChanceSelectorBranchResult = CombatBehaviorTree_AddNode(&moveInCoverChanceSelectorBranch, "Move In Cover Chance Selector", moveInCoverChanceSelectorNode);
+    CombatBehaviorTree::TreeBuilder* moveInCoverChanceSelectorBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(moveInCoverChanceSelectorBranchResult, pairedRushBranchTree);
     moveInCoverChanceSelectorBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(moveInCoverChanceSelectorBranchTree, changeDirectionBranchResult);
     moveInCoverChanceSelectorBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(moveInCoverChanceSelectorBranchTree, &forceSuccessBranch);
-    TreeBranch moveInCoverSelectorBranch;
-    TreeBranch* moveInCoverSelectorBranchResult = CombatBehaviorTree_AddNode(&moveInCoverSelectorBranch, "Move In Cover Selector", moveInCoverSelectorNode);
-    TreeBranch* moveInCoverSelectorBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(moveInCoverSelectorBranchResult, moveInCoverChanceSelectorBranchTree);
-    TreeBranch changeDirectionBranch2;
-    TreeBranch* changeDirectionBranch2Result = CombatBehaviorTree_AddNode(&changeDirectionBranch2, "Change Direction", changeDirectionNode2);
-    TreeBranch ignoreChangeDirectionFailureBranch;
-    TreeBranch* ignoreChangeDirectionFailureBranchResult = CombatBehaviorTree_AddNode(&ignoreChangeDirectionFailureBranch, "Ignore Change Direction Failure", ignoreChangeDirectionFailureNode);
-    TreeBranch* ignoreChangeDirectionFailureBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(ignoreChangeDirectionFailureBranchResult, changeDirectionBranch2Result);
+    CombatBehaviorTree::TreeBuilder moveInCoverSelectorBranch;
+    CombatBehaviorTree::TreeBuilder* moveInCoverSelectorBranchResult = CombatBehaviorTree_AddNode(&moveInCoverSelectorBranch, "Move In Cover Selector", moveInCoverSelectorNode);
+    CombatBehaviorTree::TreeBuilder* moveInCoverSelectorBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(moveInCoverSelectorBranchResult, moveInCoverChanceSelectorBranchTree);
+    CombatBehaviorTree::TreeBuilder changeDirectionBranch2;
+    CombatBehaviorTree::TreeBuilder* changeDirectionBranch2Result = CombatBehaviorTree_AddNode(&changeDirectionBranch2, "Change Direction", changeDirectionNode2);
+    CombatBehaviorTree::TreeBuilder ignoreChangeDirectionFailureBranch;
+    CombatBehaviorTree::TreeBuilder* ignoreChangeDirectionFailureBranchResult = CombatBehaviorTree_AddNode(&ignoreChangeDirectionFailureBranch, "Ignore Change Direction Failure", ignoreChangeDirectionFailureNode);
+    CombatBehaviorTree::TreeBuilder* ignoreChangeDirectionFailureBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(ignoreChangeDirectionFailureBranchResult, changeDirectionBranch2Result);
     ignoreChangeDirectionFailureBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(ignoreChangeDirectionFailureBranchTree, moveInCoverSelectorBranchTree);
-    TreeBranch* checkShouldMoveInCoverBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(&checkShouldMoveInCoverBranch, ignoreChangeDirectionFailureBranchTree);
-    TreeBranch updateCoverLocationDataBranch;
-    TreeBranch* updateCoverLocationDataBranchResult = CombatBehaviorTree_AddNode(&updateCoverLocationDataBranch, "Update Cover Location Data", updateCoverLocationDataNode);
-    TreeBranch* updateCoverLocationDataBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(updateCoverLocationDataBranchResult, checkShouldMoveInCoverBranchTree);
-    TreeBranch moveInCoverSequenceBranch;
-    TreeBranch* moveInCoverSequenceBranchResult = CombatBehaviorTree_AddNode(&moveInCoverSequenceBranch, "Move In Cover Sequence", moveInCoverSequenceNode);
-    TreeBranch* moveInCoverSequenceBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(moveInCoverSequenceBranchResult, updateCoverLocationDataBranchTree);
+    CombatBehaviorTree::TreeBuilder* checkShouldMoveInCoverBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(&checkShouldMoveInCoverBranch, ignoreChangeDirectionFailureBranchTree);
+    CombatBehaviorTree::TreeBuilder updateCoverLocationDataBranch;
+    CombatBehaviorTree::TreeBuilder* updateCoverLocationDataBranchResult = CombatBehaviorTree_AddNode(&updateCoverLocationDataBranch, "Update Cover Location Data", updateCoverLocationDataNode);
+    CombatBehaviorTree::TreeBuilder* updateCoverLocationDataBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(updateCoverLocationDataBranchResult, checkShouldMoveInCoverBranchTree);
+    CombatBehaviorTree::TreeBuilder moveInCoverSequenceBranch;
+    CombatBehaviorTree::TreeBuilder* moveInCoverSequenceBranchResult = CombatBehaviorTree_AddNode(&moveInCoverSequenceBranch, "Move In Cover Sequence", moveInCoverSequenceNode);
+    CombatBehaviorTree::TreeBuilder* moveInCoverSequenceBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(moveInCoverSequenceBranchResult, updateCoverLocationDataBranchTree);
     TreeNode* root = CombatBehaviorTree_TreeBuilder_GetNode(moveInCoverSequenceBranchTree);
     CombatBehaviorTree_CreateTree(tree, root);
     moveInCoverSequenceBranch.Release();
@@ -4020,7 +4022,7 @@ struct CombatCoverSearch {
     float z;  // +0x54
 };
 
-// The holder: the tested object and a reference angle.  src: reasoned name
+// The holder: the tested object and a reference angle.  src: PDB 1.10.155 (name)
 struct CombatPathingGoalPolicyFindFlankCover {
     char pad08[0x08];
     CombatCoverSearch* spCoverSearch;  // +0x08
@@ -4157,7 +4159,7 @@ extern "C" float Actor_GetAmmoClipPercentage(void* pObject, int iKey);
 // The comparison threshold.  src: data in the executable (0.75f)
 extern "C" const float fCombatCoverWaitReloadClipPercentage_uValue_str;
 
-// The key object.  src: reasoned name
+// The key object.  src: PDB 1.10.155 (name)
 struct EquippedWeapon {
     uint8_t m_pad00[0x18];
     int32_t EquipIndex;   // +0x18
@@ -5862,7 +5864,7 @@ struct Element {
     float limit1c;      // +0x1c
 };
 
-// A growable byte arena; used is a byte offset into data.  src: reasoned name
+// A growable byte arena; used is a byte offset into data.  src: PDB 1.10.155 (name)
 struct CombatBehaviorStack {
     void* pBuffer;         // +0x00
     uint32_t uiBufferSize;  // +0x08
@@ -6531,15 +6533,15 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeCreateContextNode<CombatBehav
 // @f4 0x1411c6e40  game/ai/combat/CombatPathUtilities.h:59
 namespace ns_CombatPathUtilities_CreateGenericPath_CombatBehaviorUseCover {
 struct CombatPath;
-struct FlankCoverRequest;
+struct CombatPathingSearchPolicyStandard;
 struct PathingSearchPolicy;
 
 CombatPath* CombatPathUtilities_CreateGenericPath_CombatBehaviorUseCover_2(CombatPathBuilder* builder, const CombatTarget& target,
-                          const FlankCoverRequest& request, const CombatPathDestinationNone& destination,
+                          const CombatPathingSearchPolicyStandard& request, const CombatPathDestinationNone& destination,
                           const PathingSearchPolicy& policy);
 
 CombatPath* CombatPathUtilities_CreateGenericPath_CombatBehaviorUseCover(CombatPathBuilder* apActor, const CombatTarget& arGoalPolicy,
-                       const FlankCoverRequest& arSearchPolicy, const PathingSearchPolicy& aParameters)
+                       const CombatPathingSearchPolicyStandard& arSearchPolicy, const PathingSearchPolicy& aParameters)
 {
     CombatPathDestinationNone destination;
     return CombatPathUtilities_CreateGenericPath_CombatBehaviorUseCover_2(apActor, arGoalPolicy, arSearchPolicy, destination, aParameters);
@@ -8620,7 +8622,7 @@ enum ForEachResult : __int32 {
 };
 }
 
-struct LocalAIProcess;
+struct AIProcess;
 
 struct EquippedItem {
 	TESForm* pObject;
@@ -8644,15 +8646,15 @@ struct Lambda_46c95da931c95f837b881d834a372dc9 {
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor;
 };
 
-BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(LocalAIProcess* thisPtr);
-BSTArray_EquippedItem* __fastcall AIProcess_GetEquippedItemArray(LocalAIProcess* thisPtr);
+BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(AIProcess* thisPtr);
+BSTArray_EquippedItem* __fastcall AIProcess_GetEquippedItemArray(AIProcess* thisPtr);
 
 BSContainer::ForEachResult __fastcall CombatBehaviorUseCover_lambda_06d5158c_operator_call(
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor,
 	EquippedItem* arItem);
 
 BSContainer::ForEachResult __fastcall AIProcess_ForEachEquippedItem_lambda_559abf46(
-	LocalAIProcess* thisPtr,
+	AIProcess* thisPtr,
 	unsigned char aeFormType,
 	const Lambda_46c95da931c95f837b881d834a372dc9& arFunctor)
 {
@@ -11485,7 +11487,7 @@ CombatBehaviorTreeValueNodeT* ConstructCombatBehaviorTreeValueNodeT(CombatBehavi
 // @f4 0x1411ca420  game/ai/combat/CombatPathBuilder.inl:203
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel {
 struct FlankSearch;
-struct Navmesh;
+struct CombatPathBuilder;
 struct SearchPath;
 struct CombatPathingRequest;
 
@@ -11538,11 +11540,11 @@ struct FlankSearch
     TunnelPolicy policy;
 
     CombatPathingRequest* Context() const { return spRequest; }
-    FlankSearch* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel(Navmesh* navmesh, const PathContextPointer& pathContext);
+    FlankSearch* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel(CombatPathBuilder* navmesh, const PathContextPointer& pathContext);
 };
 
 extern const char CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel;
-void CombatNavmeshSearch_ctor(FlankSearch*, Navmesh*, const PathContextPointer&);
+void CombatNavmeshSearch_ctor(FlankSearch*, CombatPathBuilder*, const PathContextPointer&);
 void CombatCoverSearch_SetRequest(SearchPath*, CombatPathingRequest*);
 void CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(TunnelPolicy*, FlankSearch*);
 float CombatTunnelPathController_CalculateTunnelCost(CombatPathingRequest*);
@@ -11562,7 +11564,7 @@ inline void TunnelPolicy::Begin(FlankSearch* search)
     hasTunnel = false;
     clearance = distance;
 }
-FlankSearch* FlankSearch::CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel(Navmesh* apBuilder, const PathContextPointer& arspRequest)
+FlankSearch* FlankSearch::CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel(CombatPathBuilder* apBuilder, const PathContextPointer& arspRequest)
 {
     CombatNavmeshSearch_ctor(this, apBuilder, arspRequest);
     search.pSearch = 0;
@@ -11668,15 +11670,18 @@ extern const void* const CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPoli
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindFlankCover();
+    CombatInventoryItem* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindFlankCover(CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest);
 };
 // Base class constructor.
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel(CombatInventoryItem* item);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel(CombatInventoryItem* item, CombatPathBuilder*,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindFlankCover()
+CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindFlankCover(CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest)
 {
-    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel(this);
+    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel(this, apBuilder, arspRequest);
     vftable = CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyFindFlankCover;
     return this;
 }
@@ -11690,15 +11695,20 @@ extern const void* const CombatPathBuilderT_vftable_CombatPathingGoalPolicyFindF
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindFlankCover();
+    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindFlankCover(
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution);
 };
 // Base class constructor.
-void CombatPathBuilderOpen_ctor(CombatInventoryItem* item);
+void CombatPathBuilderOpen_ctor(CombatInventoryItem* item, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindFlankCover()
+CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindFlankCover(
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderOpen_ctor(this);
+    CombatPathBuilderOpen_ctor(this, arspRequest, arspSolution);
     vftable = CombatPathBuilderT_vftable_CombatPathingGoalPolicyFindFlankCover;
     return this;
 }
@@ -12194,7 +12204,7 @@ CombatPathingRequestGeneric* CombatPathingRequestGeneric::CombatPathingRequestGe
 
 // @f4 0x1411cabd0  game/ai/combat/CombatBlackboard.inl:580
 namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextCover {
-// src: reasoned name. One field of a data layout: it constructs its part of the block (virtual slot 3).
+// src: PDB 1.10.155 (name). One field of a data layout: it constructs its part of the block (virtual slot 3).
 class CombatStaticBlackboardMemberBase {
 public:
     virtual void Unk00();
@@ -13589,16 +13599,16 @@ public:
 };
 
 // A word, a reference-counted pointer and a dword; CombatPathingGoalPolicyFindFlankCover_operator_assign copies another one into it (the copy assignment).
-struct PointerRecordcbec0
+struct CombatPathingGoalPolicyFindFlankCover
 {
 	void*                  m_key;      // 00
 	NiPointer<NiRefObject> m_object;   // 08
 	unsigned int           m_value;    // 10
 
-	PointerRecordcbec0& CombatPathingGoalPolicyFindFlankCover_operator_assign(const PointerRecordcbec0& a_other);
+	CombatPathingGoalPolicyFindFlankCover& CombatPathingGoalPolicyFindFlankCover_operator_assign(const CombatPathingGoalPolicyFindFlankCover& a_other);
 };
 
-PointerRecordcbec0& PointerRecordcbec0::CombatPathingGoalPolicyFindFlankCover_operator_assign(const PointerRecordcbec0& a_other)
+CombatPathingGoalPolicyFindFlankCover& CombatPathingGoalPolicyFindFlankCover::CombatPathingGoalPolicyFindFlankCover_operator_assign(const CombatPathingGoalPolicyFindFlankCover& a_other)
 {
 	m_key = a_other.m_key;
 	NiRefObject* old = m_object.m_object;
@@ -15744,7 +15754,7 @@ void MemoryManager_UpdateInitState(void* lock, int* state);
 void MemoryManager_Deallocate(void* heap, void* block, unsigned int alignment);
 
 // Releases the held object and the holder's own resources.
-// src: reasoned name
+// Original: CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCover,CombatPathingSearchPolicyStandard>::scalar deleting destru.... src: reasoned name
 void* RefHolder_DeleteThis(CombatNavmeshSearchT* self, unsigned int flags)
 {
     CombatCoverSearch* object = self->spCoverSearch;
@@ -16394,7 +16404,7 @@ extern "C" void CombatBehaviorContext_CombatBehaviorContextCover_Fail(void* self
 extern "C" __declspec(thread) void* CombatBehaviorController_pCurrentThread;
 
 // The thread's state object.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct CombatBehaviorThread {
     char pad0[0x148];
     uint32_t eStatus;    // +0x148

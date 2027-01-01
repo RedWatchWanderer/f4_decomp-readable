@@ -76,7 +76,7 @@ public:
 };
 
 
-// bhkCharacterController_GetLinearVelocity: 158 bytes.
+// bhkCharacterController::GetLinearVelocity: 158 bytes.
 // Real name (PC_PDB_2019): bhkCharacterController::GetLinearVelocity
 // Declaration: void bhkCharacterController::GetLinearVelocity(NiPoint3& arLinVel) const
 // Decorated: ?GetLinearVelocity@bhkCharacterController@@QEBAXAEAVNiPoint3@@@Z

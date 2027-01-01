@@ -63,13 +63,13 @@ struct hkMemoryAllocator {
     virtual void* blockAlloc(int size);
 };
 
-struct LocalBSAlignBoneModifier;
+struct BSAlignBoneModifier;
 
-void* BSAlignBoneModifier_ctor(void* memory, const LocalBSAlignBoneModifier* source);
+void* BSAlignBoneModifier_ctor(void* memory, const BSAlignBoneModifier* source);
 
 // src: RTTI (slot 15 of BSAlignBoneModifier's vtable). Clones the modifier: a
 // 0xE0-byte block from the thread's heap, copy-constructed with BSAlignBoneModifier_ctor (null when out of memory).
-void* BSAlignBoneModifier_cloneNode(const LocalBSAlignBoneModifier* object)
+void* BSAlignBoneModifier_cloneNode(const BSAlignBoneModifier* object)
 {
     char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     void* memory = (*reinterpret_cast<hkMemoryAllocator**>(router + 0x58))->blockAlloc(0xE0);
@@ -83,7 +83,7 @@ void* BSAlignBoneModifier_cloneNode(const LocalBSAlignBoneModifier* object)
 // @f4 0x141f5baa0
 namespace ns_BSAlignBoneModifier_dtor {
 // BSAlignBoneModifier_dtor: runs hkStringPtr_dtor on its part at +0x60, then hkbNode_dtor on itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct hkStringPtr {
     uint64_t m_stringAndFlag;  // 00
 

@@ -394,7 +394,9 @@ struct Link
     Holder* m_holder;
 };
 
-struct Thing
+namespace Scaleform {
+namespace GFx {
+struct InteractiveObject
 {
     char m_pad0[0x20];
     void* pASRoot;
@@ -405,9 +407,11 @@ struct Thing
     char m_pad6c[0x24];
     void* pPlayNext;
 };
+}
+}
 
 // src: PC_PDB_2019 0x1422040a0
-void Scaleform_GFx_InteractiveObject_AddToPlayList(Thing* self)
+void Scaleform_GFx_InteractiveObject_AddToPlayList(Scaleform::GFx::InteractiveObject* self)
 {
     unsigned short flags = self->Flags;
     unsigned char low = (unsigned char)(flags >> 4);
@@ -476,7 +480,7 @@ struct Owner
     uint8_t AvmObjOffset;
 };
 
-struct Other
+struct Scaleform_GFx_InteractiveObject
 {
     char pad00[0x50];
     void* pGeomData;
@@ -484,7 +488,7 @@ struct Other
 
 void Scaleform_GFx_DisplayObjectBase_SetGeomData(void* owner, void* target);
 
-void Scaleform_GFx_InteractiveObject_CloneInternalData(Owner* owner, Other* other)
+void Scaleform_GFx_InteractiveObject_CloneInternalData(Owner* owner, Scaleform_GFx_InteractiveObject* other)
 {
     void* target = other->pGeomData;
     if (target != 0)

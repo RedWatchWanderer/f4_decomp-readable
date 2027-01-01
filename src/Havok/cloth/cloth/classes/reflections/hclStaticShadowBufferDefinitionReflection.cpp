@@ -28,7 +28,7 @@ extern "C" void finishLoadedObjecthclStaticShadowBufferDefinition(hclStaticShado
 
 // @f4 0x141e02b70  Havok/cloth/cloth/classes/reflections/hclStaticShadowBufferDefinitionReflection.cpp:80
 namespace ns_cleanupLoadedObjecthclStaticShadowBufferDefinition {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclStaticShadowBufferDefinition;
 

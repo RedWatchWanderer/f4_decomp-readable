@@ -413,7 +413,7 @@ struct BSCompanionConnection {
     void End() const;
 };
 
-// src: Windows import (ReleaseSemaphore); releases the semaphore once. Name unknown.
+// src: Windows import (ReleaseSemaphore); releases the semaphore once.
 void BSCompanionConnection::End() const
 {
     ReleaseSemaphore(SendSemaphore, 1, 0);

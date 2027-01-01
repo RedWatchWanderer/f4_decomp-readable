@@ -91,16 +91,16 @@ void* hkStringPtr_operator_assign_char(void* object, void* a)
 
 // @f4 0x1414b0210  Havok/common/base/container/string/hkStringPtr.cpp:102
 namespace ns_hkStringPtr_operator_assign {
-struct Arg1;
+struct hkStringPtr;
 
-struct Arg1
+struct hkStringPtr
 {
 	unsigned __int64 u0;
 };
 
 void assign_hkStringPtr(unsigned __int64, unsigned __int64, unsigned int);
 
-unsigned __int64 hkStringPtr_operator_assign(unsigned __int64 auiArg0, Arg1* string, unsigned int auiArg2)
+unsigned __int64 hkStringPtr_operator_assign(unsigned __int64 auiArg0, hkStringPtr* string, unsigned int auiArg2)
 {
 	assign_hkStringPtr(auiArg0, string->u0 & 0xfffffffffffffffe, (unsigned int)auiArg2 | 0xffffffff);
 	return auiArg0;
@@ -117,7 +117,7 @@ struct hkStringPtr {
     void* getLength() const;
 };
 
-// src: reasoned; hkString_strLen on the untagged pointer, or null. Name unknown.
+// src: reasoned; hkString_strLen on the untagged pointer, or null.
 void* hkStringPtr::getLength() const
 {
     void* p = (void*)(m_stringAndFlag & ~1ull);

@@ -473,11 +473,11 @@ unsigned int BGSSaveLoadFormIDMap::GetFormID(unsigned int aiFormIDIndex)
 // @f4 0x140cdb3e0  game/savegame/BGSSaveLoadFormIDMap.cpp:96
 namespace ns_BGSSaveLoadFormIDMap_Save {
 struct DataHandler;
-struct SaveWriter;
+struct BGSSaveLoadFile;
 
 extern DataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 bool TESDataHandler_IsFormIDCreated(DataHandler* handler, uint32_t formId);
-void SaveGameDataToFileFunction(SaveWriter* writer, const void* data, uint32_t bytes);
+void SaveGameDataToFileFunction(BGSSaveLoadFile* writer, const void* data, uint32_t bytes);
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 struct BSTScatterTableEntry_unsigned_int_unsigned_int
@@ -532,15 +532,15 @@ struct BGSSaveLoadFormIDMap
         return exists;
     }
 
-    void BGSSaveLoadFormIDMap_Save(SaveWriter* writer) const;
+    void BGSSaveLoadFormIDMap_Save(BGSSaveLoadFile* writer) const;
 };
 
-inline void WriteId(SaveWriter* writer, uint32_t id)
+inline void WriteId(BGSSaveLoadFile* writer, uint32_t id)
 {
     SaveGameDataToFileFunction(writer, &id, sizeof(id));
 }
 
-void BGSSaveLoadFormIDMap::BGSSaveLoadFormIDMap_Save(SaveWriter* apFile) const
+void BGSSaveLoadFormIDMap::BGSSaveLoadFormIDMap_Save(BGSSaveLoadFile* apFile) const
 {
     const uint32_t icount = iCurrentIndex - 1;
     SaveGameDataToFileFunction(apFile, &icount, sizeof(icount));
@@ -732,7 +732,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadFormIDMap()
 
 // @f4 0x142bd7f00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadFormIDMap {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadFormIDMap()
 {

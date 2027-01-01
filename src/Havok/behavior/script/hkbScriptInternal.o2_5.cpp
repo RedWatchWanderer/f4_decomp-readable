@@ -22,6 +22,8 @@
 #include "layout/hks_HksGlobal.h"
 #include "layout/hks_StringTable.h"
 
+namespace hkbInternal { namespace LuaPlus { class LuaObject; } }
+
 namespace hkbInternal { struct lua_State; }
 
 // @f4 0x141a12310  Havok/script/vm/debugger/Debugger.cpp:60
@@ -1368,11 +1370,11 @@ void* hkbInternal_LuaPlus_LuaObject_RawGetByIndex(void* apArg1, void* apArg2)
 }
 
 // @f4 0x141a15d50  Havok/script/vm/luaplus/LuaObject.cpp:295
-void hkbInternal_LuaPlus_LuaObject_GetByType_hkbInternal_LuaPlus_LuaObject_1(void*, void*);
+void hkbInternal_LuaPlus_LuaObject_GetByType_hkbInternal_LuaPlus_LuaObject_1(void*, void*, const hkbInternal::LuaPlus::LuaObject&);
 
-void* hkbInternal_LuaPlus_LuaObject_RawGetByObject(void* apArg1, void* apArg2)
+void* hkbInternal_LuaPlus_LuaObject_RawGetByObject(void* apArg1, void* apArg2, const hkbInternal::LuaPlus::LuaObject& key)
 {
-    hkbInternal_LuaPlus_LuaObject_GetByType_hkbInternal_LuaPlus_LuaObject_1(apArg1, apArg2);
+    hkbInternal_LuaPlus_LuaObject_GetByType_hkbInternal_LuaPlus_LuaObject_1(apArg1, apArg2, key);
     return apArg2;
 }
 
@@ -2558,14 +2560,14 @@ void* tmalloc_small(mstate* m, uint64_t nb) {
 }   // namespace ns_hkbInternal_hks_dlmalloc_tmalloc_small
 
 // @f4 0x141a197d0  Havok/script/vm/platform/memory/hks_dlmalloc.cpp:3729
-// Same code as 0x1416dcfd0 (matched). Original name unknown.
+// Same code as 0x1416dcfd0 (matched). Original: hkbInternal::hks_defaultOutOfMemory
 int hkbInternal_hks_defaultOutOfMemory()
 {
     return 0;
 }
 
 // @f4 0x141a197e0  Havok/script/vm/platform/memory/hks_dlmalloc.cpp:3735
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: hkbInternal::hks_defaultLowWarn
 
 void hkbInternal_hks_defaultLowWarn()
 {
@@ -4993,7 +4995,7 @@ struct ChunkHeader
 // src: PC_PDB_2019 (hkbInternal::hks::HashTable, 0x48)
 struct HashTable : public ChunkHeader
 {
-    // src: reasoned name (a hash node: key, then value)
+    // src: PDB 1.10.155 (name) (a hash node: key, then value)
     struct Node
     {
         HksObject m_key;

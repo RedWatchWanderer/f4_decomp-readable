@@ -293,7 +293,7 @@ struct BSPointerHandleSmartPointer {
 };
 
 struct Alias;
-struct AliasContext;
+struct AITargetContext;
 
 struct BGSPackageDataRef {
     void* conditionType;
@@ -302,10 +302,10 @@ struct BGSPackageDataRef {
     Alias* Pointer;
 };
 
-const Handle* PackageTarget_GetRef(const Alias*, Handle*, const AliasContext*);
+const Handle* PackageTarget_GetRef(const Alias*, Handle*, const AITargetContext*);
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const Handle*, BSPointerHandleSmartPointer*);
 
-bool BGSPackageDataRef_IsValidTarget(const BGSPackageDataRef* condition, const AliasContext* arContext, const TESObjectREFR* apRef)
+bool BGSPackageDataRef_IsValidTarget(const BGSPackageDataRef* condition, const AITargetContext* arContext, const TESObjectREFR* apRef)
 {
     Handle handleStorage;
     const Handle* handle = PackageTarget_GetRef(condition->Pointer, &handleStorage, arContext);
@@ -515,7 +515,7 @@ namespace ns_BGSPackageDataRef_GetDescription {
 struct Part;
 void PackageTarget_GetDescription(Part* part);
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSPackageDataRef {
     char unknown000[0x10];
     Part* NameAndFlags;
@@ -605,7 +605,7 @@ void BGSPackageDataRef::BGSPackageDataRef_InitLoadGame()
 
 // @f4 0x1406b1770  shared/ai/BGSPackageDataRef.cpp:58
 namespace ns_BGSPackageDataRef_InternalLoad {
-struct SaveRecord;
+struct TESFile;
 
 
 
@@ -613,19 +613,19 @@ struct SaveRecord;
 struct BGSPackageDataRef
 {
     void* dispatch;
-    SaveRecord* record;
+    TESFile* record;
     void* NameAndFlags;
     PackageTarget* Pointer;
 };
 
-uint32_t TESFile_GetTESChunk(SaveRecord* record);
-void TESFile_NextChunk(SaveRecord* record);
-bool TESFile_GetChunkData_uint(SaveRecord* record, void* data, uint32_t size);
+uint32_t TESFile_GetTESChunk(TESFile* record);
+void TESFile_NextChunk(TESFile* record);
+bool TESFile_GetChunkData_uint(TESFile* record, void* data, uint32_t size);
 PackageTarget* PackageTarget_ctor_PACK_TARG_FILE_ALT(PackageTarget* value, const PACK_TARG_FILE_ALT* packed);
 PackageTarget* PackageTarget_ctor_PACK_TARG_FILE(PackageTarget* value, const PACK_TARG_FILE* packed);
 void PackageTarget_dtor(PackageTarget* value);
 
-void BGSPackageDataRef_InternalLoad(BGSPackageDataRef* reader, SaveRecord* apFile)
+void BGSPackageDataRef_InternalLoad(BGSPackageDataRef* reader, TESFile* apFile)
 {
     PackageTarget temporary;
 
@@ -1449,7 +1449,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bb8770
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName_BGSPackageDataRef {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationPrimitive,BGSAIWorldLocation>::TypeName'
 
 extern char BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName;
 void BSFixedString_dtor(void *object);
@@ -1459,7 +1459,7 @@ void atexit_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName
 
 // @f4 0x142bb8780
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSPackageDataRef {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationRefRadius,BGSAIWorldLocation>::TypeName'
 
 extern char BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName;
 void BSFixedString_dtor(void *object);
@@ -1469,7 +1469,7 @@ void atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName
 
 // @f4 0x142bb8790
 namespace ns_atexit_autoRegBGSPackageDataRef {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'autoRegBGSPackageDataRef'
 
 extern char IBSTCreator_IPackageData_vftable;
 extern void* autoRegBGSPackageDataRef;
@@ -1482,7 +1482,7 @@ void atexit_autoRegBGSPackageDataRef()
 
 // @f4 0x142bb87a0
 namespace ns_atexit_kPackageDataRef2TypeName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'kPackageDataRef2TypeName'
 
 extern char kPackageDataRef2TypeName;
 void BSFixedString_dtor(void *object);

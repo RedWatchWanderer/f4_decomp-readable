@@ -269,7 +269,7 @@ public:
     uint64_t SwapDataLock;  // 358
     uint64_t ProjectName_pData;  // 360
     uint64_t ProjectHandle_pEntry;  // 368
-    BShkbHkxDB::ProjectDBData* pProjectDBData;  // 370  src: reasoned name
+    BShkbHkxDB::ProjectDBData* pProjectDBData;  // 370  src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 (class name)

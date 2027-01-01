@@ -22,6 +22,9 @@
 #include "layout/DisplayObjectBase.h"
 #include "layout/Ptr_TreeNode.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { struct ClassInfo; } } }
+namespace Scaleform { namespace GFx { namespace AS3 { class VMAppDomain; } } }
+
 // @f4 0x1420a6ed0  Scaleform/kernel/sf_hash.h:1141
 namespace ns_Scaleform_HashNode_NodeRef_GetHash_Object {
 struct Scaleform_HashNode_NodeRef;
@@ -3252,7 +3255,10 @@ unsigned int Scaleform::GFx::AS3::Traits::GetMemSize() const
 
 // @f4 0x1420a8560  Scaleform/gfx/as3/as3_movieroot.h:847
 // Stand-in for the object whose word at offset 0x40 this accessor reads.
-struct AccessorTarget {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct MovieRoot {
     uint64_t unk00; // +0x00
     uint64_t unk08; // +0x08
     uint64_t pMovieImpl; // +0x10
@@ -3263,8 +3269,11 @@ struct AccessorTarget {
     uint64_t unk38; // +0x38
     uint64_t MemContext; // +0x40
 };
+}
+}
+}
 
-uint64_t Scaleform_GFx_AS3_MovieRoot_GetMemoryContext(AccessorTarget* self) {
+uint64_t Scaleform_GFx_AS3_MovieRoot_GetMemoryContext(Scaleform::GFx::AS3::MovieRoot* self) {
     return self->MemContext;
 }
 
@@ -3424,9 +3433,9 @@ struct ImageBase
 };
 
 
-void Scaleform_Render_ImageDelegate_GetMipmapCount(ImageDelegate* apArg1)
+unsigned int Scaleform_Render_ImageDelegate_GetMipmapCount(ImageDelegate* apArg1)
 {
-    apArg1->pImage->GetMipmapCount();
+    return apArg1->pImage->GetMipmapCount();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_GetMipmapCount
 
@@ -5534,11 +5543,12 @@ struct Object
     void* ITraits;
 };
 
-Object* Scaleform_GFx_AS3_Traits_RetrieveParentClassTraits(void* arg);
+Object* Scaleform_GFx_AS3_Traits_RetrieveParentClassTraits(void* arg, const Scaleform::GFx::AS3::ClassInfo&, Scaleform::GFx::AS3::VMAppDomain&);
 
-void* Scaleform_GFx_AS3_InstanceTraits_CTraits_GetParentInstanceTraits(void* vm)
+void* Scaleform_GFx_AS3_InstanceTraits_CTraits_GetParentInstanceTraits(void* vm, const Scaleform::GFx::AS3::ClassInfo& ci,
+    Scaleform::GFx::AS3::VMAppDomain& appDomain)
 {
-    Object* obj = Scaleform_GFx_AS3_Traits_RetrieveParentClassTraits(vm);
+    Object* obj = Scaleform_GFx_AS3_Traits_RetrieveParentClassTraits(vm, ci, appDomain);
     if (obj != 0)
         return obj->ITraits;
     return 0;
@@ -6090,7 +6100,7 @@ struct SPtr {
     }
 };
 
-struct LazyObj {
+struct Class {
     virtual void v00() = 0; virtual void v08() = 0; virtual void v10() = 0; virtual void v18() = 0;
     virtual void v20() = 0; virtual void v28() = 0; virtual void v30() = 0; virtual void v38() = 0;
     virtual void v40() = 0; virtual void v48() = 0; virtual void v50() = 0; virtual void v58() = 0;
@@ -6104,7 +6114,7 @@ struct LazyObj {
     SPtr<RefCountBaseGC<328> > pPrototype;
 };
 
-RefCountBaseGC<328>* Scaleform_GFx_AS3_Class_GetPrototype(LazyObj* apThis) {
+RefCountBaseGC<328>* Scaleform_GFx_AS3_Class_GetPrototype(Class* apThis) {
     if (!apThis->pPrototype.pObject) {
         apThis->pPrototype.Pick(apThis->MakeObj());
         apThis->InitPrototype(apThis->pPrototype.pObject);
@@ -10586,9 +10596,9 @@ struct Image
 };
 
 
-void Scaleform_Render_ImageDelegate_GetUse(ImageDelegate* apArg1)
+unsigned int Scaleform_Render_ImageDelegate_GetUse(ImageDelegate* apArg1)
 {
-    apArg1->pImage->GetUse();
+    return apArg1->pImage->GetUse();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_GetUse
 
@@ -12093,13 +12103,19 @@ struct GotoFrameTarget
     virtual void GotoFrame();
 };
 
-struct StageObject
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Stage
 {
     uint8_t unknown000[0x110];
     GotoFrameTarget* pRoot;
 };
+}
+}
+}
 
-void Scaleform_GFx_AS3_Stage_GotoFrame(StageObject* object, unsigned int frame)
+void Scaleform_GFx_AS3_Stage_GotoFrame(Scaleform::GFx::AS3::Stage* object, unsigned int frame)
 {
     GotoFrameTarget* target = object->pRoot;
     if (target != NULL)

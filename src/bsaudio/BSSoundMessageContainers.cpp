@@ -23,13 +23,13 @@ struct QueueNode
     QueueNode* pPrev;
 };
 
-struct NodeQueue
+struct SoundMessageList
 {
     QueueNode* pHead;
     QueueNode* pTail;
 };
 
-QueueNode* SoundMessageList_RemoveHead(NodeQueue* queue)
+QueueNode* SoundMessageList_RemoveHead(SoundMessageList* queue)
 {
     QueueNode* presult = 0;
     if (queue->pHead || queue->pTail)
@@ -136,32 +136,32 @@ BSSoundMessage* SoundMessageList::RemoveTail() {
 
 // @f4 0x141aee650  bsaudio/BSSoundMessageContainers.cpp:102
 // A queued render command; only the intrusive links this function touches are named.
-struct RenderCommand;
+struct BSSoundMessage;
 
 struct RenderCommandLinks
 {
-    RenderCommand* next;
-    RenderCommand* prev;
+    BSSoundMessage* next;
+    BSSoundMessage* prev;
 
-    RenderCommandLinks(RenderCommand* next_, RenderCommand* prev_) : next(next_), prev(prev_) {}
+    RenderCommandLinks(BSSoundMessage* next_, BSSoundMessage* prev_) : next(next_), prev(prev_) {}
 };
 
-struct RenderCommand
+struct BSSoundMessage
 {
     RenderCommandLinks& Links() { return *reinterpret_cast<RenderCommandLinks*>(reinterpret_cast<char*>(this) + 0x28); }
 };
 
 struct RenderCommandList
 {
-    RenderCommand* pHead;
-    RenderCommand* pTail;
+    BSSoundMessage* pHead;
+    BSSoundMessage* pTail;
 
-    void PushBack(RenderCommand* apMsg);
+    void PushBack(BSSoundMessage* apMsg);
 };
 
 // src: reasoned name: appends a node to a head/tail intrusive doubly linked list (next +0x28, prev +0x30);
 // the callers queue freshly built render commands into a per-pass list.
-void RenderCommandList::PushBack(RenderCommand* apMsg)
+void RenderCommandList::PushBack(BSSoundMessage* apMsg)
 {
     if (!pHead && !pTail) {
         pHead = apMsg;

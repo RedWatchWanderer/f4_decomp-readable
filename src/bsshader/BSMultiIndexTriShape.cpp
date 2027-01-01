@@ -366,14 +366,14 @@ BSMultiIndexTriShape* BSMultiIndexTriShape_IsMultiIndexTriShape(BSMultiIndexTriS
 
 // @f4 0x1428be2f0  bsshader/BSMultiIndexTriShape.cpp:203
 namespace ns_BSMultiIndexTriShape_SetAdditionalShaderProperty {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct BSShaderProperty {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x1c0.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSMultiIndexTriShape {
     char unknown000[0x1c0];
     BSShaderProperty* spAdditionalShaderProperty;
@@ -397,13 +397,13 @@ void BSMultiIndexTriShape::BSMultiIndexTriShape_SetAdditionalShaderProperty(BSSh
 
 // @f4 0x1428be330  bsshader/BSMultiIndexTriShape.cpp:211
 namespace ns_BSMultiIndexTriShape_SetFadeNode {
-// The part's setting at +0x48.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSShaderProperty {
     char unknown000[0x48];
     void* pFadeNode;
 };
 
-// An object with an optional part at +0x1c0.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSMultiIndexTriShape {
     char unknown000[0x1c0];
     BSShaderProperty* spAdditionalShaderProperty;

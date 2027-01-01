@@ -35,7 +35,7 @@ void finishLoadedObjecthclConvexGeometryShape(Object* p)
 
 // @f4 0x141dfacc0  Havok/cloth/cloth/classes/reflections/hclConvexGeometryShapeReflection.cpp:85
 namespace ns_cleanupLoadedObjecthclConvexGeometryShape {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclConvexGeometryShape;
 

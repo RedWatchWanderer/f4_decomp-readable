@@ -8,7 +8,7 @@
 
 // @f4 0x141c78df0  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:253
 struct Object;
-struct Arg1;
+struct NiPSysSpawnModifier;
 
 struct Object
 {
@@ -24,7 +24,7 @@ struct Object
 	unsigned int u48;
 };
 
-struct Arg1
+struct NiPSysSpawnModifier
 {
 	char pad00[0x30];
 	unsigned short m_usNumSpawnGenerations;
@@ -40,7 +40,7 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void NiPSysSpawnModifier_CopyMembers(Object* apThis, Arg1* pkDest)
+void NiPSysSpawnModifier_CopyMembers(Object* apThis, NiPSysSpawnModifier* pkDest)
 {
 	NiPSysModifier_CopyMembers();
 	pkDest->m_usNumSpawnGenerations = (unsigned short)apThis->u30;
@@ -293,7 +293,7 @@ extern "C" NiPSysSpawnModifier* NiPSysSpawnModifier_ctor(NiPSysSpawnModifier* se
 }   // namespace ns_NiPSysSpawnModifier_ctor
 
 // @f4 0x141c79380  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:270
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysSpawnModifier::Create
 void NiPSysSpawnModifier_CreateObject();
 
 void CreateNS_NiPSysSpawnModifier_Create(void)

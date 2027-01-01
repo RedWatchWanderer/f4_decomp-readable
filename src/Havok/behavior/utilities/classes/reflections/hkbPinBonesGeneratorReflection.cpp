@@ -8,7 +8,7 @@
 
 // @f4 0x141deea40  Havok/behavior/utilities/classes/reflections/hkbPinBonesGeneratorReflection.cpp:140
 namespace ns_finishLoadedObjecthkbPinBonesGenerator {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbPinBonesGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthkbPinBonesGenerator(void* p)
 
 // @f4 0x141deea60  Havok/behavior/utilities/classes/reflections/hkbPinBonesGeneratorReflection.cpp:146
 namespace ns_cleanupLoadedObjecthkbPinBonesGenerator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbPinBonesGenerator;
 

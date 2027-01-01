@@ -3703,7 +3703,7 @@ struct TreeNode;
 struct Scaleform_Render_ContextImpl_EntryData;
 struct Object3;
 struct Scaleform_Render_ContextImpl_Entry;
-struct Object5;
+struct Scaleform_Render_TreeNode;
 
 struct TreeNode
 {
@@ -3731,7 +3731,7 @@ struct Scaleform_Render_ContextImpl_Entry
     void* pParent; // +0x20
 };
 
-struct Object5
+struct Scaleform_Render_TreeNode
 {
     uint8_t pad0[0x28];
     void* m28; // +0x28
@@ -3745,7 +3745,7 @@ Object3* Scaleform_Render_StateBag_GetState(void*, int);
 void* Scaleform_Render_StateBag_RemoveState(void*, int);
 void* Scaleform_Render_StateBag_SetStateVoid(void*, void*, void*);
 
-void Scaleform_Render_TreeNode_SetMaskNode(Object5* apArg1, TreeNode* node)
+void Scaleform_Render_TreeNode_SetMaskNode(Scaleform_Render_TreeNode* apArg1, TreeNode* node)
 {
     Scaleform_Render_ContextImpl_EntryData* result = (Scaleform_Render_ContextImpl_EntryData*)(Scaleform_Render_ContextImpl_Entry_getWritableData(apArg1, 0x40000));
     if (node != 0)

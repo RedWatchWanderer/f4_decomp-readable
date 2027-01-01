@@ -129,7 +129,7 @@ struct BSImagespaceShaderVLSSliceCoord {
   char shaderState[0x240];
   BSShadowFrustumLight *pLight;
 };
-struct ScatterShaderLayout {
+struct BSGraphics_PixelShader {
   char header[0x58];
   unsigned char offsets[16];
 };
@@ -172,10 +172,10 @@ struct GraphicsContext {
 extern __declspec(thread) GraphicsContext *BSGraphics_pContext;
 extern __declspec(thread) ScatterRenderContext *BSGraphics_pCurContext;
 extern ScatterRenderContext *BSGraphics_pDefaultContext;
-extern ScatterShaderLayout *BSShader_pCurrentPixelShader;
+extern BSGraphics_PixelShader *BSShader_pCurrentPixelShader;
 extern void BSGraphics_CheckCurrentThread();
 extern ConstantGroup *BSGraphics_Context_GetConstantBuffer_PixelShader(ScatterRenderContext *,
-                                    ScatterShaderLayout *, int);
+                                    BSGraphics_PixelShader *, int);
 static inline DrawState &GetRendererShadowState() {
   return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
@@ -194,7 +194,7 @@ static inline void setConstant(ConstantGroup &group, unsigned slot,
 extern DirectX_XMMATRIX *DirectX_XMMatrixMultiply(DirectX_XMMATRIX *, const DirectX_XMMATRIX *,
                                    const DirectX_XMMATRIX *);
 void BSImagespaceShaderVLSSliceCoord::SetupGeometry(BSRenderPass *pass) {
-  ScatterShaderLayout *layout = BSShader_pCurrentPixelShader;
+  BSGraphics_PixelShader *layout = BSShader_pCurrentPixelShader;
   BSGraphics_CheckCurrentThread();
   ConstantGroup &group = *BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
   if (group.pBuffer) {
@@ -266,7 +266,7 @@ struct BSImagespaceShaderVLSSliceInterp {
   char shaderState[0x240];
   BSShadowFrustumLight *pLight;
 };
-struct ScatterShaderLayout {
+struct BSGraphics_PixelShader {
   char header[0x58];
   unsigned char offsets[16];
 };
@@ -309,10 +309,10 @@ struct GraphicsContext {
 extern __declspec(thread) GraphicsContext *BSGraphics_pContext;
 extern __declspec(thread) ScatterRenderContext *BSGraphics_pCurContext;
 extern ScatterRenderContext *BSGraphics_pDefaultContext;
-extern ScatterShaderLayout *BSShader_pCurrentPixelShader;
+extern BSGraphics_PixelShader *BSShader_pCurrentPixelShader;
 extern void BSGraphics_CheckCurrentThread();
 extern ConstantGroup *BSGraphics_Context_GetConstantBuffer_PixelShader(ScatterRenderContext *,
-                                    ScatterShaderLayout *, int);
+                                    BSGraphics_PixelShader *, int);
 static inline DrawState &GetRendererShadowState() {
   return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
@@ -331,7 +331,7 @@ static inline void setConstant(ConstantGroup &group, unsigned slot,
 extern DirectX_XMMATRIX *DirectX_XMMatrixMultiply(DirectX_XMMATRIX *, const DirectX_XMMATRIX *,
                                    const DirectX_XMMATRIX *);
 void BSImagespaceShaderVLSSliceInterp::SetupGeometry(BSRenderPass *pass) {
-  ScatterShaderLayout *layout = BSShader_pCurrentPixelShader;
+  BSGraphics_PixelShader *layout = BSShader_pCurrentPixelShader;
   BSGraphics_CheckCurrentThread();
   ConstantGroup &group = *BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
   if (group.pBuffer) {

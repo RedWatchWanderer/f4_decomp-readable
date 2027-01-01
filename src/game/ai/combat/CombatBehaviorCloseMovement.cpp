@@ -1209,8 +1209,8 @@ class CombatBehaviorThread
 public:
     struct ObjectPtr
     {
-        CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackIndex;   // name inferred
+        CombatBehaviorThread* pThread;  // src: PDB 1.10.155 (name)
+        unsigned int uiStackIndex;   // src: PDB 1.10.155 (name)
 
     };
     enum STATUS : int;
@@ -2181,21 +2181,21 @@ struct Node
 };
 
 struct Context;
-struct Owner;
+struct CombatBehaviorTreeNode;
 
 Node* CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextCloseMovement(Context* context, bool flag) throw();
-void CombatBehaviorTreeNode_AddChild(Node* node, Owner* owner) throw();
+void CombatBehaviorTreeNode_AddChild(Node* node, CombatBehaviorTreeNode* owner) throw();
 
 // The registration entry for a named node; its constructor is CombatBehaviorTree_AddNode.
 class NodeEntry_CombatBehaviorTree_AddNode
 {
 public:
-    NodeEntry_CombatBehaviorTree_AddNode(const char* name, Owner* owner);
+    NodeEntry_CombatBehaviorTree_AddNode(const char* name, CombatBehaviorTreeNode* owner);
 
     void* data[2];
 };
 
-NodeEntry_CombatBehaviorTree_AddNode CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextCloseMovement(const char* apName, Context* arCondition, Owner* apNode)
+NodeEntry_CombatBehaviorTree_AddNode CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextCloseMovement(const char* apName, Context* arCondition, CombatBehaviorTreeNode* apNode)
 {
     Node* pnode = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextCloseMovement(arCondition, true);
     char pname[0x104];
@@ -2243,7 +2243,9 @@ struct BehaviorValueNode
     MovementPredicate predicate;
 };
 
-struct BehaviorBuilder;
+struct CombatBehaviorTree {
+struct TreeBuilder;
+};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -2256,7 +2258,7 @@ InternedString* BSFixedString_ctor_char(InternedString* name, const char* text);
 void BSFixedString_operator_assign_2(InternedString* destination, const InternedString* source);
 void BSFixedString_dtor(InternedString* name);
 int BSsprintf_char_uint64(char* buffer, size_t capacity, const char* format, ...);
-void CombatBehaviorTree_AddNode(BehaviorBuilder* builder, const char* name, BehaviorValueNode* node);
+void CombatBehaviorTree_AddNode(CombatBehaviorTree::TreeBuilder* builder, const char* name, BehaviorValueNode* node);
 
 inline BehaviorValueNode* AllocateValueNode()
 {
@@ -2277,7 +2279,7 @@ inline BehaviorValueNode* ConstructValueNode(BehaviorValueNode* node,
     return node;
 }
 
-BehaviorBuilder* CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextCloseMovement_bool(BehaviorBuilder* builder, const char* apName,
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextCloseMovement_bool(CombatBehaviorTree::TreeBuilder* builder, const char* apName,
                               const MovementPredicate* arValue, CombatBehaviorTreeNode* apNode)
 {
     BehaviorValueNode* storage = AllocateValueNode();
@@ -2296,7 +2298,7 @@ BehaviorBuilder* CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextCloseMove
 
 // @f4 0x1410fce10  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorChildSelector_ConditionalChildSelector {
-// A growable buffer with its used size at +0x0c.  src: reasoned name
+// A growable buffer with its used size at +0x0c.  src: PDB 1.10.155 (name)
 struct CombatBehaviorStack {
     char unknown000[0xc];
     uint32_t uiSize;
@@ -4377,15 +4379,18 @@ extern const void* const CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPoli
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyRetreat();
+    CombatInventoryItem* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyRetreat(CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest);
 };
 // Base class constructor.
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyTunnel(CombatInventoryItem* item);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyTunnel(CombatInventoryItem* item, CombatPathBuilder*,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyRetreat()
+CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyRetreat(CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest)
 {
-    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyTunnel(this);
+    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyTunnel(this, apBuilder, arspRequest);
     vftable = CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyRetreat;
     return this;
 }
@@ -4394,11 +4399,14 @@ CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatP
 // @f4 0x1410feb90  game/ai/combat/CombatPathBuilder.h:175
 namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicyRetreat {
 extern const char CombatPathBuilderT_vftable_CombatPathingGoalPolicyRetreat[];
-void CombatPathBuilderOpen_ctor(DispatchObject* self);
+void CombatPathBuilderOpen_ctor(DispatchObject* self, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
-DispatchObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyRetreat(DispatchObject* self)
+DispatchObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyRetreat(DispatchObject* self,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderOpen_ctor(self);
+    CombatPathBuilderOpen_ctor(self, arspRequest, arspSolution);
     self->dispatch = CombatPathBuilderT_vftable_CombatPathingGoalPolicyRetreat;
     return self;
 }
@@ -5535,11 +5543,11 @@ ReflectedBlock* ReflectedBlock::CombatStaticBlackboard_ctor_CombatBehaviorContex
 
 // @f4 0x1410ff540  game/ai/combat/CombatBehaviorMisc.h:41
 namespace ns_CombatBehaviorMovementIdle_ctor {
-void CombatBehaviorIdle_ctor(void* apThis);
+void CombatBehaviorIdle_ctor(void* apThis, float);
 
-void* CombatBehaviorMovementIdle_ctor(void* apThis)
+void* CombatBehaviorMovementIdle_ctor(void* apThis, float afTime)
 {
-	CombatBehaviorIdle_ctor(apThis);
+	CombatBehaviorIdle_ctor(apThis, afTime);
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorMovementIdle_ctor
@@ -10730,14 +10738,14 @@ struct Holder {
     CombatPathingRequest* reference;
 };
 
-void PathingStreamSaveGame_ctor(Handler* handler);
+void PathingStreamSaveGame_ctor(Handler* handler, BGSSaveGameBuffer*);
 void PathingStreamSaveGame_dtor(Handler* handler);
 
 // Builds a handler and invokes it with a counted reference to the holder's object.
-void CombatPathRequest_SaveGame_CombatPathingGoalPolicyRetreat(Holder* holder)
+void CombatPathRequest_SaveGame_CombatPathingGoalPolicyRetreat(Holder* holder, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     Handler stream;
-    PathingStreamSaveGame_ctor(&stream);
+    PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
@@ -12013,17 +12021,17 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChildSelect
 // CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChildSelector_ConditionalChildSelector: a filter's test of an object: true when both CombatBehaviorNode_Validate and ConditionalChildSelector_Validate accept it (both are
 // always asked). The filter's own fields are not used. The filter and the object are private stand-ins in own words.
 
-struct TestedObject;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorNode_Validate(TestedObject* object);
-bool ConditionalChildSelector_Validate(TestedObject* object);
+bool CombatBehaviorNode_Validate(CombatBehaviorTreeNode* object);
+bool ConditionalChildSelector_Validate(CombatBehaviorTreeNode* object);
 
 struct ObjectFilter
 {
-    bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChildSelector_ConditionalChildSelector(TestedObject* object);
+    bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChildSelector_ConditionalChildSelector(CombatBehaviorTreeNode* object);
 };
 
-bool ObjectFilter::CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChildSelector_ConditionalChildSelector(TestedObject* apNode)
+bool ObjectFilter::CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChildSelector_ConditionalChildSelector(CombatBehaviorTreeNode* apNode)
 {
     bool accepted = CombatBehaviorNode_Validate(apNode);
     if (!ConditionalChildSelector_Validate(apNode))
@@ -12308,7 +12316,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorCloseMovement()
 // @f4 0x142bebe50
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -12323,7 +12331,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bebeb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorCloseMovement {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorCloseMovement()
 {
@@ -12331,7 +12339,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorCloseMovement
 
 // @f4 0x142bebec0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorCloseMovement()
 {
@@ -12339,7 +12347,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142bebed0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorCloseMovement {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorCloseMovement()
 {
@@ -12348,7 +12356,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorCloseM
 
 // @f4 0x142bebee0
 namespace ns_atexit_CloseMovementTree {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CloseMovementTree'
 
 extern char CloseMovementTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -12358,7 +12366,7 @@ void atexit_CloseMovementTree() { CombatBehaviorTree_dtor(&CloseMovementTree); }
 
 // @f4 0x142bebef0
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextCloseMovement {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCloseMovemen...'
 
 extern char CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextCloseMovement;
 void BSFixedString_dtor(void *object);
@@ -12368,7 +12376,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextCloseMov
 
 // @f4 0x142bebf00
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChildSelector_ConditionalChildSelector {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<ConditionalChildSelector> >::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChildSelector_ConditionalChildSelector;
 void BSFixedString_dtor(void *object);
@@ -12378,7 +12386,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChildSelector_Co
 
 // @f4 0x142bebf10
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCircleDistant {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorCircleDistant>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCircleDistant;
 void BSFixedString_dtor(void *object);
@@ -12388,7 +12396,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCircleDistant() 
 
 // @f4 0x142bebf20
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFallbackToRanged {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackToRanged>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFallbackToRanged;
 void BSFixedString_dtor(void *object);
@@ -12398,7 +12406,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFallbackToRanged
 
 // @f4 0x142bebf30
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMovementIdle {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorMovementIdle>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMovementIdle;
 void BSFixedString_dtor(void *object);

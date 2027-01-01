@@ -12,6 +12,10 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+class Actor;
+class MagicItem;
+class EffectItem;
+
 // @f4 0x140c5a5d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DetectLifeEffect_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -144,15 +148,15 @@ extern const void* const DetectLifeEffect_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* DetectLifeEffect_ctor();
+    CombatInventoryItem* DetectLifeEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 // Base class constructor.
-void ActiveEffect_ctor(CombatInventoryItem* item);
+void ActiveEffect_ctor(CombatInventoryItem* item, Actor*, MagicItem*, EffectItem*);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::DetectLifeEffect_ctor()
+CombatInventoryItem* CombatInventoryItem::DetectLifeEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ActiveEffect_ctor(this);
+    ActiveEffect_ctor(this, apCaster, apSpell, apEffect);
     vftable = DetectLifeEffect_vftable;
     return this;
 }
@@ -463,7 +467,7 @@ void init_bhkConvert_vHk2BSScaleSC_DetectLifeEffect()
 // @f4 0x142bd4db0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -478,7 +482,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd4e10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectLifeEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectLifeEffect()
 {
@@ -487,7 +491,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectLifeE
 
 // @f4 0x142bd4e20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectLifeEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectLifeEffect()
 {
@@ -496,7 +500,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectLifeEf
 
 // @f4 0x142bd4e30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DetectLifeEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DetectLifeEffect()
 {

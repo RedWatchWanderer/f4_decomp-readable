@@ -106,13 +106,17 @@ void Scaleform_Render_InitVertexData_U8(void* a, void* b, void* c, void* d, void
 }
 
 // @f4 0x14233e780  Scaleform/render/Render_Vertex.cpp:431
-struct Obj {
+namespace Scaleform {
+namespace Render {
+struct SystemVertexFormat {
     void* m_value;
 };
+}
+}
 
 extern "C" char Scaleform_Render_SystemVertexFormat_vftable;
-extern "C" void Scaleform_RefCountImplCore_dtor(Obj*);
-void Scaleform_Render_SystemVertexFormat_dtor(Obj* self) { self->m_value = &Scaleform_Render_SystemVertexFormat_vftable; Scaleform_RefCountImplCore_dtor(self); }
+extern "C" void Scaleform_RefCountImplCore_dtor(Scaleform::Render::SystemVertexFormat*);
+void Scaleform_Render_SystemVertexFormat_dtor(Scaleform::Render::SystemVertexFormat* self) { self->m_value = &Scaleform_Render_SystemVertexFormat_vftable; Scaleform_RefCountImplCore_dtor(self); }
 
 // @f4 0x14233e790  Scaleform/kernel/sf_simd_sse.h:185
 // src: PDB 1.10.155 name Scaleform::SIMD::SSE::InstructionSet::Add16; description (ours): adds corresponding packed 16-bit integer lanes.
@@ -560,7 +564,7 @@ void init_Scaleform_Render_VertexXY16iUV_Format()
 }
 
 // @f4 0x142c01930
-// Same code as 0x1425b0830 (matched). Original name unknown.
+// Same code as 0x1425b0830 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::VertexXY16f::Format'
 
 extern void* Scaleform_Render_VertexXY16f_Format_pSysFormat_pObject;
 
@@ -574,7 +578,7 @@ void atexit_Scaleform_Render_VertexXY16f_Format()
 }
 
 // @f4 0x142c01950
-// Same code as 0x1425b0830 (matched). Original name unknown.
+// Same code as 0x1425b0830 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::VertexXY16fAlpha::Format'
 
 extern void* Scaleform_Render_VertexXY16fAlpha_Format_pSysFormat_pObject;
 
@@ -588,7 +592,7 @@ void atexit_Scaleform_Render_VertexXY16fAlpha_Format()
 }
 
 // @f4 0x142c01970
-// Same code as 0x1425b0830 (matched). Original name unknown.
+// Same code as 0x1425b0830 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::VertexXY16i::Format'
 
 extern void* Scaleform_Render_VertexXY16i_Format_pSysFormat_pObject;
 
@@ -602,7 +606,7 @@ void atexit_Scaleform_Render_VertexXY16i_Format()
 }
 
 // @f4 0x142c01990
-// Same code as 0x1425b0830 (matched). Original name unknown.
+// Same code as 0x1425b0830 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::VertexXY16iAlpha::Format'
 
 extern void* Scaleform_Render_VertexXY16iAlpha_Format_pSysFormat_pObject;
 
@@ -616,7 +620,7 @@ void atexit_Scaleform_Render_VertexXY16iAlpha_Format()
 }
 
 // @f4 0x142c019b0
-// Same code as 0x1425b0830 (matched). Original name unknown.
+// Same code as 0x1425b0830 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::VertexXY16iC32::Format'
 
 extern void* Scaleform_Render_VertexXY16iC32_Format_pSysFormat_pObject;
 
@@ -630,7 +634,7 @@ void atexit_Scaleform_Render_VertexXY16iC32_Format()
 }
 
 // @f4 0x142c019d0
-// Same code as 0x1425b0830 (matched). Original name unknown.
+// Same code as 0x1425b0830 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::VertexXY16iCF32::Format'
 
 extern void* Scaleform_Render_VertexXY16iCF32_Format_pSysFormat_pObject;
 
@@ -644,7 +648,7 @@ void atexit_Scaleform_Render_VertexXY16iCF32_Format()
 }
 
 // @f4 0x142c019f0
-// Same code as 0x1425b0830 (matched). Original name unknown.
+// Same code as 0x1425b0830 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::VertexXY16iInstance::Format'
 
 extern void* Scaleform_Render_VertexXY16iInstance_Format_pSysFormat_pObject;
 
@@ -658,7 +662,7 @@ void atexit_Scaleform_Render_VertexXY16iInstance_Format()
 }
 
 // @f4 0x142c01a10
-// Same code as 0x1425b0830 (matched). Original name unknown.
+// Same code as 0x1425b0830 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::VertexXY16iUV::Format'
 
 extern void* Scaleform_Render_VertexXY16iUV_Format_pSysFormat_pObject;
 

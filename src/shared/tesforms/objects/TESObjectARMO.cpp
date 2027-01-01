@@ -218,7 +218,7 @@ enum COMPONENT_ID
     COMPONENT_ID_CKWD = 0x44574b43,   // the keywords
 };
 
-// src: reasoned name (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
+// src: PDB 1.10.155 (name) (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
 // Returns the component with the given id of a piece of armor, or null.
 BaseFormComponent* GetComponentsARMO(TESForm* apForm, unsigned int auiType)
 {
@@ -666,7 +666,7 @@ struct Reader
 
 extern "C" void TESFile_GetChunkData_uint(TESFile* stream, uint8_t* buffer, uint32_t size);
 
-// Reads the serialized bytes into the object.  src: reasoned name
+// Reads the serialized bytes into the object.  src: PDB 1.10.155 (name)
 void InstanceData::Load(TESFile* apFile)
 {
     Reader reader;
@@ -3013,11 +3013,15 @@ struct TESBoundObject
     InstanceData* GetValueData() { return virtualFunctions[87](this); }
 };
 
-struct ValueModifier;
-int32_t BGSMod_Property_Mod_StepValue_int(const ValueModifier* modifier, int32_t value, int32_t sourceValue,
+namespace BGSMod {
+namespace Property {
+struct Mod;
+}
+}
+int32_t BGSMod_Property_Mod_StepValue_int(const BGSMod::Property::Mod* modifier, int32_t value, int32_t sourceValue,
     uint8_t rank);
 
-void ModuiHealth(InstanceData* arData, const ValueModifier* arMod, TESBoundObject* apObj,
+void ModuiHealth(InstanceData* arData, const BGSMod::Property::Mod* arMod, TESBoundObject* apObj,
     uint8_t acRank)
 {
     int32_t ibasedata = apObj && apObj->GetValueData() ? apObj->GetValueData()->uiHealth : 0;
@@ -3932,15 +3936,14 @@ void BGSMod_Property_Mod_Apply_int(unsigned __int64 auiArg0, Arg1* arData, Arg2*
 
 // @f4 0x140333dd0  shared/tesforms/objects/BGSMod_Property.h:176
 namespace ns_BGSMod_Property_Mod_Apply_float {
-float BGSMod_Property_Mod_StepValue_float(uint64_t, float, float);
+float BGSMod_Property_Mod_StepValue_float(uint64_t, float, float, unsigned char);
 
-float BGSMod_Property_Mod_Apply_float(uint64_t self, uint64_t arData, uint64_t arBaseData)
+void BGSMod_Property_Mod_Apply_float(uint64_t self, uint64_t arData, uint64_t arBaseData, unsigned char acRank)
 {
     const float value1 = *reinterpret_cast<const float*>(arBaseData);
     const float value2 = *reinterpret_cast<const float*>(arData);
-    const float callResult1 = BGSMod_Property_Mod_StepValue_float(self, value2, value1);
+    const float callResult1 = BGSMod_Property_Mod_StepValue_float(self, value2, value1, acRank);
     *reinterpret_cast<float*>(arData) = callResult1;
-    return callResult1;
 }
 }   // namespace ns_BGSMod_Property_Mod_Apply_float
 
@@ -5136,22 +5139,24 @@ TESObjectARMO* TESObjectARMO_GetBaseInstanceData(const TESObjectARMO* self) { re
 }   // namespace ns_TESObjectARMO_GetBaseInstanceData
 
 // @f4 0x140335580  shared/tesforms/objects/TESObjectARMO.h:278
-struct TESObjectARMO_GetCalculatedArmorRating_Item
+struct TESObjectARMO {
+struct InstanceData
 {
     uint8_t unk00[0x54];
     uint16_t    usRating; // 0x54
+};
 };
 
 // Reasoned: the item's value, or this object's default (0x2a4) without an item.
 struct TESObjectARMO_GetCalculatedArmorRating_Owner
 {
-    uint16_t TESObjectARMO_GetCalculatedArmorRating(const TESObjectARMO_GetCalculatedArmorRating_Item* item) const;
+    uint16_t TESObjectARMO_GetCalculatedArmorRating(const TESObjectARMO::InstanceData* item) const;
 
     uint8_t unk000[0x2a4];
     uint16_t    data_usRating; // 0x2a4
 };
 
-uint16_t TESObjectARMO_GetCalculatedArmorRating_Owner::TESObjectARMO_GetCalculatedArmorRating(const TESObjectARMO_GetCalculatedArmorRating_Item* item) const
+uint16_t TESObjectARMO_GetCalculatedArmorRating_Owner::TESObjectARMO_GetCalculatedArmorRating(const TESObjectARMO::InstanceData* item) const
 {
     if (item)
         return item->usRating;
@@ -5557,7 +5562,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectARMO() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectARMO() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -5566,7 +5571,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectARMO);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectARMO);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectARMO
 
@@ -5574,8 +5579,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectARMO(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectARMO(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429c5160  bsresource/bsresourcestreamer.h:162
@@ -5583,8 +5588,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESOb
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO
 
@@ -5593,8 +5598,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObj
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO
 
@@ -5603,8 +5608,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectAR
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO
 
@@ -5612,8 +5617,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO(void
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO);
 }
 
 // @f4 0x1429c51a0  shared/tesforms/objects/TESObjectARMO.cpp:75
@@ -5738,7 +5743,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 
 // @f4 0x142b64ae0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO()
 {
@@ -5747,7 +5752,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectAR
 
 // @f4 0x142b64af0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO()
 {
@@ -5756,7 +5761,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARM
 
 // @f4 0x142b64b00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO()
 {
@@ -5765,7 +5770,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO()
 
 // @f4 0x142b64b10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO()
 {

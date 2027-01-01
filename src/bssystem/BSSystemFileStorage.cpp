@@ -110,7 +110,7 @@ struct BSSystemFileStorage {
     bool IsGood() const;
 };
 
-// src: reasoned; true when active and the 30-bit count is zero. Name unknown.
+// src: reasoned; true when active and the 30-bit count is zero.
 bool BSSystemFileStorage::IsGood() const
 {
     return FileIsGood && (TheFile_uiFlags & 0x3fffffff) == 0;

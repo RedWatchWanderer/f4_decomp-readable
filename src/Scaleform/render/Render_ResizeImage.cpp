@@ -760,7 +760,7 @@ void ArrayUnsafeBase<int, AllocatorGH<int, 2> >::Reserve(unsigned __int64 cap, u
 // @f4 0x14242f3a0  Scaleform/kernel/sf_arrayunsafe.h:122
 namespace ns_Scaleform_ArrayUnsafeBase_Resize_AllocatorGH {
 extern "C" {
-    void Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH(void* param1);
+    void Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH(void* param1, void*, unsigned __int64);
 }
 
 struct TargetObject {
@@ -768,11 +768,11 @@ struct TargetObject {
     void* unk_field_1;
 };
 
-void Scaleform_ArrayUnsafeBase_Resize_AllocatorGH(TargetObject* self, void* size) {
+void Scaleform_ArrayUnsafeBase_Resize_AllocatorGH(TargetObject* self, void* size, unsigned __int64 extraTail) {
     void* rdi = size;
     TargetObject* rbx = self;
 
-    Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH(rbx);
+    Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH(rbx, size, extraTail);
 
     rbx->unk_field_1 = rdi;
 }
@@ -781,7 +781,7 @@ void Scaleform_ArrayUnsafeBase_Resize_AllocatorGH(TargetObject* self, void* size
 // @f4 0x14242f3d0  Scaleform/kernel/sf_arrayunsafe.h:122
 namespace ns_Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Resize {
 extern "C" {
-    void Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Reserve(void* param1);
+    void Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Reserve(void* param1, void*, unsigned __int64);
 }
 
 struct TargetObject {
@@ -789,11 +789,11 @@ struct TargetObject {
     void* unk_field_1;
 };
 
-void Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Resize(TargetObject* self, void* size) {
+void Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Resize(TargetObject* self, void* size, unsigned __int64 extraTail) {
     void* rdi = size;
     TargetObject* rbx = self;
 
-    Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Reserve(rbx);
+    Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Reserve(rbx, size, extraTail);
 
     rbx->unk_field_1 = rdi;
 }
@@ -802,7 +802,7 @@ void Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Resize(Target
 // @f4 0x14242f400  Scaleform/kernel/sf_arrayunsafe.h:122
 namespace ns_Scaleform_ArrayUnsafeBase_int_Scaleform_AllocatorGH_int_2_Resize {
 extern "C" {
-    void Scaleform_ArrayUnsafeBase_int_Scaleform_AllocatorGH_int_2_Reserve(void* param1);
+    void Scaleform_ArrayUnsafeBase_int_Scaleform_AllocatorGH_int_2_Reserve(void* param1, void*, unsigned __int64);
 }
 
 struct TargetObject {
@@ -810,11 +810,11 @@ struct TargetObject {
     void* unk_field_1;
 };
 
-void Scaleform_ArrayUnsafeBase_int_Scaleform_AllocatorGH_int_2_Resize(TargetObject* self, void* size) {
+void Scaleform_ArrayUnsafeBase_int_Scaleform_AllocatorGH_int_2_Resize(TargetObject* self, void* size, unsigned __int64 extraTail) {
     void* rdi = size;
     TargetObject* rbx = self;
 
-    Scaleform_ArrayUnsafeBase_int_Scaleform_AllocatorGH_int_2_Reserve(rbx);
+    Scaleform_ArrayUnsafeBase_int_Scaleform_AllocatorGH_int_2_Reserve(rbx, size, extraTail);
 
     rbx->unk_field_1 = rdi;
 }

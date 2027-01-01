@@ -435,7 +435,7 @@ void NiAVObject_SetAccumulated(layout::NiAVObject* self, uint64_t abAccumulated)
 }
 
 // @f4 0x141bc4f50  gamebryo/corelibs/nimain/NiCullingProcess.h:109
-struct FlagSource
+struct NiCullingProcess
 {
     uint8_t unk00[0x11d];
     uint8_t bUpdateAccumulateFlag;
@@ -447,7 +447,7 @@ struct FlagTarget
     uint64_t m_uFlags;
 };
 
-void NiCullingProcess_SetAccumulated(FlagSource* source, FlagTarget* arObject, bool abAccumulated)
+void NiCullingProcess_SetAccumulated(NiCullingProcess* source, FlagTarget* arObject, bool abAccumulated)
 {
     if (!source->bUpdateAccumulateFlag)
         return;

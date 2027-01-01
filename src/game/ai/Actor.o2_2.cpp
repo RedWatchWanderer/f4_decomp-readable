@@ -224,13 +224,13 @@ extern "C" void BGSObjectInstance_ctor_TESForm(void* payload, void* node, void* 
 // Runs the secondary event step.  src: reasoned name
 extern "C" void TESObjectREFR_RemoveAmmo(void* object, uint32_t value);
 
-// A reference-counted object with a deleting slot.  src: reasoned name
+// A reference-counted object with a deleting slot.  src: PDB 1.10.155 (name)
 struct TBO_InstanceData {
     virtual void Delete(uint32_t flags);  // 0x00
     volatile long uiRefCount;               // 0x08
 };
 
-// The node payload built for the complex case.  src: reasoned name
+// The node payload built for the complex case.  src: PDB 1.10.155 (name)
 struct BGSObjectInstance {
     void* pObject;        // 0x00
     TBO_InstanceData* spInstanceData;    // 0x08
@@ -803,7 +803,7 @@ struct BSPointerHandleSmartPointer {
     Actor* m_pObject;   // +0x00
 };
 
-// Tests whether the object may be used.  src: reasoned name
+// Tests whether the object may be used.  src: PDB 1.10.155 (name)
 bool IsCriminalValid(BSPointerHandleSmartPointer* aspCriminal)
 {
     Actor* pObject = aspCriminal->m_pObject;
@@ -1814,7 +1814,7 @@ extern "C" int Actor_lambda_f2f103e8_operator_call(Cls* self, Ref** handle)
 
 // @f4 0x140dccd10  game/ai/Actor.cpp:30663
 namespace ns_Actor_lambda_866ea7a0_operator_call {
-// The global state the scale is checked against.  src: reasoned name
+// The global state the scale is checked against.  src: PDB 1.10.155 (name)
 struct VATS
 {
     char pad0[0x40];
@@ -4021,7 +4021,7 @@ int Owner::Actor_lambda_90a2a01d_operator_call(Target* apForm)
 namespace ns_Actor_lambda_a0726c5a_operator_call {
 struct Context;
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct ActorKnowledge {
     char unknown000[0x18];
     uint32_t eFactionFightReaction;
@@ -4267,7 +4267,7 @@ uint32_t Actor_lambda_6c638dbb_operator_call(char* self, char* arEquippedItem)
 namespace ns_Actor_lambda_80a476fc_operator_call {
 struct Actor;
 struct ItemInstance;
-struct EquippedObject;
+struct BGSEquipSlot;
 struct InventoryManager;
 
 struct UnequipObjectFunctor
@@ -4277,9 +4277,9 @@ struct UnequipObjectFunctor
 
 extern InventoryManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 
-EquippedObject* BGSEquipType_GetEquipSlot_uint(ItemInstance* instance, uint32_t slot);
+BGSEquipSlot* BGSEquipType_GetEquipSlot_uint(ItemInstance* instance, uint32_t slot);
 void ActorEquipManager_UnequipObject(InventoryManager* manager, Actor* actor, ItemInstance* instance, uint32_t count,
-                  EquippedObject* equipped, int32_t slot, bool silent, bool force,
+                  BGSEquipSlot* equipped, int32_t slot, bool silent, bool force,
                   bool playSound, bool defer, void* request);
 
 struct EquipVisitor
@@ -4292,7 +4292,7 @@ struct EquipVisitor
 
 uint32_t EquipVisitor::Actor_lambda_80a476fc_operator_call(uint32_t aSlotIndex)
 {
-    EquippedObject* equipped = BGSEquipType_GetEquipSlot_uint(object, aSlotIndex);
+    BGSEquipSlot* equipped = BGSEquipType_GetEquipSlot_uint(object, aSlotIndex);
     ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, arPostProcessFunc->pActor, object, 1, equipped, -1,
                   false, false, true, false, nullptr);
     return BSContainer::Continue;
@@ -6186,7 +6186,7 @@ struct ExtraInteraction {
 
 void BSTArray_ForEach_lambda_0b4ea719(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
 void ExtraInteraction::ForEach(void* arFunctor)
 {
@@ -8937,7 +8937,7 @@ struct ExtraInteraction {
 
 void BSTArray_ForEach_lambda_9a100de1(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
 void ExtraInteraction::ForEach(void* arFunctor)
 {
@@ -9728,7 +9728,7 @@ struct ExtraInteraction {
 
 void BSTArray_ForEach_lambda_f2f103e8(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
 void ExtraInteraction::ForEach(void* arFunctor)
 {
@@ -9898,7 +9898,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_EquipActorOutfitItemsFunctor(voi
 // @f4 0x140dd4290  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_FindObjRefIDFunctor {
 // The search arguments: the key to look for, an optional comparison function
-// and the flag it or the caller sets on a match.  src: reasoned name
+// and the flag it or the caller sets on a match.  src: PDB 1.10.155 (name)
 struct FindObjRefIDFunctor {
     uint64_t pObject;     // 0x00
     int32_t iID;  // 0x08
@@ -12947,7 +12947,7 @@ enum ForEachResult : __int32 {
 };
 }
 
-struct LocalAIProcess;
+struct AIProcess;
 
 struct EquippedItem {
 	TESForm* pObject;
@@ -12971,15 +12971,15 @@ struct Lambda_46c95da931c95f837b881d834a372dc9 {
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor;
 };
 
-BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(LocalAIProcess* thisPtr);
-BSTArray_EquippedItem* __fastcall AIProcess_GetEquippedItemArray(LocalAIProcess* thisPtr);
+BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(AIProcess* thisPtr);
+BSTArray_EquippedItem* __fastcall AIProcess_GetEquippedItemArray(AIProcess* thisPtr);
 
 BSContainer::ForEachResult __fastcall Actor_lambda_05b5fd17_operator_call(
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor,
 	EquippedItem* arItem);
 
 BSContainer::ForEachResult __fastcall AIProcess_ForEachEquippedItem_lambda_345806c1(
-	LocalAIProcess* thisPtr,
+	AIProcess* thisPtr,
 	unsigned char aeFormType,
 	const Lambda_46c95da931c95f837b881d834a372dc9& arFunctor)
 {
@@ -13393,15 +13393,15 @@ struct FormEntryArray
 };
 
 struct Object;
-struct FormCollection;
+struct AIProcess;
 struct FormRegistry;
 
 extern FormRegistry* TaskQueueInterface_pInstance;
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(FormCollection* collection);
-FormEntryArray* AIProcess_GetEquippedItemArray(FormCollection* collection);
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* collection);
+FormEntryArray* AIProcess_GetEquippedItemArray(AIProcess* collection);
 void TaskQueueInterface_QueueAttachTorch(FormRegistry* registry, Object* target, Form* form, uint32_t flags);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_67fe10fa(FormCollection* collection, uint8_t aeFormType, Object* const& arFunctor)
+uint32_t AIProcess_ForEachEquippedItem_lambda_67fe10fa(AIProcess* collection, uint8_t aeFormType, Object* const& arFunctor)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(collection);
     if (lock)
@@ -13490,11 +13490,11 @@ struct BSTArray_EquippedItem
 	EquippedItem* end() { return iSize == 0 ? 0 : pBuffer + iSize; }
 };
 
-struct Owner;
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(Owner* self) throw();
-BSTArray_EquippedItem* AIProcess_GetEquippedItemArray(Owner* self) throw();
+struct AIProcess;
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* self) throw();
+BSTArray_EquippedItem* AIProcess_GetEquippedItemArray(AIProcess* self) throw();
 
-int AIProcess_ForEachEquippedItem_lambda_6c638dbb(Owner* self, uint8_t aeFormType)
+int AIProcess_ForEachEquippedItem_lambda_6c638dbb(AIProcess* self, uint8_t aeFormType)
 {
 	BSAutoLock guard(AIProcess_GetEquippedItemArrayLock(self));
 	BSTArray_EquippedItem* list = AIProcess_GetEquippedItemArray(self);
@@ -13678,7 +13678,7 @@ enum ForEachResult : __int32 {
 };
 }
 
-struct LocalAIProcess;
+struct AIProcess;
 
 struct EquippedItem {
 	TESForm* pObject;
@@ -13702,15 +13702,15 @@ struct Lambda_46c95da931c95f837b881d834a372dc9 {
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor;
 };
 
-BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(LocalAIProcess* thisPtr);
-BSTArray_EquippedItem* __fastcall AIProcess_GetEquippedItemArray(LocalAIProcess* thisPtr);
+BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(AIProcess* thisPtr);
+BSTArray_EquippedItem* __fastcall AIProcess_GetEquippedItemArray(AIProcess* thisPtr);
 
 BSContainer::ForEachResult __fastcall Actor_lambda_8d7d4a04_operator_call(
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor,
 	EquippedItem* arItem);
 
 BSContainer::ForEachResult __fastcall AIProcess_ForEachEquippedItem_lambda_b8a506a9(
-	LocalAIProcess* thisPtr,
+	AIProcess* thisPtr,
 	unsigned char aeFormType,
 	const Lambda_46c95da931c95f837b881d834a372dc9& arFunctor)
 {
@@ -13825,7 +13825,7 @@ enum ForEachResult : __int32 {
 };
 }
 
-struct LocalAIProcess;
+struct AIProcess;
 
 struct EquippedItem {
 	TESForm* pObject;
@@ -13849,15 +13849,15 @@ struct Lambda_46c95da931c95f837b881d834a372dc9 {
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor;
 };
 
-BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(LocalAIProcess* thisPtr);
-BSTArray_EquippedItem* __fastcall AIProcess_GetEquippedItemArray(LocalAIProcess* thisPtr);
+BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(AIProcess* thisPtr);
+BSTArray_EquippedItem* __fastcall AIProcess_GetEquippedItemArray(AIProcess* thisPtr);
 
 BSContainer::ForEachResult __fastcall Actor_lambda_f6f6bef4_operator_call(
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor,
 	EquippedItem* arItem);
 
 BSContainer::ForEachResult __fastcall AIProcess_ForEachEquippedItem_lambda_d7252f00(
-	LocalAIProcess* thisPtr,
+	AIProcess* thisPtr,
 	unsigned char aeFormType,
 	const Lambda_46c95da931c95f837b881d834a372dc9& arFunctor)
 {
@@ -14204,13 +14204,13 @@ struct TESObjectREFR {
     BGSInventoryList* pInventoryList;
 };
 
-struct EntryVisitor;
+struct CalcEquippedWeightFunctor;
 
 bool BGSInventoryItem_IsEquipped(LocalEntry* entry, void* filter) throw();
-uint32_t CalcEquippedWeightFunctor_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
+uint32_t CalcEquippedWeightFunctor_operator_call(CalcEquippedWeightFunctor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
-void EntryOwner_VisitEntries(TESObjectREFR* owner, EntryVisitor* arFunctor)
+void EntryOwner_VisitEntries(TESObjectREFR* owner, CalcEquippedWeightFunctor* arFunctor)
 {
     BGSInventoryList* list = owner->pInventoryList;
     if (!list)
@@ -14652,7 +14652,7 @@ struct OptionalSpinLockGuard
     BSSpinLock* lock;
 };
 
-struct EntryOwner;
+struct AIProcess;
 struct EntryContainer;
 struct EntryKey;
 
@@ -14663,12 +14663,12 @@ struct EntryMatcher
     EntryKey* const* arFunctor;
 };
 
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(EntryOwner* owner) throw();
-EntryContainer* AIProcess_GetEquippedItemArray(EntryOwner* owner) throw();
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* owner) throw();
+EntryContainer* AIProcess_GetEquippedItemArray(AIProcess* owner) throw();
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_dee7d91d(EntryContainer* container, EntryMatcher* matcher) throw();
 
 // Under the owner's lock, visits its entries with type 0x2b and the given key; 1 when there are none.
-uint32_t AIProcess_ForEachEquippedWeapon_lambda_8c509d59(EntryOwner* owner, EntryKey* key)
+uint32_t AIProcess_ForEachEquippedWeapon_lambda_8c509d59(AIProcess* owner, EntryKey* key)
 {
     EntryKey* target = key;
     uint8_t type = 0x2b;
@@ -14858,9 +14858,9 @@ int BGSInventoryItem::BGSInventoryItem_ForEachExtraList_FindObjRefIDFunctor(Find
 // @f4 0x140dd8be0  shared/fileio/TESDataHandler.h:384
 namespace ns_TESDataHandler_ForEachFormOfType_FindNPCActorInFactionFunctor {
 struct Form;
-struct ReferenceVisitor;
+struct FindNPCActorInFactionFunctor;
 
-uint32_t FindNPCActorInFactionFunctor_operator_call(ReferenceVisitor* visitor, Form* entry);
+uint32_t FindNPCActorInFactionFunctor_operator_call(FindNPCActorInFactionFunctor* visitor, Form* entry);
 
 struct FormArray
 {
@@ -14883,10 +14883,10 @@ struct TESDataHandler
 {
     uint8_t cellState[0x68];
     FormArray lists[1];
-    void ForEachFormOfType(int32_t category, ReferenceVisitor* visitor) const;
+    void ForEachFormOfType(int32_t category, FindNPCActorInFactionFunctor* visitor) const;
 };
 
-void TESDataHandler::ForEachFormOfType(int32_t aeType, ReferenceVisitor* arFunc) const
+void TESDataHandler::ForEachFormOfType(int32_t aeType, FindNPCActorInFactionFunctor* arFunc) const
 {
     const FormArray& list = lists[aeType];
     Form** current = list.GetIterator(0);

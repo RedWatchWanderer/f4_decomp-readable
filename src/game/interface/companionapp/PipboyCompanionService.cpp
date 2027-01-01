@@ -1733,7 +1733,7 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyCompanionService()
 
 // @f4 0x142bc7950
 namespace ns_atexit_PipboyCompanionService_CommandArgumentsKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyCompanionService::CommandArgumentsKeySC'
 
 extern char PipboyCompanionService_CommandArgumentsKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -1743,7 +1743,7 @@ void atexit_PipboyCompanionService_CommandArgumentsKeySC() { BSFixedStringCS_dto
 
 // @f4 0x142bc7960
 namespace ns_atexit_PipboyCompanionService_CommandIdKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyCompanionService::CommandIdKeySC'
 
 extern char PipboyCompanionService_CommandIdKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -1753,7 +1753,7 @@ void atexit_PipboyCompanionService_CommandIdKeySC() { BSFixedStringCS_dtor(&Pipb
 
 // @f4 0x142bc7970
 namespace ns_atexit_PipboyCompanionService_CommandTypeKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyCompanionService::CommandTypeKeySC'
 
 extern char PipboyCompanionService_CommandTypeKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -1764,7 +1764,7 @@ void atexit_PipboyCompanionService_CommandTypeKeySC() { BSFixedStringCS_dtor(&Pi
 // @f4 0x142bc7980
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1778,7 +1778,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bc7a10
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyCompanionService::SettingsLangKeySC'
 
 extern char PipboyCompanionService_SettingsLangKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -1787,7 +1787,7 @@ void atexit_PipboyCompanionService_SettingsLangKeySC() { BSFixedStringCS_dtor(&P
 
 // @f4 0x142bc7a20
 namespace ns_atexit_PipboyCompanionService_SettingsVersionKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyCompanionService::SettingsVersionKeySC'
 
 extern char PipboyCompanionService_SettingsVersionKeySC;
 void BSFixedStringCS_dtor(void *object);

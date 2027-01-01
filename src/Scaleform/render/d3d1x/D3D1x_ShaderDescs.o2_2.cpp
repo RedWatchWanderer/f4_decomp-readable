@@ -2095,7 +2095,7 @@ namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL91_FTexTGVertexCxf
 extern const uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL91_FTexTGVertexCxformEAlpha_size;
 extern uint32_t ShaderDesc_FS_D3D1xFL91_FTexTGVertexCxformEAlpha_BinarySize;
 
-// src: reasoned name (dynamic initializer: copies a constant into its global)
+// Original: dynamic initializer for 'Scaleform::Render::D3D1x::ShaderDesc_FS_D3D1xFL91_FTexTGVertexCxformEAlpha'. src: reasoned name (dynamic initializer: copies a constant into its global)
 void InitGlobal()
 {
     ShaderDesc_FS_D3D1xFL91_FTexTGVertexCxformEAlpha_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL91_FTexTGVertexCxformEAlpha_size;
@@ -2460,7 +2460,7 @@ namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL91_FYUVACxformAcEA
 extern const uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL91_FYUVACxformAcEAlpha_size;
 extern uint32_t ShaderDesc_FS_D3D1xFL91_FYUVACxformAcEAlpha_BinarySize;
 
-// src: reasoned name from copying the initial scalar into global storage.
+// Original: dynamic initializer for 'Scaleform::Render::D3D1x::ShaderDesc_FS_D3D1xFL91_FYUVACxformAcEAlpha'. src: reasoned name from copying the initial scalar into global storage.
 void InitializeStoredScalar() {
     ShaderDesc_FS_D3D1xFL91_FYUVACxformAcEAlpha_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL91_FYUVACxformAcEAlpha_size;
 }

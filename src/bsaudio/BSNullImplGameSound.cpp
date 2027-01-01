@@ -176,7 +176,7 @@ extern "C" void BSNullImplGameSound_PlayImpl(Cls* self)
 
 // @f4 0x141af53a0  bsaudio/BSNullImplGameSound.cpp:37
 // src: PDB 1.10.155 name BSNullImplGameSound::PauseImpl.
-struct StateBits
+struct BSNullImplGameSound
 {
     char reserved[0x98];
     unsigned int bits0to6 : 7;
@@ -186,7 +186,7 @@ struct StateBits
 };
 
 // description (ours): (bit 7 = 0, bit 9 = 1 in the flags dword at +0x98)
-void BSNullImplGameSound_PauseImpl(StateBits* state)
+void BSNullImplGameSound_PauseImpl(BSNullImplGameSound* state)
 {
     state->bit9 = 1;
     state->bit7 = 0;

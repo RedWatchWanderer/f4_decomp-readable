@@ -172,7 +172,7 @@ struct PostFlushNotify {
     bool TryAbort();
 };
 
-// src: reasoned; claims the state (0 to 1) atomically; true when this call claimed it. Name unknown.
+// src: reasoned; claims the state (0 to 1) atomically; true when this call claimed it.
 bool PostFlushNotify::TryAbort()
 {
     return _InterlockedCompareExchange(&State, 1, 0) == 0;
@@ -188,7 +188,7 @@ struct PostFlushNotify {
     void Aborted();
 };
 
-// src: reasoned; marks the state done (2) after a full fence. Name unknown.
+// src: reasoned; marks the state done (2) after a full fence.
 void PostFlushNotify::Aborted()
 {
     _mm_mfence();
@@ -1875,15 +1875,17 @@ void* ScalarDeletingDestructor(BSResource::IEntryDB::PostFlushNotify* object, un
 
 // @f4 0x141b6ead0  bsresource/bsresourcelocation.h:137
 // Resource entry database interface; only the queried virtual slot is modelled.
-class BSResourceEntryDB {
+namespace BSResource {
+class Location {
 public:
     virtual void Unused00();
     virtual void Unused08();
     virtual void Unused10();
     virtual int Query(void* key, unsigned int mode, long long* found, char flag, long long value);
 };
+}
 
-int BSResource_Location_CreateStream(BSResourceEntryDB* db, void* apPath, unsigned int arpResult, char abWritable, long long apTraverser)
+int BSResource_Location_CreateStream(BSResource::Location* db, void* apPath, unsigned int arpResult, char abWritable, long long apTraverser)
 {
     long long found = 0;
     if (apPath)

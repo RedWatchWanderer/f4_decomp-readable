@@ -549,10 +549,10 @@ struct ContainerAllocatorFunctor {
 
 struct BSTArrayHeapAllocator;
 
-void MovementStateTweener_DoGetAnimationSpeed(BSTArrayHeapAllocator* allocator)
+float MovementStateTweener_DoGetAnimationSpeed(BSTArrayHeapAllocator* allocator)
 {
     ContainerAllocatorFunctor* functor = *(ContainerAllocatorFunctor**)((uint8_t*)allocator - 8);
-    functor->DoGetAnimationSpeed();
+    return functor->DoGetAnimationSpeed();
 }
 
 // @f4 0x14254dfb0  bspathfinding/MovementStateTweener.cpp:214
@@ -569,10 +569,10 @@ struct VirtualOwner {
 };
 
 // MovementStateTweener_DoGetCurrentSpeed: forwards to the object whose pointer sits just before this sub-object.  src: reasoned name (placeholder kept)
-void MovementStateTweener_DoGetCurrentSpeed(char* self)
+float MovementStateTweener_DoGetCurrentSpeed(char* self)
 {
     VirtualOwner* owner = *(VirtualOwner**)(self - 8);
-    owner->DoGetCurrentSpeed();
+    return owner->DoGetCurrentSpeed();
 }
 
 // @f4 0x14254dfd0  bspathfinding/MovementStateTweener.cpp:221
@@ -1189,7 +1189,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementStateTweener()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementStateTweener
 
 // @f4 0x142c03c20
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementStateTweener'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementStateTweener;
@@ -1200,7 +1200,7 @@ void atexit_autoRegisterMovementStateTweener()
 }
 
 // @f4 0x142c03c30
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementStateTweener::QClassAgentType::typeString'
 
 extern char typeString_MovementStateTweener;
 void BSFixedString_dtor(void *object);

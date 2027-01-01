@@ -3691,7 +3691,7 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-uint64_t TESObjectREFR_Events_SendQuestStage(uint64_t auiQuestFormID, uint64_t ausStageID, uint64_t aucItemID, uint64_t apCallback)
+void TESObjectREFR_Events_SendQuestStage(uint64_t auiQuestFormID, uint64_t ausStageID, uint64_t aucItemID, uint64_t apCallback)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -3709,18 +3709,18 @@ uint64_t TESObjectREFR_Events_SendQuestStage(uint64_t auiQuestFormID, uint64_t a
     localState1.value3 = static_cast<uint16_t>(ausStageID);
     localState1.value4 = static_cast<uint8_t>(aucItemID);
     const uint64_t callResult351 = QSource_TESQuestStageEvent();
-    const uint64_t callResult481 = BSTEventSource_TESQuestStageEvent_Notify(callResult351, reinterpret_cast<uintptr_t>(&localState1));
+    BSTEventSource_TESQuestStageEvent_Notify(callResult351, reinterpret_cast<uintptr_t>(&localState1));
     const uint64_t value12 = localState1.value1;
     if (value12 == 0) {
-        return callResult481;
+        return;
     } else {
         const uint32_t atomicValue631 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value12)->value));
         if (atomicValue631 != 0) {
-            return callResult481;
+            return;
         } else {
             const uint64_t value691 = *reinterpret_cast<const uint64_t*>(value12);
-            const uint64_t callResult771 = reinterpret_cast<IEventCallback*>(value12)->Invoke(1);
-            return callResult771;
+            reinterpret_cast<IEventCallback*>(value12)->Invoke(1);
+            return;
         }
     }
 }
@@ -3934,7 +3934,7 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-uint64_t TESObjectREFR_Events_SendScene(uint64_t auiSceneFormID, uint64_t aeType, uint64_t ausQuestStageID, uint64_t apCallback)
+void TESObjectREFR_Events_SendScene(uint64_t auiSceneFormID, uint64_t aeType, uint64_t ausQuestStageID, uint64_t apCallback)
 {
     struct LocalHelperState1 {
         uint32_t value1;
@@ -3952,18 +3952,18 @@ uint64_t TESObjectREFR_Events_SendScene(uint64_t auiSceneFormID, uint64_t aeType
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value41)->value);
     }
     const uint64_t callResult351 = QSource_TESSceneEvent();
-    const uint64_t callResult481 = BSTEventSource_TESSceneEvent_Notify(callResult351, reinterpret_cast<uintptr_t>(&localState1));
+    BSTEventSource_TESSceneEvent_Notify(callResult351, reinterpret_cast<uintptr_t>(&localState1));
     const uint64_t value42 = localState1.value4;
     if (value42 == 0) {
-        return callResult481;
+        return;
     } else {
         const uint32_t atomicValue631 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value42)->value));
         if (atomicValue631 != 0) {
-            return callResult481;
+            return;
         } else {
             const uint64_t value691 = *reinterpret_cast<const uint64_t*>(value42);
-            const uint64_t callResult771 = reinterpret_cast<IEventCallback*>(value42)->Invoke(1);
-            return callResult771;
+            reinterpret_cast<IEventCallback*>(value42)->Invoke(1);
+            return;
         }
     }
 }
@@ -4009,7 +4009,7 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-uint64_t TESObjectREFR_Events_SendSceneAction(uint64_t auiSceneFormID, uint64_t auiActionID, uint64_t auiQuestFormID, uint64_t auiAliasID, uint64_t ausQuestStageID, uint64_t apCallback)
+void TESObjectREFR_Events_SendSceneAction(uint64_t auiSceneFormID, uint64_t auiActionID, uint64_t auiQuestFormID, uint64_t auiAliasID, uint64_t ausQuestStageID, uint64_t apCallback)
 {
     struct LocalHelperState1 {
         uint32_t value1;
@@ -4031,18 +4031,18 @@ uint64_t TESObjectREFR_Events_SendSceneAction(uint64_t auiSceneFormID, uint64_t 
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value321)->value);
     }
     const uint64_t callResult541 = QSource_TESSceneActionEvent(value321);
-    const uint64_t callResult671 = BSTEventSource_TESSceneActionEvent_Notify(callResult541, reinterpret_cast<uintptr_t>(&localState1));
+    BSTEventSource_TESSceneActionEvent_Notify(callResult541, reinterpret_cast<uintptr_t>(&localState1));
     const uint64_t value62 = localState1.value6;
     if (value62 == 0) {
-        return callResult671;
+        return;
     } else {
         const uint32_t atomicValue821 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value62)->value));
         if (atomicValue821 != 0) {
-            return callResult671;
+            return;
         } else {
             const uint64_t value881 = *reinterpret_cast<const uint64_t*>(value62);
-            const uint64_t callResult961 = reinterpret_cast<IEventCallback*>(value62)->Invoke(1);
-            return callResult961;
+            reinterpret_cast<IEventCallback*>(value62)->Invoke(1);
+            return;
         }
     }
 }
@@ -5284,12 +5284,11 @@ void TESObjectREFR_Events_UnregisterForWaitStopEvent(Object* apSink)
 uint64_t QSource_TESWaitStopEvent();
 uint64_t BSTEventSource_TESWaitStopEvent_Notify(uint64_t, uint64_t);
 
-uint64_t TESObjectREFR_Events_SendWaitStopEvent(uint64_t abInterrupted)
+void TESObjectREFR_Events_SendWaitStopEvent(uint64_t abInterrupted)
 {
     uint8_t outputValue1 = static_cast<uint8_t>(abInterrupted);
     const uint64_t callResult1 = QSource_TESWaitStopEvent();
-    const uint64_t callResult2 = BSTEventSource_TESWaitStopEvent_Notify(callResult1, reinterpret_cast<uintptr_t>(&outputValue1));
-    return callResult2;
+    BSTEventSource_TESWaitStopEvent_Notify(callResult1, reinterpret_cast<uintptr_t>(&outputValue1));
 }
 
 // @f4 0x140438080  shared/tesforms/world/TESObjectREFR_Events.cpp:1725
@@ -5786,12 +5785,11 @@ void TESObjectREFR_Events_UnregisterForOnPlayerFallLongDistance(Object* apSink)
 uint64_t QSource_BGSOnPlayerFallLongDistances();
 uint64_t BSTEventSource_BGSOnPlayerFallLongDistances_Notify(uint64_t, uint64_t);
 
-uint64_t TESObjectREFR_Events_SendOnPlayerFallLongDistance(float afDamage)
+void TESObjectREFR_Events_SendOnPlayerFallLongDistance(float afDamage)
 {
     float outputValue1 = afDamage;
     const uint64_t callResult1 = QSource_BGSOnPlayerFallLongDistances();
-    const uint64_t callResult2 = BSTEventSource_BGSOnPlayerFallLongDistances_Notify(callResult1, reinterpret_cast<uintptr_t>(&outputValue1));
-    return callResult2;
+    BSTEventSource_BGSOnPlayerFallLongDistances_Notify(callResult1, reinterpret_cast<uintptr_t>(&outputValue1));
 }
 
 // @f4 0x140438790  shared/tesforms/world/TESObjectREFR_Events.cpp:1918

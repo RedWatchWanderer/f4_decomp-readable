@@ -2182,12 +2182,12 @@ struct SquaredLengthOwner {
     SquaredLengthSource* source;   // 00
 };
 
-float CombatUtilities_CalculateDistanceSquared_NiPoint3(SquaredLengthSource* source);   // a squared length
+float CombatUtilities_CalculateDistanceSquared_NiPoint3(SquaredLengthSource* source, const NiPoint3&);   // a squared length
 
 // src: the function's name is not known. Returns the square root of CombatUtilities_CalculateDistanceSquared_NiPoint3 for the owner's source.
-float CombatUtilities_CalculateDistance_Actor_NiPoint3(SquaredLengthOwner* owner)
+float CombatUtilities_CalculateDistance_Actor_NiPoint3(SquaredLengthOwner* owner, const NiPoint3& arArg2)
 {
-    return sqrtf(CombatUtilities_CalculateDistanceSquared_NiPoint3(owner->source));
+    return sqrtf(CombatUtilities_CalculateDistanceSquared_NiPoint3(owner->source, arArg2));
 }
 
 // @f4 0x141034950  bscore/bstarrayalg.h:197

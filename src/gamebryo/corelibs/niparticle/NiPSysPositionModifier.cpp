@@ -208,7 +208,7 @@ DispatchObject* NiPSysPositionModifier_ctor(DispatchObject* self)
 }
 
 // @f4 0x141c77030  gamebryo/corelibs/niparticle/NiPSysPositionModifier.cpp:81
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysPositionModifier::Create
 void NiPSysPositionModifier_CreateObject();
 
 void CreateNS_NiPSysPositionModifier_Create(void)

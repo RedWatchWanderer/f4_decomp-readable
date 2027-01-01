@@ -15,13 +15,13 @@ struct __declspec(align(32)) ParamBuffer
     uint64_t unk18;
 };
 
-void hkQuaterniond_setAxisAngle_double(ParamBuffer* params);
+void hkQuaterniond_setAxisAngle_double(ParamBuffer* params, const hkVector4d&, double);
 void* hkRotationd_set(void* arg, ParamBuffer* params);
 
-void hkRotationd_setAxisAngle_double(void* arg)
+void hkRotationd_setAxisAngle_double(void* arg, const hkVector4d& axis, double angle)
 {
     ParamBuffer q;
-    hkQuaterniond_setAxisAngle_double(&q);
+    hkQuaterniond_setAxisAngle_double(&q, axis, angle);
     hkRotationd_set(arg, &q);
 }
 }   // namespace ns_hkRotationd_setAxisAngle_double

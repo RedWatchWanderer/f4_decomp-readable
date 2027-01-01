@@ -445,11 +445,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -532,7 +536,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -690,7 +694,7 @@ bool AlchemyItem::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -1040,13 +1044,13 @@ struct I {
     virtual bool IsMagicItem();
 };
 
-extern void* TESForm_GetFormByNumericID();
+extern void* TESForm_GetFormByNumericID(unsigned int);
 extern char MagicItem_RTTI_Type_Descriptor;
 extern char TESForm_RTTI_Type_Descriptor;
 
-void* MagicItem_GetMagicItemByNumericID()
+void* MagicItem_GetMagicItemByNumericID(unsigned int aiFormID)
 {
-    void* pform = TESForm_GetFormByNumericID();
+    void* pform = TESForm_GetFormByNumericID(aiFormID);
     if (pform) {
         I* p = (I*)pform;
         if (p->IsMagicItem()) {
@@ -3545,18 +3549,18 @@ int GetCostliestEffectFunctor_operator_call(uint8_t* self, void* apItem)
 
 // @f4 0x14007a710  shared/magic/MagicItem.cpp:984
 namespace ns_LargestAreaFunctor_operator_call {
-class Effect;
-extern int32_t EffectItem_GetArea(const Effect* effect);
+class EffectItem;
+extern int32_t EffectItem_GetArea(const EffectItem* effect);
 
 class LargestAreaFunctor {
 public:
     virtual ~LargestAreaFunctor();
-    virtual uint32_t operator()(const Effect* effect);
+    virtual uint32_t operator()(const EffectItem* effect);
     int32_t area;
 };
 
 // src: RTTI for LargestAreaFunctor; retains the largest effect area and continues traversal.
-uint32_t LargestAreaFunctor::operator()(const Effect* apItem)
+uint32_t LargestAreaFunctor::operator()(const EffectItem* apItem)
 {
     int32_t largest = area;
     int32_t current = EffectItem_GetArea(apItem);
@@ -3569,18 +3573,18 @@ uint32_t LargestAreaFunctor::operator()(const Effect* apItem)
 
 // @f4 0x14007a740  shared/magic/MagicItem.cpp:956
 namespace ns_LongestDurationFunctor_operator_call {
-class Effect;
-extern int32_t EffectItem_GetDuration(const Effect* effect);
+class EffectItem;
+extern int32_t EffectItem_GetDuration(const EffectItem* effect);
 
 class LongestDurationFunctor {
 public:
     virtual ~LongestDurationFunctor();
-    virtual uint32_t operator()(const Effect* effect);
+    virtual uint32_t operator()(const EffectItem* effect);
     int32_t duration;
 };
 
 // src: RTTI for LongestDurationFunctor; retains the largest effect duration and continues traversal.
-uint32_t LongestDurationFunctor::operator()(const Effect* apItem)
+uint32_t LongestDurationFunctor::operator()(const EffectItem* apItem)
 {
     int32_t largest = duration;
     int32_t current = EffectItem_GetDuration(apItem);
@@ -4466,13 +4470,13 @@ int Data::QCostOverride()
 }   // namespace ns_MagicItem_Data_QCostOverride
 
 // @f4 0x14007b510  shared/magic/MagicItem.cpp:859
-struct UnkObject {
+struct GetCostliestEffectFunctor {
     uint64_t unk00;
     uint64_t result;
     void* pCostliestItem;
 };
 
-void* GetCostliestEffectFunctor_QCostliestItem(UnkObject* self) {
+void* GetCostliestEffectFunctor_QCostliestItem(GetCostliestEffectFunctor* self) {
     return self->pCostliestItem;
 }
 
@@ -4636,7 +4640,7 @@ void PreloadCountVisitor::VisitModel()
 namespace ns_PreloadModelsVisitor_VisitModel {
 struct ManagerSource;
 struct Manager;
-struct HandledObject;
+struct TESModel;
 
 // The options passed with a request: two 32-bit values and a byte of switches.
 struct BSModelDB_DBTraits_ArgsType
@@ -4654,7 +4658,7 @@ struct BSModelDB_DBTraits_ArgsType
 };
 
 Manager** BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(ManagerSource* a_source);
-void TESModelDB_TESQueuedHandles_AddRequest(Manager* a_manager, HandledObject* a_object, BSModelDB_DBTraits_ArgsType* a_options);
+void TESModelDB_TESQueuedHandles_AddRequest(Manager* a_manager, TESModel* a_object, BSModelDB_DBTraits_ArgsType* a_options);
 
 // Hands an object to the manager reached through the owner's source, with fixed options.
 struct PreloadModelsVisitor
@@ -4662,10 +4666,10 @@ struct PreloadModelsVisitor
 	void* unk00;
 	ManagerSource* pQueued;
 
-	void PreloadModelsVisitor_VisitModel(HandledObject* a_object);
+	void PreloadModelsVisitor_VisitModel(TESModel* a_object);
 };
 
-void PreloadModelsVisitor::PreloadModelsVisitor_VisitModel(HandledObject* apModel)
+void PreloadModelsVisitor::PreloadModelsVisitor_VisitModel(TESModel* apModel)
 {
 	if (apModel)
 	{

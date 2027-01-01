@@ -634,7 +634,7 @@ void ApplyTurbulenceWithinRadius(const NiPSysTurbulenceFieldModifier &modifier,
 }   // namespace ns_NiPSysTurbulenceFieldModifier_UpateNoAttenuation
 
 // @f4 0x141c7ba30  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.cpp:236
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysTurbulenceFieldModifier::Create
 void NiPSysTurbulenceFieldModifier_CreateObject();
 
 void CreateNS_NiPSysTurbulenceFieldModifier_Create(void)

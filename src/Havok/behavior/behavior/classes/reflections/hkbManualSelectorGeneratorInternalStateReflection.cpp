@@ -10,7 +10,7 @@
 
 // @f4 0x141de5360  Havok/behavior/behavior/classes/reflections/hkbManualSelectorGeneratorInternalStateReflection.cpp:71
 namespace ns_finishLoadedObjecthkbManualSelectorGeneratorInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbManualSelectorGeneratorInternalState_vftable;
 
@@ -25,7 +25,7 @@ void finishLoadedObjecthkbManualSelectorGeneratorInternalState(void* p)
 
 // @f4 0x141de5380  Havok/behavior/behavior/classes/reflections/hkbManualSelectorGeneratorInternalStateReflection.cpp:77
 namespace ns_cleanupLoadedObjecthkbManualSelectorGeneratorInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbManualSelectorGeneratorInternalState;
 

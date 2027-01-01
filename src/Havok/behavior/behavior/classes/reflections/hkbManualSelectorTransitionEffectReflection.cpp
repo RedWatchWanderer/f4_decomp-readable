@@ -5,7 +5,7 @@
 #include <stdint.h>
 
 // @f4 0x141de5530  Havok/behavior/behavior/classes/reflections/hkbManualSelectorTransitionEffectReflection.cpp:137
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbManualSelectorTransitionEffect_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -17,7 +17,7 @@ void finishLoadedObjecthkbManualSelectorTransitionEffect(void* apThis)
 
 // @f4 0x141de5550  Havok/behavior/behavior/classes/reflections/hkbManualSelectorTransitionEffectReflection.cpp:143
 namespace ns_cleanupLoadedObjecthkbManualSelectorTransitionEffect {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbManualSelectorTransitionEffect;
 

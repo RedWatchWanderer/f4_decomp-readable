@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 // @f4 0x141df12c0  Havok/physics/physics/classes/reflections/hknpStaticCompoundShapeReflection.cpp:77
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hknpStaticCompoundShape_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -15,7 +15,7 @@ void finishLoadedObjecthknpStaticCompoundShape(void* apThis)
 
 // @f4 0x141df12e0  Havok/physics/physics/classes/reflections/hknpStaticCompoundShapeReflection.cpp:83
 namespace ns_cleanupLoadedObjecthknpStaticCompoundShape {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpStaticCompoundShape;
 

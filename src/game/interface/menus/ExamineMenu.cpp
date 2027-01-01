@@ -182,7 +182,7 @@ void ExamineMenu_VirtualKeyboardDone(char* apData, char* apEnteredText)
 }   // namespace ns_ExamineMenu_VirtualKeyboardDone
 
 // @f4 0x140b19a70  game/interface/menus/ExamineMenu.cpp:846
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched). Original: ExamineMenu::VirtualKeyboardUserCancelled
 
 void ExamineMenu_OnVirtualKeyboardCancel(void* apThis);
 
@@ -7080,7 +7080,7 @@ uint32_t Find_lambda_b4b60dbe(const FormCountArray& arArray, TESForm* const* __r
 // @f4 0x140b2a4e0  bscore/bstarrayalg.h:197
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 
-void Find_lambda_e3bc5ae5(uint64_t * arArray,uint64_t * __restrict arValue,unsigned int aiStartIndex)
+unsigned int Find_lambda_e3bc5ae5(uint64_t * arArray,uint64_t * __restrict arValue,unsigned int aiStartIndex)
 {
   uint64_t entry;
   uint64_t *entry64 = (uint64_t *)&entry;
@@ -7101,6 +7101,7 @@ void Find_lambda_e3bc5ae5(uint64_t * arArray,uint64_t * __restrict arValue,unsig
       aiStartIndex = 1 + aiStartIndex;
     } while (aiStartIndex < *(unsigned int *)(0x2 + arArray));
   }
+  return value1;
 }
 
 // @f4 0x140b2a530  bscore/bstarrayalg.h:197
@@ -10239,12 +10240,16 @@ struct TableEntry {
     uint8_t unk07;
 };
 
-struct FormRecord {
+namespace BGSMod {
+namespace Attachment {
+struct Mod {
     void* unk00;
     void* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
 };
+}
+}
 
 struct Result {
     void* unk00;
@@ -10261,7 +10266,7 @@ struct Context {
     Inner* inner;
 };
 void* BGSObjectInstanceExtra_GetModFromID(uint32_t);
-Result* TESForm_GetFormComponent_2(FormRecord* record, uint32_t type);
+Result* TESForm_GetFormComponent_2(BGSMod::Attachment::Mod* record, uint32_t type);
 void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_aaf486ae(void* target, void* source);
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_7d93f1b6(void* object, void* arFunctor)
@@ -10304,7 +10309,7 @@ scanEntries:
     for (uint32_t index = 0; index < count; ++index)
     {
         TableEntry* entry = &entries[index];
-        FormRecord* record = reinterpret_cast<FormRecord*>(BGSObjectInstanceExtra_GetModFromID(entry->formId));
+        BGSMod::Attachment::Mod* record = reinterpret_cast<BGSMod::Attachment::Mod*>(BGSObjectInstanceExtra_GetModFromID(entry->formId));
         if (record == 0)
             continue;
 
@@ -13321,7 +13326,7 @@ void FUN_keep_TwoValueVisitor(TwoValueVisitor<int>* visitor) { visitor->TwoValue
 
 // @f4 0x140b2f890  game/interface/menus/ExamineMenu.h:142
 namespace ns_ExamineMenu_ComponentBuilderFunctor_operator_call {
-// The event the handler receives.  src: reasoned name
+// The event the handler receives.  src: PDB 1.10.155 (name)
 struct TESForm {
     unsigned char pad00[0x1a];  // 0x00
     uint8_t cFormType;               // 0x1a
@@ -13501,7 +13506,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: ExamineMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *ExamineMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -14360,7 +14365,7 @@ struct ComponentBuilderFunctor
 };
 
 // Resets the array and stores the new value.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void ComponentBuilderFunctor::ResetItems(TESObjectMISC* apObject)
 {
     pObject = apObject;
@@ -14741,7 +14746,7 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Scaleform_GFx_Value_Objec
 void Scaleform_GFx_Value_operator_assign(Value* dst,
                    const Value* src);
 
-// FindFormFunc_Visit: `anonymous namespace'::FindFormFunc::Visit // src: PDB 1.10.155
+// FindFormFunc::Visit: `anonymous namespace'::FindFormFunc::Visit // src: PDB 1.10.155
 void FindFormFunc::Visit(
                    uint32_t idx,
                    const Value* val)
@@ -14946,7 +14951,7 @@ void init_bhkConvert_vHk2BSScaleSC_ExamineMenu()
 // @f4 0x142bcbfb0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -14961,7 +14966,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bcc070
 namespace ns_atexit_InputRepeatHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::InputRepeatHandler'
 
 extern char BSInputEventUser_vftable;
 extern void* InputRepeatHandler;

@@ -2701,13 +2701,17 @@ struct Inner
     uint32_t TagCount;
 };
 
-struct Outer
+namespace Scaleform {
+namespace GFx {
+struct MovieDataDef
 {
     uint8_t unk00[0x40];
     Inner* pData;
 };
+}
+}
 
-uint32_t Scaleform_GFx_MovieDataDef_GetTagCount(Outer* self)
+uint32_t Scaleform_GFx_MovieDataDef_GetTagCount(Scaleform::GFx::MovieDataDef* self)
 {
     return self->pData->TagCount;
 }

@@ -192,14 +192,14 @@ struct Owner;
 // src: reasoned name
 struct Source;
 // src: reasoned name
-struct Settings;
+struct EffectItem;
 // The created object (0xc8 bytes).  src: reasoned name
 struct Created;
 
-Created* SummonCreatureEffect_ctor(void* memory, Owner* owner, Source* source, Settings* settings) throw();
+Created* SummonCreatureEffect_ctor(void* memory, Owner* owner, Source* source, EffectItem* settings) throw();
 
 // Creates the object in allocation context 0x5c.
-Created* SummonCreatureEffect_Instantiate(Owner* apCaster, Source* apSpell, Settings* apEffect)
+Created* SummonCreatureEffect_Instantiate(Owner* apCaster, Source* apSpell, EffectItem* apEffect)
 {
     AllocationContextScope scope(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -2128,13 +2128,13 @@ struct ComparableForm {
     unsigned char cFormType;       // offset 0x1a
 };
 
-struct ComparableItem {
+struct EquippedItem {
     const ComparableForm* pObject;
     const EquippedInstanceData* pInstanceData;
 };
 
 // Form-type comparer for equipped items.  // src: PDB 1.10.155
-__int64 SummonCreatureEffect_lambda_11ed4f80_operator_call(const ComparableItem* self, const ComparableItem* arEquippedItem)
+__int64 SummonCreatureEffect_lambda_11ed4f80_operator_call(const EquippedItem* self, const EquippedItem* arEquippedItem)
 {
     const ComparableForm* form1 = self->pObject;
     const ComparableForm* form2 = arEquippedItem->pObject;
@@ -2238,21 +2238,21 @@ uint64_t ConcreteTempEffectFactory_SummonPlacementEffect_11_dtor(uint64_t self)
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct SummonPlacementEffect {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    SummonPlacementEffect* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_SummonPlacementEffect_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_SummonPlacementEffect_operator_assign(RefCell42a* self, SummonPlacementEffect* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    SummonPlacementEffect* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -2577,13 +2577,13 @@ uint8_t SummonPlacementEffect::SummonPlacementEffect_QAnimationComplete() const
 }   // namespace ns_SummonPlacementEffect_QAnimationComplete
 
 // @f4 0x140c87d30  game/magic/ActiveEffect.h:342
-struct UnkObject {
+struct ActiveEffect {
     uint64_t unk00;
     uint64_t unk08;
     unsigned char HitEffectController[0x20];
 };
 
-void* ActiveEffect_QHitEffectController(UnkObject* self) {
+void* ActiveEffect_QHitEffectController(ActiveEffect* self) {
     return self->HitEffectController;
 }
 
@@ -2947,7 +2947,7 @@ void init_bhkConvert_vHk2BSScaleSC_SummonCreatureEffect()
 // @f4 0x142bd6230
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2962,7 +2962,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd6290
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SummonCreatureEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SummonCreatureEffect()
 {
@@ -2971,7 +2971,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SummonCreat
 
 // @f4 0x142bd62a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SummonCreatureEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SummonCreatureEffect()
 {
@@ -2979,7 +2979,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Summo
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SummonCreatureEffect
 
 // @f4 0x142bd62b0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SummonCreatureEffect()
 {
@@ -2987,7 +2987,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SummonCreatu
 
 // @f4 0x142bd62c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SummonCreatureEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SummonCreatureEffect()
 {
@@ -2996,7 +2996,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SummonCreatureEff
 
 // @f4 0x142bd62d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SummonCreatureEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SummonCreatureEffect()
 {
@@ -3005,7 +3005,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SummonCreature
 
 // @f4 0x142bd62e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SummonCreatureEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SummonCreatureEffect()
 {
@@ -3013,7 +3013,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SummonCreatureEffect
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SummonCreatureEffect
 
 // @f4 0x142bd62f0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PlaceActorTagC'
 
 extern char PlaceActorTagC;
 void BSFixedString_dtor(void *object);

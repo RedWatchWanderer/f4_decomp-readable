@@ -11,7 +11,7 @@
 
 // @f4 0x141de4e10  Havok/behavior/behavior/classes/reflections/hkbLayerGeneratorInternalStateReflection.cpp:71
 namespace ns_finishLoadedObjecthkbLayerGeneratorInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbLayerGeneratorInternalState_vftable;
 
@@ -26,7 +26,7 @@ void finishLoadedObjecthkbLayerGeneratorInternalState(void* p)
 
 // @f4 0x141de4e30  Havok/behavior/behavior/classes/reflections/hkbLayerGeneratorInternalStateReflection.cpp:77
 namespace ns_cleanupLoadedObjecthkbLayerGeneratorInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbLayerGeneratorInternalState;
 

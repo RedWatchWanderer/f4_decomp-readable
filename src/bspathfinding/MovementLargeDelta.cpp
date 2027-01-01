@@ -325,14 +325,16 @@ struct SearchState
     uint32_t eFromDirection;
 };
 
-struct SearchObject
+namespace MovementLargeDelta {
+struct IEnumVisitor
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual int unk10(SearchState* state) = 0;
 };
+}
 
-void MovementLargeDelta_ForEachPossibleFromState(SearchObject* arVisitor)
+void MovementLargeDelta_ForEachPossibleFromState(MovementLargeDelta::IEnumVisitor* arVisitor)
 {
     SearchState fromState = {0, 0};
     int eres = arVisitor->unk10(&fromState);

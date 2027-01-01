@@ -3564,10 +3564,12 @@ namespace GameScript
 namespace ns_GameScript_AnimCallbackMgr_RemoveAllEvents {
 // src: reasoned names for the data copied under the spin lock.
 struct UpdateState;
-struct ReferencedResource;
+namespace BSScript {
+struct Object;
+}
 
 struct BSTSmartPointer_BSScript_Object {
-    ReferencedResource* pPtr;
+    BSScript::Object* pPtr;
 };
 
 struct UpdateBuffer {
@@ -3578,7 +3580,7 @@ struct UpdateBuffer {
     __m128i bounds;
     void* RemovedCallbacks_pCurrHeadPos;
     uint32_t RemovedCallbacks_Size;
-    ReferencedResource* spTargetObj;
+    BSScript::Object* spTargetObj;
 };
 
 struct UpdateTarget {
@@ -3615,9 +3617,9 @@ void BSTObjectArenaScrapAllocBase_ctor(void** allocator);
 void BSTObjectArena_dtor_GameScript(UpdateBuffer* buffer);
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 void BSTScatterTableBase_ConditionalRemoveImpl_AnimationCallbacks(UpdateState** state, UpdateBuffer* buffer);
-void BSScript_Object_IncRef(ReferencedResource* resource);
-int BSScript_Object_DecRef(ReferencedResource* resource);
-void BSScript_Object_dtor(ReferencedResource* resource);
+void BSScript_Object_IncRef(BSScript::Object* resource);
+int BSScript_Object_DecRef(BSScript::Object* resource);
+void BSScript_Object_dtor(BSScript::Object* resource);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initializationState);
 
 class ScopedStateLock {
@@ -3646,7 +3648,7 @@ void UpdateTarget::UpdateResourceState(const BSTSmartPointer_BSScript_Object& ap
     UpdateBuffer functor;
     BSTObjectArenaScrapAllocBase_ctor(&functor.allocator);
     functor.bounds = _mm_setzero_si128();
-    ReferencedResource* incomingResource = apTargetObj.pPtr;
+    BSScript::Object* incomingResource = apTargetObj.pPtr;
     functor.RemovedCallbacks_pHead = nullptr;
     functor.RemovedCallbacks_pCurr = nullptr;
     functor.RemovedCallbacks_pCurrHeadPos = nullptr;
@@ -3661,7 +3663,7 @@ void UpdateTarget::UpdateResourceState(const BSTSmartPointer_BSScript_Object& ap
         BSTScatterTableBase_ConditionalRemoveImpl_AnimationCallbacks(&state, &functor);
     }
 
-    ReferencedResource* resource = functor.spTargetObj;
+    BSScript::Object* resource = functor.spTargetObj;
     if (resource && BSScript_Object_DecRef(resource) == 0) {
         BSScript_Object_dtor(resource);
         if (MemoryManager_Instance_uiinitFence != 2)

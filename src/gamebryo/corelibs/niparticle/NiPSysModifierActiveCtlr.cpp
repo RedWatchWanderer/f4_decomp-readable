@@ -126,7 +126,7 @@ namespace ns_NiPSysModifierActiveCtlr_ctor_char {
 // Particle-system controller that switches a modifier on and off.  src: RTTI
 class NiPSysModifierActiveCtlr {
 public:
-    NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr_ctor_char();
+    NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr_ctor_char(const char* pcModifierName);
 
     const void* const* vtable;
 };
@@ -134,12 +134,12 @@ public:
 extern const void* NiPSysModifierActiveCtlr_vftable[];
 
 // NiPSysModifierBoolCtlr constructor.
-void NiPSysModifierBoolCtlr_ctor_char(NiPSysModifierActiveCtlr* controller);
+void NiPSysModifierBoolCtlr_ctor_char(NiPSysModifierActiveCtlr* controller, const char*);
 
 // Constructor: builds the bool-controller base, then installs this class's vtable.
-NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr::NiPSysModifierActiveCtlr_ctor_char()
+NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr::NiPSysModifierActiveCtlr_ctor_char(const char* pcModifierName)
 {
-    NiPSysModifierBoolCtlr_ctor_char(this);
+    NiPSysModifierBoolCtlr_ctor_char(this, pcModifierName);
     vtable = NiPSysModifierActiveCtlr_vftable;
     return this;
 }

@@ -60,31 +60,24 @@ hkbSetWorldFromModelModifier::hkbSetWorldFromModelModifier() throw()
 // @f4 0x141ef5d70  Havok/behavior/behavior/modifier/setworldfrommodel/hkbSetWorldFromModelModifier.cpp:24
 namespace ns_hkbSetWorldFromModelModifier_ctor_2 {
 struct hkbSetWorldFromModelModifier;
-struct Object2;
 
 struct hkbSetWorldFromModelModifier
 {
-    uint8_t pad0[0x50];
-    unsigned char m_enable; // +0x50
-    uint8_t pad51[0xf];
-    unsigned char m60; // +0x60
+    void* m0;
+    char pad08[0x48];
+    unsigned char m_enable;
+    char pad51[0xf];
+    unsigned char m60;
+    char pad61[0x7];
 };
 
-struct Object2
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x48];
-    unsigned char m_enable; // +0x50
-    uint8_t pad51[0xf];
-    unsigned char m60; // +0x60
-};
 
 extern unsigned char hkbModifier_vftable[];
 extern unsigned char hkbSetWorldFromModelModifier_vftable[];
 void hkString_memCpy(void*, void*, int);
 void hkbNode_ctor(void*, void*);
 
-void* hkbSetWorldFromModelModifier_ctor(Object2* apArg1, hkbSetWorldFromModelModifier* that)
+void* hkbSetWorldFromModelModifier_ctor(hkbSetWorldFromModelModifier* apArg1, hkbSetWorldFromModelModifier* that)
 {
     hkbNode_ctor(apArg1, that);
     apArg1->m0 = hkbModifier_vftable;

@@ -1352,7 +1352,7 @@ struct hkCustomAttributes;
 
 extern const unsigned char hkbIntVariableSequencedDataClass_Members[];
 extern const unsigned char hkbIntVariableSequencedData_Default[];
-extern unsigned char hkbIntVariableSequencedDataClass[];
+extern hkClass hkbIntVariableSequencedDataClass;
 extern unsigned char hkbSequencedDataClass[];
 
 // hkClass::hkClass  // src: PDB 1.10.155
@@ -1376,7 +1376,7 @@ extern "C" hkClass* hkClass_ctor(
 void init_hkbIntVariableSequencedDataClass()
 {
     hkClass_ctor(
-        (hkClass*)hkbIntVariableSequencedDataClass,
+        &hkbIntVariableSequencedDataClass,
         "hkbIntVariableSequencedData",
         (const hkClass*)hkbSequencedDataClass,
         40,

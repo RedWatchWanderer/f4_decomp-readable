@@ -264,13 +264,13 @@ struct LightShape {
     float m_fDimmer;
 };
 
-struct LightVolume;
+struct BSShadowFrustumLight;
 struct LightMethods {
     void *baseMethods[4];
-    void (*GetProjection)(LightVolume *, unsigned, StoredMatrix *);
+    void (*GetProjection)(BSShadowFrustumLight *, unsigned, StoredMatrix *);
 };
 
-struct LightVolume {
+struct BSShadowFrustumLight {
     const LightMethods *methods;
     char sceneData[0x88];
     __m128 position;
@@ -314,7 +314,7 @@ struct ClipVolume {
     ScatterPlane m_akCullingPlanes[6];
     unsigned m_uiActivePlanes, m_uiBasePlaneStates;
 };
-extern void BSShadowLight_QClipPlanes(LightVolume *, unsigned, ClipVolume *);
+extern void BSShadowLight_QClipPlanes(BSShadowFrustumLight *, unsigned, ClipVolume *);
 
 static inline DrawState &drawState() {
     return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
@@ -328,7 +328,7 @@ struct LightParameters {
     ShaderVector projected[4], VLSAttenuationScale, transform[4], LightColor;
 };
 
-void ImageSpaceEffectVLSLight_SetShadowLight(LightParameters *out, LightVolume *light) {
+void ImageSpaceEffectVLSLight_SetShadowLight(LightParameters *out, BSShadowFrustumLight *light) {
     StoredMatrix storage;
     light->methods->GetProjection(light, 0, &storage);
     StoredMatrix projected;

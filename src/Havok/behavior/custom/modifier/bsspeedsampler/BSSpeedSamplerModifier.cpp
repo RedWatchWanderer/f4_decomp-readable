@@ -57,7 +57,7 @@ extern "C" char BSSpeedSamplerModifier_vftable[];
 // Initialises the base modifier.  src: reasoned name
 extern "C" void hkbNode_ctor_hkFinishLoadedObjectFlag(void* aSelf, int a2);
 
-// The mode passed by value.  src: reasoned name
+// The mode passed by value.  src: PDB 1.10.155 (name)
 struct hkFinishLoadedObjectFlag
 {
     int m_finishing;  // 0x00
@@ -201,7 +201,6 @@ void BSSpeedSamplerModifier::update(const hkbContext& arContext, float afTimeste
 // @f4 0x141f75ce0  Havok/behavior/custom/modifier/bsspeedsampler/BSSpeedSamplerModifier.cpp:54
 namespace ns_BSSpeedSamplerModifier_ctor_2 {
 struct BSSpeedSamplerModifier;
-struct Arg1;
 
 struct BSSpeedSamplerModifier
 {
@@ -217,22 +216,12 @@ struct BSSpeedSamplerModifier
 	unsigned int m_speedOut;
 };
 
-struct Arg1
-{
-	char pad00[0x50];
-	unsigned char m_enable;
-	char pad51[0x7];
-	unsigned int m_state;
-	unsigned int m_direction;
-	unsigned int m_goalSpeed;
-	unsigned int m_speedOut;
-};
 
 extern void* hkbModifier_vftable[];
 extern void* BSSpeedSamplerModifier_vftable[];
 void hkbNode_ctor();
 
-BSSpeedSamplerModifier* BSSpeedSamplerModifier_ctor(BSSpeedSamplerModifier* apThis, Arg1* mod)
+BSSpeedSamplerModifier* BSSpeedSamplerModifier_ctor(BSSpeedSamplerModifier* apThis, BSSpeedSamplerModifier* mod)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;

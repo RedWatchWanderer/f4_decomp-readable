@@ -925,7 +925,7 @@ void init_autoRegisterMovementMessageWarpToMultiple()
 
 // @f4 0x142c03180
 namespace ns_atexit_autoRegisterMovementMessageWarpToMultiple {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementMessageWarpToMultiple'
 
 extern char IBSTCreator_MovementMessage_vftable;
 extern void* autoRegisterMovementMessageWarpToMultiple;

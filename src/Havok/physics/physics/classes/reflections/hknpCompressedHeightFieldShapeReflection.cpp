@@ -10,7 +10,7 @@
 #include <stddef.h>
 
 // @f4 0x141e05020  Havok/physics/physics/classes/reflections/hknpCompressedHeightFieldShapeReflection.cpp:71
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hknpCompressedHeightFieldShape_ctor(void* apThis);
 
@@ -22,7 +22,7 @@ void finishLoadedObjecthknpCompressedHeightFieldShape(void* apThis)
 
 // @f4 0x141e05040  Havok/physics/physics/classes/reflections/hknpCompressedHeightFieldShapeReflection.cpp:77
 namespace ns_cleanupLoadedObjecthknpCompressedHeightFieldShape {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpCompressedHeightFieldShape;
 

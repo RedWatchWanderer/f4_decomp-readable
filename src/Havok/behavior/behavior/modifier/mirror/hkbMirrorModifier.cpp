@@ -42,7 +42,6 @@ void* hkbMirrorModifier_ctor(hkbMirrorModifier* apArg1)
 // @f4 0x141eef3c0  Havok/behavior/behavior/modifier/mirror/hkbMirrorModifier.cpp:25
 namespace ns_hkbMirrorModifier_ctor_2 {
 struct hkbMirrorModifier;
-struct Object2;
 
 struct hkbMirrorModifier
 {
@@ -53,19 +52,12 @@ struct hkbMirrorModifier
     unsigned char m_isAdditive; // +0x58
 };
 
-struct Object2
-{
-    uint8_t pad0[0x50];
-    unsigned char m_enable; // +0x50
-    uint8_t pad51[0x7];
-    unsigned char m_isAdditive; // +0x58
-};
 
 extern unsigned char hkbModifier_vftable[];
 extern unsigned char hkbMirrorModifier_vftable[];
 void hkbNode_ctor(void*, void*);
 
-void* hkbMirrorModifier_ctor_2(hkbMirrorModifier* apArg1, Object2* mod)
+void* hkbMirrorModifier_ctor_2(hkbMirrorModifier* apArg1, hkbMirrorModifier* mod)
 {
     hkbNode_ctor(apArg1, mod);
     apArg1->m0 = hkbModifier_vftable;
@@ -201,7 +193,7 @@ hkbMirrorModifier::hkbMirrorModifier(hkFinishLoadedObjectFlag f)
 
 // @f4 0x141eef580  Havok/behavior/behavior/modifier/mirror/hkbMirrorModifier.h:21
 namespace ns_hkbMirrorModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

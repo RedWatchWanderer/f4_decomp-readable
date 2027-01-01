@@ -106,7 +106,7 @@ public:
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
     PairBinaryStream* m_pkIstr;   // 398
     PairBinaryStream* m_pkOstr;  // 3A0
@@ -114,14 +114,14 @@ struct PairStream {
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
     PairBinaryStream* input = stream.m_pkIstr;
     input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.m_pkOstr;
     reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
@@ -148,11 +148,11 @@ struct NiPSysCylinderEmitterView {
     float m_fEmitterHeight;  // 7C
 };
 
-void NiPSysVolumeEmitter_SaveBinary(NiPSysCylinderEmitterView* object, PairStream& stream);  // the base class's SaveBinary
+void NiPSysVolumeEmitter_SaveBinary(NiPSysCylinderEmitterView* object, NiStream& stream);  // the base class's SaveBinary
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by NiPSysCylinderEmitter) and RTTI. Streams the base part, then
 // the fields at +0x78 and +0x7C.
-void SaveBinary(NiPSysCylinderEmitterView* object, PairStream& kStream)
+void SaveBinary(NiPSysCylinderEmitterView* object, NiStream& kStream)
 {
     NiPSysVolumeEmitter_SaveBinary(object, kStream);
     PairSaveBinary(kStream, object->m_fEmitterRadius);
@@ -243,7 +243,7 @@ NiPSysCylinderEmitter* NiPSysCylinderEmitter_ctor(NiPSysCylinderEmitter* self)
 }   // namespace ns_NiPSysCylinderEmitter_ctor
 
 // @f4 0x141c627f0  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:89
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysCylinderEmitter::Create
 void NiPSysCylinderEmitter_CreateObject();
 
 void CreateNS_NiPSysCylinderEmitter_Create(void)

@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 // @f4 0x141df15e0  Havok/physics/physics/classes/reflections/hknpConvexShapeReflection.cpp:71
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hknpConvexShape_ctor(void* apThis);
 
@@ -15,7 +15,7 @@ void finishLoadedObjecthknpConvexShape(void* apThis)
 
 // @f4 0x141df1600  Havok/physics/physics/classes/reflections/hknpConvexShapeReflection.cpp:77
 namespace ns_cleanupLoadedObjecthknpConvexShape {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpConvexShape;
 

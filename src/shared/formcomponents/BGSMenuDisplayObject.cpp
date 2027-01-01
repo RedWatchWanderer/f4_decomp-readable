@@ -36,13 +36,13 @@ void ConstructBaseFormComponent_140142110(BaseFormComponent* object)
 }   // namespace ns_BGSMenuDisplayObject_dtor
 
 // @f4 0x140142130  shared/formcomponents/BGSMenuDisplayObject.cpp:45
-struct Self140142130 {
+struct BGSMenuDisplayObject {
     long long unk00;
     long long pMenuDispObject;
 };
 
 // src: reasoned — clear a qword field at offset 8
-void BGSMenuDisplayObject_InitializeDataComponent(Self140142130* self)
+void BGSMenuDisplayObject_InitializeDataComponent(BGSMenuDisplayObject* self)
 {
     self->pMenuDispObject = 0;
 }
@@ -331,7 +331,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMenuDisplayObject(v
 
 // @f4 0x142b57390
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMenuDisplayObject {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMenuDisplayObject()
 {
@@ -339,7 +339,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMenuDisp
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMenuDisplayObject
 
 // @f4 0x142b573a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMenuDisplayObject()
 {

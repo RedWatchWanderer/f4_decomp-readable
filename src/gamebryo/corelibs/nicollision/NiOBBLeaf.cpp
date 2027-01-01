@@ -536,13 +536,15 @@ struct Components
     float z;
 };
 
-struct ParameterBlock
+struct NiPick {
+struct Record
 {
     unsigned char header[0x14];
     Components m_normal;
 };
+};
 
-void NiPick_Record_SetNormal(ParameterBlock* block, const Components& normal)
+void NiPick_Record_SetNormal(NiPick::Record* block, const Components& normal)
 {
     block->m_normal = normal;
 }

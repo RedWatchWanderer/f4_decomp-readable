@@ -428,12 +428,12 @@ namespace ns_NiTransformController_InterpolatorIsCorrectType {
 struct NiTransformController {
     uint64_t unk00;  // 00
 
-    void NiTransformController_InterpolatorIsCorrectType(NiInterpolator* a_object);
+    bool NiTransformController_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void NiTransformController::NiTransformController_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
+bool NiTransformController::NiTransformController_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
 {
-    pkInterpolator->IsTransformValueSupported();
+    return pkInterpolator->IsTransformValueSupported();
 }
 }   // namespace ns_NiTransformController_InterpolatorIsCorrectType
 
@@ -768,7 +768,7 @@ struct NiTransformInterpolator {
     void SetPoseRotate(const uint32_t* words);
 };
 
-// Copies the four words and refreshes the target when one is set.  src: reasoned name
+// Copies the four words and refreshes the target when one is set.  src: PDB 1.10.155 (name)
 void NiTransformInterpolator::SetPoseRotate(const uint32_t* words)
 {
     m_kTransformValue_m_kRotate_m_fW = words[0];

@@ -184,7 +184,7 @@ void init_DEG_75_BSHavokPCH()
 extern float DEG_1_BSHavokPCH;
 extern float DEG_90_BSHavokPCH;
 
-// src: reasoned name; dynamic initializer computing a scaled global from another global.
+// Original: dynamic initializer for 'DEG_90'. src: reasoned name; dynamic initializer computing a scaled global from another global.
 void InitScaledGlobal()
 {
     DEG_90_BSHavokPCH = 90.0f * DEG_1_BSHavokPCH;
@@ -227,7 +227,7 @@ void init_bhkConvert_vHk2BSScaleSC_BSHavokPCH()
 }
 
 // @f4 0x142c008c0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Generic_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Generic_object;
@@ -238,7 +238,7 @@ void atexit_std_Error_objects_int_Generic_object_BSHavokPCH()
 }
 
 // @f4 0x142c008d0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Iostream_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Iostream_object;
@@ -249,7 +249,7 @@ void atexit_std_Error_objects_int_Iostream_object_BSHavokPCH()
 }
 
 // @f4 0x142c008e0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_System_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_System_object;

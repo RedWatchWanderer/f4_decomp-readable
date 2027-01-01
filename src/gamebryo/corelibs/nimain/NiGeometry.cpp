@@ -1455,10 +1455,10 @@ struct NiGeometry {
     NiProperty* secondaryProperty;
 };
 
-struct BinaryStream;
-extern void NiObjectNET_PostLinkObject(NiGeometry*, BinaryStream*);
+struct NiStream;
+extern void NiObjectNET_PostLinkObject(NiGeometry*, NiStream*);
 
-void NiGeometry_PostLinkObject(NiGeometry* geometry, BinaryStream* kStream)
+void NiGeometry_PostLinkObject(NiGeometry* geometry, NiStream* kStream)
 {
     NiObjectNET_PostLinkObject(geometry, kStream);
 
@@ -2193,7 +2193,7 @@ struct NiGeometry {
     unsigned short GetVertexCount() const;
 };
 
-// src: reasoned; the inner 16-bit value. Name unknown.
+// src: reasoned; the inner 16-bit value.
 unsigned short NiGeometry::GetVertexCount() const
 {
     return m_spModelData->m_usVertices;

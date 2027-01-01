@@ -652,7 +652,7 @@ uint64_t * BSSubIndexTriShape_ctor(uint64_t *self)
 }
 
 // @f4 0x141cd5440  bsmain/BSSubIndexTriShape.cpp:128
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSSubIndexTriShape::Create
 void BSSubIndexTriShape_CreateObject();
 
 void CreateNS_BSSubIndexTriShape_Create(void)

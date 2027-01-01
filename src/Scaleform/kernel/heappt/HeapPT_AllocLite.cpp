@@ -1517,15 +1517,19 @@ void AllocLite::SizeAccessor::SetChild(DualTNode* n, unsigned __int64 i, DualTNo
 }   // namespace ns_Scaleform_HeapPT_AllocLite_SizeAccessor_SetChild
 
 // @f4 0x142122140  Scaleform/kernel/heappt/HeapPT_AllocLite.h:120
-struct Obj
+namespace Scaleform {
+namespace HeapPT {
+struct DualTNode
 {
     char pad[40];
-    __int64 f;
+    __int64 AddrParent;
 };
+}
+}
 
-void Scaleform_HeapPT_AllocLite_AddrAccessor_SetParent(Obj* p, __int64 v)
+void Scaleform_HeapPT_AllocLite_AddrAccessor_SetParent(Scaleform::HeapPT::DualTNode* p, __int64 v)
 {
-    p->f = v;
+    p->AddrParent = v;
 }
 
 // @f4 0x142122150  Scaleform/kernel/heappt/HeapPT_AllocLite.h:104
@@ -2254,21 +2258,21 @@ void AllocLite::visitUnusedInTree(const DualTNode* root, Heap::SegVisitor* visit
 }   // namespace ns_Scaleform_HeapPT_AllocLite_visitUnusedInTree
 
 // @f4 0x1421227a0  Scaleform/kernel/heappt/HeapPT_AllocLite.cpp:430
-struct ShiftArg {
+struct Scaleform_HeapPT_AllocLite {
     uint64_t MinShift;
 };
 
-struct RangeSource {
+struct Scaleform_HeapPT_DualTNode {
     uint8_t unk00[0x48];
     uint64_t Size;
 };
 
-struct RangeTarget {
+struct Scaleform_Heap_SegVisitor {
     virtual void unk00() = 0;
     virtual void Visit(uint32_t first, uint32_t second, void* begin, uint64_t length) = 0;
 };
 
-void Scaleform_HeapPT_AllocLite_visitUnusedNode(ShiftArg* shiftArg, RangeSource* source, RangeTarget* target, uint32_t first)
+void Scaleform_HeapPT_AllocLite_visitUnusedNode(Scaleform_HeapPT_AllocLite* shiftArg, Scaleform_HeapPT_DualTNode* source, Scaleform_Heap_SegVisitor* target, uint32_t first)
 {
     uint64_t shift = shiftArg->MinShift;
     uint64_t base = (uint64_t)source;

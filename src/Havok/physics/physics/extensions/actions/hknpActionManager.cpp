@@ -613,7 +613,7 @@ void hknpActionManagerEx::onBodyDestroyed(hknpWorld* world, hknpBodyId bodyId)
 }   // namespace ns_hknpActionManagerEx_onBodyDestroyed
 
 // @f4 0x1414d5950  Havok/physics/physics/extensions/actions/hknpActionManager.cpp:172
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: (anonymous namespace)::hknpActionManagerEx::onWorldDestroyed
 void hknpActionManagerEx_unsubscribeFromWorld();
 
 void hknpActionManagerEx_onWorldDestroyed(void)
@@ -1554,7 +1554,7 @@ struct LocalHkRefPtr {
     hkReferencedObject* object;
 };
 
-// src: reasoned name (drops the reference and clears the pointer)
+// Original: hkRefPtr<hknpAction>::scalar deleting destructor. src: reasoned name (drops the reference and clears the pointer)
 LocalHkRefPtr& LocalHkRefPtr::Clear()
 {
     if (object)
@@ -1927,7 +1927,7 @@ struct hknpWorld
 };
 
 // Rebuilds the sub-object and returns the masked flags.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 unsigned int hknpWorld::getBodyCapacity()
 {
     struct SubHandle { void* m_pSub; };

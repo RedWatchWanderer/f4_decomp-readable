@@ -38,7 +38,7 @@ void hkaNpRagdollPenetrationDetector_BonePenetration_dtor()
 }
 
 // @f4 0x141e1a200  Havok/animation/physicsbridge/penetration/hkaNpRagdollPenetrationDetector.cpp:50
-struct IntArrayOwner
+struct hkaNpRagdollPenetrationDetector
 {
     char unk00[0x28];
     int* m_boneStates_m_data;
@@ -47,7 +47,7 @@ struct IntArrayOwner
     uint8_t m_ragdollIsOut;
 };
 
-void hkaNpRagdollPenetrationDetector_resetBoneStates(IntArrayOwner* owner)
+void hkaNpRagdollPenetrationDetector_resetBoneStates(hkaNpRagdollPenetrationDetector* owner)
 {
     int index = 0;
     if (owner->m_boneStates_m_size > 0) {

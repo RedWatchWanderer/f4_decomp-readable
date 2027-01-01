@@ -10,7 +10,7 @@
 
 // @f4 0x141df7f90  Havok/cloth/cloth/classes/reflections/hclBufferDefinitionReflection.cpp:100
 namespace ns_finishLoadedObjecthclBufferDefinition {
-// Same code as 0x141df8ec0 (matched). Original name unknown.
+// Same code as 0x141df8ec0 (matched).
 
 uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
 
@@ -27,7 +27,7 @@ void finishLoadedObjecthclBufferDefinition(uint64_t p)
 
 // @f4 0x141df7fc0  Havok/cloth/cloth/classes/reflections/hclBufferDefinitionReflection.cpp:106
 namespace ns_cleanupLoadedObjecthclBufferDefinition {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclBufferDefinition;
 
@@ -58,7 +58,7 @@ struct TempDefinition {
     char storage[0x40]; // +0x10
 };
 
-// Produces the vtable pointer the class registration stores.  src: reasoned name
+// Produces the vtable pointer the class registration stores.  src: PDB 1.10.155 (name)
 void* getVtablehclBufferDefinition()
 {
     TempDefinition u;

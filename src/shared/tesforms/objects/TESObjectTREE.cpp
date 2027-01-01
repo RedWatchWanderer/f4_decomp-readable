@@ -197,11 +197,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -284,7 +288,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -407,7 +411,7 @@ bool TESObjectTREE::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -1131,12 +1135,12 @@ float TESObjectTREE_QBranchFlexibility(const layout::TESObjectTREE* record)
 }
 
 // @f4 0x140347f50  shared/tesforms/objects/TESObjectTREE.h:47
-struct Obj {
+struct TESObjectTREE {
     char m_pad_0x0[0xd8];
     float Data_fTrunkFlexibility;
 };
 
-float TESObjectTREE_QTrunkFlexibility(Obj* self) { return self->Data_fTrunkFlexibility; }
+float TESObjectTREE_QTrunkFlexibility(TESObjectTREE* self) { return self->Data_fTrunkFlexibility; }
 
 // @f4 0x1429c6520  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESObjectTREE[];

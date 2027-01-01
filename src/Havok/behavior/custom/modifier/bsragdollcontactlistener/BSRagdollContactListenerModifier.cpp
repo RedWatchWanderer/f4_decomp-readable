@@ -64,7 +64,7 @@ extern "C" char BSRagdollContactListenerModifier_vftable[];
 // The base node constructor.  src: traced callee
 extern "C" void hkbNode_ctor_hkFinishLoadedObjectFlag(void* self, int nArg);
 
-// The constructor argument record.  src: reasoned name
+// The constructor argument record.  src: PDB 1.10.155 (name)
 struct hkFinishLoadedObjectFlag {
     int m_finishing;   // +0x00
 };

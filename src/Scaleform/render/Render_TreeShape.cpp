@@ -1320,7 +1320,9 @@ uint64_t Scaleform_Render_TreeCacheShape_GetNodeData(int64_t self)
 }
 
 // @f4 0x1421e1150  Scaleform/render/Render_TreeCacheNode.h:311
-struct TargetObject {
+namespace Scaleform {
+namespace Render {
+struct TreeCacheNode {
     void* field00;
     void* field08;
     void* field10;
@@ -1329,8 +1331,10 @@ struct TargetObject {
     void* pRenderer2D;
     void* pParent;
 };
+}
+}
 
-void* Scaleform_Render_TreeCacheNode_GetParent(TargetObject* self) { return self->pParent; }
+void* Scaleform_Render_TreeCacheNode_GetParent(Scaleform::Render::TreeCacheNode* self) { return self->pParent; }
 
 // @f4 0x1421e1160  Scaleform/render/Renderer2DImpl.h:113
 namespace ns_Scaleform_Render_Renderer2DImpl_GetPrimitiveFillManager {

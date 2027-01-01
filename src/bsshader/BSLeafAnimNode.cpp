@@ -213,7 +213,7 @@ struct LeafAnimCamera {
 };
 
 // src: modding community (NiUpdateData-style argument: its camera at +0x18, a flag at +0x11C)
-struct LeafAnimUpdateData {
+struct NiCullingProcess {
     uint8_t unk000[0x18];
     LeafAnimCamera* m_pkCamera;  // 18
     uint8_t unk020[0x11c - 0x20];
@@ -224,18 +224,18 @@ extern bool BSFadeNode_bFadeEnabled;  // leaf animation enabled
 extern int BSFadeNode_iFadeCounter;   // the value the node takes after an update
 
 // src: RTTI (.?AVBSLeafAnimNode@@, a NiNode); fields from this function
-struct LeafAnimNodeView {
+struct BSLeafAnimNode {
     uint8_t unk000[0x1b0];
     int iFrameCounter;  // 1B0
 };
 
-void BSFadeNode_ComputeFadeAmount(LeafAnimNodeView* node, const LeafAnimBound* bound, float* amount);  // how strongly the camera affects the node
-void BSFadeNode_DetermineMeshLODLevel(LeafAnimNodeView* node, float amount);                             // applies it
-void BSFadeNode_OnVisible_NiCullingProcess(LeafAnimNodeView* node, LeafAnimUpdateData* data);         // the base class's version of this slot
+void BSFadeNode_ComputeFadeAmount(BSLeafAnimNode* node, const LeafAnimBound* bound, float* amount);  // how strongly the camera affects the node
+void BSFadeNode_DetermineMeshLODLevel(BSLeafAnimNode* node, float amount);                             // applies it
+void BSFadeNode_OnVisible_NiCullingProcess(BSLeafAnimNode* node, NiCullingProcess* data);         // the base class's version of this slot
 
 // src: RTTI (slot 57 of BSLeafAnimNode's vtable). When leaf animation is on and
 // the update asks for it, feeds the camera's position and radius to the node's animation, then runs the base slot.
-void BSLeafAnimNode_OnVisible(LeafAnimNodeView* node, LeafAnimUpdateData* arCuller)
+void BSLeafAnimNode_OnVisible(BSLeafAnimNode* node, NiCullingProcess* arCuller)
 {
     if (BSFadeNode_bFadeEnabled && arCuller->m_bCameraRelatedUpdates) {
         LeafAnimCamera* camera = arCuller->m_pkCamera;

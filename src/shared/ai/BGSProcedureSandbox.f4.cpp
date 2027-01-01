@@ -2126,8 +2126,8 @@ namespace BGSSandbox {
 }
 class SandBoxTarget {
 public:
-    ObjectRefHandle hTarget; // name inferred
-    BGSSandbox::PROCEDURE eProcedure; // name inferred
+    ObjectRefHandle hTarget; // src: PDB 1.10.155 (name)
+    BGSSandbox::PROCEDURE eProcedure; // src: PDB 1.10.155 (name)
     int iBaseScore; // meaning unknown
     unsigned int iFurnitureIndex; // meaning unknown
     unsigned int iCachedScore; // meaning unknown

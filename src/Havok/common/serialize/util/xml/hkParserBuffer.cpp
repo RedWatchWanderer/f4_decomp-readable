@@ -255,7 +255,7 @@ int hkParserBuffer::read(int size)
 }   // namespace ns_hkParserBuffer_read
 
 // @f4 0x141941cd0  Havok/common/serialize/util/xml/hkParserBuffer.cpp:75
-struct BufferState {
+struct hkParserBuffer {
     uint8_t unk00[0x14];
     int32_t m_lexemeStart;
     uint8_t* end;
@@ -265,7 +265,7 @@ struct BufferState {
     uint32_t m_col;
 };
 
-void hkParserBuffer_lexemeCommit(BufferState* state)
+void hkParserBuffer_lexemeCommit(hkParserBuffer* state)
 {
     uint8_t* end = state->end;
     for (uint8_t* current = state->m_buffer_m_data + state->m_lexemeStart; current < end; ++current)

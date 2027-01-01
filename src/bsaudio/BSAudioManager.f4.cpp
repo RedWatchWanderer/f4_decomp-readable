@@ -34,9 +34,6 @@
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSIAudioEffectChain.h"
 #include "shared/BSTListHeapAllocator.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/Sound.h"
 #include "types/BSGameSound.h"
 #include "types/BSMultisound.h"
@@ -50,6 +47,7 @@
 #include "types/BSAudio.h"
 #include "types/BSNullImplAudio.h"
 #include "enums/SOUND_MSG.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x141ac96b0  bsaudio/BSAudioManager.cpp:4425
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -2742,6 +2740,7 @@ void BSAudioManager::StopAudioThread()
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSAudioManager_GetFromCache {
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
@@ -3058,6 +3057,7 @@ BSGameSound* BSAudioManager::GetFromCache(unsigned __int64 auiSoundHash, unsigne
 
 // @f4 0x141ad2d50  bsaudio/BSAudioManager.cpp:1975
 namespace ns_BSAudioManager_ClearCache {
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 enum MEM_CONTEXT
 {
 };
@@ -3228,6 +3228,14 @@ void BSAudioManager::ClearCache()
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSAudioManager_GetMultisoundHandle {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
@@ -4029,6 +4037,7 @@ BSContainer::ForEachResult lambda_1c3be51a521af226b955b19dcd9141ec::operator()(
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIREFOBJECT_SPECIAL_MEMBERS")
 namespace ns_BSAudioManager_lambda_037b8cc2_operator_call {
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
@@ -4737,76 +4746,7 @@ template void BSTScatterTableBase<SeekTraits>::KillTable<SeekFunction>(SeekFunct
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x141adaaa0  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_NiPoint3_NoOpPreviousValueFunctor {
-
-struct BSTScatterTableEntry_NiAVObject_ptr_NiPoint3 {
-    const void* Key;
-    NiPoint3 Value;
-    uint32_t unk14;
-    BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* pNext;
-
-    BSTScatterTableEntry_NiAVObject_ptr_NiPoint3(const void* newKey, const NiPoint3& newVal, BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* nextEntry)
-        : Key(newKey), Value(newVal), pNext(nextEntry) {}
-};
-
-struct BSTScatterTableKernel;
-extern "C" BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* BSTScatterTableKernel_GetNewEntry_NiAVObject_NiPoint3(BSTScatterTableKernel* table, BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* entries);
-extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* pTerminator;
-
-    bool SetAt(BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* entries, uint32_t hash, const void* const* key, const NiPoint3* val);
-};
-
-// src: PC_PDB_2019 0x141adaaa0
-bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* entries, uint32_t auiHashValue, const void* const* aKey, const NiPoint3* aValue) {
-    bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* phead = &entries[auiHashValue & (uiSize - 1)];
-        if (!phead->pNext) {
-            new (phead) BSTScatterTableEntry_NiAVObject_ptr_NiPoint3(*aKey, *aValue, pTerminator);
-            --uiFree;
-            result = true;
-        } else {
-            BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* cur = phead;
-            do {
-                if (cur->Key == *aKey) {
-                    cur->Value = *aValue;
-                    result = true;
-                    break;
-                }
-                cur = cur->pNext;
-            } while (cur != pTerminator);
-            if (!result) {
-                BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* freeEntry = BSTScatterTableKernel_GetNewEntry_NiAVObject_NiPoint3(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, reinterpret_cast<uint64_t>(phead->Key), 0);
-                    BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* pcoll = &entries[existingHash & (uiSize - 1)];
-                    if (phead == pcoll) {
-                        new (freeEntry) BSTScatterTableEntry_NiAVObject_ptr_NiPoint3(*aKey, *aValue, phead->pNext);
-                        phead->pNext = freeEntry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_NiAVObject_ptr_NiPoint3), phead, sizeof(BSTScatterTableEntry_NiAVObject_ptr_NiPoint3));
-                        pcoll->pNext = freeEntry;
-                        new (phead) BSTScatterTableEntry_NiAVObject_ptr_NiPoint3(*aKey, *aValue, pTerminator);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_NiPoint3_NoOpPreviousValueFunctor
+template bool BSTDefaultScatterTable<NiAVObject const*, NiPoint3>::TableKernel::SetAt(BSTDefaultScatterTable<NiAVObject const*, NiPoint3>::TableEntry*, unsigned int, const NiAVObject* const&, const NiPoint3&, BSTDefaultScatterTable<NiAVObject const*, NiPoint3>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x141ae5ba0  bsaudio/BSAudioManager.cpp:281
 namespace ns_FreeSoundInfoStack_Pop {

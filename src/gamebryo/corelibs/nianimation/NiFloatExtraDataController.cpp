@@ -149,15 +149,15 @@ extern const void* const NiFloatExtraDataController_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* NiFloatExtraDataController_ctor_BSFixedString();
+    CombatInventoryItem* NiFloatExtraDataController_ctor_BSFixedString(const BSFixedString& kFloatExtraDataName);
 };
 // Base class constructor.
-void NiExtraDataController_ctor_BSFixedString(CombatInventoryItem* item);
+void NiExtraDataController_ctor_BSFixedString(CombatInventoryItem* item, const BSFixedString&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiFloatExtraDataController_ctor_BSFixedString()
+CombatInventoryItem* CombatInventoryItem::NiFloatExtraDataController_ctor_BSFixedString(const BSFixedString& kFloatExtraDataName)
 {
-    NiExtraDataController_ctor_BSFixedString(this);
+    NiExtraDataController_ctor_BSFixedString(this, kFloatExtraDataName);
     vftable = NiFloatExtraDataController_vftable;
     return this;
 }
@@ -409,7 +409,7 @@ CombatInventoryItem* CombatInventoryItem::NiFloatExtraDataController_ctor()
 
 // @f4 0x141c25bd0  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:100
 namespace ns_NiFloatExtraDataController_InterpolatorIsCorrectType {
-// NiFloatExtraDataController_InterpolatorIsCorrectType: calls virtual function 47 of the given object (this object is not used).
+// NiFloatExtraDataController_InterpolatorIsCorrectType: calls IsFloatValueSupported of the given object (this object is not used).
 // src: reasoned (name unknown)
 class NiInterpolator {
 public:

@@ -256,7 +256,7 @@ void BSLookAtModifier_getActiveEvents(const BSLookAtModifier* apThis, unsigned _
 }   // namespace ns_BSLookAtModifier_getActiveEvents
 
 // @f4 0x141f6d340  Havok/behavior/custom/modifier/bslookat/BSLookAtModifier.cpp:232
-struct BSLookAtModifier_handleEvent_Modifier {
+struct BSLookAtModifier {
     uint8_t base[0x2b4];
     uint32_t m_restoreDefaultRefPosEventId;
     uint8_t reserved1[0x2e8 - 0x2b8];
@@ -267,7 +267,7 @@ struct BSLookAtModifier_handleEvent_Modifier {
     uint8_t m_snapToTarget;
 };
 
-struct BSLookAtModifier_handleEvent_Output {
+struct hkbContext {
     uint8_t base[0x40];
     uint8_t m_eventTriggeredTransition;
 };
@@ -275,7 +275,7 @@ struct BSLookAtModifier_handleEvent_Output {
 extern const uint8_t hkbContextConstants_cEventChangedNodeStateFlagC;
 
 // Reacts to a matching event id: resets the first state and sets the output flag, or marks the second state.
-void BSLookAtModifier_handleEvent(BSLookAtModifier_handleEvent_Modifier* modifier, BSLookAtModifier_handleEvent_Output* output, const uint32_t* eventId)
+void BSLookAtModifier_handleEvent(BSLookAtModifier* modifier, hkbContext* output, const uint32_t* eventId)
 {
     if (modifier->m_restoreDefaultRefPosEventId != 0xffffffff && modifier->m_restoreDefaultRefPosEventId == *eventId) {
         modifier->m_buseCustomRefPose = 0;

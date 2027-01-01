@@ -14,7 +14,7 @@
 #include "shared/SphereShape.h"
 
 // @f4 0x1409ac520  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>,CombatMat...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_AABB_Sphere_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Sphere_6(void)
@@ -1659,7 +1659,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 
 // @f4 0x1409ad410  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_AABB_6 {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Box>,CombatMath...
 void CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_AABB_6(void)
@@ -1670,7 +1670,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 
 // @f4 0x1409ad420  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_6 {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Box>,CombatMath...
 void CombatMathUtilities_CheckIntersection_SweptShape_Box_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_6(void)
@@ -1680,7 +1680,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_6
 
 // @f4 0x1409ad430  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Box>,CombatMath...
 void CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Capsule_6(void)
@@ -1690,7 +1690,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 
 // @f4 0x1409ad440  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Cone_6 {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Box>,CombatMath...
 void CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Cone_6(void)
@@ -1701,7 +1701,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 
 // @f4 0x1409ad450  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_HalfSpace_6 {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Box>,CombatMath...
 void CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_HalfSpace_6(void)
@@ -1712,7 +1712,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 
 // @f4 0x1409ad460  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Point_6 {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Box>,CombatMath...
 void CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Point_6(void)
@@ -1722,7 +1722,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Point_6
 
 // @f4 0x1409ad470  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Box>,CombatMath...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Box_Sphere_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Sphere_6(void)
@@ -3258,7 +3258,7 @@ bool CheckIntersectionDispatcher<SweptShape<Capsule>, SweptShape<Sphere> >::Chec
 
 // @f4 0x1409ae290  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_AABB_6 {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule>,Combat...
 void CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_AABB_6(void)
@@ -3269,7 +3269,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 
 // @f4 0x1409ae2a0  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Box_6 {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule>,Combat...
 void CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Box_6(void)
@@ -3280,7 +3280,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 
 // @f4 0x1409ae2b0  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_6 {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule>,Combat...
 void CombatMathUtilities_CheckIntersection_SweptShape_Capsule();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_6(void)
@@ -3290,7 +3290,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_6
 
 // @f4 0x1409ae2c0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule>,Combat...
 void CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone_6(void)
@@ -3300,7 +3300,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 
 // @f4 0x1409ae2d0  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace_6 {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule>,Combat...
 void CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace_6(void)
@@ -3311,7 +3311,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 
 // @f4 0x1409ae2e0  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point_6 {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule>,Combat...
 void CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point_6(void)
@@ -3321,7 +3321,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point_6
 
 // @f4 0x1409ae2f0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule>,Combat...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Capsule_Sphere_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Sphere_6(void)
@@ -4707,7 +4707,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere_5
 
 // @f4 0x1409af030  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Cone>,CombatMat...
 void CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB_6(void)
@@ -4717,7 +4717,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 
 // @f4 0x1409af040  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Box_6 {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Cone>,CombatMat...
 void CombatMathUtilities_CheckIntersection_SweptShape_Cone_Box_5();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Box_6(void)
@@ -4728,7 +4728,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 
 // @f4 0x1409af050  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Capsule_6 {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Cone>,CombatMat...
 void CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Capsule_6(void)
@@ -4739,7 +4739,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 
 // @f4 0x1409af060  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_6 {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Cone>,CombatMat...
 void CombatMathUtilities_CheckIntersection_SweptShape_Cone_5();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_6(void)
@@ -4749,7 +4749,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_6
 
 // @f4 0x1409af070  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Cone>,CombatMat...
 void CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace_6(void)
@@ -4759,7 +4759,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 
 // @f4 0x1409af080  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point_6 {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Cone>,CombatMat...
 void CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point_6(void)
@@ -4770,7 +4770,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 
 // @f4 0x1409af090  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere_6 {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Cone>,CombatMat...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Cone_Sphere_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere_6(void)
@@ -6085,7 +6085,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 
 // @f4 0x1409afce0  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_AABB_6 {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::HalfSpace>,Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_AABB_6(void)
@@ -6095,7 +6095,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_AABB_6
 
 // @f4 0x1409afcf0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::HalfSpace>,Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Box_6(void)
@@ -6105,7 +6105,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 
 // @f4 0x1409afd00  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Capsule_6 {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::HalfSpace>,Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Capsule_6(void)
@@ -6116,7 +6116,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 
 // @f4 0x1409afd10  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Cone_6 {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::HalfSpace>,Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Cone_6(void)
@@ -6127,7 +6127,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 
 // @f4 0x1409afd20  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_6 {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::HalfSpace>,Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_6(void)
@@ -6137,7 +6137,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_6
 
 // @f4 0x1409afd30  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::HalfSpace>,Comb...
 void CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Point_6(void)
@@ -6147,7 +6147,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 
 // @f4 0x1409afd40  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Sphere_6 {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::HalfSpace>,Comb...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_HalfSpace_Sphere_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Sphere_6(void)
@@ -7362,7 +7362,7 @@ bool CheckIntersectionDispatcher<SweptShape<Point>, SweptShape<Sphere> >::CheckI
 
 // @f4 0x1409b07c0  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_AABB_6 {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Point>,CombatMa...
 void CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_AABB_6(void)
@@ -7373,7 +7373,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 
 // @f4 0x1409b07d0  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Box_6 {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Point>,CombatMa...
 void CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Box_6(void)
@@ -7383,7 +7383,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Box_6
 
 // @f4 0x1409b07e0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Point>,CombatMa...
 void CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Capsule_6(void)
@@ -7393,7 +7393,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 
 // @f4 0x1409b07f0  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Cone_6 {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Point>,CombatMa...
 void CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Cone_6(void)
@@ -7404,7 +7404,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 
 // @f4 0x1409b0800  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_HalfSpace_6 {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Point>,CombatMa...
 void CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_HalfSpace_6(void)
@@ -7415,7 +7415,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 
 // @f4 0x1409b0810  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_6 {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Point>,CombatMa...
 void CombatMathUtilities_CheckIntersection_SweptShape_Point_6();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_6(void)
@@ -7425,7 +7425,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_6
 
 // @f4 0x1409b0820  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Point>,CombatMa...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Point_Sphere_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Sphere_6(void)
@@ -9631,7 +9631,7 @@ bool CheckIntersectionDispatcher<SweptShape<Sphere>, SweptShape<Point> >::CheckI
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Point_5
 
 // @f4 0x1409b15d0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere>,CombatM...
 void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_AABB_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_AABB_6(void)
@@ -9640,7 +9640,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409b15e0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere>,CombatM...
 void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Box_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Box_6(void)
@@ -9649,7 +9649,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409b15f0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere>,CombatM...
 void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Capsule_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Capsule_6(void)
@@ -9658,7 +9658,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409b1600  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere>,CombatM...
 void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Cone_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Cone_6(void)
@@ -9667,7 +9667,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409b1610  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere>,CombatM...
 void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_HalfSpace_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_HalfSpace_6(void)
@@ -9676,7 +9676,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409b1620  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere>,CombatM...
 void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Point_3();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Point_6(void)
@@ -9685,7 +9685,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }
 
 // @f4 0x1409b1630  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere>,CombatM...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Sphere_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_6(void)
@@ -9720,7 +9720,7 @@ public:
     static bool CheckIntersection(const Shape& shapeA, const Shape& shapeB);
 };
 
-// src: reasoned name (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
+// src: PDB 1.10.155 (name) (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
 template <>
 bool CheckIntersectionDispatcher<AABB, AABB>::CheckIntersection(const Shape& arShape1, const Shape& arShape2)
 {
@@ -9737,7 +9737,7 @@ bool CheckIntersectionDispatcher<AABB, AABB>::CheckIntersection(const Shape& arS
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB
 
 // @f4 0x1409b1690  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersection_AABB_SweptShape();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape(void)
@@ -9746,7 +9746,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Swep
 }
 
 // @f4 0x1409b16a0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersection_AABB_SweptShape_Box();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape_Box(void)
@@ -9755,7 +9755,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Swep
 }
 
 // @f4 0x1409b16b0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersection_AABB_SweptShape_Capsule();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape_Capsule(void)
@@ -9764,7 +9764,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Swep
 }
 
 // @f4 0x1409b16c0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersection_AABB_SweptShape_Cone();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape_Cone(void)
@@ -9773,7 +9773,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Swep
 }
 
 // @f4 0x1409b16d0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersection_AABB_SweptShape_HalfSpace();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape_HalfSpace(void)
@@ -9782,7 +9782,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Swep
 }
 
 // @f4 0x1409b16e0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersection_AABB_SweptShape_Point();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape_Point(void)
@@ -9791,7 +9791,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Swep
 }
 
 // @f4 0x1409b16f0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersection_AABB_SweptShape_Sphere();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape_Sphere(void)
@@ -9800,7 +9800,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Swep
 }
 
 // @f4 0x1409b1700  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersection_AABB_SweptShape_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape_2(void)
@@ -9809,7 +9809,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Swep
 }
 
 // @f4 0x1409b1710  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersection_AABB_SweptShape_Box_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape_Box_2(void)
@@ -9818,7 +9818,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Swep
 }
 
 // @f4 0x1409b1720  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersection_AABB_SweptShape_Capsule_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape_Capsule_2(void)
@@ -9827,7 +9827,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Swep
 }
 
 // @f4 0x1409b1730  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersection_AABB_SweptShape_Cone_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape_Cone_2(void)
@@ -9836,7 +9836,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Swep
 }
 
 // @f4 0x1409b1740  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersection_AABB_SweptShape_HalfSpace_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape_HalfSpace_2(void)
@@ -9845,7 +9845,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Swep
 }
 
 // @f4 0x1409b1750  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersection_AABB_SweptShape_Point_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape_Point_2(void)
@@ -9854,7 +9854,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Swep
 }
 
 // @f4 0x1409b1760  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_AABB_SweptShape();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape_Sphere_2(void)
@@ -9863,7 +9863,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Swep
 }
 
 // @f4 0x1409b1770  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::Box>::CheckIntersection
 void CombatMathUtilities_CheckIntersection_AABB_Box();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Box(void)
@@ -9872,7 +9872,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Box(
 }
 
 // @f4 0x1409b1780  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::Capsule>::CheckInters...
 void CombatMathUtilities_CheckIntersection_AABB_Capsule();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Capsule(void)
@@ -9881,7 +9881,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Caps
 }
 
 // @f4 0x1409b1790  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::Cone>::CheckIntersection
 void CombatMathUtilities_CheckIntersection_AABB_Cone();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Cone(void)
@@ -9890,7 +9890,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Cone
 }
 
 // @f4 0x1409b17a0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::AABB,CombatMathUtilities::HalfSpace>::CheckInte...
 void CombatMathUtilities_CheckIntersection_AABB_HalfSpace();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_HalfSpace(void)
@@ -9911,7 +9911,7 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Sphe
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Sphere
 
 // @f4 0x1409b1820  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Box,CombatMathUtilities::Box>::CheckIntersection
 void CombatMathUtilities_CheckIntersection_Box();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box(void)
@@ -9920,7 +9920,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box(void)
 }
 
 // @f4 0x1409b1830  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CheckIntersection_Box_SweptShape_AABB();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_AABB(void)
@@ -9929,7 +9929,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Swept
 }
 
 // @f4 0x1409b1840  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CheckIntersection_Box_SweptShape();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape(void)
@@ -9938,7 +9938,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Swept
 }
 
 // @f4 0x1409b1850  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CheckIntersection_Box_SweptShape_Capsule();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_Capsule(void)
@@ -9947,7 +9947,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Swept
 }
 
 // @f4 0x1409b1860  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CheckIntersection_Box_SweptShape_Cone();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_Cone(void)
@@ -9956,7 +9956,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Swept
 }
 
 // @f4 0x1409b1870  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CheckIntersection_Box_SweptShape_HalfSpace();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_HalfSpace(void)
@@ -9965,7 +9965,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Swept
 }
 
 // @f4 0x1409b1880  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CheckIntersection_Box_SweptShape_Point();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_Point(void)
@@ -9974,7 +9974,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Swept
 }
 
 // @f4 0x1409b1890  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CheckIntersection_Box_SweptShape_Sphere();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_Sphere(void)
@@ -9983,7 +9983,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Swept
 }
 
 // @f4 0x1409b18a0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CheckIntersection_Box_SweptShape_AABB_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_AABB_2(void)
@@ -9992,7 +9992,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Swept
 }
 
 // @f4 0x1409b18b0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CheckIntersection_Box_SweptShape_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_2(void)
@@ -10001,7 +10001,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Swept
 }
 
 // @f4 0x1409b18c0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CheckIntersection_Box_SweptShape_Capsule_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_Capsule_2(void)
@@ -10010,7 +10010,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Swept
 }
 
 // @f4 0x1409b18d0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CheckIntersection_Box_SweptShape_Cone_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_Cone_2(void)
@@ -10019,7 +10019,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Swept
 }
 
 // @f4 0x1409b18e0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CheckIntersection_Box_SweptShape_HalfSpace_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_HalfSpace_2(void)
@@ -10028,7 +10028,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Swept
 }
 
 // @f4 0x1409b18f0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CheckIntersection_Box_SweptShape_Point_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_Point_2(void)
@@ -10037,7 +10037,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Swept
 }
 
 // @f4 0x1409b1900  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Box,CombatMathUtilities::SweptShape<CombatMathU...
 void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Box_SweptShape();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_Sphere_2(void)
@@ -10046,7 +10046,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Swept
 }
 
 // @f4 0x1409b1910  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Box,CombatMathUtilities::AABB>::CheckIntersection
 void CombatMathUtilities_CheckIntersection_Box_AABB();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_AABB(void)
@@ -10055,7 +10055,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_AABB(
 }
 
 // @f4 0x1409b1920  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Box,CombatMathUtilities::Capsule>::CheckInterse...
 void CombatMathUtilities_CheckIntersection_Box_Capsule();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Capsule(void)
@@ -10064,7 +10064,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Capsu
 }
 
 // @f4 0x1409b1930  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Box,CombatMathUtilities::Cone>::CheckIntersection
 void CombatMathUtilities_CheckIntersection_Box_Cone();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Cone(void)
@@ -10073,7 +10073,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Cone(
 }
 
 // @f4 0x1409b1940  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Box,CombatMathUtilities::HalfSpace>::CheckInter...
 void CombatMathUtilities_CheckIntersection_Box_HalfSpace();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_HalfSpace(void)
@@ -10083,7 +10083,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_HalfS
 
 // @f4 0x1409b1950  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Point {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Box,CombatMathUtilities::Point>::CheckIntersection
 void CombatMathUtilities_CheckIntersection_Box_Point();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Point(void)
@@ -10115,7 +10115,7 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule(C
 }
 
 // @f4 0x1409b19d0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_AABB();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape_AABB(void)
@@ -10124,7 +10124,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_S
 }
 
 // @f4 0x1409b19e0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Box();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape_Box(void)
@@ -10133,7 +10133,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_S
 }
 
 // @f4 0x1409b19f0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape(void)
@@ -10142,7 +10142,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_S
 }
 
 // @f4 0x1409b1a00  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Cone();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape_Cone(void)
@@ -10151,7 +10151,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_S
 }
 
 // @f4 0x1409b1a10  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_HalfSpace();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape_HalfSpace(void)
@@ -10160,7 +10160,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_S
 }
 
 // @f4 0x1409b1a20  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Point();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape_Point(void)
@@ -10169,7 +10169,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_S
 }
 
 // @f4 0x1409b1a30  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Sphere();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape_Sphere(void)
@@ -10178,7 +10178,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_S
 }
 
 // @f4 0x1409b1a40  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_AABB_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape_AABB_2(void)
@@ -10187,7 +10187,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_S
 }
 
 // @f4 0x1409b1a50  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Box_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape_Box_2(void)
@@ -10197,7 +10197,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_S
 
 // @f4 0x1409b1a60  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape_2 {
-// Same code as 0x141654f60 (matched). Original name unknown.
+// Same code as 0x141654f60 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 
 void CombatMathUtilities_CheckIntersection_SweptShape_Capsule(void*, void*);
 
@@ -10208,7 +10208,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_S
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape_2
 
 // @f4 0x1409b1a70  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Cone_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape_Cone_2(void)
@@ -10217,7 +10217,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_S
 }
 
 // @f4 0x1409b1a80  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_HalfSpace_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape_HalfSpace_2(void)
@@ -10226,7 +10226,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_S
 }
 
 // @f4 0x1409b1a90  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Point_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape_Point_2(void)
@@ -10235,7 +10235,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_S
 }
 
 // @f4 0x1409b1aa0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::SweptShape<CombatM...
 void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Capsule_SweptShape();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape_Sphere_2(void)
@@ -10244,7 +10244,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_S
 }
 
 // @f4 0x1409b1ab0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::AABB>::CheckInters...
 void CombatMathUtilities_CheckIntersection_Capsule_AABB();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_AABB(void)
@@ -10253,7 +10253,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_A
 }
 
 // @f4 0x1409b1ac0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::Box>::CheckInterse...
 void CombatMathUtilities_CheckIntersection_Capsule_Box();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_Box(void)
@@ -10262,7 +10262,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_B
 }
 
 // @f4 0x1409b1ad0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::Cone>::CheckInters...
 void CombatMathUtilities_CheckIntersection_Capsule_Cone();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_Cone(void)
@@ -10271,7 +10271,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_C
 }
 
 // @f4 0x1409b1ae0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Capsule,CombatMathUtilities::HalfSpace>::CheckI...
 void CombatMathUtilities_CheckIntersection_Capsule_HalfSpace();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_HalfSpace(void)
@@ -10303,7 +10303,7 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_S
 }
 
 // @f4 0x1409b1b60  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::Cone>::CheckIntersection
 void CombatMathUtilities_CheckIntersection_Cone();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone(void)
@@ -10312,7 +10312,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone(void
 }
 
 // @f4 0x1409b1b70  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersection_Cone_SweptShape_AABB();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape_AABB(void)
@@ -10321,7 +10321,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Swep
 }
 
 // @f4 0x1409b1b80  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersection_Cone_SweptShape_Box();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape_Box(void)
@@ -10330,7 +10330,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Swep
 }
 
 // @f4 0x1409b1b90  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersection_Cone_SweptShape_Capsule();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape_Capsule(void)
@@ -10339,7 +10339,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Swep
 }
 
 // @f4 0x1409b1ba0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersection_Cone_SweptShape();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape(void)
@@ -10348,7 +10348,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Swep
 }
 
 // @f4 0x1409b1bb0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersection_Cone_SweptShape_HalfSpace();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape_HalfSpace(void)
@@ -10357,7 +10357,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Swep
 }
 
 // @f4 0x1409b1bc0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersection_Cone_SweptShape_Point();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape_Point(void)
@@ -10366,7 +10366,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Swep
 }
 
 // @f4 0x1409b1bd0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersection_Cone_SweptShape_Sphere();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape_Sphere(void)
@@ -10375,7 +10375,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Swep
 }
 
 // @f4 0x1409b1be0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersection_Cone_SweptShape_AABB_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape_AABB_2(void)
@@ -10384,7 +10384,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Swep
 }
 
 // @f4 0x1409b1bf0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersection_Cone_SweptShape_Box_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape_Box_2(void)
@@ -10393,7 +10393,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Swep
 }
 
 // @f4 0x1409b1c00  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersection_Cone_SweptShape_Capsule_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape_Capsule_2(void)
@@ -10402,7 +10402,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Swep
 }
 
 // @f4 0x1409b1c10  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersection_Cone_SweptShape_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape_2(void)
@@ -10411,7 +10411,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Swep
 }
 
 // @f4 0x1409b1c20  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersection_Cone_SweptShape_HalfSpace_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape_HalfSpace_2(void)
@@ -10420,7 +10420,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Swep
 }
 
 // @f4 0x1409b1c30  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersection_Cone_SweptShape_Point_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape_Point_2(void)
@@ -10429,7 +10429,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Swep
 }
 
 // @f4 0x1409b1c40  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::SweptShape<CombatMath...
 void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Cone_SweptShape();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape_Sphere_2(void)
@@ -10438,7 +10438,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Swep
 }
 
 // @f4 0x1409b1c50  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::AABB>::CheckIntersection
 void CombatMathUtilities_CheckIntersection_Cone_AABB();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_AABB(void)
@@ -10447,7 +10447,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_AABB
 }
 
 // @f4 0x1409b1c60  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::Box>::CheckIntersection
 void CombatMathUtilities_CheckIntersection_Cone_Box();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Box(void)
@@ -10456,7 +10456,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Box(
 }
 
 // @f4 0x1409b1c70  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::Capsule>::CheckInters...
 void CombatMathUtilities_CheckIntersection_Cone_Capsule();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Capsule(void)
@@ -10465,7 +10465,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Caps
 }
 
 // @f4 0x1409b1c80  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::HalfSpace>::CheckInte...
 void CombatMathUtilities_CheckIntersection_Cone_HalfSpace();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_HalfSpace(void)
@@ -10474,7 +10474,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Half
 }
 
 // @f4 0x1409b1c90  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Cone,CombatMathUtilities::Point>::CheckIntersec...
 void CombatMathUtilities_CheckIntersection_Cone_Point();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Point(void)
@@ -10495,7 +10495,7 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Sphe
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Sphere
 
 // @f4 0x1409b1cd0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::HalfSpace>::Chec...
 void CombatMathUtilities_CheckIntersection_HalfSpace();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace(void)
@@ -10504,7 +10504,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
 }
 
 // @f4 0x1409b1ce0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_AABB();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_AABB(void)
@@ -10513,7 +10513,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
 }
 
 // @f4 0x1409b1cf0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Box();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_Box(void)
@@ -10522,7 +10522,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
 }
 
 // @f4 0x1409b1d00  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Capsule();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_Capsule(void)
@@ -10531,7 +10531,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
 }
 
 // @f4 0x1409b1d10  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Cone();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_Cone(void)
@@ -10540,7 +10540,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
 }
 
 // @f4 0x1409b1d20  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape(void)
@@ -10549,7 +10549,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
 }
 
 // @f4 0x1409b1d30  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Point();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_Point(void)
@@ -10558,7 +10558,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
 }
 
 // @f4 0x1409b1d40  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Sphere();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_Sphere(void)
@@ -10567,7 +10567,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
 }
 
 // @f4 0x1409b1d50  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_AABB_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_AABB_2(void)
@@ -10576,7 +10576,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
 }
 
 // @f4 0x1409b1d60  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Box_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_Box_2(void)
@@ -10585,7 +10585,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
 }
 
 // @f4 0x1409b1d70  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Capsule_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_Capsule_2(void)
@@ -10594,7 +10594,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
 }
 
 // @f4 0x1409b1d80  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Cone_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_Cone_2(void)
@@ -10603,7 +10603,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
 }
 
 // @f4 0x1409b1d90  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_2(void)
@@ -10612,7 +10612,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
 }
 
 // @f4 0x1409b1da0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Point_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_Point_2(void)
@@ -10621,7 +10621,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
 }
 
 // @f4 0x1409b1db0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::SweptShape<Comba...
 void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_HalfSpace_SweptShape();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_Sphere_2(void)
@@ -10630,7 +10630,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
 }
 
 // @f4 0x1409b1dc0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::AABB>::CheckInte...
 void CombatMathUtilities_CheckIntersection_HalfSpace_AABB();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_AABB(void)
@@ -10639,7 +10639,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
 }
 
 // @f4 0x1409b1dd0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::Box>::CheckInter...
 void CombatMathUtilities_CheckIntersection_HalfSpace_Box();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_Box(void)
@@ -10648,7 +10648,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
 }
 
 // @f4 0x1409b1de0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::Capsule>::CheckI...
 void CombatMathUtilities_CheckIntersection_HalfSpace_Capsule();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_Capsule(void)
@@ -10657,7 +10657,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
 }
 
 // @f4 0x1409b1df0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::HalfSpace,CombatMathUtilities::Cone>::CheckInte...
 void CombatMathUtilities_CheckIntersection_HalfSpace_Cone();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_Cone(void)
@@ -10666,7 +10666,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
 }
 
 // @f4 0x1409b1e70  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Point,CombatMathUtilities::Point>::CheckInterse...
 void CombatMathUtilities_CheckIntersection_Point();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point(void)
@@ -10675,7 +10675,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point(voi
 }
 
 // @f4 0x1409b1e80  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CheckIntersection_Point_SweptShape_AABB();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape_AABB(void)
@@ -10684,7 +10684,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Swe
 }
 
 // @f4 0x1409b1e90  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CheckIntersection_Point_SweptShape_Box();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape_Box(void)
@@ -10693,7 +10693,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Swe
 }
 
 // @f4 0x1409b1ea0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CheckIntersection_Point_SweptShape_Capsule();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape_Capsule(void)
@@ -10702,7 +10702,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Swe
 }
 
 // @f4 0x1409b1eb0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CheckIntersection_Point_SweptShape_Cone();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape_Cone(void)
@@ -10711,7 +10711,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Swe
 }
 
 // @f4 0x1409b1ec0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CheckIntersection_Point_SweptShape_HalfSpace();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape_HalfSpace(void)
@@ -10720,7 +10720,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Swe
 }
 
 // @f4 0x1409b1ed0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CheckIntersection_Point_SweptShape();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape(void)
@@ -10729,7 +10729,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Swe
 }
 
 // @f4 0x1409b1ee0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CheckIntersection_Point_SweptShape_Sphere();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape_Sphere(void)
@@ -10738,7 +10738,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Swe
 }
 
 // @f4 0x1409b1ef0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CheckIntersection_Point_SweptShape_AABB_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape_AABB_2(void)
@@ -10747,7 +10747,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Swe
 }
 
 // @f4 0x1409b1f00  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CheckIntersection_Point_SweptShape_Box_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape_Box_2(void)
@@ -10756,7 +10756,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Swe
 }
 
 // @f4 0x1409b1f10  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CheckIntersection_Point_SweptShape_Capsule_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape_Capsule_2(void)
@@ -10765,7 +10765,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Swe
 }
 
 // @f4 0x1409b1f20  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CheckIntersection_Point_SweptShape_Cone_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape_Cone_2(void)
@@ -10774,7 +10774,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Swe
 }
 
 // @f4 0x1409b1f30  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CheckIntersection_Point_SweptShape_HalfSpace_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape_HalfSpace_2(void)
@@ -10783,7 +10783,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Swe
 }
 
 // @f4 0x1409b1f40  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CheckIntersection_Point_SweptShape_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape_2(void)
@@ -10792,7 +10792,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Swe
 }
 
 // @f4 0x1409b1f50  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Point,CombatMathUtilities::SweptShape<CombatMat...
 void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Point_SweptShape();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape_Sphere_2(void)
@@ -10801,7 +10801,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Swe
 }
 
 // @f4 0x1409b1fa0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x141654f60 (matched). Original name unknown.
+// Same code as 0x141654f60 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Point,CombatMathUtilities::Box>::CheckIntersection
 
 void CombatMathUtilities_CheckIntersection_Box_Point(void*, void*);
 
@@ -10824,7 +10824,7 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Cap
 
 // @f4 0x1409b1ff0  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Cone {
-// Same code as 0x141654f60 (matched). Original name unknown.
+// Same code as 0x141654f60 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Point,CombatMathUtilities::Cone>::CheckIntersec...
 
 void CombatMathUtilities_CheckIntersection_Cone_Point(void*, void*);
 
@@ -10867,7 +10867,7 @@ public:
     static bool CheckIntersection(const Shape& shapeA, const Shape& shapeB);
 };
 
-// src: reasoned name (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
+// src: PDB 1.10.155 (name) (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
 template <>
 bool CheckIntersectionDispatcher<Point, Sphere>::CheckIntersection(const Shape& arShape1, const Shape& arShape2)
 {
@@ -10911,7 +10911,7 @@ public:
     static bool CheckIntersection(const Shape& shapeA, const Shape& shapeB);
 };
 
-// src: reasoned name (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
+// src: PDB 1.10.155 (name) (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
 template <>
 bool CheckIntersectionDispatcher<Sphere, Sphere>::CheckIntersection(const Shape& arShape1, const Shape& arShape2)
 {
@@ -10929,7 +10929,7 @@ bool CheckIntersectionDispatcher<Sphere, Sphere>::CheckIntersection(const Shape&
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere
 
 // @f4 0x1409b20d0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_AABB();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_AABB(void)
@@ -10938,7 +10938,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_Sw
 }
 
 // @f4 0x1409b20e0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Box();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_Box(void)
@@ -10947,7 +10947,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_Sw
 }
 
 // @f4 0x1409b20f0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Capsule();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_Capsule(void)
@@ -10956,7 +10956,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_Sw
 }
 
 // @f4 0x1409b2100  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Cone();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_Cone(void)
@@ -10965,7 +10965,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_Sw
 }
 
 // @f4 0x1409b2110  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_HalfSpace();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_HalfSpace(void)
@@ -10974,7 +10974,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_Sw
 }
 
 // @f4 0x1409b2120  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Point();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_Point(void)
@@ -10983,7 +10983,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_Sw
 }
 
 // @f4 0x1409b2130  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape(void)
@@ -10992,7 +10992,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_Sw
 }
 
 // @f4 0x1409b2140  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_AABB_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_AABB_2(void)
@@ -11001,7 +11001,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_Sw
 }
 
 // @f4 0x1409b2150  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Box_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_Box_2(void)
@@ -11010,7 +11010,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_Sw
 }
 
 // @f4 0x1409b2160  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Capsule_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_Capsule_2(void)
@@ -11019,7 +11019,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_Sw
 }
 
 // @f4 0x1409b2170  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Cone_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_Cone_2(void)
@@ -11028,7 +11028,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_Sw
 }
 
 // @f4 0x1409b2180  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_HalfSpace_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_HalfSpace_2(void)
@@ -11037,7 +11037,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_Sw
 }
 
 // @f4 0x1409b2190  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Point_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_Point_2(void)
@@ -11046,7 +11046,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_Sw
 }
 
 // @f4 0x1409b21a0  game/ai/combat/CombatMathUtilities.cpp:2080
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::Sphere,CombatMathUtilities::SweptShape<CombatMa...
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_2();
 
 void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_2(void)
@@ -11147,7 +11147,7 @@ public:
     static bool CheckIntersection(const Shape& shapeA, const Shape& shapeB);
 };
 
-// src: reasoned name (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
+// src: PDB 1.10.155 (name) (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
 template <>
 bool CheckIntersectionDispatcher<Sphere, Point>::CheckIntersection(const Shape& arShape1, const Shape& arShape2)
 {
@@ -11287,7 +11287,7 @@ struct ShapeCollection {
 
 void BSTSmallArrayHeapAllocatorCore_Deallocate(ShapeCollection* array);  // frees the items
 
-// src: reasoned name (one instance of a clear template). Frees the items, when there are any, and empties the array.
+// src: PDB 1.10.155 (name) (one instance of a clear template). Frees the items, when there are any, and empties the array.
 void ShapeCollection::Clear()
 {
     void* items = (capacityAndFlag & 0x80000000) ? inlineItems : ShapeArray_ExtendedBuffer_Core_Buffer;
@@ -11964,7 +11964,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142bc5c70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatMathUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatMathUtilities()
 {
@@ -11972,7 +11972,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatMathU
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatMathUtilities
 
 // @f4 0x142bc5c80
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatMathUtilities()
 {
@@ -11980,7 +11980,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatMathUt
 
 // @f4 0x142bc5c90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatMathUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatMathUtilities()
 {

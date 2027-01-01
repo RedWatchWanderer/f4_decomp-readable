@@ -1,4 +1,5 @@
 // Functions of shared/misc/VatsEffectControl in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -22,9 +23,6 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/RefCountedBlock.h"
 #include "shared/SearchValue.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "NiAVObject.h"
 #include "NiPointer.h"
 #include "shared/Geometry.h"
@@ -52,6 +50,7 @@
 #include "layout/VatsEffectTarget.h"
 #include "BSTArray.inl"
 #include "BSFixedString.h"
+#include "BSTScatterTable.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -685,11 +684,11 @@ void VatsEffectControl_ClearTargets(void)
 namespace ns_VatsEffectControl_FindAvailableParts {
 uint64_t BSVisit_TraverseScenegraphGeometries_lambda_ae99e279(uint64_t, uint64_t);
 
-uint64_t VatsEffectControl_FindAvailableParts(uint64_t auiParts_out, uint64_t apObject)
+void VatsEffectControl_FindAvailableParts(uint64_t auiParts_out, uint64_t apObject)
 {
-    uint64_t outputValue1 = auiParts_out;
-    const uint64_t callResult1 = BSVisit_TraverseScenegraphGeometries_lambda_ae99e279(apObject, reinterpret_cast<uintptr_t>(&outputValue1));
-    return callResult1;
+    uint64_t
+    outputValue1 = auiParts_out;
+    BSVisit_TraverseScenegraphGeometries_lambda_ae99e279(apObject, reinterpret_cast<uintptr_t>(&outputValue1));
 }
 }   // namespace ns_VatsEffectControl_FindAvailableParts
 
@@ -1329,8 +1328,8 @@ void RegisterRecurse(NiAVObject* apObj, bool aAllowEffectShaderHighlight) {
 namespace ns_AccumulateSceneWithoutSkinnedDecals {
 struct ObjectType;
 struct NiNode;
-struct SceneOperation;
-struct SceneOperationContext;
+struct NiCamera;
+struct BSCullingProcess;
 
 struct NiAVObject {
     virtual void DeleteThis();
@@ -1348,10 +1347,10 @@ struct NiNode : NiAVObject {
 };
 
 extern const ObjectType BGSDecalNode_ms_RTTI;
-void BSShaderUtil_AccumulateScene(SceneOperation* operation, NiAVObject* object,
-    SceneOperationContext* context, bool includeChildren);
+void BSShaderUtil_AccumulateScene(NiCamera* operation, NiAVObject* object,
+    BSCullingProcess* context, bool includeChildren);
 
-void AccumulateSceneWithoutSkinnedDecals(SceneOperation* apCamera, NiAVObject* pCurrentTarget, SceneOperationContext* arCuller)
+void AccumulateSceneWithoutSkinnedDecals(NiCamera* apCamera, NiAVObject* pCurrentTarget, BSCullingProcess* arCuller)
 {
     if (!pCurrentTarget)
         return;
@@ -3806,76 +3805,7 @@ template class BSTArray<NiPointer<NiAVObject>, BSTSmallArrayHeapAllocator<32> >;
 }   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTSmallArrayHeapAllocator_32_dtor
 
 // @f4 0x1401ec390  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_uint_BSFixedString {
-struct PoolEntry2;
-struct PoolTable2;
-
-void BSTScatterTableKernel_NoOpFunctor_uint_BSFixedString(void*, void*);
-void BSFixedString_dtor(void*);
-void MemoryManager_Deallocate(uint64_t*, void*, int);
-void MemoryManager_UpdateInitState(uint64_t*, int*);
-
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-struct PoolTable2
-{
-    uint32_t unk00;
-    uint32_t count;
-    uint32_t unk08;
-    uint32_t uiLastFree;
-    uint64_t unk10;
-    uint64_t unk18;
-    PoolEntry2* entries;
-};
-
-struct PoolEntry2
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    int64_t unk10;
-};
-
-void BSTScatterTableBase_dtor_uint_BSFixedString(void* tablePtr)
-{
-    PoolTable2* table = (PoolTable2*)tablePtr;
-    PoolEntry2* entry = table->entries;
-    if (entry != nullptr)
-    {
-        uint32_t remaining = table->count;
-        if (remaining != 0)
-        {
-            do
-            {
-                --remaining;
-                if (entry->unk10 != 0)
-                {
-                    BSTScatterTableKernel_NoOpFunctor_uint_BSFixedString(entry, &entry->unk08);
-                    entry->unk10 = 0;
-                    BSFixedString_dtor(&entry->unk08);
-                }
-                ++entry;
-            } while (remaining != 0);
-        }
-        PoolEntry2* released = table->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, released, 0);
-        table->count = 0;
-        table->unk08 = 0;
-        table->entries = nullptr;
-        table->uiLastFree = 0;
-    }
-    else
-    {
-        table->count = 0;
-        table->unk08 = 0;
-        table->uiLastFree = 0;
-    }
-}
-}   // namespace ns_BSTScatterTableBase_dtor_uint_BSFixedString
+template BSTDefaultScatterTable<unsigned int, BSFixedString>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x1401ec4d0  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_dtor {
@@ -4685,23 +4615,7 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32::BSTArrayAllocatorFu
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_Deallocate
 
 // @f4 0x1401ed030  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_BSFixedString {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_uint_BSFixedString(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_BSFixedString
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, BSFixedString, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x1401ed100  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_GeometrySegmentState {
@@ -4891,11 +4805,7 @@ void BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountArray::MoveI
 }   // namespace ns_BSTArray_MoveItems_VatsEffectTarget
 
 // @f4 0x1401ed3e0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BSFixedString {
-void BSTScatterTableKernel_NoOpFunctor_uint_BSFixedString()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BSFixedString
+template void BSTDefaultScatterTable<unsigned int, BSFixedString>::TableKernel::NoOpFunctor(const unsigned int&, const BSFixedString&);
 
 // @f4 0x1401ed3f0  bscore/BSTArray.inl:367
 // Stand-in for the pointed-to type until include/ defines it.
@@ -4923,7 +4833,7 @@ BSShaderAccumulator* BSShaderAccumulator::QBatchRenderer() { return (BSShaderAcc
 
 // @f4 0x1401ed420  shared/misc/OldScreenEffectControl.h:27
 namespace ns_OldScreenEffectControl_QBrightness {
-// OldScreenEffectControl_QBrightness: float getter at offset 0xc.
+// OldScreenEffectControl::QBrightness: float getter at offset 0xc.
 // src: reasoned â€” movss getter shape.
 struct OldScreenEffectControl {
     void* UVOffset;
@@ -4955,7 +4865,7 @@ void* Cls::BSTSmallArrayHeapAllocator_32_QBuffer()
 
 // @f4 0x1401ed450  shared/misc/OldScreenEffectControl.h:26
 namespace ns_OldScreenEffectControl_QBurstAmount {
-// OldScreenEffectControl_QBurstAmount: float getter at offset 8.
+// OldScreenEffectControl::QBurstAmount: float getter at offset 8.
 // src: reasoned â€” movss getter shape.
 struct OldScreenEffectControl {
     void* UVOffset;
@@ -5001,12 +4911,10 @@ bool VatsEffectTarget::QHasOcclusionQueries()
 }
 
 // @f4 0x1401ed490  bscore/BSTScatterTable.h:1615
-// Returns the object itself.
-void* BSTScatterTableDefaultKVStorage_unsigned_int_BSFixedString_QKey(void* self) { return self; }
+template const unsigned int& BSTScatterTableDefaultKVStorage<unsigned int, BSFixedString>::QKey() const;
 
 // @f4 0x1401ed4a0  bscore/BSTScatterTable.h:77
-// Returns the object itself.
-void* BSTScatterTableEntry_QKey_uint_BSFixedString(void* self) { return self; }
+template const unsigned int& BSTScatterTableEntry<unsigned int, BSFixedString, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x1401ed4b0  gamebryo/corelibs/nimain/BSGeometrySegmentData.h:291
 uint32_t BSGeometrySegmentData_QNumDraws(BSGeometrySegmentData* self)
@@ -5295,6 +5203,14 @@ void BSTArray_RemoveFast_BSTSmartPointer_VatsEffectTarget(BSTArray* arr, uint32_
 
 // @f4 0x1401ed8b0  gamebryo/corelibs/nimain/BSGeometrySegmentData.h:56
 namespace ns_BSGeometrySegmentFlagData_SetAllSegmentBoneNames {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class K> struct BSTScatterTableDefaultHashPolicy;
 template <class K, class V, class S, class H, class A, int N> struct BSTScatterTableTraits;
@@ -5472,8 +5388,8 @@ namespace ns_init_VatsEffectControl_ScreenEffects {
 extern uint8_t VatsEffectControl_ScreenEffects;
 void* OldScreenEffectControl_ctor(void*);
 
-void* init_VatsEffectControl_ScreenEffects(void) {
-    return OldScreenEffectControl_ctor(&VatsEffectControl_ScreenEffects);
+void init_VatsEffectControl_ScreenEffects(void) {
+    OldScreenEffectControl_ctor(&VatsEffectControl_ScreenEffects);
 }
 }   // namespace ns_init_VatsEffectControl_ScreenEffects
 
@@ -5509,8 +5425,8 @@ namespace ns_init_spAccumulator {
 extern uint8_t atexit_spAccumulator;
 void* atexit_atonexit(void*);
 
-void* init_spAccumulator(void) {
-    return atexit_atonexit(&atexit_spAccumulator);
+void init_spAccumulator(void) {
+    atexit_atonexit(&atexit_spAccumulator);
 }
 }   // namespace ns_init_spAccumulator
 
@@ -5519,8 +5435,8 @@ namespace ns_init_spCustomCamera {
 extern uint8_t atexit_spCustomCamera;
 void* atexit_atonexit(void*);
 
-void* init_spCustomCamera(void) {
-    return atexit_atonexit(&atexit_spCustomCamera);
+void init_spCustomCamera(void) {
+    atexit_atonexit(&atexit_spCustomCamera);
 }
 }   // namespace ns_init_spCustomCamera
 
@@ -5851,7 +5767,7 @@ void atexit_spCustomCamera()
 
 // @f4 0x142b5e900
 namespace ns_atexit_strLimbNodeName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'strLimbNodeName'
 
 extern char strLimbNodeName;
 void BSFixedString_dtor(void *object);

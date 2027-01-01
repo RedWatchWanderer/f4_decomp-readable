@@ -1369,7 +1369,7 @@ void hknpCastShapeFuncs_castShapeConvex_InternalhknpCompoundShapeInternalsReflec
 
 // @f4 0x141996b60  Havok/physics/internal/classes/reflections/InternalhknpCompoundShapeInternalsReflection.cpp:85
 namespace ns_finishLoadedObjecthknpCompoundShapeInternalsKeyMask {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hknpCompoundShapeInternalsKeyMask_vftable;
 
@@ -1384,7 +1384,7 @@ void finishLoadedObjecthknpCompoundShapeInternalsKeyMask(void* p)
 
 // @f4 0x141996b80  Havok/physics/internal/classes/reflections/InternalhknpCompoundShapeInternalsReflection.cpp:91
 namespace ns_cleanupLoadedObjecthknpCompoundShapeInternalsKeyMask {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpCompoundShapeInternalsKeyMask;
 
@@ -1495,7 +1495,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x141996c60  Havok/physics/internal/classes/reflections/InternalhknpCompoundShapeInternalsReflection.cpp:271
 namespace ns_finishLoadedObjecthknpStaticCompoundShapeData {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hknpStaticCompoundShapeData_vftable;
 
@@ -1510,7 +1510,7 @@ void finishLoadedObjecthknpStaticCompoundShapeData(void* p)
 
 // @f4 0x141996c80  Havok/physics/internal/classes/reflections/InternalhknpCompoundShapeInternalsReflection.cpp:277
 namespace ns_cleanupLoadedObjecthknpStaticCompoundShapeData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpStaticCompoundShapeData;
 

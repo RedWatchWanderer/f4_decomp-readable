@@ -690,7 +690,7 @@ __int64 NiPathInterpolator_ctor(__int64 self, __int64 pkPathData, __int64 pkPctD
 namespace ns_NiPathInterpolator_dtor {
 // A reference-counted payload held by the intrusive pointers below.
 // The second virtual slot frees the object when the count drops to zero.
-// src: reasoned name (count at +0x08, release hook at vtable slot 1).
+// src: PDB 1.10.155 (name) (count at +0x08, release hook at vtable slot 1).
 struct NiRefObject {
     virtual void UnusedSlot() = 0;   // vtable slot 0
     virtual void DeleteThis() = 0;      // vtable slot 1
@@ -1370,7 +1370,7 @@ namespace ns_NiPathInterpolator_SetConstantVelocityData {
 // Computes the object's current value.  src: reasoned name
 extern "C" float NiPathInterpolator_GetTotalPathLength(void* aSelf);
 
-// The object.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiPathInterpolator
 {
     char pad000[0x18];
@@ -1381,7 +1381,7 @@ struct NiPathInterpolator
 };
 
 // Refreshes the value when the object is dirty.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void NiPathInterpolator::SetConstantVelocityData()
 {
     if (m_uFlags & 1)
@@ -1934,7 +1934,7 @@ void NiPointer_NiPosData_Release(void*, RefCounted* apObject)
 // @f4 0x141c23ad0  gamebryo/corelibs/nianimation/NiPathInterpolator.inl:71
 namespace ns_NiPathInterpolator_SetAllowFlip {
 // NiPathInterpolator_SetAllowFlip: sets or clears flag 0x4 of the 16-bit flags at +0x18.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct NiPathInterpolator {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -1957,7 +1957,7 @@ void NiPathInterpolator::NiPathInterpolator_SetAllowFlip(bool bAllowFlip)
 // @f4 0x141c23af0  gamebryo/corelibs/nianimation/NiPathInterpolator.inl:81
 namespace ns_NiPathInterpolator_SetBank {
 // NiPathInterpolator_SetBank: sets or clears flag 0x8 of the 16-bit flags at +0x18.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct NiPathInterpolator {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -2023,7 +2023,7 @@ void NiPathInterpolator::SetBit(bool bVal, uint16_t uMask)
 // @f4 0x141c23b60  gamebryo/corelibs/nianimation/NiPathInterpolator.inl:173
 namespace ns_NiPathInterpolator_SetCVDataNeedsUpdate {
 // NiPathInterpolator_SetCVDataNeedsUpdate: sets or clears flag 0x1 of the 16-bit flags at +0x18.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct NiPathInterpolator {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08

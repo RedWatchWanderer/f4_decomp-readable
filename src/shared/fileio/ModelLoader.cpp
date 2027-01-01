@@ -1,4 +1,6 @@
 // Functions of shared/fileio/ModelLoader in the original source (src: PDB 1.10.155).
+#define BSPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -74,6 +76,10 @@
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "layout/BackgroundProcessThread.h"
 #include "layout/NiPointer_NiNode.h"
+#include "types/QueuedReference.h"
+#include "BSTScatterTable.h"
+
+namespace Scaleform { class SysAllocBase; }
 
 // @f4 0x1400e0d10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ModelLoader_lambda_3917b636_operator_call {
@@ -2004,7 +2010,7 @@ namespace ns_ModelLoader_Shutdown {
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* handle);
 
-// The per-thread save worker.  src: reasoned name
+// The per-thread save worker.  src: PDB 1.10.155 (name)
 struct BackgroundProcessThread {
     char pad00[0x40];
     uint32_t m_ThreadID;         // +0x40
@@ -2014,7 +2020,7 @@ struct BackgroundProcessThread {
     void* PauseEvent;           // +0x1380
 };
 
-// The engine-wide save state.  src: reasoned name
+// The engine-wide save state.  src: PDB 1.10.155 (name)
 struct IOManager {
     char pad00[0x13e8];
     uint64_t pGetExternalCountCallback;        // +0x13e8
@@ -2026,7 +2032,7 @@ struct IOManager {
     uint64_t pResumeCallback;        // +0x1418
 };
 
-// The save context that owns the worker.  src: reasoned name
+// The save context that owns the worker.  src: PDB 1.10.155 (name)
 struct ModelLoader {
     char pad00[0x1300];
     BackgroundProcessThread* pBackgroundProcessThread;        // +0x1300
@@ -3147,7 +3153,7 @@ void QueuedPlayer_BackgroundClone(QueuedPlayer* self)
 }   // namespace ns_QueuedPlayer_BackgroundClone
 
 // @f4 0x1400e6790  shared/fileio/ModelLoader.cpp:1657
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched).
 
 void UpdateQueueCallback()
 {
@@ -6720,10 +6726,10 @@ unsigned __int64 Scaleform_System_ctor(unsigned __int64 auiArg0, unsigned __int6
 
 // @f4 0x1400e9ff0  Scaleform/src/kernel/SF_System.h:44
 namespace ns_Scaleform_System_ctor_ModelLoader {
-extern "C" void Scaleform_System_Init_MemoryHeap(void* parameters);
+extern "C" void Scaleform_System_Init_MemoryHeap(void* parameters, Scaleform::SysAllocBase*);
 
 // src: reasoned name
-void* ConfigureMemoryDefaults(void* self)
+void* ConfigureMemoryDefaults(void* self, Scaleform::SysAllocBase* psysAlloc)
 {
     uint64_t parameters[8];
     memset(parameters, 0, sizeof(uint32_t));
@@ -6734,7 +6740,7 @@ void* ConfigureMemoryDefaults(void* self)
     parameters[5] = 0;
     parameters[6] = 1;
     parameters[7] = 0;
-    Scaleform_System_Init_MemoryHeap(parameters);
+    Scaleform_System_Init_MemoryHeap(parameters, psysAlloc);
     return self;
 }
 }   // namespace ns_Scaleform_System_ctor_ModelLoader
@@ -7921,17 +7927,8 @@ IOTask** NiPointer_QueuedReference_operator_assign_ModelLoader_2(IOTask** apThis
 
 // @f4 0x1400eb0f0  shared/facegen/BSFaceGenDB.h:67
 namespace ns_BSFaceGenDB_TRI_DBTraits_ArgsType_operator_assign {
-struct Arg1;
 struct BSFaceGenDB_TRI_DBTraits_ArgsType;
 
-struct Arg1
-{
-	char pad00[0x8];
-	unsigned int uiBaseVertexCount;
-	unsigned char bHair;
-	unsigned char bOverrideBaseVertexCount;
-	unsigned char bHasWrinkleData;
-};
 
 struct BSFaceGenDB_TRI_DBTraits_ArgsType
 {
@@ -7944,7 +7941,7 @@ struct BSFaceGenDB_TRI_DBTraits_ArgsType
 
 void BSFixedString_operator_assign();
 
-BSFaceGenDB_TRI_DBTraits_ArgsType* BSFaceGenDB_TRI_DBTraits_ArgsType_operator_assign(BSFaceGenDB_TRI_DBTraits_ArgsType* apThis, Arg1* aRhs)
+BSFaceGenDB_TRI_DBTraits_ArgsType* BSFaceGenDB_TRI_DBTraits_ArgsType_operator_assign(BSFaceGenDB_TRI_DBTraits_ArgsType* apThis, BSFaceGenDB_TRI_DBTraits_ArgsType* aRhs)
 {
 	apThis->bHair = (unsigned char)aRhs->bHair;
 	apThis->uiBaseVertexCount = aRhs->uiBaseVertexCount;
@@ -8729,7 +8726,7 @@ static inline void* GetMemMgr() {
 
 // Releases the queued handles, drops the handle block reference and
 // optionally frees the collection itself.
-// src: reasoned name
+// Original: BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles>::scalar deleting destructor. src: reasoned name
 void* BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles::DeletingDtor(uint32_t flags)
 {
     vtbl = BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_vftable;
@@ -8780,7 +8777,7 @@ static inline void* GetMemMgr() {
 
 // Releases the queued handles, drops the handle block reference and
 // optionally frees the collection itself.
-// src: reasoned name
+// Original: BSAutoQueuedResourceCollection<BShkbHkxDB::QueuedHandles>::scalar deleting destructor. src: reasoned name
 void* BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles::DeletingDtor(uint32_t flags)
 {
     vtbl = BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles_vftable;
@@ -8831,7 +8828,7 @@ static inline void* GetMemMgr() {
 
 // Releases the queued handles, drops the handle block reference and
 // optionally frees the collection itself.
-// src: reasoned name
+// Original: BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandlesWithCallback>::scalar deleting destructor. src: reasoned name
 void* BSAutoQueuedResourceCollection::DeletingDtor(uint32_t flags)
 {
     vtbl = BSAutoQueuedResourceCollection_vftable_BSTextureDB;
@@ -10928,24 +10925,7 @@ void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_ClearFront(BSTObjec
 }   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_ClearFront
 
 // @f4 0x1400ee160  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_QueuedReference {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
-void BSTScatterTableHeapAllocator_Deallocate_QueuedReference(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_QueuedReference
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, NiPointer<QueuedReference>, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, NiPointer<QueuedReference>, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x1400ee1a0  bsresource/bsresourceentrycache.h:796
 namespace ns_BSResource_REntryCache_Destroy_Data {
@@ -11820,16 +11800,7 @@ TESRace* TESRace::GetTESModel(int32_t index, bool alternate)
 }
 
 // @f4 0x1400ef000  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_Hash_BSPointerHandle_TESObjectREFR {
-void BSCRC32_GenerateCRC_2(int* apOut, int aiA, int aiB);
-
-int BSTScatterTableDefaultHashPolicy_Hash_BSPointerHandle_TESObjectREFR(void* apThis, int* aKey)
-{
-	int iResult;
-	BSCRC32_GenerateCRC_2(&iResult, *aKey, 0);
-	return iResult;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_Hash_BSPointerHandle_TESObjectREFR
+template unsigned int BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::Hash(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>&) const;
 
 // @f4 0x1400ef070  Scaleform/src/gfx/GFx_Loader.h:1700
 namespace ns_Scaleform_GFx_System_Init_ModelLoader {
@@ -16702,7 +16673,7 @@ struct Vec4 {
 extern Vec4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // Resets the global 3x4 matrix to identity.
-// src: reasoned name
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name
 void init_Scaleform_Render_Matrix3x4_float_Identity_ModelLoader()
 {
     float* m = (float*)&Scaleform_Render_Matrix3x4_float_Identity;
@@ -16918,7 +16889,7 @@ extern "C" float vBS2HkScaleSC_ModelLoader;
 extern "C" float vBS2HkScaleSC_m128_f32_1_ModelLoader;
 extern "C" float vBS2HkScaleSC_m128_f32_2_ModelLoader;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_ModelLoader()
 {
     float v = fBS2HkScaleSC_ModelLoader;
@@ -16935,7 +16906,7 @@ extern "C" float vHk2BSScaleSC_ModelLoader;
 extern "C" float vHk2BSScaleSC_m128_f32_1_ModelLoader;
 extern "C" float vHk2BSScaleSC_m128_f32_2_ModelLoader;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_ModelLoader()
 {
     float v = fHk2BSScaleSC_ModelLoader;
@@ -16963,7 +16934,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -16980,7 +16951,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b55380
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelLoader()
 {
@@ -16989,7 +16960,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelLoader
 
 // @f4 0x142b55390
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ModelLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ModelLoader()
 {
@@ -16998,7 +16969,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Model
 
 // @f4 0x142b553a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ModelLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ModelLoader()
 {
@@ -17007,7 +16978,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ModelLoader(
 
 // @f4 0x142b553b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_ModelLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::Data *,BSResource::En...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_ModelLoader()
 {
@@ -17016,7 +16987,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data
 
 // @f4 0x142b553c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ModelLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ModelLoader()
 {
@@ -17025,7 +16996,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ModelLoader()
 
 // @f4 0x142b553d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_ModelLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::St...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_ModelLoader()
 {
@@ -17034,7 +17005,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Mode
 
 // @f4 0x142b553e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_ModelLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_ModelLoader()
 {
@@ -17043,7 +17014,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedV
 
 // @f4 0x142b553f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_ModelLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::FG::CoordData,BSTSm...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_ModelLoader()
 {
@@ -17052,7 +17023,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG
 
 // @f4 0x142b55400
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_ModelLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData,BSTSma...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_ModelLoader()
 {
@@ -17061,7 +17032,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TR
 
 // @f4 0x142b55410
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ModelLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ModelLoader()
 {
@@ -17070,7 +17041,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ModelLoader()
 
 // @f4 0x142b55420
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ModelLoader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ModelLoader()
 {
@@ -17079,7 +17050,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ModelLoade
 
 // @f4 0x142b554b0
 namespace ns_atexit_BSTSingletonImplicit_instance_MemoryLevelManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<MemoryLevelManager>::QInstance::instance'
 
 extern char BSTSingletonImplicit_MemoryLevelManager_QInstance_instance;
 void MemoryLevelManager_dtor(void *object);

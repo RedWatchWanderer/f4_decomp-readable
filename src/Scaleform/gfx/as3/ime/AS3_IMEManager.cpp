@@ -1364,12 +1364,16 @@ bool Scaleform_GFx_AS3_IMEManager_SetCompositionString()
 }
 
 // @f4 0x14241be70  Scaleform/gfx/gfx_asimemanager.h:146
-struct Obj {
+namespace Scaleform {
+namespace GFx {
+struct ASIMEManager {
     char m_pad_0x0[0x98];
     void* pimeManager;
 };
+}
+}
 
-void Scaleform_GFx_ASIMEManager_SetIMEManager(Obj* self, void* v) { self->pimeManager = v; }
+void Scaleform_GFx_ASIMEManager_SetIMEManager(Scaleform::GFx::ASIMEManager* self, void* v) { self->pimeManager = v; }
 
 // @f4 0x14241be80  Scaleform/gfx/gfx_asimemanager.h:141
 // Does nothing (an empty override or callback).
@@ -1507,7 +1511,7 @@ void Scaleform_GFx_AS3_IMEManager_ShutDown(IMEManager* self)
 // @f4 0x142b37dc0  Scaleform/kernel/sf_hash.h:1209
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

@@ -691,7 +691,9 @@ unsigned long long Measure(Scaleform_HeapPT_AllocEngine* self, unsigned long lon
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_GetUsableSize
 
 // @f4 0x1422f50d0  Scaleform/kernel/heappt/HeapPT_AllocEngine.cpp:970
-struct Layout
+namespace Scaleform {
+namespace HeapPT {
+struct AllocEngine
 {
     uint8_t unk00[0x28];
     uint64_t Allocator_MinAlignShift;
@@ -701,8 +703,10 @@ struct Layout
     uint64_t Footprint;
     uint64_t reserved;
 };
+}
+}
 
-uint64_t Scaleform_HeapPT_AllocEngine_GetUsedSpace(Layout* self)
+uint64_t Scaleform_HeapPT_AllocEngine_GetUsedSpace(Scaleform::HeapPT::AllocEngine* self)
 {
     return self->Footprint - (self->Allocator_Bin_FreeBlocks << self->Allocator_MinAlignShift) - self->reserved;
 }

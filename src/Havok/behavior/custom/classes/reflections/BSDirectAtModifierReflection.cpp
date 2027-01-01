@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 // @f4 0x141df1100  Havok/behavior/custom/classes/reflections/BSDirectAtModifierReflection.cpp:567
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void BSDirectAtModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -15,7 +15,7 @@ void finishLoadedObjectBSDirectAtModifier(void* apThis)
 
 // @f4 0x141df1120  Havok/behavior/custom/classes/reflections/BSDirectAtModifierReflection.cpp:573
 namespace ns_cleanupLoadedObjectBSDirectAtModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct BSDirectAtModifier;
 

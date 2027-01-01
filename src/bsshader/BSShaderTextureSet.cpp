@@ -860,7 +860,7 @@ void init_BSTextureSet_ms_RTTI()
 
 // @f4 0x142c07fd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderTextureSet {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderTextureSet()
 {

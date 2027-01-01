@@ -293,7 +293,7 @@ void init_DefaultPreviewTransform()
 
 // @f4 0x142b52960
 namespace ns_atexit_DefaultPreviewTransform {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'DefaultPreviewTransform'
 
 extern char DefaultPreviewTransform;
 void BGSDefaultObject_dtor(void *object);

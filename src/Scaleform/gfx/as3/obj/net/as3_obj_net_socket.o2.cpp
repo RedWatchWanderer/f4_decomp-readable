@@ -12,49 +12,49 @@
 #include "shared/StaticDispatchReceiver_Target.h"
 
 // @f4 0x1421cb5d0  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:698
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::writeBoolean
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeBoolean()
 {
 }
 
 // @f4 0x1421cb5e0  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:715
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::writeByte
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeByte()
 {
 }
 
 // @f4 0x1421cb5f0  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:732
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::writeBytes
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeBytes()
 {
 }
 
 // @f4 0x1421cb600  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:774
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::writeDouble
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeDouble()
 {
 }
 
 // @f4 0x1421cb610  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:792
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::writeFloat
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeFloat()
 {
 }
 
 // @f4 0x1421cb620  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:811
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::writeInt
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeInt()
 {
 }
 
 // @f4 0x1421cb630  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:829
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::writeMultiByte
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeMultiByte()
 {
@@ -119,28 +119,28 @@ void Socket::writeObject(const Value&, const Value&)
 }
 
 // @f4 0x1421cb670  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:887
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::writeShort
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeShort()
 {
 }
 
 // @f4 0x1421cb680  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:925
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::writeUTF
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeUTF()
 {
 }
 
 // @f4 0x1421cb690  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:950
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::writeUTFBytes
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeUTFBytes()
 {
 }
 
 // @f4 0x1421cb6a0  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:907
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::writeUnsignedInt
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeUnsignedInt()
 {

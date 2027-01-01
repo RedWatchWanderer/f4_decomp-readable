@@ -936,7 +936,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorAvoidThreat()
 // @f4 0x142bebb00
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -951,7 +951,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bebb60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorAvoidThreat {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorAvoidThreat()
 {
@@ -959,7 +959,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorAvoidThreat
 
 // @f4 0x142bebb70
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorAvoidThreat()
 {
@@ -967,7 +967,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142bebb80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorAvoidThreat {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorAvoidThreat()
 {
@@ -975,7 +975,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorAvoidT
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorAvoidThreat
 
 // @f4 0x142bebb90
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'AvoidThreatTree'
 
 extern char AvoidThreatTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -1033,7 +1033,7 @@ void atexit_BSTSingletonImplicit_instance_CombatBehaviorContextAvoidThreat()
 }
 
 // @f4 0x142bebc40
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAvoidThreat,...'
 
 extern char CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextAvoidThreat;
 void BSFixedString_dtor(void *object);
@@ -1042,7 +1042,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextAvoidThr
 
 // @f4 0x142bebc50
 namespace ns_atexit_CombatBehaviorTreeNodeEvaluateFunction_type_CombatBehaviorContextAvoidThreat {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFun...'
 
 extern char CombatBehaviorTreeNodeEvaluateFunction_type_CombatBehaviorContextAvoidThreat;
 void BSFixedString_dtor(void *object);
@@ -1051,7 +1051,7 @@ void atexit_CombatBehaviorTreeNodeEvaluateFunction_type_CombatBehaviorContextAvo
 }   // namespace ns_atexit_CombatBehaviorTreeNodeEvaluateFunction_type_CombatBehaviorContextAvoidThreat
 
 // @f4 0x142bebc60
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorImmediateFallbackSelector<NextChildSelector> >::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorImmediateFallbackSelector;
 void BSFixedString_dtor(void *object);
@@ -1060,7 +1060,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorImmediateFallbac
 
 // @f4 0x142bebc70
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatNewThreatEvent {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForEvent<CombatNewThreatEvent> >::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatNewThreatEvent;
 void BSFixedString_dtor(void *object);
@@ -1069,7 +1069,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatNewThreatEvent() { BSFix
 }   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatNewThreatEvent
 
 // @f4 0x142bebc80
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorAvoidThreat>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAvoidThreat;
 void BSFixedString_dtor(void *object);
@@ -1078,7 +1078,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAvoidThreat() { 
 
 // @f4 0x142bebc90
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAvoidThreatCover {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorAvoidThreatCover>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAvoidThreatCover;
 void BSFixedString_dtor(void *object);
@@ -1087,7 +1087,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAvoidThreatCover
 }   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAvoidThreatCover
 
 // @f4 0x142bebca0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorDodgeThreat>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorDodgeThreat;
 void BSFixedString_dtor(void *object);
@@ -1096,7 +1096,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorDodgeThreat() { 
 
 // @f4 0x142bebcb0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorEvadeThreat {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorEvadeThreat>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorEvadeThreat;
 void BSFixedString_dtor(void *object);
@@ -1105,7 +1105,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorEvadeThreat() { 
 }   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorEvadeThreat
 
 // @f4 0x142bebcc0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorResetResource>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorResetResource;
 void BSFixedString_dtor(void *object);

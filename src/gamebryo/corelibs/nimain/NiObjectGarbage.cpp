@@ -838,7 +838,7 @@ void init_NiObjectGarbage_ObjectGarbageA()
 
 // @f4 0x142bfe040
 namespace ns_atexit_NiObjectGarbage_ObjectGarbageA {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'NiObjectGarbage::ObjectGarbageA'
 
 extern char NiObjectGarbage_ObjectGarbageA;
 void BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_dtor(void *object);

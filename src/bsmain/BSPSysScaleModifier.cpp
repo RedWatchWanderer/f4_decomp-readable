@@ -375,7 +375,7 @@ BSPSysScaleModifier* BSPSysScaleModifier_ctor(BSPSysScaleModifier* apThis)
 }   // namespace ns_BSPSysScaleModifier_ctor
 
 // @f4 0x141cfe680  bsmain/BSPSysScaleModifier.cpp:88
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSPSysScaleModifier::Create
 void BSPSysScaleModifier_CreateObject();
 
 void CreateNS_BSPSysScaleModifier_Create(void)

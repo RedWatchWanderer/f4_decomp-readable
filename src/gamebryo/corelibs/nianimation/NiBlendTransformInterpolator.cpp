@@ -236,7 +236,7 @@ CombatInventoryItem* CombatInventoryItem::NiBlendTransformInterpolator_ctor()
 }   // namespace ns_NiBlendTransformInterpolator_ctor
 
 // @f4 0x141c24910  gamebryo/corelibs/nianimation/NiBlendTransformInterpolator.cpp:45
-// NiBlendTransformInterpolator_InterpolatorIsCorrectType: calls virtual function 51 of the given object (this object is not used).
+// NiBlendTransformInterpolator_InterpolatorIsCorrectType: calls IsTransformValueSupported of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner {
 public:
@@ -297,16 +297,16 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiBlendTransformInterpolator_InterpolatorIsCorrectType(Inner* a_object);
+    bool NiBlendTransformInterpolator_InterpolatorIsCorrectType(Inner* a_object);
 };
 
-void Object::NiBlendTransformInterpolator_InterpolatorIsCorrectType(Inner* a_object)
+bool Object::NiBlendTransformInterpolator_InterpolatorIsCorrectType(Inner* a_object)
 {
-    a_object->IsTransformValueSupported();
+    return a_object->IsTransformValueSupported();
 }
 
 // @f4 0x141c24f60  gamebryo/corelibs/nianimation/NiBlendTransformInterpolator.cpp:307
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiBlendTransformInterpolator::Create
 void NiBlendTransformInterpolator_CreateObject();
 
 void CreateNS_NiBlendTransformInterpolator_Create(void)

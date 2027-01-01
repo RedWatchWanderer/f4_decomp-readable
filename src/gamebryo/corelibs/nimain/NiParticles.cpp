@@ -995,7 +995,7 @@ void* NiAVObject::QFlags() { return m_uFlags; }
 // NiPointer_NiParticlesData_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
-class Inner_141bb73f0 {
+class NiParticlesData {
 public:
     virtual void Unk00();
     virtual void DeleteThis();  // 08
@@ -1006,10 +1006,10 @@ public:
 struct Object_141bb73f0 {
     uint64_t unk00;  // 00
 
-    void NiPointer_NiParticlesData_Release(Inner_141bb73f0* apObject);
+    void NiPointer_NiParticlesData_Release(NiParticlesData* apObject);
 };
 
-void Object_141bb73f0::NiPointer_NiParticlesData_Release(Inner_141bb73f0* apObject)
+void Object_141bb73f0::NiPointer_NiParticlesData_Release(NiParticlesData* apObject)
 {
     if (apObject && _InterlockedDecrement(&apObject->m_uiRefCount) == 0) {
         apObject->DeleteThis();

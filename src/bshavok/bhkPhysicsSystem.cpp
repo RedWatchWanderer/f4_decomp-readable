@@ -315,7 +315,7 @@ struct ShapeOwner
     const CollisionShape* m_world;
 };
 
-struct CollisionBody
+struct bhkWorld
 {
     unsigned char bodyState[0x60];
     const CollisionShape* spWorldNP;
@@ -326,10 +326,10 @@ struct ShapeFilter
     unsigned char filterState[0x18];
     const ShapeOwner* spSystemInstance;
 
-    bool bhkPhysicsSystem_HasInstanceInWorld(const CollisionBody* arWorld) const;
+    bool bhkPhysicsSystem_HasInstanceInWorld(const bhkWorld* arWorld) const;
 };
 
-bool ShapeFilter::bhkPhysicsSystem_HasInstanceInWorld(const CollisionBody* arWorld) const
+bool ShapeFilter::bhkPhysicsSystem_HasInstanceInWorld(const bhkWorld* arWorld) const
 {
     return spSystemInstance && spSystemInstance->m_world == arWorld->spWorldNP;
 }
@@ -985,7 +985,7 @@ void bhkRagdollSystem_CreateInstanceImpl(bhkRagdollSystem* self, unsigned __int6
 }   // namespace ns_bhkRagdollSystem_CreateInstanceImpl
 
 // @f4 0x141d87260  bshavok/bhkPhysicsSystem.cpp:348
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_bhkPhysicsSystem::Create
 void bhkPhysicsSystem_CreateObject();
 
 void CreateNS_bhkPhysicsSystem_Create(void)
@@ -994,7 +994,7 @@ void CreateNS_bhkPhysicsSystem_Create(void)
 }
 
 // @f4 0x141d87270  bshavok/bhkPhysicsSystem.cpp:682
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_bhkRagdollSystem::Create
 void bhkRagdollSystem_CreateObject();
 
 void CreateNS_bhkRagdollSystem_Create(void)

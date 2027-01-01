@@ -8,7 +8,7 @@
 #include "shared/hkTypeInfo.h"
 
 // @f4 0x141e12af0  Havok/animation/animation/classes/reflections/hkaDirectionalReferenceFrameReflection.cpp:66
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkaDirectionalReferenceFrame_ctor(void* apThis);
 
@@ -20,7 +20,7 @@ void finishLoadedObjecthkaDirectionalReferenceFrame(void* apThis)
 
 // @f4 0x141e12b10  Havok/animation/animation/classes/reflections/hkaDirectionalReferenceFrameReflection.cpp:72
 namespace ns_cleanupLoadedObjecthkaDirectionalReferenceFrame {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkaDirectionalReferenceFrame;
 

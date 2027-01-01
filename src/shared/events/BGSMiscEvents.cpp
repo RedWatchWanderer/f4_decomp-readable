@@ -596,12 +596,12 @@ extern "C" BGSDiscoverDeadBodyEvent* BGSDiscoverDeadBodyEvent_ctor(BGSDiscoverDe
 }   // namespace ns_BGSDiscoverDeadBodyEvent_ctor
 
 // @f4 0x1407e7830  shared/events/BGSMiscEvents.cpp:233
-struct Self {
+struct BGSIncreaseLevelEvent {
     int iLevel;
 };
 
 // src: reasoned — stores a dword and returns the object
-Self* BGSIncreaseLevelEvent_ctor(Self* self, int aiLevel)
+BGSIncreaseLevelEvent* BGSIncreaseLevelEvent_ctor(BGSIncreaseLevelEvent* self, int aiLevel)
 {
     self->iLevel = aiLevel;
     return self;
@@ -692,7 +692,7 @@ BGSIntimidateNPCEvent* BGSIntimidateNPCEvent::BGSIntimidateNPCEvent_ctor(TESObje
 
 // @f4 0x1407e7920  shared/events/BGSMiscEvents.cpp:270
 namespace ns_BGSBribeNPCEvent_ctor {
-// A reference handle and the mask that goes with it.  src: reasoned name
+// A reference handle and the mask that goes with it.  src: PDB 1.10.155 (name)
 struct BGSBribeNPCEvent {
     uint32_t hActor;                 // 0x00
     volatile uint32_t iGoldAmount;          // 0x04
@@ -881,13 +881,13 @@ BGSServedTime* BGSServedTime_ctor(BGSServedTime* apThis, unsigned int aiCrimegol
 
 // @f4 0x1407e7b60  shared/events/BGSMiscEvents.cpp:350
 // Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
+struct BGSEscapeJailEvent {
     void* pLocation;
     void* pCrimeGroup;
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSEscapeJailEvent_ctor(PairB220* self, void* apLocation, void* apCrimeGroup)
+BGSEscapeJailEvent* BGSEscapeJailEvent_ctor(BGSEscapeJailEvent* self, void* apLocation, void* apCrimeGroup)
 {
     self->pLocation = apLocation;
     self->pCrimeGroup = apCrimeGroup;
@@ -1231,7 +1231,7 @@ struct BGSHackTerminal
     uint32_t iSuccess;
 };
 
-// src: reasoned name (constructor of a reference-handle plus value pair)
+// src: PDB 1.10.155 (name) (constructor of a reference-handle plus value pair)
 BGSHackTerminal::BGSHackTerminal(TESObjectREFR* apComputer, uint32_t aiSuccess) :
     hComputer(apComputer),
     iSuccess(aiSuccess)
@@ -1268,7 +1268,7 @@ struct BGSPickPocket
     uint32_t iSuccess;
 };
 
-// src: reasoned name (constructor of a reference-handle plus value pair)
+// src: PDB 1.10.155 (name) (constructor of a reference-handle plus value pair)
 BGSPickPocket::BGSPickPocket(TESObjectREFR* apTarget, uint32_t aiSuccess) :
     hTarget(apTarget),
     iSuccess(aiSuccess)
@@ -4156,7 +4156,7 @@ void RegisterArrestEvent()
 // @f4 0x142a6a050  shared/events/BGSMiscEvents.cpp:460
 namespace ns_init_RegisterBGSAttractionObject {
 // Thread-local event dispatch guard: save the depth, mark it, dispatch, restore.
-// src: reasoned name (TLS slot at .tls+0x9c0 holds the event-dispatch guard value).
+// Original: dynamic initializer for 'RegisterBGSAttractionObject'. src: reasoned name (TLS slot at .tls+0x9c0 holds the event-dispatch guard value).
 extern __declspec(thread) int etMemContextS;
 extern int BGSAttractionObject_uiIndex;
 extern const char BGSAttractionObject_MemberArray[];
@@ -4650,7 +4650,7 @@ void RegisterActorHelloEvent()
 
 // @f4 0x142a6a6e0  shared/events/BGSMiscEvents.cpp:228
 namespace ns_init_RegisterBGSIncreaseLevelEvent {
-// src: reasoned name -- sets a thread-local context before reporting a scripted level change
+// Original: dynamic initializer for 'RegisterBGSIncreaseLevelEvent'. src: reasoned name -- sets a thread-local context before reporting a scripted level change
 extern "C" void BGSIncreaseLevelEvent_CreateMembers();
 extern "C" void* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 extern "C" int BGSStoryEventManager_RegisterEvent(void* a1, const char* a2, const char* a3, const void* a4, bool a5);

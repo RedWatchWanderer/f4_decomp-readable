@@ -218,7 +218,7 @@ public:
     virtual bool DoRead(uint64_t) = 0;
 };
 
-uint32_t PathingRequestFlyOrbit_Read(uint64_t self, uint64_t arStream)
+void PathingRequestFlyOrbit_Read(uint64_t self, uint64_t arStream)
 {
     PathingRequestFly_Read();
     reinterpret_cast<DispatchInterface_22*>(arStream)->DoRead(self + 0x160);
@@ -226,7 +226,6 @@ uint32_t PathingRequestFlyOrbit_Read(uint64_t self, uint64_t arStream)
     reinterpret_cast<DispatchInterface_38*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value7 = outputValue1;
     *reinterpret_cast<uint32_t*>(self + 0x164) = value7;
-    return value7;
 }
 
 // @f4 0x140795cb0  bssystem/bstcreatefactory.h:124
@@ -570,7 +569,7 @@ void init_autoRegisterPathingRequestFlyOrbit()
 
 // @f4 0x142bbe570
 namespace ns_atexit_autoRegisterPathingRequestFlyOrbit {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequestFlyOrbit'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequestFlyOrbit;

@@ -1050,12 +1050,12 @@ namespace ns_CombatBehaviorAvoidThreatCover_LoadGame {
 // CombatBehaviorAvoidThreatCover_LoadGame: hands the argument to the object itself, then to its member at +0x10.
 // src: reasoned (name unknown)
 
-struct Arg;
+struct BGSLoadFormBuffer;
 
 struct AITimer {
     uint64_t unk00;  // 00
 
-    void AITimer_LoadGame(Arg* a_arg);
+    void AITimer_LoadGame(BGSLoadFormBuffer* a_arg);
 };
 
 struct CombatBehaviorAvoidThreatCover {
@@ -1063,11 +1063,11 @@ struct CombatBehaviorAvoidThreatCover {
     uint64_t         spInterruptedPath;   // 08
     AITimer WaitTimer;  // 10
 
-    void CombatBehaviorAvoidThreatBase_LoadGame(Arg* a_arg);
-    void CombatBehaviorAvoidThreatCover_LoadGame(Arg* a_arg);
+    void CombatBehaviorAvoidThreatBase_LoadGame(BGSLoadFormBuffer* a_arg);
+    void CombatBehaviorAvoidThreatCover_LoadGame(BGSLoadFormBuffer* a_arg);
 };
 
-void CombatBehaviorAvoidThreatCover::CombatBehaviorAvoidThreatCover_LoadGame(Arg* apLoadGameBuffer)
+void CombatBehaviorAvoidThreatCover::CombatBehaviorAvoidThreatCover_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     CombatBehaviorAvoidThreatBase_LoadGame(apLoadGameBuffer);
     WaitTimer.AITimer_LoadGame(apLoadGameBuffer);
@@ -1172,7 +1172,7 @@ uint32_t CombatBehaviorAvoidThreat_lambda_1d429929_operator_call(const CombatCon
 
 // @f4 0x1410e3e10  game/ai/combat/CombatBehaviorAvoidThreat.cpp:110
 namespace ns_CombatBehaviorTreeAvoidThreat_Initialize {
-struct BehaviorTree;
+struct CombatBehaviorTreeAvoidThreat;
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -1180,12 +1180,14 @@ struct TreeNode {
     TreeNode** children;
     uint32_t count, capacity;
 };
-struct TreeBranch : BSTArrayHeapAllocator, BSTArrayBase {
+struct CombatBehaviorTree {
+struct TreeBuilder : BSTArrayHeapAllocator, BSTArrayBase {
     void Release();
+};
 };
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 void BSTArrayBase_dtor(BSTArrayBase*);
-inline void TreeBranch::Release() {
+inline void CombatBehaviorTree::TreeBuilder::Release() {
     if (data) {
         Deallocate();
         size = 0;
@@ -1199,12 +1201,12 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
 void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
 void CombatBehaviorTreeNode_ctor(TreeNode*);
-TreeBranch* CombatBehaviorTree_AddNode(TreeBranch*, const char*, TreeNode*);
-TreeBranch* CombatBehaviorTree_TreeBuilder_operator_comma(TreeBranch*, TreeBranch*);
-TreeBranch* CombatBehaviorTree_TreeBuilder_operator_index(TreeBranch*, TreeBranch*);
-TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(TreeBranch*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_AddNode(CombatBehaviorTree::TreeBuilder*, const char*, TreeNode*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_TreeBuilder_operator_comma(CombatBehaviorTree::TreeBuilder*, CombatBehaviorTree::TreeBuilder*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_TreeBuilder_operator_index(CombatBehaviorTree::TreeBuilder*, CombatBehaviorTree::TreeBuilder*);
+TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(CombatBehaviorTree::TreeBuilder*);
 void CombatBehaviorTreeNode_AddChild(TreeNode*, TreeNode*);
-void CombatBehaviorTree_CreateTree(BehaviorTree*, TreeNode*);
+void CombatBehaviorTree_CreateTree(CombatBehaviorTreeAvoidThreat*, TreeNode*);
 FixedString* BSFixedString_ctor_char(FixedString*, const char*);
 void BSFixedString_operator_assign_2(FixedString*, const FixedString*);
 void BSFixedString_dtor(FixedString*);
@@ -1249,7 +1251,7 @@ bool CombatBehaviorContextAvoidThreat_CheckShouldDodge(AvoidContext*);
 bool CombatBehaviorContextAvoidThreat_CheckShouldEvade(AvoidContext*);
 bool CombatBehaviorContextAvoidThreat_ProcessThreats(AvoidContext*);
 
-void CombatBehaviorTreeAvoidThreat_Initialize(BehaviorTree* tree) {
+void CombatBehaviorTreeAvoidThreat_Initialize(CombatBehaviorTreeAvoidThreat* tree) {
     NamedNode* reset;
     if (NamedNode* storage=AllocateNode<NamedNode>()) {
         CombatBehaviorTreeNode_ctor(storage);
@@ -1299,7 +1301,7 @@ void CombatBehaviorTreeAvoidThreat_Initialize(BehaviorTree* tree) {
     BSFixedString_operator_assign_2(&useCover->name,BSFixedString_ctor_char(&useCoverName,useCoverLabel));
     BSFixedString_dtor(&useCoverName);
     CombatBehaviorTreeNode_AddChild(useCover,cover);
-    TreeBranch coverBranch;
+    CombatBehaviorTree::TreeBuilder coverBranch;
     CombatBehaviorTree_AddNode(&coverBranch,"Avoid Threat Using Cover",cover);
     TreeNode* selector;
     if (TreeNode* storage=AllocateNode<TreeNode>()) {
@@ -1336,7 +1338,7 @@ void CombatBehaviorTreeAvoidThreat_Initialize(BehaviorTree* tree) {
     BSFixedString_operator_assign_2(&shouldAvoid->name,BSFixedString_ctor_char(&shouldAvoidName,shouldAvoidLabel));
     BSFixedString_dtor(&shouldAvoidName);
     CombatBehaviorTreeNode_AddChild(shouldAvoid,avoidResource);
-    TreeBranch avoidResourceBranch;
+    CombatBehaviorTree::TreeBuilder avoidResourceBranch;
     CombatBehaviorTree_AddNode(&avoidResourceBranch,"Check Should Avoid",avoidResource);
     TreeNode* dodgeCover;
     if (TreeNode* storage=AllocateNode<TreeNode>()) {
@@ -1377,7 +1379,7 @@ void CombatBehaviorTreeAvoidThreat_Initialize(BehaviorTree* tree) {
     BSFixedString_dtor(&dodgeValueName);
     char dodgeValueLabel[260];
     FormatTextBuffer(dodgeValueLabel,sizeof(dodgeValueLabel),"ValueNode - %s","Dodge Selector");
-    TreeBranch dodgeValueBranch;
+    CombatBehaviorTree::TreeBuilder dodgeValueBranch;
     CombatBehaviorTree_AddNode(&dodgeValueBranch,dodgeValueLabel,dodgeValue);
     ResourceNode* dodgeResource;
     if (ResourceNode* storage=AllocateNode<ResourceNode>()) {
@@ -1406,7 +1408,7 @@ void CombatBehaviorTreeAvoidThreat_Initialize(BehaviorTree* tree) {
     BSFixedString_operator_assign_2(&shouldDodge->name,BSFixedString_ctor_char(&shouldDodgeName,shouldDodgeLabel));
     BSFixedString_dtor(&shouldDodgeName);
     CombatBehaviorTreeNode_AddChild(shouldDodge,dodgeResource);
-    TreeBranch dodgeResourceBranch;
+    CombatBehaviorTree::TreeBuilder dodgeResourceBranch;
     CombatBehaviorTree_AddNode(&dodgeResourceBranch,"Check Should Dodge",dodgeResource);
     TreeNode* evade;
     if (TreeNode* storage=AllocateNode<TreeNode>()) {
@@ -1443,7 +1445,7 @@ void CombatBehaviorTreeAvoidThreat_Initialize(BehaviorTree* tree) {
     BSFixedString_operator_assign_2(&shouldEvade->name,BSFixedString_ctor_char(&shouldEvadeName,shouldEvadeLabel));
     BSFixedString_dtor(&shouldEvadeName);
     CombatBehaviorTreeNode_AddChild(shouldEvade,evadeResource);
-    TreeBranch evadeResourceBranch;
+    CombatBehaviorTree::TreeBuilder evadeResourceBranch;
     CombatBehaviorTree_AddNode(&evadeResourceBranch,"Check Should Evade",evadeResource);
     TestNode* process;
     if (TestNode* storage=AllocateNode<TestNode>()) {
@@ -1478,43 +1480,43 @@ void CombatBehaviorTreeAvoidThreat_Initialize(BehaviorTree* tree) {
     } else {
         wait=0;
     }
-    TreeBranch resetBranch;
-    TreeBranch* resetBranchLink=CombatBehaviorTree_AddNode(&resetBranch,"Reset Movement Resource",reset);
-    TreeBranch movementBranch;
-    TreeBranch* movementBranchLink=CombatBehaviorTree_AddNode(&movementBranch,"Avoid Threat",movement);
-    TreeBranch* movementChildren=CombatBehaviorTree_TreeBuilder_operator_comma(movementBranchLink,resetBranchLink);
-    TreeBranch sequenceBranch;
-    TreeBranch* sequenceBranchLink=CombatBehaviorTree_AddNode(&sequenceBranch,"Avoid Threat Sequence",sequence);
-    TreeBranch* sequenceChildren=CombatBehaviorTree_TreeBuilder_operator_index(sequenceBranchLink,movementChildren);
-    TreeBranch* coverChildren=CombatBehaviorTree_TreeBuilder_operator_comma(&coverBranch,sequenceChildren);
-    TreeBranch selectorBranch;
-    TreeBranch* selectorBranchLink=CombatBehaviorTree_AddNode(&selectorBranch,"Avoid Threat Selector",selector);
-    TreeBranch* selectorChildren=CombatBehaviorTree_TreeBuilder_operator_index(selectorBranchLink,coverChildren);
-    TreeBranch* avoidResourceChildren=CombatBehaviorTree_TreeBuilder_operator_index(&avoidResourceBranch,selectorChildren);
-    TreeBranch dodgeCoverBranch;
-    TreeBranch* dodgeCoverBranchLink=CombatBehaviorTree_AddNode(&dodgeCoverBranch,"Dodge Threat Using Cover",dodgeCover);
-    TreeBranch dodgeBranch;
-    TreeBranch* dodgeBranchLink=CombatBehaviorTree_AddNode(&dodgeBranch,"Dodge Threat",dodge);
-    TreeBranch* dodgeChildren=CombatBehaviorTree_TreeBuilder_operator_comma(dodgeBranchLink,dodgeCoverBranchLink);
-    TreeBranch* dodgeValueChildren=CombatBehaviorTree_TreeBuilder_operator_index(&dodgeValueBranch,dodgeChildren);
-    TreeBranch* dodgeResourceChildren=CombatBehaviorTree_TreeBuilder_operator_index(&dodgeResourceBranch,dodgeValueChildren);
-    TreeBranch evadeBranch;
-    TreeBranch* evadeBranchLink=CombatBehaviorTree_AddNode(&evadeBranch,"Evade Threat",evade);
-    TreeBranch* evadeResourceChildren=CombatBehaviorTree_TreeBuilder_operator_index(&evadeResourceBranch,evadeBranchLink);
-    TreeBranch processBranch;
-    TreeBranch* processBranchLink=CombatBehaviorTree_AddNode(&processBranch,"Process Threats",process);
-    TreeBranch* processChildren=CombatBehaviorTree_TreeBuilder_operator_comma(processBranchLink,evadeResourceChildren);
-    TreeBranch* dodgeAndEvade=CombatBehaviorTree_TreeBuilder_operator_comma(processChildren,dodgeResourceChildren);
-    TreeBranch* allThreatResponses=CombatBehaviorTree_TreeBuilder_operator_comma(dodgeAndEvade,avoidResourceChildren);
-    TreeBranch threatSelectorBranch;
+    CombatBehaviorTree::TreeBuilder resetBranch;
+    CombatBehaviorTree::TreeBuilder* resetBranchLink=CombatBehaviorTree_AddNode(&resetBranch,"Reset Movement Resource",reset);
+    CombatBehaviorTree::TreeBuilder movementBranch;
+    CombatBehaviorTree::TreeBuilder* movementBranchLink=CombatBehaviorTree_AddNode(&movementBranch,"Avoid Threat",movement);
+    CombatBehaviorTree::TreeBuilder* movementChildren=CombatBehaviorTree_TreeBuilder_operator_comma(movementBranchLink,resetBranchLink);
+    CombatBehaviorTree::TreeBuilder sequenceBranch;
+    CombatBehaviorTree::TreeBuilder* sequenceBranchLink=CombatBehaviorTree_AddNode(&sequenceBranch,"Avoid Threat Sequence",sequence);
+    CombatBehaviorTree::TreeBuilder* sequenceChildren=CombatBehaviorTree_TreeBuilder_operator_index(sequenceBranchLink,movementChildren);
+    CombatBehaviorTree::TreeBuilder* coverChildren=CombatBehaviorTree_TreeBuilder_operator_comma(&coverBranch,sequenceChildren);
+    CombatBehaviorTree::TreeBuilder selectorBranch;
+    CombatBehaviorTree::TreeBuilder* selectorBranchLink=CombatBehaviorTree_AddNode(&selectorBranch,"Avoid Threat Selector",selector);
+    CombatBehaviorTree::TreeBuilder* selectorChildren=CombatBehaviorTree_TreeBuilder_operator_index(selectorBranchLink,coverChildren);
+    CombatBehaviorTree::TreeBuilder* avoidResourceChildren=CombatBehaviorTree_TreeBuilder_operator_index(&avoidResourceBranch,selectorChildren);
+    CombatBehaviorTree::TreeBuilder dodgeCoverBranch;
+    CombatBehaviorTree::TreeBuilder* dodgeCoverBranchLink=CombatBehaviorTree_AddNode(&dodgeCoverBranch,"Dodge Threat Using Cover",dodgeCover);
+    CombatBehaviorTree::TreeBuilder dodgeBranch;
+    CombatBehaviorTree::TreeBuilder* dodgeBranchLink=CombatBehaviorTree_AddNode(&dodgeBranch,"Dodge Threat",dodge);
+    CombatBehaviorTree::TreeBuilder* dodgeChildren=CombatBehaviorTree_TreeBuilder_operator_comma(dodgeBranchLink,dodgeCoverBranchLink);
+    CombatBehaviorTree::TreeBuilder* dodgeValueChildren=CombatBehaviorTree_TreeBuilder_operator_index(&dodgeValueBranch,dodgeChildren);
+    CombatBehaviorTree::TreeBuilder* dodgeResourceChildren=CombatBehaviorTree_TreeBuilder_operator_index(&dodgeResourceBranch,dodgeValueChildren);
+    CombatBehaviorTree::TreeBuilder evadeBranch;
+    CombatBehaviorTree::TreeBuilder* evadeBranchLink=CombatBehaviorTree_AddNode(&evadeBranch,"Evade Threat",evade);
+    CombatBehaviorTree::TreeBuilder* evadeResourceChildren=CombatBehaviorTree_TreeBuilder_operator_index(&evadeResourceBranch,evadeBranchLink);
+    CombatBehaviorTree::TreeBuilder processBranch;
+    CombatBehaviorTree::TreeBuilder* processBranchLink=CombatBehaviorTree_AddNode(&processBranch,"Process Threats",process);
+    CombatBehaviorTree::TreeBuilder* processChildren=CombatBehaviorTree_TreeBuilder_operator_comma(processBranchLink,evadeResourceChildren);
+    CombatBehaviorTree::TreeBuilder* dodgeAndEvade=CombatBehaviorTree_TreeBuilder_operator_comma(processChildren,dodgeResourceChildren);
+    CombatBehaviorTree::TreeBuilder* allThreatResponses=CombatBehaviorTree_TreeBuilder_operator_comma(dodgeAndEvade,avoidResourceChildren);
+    CombatBehaviorTree::TreeBuilder threatSelectorBranch;
 
-    TreeBranch* threatSelectorChildren=CombatBehaviorTree_TreeBuilder_operator_index(CombatBehaviorTree_AddNode(&threatSelectorBranch,"Avoid Threat Selector",threatSelector),allThreatResponses);
-    TreeBranch contextBranch;
-    TreeBranch* contextBranchLink=CombatBehaviorTree_AddNode(&contextBranch,"Avoid Threat Context",context);
-    TreeBranch* contextChildren=CombatBehaviorTree_TreeBuilder_operator_index(contextBranchLink,threatSelectorChildren);
-    TreeBranch waitBranch;
-    TreeBranch* waitBranchLink=CombatBehaviorTree_AddNode(&waitBranch,"Wait For Threat",wait);
-    TreeBranch* waitChildren=CombatBehaviorTree_TreeBuilder_operator_index(waitBranchLink,contextChildren);
+    CombatBehaviorTree::TreeBuilder* threatSelectorChildren=CombatBehaviorTree_TreeBuilder_operator_index(CombatBehaviorTree_AddNode(&threatSelectorBranch,"Avoid Threat Selector",threatSelector),allThreatResponses);
+    CombatBehaviorTree::TreeBuilder contextBranch;
+    CombatBehaviorTree::TreeBuilder* contextBranchLink=CombatBehaviorTree_AddNode(&contextBranch,"Avoid Threat Context",context);
+    CombatBehaviorTree::TreeBuilder* contextChildren=CombatBehaviorTree_TreeBuilder_operator_index(contextBranchLink,threatSelectorChildren);
+    CombatBehaviorTree::TreeBuilder waitBranch;
+    CombatBehaviorTree::TreeBuilder* waitBranchLink=CombatBehaviorTree_AddNode(&waitBranch,"Wait For Threat",wait);
+    CombatBehaviorTree::TreeBuilder* waitChildren=CombatBehaviorTree_TreeBuilder_operator_index(waitBranchLink,contextChildren);
     CombatBehaviorTree_CreateTree(tree,CombatBehaviorTree_TreeBuilder_GetNode(waitChildren));
     waitBranch.Release();
     contextBranch.Release();
@@ -5909,15 +5911,20 @@ extern const void* const CombatPathBuilderT_vftable_CombatPathingGoalPolicyAvoid
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyAvoidThreat();
+    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyAvoidThreat(
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution);
 };
 // Base class constructor.
-void CombatPathBuilderOpen_ctor(CombatInventoryItem* item);
+void CombatPathBuilderOpen_ctor(CombatInventoryItem* item, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyAvoidThreat()
+CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyAvoidThreat(
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderOpen_ctor(this);
+    CombatPathBuilderOpen_ctor(this, arspRequest, arspSolution);
     vftable = CombatPathBuilderT_vftable_CombatPathingGoalPolicyAvoidThreat;
     return this;
 }
@@ -6381,7 +6388,7 @@ CombatPathingRequestGeneric* CombatPathingRequestGeneric_ctor_CombatBehaviorAvoi
 
 // @f4 0x1410e8750  game/ai/combat/CombatBlackboard.inl:580
 namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextAvoidThreat {
-// src: reasoned name. One field of a data layout: it constructs its part of the block (virtual slot 3).
+// src: PDB 1.10.155 (name). One field of a data layout: it constructs its part of the block (virtual slot 3).
 class CombatStaticBlackboardMemberBase {
 public:
     virtual void Unk00();
@@ -11019,7 +11026,7 @@ struct CombatPathingRequestGeneric {
     void CopyTo(CombatPathingRequestGeneric* out);
 };
 
-// CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyAvoidThreat: virtual function slot 2 of the generic combat pathing request with the
+// CombatPathingRequestGeneric::CopyTo: virtual function slot 2 of the generic combat pathing request with the
 // avoid-threat goal policy and the standard search policy (src: RTTI).
 void CombatPathingRequestGeneric::CopyTo(CombatPathingRequestGeneric* apRequest)
 {
@@ -14305,7 +14312,7 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorImmediateFallbackSe
 
 // @f4 0x1410ef300  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatNewThreatEvent {
-struct SaveStream;
+struct BGSLoadFormBuffer;
 struct ContextNode;
 
 struct Record
@@ -14327,9 +14334,9 @@ struct CombatBehaviorThread
 };
 
 void CombatBehaviorEventSink_ctor_CombatNewThreatEvent(uint8_t* context);
-void CombatFlagsT_int_LoadGame(void* destination, SaveStream* stream);
+void CombatFlagsT_int_LoadGame(void* destination, BGSLoadFormBuffer* stream);
 
-void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatNewThreatEvent(ContextNode*, CombatBehaviorThread* apThread, SaveStream* apLoadGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatNewThreatEvent(ContextNode*, CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     const uint32_t newSize = apThread->Stack_uiSize + sizeof(Record);
     apThread->CombatBehaviorStack_CheckBuffer(newSize);
@@ -14558,7 +14565,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorEvadeThreat>::LoadGame(Comba
 
 // @f4 0x1410ef5a0  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorResetResource_LoadGame {
-struct RecordSource;
+struct BGSLoadFormBuffer;
 struct CombatBehaviorResetResource
 {
     uint64_t spResource;
@@ -14575,9 +14582,9 @@ struct CombatBehaviorThread
     void CombatBehaviorStack_CheckBuffer(uint32_t required);
 };
 
-void CombatBehaviorResetResource_LoadGame(CombatBehaviorResetResource* record, const RecordSource* source);
+void CombatBehaviorResetResource_LoadGame(CombatBehaviorResetResource* record, const BGSLoadFormBuffer* source);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorResetResource_LoadGame(void*, CombatBehaviorThread* apThread, const RecordSource* apLoadGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorResetResource_LoadGame(void*, CombatBehaviorThread* apThread, const BGSLoadFormBuffer* apLoadGameBuffer)
 {
     uint32_t newSize = apThread->Stack_uiSize + sizeof(CombatBehaviorResetResource);
     apThread->CombatBehaviorStack_CheckBuffer(newSize);
@@ -16226,12 +16233,12 @@ void Object::CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreatCover_Sav
 // @f4 0x1410f04c0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThreat_SaveGame {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void CombatBehaviorDodgeThreat_SaveGame(char* data, Arg* arg);
+void CombatBehaviorDodgeThreat_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThreat_SaveGame(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThreat_SaveGame(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatBehaviorDodgeThreat_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
@@ -16260,12 +16267,12 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorEvadeThreat_SaveGame(uint64_
 // @f4 0x1410f0540  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorResetResource_SaveGame {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void CombatBehaviorResetResource_SaveGame(char* data, Arg* arg);
+void CombatBehaviorResetResource_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorResetResource_SaveGame(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorResetResource_SaveGame(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatBehaviorResetResource_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
@@ -16312,14 +16319,14 @@ struct Holder {
     CombatPathingRequest* reference;
 };
 
-void PathingStreamSaveGame_ctor(Handler* handler);
+void PathingStreamSaveGame_ctor(Handler* handler, BGSSaveGameBuffer*);
 void PathingStreamSaveGame_dtor(Handler* handler);
 
 // Builds a handler and invokes it with a counted reference to the holder's object.
-void CombatPathRequest_SaveGame_CombatPathingGoalPolicyAvoidThreat(Holder* holder)
+void CombatPathRequest_SaveGame_CombatPathingGoalPolicyAvoidThreat(Holder* holder, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     Handler stream;
-    PathingStreamSaveGame_ctor(&stream);
+    PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);

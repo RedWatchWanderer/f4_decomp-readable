@@ -527,7 +527,7 @@ void BSDistantObjectInstanceDataBlock_IsEqual(void)
 }
 
 // @f4 0x141d02d00  bsmain/BSDistantObjectInstanceDataBlock.cpp:85
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSDistantObjectInstanceDataBlock::Create
 void BSDistantObjectInstanceDataBlock_CreateObject();
 
 void CreateNS_BSDistantObjectInstanceDataBlock_Create(void)

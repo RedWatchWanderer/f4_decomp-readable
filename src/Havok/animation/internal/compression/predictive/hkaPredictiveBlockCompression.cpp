@@ -3,6 +3,8 @@
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
 
+namespace hkaPredictiveBlockCompression { struct Block; }
+
 // @f4 0x1420141c0  Havok/animation/internal/compression/predictive/hkaPredictiveBlockCompression.cpp:126
 void hkaPredictiveBlockCompression_ScalarEncoder_encodeBlock();
 
@@ -12,11 +14,11 @@ void hkaPredictiveBlockCompression_encodeBlock(void)
 }
 
 // @f4 0x1420141d0  Havok/animation/internal/compression/predictive/hkaPredictiveBlockCompression.cpp:121
-void hkaPredictiveBlockCompression_ScalarDecoder_decodeWholeBlock();
+void hkaPredictiveBlockCompression_ScalarDecoder_decodeWholeBlock(const unsigned char*, hkaPredictiveBlockCompression::Block*);
 
-void hkaPredictiveBlockCompression_decodeWholeBlock(void)
+void hkaPredictiveBlockCompression_decodeWholeBlock(const unsigned char* data, hkaPredictiveBlockCompression::Block* block)
 {
-    hkaPredictiveBlockCompression_ScalarDecoder_decodeWholeBlock();
+    hkaPredictiveBlockCompression_ScalarDecoder_decodeWholeBlock(data, block);
 }
 
 // @f4 0x1420141e0  Havok/animation/internal/compression/predictive/hkaPredictiveBlockCompression.cpp:113

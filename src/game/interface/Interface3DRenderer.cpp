@@ -505,7 +505,7 @@ void Renderer::MainScreen_SetScreenAttached3D(NiAVObject* apRoot3D)
 
 // @f4 0x140ae5f30  game/interface/Interface3DRenderer.cpp:424
 namespace ns_Interface3D_Renderer_MainScreen_SetWorldAttached3D {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct NiAVObject {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
@@ -910,7 +910,7 @@ struct Renderer {
 extern uint32_t BSGraphics_gState_uiScreenWidth;  // the value used when the selector is set
 extern uint32_t uPipboyTargetWidth_uValue_str;  // the value used when it is clear
 
-// src: reasoned name (one instance of a template). Picks one of two global values by the selector.
+// src: PDB 1.10.155 (name) (one instance of a template). Picks one of two global values by the selector.
 uint32_t Renderer::Offscreen_GetRenderTargetWidth() const
 {
     return omsize == 0 ? uPipboyTargetWidth_uValue_str : BSGraphics_gState_uiScreenWidth;
@@ -929,7 +929,7 @@ struct Renderer {
 extern uint32_t BSGraphics_gState_uiScreenHeight;  // the value used when the selector is set
 extern uint32_t uPipboyTargetHeight_uValue_str;  // the value used when it is clear
 
-// src: reasoned name (one instance of a template). Picks one of two global values by the selector.
+// src: PDB 1.10.155 (name) (one instance of a template). Picks one of two global values by the selector.
 uint32_t Renderer::Offscreen_GetRenderTargetHeight() const
 {
     return omsize == 0 ? uPipboyTargetHeight_uValue_str : BSGraphics_gState_uiScreenHeight;
@@ -950,7 +950,7 @@ struct Renderer {
 
 void BSFixedString_operator_shl(void* string, const void* text);  // assigns the string
 
-// src: reasoned name. Stores the id and assigns both strings.
+// src: PDB 1.10.155 (name). Stores the id and assigns both strings.
 void Renderer::Offscreen_SetDisplayMode(uint32_t aeMode, const void* apScreenGeomName, const void* apScreenMaterialName)
 {
     this->screenmode = aeMode;
@@ -5376,7 +5376,7 @@ void Scaleform_GFx_Movie_SetViewport(Movie* apThis, int bufw, int bufh, int left
 // @f4 0x142a82000  bscore/BSTScatterTable.h:163
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)

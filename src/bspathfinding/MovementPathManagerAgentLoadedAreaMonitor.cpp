@@ -759,7 +759,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementPathManagerAgentLoadedAre
 }
 
 // @f4 0x142c03420
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementPathManagerAgentLoadedAreaMonitor'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementPathManagerAgentLoadedAreaMonitor;
@@ -771,7 +771,7 @@ void atexit_autoRegisterMovementPathManagerAgentLoadedAreaMonitor()
 
 // @f4 0x142c03430
 namespace ns_atexit_MovementPathManagerAgentLoadedAreaMonitor_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementPathManagerAgentLoadedAreaMonitor::QClassAgentType::typeString'
 
 extern char typeString_MovementPathManagerAgentLoadedAreaMonito;
 void BSFixedString_dtor(void *object);

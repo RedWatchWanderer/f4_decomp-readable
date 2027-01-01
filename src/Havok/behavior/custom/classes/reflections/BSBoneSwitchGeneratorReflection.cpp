@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 // @f4 0x141df0aa0  Havok/behavior/custom/classes/reflections/BSBoneSwitchGeneratorReflection.cpp:90
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void BSBoneSwitchGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -16,7 +16,7 @@ void finishLoadedObjectBSBoneSwitchGenerator(void* apThis)
 
 // @f4 0x141df0ac0  Havok/behavior/custom/classes/reflections/BSBoneSwitchGeneratorReflection.cpp:96
 namespace ns_cleanupLoadedObjectBSBoneSwitchGenerator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct BSBoneSwitchGenerator;
 

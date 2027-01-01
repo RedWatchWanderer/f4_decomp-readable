@@ -625,19 +625,19 @@ struct hkLocalArray {
     }
 };
 
-struct Aabb {
+struct hkAabb {
     __m128 m_min;
     __m128 m_max;
 };
 struct hkcdTreeQueries_AabbOverlapsNoEarlyExitWrapper {
     void* m_query;
     uint64_t pad08;
-    Aabb m_aabb;
+    hkAabb m_aabb;
 };
 
 // Runs a Havok tree AABB overlap query using a LIFO-backed traversal stack.
 // src: PC_PDB_2019 0x141f361c0
-void TreeQuery(void* tree, const Aabb* aabb, void* query) {
+void TreeQuery(void* tree, const hkAabb* aabb, void* query) {
     hkcdTreeQueries_AabbOverlapsNoEarlyExitWrapper masterQuery;
     masterQuery.m_query = query;
     masterQuery.m_aabb = *aabb;

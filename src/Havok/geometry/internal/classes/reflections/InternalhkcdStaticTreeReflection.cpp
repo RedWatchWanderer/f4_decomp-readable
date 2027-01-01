@@ -700,7 +700,7 @@ void hkClass_ctor(void* self, const char* name, void* parent, int objectSize,
 extern uint8_t hkcdStaticTreeDefaultTreeStorage32Class[];
 extern uint8_t hkcdStaticTreeTreehkcdStaticTreeDynamicStorage32Class[];
 
-// src: reasoned name unknown; kept as the placeholder.
+// Original: dynamic initializer for 'hkcdStaticTreeDefaultTreeStorage32Class'. src: reasoned name: a placeholder.
 // Static initializer for the hkcdStaticTreeDefaultTreeStorage32 class descriptor.
 void init_hkcdStaticTreeDefaultTreeStorage32Class()
 {
@@ -770,7 +770,7 @@ void hkClass_ctor(void* object, const char* name, const void* parent, int object
                    const void* p5, int p6, const void* p7, int p8, const void* p9, int p10,
                    const void* p11, const void* p12, int p13, int p14);
 
-// src: reasoned name — the class registration string "hkcdStaticTreeDefaultTreeStorage6"
+// Original: dynamic initializer for 'hkcdStaticTreeDefaultTreeStorage6Class'. src: reasoned name — the class registration string "hkcdStaticTreeDefaultTreeStorage6"
 // and the name/parent/object-size fields hkClass_ctor stores.
 void hkClassInit_hkcdStaticTreeDefaultTreeStorage6()
 {

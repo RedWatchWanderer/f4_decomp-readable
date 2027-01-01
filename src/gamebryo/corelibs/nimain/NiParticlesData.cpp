@@ -522,7 +522,7 @@ struct NiParticlesData {
     void ReplaceRadii(void* buffer);
 };
 
-// src: reasoned; frees the old +0x48 buffer (NiFree) and takes the new one. Name unknown.
+// src: reasoned; frees the old +0x48 buffer (NiFree) and takes the new one.
 void NiParticlesData::ReplaceRadii(void* pfRadii)
 {
     NiFree_NiMemoryDefines(m_pfRadii);
@@ -540,7 +540,7 @@ struct NiParticlesData {
     void ReplaceSizes(void* buffer);
 };
 
-// src: reasoned; frees the old +0x50 buffer (NiFree) and takes the new one. Name unknown.
+// src: reasoned; frees the old +0x50 buffer (NiFree) and takes the new one.
 void NiParticlesData::ReplaceSizes(void* pfSizes)
 {
     NiFree_NiMemoryDefines(m_pfSizes);
@@ -582,7 +582,7 @@ struct NiParticlesData {
     void ReplaceRotationAngles(void* buffer);
 };
 
-// src: reasoned; frees the old +0x58 buffer (NiFree) and takes the new one. Name unknown.
+// src: reasoned; frees the old +0x58 buffer (NiFree) and takes the new one.
 void NiParticlesData::ReplaceRotationAngles(void* pfRotationAngles)
 {
     NiFree_NiMemoryDefines(m_pfRotationAngles);
@@ -627,7 +627,7 @@ struct NiParticlesData {
     void ReplaceTextureIndices(void* buffer);
 };
 
-// src: reasoned; frees the old +0x70 buffer (NiFree) and takes the new one. Name unknown.
+// src: reasoned; frees the old +0x70 buffer (NiFree) and takes the new one.
 void NiParticlesData::ReplaceTextureIndices(void* pucTextureIndices)
 {
     NiFree_NiMemoryDefines(m_pucTextureIndices);
@@ -807,14 +807,14 @@ void NiParticlesData_CalculateNormals(NiParticlesData*)
 template void BSTArray<unsigned short, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 
 // @f4 0x141bd3a00  gamebryo/corelibs/nimain/NiParticlesData.inl:101
-struct UnkObject {
+struct NiParticlesData {
     uint64_t unk00;
     uint64_t unk08;
     uint32_t unk10;
     uint16_t m_usActive;
 };
 
-unsigned int NiParticlesData_GetActiveVertexCount(UnkObject* self) {
+unsigned int NiParticlesData_GetActiveVertexCount(NiParticlesData* self) {
     return self->m_usActive;
 }
 

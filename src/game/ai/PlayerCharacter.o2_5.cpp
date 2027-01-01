@@ -1,4 +1,6 @@
 // Functions of game/ai/PlayerCharacter in the original source (src: PDB 1.10.155).
+#define BSPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include "BaseFormComponent.h"
@@ -102,6 +104,12 @@
 #include "layout/BSTSmartPointer_Stack.h"
 #include "layout/ContainerObject.h"
 #include "layout/PlayerCharacter.h"
+#include "BSPointerHandle.h"
+#include "BSTSmartPointer.h"
+#include "types/FriendshipFactionsStruct.h"
+#include "types/StolenItemValueStruct.h"
+#include "BSTScatterTable.h"
+#include "BSTScrapHashMap.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace BobbleheadCollected { struct Event; }
@@ -576,9 +584,9 @@ bool PlayerCharacter_GetAnimationCanBeInterpolated(const PlayerCharacter*)
 }   // namespace ns_PlayerCharacter_GetAnimationCanBeInterpolated
 
 // @f4 0x140ec0500  game/ai/PlayerCharacter.cpp:5825
-struct Arg1;
+struct BSAnimationUpdateData;
 
-struct Arg1
+struct BSAnimationUpdateData
 {
 	char pad00[0x8];
 	unsigned __int64 pOptionalEyePosition;
@@ -586,7 +594,7 @@ struct Arg1
 
 unsigned __int64 Actor_ModifyAnimationUpdateData();
 
-void PlayerCharacter_ModifyAnimationUpdateData(void*, Arg1* arUpdateData)
+void PlayerCharacter_ModifyAnimationUpdateData(void*, BSAnimationUpdateData* arUpdateData)
 {
 	unsigned __int64 modifyAnimationUpdateData = Actor_ModifyAnimationUpdateData();
 	unsigned __int64 v0 = modifyAnimationUpdateData;
@@ -1838,7 +1846,7 @@ namespace hknpCharacterState {
 }
 
 
-// The character controller; its context sits at +0x2a0.  src: reasoned name
+// The character controller; its context sits at +0x2a0.  src: PDB 1.10.155 (name)
 class bhkCharacterController {
 public:
     uint8_t m_pad000[0x2a0];
@@ -2115,12 +2123,12 @@ public:
 
 struct PlayerCharacter_IsInThirdPerson_Inner
 {
-    void PlayerCharacter_IsInThirdPerson();
+    bool PlayerCharacter_IsInThirdPerson();
 };
 
-void PlayerCharacter_IsInThirdPerson_Inner::PlayerCharacter_IsInThirdPerson()
+bool PlayerCharacter_IsInThirdPerson_Inner::PlayerCharacter_IsInThirdPerson()
 {
-    reinterpret_cast<PlayerCharacter_IsInThirdPerson_Outer*>(reinterpret_cast<char*>(this) - 0x4c0)->Is3rdPersonVisible();
+    return reinterpret_cast<PlayerCharacter_IsInThirdPerson_Outer*>(reinterpret_cast<char*>(this) - 0x4c0)->Is3rdPersonVisible();
 }
 
 // @f4 0x140ec1d50  game/ai/PlayerCharacter.cpp:15875
@@ -2526,7 +2534,7 @@ bool PlayerCharacter_ScopedInventoryChangeMessageContext_IsAudioSuppressed()
 }   // namespace ns_PlayerCharacter_ScopedInventoryChangeMessageContext_IsAudioSuppressed
 
 // @f4 0x140ec2430  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -2537,7 +2545,7 @@ struct Owner6 {
 };
 
 // PlayerCharacter_lambda_831ba88d_operator_call: notify the optional object, then report success.
-int PlayerCharacter_lambda_831ba88d_operator_call(void* self, Owner6* apAlias)
+int PlayerCharacter_lambda_831ba88d_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -4922,7 +4930,7 @@ struct A {
     uint32_t flags;     // +4
 };
 
-// Return value of the 0x3d0 slot.  src: reasoned name
+// Return value of the 0x3d0 slot.  src: PDB 1.10.155 (name)
 struct ActorValueInfo {
     char pad000[0x170];
     int32_t eAVType;   // +0x170
@@ -4960,7 +4968,7 @@ extern "C" Iface* pPlayer;
 extern "C" int32_t iPCStartSpellSkillLevel_uValue_str;
 extern "C" void Actor_AddSpell(void* iface, SpellItem* self);
 
-// Tests the flag and distance before reporting the object.  src: reasoned name
+// Tests the flag and distance before reporting the object.  src: PDB 1.10.155 (name)
 int SetStartSpellFunctor(SpellItem* apForm)
 {
     A* a = apForm->vtbl->slot400(apForm);
@@ -5409,7 +5417,7 @@ struct ByteContext {
     uint8_t* abShow;   // +0x08
 };
 
-// Forwards the two byte arguments to the processor.  src: reasoned name
+// Forwards the two byte arguments to the processor.  src: PDB 1.10.155 (name)
 void EnableLightEffects(void* apRoot, uint8_t abShow, uint8_t abRecurse)
 {
     if (!apRoot)
@@ -8014,105 +8022,10 @@ void Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_f7a89a05
 
 // @f4 0x140ecac60  bscore/BSTScatterTable.h:606
-// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
-struct ScatterTableEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterTableEntry* next;
-};
-
-struct ScatterTable
-{
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    ScatterTableEntry* sentinel;
-};
-
-// description (ours): (BSTScatterTable remove: finds the key in its bucket chain and unlinks it)
-bool BSTScatterTableKernel_unsigned_int_SayOnceTimeStampStruct_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable* table, ScatterTableEntry* entries, uint32_t hash, const uint32_t* key)
-{
-    bool removed = false;
-    if (entries) {
-        ScatterTableEntry* pentry = &entries[hash & (table->capacity - 1)];
-        if (pentry->next) {
-            ScatterTableEntry* pprev = 0;
-            do {
-                if (pentry->key == *key) {
-                    removed = true;
-                    ScatterTableEntry* pfree = pentry->next;
-                    if (pfree == table->sentinel) {
-                        if (pprev)
-                            pprev->next = table->sentinel;
-                        pentry->next = 0;
-                    } else {
-                        pentry->next = 0;
-                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
-                        pfree->next = 0;
-                    }
-                    ++table->free;
-                } else {
-                    pprev = pentry;
-                    pentry = pentry->next;
-                }
-            } while (!removed && pentry != table->sentinel);
-        }
-    }
-    return removed;
-}
+template bool BSTDefaultScatterTable<unsigned int, SayOnceTimeStampStruct>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<unsigned int, SayOnceTimeStampStruct>::TableEntry*, unsigned int, const unsigned int&, BSTDefaultScatterTable<unsigned int, SayOnceTimeStampStruct>::TableKernel::AlwaysMatchFunctor&);
 
 // @f4 0x140ecad30  bscore/BSTScatterTable.h:606
-// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
-// Bucket of a scatter table keyed by an 8-byte value.
-struct ScatterTableEntry64 {
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry64* next;
-};
-
-// Scatter table header; the entry storage is passed separately.
-struct ScatterTable64 {
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0C;
-    ScatterTableEntry64* sentinel;
-};
-
-// description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool BSTScatterTableKernel_TESQuest_ptr_QuestTargetArray_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
-{
-    bool removed = false;
-    if (entries) {
-        ScatterTableEntry64* pentry = &entries[hash & (table->capacity - 1)];
-        if (pentry->next) {
-            ScatterTableEntry64* pprev = 0;
-            do {
-                if (pentry->key == *key) {
-                    ScatterTableEntry64* pfree = pentry->next;
-                    removed = true;
-                    if (pfree == table->sentinel) {
-                        if (pprev) {
-                            pprev->next = table->sentinel;
-                        }
-                        pentry->next = 0;
-                    } else {
-                        pentry->next = 0;
-                        memcpy_s(pentry, sizeof(ScatterTableEntry64), pfree, sizeof(ScatterTableEntry64));
-                        pfree->next = 0;
-                    }
-                    ++table->freeCount;
-                } else {
-                    pprev = pentry;
-                    pentry = pentry->next;
-                }
-            } while (!removed && pentry != table->sentinel);
-        }
-    }
-    return removed;
-}
+template bool BSTDefaultScatterTable<TESQuest*, QuestTargetArray*>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<TESQuest*, QuestTargetArray*>::TableEntry*, unsigned int, TESQuest* const&, BSTDefaultScatterTable<TESQuest*, QuestTargetArray*>::TableKernel::AlwaysMatchFunctor&);
 
 // @f4 0x140ecae00  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_VatsEffectTarget {
@@ -11089,7 +11002,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_StatInventoryVisitor(void* arFun
 
 // @f4 0x140ecea10  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_247a5d98 {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -11337,17 +11250,17 @@ struct Actor;
 struct PlayerCharacter;
 extern PlayerCharacter* pPlayer;
 
-struct QuestTarget;
-bool CombatGroup_IsTarget(QuestTarget* target, void* data);
-int32_t CombatGroup_ForEachMemberT_lambda_620b808c(QuestTarget* target, void* out, uint32_t flags);
-void CombatGroup_RemoveTarget_Actor(QuestTarget* target, PlayerCharacter* player);
+struct CombatGroup;
+bool CombatGroup_IsTarget(CombatGroup* target, void* data);
+int32_t CombatGroup_ForEachMemberT_lambda_620b808c(CombatGroup* target, void* out, uint32_t flags);
+void CombatGroup_RemoveTarget_Actor(CombatGroup* target, PlayerCharacter* player);
 
 struct TargetArray {
-    QuestTarget* GetAt(uint32_t index) const { return data[index]; }
+    CombatGroup* GetAt(uint32_t index) const { return data[index]; }
     uint16_t GetSize() const { return size; }
 
     void* vtable;
-    QuestTarget** data;
+    CombatGroup** data;
     uint16_t capacity;
     uint16_t size;
 };
@@ -11362,7 +11275,7 @@ struct CombatManager {
 // Updates every target that accepts the data and has a valid location.
 uint32_t CombatManager::CombatManager_ForEachCombatGroupTargetingActor_lambda_22a6eea3(void* arTarget) {
     for (uint32_t i = 0; i < targets.GetSize(); ++i) {
-        QuestTarget* target = targets.GetAt(i);
+        CombatGroup* target = targets.GetAt(i);
         if (target && CombatGroup_IsTarget(target, arTarget)) {
             uint8_t location[8];
             if (CombatGroup_ForEachMemberT_lambda_620b808c(target, location, 0)) {
@@ -11939,13 +11852,13 @@ struct BSTArray_EquippedItem {
 };
 
 struct Functor;
-struct LocalAIProcess;
+struct AIProcess;
 
 uint32_t PlayerCharacter_lambda_f601dcb3_operator_call(const Functor& arFunctor, EquippedItem* apItem);
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(const LocalAIProcess* apProcess);
-BSTArray_EquippedItem* AIProcess_GetEquippedItemArray(const LocalAIProcess* apProcess);
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(const AIProcess* apProcess);
+BSTArray_EquippedItem* AIProcess_GetEquippedItemArray(const AIProcess* apProcess);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_f601dcb3(const LocalAIProcess* apProcess, uint8_t aeFormType, const Functor& arFunctor)
+uint32_t AIProcess_ForEachEquippedItem_lambda_f601dcb3(const AIProcess* apProcess, uint8_t aeFormType, const Functor& arFunctor)
 {
     BSSpinLock* pLock = AIProcess_GetEquippedItemArrayLock(apProcess);
     if (pLock)
@@ -12080,7 +11993,7 @@ struct Member {
     char unknown000[1];
 };
 
-// An object with a member at +0x40.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct ProcessLists {
     char unknown000[0x40];
     Member HighActorHandleArray;
@@ -12099,117 +12012,8 @@ void ProcessLists::ProcessLists_ForEachHighActor_lambda_e5433ec1(Arg* arFunctor)
 }   // namespace ns_ProcessLists_ForEachHighActor_lambda_e5433ec1
 
 // @f4 0x140ecfe50  bscore/BSTScatterTable.h:1505
-namespace ns_BSTScatterTableBase_ForEachImpl_VatsEffectTarget_BSTDefaultScrapScatterTable {
-// src: PDB 1.10.155 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-struct BSPointerHandle_TESObjectREFR {
-	unsigned int iBits;  // 00
-};
-
-// src: PDB 1.10.155 (BSTSmartPointer<VatsEffectTarget,BSTSmartPointerIntrusiveRefCount>)
-struct VatsEffectTargetPtr {
-	void* pPtr;  // 00
-};
-
-// src: PDB 1.10.155 (BSTScatterTableEntry<...>)
-struct BSTScatterTableEntry {
-	BSPointerHandle_TESObjectREFR Key;        // 00
-	VatsEffectTargetPtr Value;   // 08
-	BSTScatterTableEntry* pNext;      // 10
-};
-
-// src: PDB 1.10.155 (BSTScatterTableBase<...>)
-struct VatsTargetScatterTable {
-	unsigned char gap00[4];      // 00
-	unsigned int uiSize;         // 04
-	unsigned char gap08[0x18];   // 08
-	BSTScatterTableEntry* pTable;     // 20
-};
-
-// src: PDB 1.10.155 (BSTHashMapBase<...>)
-struct VatsTargetScatterMap {
-	unsigned char gap00[8];      // 00
-	VatsTargetScatterTable table;  // 08
-};
-
-// src: PDB 1.10.155 (BSTHashMapBase<...>::CopyKV<...>)
-struct BSTHashMapBase_CopyKV {
-	VatsTargetScatterMap* pTarget;  // 00
-};
-
-
-void BSCRC32_GenerateCRC_2(unsigned int* pResult, unsigned int uiData, unsigned int uiSeed);  // BSCRC32::GenerateCRC
-bool BSTScatterTableKernel_SetAt_PlayerCharacter_2(VatsTargetScatterTable* table, BSTScatterTableEntry* pEntries, unsigned int uiHash,
-                   const BSPointerHandle_TESObjectREFR* aKey, VatsEffectTargetPtr* aValue,
-                   NoOpPreviousValueFunctor* previousValue);  // SetAt
-void BSTScatterTableBase_Rehash_PlayerCharacter_2(VatsTargetScatterTable* table);            // Rehash
-
-struct ScatterIterator {
-	BSTScatterTableEntry* entry;  // 00
-	BSTScatterTableEntry* stop;   // 08
-
-	ScatterIterator() : entry(nullptr), stop(nullptr) {}
-
-	void seek()
-	{
-		while (keepSeeking(entry, stop))
-			++entry;
-	}
-
-private:
-	static bool keepSeeking(BSTScatterTableEntry* current, BSTScatterTableEntry* stop)
-	{
-		return current < stop && current->pNext == nullptr;
-	}
-};
-
-static ScatterIterator tableBegin(VatsTargetScatterTable* table)
-{
-	BSTScatterTableEntry* entries = table->pTable;
-	ScatterIterator it;
-	if (entries != nullptr) {
-		it.entry = entries;
-		it.stop = entries + table->uiSize;
-		it.seek();
-	}
-	return it;
-}
-
-static ScatterIterator tableEnd(VatsTargetScatterTable* table)
-{
-	BSTScatterTableEntry* entries = table->pTable;
-	ScatterIterator it;
-	if (entries != nullptr) {
-		it.entry = entries + table->uiSize;
-		it.stop = it.entry;
-	}
-	return it;
-}
-
-// Copies every occupied entry of the source table into the target map.
-void BSTScatterTableBase_ForEachImpl_VatsEffectTarget_BSTDefaultScrapScatterTable(VatsTargetScatterTable* table, const BSTHashMapBase_CopyKV* aFunctor)
-{
-	ScatterIterator current = tableBegin(table);
-	ScatterIterator last = tableEnd(table);
-	BSPointerHandle_TESObjectREFR aKey;
-	unsigned int aiCRC;
-	unsigned int uiHash;
-	NoOpPreviousValueFunctor previous;
-	for (;;) {
-		if (current.entry == last.entry)
-			break;
-		aKey = current.entry->Key;
-		VatsTargetScatterTable* dest = &aFunctor->pTarget->table;
-		VatsEffectTargetPtr* aValue = &current.entry->Value;
-		BSCRC32_GenerateCRC_2(&aiCRC, aKey.iBits, 0);
-		uiHash = aiCRC;
-		while (!BSTScatterTableKernel_SetAt_PlayerCharacter_2(dest, dest->pTable, uiHash, &aKey, aValue, &previous))
-			BSTScatterTableBase_Rehash_PlayerCharacter_2(dest);
-		do {
-			++current.entry;
-		} while (current.entry < current.stop && current.entry->pNext == nullptr);
-	}
-}
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_VatsEffectTarget_BSTDefaultScrapScatterTable
+class VatsEffectTarget;
+template void BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableBase::ForEachImpl(const BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::MapBase::CopyKV<BSTHashMapTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScrapScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>>>&) const;
 
 // @f4 0x140ecff90  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_093ec977 {
@@ -12312,136 +12116,17 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_093ec977<Work09
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_093ec977
 
 // @f4 0x140ed1090  bscore/BSTScatterTable.h:342
-bool BSTScatterTableKernel_GetAt_PlayerCharacter(HashMapCtl* map, BucketNode** table, unsigned int want,
-                   const unsigned long long* keyp, unsigned long long* outValue)
-{
-    BucketNode* hit = NULL;
-    if (table != NULL) {
-        unsigned int m = map->bucketCount - 1;
-        unsigned long long idx = (unsigned long long)(m & want);
-        BucketNode* nd = (BucketNode*)((unsigned char*)table + idx * 3ULL * 8ULL);
-        if (nd != NULL && nd->next != NULL) {
-            unsigned long long key = *keyp;
-            do {
-                if (nd->key == key) {
-                    hit = nd;
-                    break;
-                }
-                nd = nd->next;
-            } while (nd != NULL && nd != map->end);
-        }
-    }
-    bool found = (hit != NULL);
-    if (found) {
-        *outValue = hit->value;
-    }
-    return found;
-}
+template bool BSTDefaultScatterTable<TESFaction const*, FriendshipFactionsStruct>::TableKernel::GetAt(const BSTDefaultScatterTable<TESFaction const*, FriendshipFactionsStruct>::TableEntry*, unsigned int, const TESFaction* const&, FriendshipFactionsStruct&) const;
 
 // @f4 0x140ed1100  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_SayOnceTimeStampStruct_NoOpPreviousValueFunctor {
-struct BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct
-{
-    unsigned int Key;
-    unsigned int pad04;
-    void* value;
-    BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* pNext;
-};
-
-struct HashTable
-{
-    unsigned int pad00;
-    unsigned int capacity;
-    unsigned int free;
-    unsigned int pad0C;
-    BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* sentinel;
-};
-
-bool BSTScatterTableKernel_GetAt_SayOnceTimeStampStruct_NoOpPreviousValueFunctor(HashTable* table, BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* apTable, unsigned int auiHashValue, const unsigned int* aKey)
-{
-    BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* found = 0;
-    BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* entry;
-    if (apTable) {
-        entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry && entry->pNext != 0) {
-            do {
-                if (entry->Key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry && entry != table->sentinel);
-        }
-    }
-    return found ? true : false;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_SayOnceTimeStampStruct_NoOpPreviousValueFunctor
+template bool BSTDefaultScatterTable<unsigned int, SayOnceTimeStampStruct>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned int, SayOnceTimeStampStruct>::TableEntry*, unsigned int, const unsigned int&, BSTDefaultScatterTable<unsigned int, SayOnceTimeStampStruct>::TableKernel::NoOpPreviousValueFunctor&) const;
 
 // @f4 0x140ed1160  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_VatsEffectTarget_NoOpPreviousValueFunctor {
-struct BSTScatterTableEntry
-{
-    unsigned int Key;
-    unsigned int pad04;
-    void* Value;
-    BSTScatterTableEntry* pNext;
-};
-
-struct HashTable
-{
-    unsigned int pad00;
-    unsigned int capacity;
-    unsigned int free;
-    unsigned int pad0C;
-    BSTScatterTableEntry* sentinel;
-};
-
-bool BSTScatterTableKernel_GetAt_VatsEffectTarget_NoOpPreviousValueFunctor(HashTable* table, BSTScatterTableEntry* apTable, unsigned int auiHashValue, const unsigned int* aKey)
-{
-    BSTScatterTableEntry* found = 0;
-    BSTScatterTableEntry* entry;
-    if (apTable) {
-        entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry && entry->pNext != 0) {
-            do {
-                if (entry->Key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry && entry != table->sentinel);
-        }
-    }
-    return found ? true : false;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_VatsEffectTarget_NoOpPreviousValueFunctor
+class VatsEffectTarget;
+template bool BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetAt(const BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>&, BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableKernel::NoOpPreviousValueFunctor&) const;
 
 // @f4 0x140ed11c0  bscore/BSTScatterTable.h:342
-bool BSTScatterTableKernel_GetAt_PlayerCharacter_2(HashMapCtl* map, BucketNode** table, unsigned int want,
-                   const unsigned long long* keyp, unsigned long long* outValue)
-{
-    BucketNode* hit = NULL;
-    if (table != NULL) {
-        unsigned int m = map->bucketCount - 1;
-        unsigned long long idx = (unsigned long long)(m & want);
-        BucketNode* nd = (BucketNode*)((unsigned char*)table + idx * 3ULL * 8ULL);
-        if (nd != NULL && nd->next != NULL) {
-            unsigned long long key = *keyp;
-            do {
-                if (nd->key == key) {
-                    hit = nd;
-                    break;
-                }
-                nd = nd->next;
-            } while (nd != NULL && nd != map->end);
-        }
-    }
-    bool found = (hit != NULL);
-    if (found) {
-        *outValue = hit->value;
-    }
-    return found;
-}
+template bool BSTDefaultScatterTable<TESFaction const*, StolenItemValueStruct>::TableKernel::GetAt(const BSTDefaultScatterTable<TESFaction const*, StolenItemValueStruct>::TableEntry*, unsigned int, const TESFaction* const&, StolenItemValueStruct&) const;
 
 // @f4 0x140ed1230  shared/animation/animationsystemmanagerutils.h:63
 namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSAnimationGraphEvent_BSTSmartPointer {

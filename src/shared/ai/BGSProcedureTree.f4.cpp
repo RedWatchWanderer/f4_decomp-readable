@@ -182,7 +182,7 @@ class CustomActorPackageData;
 // src: public symbol name, PC_PDB_2019 0x140707660
 // BGSProcedureTreeSimultaneousExecState::ChildInfo::LoadGame
 
-class LocalBGSLoadGameBuffer;
+class BGSLoadFormBuffer;
 class IProcedureTreeExecState;
 
 // BSFixedString::BSFixedString
@@ -190,9 +190,9 @@ void BSFixedString_ctor(void* apString) throw();
 // BSFixedString::~BSFixedString
 void BSFixedString_dtor(void* apString) throw();
 // BGSLoadGameBuffer::LoadDataEndian
-void BGSLoadGameBuffer_LoadDataEndian(LocalBGSLoadGameBuffer* apBuffer, void* apData, unsigned int auiSize, unsigned int auiElementSize) throw();
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* apBuffer, void* apData, unsigned int auiSize, unsigned int auiElementSize) throw();
 // Reads a string from the save buffer.
-void BGSLoadGameBuffer_LoadStringA_BSFixedString(LocalBGSLoadGameBuffer* apBuffer, void* apString) throw();
+void BGSLoadGameBuffer_LoadStringA_BSFixedString(BGSLoadFormBuffer* apBuffer, void* apString) throw();
 // BSCRC32::GenerateCRC
 void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
 
@@ -206,7 +206,7 @@ public:
     virtual void GetHoldPositionLocation();
     virtual void QType();
     virtual void SaveGame();
-    virtual void LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData) throw();
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, void* apCustomData) throw();
 };
 
 struct LocalIBSTCreator
@@ -272,11 +272,11 @@ struct ChildInfo
     unsigned int iIndex;                            // +0x00
     IProcedureTreeExecState* pExecState;  // +0x08
 
-    void BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData);
+    void BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData);
 };
 
 // Restores the child index, then recreates the child state from its saved factory name and loads it.
-void ChildInfo::BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData)
+void ChildInfo::BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iIndex, 4, 4);
     BSFixedString string;

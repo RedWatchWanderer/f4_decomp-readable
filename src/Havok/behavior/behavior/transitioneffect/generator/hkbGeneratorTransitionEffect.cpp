@@ -720,7 +720,7 @@ void hkbTransitionEffect_dtor(hkbTransitionEffect* apArg1)
 
 // @f4 0x1418d3ea0  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffect.h:24
 namespace ns_hkbGeneratorTransitionEffect_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

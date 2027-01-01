@@ -488,13 +488,13 @@ bool BGSQuestPerkEntry::Load(TESFile* apFile)
 
 // @f4 0x14056f7b0  shared/tesforms/character/BGSPerk.cpp:321
 namespace ns_BGSQuestPerkEntry_ApplyPerkEntry {
-struct Quest;
+struct TESQuest;
 struct ObjectiveState;
 struct BGSQuestPerkEntry
 {
     void* dispatch;
     const char* text;
-    Quest* Data_pQuest;
+    TESQuest* Data_pQuest;
     uint16_t Data_uiQuestStage;
 };
 
@@ -510,14 +510,14 @@ struct Actor
     ObjectiveState* objectives;
 };
 
-bool TESQuest_EnsureQuestStarted(Quest* quest, bool* changed, bool activate);
-void TESQuest_SetStage(Quest* quest, uint16_t objectiveIndex);
+bool TESQuest_EnsureQuestStarted(TESQuest* quest, bool* changed, bool activate);
+void TESQuest_SetStage(TESQuest* quest, uint16_t objectiveIndex);
 uint32_t* Actor_GetActorHandle(Actor* actor, uint32_t* handle);
 void BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(ObjectiveState** objectives, const QuestUpdate* update);
 
 void BGSQuestPerkEntry_ApplyPerkEntry(BGSQuestPerkEntry* objective, Actor* apActor)
 {
-    Quest* quest = objective->Data_pQuest;
+    TESQuest* quest = objective->Data_pQuest;
     if (quest)
     {
         bool changed = false;
@@ -1172,7 +1172,7 @@ class BGSEntryPointPerkEntry;
 
 namespace PerkValueEvents {
 
-// The event sent when a perk entry changes.  src: reasoned name
+// The event sent when a perk entry changes.  src: PDB 1.10.155 (name)
 struct PerkEntryUpdatedEvent {
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hOwner;   // +0x00
     BGSEntryPointPerkEntry* pPerkEntry;                                  // +0x08
@@ -1225,7 +1225,7 @@ struct Reader
     unsigned char* pLoc;
 };
 
-struct PackedResult
+struct PerkRankData
 {
     uint64_t pPerk;
     unsigned char cCurrentRank;
@@ -1237,7 +1237,7 @@ union Acc
     unsigned char bytes[4];
 };
 
-void PerkRankData_LoadFrom(PackedResult* out, Reader* reader)
+void PerkRankData_LoadFrom(PerkRankData* out, Reader* reader)
 {
     Acc acc;
     acc.value = 0;
@@ -1360,8 +1360,8 @@ void BGSPerk_dtor(BGSPerk* perk)
 extern uint8_t theMainStatusHandler;
 void* MainStatus_RegisterForStageEvents(void*);
 
-void* BGSPerk_Init(void) {
-    return MainStatus_RegisterForStageEvents(&theMainStatusHandler);
+void BGSPerk_Init(void) {
+    MainStatus_RegisterForStageEvents(&theMainStatusHandler);
 }
 
 // @f4 0x1405705a0  shared/tesforms/character/BGSPerk.cpp:506
@@ -2660,7 +2660,7 @@ uint32_t BGSPerk_ApplyPerksVisitor_operator_call(ApplyPerksVisitor* arg1, PerkRa
 
 // @f4 0x140571830  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -2671,7 +2671,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSPerk_lambda_750c1e7b_operator_call(void* self, Closable21e* apAlias)
+int BGSPerk_lambda_750c1e7b_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -5238,7 +5238,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPerk() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPerk() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -5247,7 +5247,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPer
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPerk);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPerk);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPerk
 
@@ -5277,8 +5277,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPer
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPerk;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPerk(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPerk);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPerk(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPerk);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPerk
 
@@ -5287,8 +5287,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPerk {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPerk;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPerk(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPerk);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPerk(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPerk);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPerk
 
@@ -5297,8 +5297,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPerk {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPerk;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPerk(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPerk);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPerk(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPerk);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPerk
 
@@ -5346,10 +5346,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSPerk {
 extern float fHk2BSScaleSC_BGSPerk;
 extern float fBS2HkScaleSC_BGSPerk;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSPerk()
+void init_bhkConvert_fBS2HkScaleSC_BGSPerk()
 {
     fBS2HkScaleSC_BGSPerk = 1.0f / fHk2BSScaleSC_BGSPerk;
-    return 1.0f / fHk2BSScaleSC_BGSPerk;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSPerk
 
@@ -5406,8 +5405,8 @@ void init_sPerkFactory()
 extern uint8_t atexit_spTempConditionsRefG;
 void* atexit_atonexit(void*);
 
-void* init_spTempConditionsRefG(void) {
-    return atexit_atonexit(&atexit_spTempConditionsRefG);
+void init_spTempConditionsRefG(void) {
+    atexit_atonexit(&atexit_spTempConditionsRefG);
 }
 
 // @f4 0x1429d4190  shared/tesforms/character/BGSPerk.cpp:86
@@ -5417,9 +5416,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object theMainStatusHandler is statically initialised with the `anonymous namespace'::MainStatusHandler vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::MainStatusHandler object.
-int RegisterExitDestructor_MainStatusHandler()
+void RegisterExitDestructor_MainStatusHandler()
 {
-    return atexit_atonexit(atexit_theMainStatusHandler);
+    atexit_atonexit(atexit_theMainStatusHandler);
 }
 }   // namespace ns_init_theMainStatusHandler
 
@@ -5456,7 +5455,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSPerk()
 // @f4 0x142b6d590
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -5471,7 +5470,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6d5f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPerk {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPerk()
 {
@@ -5480,7 +5479,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPerk()
 
 // @f4 0x142b6d600
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPerk {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPerk()
 {
@@ -5489,7 +5488,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPerk()
 
 // @f4 0x142b6d610
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPerk {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPerk()
 {
@@ -5497,7 +5496,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPerk()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPerk
 
 // @f4 0x142b6d620
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPerk()
 {
@@ -5562,7 +5561,7 @@ void atexit_spTempConditionsRefG()
 
 // @f4 0x142b6d780
 namespace ns_atexit_BGSPerk_BuildDescriptionString_strGreyOutTagEnd {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSPerk::BuildDescriptionString::strGreyOutTagEnd'
 
 extern char strGreyOutTagEnd;
 void BSFixedString_dtor(void *object);
@@ -5572,7 +5571,7 @@ void atexit_BGSPerk_BuildDescriptionString_strGreyOutTagEnd() { BSFixedString_dt
 
 // @f4 0x142b6d790
 namespace ns_atexit_BGSPerk_BuildDescriptionString_strGreyOutTagStart {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSPerk::BuildDescriptionString::strGreyOutTagStart'
 
 extern char strGreyOutTagStart;
 void BSFixedString_dtor(void *object);
@@ -5582,7 +5581,7 @@ void atexit_BGSPerk_BuildDescriptionString_strGreyOutTagStart() { BSFixedString_
 
 // @f4 0x142b6d7a0
 namespace ns_atexit_theMainStatusHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::theMainStatusHandler'
 
 extern char BSTEventSink_MainStatus_StageEvent_vftable;
 extern void* theMainStatusHandler;

@@ -134,11 +134,11 @@ struct TaggedNode {
     void* m_object;
 };
 
-struct TaggedList {
+struct hkSignal {
     uintptr_t m_slots;
 };
 
-TaggedNode* hkSignal_find(TaggedList* list, void* key, void* context, uint32_t flags)
+TaggedNode* hkSignal_find(hkSignal* list, void* key, void* context, uint32_t flags)
 {
     TaggedNode* node = (TaggedNode*)(list->m_slots & ~(uintptr_t)3);
     while (node != nullptr) {

@@ -494,7 +494,7 @@ hkbPoweredRagdollControlsModifier::hkbPoweredRagdollControlsModifier(hkFinishLoa
 
 // @f4 0x141ef2060  Havok/behavior/behavior/modifier/ragdoll/hkbPoweredRagdollControlsModifier.h:28
 namespace ns_hkbPoweredRagdollControlsModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

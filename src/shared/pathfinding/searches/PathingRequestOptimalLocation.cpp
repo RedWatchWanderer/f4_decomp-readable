@@ -74,14 +74,14 @@ PathingRequestOptimalLocation* PathingRequestOptimalLocation_ctor_2(PathingReque
 }   // namespace ns_PathingRequestOptimalLocation_ctor_2
 
 // @f4 0x140797a30  shared/pathfinding/searches/PathingRequestOptimalLocation.cpp:46
-struct Virtual3
+struct PathingRequestOptimalLocation
 {
 	virtual void F0();
 	virtual void F1();
 	virtual void CopyTo(void* apOut);
 };
 
-void* PathingRequestOptimalLocation_operator_assign(void* apOut, Virtual3* aRequest)
+void* PathingRequestOptimalLocation_operator_assign(void* apOut, PathingRequestOptimalLocation* aRequest)
 {
 	aRequest->CopyTo(apOut);
 	return apOut;
@@ -216,7 +216,7 @@ public:
     virtual uint64_t DoWrite(float) = 0;
 };
 
-uint64_t PathingRequestOptimalLocation_Write(uint64_t self, uint64_t arStream)
+void PathingRequestOptimalLocation_Write(uint64_t self, uint64_t arStream)
 {
     PathingRequest_Write();
     const float value3 = *reinterpret_cast<const float*>(self + 0x140);
@@ -226,7 +226,7 @@ uint64_t PathingRequestOptimalLocation_Write(uint64_t self, uint64_t arStream)
     const float value9 = *reinterpret_cast<const float*>(self + 0x148);
     reinterpret_cast<DispatchInterface_45*>(arStream)->DoWrite(value9);
     const float value12 = *reinterpret_cast<const float*>(self + 0x14c);
-    return reinterpret_cast<DispatchInterface_60*>(arStream)->DoWrite(value12);
+    reinterpret_cast<DispatchInterface_60*>(arStream)->DoWrite(value12);
 }
 
 // @f4 0x140797bb0  shared/pathfinding/searches/PathingRequestOptimalLocation.cpp:102
@@ -252,13 +252,13 @@ public:
     virtual uint64_t DoRead(uint64_t) = 0;
 };
 
-uint64_t PathingRequestOptimalLocation_Read(uint64_t self, uint64_t arStream)
+void PathingRequestOptimalLocation_Read(uint64_t self, uint64_t arStream)
 {
     PathingRequest_Read();
     reinterpret_cast<DispatchInterface_22*>(arStream)->DoRead(self + 0x140);
     reinterpret_cast<DispatchInterface_32*>(arStream)->DoRead(self + 0x144);
     reinterpret_cast<DispatchInterface_42*>(arStream)->DoRead(self + 0x148);
-    return reinterpret_cast<DispatchInterface_5c*>(arStream)->DoRead(self + 0x14c);
+    reinterpret_cast<DispatchInterface_5c*>(arStream)->DoRead(self + 0x14c);
 }
 
 // @f4 0x140797c10  bssystem/bstcreatefactory.h:124
@@ -646,7 +646,7 @@ void init_autoRegisterPathingRequestOptimalLocation()
 
 // @f4 0x142bbe5b0
 namespace ns_atexit_autoRegisterPathingRequestOptimalLocation {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequestOptimalLocation'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequestOptimalLocation;

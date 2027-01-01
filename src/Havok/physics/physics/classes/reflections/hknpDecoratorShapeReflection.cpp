@@ -10,7 +10,7 @@
 #include <stddef.h>
 
 // @f4 0x141e05a60  Havok/physics/physics/classes/reflections/hknpDecoratorShapeReflection.cpp:70
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hknpDecoratorShape_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -22,7 +22,7 @@ void finishLoadedObjecthknpDecoratorShape(void* apThis)
 
 // @f4 0x141e05a80  Havok/physics/physics/classes/reflections/hknpDecoratorShapeReflection.cpp:76
 namespace ns_cleanupLoadedObjecthknpDecoratorShape {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpDecoratorShape;
 
@@ -84,7 +84,7 @@ void init_hknpDecoratorShapeClass()
 // @f4 0x142b104a0  Havok/physics/physics/classes/reflections/hknpDecoratorShapeReflection.cpp:102
 namespace ns_init_hknpDecoratorShapeTypeInfo {
 // One Havok class-registration record: the type name, its negated name, the two
-// registration hooks, the class vtable and the class size.  src: reasoned name
+// registration hooks, the class vtable and the class size.  Original: dynamic initializer for 'hknpDecoratorShapeTypeInfo'. src: reasoned name
 struct ClassRecord
 {
     const char* m_pName;      // 0x00

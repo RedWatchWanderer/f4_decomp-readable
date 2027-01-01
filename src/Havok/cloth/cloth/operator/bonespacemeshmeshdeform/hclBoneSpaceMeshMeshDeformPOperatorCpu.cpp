@@ -122,16 +122,16 @@ void* hclBoneSpaceMeshMeshDeformPOperator_spuSupported(void* apArg1, void* apArg
 
 // @f4 0x141eb4440  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPOperatorCpu.cpp:82
 namespace ns_hclBoneSpaceMeshMeshDeformPOperator_getBufferUsage {
-struct hclBufferUsageRecorder;
+struct hclBufferUsageTracker;
 // The deformer embedded in the operator.
 struct hclBoneSpaceDeformer
 {
     uint8_t data[0x40];
 };
 
-void hclBufferUsageTracker_flagTrianglesRead(hclBufferUsageRecorder* recorder, uint32_t bufferIndex);
-void hclBufferUsageTracker_flagAllVerticesRead(hclBufferUsageRecorder* recorder, uint32_t bufferIndex, uint32_t flags);
-void hclBoneSpaceDeformer_flagVerticesWritten(hclBoneSpaceDeformer* deformer, hclBufferUsageRecorder* recorder, uint32_t bufferIndex,
+void hclBufferUsageTracker_flagTrianglesRead(hclBufferUsageTracker* recorder, uint32_t bufferIndex);
+void hclBufferUsageTracker_flagAllVerticesRead(hclBufferUsageTracker* recorder, uint32_t bufferIndex, uint32_t flags);
+void hclBoneSpaceDeformer_flagVerticesWritten(hclBoneSpaceDeformer* deformer, hclBufferUsageTracker* recorder, uint32_t bufferIndex,
                    uint32_t flags);
 
 // Cloth operator that deforms one mesh by another in bone space (hclBoneSpaceMeshMeshDeformPOperator).
@@ -143,11 +143,11 @@ struct hclBoneSpaceMeshMeshDeformPOperator
     uint8_t pad28[0x18];
     hclBoneSpaceDeformer boneSpaceDeformer;  // 0x40
 
-    void getBufferUsage(hclBufferUsageRecorder* recorder);
+    void getBufferUsage(hclBufferUsageTracker* recorder);
 };
 
 // Records which buffers the operator reads and writes.
-void hclBoneSpaceMeshMeshDeformPOperator::getBufferUsage(hclBufferUsageRecorder* tracker)
+void hclBoneSpaceMeshMeshDeformPOperator::getBufferUsage(hclBufferUsageTracker* tracker)
 {
     hclBufferUsageTracker_flagTrianglesRead(tracker, m_inputBufferIdx);
     hclBufferUsageTracker_flagAllVerticesRead(tracker, m_inputBufferIdx, 0);

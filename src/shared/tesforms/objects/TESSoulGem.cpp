@@ -508,7 +508,7 @@ struct Record {
 };
 
 // The object the chunk data is stored on.
-struct ChunkTarget {
+struct TESSoulGem {
     uint8_t m_pad00[0x168];
     uint64_t pLinkedSoulGem;  // +0x168
     uint8_t cCurrentSoul;   // +0x170
@@ -521,7 +521,7 @@ extern "C" int TESFile_GetTESForm(Record* record);
 extern "C" void TESFile_GetChunkData_uint(Record* record, void* buffer, int size);
 
 // Handles the sound chunks of a record.
-void TESSoulGem_LoadImpl(ChunkTarget* self, Record* record, uint32_t chunkType)
+void TESSoulGem_LoadImpl(TESSoulGem* self, Record* record, uint32_t chunkType)
 {
     if (record == 0)
         return;
@@ -885,13 +885,13 @@ void atexit_TESSoulGem_iSoulLevelValueCommon();
 int atexit_atonexit(void (*callback)());
 
 // src: string iSoulLevelValueCommon; registers the game setting and its exit handler.
-int RegisterISoulLevelValueCommon() {
+void RegisterISoulLevelValueCommon() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(TESSoulGem_iSoulLevelValueCommon);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_TESSoulGem_iSoulLevelValueCommon);
+    atexit_atonexit(atexit_TESSoulGem_iSoulLevelValueCommon);
 }
 }   // namespace ns_init_TESSoulGem_iSoulLevelValueCommon
 
@@ -911,13 +911,13 @@ void atexit_TESSoulGem_iSoulLevelValueGrand();
 int atexit_atonexit(void (*callback)());
 
 // src: string iSoulLevelValueGrand; registers the game setting and its exit handler.
-int RegisterISoulLevelValueGrand() {
+void RegisterISoulLevelValueGrand() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(TESSoulGem_iSoulLevelValueGrand);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_TESSoulGem_iSoulLevelValueGrand);
+    atexit_atonexit(atexit_TESSoulGem_iSoulLevelValueGrand);
 }
 }   // namespace ns_init_TESSoulGem_iSoulLevelValueGrand
 
@@ -937,13 +937,13 @@ void atexit_TESSoulGem_iSoulLevelValueGreater();
 int atexit_atonexit(void (*callback)());
 
 // src: string iSoulLevelValueGreater; registers the game setting and its exit handler.
-int RegisterISoulLevelValueGreater() {
+void RegisterISoulLevelValueGreater() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(TESSoulGem_iSoulLevelValueGreater);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_TESSoulGem_iSoulLevelValueGreater);
+    atexit_atonexit(atexit_TESSoulGem_iSoulLevelValueGreater);
 }
 }   // namespace ns_init_TESSoulGem_iSoulLevelValueGreater
 
@@ -963,13 +963,13 @@ void atexit_TESSoulGem_iSoulLevelValueLesser();
 int atexit_atonexit(void (*callback)());
 
 // src: string iSoulLevelValueLesser; registers the game setting and its exit handler.
-int RegisterISoulLevelValueLesser() {
+void RegisterISoulLevelValueLesser() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(TESSoulGem_iSoulLevelValueLesser);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_TESSoulGem_iSoulLevelValueLesser);
+    atexit_atonexit(atexit_TESSoulGem_iSoulLevelValueLesser);
 }
 }   // namespace ns_init_TESSoulGem_iSoulLevelValueLesser
 
@@ -989,13 +989,13 @@ void atexit_TESSoulGem_iSoulLevelValuePetty();
 int atexit_atonexit(void (*callback)());
 
 // src: string iSoulLevelValuePetty; registers the game setting and its exit handler.
-int RegisterISoulLevelValuePetty() {
+void RegisterISoulLevelValuePetty() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(TESSoulGem_iSoulLevelValuePetty);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_TESSoulGem_iSoulLevelValuePetty);
+    atexit_atonexit(atexit_TESSoulGem_iSoulLevelValuePetty);
 }
 }   // namespace ns_init_TESSoulGem_iSoulLevelValuePetty
 
@@ -1015,13 +1015,13 @@ void atexit_TESSoulGem_sSoulLevelNameCommon();
 int atexit_atonexit(void (*callback)());
 
 // src: string sSoulLevelNameCommon; registers the game setting and its exit handler.
-int RegisterSSoulLevelNameCommon() {
+void RegisterSSoulLevelNameCommon() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(TESSoulGem_sSoulLevelNameCommon);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_TESSoulGem_sSoulLevelNameCommon);
+    atexit_atonexit(atexit_TESSoulGem_sSoulLevelNameCommon);
 }
 }   // namespace ns_init_TESSoulGem_sSoulLevelNameCommon
 
@@ -1041,13 +1041,13 @@ void atexit_TESSoulGem_sSoulLevelNameGrand();
 int atexit_atonexit(void (*callback)());
 
 // src: string sSoulLevelNameGrand; registers the game setting and its exit handler.
-int RegisterSSoulLevelNameGrand() {
+void RegisterSSoulLevelNameGrand() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(TESSoulGem_sSoulLevelNameGrand);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_TESSoulGem_sSoulLevelNameGrand);
+    atexit_atonexit(atexit_TESSoulGem_sSoulLevelNameGrand);
 }
 }   // namespace ns_init_TESSoulGem_sSoulLevelNameGrand
 
@@ -1067,13 +1067,13 @@ void atexit_TESSoulGem_sSoulLevelNameGreater();
 int atexit_atonexit(void (*callback)());
 
 // src: string sSoulLevelNameGreater; registers the game setting and its exit handler.
-int RegisterSSoulLevelNameGreater() {
+void RegisterSSoulLevelNameGreater() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(TESSoulGem_sSoulLevelNameGreater);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_TESSoulGem_sSoulLevelNameGreater);
+    atexit_atonexit(atexit_TESSoulGem_sSoulLevelNameGreater);
 }
 }   // namespace ns_init_TESSoulGem_sSoulLevelNameGreater
 
@@ -1093,13 +1093,13 @@ void atexit_TESSoulGem_sSoulLevelNameLesser();
 int atexit_atonexit(void (*callback)());
 
 // src: string sSoulLevelNameLesser; registers the game setting and its exit handler.
-int RegisterSSoulLevelNameLesser() {
+void RegisterSSoulLevelNameLesser() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(TESSoulGem_sSoulLevelNameLesser);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_TESSoulGem_sSoulLevelNameLesser);
+    atexit_atonexit(atexit_TESSoulGem_sSoulLevelNameLesser);
 }
 }   // namespace ns_init_TESSoulGem_sSoulLevelNameLesser
 
@@ -1119,13 +1119,13 @@ void atexit_TESSoulGem_sSoulLevelNamePetty();
 int atexit_atonexit(void (*callback)());
 
 // src: string sSoulLevelNamePetty; registers the game setting and its exit handler.
-int RegisterSSoulLevelNamePetty() {
+void RegisterSSoulLevelNamePetty() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(TESSoulGem_sSoulLevelNamePetty);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_TESSoulGem_sSoulLevelNamePetty);
+    atexit_atonexit(atexit_TESSoulGem_sSoulLevelNamePetty);
 }
 }   // namespace ns_init_TESSoulGem_sSoulLevelNamePetty
 

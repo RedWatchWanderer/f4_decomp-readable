@@ -121,7 +121,7 @@ void NiLinPosKey_SaveToStream(void* stream, NiAnimationKey* pkKeys, uint32_t uiN
 
 // @f4 0x141c4f2b0  gamebryo/corelibs/nianimation/NiLinPosKey.cpp:43
 namespace ns_NiLinPosKey_Copy {
-// Same code as 0x141d28110 (matched). Original name unknown.
+// Same code as 0x141d28110 (matched). Original: NiLinPosKey::Copy
 
 struct FourU32 {
     uint32_t a;
@@ -161,7 +161,7 @@ void NiLinPosKey::DeleteArray(NiAnimationKey* apArg1)
 
 
 // @f4 0x141c4f5a0  gamebryo/corelibs/nianimation/NiLinPosKey.cpp:36
-// Same code as 0x14104dbb0 (matched). Original name unknown.
+// Same code as 0x14104dbb0 (matched). Original: NiLinPosKey::ComputeMaxCurvature
 float NiLinPosKey_ComputeMaxCurvature()
 {
     return 0.0f;
@@ -284,7 +284,7 @@ void* NiLinPosKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
 
 // @f4 0x141c4f750  gamebryo/corelibs/nianimation/NiLinPosKey.inl:28
 namespace ns_NiLinPosKey_Equal {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: NiLinPosKey::Equal
 void NiPosKey_Equal();
 
 void NiLinPosKey_Equal(void)
@@ -294,7 +294,7 @@ void NiLinPosKey_Equal(void)
 }   // namespace ns_NiLinPosKey_Equal
 
 // @f4 0x141c4f760  gamebryo/corelibs/nianimation/NiLinPosKey.inl:34
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiLinPosKey::FillDerivedVals
 
 void NiLinPosKey_FillDerivedVals()
 {

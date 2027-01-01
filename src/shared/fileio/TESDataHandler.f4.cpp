@@ -3487,7 +3487,7 @@ extern TES *tes;
 extern MultiCellVisibilityData *BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 extern NiPointer<PlayerCharacter> pPlayer;
 extern ObjectRefHandle hPlayer; // the player's handle
-extern void *BGSEncounterZone_pNoZone;
+extern BGSEncounterZone* BGSEncounterZone_pNoZone;
 extern void *pDefaultWater;
 extern FormArray<NamedEntry *> *BGSDefaultObject_pAllObjectsA;
 extern ProjectileManager *BSTSingletonSDMBase_pinstanceS_Projectile;

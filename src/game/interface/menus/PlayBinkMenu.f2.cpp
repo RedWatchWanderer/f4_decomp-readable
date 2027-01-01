@@ -70,7 +70,7 @@ struct BinkMenuValue {
 };
 
 // src: reasoned layout from this function: the button event (its value at +0x38, held time at +0x3C)
-struct BinkButtonEvent {
+struct ButtonEvent {
     uint8_t unk00[0x38];
     float fValue;        // 38
     float fHeldDownSecs; // 3C
@@ -110,7 +110,7 @@ struct PlayBinkMenuButtonView {
 // src: modding community (BSInputEventUser::OnButtonEvent, slot 8) and RTTI (PlayBinkMenu). On a released button:
 // the first time it allows the movie to confirm (allowConfirm = true) and remembers +0xD8 in +0xE0; after that it
 // closes the menu.
-void PlayBinkMenu_HandleEvent(PlayBinkMenuButtonView* menu, BinkButtonEvent* apEvent)
+void PlayBinkMenu_HandleEvent(PlayBinkMenuButtonView* menu, ButtonEvent* apEvent)
 {
     if (apEvent->fValue == 0.0f && !(0.0f > apEvent->fHeldDownSecs)) {
         if (menu->unkE0 == 0) {

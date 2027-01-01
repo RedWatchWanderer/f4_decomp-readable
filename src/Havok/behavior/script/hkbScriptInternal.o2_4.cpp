@@ -5224,12 +5224,16 @@ void hkbInternal_hks_HashTable_Node_setValue(hkbInternal::hks::HashTable::Node* 
 }   // namespace ns_hkbInternal_hks_HashTable_Node_setValue
 
 // @f4 0x141a5cc60  Havok/script/vm/virtualmachine/hksstruct.h:443
-struct SlotTable
+namespace hkbInternal {
+namespace hks {
+struct StructInst
 {
     uint64_t m_flags;
     uint64_t m_next;
     uint64_t slots[1];
 };
+}
+}
 
 struct SlotIndex
 {
@@ -5237,7 +5241,7 @@ struct SlotIndex
     uint8_t m_slotPosIndex;
 };
 
-void hkbInternal_hks_StructInst_setValue(SlotTable* table, SlotIndex* key, uint64_t value)
+void hkbInternal_hks_StructInst_setValue(hkbInternal::hks::StructInst* table, SlotIndex* key, uint64_t value)
 {
     table->slots[key->m_slotPosIndex] = value;
 }

@@ -49,7 +49,7 @@ void finishLoadedObjecthclObjectSpaceMeshMeshDeformPNOperator(void* p)
 
 // @f4 0x141dfcee0  Havok/cloth/cloth/classes/reflections/hclObjectSpaceMeshMeshDeformPNOperatorReflection.cpp:78
 namespace ns_cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNOperator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclObjectSpaceMeshMeshDeformPNOperator;
 

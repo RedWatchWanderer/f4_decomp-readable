@@ -158,7 +158,7 @@ extern unsigned char BSTEventSink_PerkAdded_Event_vftable[];
 extern unsigned char LevelUpMenu_vftable_SWFToCodeFunctionHandler[];
 extern unsigned char LevelUpMenu_vftable_BSInputEventUser[];
 extern unsigned char LevelUpMenu_vftable[];
-extern void* pSaveLoadManager;
+extern BGSSaveLoadManager* pSaveLoadManager;
 extern void* pPlayer;
 void* PerkAdded_UnregisterSink(void*);
 void GameMenuBase_dtor(LevelUpMenu*);
@@ -561,7 +561,7 @@ struct LevelUpMenu {
 };
 
 // Selects the perk menu screen and publishes the perk count to it.
-// src: reasoned name ("perkCount", "UIPerkMenuChoosePerk")
+// src: PDB 1.10.155 (name) ("perkCount", "UIPerkMenuChoosePerk")
 void LevelUpMenu::SelectPerk(void* auiPerkID, unsigned int auiRank)
 {
     PlayerCharacter_SelectPerk(pPlayer);
@@ -913,7 +913,11 @@ struct Value {
 };
 
 
-struct Object2;
+namespace Scaleform {
+namespace GFx {
+struct Movie;
+}
+}
 struct Player { unsigned char actorState[0xcf1]; bool previewNextRank; };
 extern Player* pPlayer;
 struct BGSPerk;
@@ -945,7 +949,7 @@ struct BSStringT_char_1 {
 bool TESCondition_IsTrue_TESObjectREFR(TESCondition*, Player*, void*);
 uint16_t Actor_GetLevel(Player*);
 void BGSPerk_BuildDescriptionString(BGSPerk*, BSStringT_char_1*);
-void UIUtils_CreateManagedString(Object2*, Value*, const char*);
+void UIUtils_CreateManagedString(Scaleform::GFx::Movie*, Value*, const char*);
 
 struct Heap;
 extern Heap MemoryManager_Instance_cbuffer;
@@ -964,7 +968,7 @@ inline void FreeText(char* data) {
     }
 }
 
-void PerkAccumulatorFunc_PopulateItem(PerkAccumulatorFunc* menu, Object2* arMovie, Value* arItemObj, BGSPerk* apBasePerk, uint32_t auiCurrRank, uint32_t auiMaxRank, bool abPlayerOwned) {
+void PerkAccumulatorFunc_PopulateItem(PerkAccumulatorFunc* menu, Scaleform::GFx::Movie* arMovie, Value* arItemObj, BGSPerk* apBasePerk, uint32_t auiCurrRank, uint32_t auiMaxRank, bool abPlayerOwned) {
     if (!apBasePerk) return;
     BGSPerk* pperkToShow = apBasePerk;
     uint32_t uiRankToShow = auiCurrRank;
@@ -1829,12 +1833,13 @@ template unsigned int SortedFind<const BGSPerk*, BSTArrayHeapAllocator>(const BS
 namespace ns_SortedInsert_BGSPerk_ArrayQuickSortFunctor_BGSPerk_BSTArrayHeapAllocator {
 class SortedArray;
 
-extern int32_t FindFirstGreaterEqualSorted_BGSPerk(const SortedArray* entries, const uint64_t& entry);
+extern int32_t FindFirstGreaterEqualSorted_BGSPerk(const SortedArray* entries, const uint64_t& entry, const ArrayQuickSortFunctor<BGSPerk const*>&);
 extern void BSTArray_BGSPerk_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const uint64_t& entry);
 
-int32_t SortedInsert_BGSPerk_ArrayQuickSortFunctor_BGSPerk_BSTArrayHeapAllocator(SortedArray* arArray, const uint64_t& arValue)
+int32_t SortedInsert_BGSPerk_ArrayQuickSortFunctor_BGSPerk_BSTArrayHeapAllocator(SortedArray* arArray, const uint64_t& arValue,
+    const ArrayQuickSortFunctor<BGSPerk const*>& arFunctor)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_BGSPerk(arArray, arValue);
+    const int32_t index = FindFirstGreaterEqualSorted_BGSPerk(arArray, arValue, arFunctor);
     if (index != -1)
         BSTArray_BGSPerk_BSTArrayHeapAllocator_Insert(arArray, index, arValue);
     return index;
@@ -2252,7 +2257,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct LevelUpMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: LevelUpMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *LevelUpMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -2545,7 +2550,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Lev
 
 // @f4 0x142bcc7e0
 namespace ns_atexit_UserEvents_QPipboy_PipboyStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QPipboy::PipboyStr'
 
 extern char UserEvents_QPipboy_PipboyStr;
 void BSFixedString_dtor(void *object);
@@ -2555,7 +2560,7 @@ void atexit_UserEvents_QPipboy_PipboyStr() { BSFixedString_dtor(&UserEvents_QPip
 
 // @f4 0x142bcc7f0
 namespace ns_atexit_UserEvents_QZoomIn_ZoomInStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QZoomIn::ZoomInStr'
 
 extern char UserEvents_QZoomIn_ZoomInStr;
 void BSFixedString_dtor(void *object);
@@ -2565,7 +2570,7 @@ void atexit_UserEvents_QZoomIn_ZoomInStr() { BSFixedString_dtor(&UserEvents_QZoo
 
 // @f4 0x142bcc800
 namespace ns_atexit_UserEvents_QZoomOut_ZoomOutStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QZoomOut::ZoomOutStr'
 
 extern char UserEvents_QZoomOut_ZoomOutStr;
 void BSFixedString_dtor(void *object);
@@ -2575,7 +2580,7 @@ void atexit_UserEvents_QZoomOut_ZoomOutStr() { BSFixedString_dtor(&UserEvents_QZ
 
 // @f4 0x142bcc850
 namespace ns_atexit_LevelUpMenu_InitTextures_bottomTextureID {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LevelUpMenu::InitTextures::bottomTextureID'
 
 extern char bottomTextureID;
 void BSFixedString_dtor(void *object);
@@ -2585,7 +2590,7 @@ void atexit_LevelUpMenu_InitTextures_bottomTextureID() { BSFixedString_dtor(&bot
 
 // @f4 0x142bcc920
 namespace ns_atexit_LevelUpMenu_InitTextures_overlayBottomTextureID {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LevelUpMenu::InitTextures::overlayBottomTextureID'
 
 extern char overlayBottomTextureID;
 void BSFixedString_dtor(void *object);
@@ -2595,7 +2600,7 @@ void atexit_LevelUpMenu_InitTextures_overlayBottomTextureID() { BSFixedString_dt
 
 // @f4 0x142bcc930
 namespace ns_atexit_LevelUpMenu_InitTextures_overlayTopTextureID {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LevelUpMenu::InitTextures::overlayTopTextureID'
 
 extern char overlayTopTextureID;
 void BSFixedString_dtor(void *object);
@@ -2604,7 +2609,7 @@ void atexit_LevelUpMenu_InitTextures_overlayTopTextureID() { BSFixedString_dtor(
 }   // namespace ns_atexit_LevelUpMenu_InitTextures_overlayTopTextureID
 
 // @f4 0x142bcc940
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LevelUpMenu::HandleEvent::strCurrZoomDirection'
 
 extern char strCurrZoomDirection;
 void BSFixedString_dtor(void *object);
@@ -2613,7 +2618,7 @@ void atexit_LevelUpMenu_HandleEvent_strCurrZoomDirection() { BSFixedString_dtor(
 
 // @f4 0x142bcc950
 namespace ns_atexit_LevelUpMenu_InitTextures_topTextureID {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LevelUpMenu::InitTextures::topTextureID'
 
 extern char topTextureID;
 void BSFixedString_dtor(void *object);

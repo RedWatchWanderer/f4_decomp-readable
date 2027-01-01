@@ -1200,14 +1200,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class BSMusicEvent;
 class BSTEventSource_BSMusicEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSMusicEvent* source) = 0;
+    virtual int ProcessEvent(const BSMusicEvent* event, BSTEventSource_BSMusicEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -1220,12 +1220,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BSMusicEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_BSMusicEvent_Notify(const BSMusicEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BSMusicEvent::BSTEventSource_BSMusicEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSMusicEvent::BSTEventSource_BSMusicEvent_Notify(const BSMusicEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -1372,7 +1372,7 @@ void BSTArrayHeapAllocator_ctor(void *object);
 void BSTArrayBase_ctor(void *object);
 void atexit_atonexit(void *object);
 
-// src: reasoned name: initializes a group of global engine objects.
+// Original: dynamic initializer for '(anonymous namespace)::MESource'. src: reasoned name: initializes a group of global engine objects.
 void init_MESource() {
   MESource_mLock_uiLockCount = 0;
   (void)MESource;
@@ -1456,7 +1456,7 @@ void init_NoMusicType()
 
 // @f4 0x142c01d70
 namespace ns_atexit_MESink {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MESink'
 
 extern char BSTEventSink_BSMusicEvent_vftable;
 extern void* MESink;
@@ -1469,7 +1469,7 @@ void atexit_MESink()
 
 // @f4 0x142c01d80
 namespace ns_atexit_MESource {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MESource'
 
 extern char MESource;
 void BSTEventSource_BSMusicEvent_dtor(void *object);

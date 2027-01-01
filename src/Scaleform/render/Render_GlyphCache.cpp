@@ -21,6 +21,8 @@
 #include "layout/Render_GlyphCache.h"
 #include "layout/Render_ImagePlane.h"
 
+namespace Scaleform { namespace Render { class GlyphCache; } }
+
 // @f4 0x14242ff30  Scaleform/kernel/sf_hash.h:383
 namespace ns_Scaleform_HashSetBase_GetAlt_VectorGlyphShape {
 struct VectorGlyphKey {
@@ -4288,15 +4290,15 @@ struct Font
 {
     char reserved[0x20];
     short cachedValue;
-    int GetLowerCaseTop();
+    int GetLowerCaseTop(Scaleform::Render::GlyphCache* log);
 };
 
-void Scaleform_Render_Font_calcLowerUpperTop(Font* object);
+void Scaleform_Render_Font_calcLowerUpperTop(Font* object, Scaleform::Render::GlyphCache*);
 
-int Font::GetLowerCaseTop()
+int Font::GetLowerCaseTop(Scaleform::Render::GlyphCache* log)
 {
     if (cachedValue == 0)
-        Scaleform_Render_Font_calcLowerUpperTop(this);
+        Scaleform_Render_Font_calcLowerUpperTop(this, log);
     if (cachedValue <= 0)
         return 0;
     return cachedValue;
@@ -4667,15 +4669,15 @@ struct Font
     char pad00[0x22];
     short count;                // 0x22
 
-    int Scaleform_Render_Font_GetUpperCaseTop();
+    int Scaleform_Render_Font_GetUpperCaseTop(Scaleform::Render::GlyphCache* log);
 };
 
-void Scaleform_Render_Font_calcLowerUpperTop(Font* self);
+void Scaleform_Render_Font_calcLowerUpperTop(Font* self, Scaleform::Render::GlyphCache*);
 
-int Font::Scaleform_Render_Font_GetUpperCaseTop()
+int Font::Scaleform_Render_Font_GetUpperCaseTop(Scaleform::Render::GlyphCache* log)
 {
     if (count == 0)
-        Scaleform_Render_Font_calcLowerUpperTop(this);
+        Scaleform_Render_Font_calcLowerUpperTop(this, log);
     short value = count;
     if (value <= 0)
         return 0;
@@ -7400,11 +7402,11 @@ struct Object
     uint64_t unknown008;
 };
 
-void Scaleform_ArrayUnsafeBase_Reserve_Texture(Object* object, uint64_t value);
+void Scaleform_ArrayUnsafeBase_Reserve_Texture(Object* object, uint64_t value, unsigned __int64);
 
-void Scaleform_ArrayUnsafeBase_Resize_Texture(Object* object, uint64_t size)
+void Scaleform_ArrayUnsafeBase_Resize_Texture(Object* object, uint64_t size, unsigned __int64 extraTail)
 {
-    Scaleform_ArrayUnsafeBase_Reserve_Texture(object, size);
+    Scaleform_ArrayUnsafeBase_Reserve_Texture(object, size, extraTail);
     object->unknown008 = size;
 }
 }   // namespace ns_Scaleform_ArrayUnsafeBase_Resize_Texture
@@ -9544,7 +9546,7 @@ void init_Scaleform_Render_RasterGlyphVertex_Format()
 // @f4 0x142b37ea0  Scaleform/kernel/sf_hash.h:1244
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));
@@ -9554,7 +9556,7 @@ void InitIdentityMatrix()
 }
 
 // @f4 0x142c01be0
-// Same code as 0x1425b0830 (matched). Original name unknown.
+// Same code as 0x1425b0830 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::RasterGlyphVertex::Format'
 
 extern void* Scaleform_Render_RasterGlyphVertex_Format_pSysFormat_pObject;
 

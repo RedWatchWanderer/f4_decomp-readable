@@ -2344,7 +2344,7 @@ struct StrokerAA
 
 extern "C" void Scaleform_Render_ArrayPaged_allocPage_StrokerAA_TriangleType(Scaleform_Render_ArrayPaged* table, uint64_t index);
 
-// Appends one 12-byte record to the chunked store.  src: reasoned name
+// Appends one 12-byte record to the chunked store.  src: PDB 1.10.155 (name)
 void StrokerAA::addTriangle(uint32_t v1, uint32_t v2, uint32_t v3)
 {
     Scaleform_Render_ArrayPaged* table = &this->Triangles;

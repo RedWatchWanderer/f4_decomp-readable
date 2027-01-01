@@ -1750,9 +1750,9 @@ public:
     uint64_t m_internalToRootAttributeIdMap_m_data;
     uint64_t unk1a0;
     uint32_t unk1a8;
-    bool m_isActive;  // src: reasoned name
+    bool m_isActive;  // src: PDB 1.10.155 (name)
     uint8_t m_updateActiveNodesForEnable_m_bool;
-    bool m_isLinked;  // src: reasoned name
+    bool m_isLinked;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x14173dc10

@@ -30,7 +30,7 @@ void finishLoadedObjecthkpStiffSpringConstraintData(uint64_t *p)
 
 // @f4 0x141de3450  Havok/physics/constraint/classes/reflections/hkpStiffSpringConstraintDataReflection.cpp:133
 namespace ns_cleanupLoadedObjecthkpStiffSpringConstraintData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkpStiffSpringConstraintData;
 
