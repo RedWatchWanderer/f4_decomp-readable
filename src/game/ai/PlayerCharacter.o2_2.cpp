@@ -275,146 +275,75 @@ uint32_t HkRefPtrHknpBSMouseSpringActionArray::AddUninitialized()
 
 // @f4 0x140ee0cb0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_SayOnceTimeStampStruct {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_SayOnceTimeStampStruct(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_SayOnceTimeStampStruct
 
 // @f4 0x140ee0d00  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_QuestTargetArray {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_QuestTargetArray(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_QuestTargetArray
 
 // @f4 0x140ee0d50  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_CrimeGoldStruct {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_CrimeGoldStruct(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 32;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CrimeGoldStruct
 
 // @f4 0x140ee0da0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_FriendshipFactionsStruct {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_FriendshipFactionsStruct(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_FriendshipFactionsStruct
 
 // @f4 0x140ee0df0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_StolenItemValueStruct {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_StolenItemValueStruct(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_StolenItemValueStruct
 
 // @f4 0x140ee0e40  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_VatsEffectTarget {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_VatsEffectTarget(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_VatsEffectTarget
 
 // @f4 0x140ee0eb0  gamebryo/corelibs/nimain/nitdefaultallocator.h:30
 namespace ns_DFALL_NiTMapItem_unsigned_int_unsigned_char_Allocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* DFALL_NiTMapItem_unsigned_int_unsigned_char_Allocate()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 16, 0, false);
+    return MemoryManager::Instance().Allocate(16, 0, false);
 }
 }   // namespace ns_DFALL_NiTMapItem_unsigned_int_unsigned_char_Allocate
 
@@ -1133,144 +1062,62 @@ void* BSTSingletonSDMOpStaticBuffer_ViewCaster_Create(void) {
 
 // @f4 0x140ee2180  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_SayOnceTimeStampStruct {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_SayOnceTimeStampStruct(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_SayOnceTimeStampStruct
 
 // @f4 0x140ee21c0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_QuestTargetArray {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_QuestTargetArray(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_QuestTargetArray
 
 // @f4 0x140ee2200  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_CrimeGoldStruct {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_CrimeGoldStruct(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CrimeGoldStruct
 
 // @f4 0x140ee2240  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_FriendshipFactionsStruct {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_FriendshipFactionsStruct(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_FriendshipFactionsStruct
 
 // @f4 0x140ee2280  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_StolenItemValueStruct {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_StolenItemValueStruct(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_StolenItemValueStruct
 
 // @f4 0x140ee22c0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_VatsEffectTarget {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_VatsEffectTarget(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_VatsEffectTarget
 
 // @f4 0x140ee2310  gamebryo/corelibs/nimain/nitdefaultallocator.h:34
 namespace ns_DFALL_NiTMapItem_unsigned_int_unsigned_char_Deallocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void DFALL_NiTMapItem_unsigned_int_unsigned_char_Deallocate(void*, void* p)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 }   // namespace ns_DFALL_NiTMapItem_unsigned_int_unsigned_char_Deallocate
 
 // @f4 0x140ee2350  gamebryo/corelibs/nimain/nitmap.inl:33
 namespace ns_NiTMap_unsigned_int_unsigned_char_DeleteItem {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct NiTMapItem_unsigned_int_unsigned_char {
     uint64_t m_pkNext;
     uint8_t unk08;
@@ -1283,10 +1130,7 @@ struct NiTMapItem_unsigned_int_unsigned_char {
 extern "C" void NiTMap_unsigned_int_unsigned_char_DeleteItem(void* self, NiTMapItem_unsigned_int_unsigned_char* pkItem)
 {
     pkItem->m_val = 0;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkItem, false);
+    MemoryManager::Instance().Deallocate(pkItem, false);
 }
 }   // namespace ns_NiTMap_unsigned_int_unsigned_char_DeleteItem
 
@@ -3260,13 +3104,6 @@ void BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_MoveItems(BSTArrayBase* 
 // @f4 0x140ee4640  gamebryo/corelibs/nimain/nitmap.inl:26
 namespace ns_NiTMap_unsigned_int_unsigned_char_NewItem {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-
 template <class Key, class Value>
 class NiTMap;
 
@@ -3274,10 +3111,7 @@ class NiTMap;
 // src: RTTI and modding community, map item allocation.
 NiTMapItem<uint32_t, uint8_t>* NiTMap_unsigned_int_unsigned_char_NewItem(NiTMap<uint32_t, uint8_t>*)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return static_cast<NiTMapItem<uint32_t, uint8_t>*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiTMapItem<uint32_t, uint8_t>), 0, false));
+    return static_cast<NiTMapItem<uint32_t, uint8_t>*>(MemoryManager::Instance().Allocate(sizeof(NiTMapItem<uint32_t, uint8_t>), 0, false));
 }
 }   // namespace ns_NiTMap_unsigned_int_unsigned_char_NewItem
 

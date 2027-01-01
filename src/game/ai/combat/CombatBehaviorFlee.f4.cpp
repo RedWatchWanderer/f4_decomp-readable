@@ -873,19 +873,6 @@ public:
 	}
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-// MemoryManager::UpdateInitState(char*, unsigned int*), protected static in the game.
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
-
-inline MemoryManager& GetMemoryManager()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 extern float AITimer_fTimer;
 
 class AITimer
@@ -900,7 +887,7 @@ public:
 class CombatObject : public RefCounted
 {
 public:
-	__forceinline void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
+	__forceinline void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 };
 
 class CombatCoverLocation : public RefCounted
@@ -1212,10 +1199,6 @@ void CombatBehaviorFleeToAlly::Enter()
 namespace ns_CombatBehaviorFleeToCover_Enter {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-
 extern SettingT<GameSettingCollection> fCombatFleeCoverDistanceMin;
 extern SettingT<GameSettingCollection> fCombatFleeCoverDistanceMax;
 extern SettingT<GameSettingCollection> fCombatFleeCoverSearchRadius;
@@ -1225,9 +1208,7 @@ extern SettingT<GameSettingCollection> fCombatHidePlayerTeammateDistanceMax;
 struct EngineHeap {
     static void* operator new(size_t auiSize)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(auiSize, 0, false);
+        return MemoryManager::Instance().Allocate(auiSize, 0, false);
     }
     static void operator delete(void*) {}
 };
@@ -1791,19 +1772,6 @@ public:
 	}
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-// MemoryManager::UpdateInitState(char*, unsigned int*), protected static in the game.
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
-
-inline MemoryManager& GetMemoryManager()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 extern float AITimer_fTimer;
 
 class AITimer
@@ -1818,7 +1786,7 @@ public:
 class CombatObject : public RefCounted
 {
 public:
-	__forceinline void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
+	__forceinline void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 };
 
 class CombatCoverLocation : public RefCounted
@@ -3522,11 +3490,6 @@ public:
 	const char* m_data;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
 int FormatTextBuffer(char* a_buffer, size_t a_size, const char* a_format, ...);
 
 // src: RTTI (??_7?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorFunc1@P6A_NM@ZV?$CombatBe
@@ -3593,10 +3556,8 @@ TreeNodeResult CombatBehaviorTree_AddRandomSequenceNode_CombatBehaviorFunc1(cons
 	condition.m_function = RandomBoolChance;
 	condition.m_argument = *arChance;
 
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	SettingFunctionRandomConditionalNode* node =
-		static_cast<SettingFunctionRandomConditionalNode*>(MemoryManager_Instance_cbuffer.Allocate(sizeof(SettingFunctionRandomConditionalNode), 0, false));
+		static_cast<SettingFunctionRandomConditionalNode*>(MemoryManager::Instance().Allocate(sizeof(SettingFunctionRandomConditionalNode), 0, false));
 	if (node)
 	{
 		CombatBehaviorTreeNode_ctor(node);
@@ -3849,9 +3810,6 @@ CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorMoveT
 
 // @f4 0x141140390  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlee {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
 struct NiRefObject { virtual ~NiRefObject(); volatile long rc; };
 // src: RTTI
 class Actor : public NiRefObject {};
@@ -3867,7 +3825,7 @@ class __declspec(novtable) CombatPathBuilderOpen {
 public:
     CombatPathBuilderOpen(const NiPointer<NiRefObject>& actor, void* data) { CombatPathBuilderOpen_ctor(this, actor, data); }
     virtual ~CombatPathBuilderOpen();
-    static void* operator new(unsigned __int64 s) { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.Allocate(s, 0, false); }
+    static void* operator new(unsigned __int64 s) { return MemoryManager::Instance().Allocate(s, 0, false); }
     static void operator delete(void* p);
     char pad[0x110];
 };
@@ -3886,10 +3844,6 @@ CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyFlee, CombatPat
 
 // @f4 0x141140480  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyFlee_CombatPathingGoalPolicyStandard {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 class BSPathingRequest
 {
 public:
@@ -3944,9 +3898,7 @@ class CombatPathBuilder
 public:
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* memory);
 
@@ -4251,14 +4203,6 @@ CombatPathingSearchArea::CombatPathingSearchArea(const SearchCells& arShape) {
 
 // @f4 0x141147d20  game/ai/combat/CombatPath.inl:120
 namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFlee {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);    // src: symbol map (MemoryManager::Allocate)
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);                      // src: symbol map (MemoryManager::Deallocate)
-
 // Reference-counted object (count at 0x08), released through its first virtual function.
 class BSPathingRequest {
 public:
@@ -4306,9 +4250,7 @@ struct BSTSmartPointer_BSPathingSolution {
         BSPathingSolution* held = pPtr;
         if (held && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             BSPathingSolution_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, reinterpret_cast<OwnedObject*>(held), 0);
+            MemoryManager::Instance().Deallocate(reinterpret_cast<OwnedObject*>(held), false);
         }
     }
 
@@ -4333,9 +4275,7 @@ bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef
 // both accept it.
 bool CombatPathRequest_Build_CombatPathingGoalPolicyFlee(CombatPathRequest* source, void* apPath)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     BSTSmartPointer_BSPathingSolution request(memory ? BSPathingSolution_ctor(memory) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->spRequest, request);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->spRequest, request) : false;
@@ -4344,12 +4284,6 @@ bool CombatPathRequest_Build_CombatPathingGoalPolicyFlee(CombatPathRequest* sour
 
 // @f4 0x141147e90  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFlee {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, size_t flags);
-
 struct BSPathingSolution {
     int uiRefCount;
     void Release() {
@@ -4365,10 +4299,7 @@ void BSPathingSolution_dtor(BSPathingSolution* object);
 inline void BSPathingSolution::Destroy()
 {
     BSPathingSolution_dtor(this);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+    MemoryManager::Instance().Deallocate(this, false);
 }
 
 struct BSTSmartPointer_BSPathingSolution {

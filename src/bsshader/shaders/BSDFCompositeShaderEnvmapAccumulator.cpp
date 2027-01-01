@@ -10,13 +10,10 @@
 namespace ns_BSDFCompositeShaderEnvmapAccumulator_Kill {
 extern unsigned __int64 BSDFCompositeShaderEnvmapAccumulator_pTextureArray;
 extern unsigned __int64 BSDFCompositeShaderEnvmapAccumulator_sliceInfo;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo;
 extern unsigned __int64 BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd;
 extern char BSGraphics_gRenderer[];
 void BSGraphics_Renderer_DecRef_Texture(void*, unsigned __int64);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BSDFCompositeShaderEnvmapAccumulator_Kill()
 {
@@ -29,31 +26,19 @@ void BSDFCompositeShaderEnvmapAccumulator_Kill()
 	unsigned __int64 v1 = BSDFCompositeShaderEnvmapAccumulator_sliceInfo;
 	if (v1)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v1, false);
+	MemoryManager::Instance().Deallocate((void*)v1, false);
 	BSDFCompositeShaderEnvmapAccumulator_sliceInfo = 0;
 	}
 	unsigned __int64 v2 = BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo;
 	if (v2)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v2, false);
+	MemoryManager::Instance().Deallocate((void*)v2, false);
 	BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo = 0;
 	}
 	unsigned __int64 v3 = BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd;
 	if (v3)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v3, false);
+	MemoryManager::Instance().Deallocate((void*)v3, false);
 	BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd = 0;
 	}
 }

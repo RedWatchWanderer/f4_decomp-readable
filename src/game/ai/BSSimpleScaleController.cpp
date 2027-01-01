@@ -11,11 +11,6 @@
 
 // @f4 0x140e919a0  game/ai/BSSimpleScaleController.cpp:75
 namespace ns_BSSimpleScaleController_CreateClone {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 // Stand-in for NiTimeController (src: RTTI); its default constructor is NiTimeController_ctor.
 class NiTimeController_ctor_
 {
@@ -40,9 +35,7 @@ public:
 
     static void* operator new(size_t size) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     virtual void DeleteThis();
@@ -159,13 +152,6 @@ bool BSSimpleScaleController_TargetIsRequiredType(const BSSimpleScaleController*
 
 // @f4 0x140e91bb0
 namespace ns_BSSimpleScaleController_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void NiTimeController_dtor(void* object);
 
@@ -182,9 +168,7 @@ void* BSSimpleScaleController::BSSimpleScaleController_scalar_deleting_dtor(unsi
 {
 	this->BSSimpleScaleController::~BSSimpleScaleController();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

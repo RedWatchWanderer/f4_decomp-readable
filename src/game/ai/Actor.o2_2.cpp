@@ -121,6 +121,7 @@
 #include "layout/NiPointer_NiAVObject.h"
 #include "layout/NiTFlags_unsigned_short_bhkNPCollisionObjectBase.h"
 #include "layout/bhkNPCollisionObject.h"
+#include "MemoryManager.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace ActorItemEquipped { struct Event; }
@@ -9281,26 +9282,7 @@ void ExtraInteraction::ForEach(void* arFunctor)
 
 // @f4 0x140dd3a70  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ba68b3c5 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -10339,26 +10321,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_GetBestFoodItemFunctor(void* arF
 
 // @f4 0x140dd4510  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_HasObjectsFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -15882,26 +15845,7 @@ void Projectile::Manager::ForEachProjectile(
 
 // @f4 0x140dd9e70  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_c0ccfbcf {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -17495,14 +17439,6 @@ public:
 
 class CombatController;
 
-class MemoryManager {
-public:
-    void* Allocate(uint64_t size, unsigned int alignment, bool clear);
-protected:
-    friend class CombatController;
-    static void UpdateInitState(char* buffer, unsigned int* fence);
-};
-
 class TaskQueueInterface {
 public:
     void QueueCombatEvent(ActorHandle hAttacker, CombatQueuedEvent* pEvent);
@@ -17510,8 +17446,6 @@ public:
 
 extern "C" __declspec(dllimport) uint32_t GetCurrentThreadId(void);
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern uint32_t CombatEventT_CombatAnimationEvent_uiEventID;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
@@ -17555,9 +17489,7 @@ void CombatController::QueueNotify<CombatAnimationEvent>(const CombatAnimationEv
                 eventLock.owningThread = threadId;
                 _mm_mfence();
             } else {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                void *storage = reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(0x20, 0, false);
+                void *storage = MemoryManager::Instance().Allocate(0x20, 0, false);
                 CombatQueuedEvent* pEvent = static_cast<CombatQueuedEvent*>(storage);
                 if (storage != 0)
                     pEvent = static_cast<CombatQueuedEvent*>(

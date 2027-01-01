@@ -655,12 +655,6 @@ uint64_t ConcreteExplosionFactory_ChainExplosion_1_dtor(uint64_t self)
 
 // @f4 0x140d21900
 namespace ns_BSTEventSink_BeamProjectileImpactEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 struct BeamProjectileImpactEvent;
 
 // src: RTTI (BSTEventSink<BeamProjectileImpactEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -678,9 +672,7 @@ void* BSTEventSink<BeamProjectileImpactEvent>::BSTEventSink_BeamProjectileImpact
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -695,13 +687,9 @@ struct Object
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char ConcreteExplosionFactory_ChainExplosion_1_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* IExplosionFactory_dtor(void*);
 void* IExplosionFactory_UnregisterFactory(unsigned char, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* ConcreteExplosionFactory_ChainExplosion_1_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
@@ -710,11 +698,7 @@ void* ConcreteExplosionFactory_ChainExplosion_1_scalar_deleting_dtor(Object* apA
     IExplosionFactory_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -722,18 +706,11 @@ void* ConcreteExplosionFactory_ChainExplosion_1_scalar_deleting_dtor(Object* apA
 
 // @f4 0x140d219c0
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t ProcessLists_GetActorsFilter_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* ActorTargetCheck_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -746,22 +723,14 @@ void* ActorTargetCheck_scalar_deleting_dtor(void** self, uint32_t flags) {
 
 // @f4 0x140d21a10
 namespace ns_ChainExplosion_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void ChainExplosion_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* ChainExplosion_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     ChainExplosion_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -769,22 +738,14 @@ void* ChainExplosion_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140d21a70
 namespace ns_IExplosionFactory_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void IExplosionFactory_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* IExplosionFactory_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     IExplosionFactory_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -798,19 +759,11 @@ template unsigned int BSTArray<BSTEventSink<BeamProjectileImpactEvent>*, BSTArra
 
 // @f4 0x140d21b70  game/ai/combat/Explosion.h:126
 namespace ns_ConcreteExplosionFactory_ChainExplosion_1_Create {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void ChainExplosion_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, bool);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void ConcreteExplosionFactory_ChainExplosion_1_Create(void*, void* arData)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 1648, 16, true);
+    void* result = MemoryManager::Instance().Allocate(1648, 16, true);
     if (result != 0) {
         ChainExplosion_ctor(result, arData);
     }

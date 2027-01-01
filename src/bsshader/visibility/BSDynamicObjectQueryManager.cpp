@@ -20,6 +20,7 @@
 #include "types/BSShaderPropertyLightData.h"
 #include "enums/BSContainer.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x14286e550  bsshader/visibility/BSDynamicObjectQueryManager.cpp:215
 // mov byte ptr [rip -> BSDynamicObjectQueryManager_Enabled], cl. // src: reasoned name
@@ -53,26 +54,6 @@ uint32_t BSDynamicObjectQueryManager_QActive()
 
 // @f4 0x14286e780  bsshader/visibility/BSDynamicObjectQueryManager.cpp:361
 namespace ns_BSDynamicObjectQueryManager_KillSDM {
-extern char MemoryManager_Instance_cbuffer[];        // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;  // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
 // Sets the thread's memory context for a scope; Restore puts the previous one back.
 struct MemoryContextScope {
     explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
@@ -86,7 +67,7 @@ namespace BSJobs {
     public:
         ~JobList();
 
-        void operator delete(void* pMemory) { MemoryManager::GetSingleton().Deallocate(pMemory, false); }
+        void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
     };
 }
 

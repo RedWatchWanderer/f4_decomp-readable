@@ -119,25 +119,6 @@
 
 // @f4 0x140e34e60  game/ai/AIProcess_High.cpp:11206
 namespace ns_AIProcess_MoveToMiddleHigh {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t, unsigned int, bool);
-    void Deallocate(void*, bool);
-};
-
 struct MiddleLowProcessData {
     MiddleLowProcessData() : iHourPackageEvaluated(0) {}
 
@@ -179,19 +160,19 @@ void AIProcess::MoveToMiddleHigh()
     ucProcessLevel = kMiddleHigh;
     if (!pMiddleHigh) {
         if (!pMiddleLow) {
-            void* storage = MemoryManager::GetSingleton().Allocate(sizeof(MiddleLowProcessData), 0, false);
+            void* storage = MemoryManager::Instance().Allocate(sizeof(MiddleLowProcessData), 0, false);
             pMiddleLow = storage ? ::new (storage) MiddleLowProcessData() : nullptr;
         }
-        void* storage = MemoryManager::GetSingleton().Allocate(sizeof(MiddleHighProcessData), 0, false);
+        void* storage = MemoryManager::Instance().Allocate(sizeof(MiddleHighProcessData), 0, false);
         pMiddleHigh = storage ? ::new (storage) MiddleHighProcessData : nullptr;
         if (!pCachedValues) {
-            void* cacheStorage = MemoryManager::GetSingleton().Allocate(sizeof(CachedValues), 0, false);
+            void* cacheStorage = MemoryManager::Instance().Allocate(sizeof(CachedValues), 0, false);
             pCachedValues = cacheStorage ? ::new (cacheStorage) CachedValues : nullptr;
         }
     } else if (pHigh) {
         HighProcessData* oldHigh = pHigh;
         oldHigh->~HighProcessData();
-        MemoryManager::GetSingleton().Deallocate(oldHigh, false);
+        MemoryManager::Instance().Deallocate(oldHigh, false);
         pHigh = nullptr;
     }
 }
@@ -2629,11 +2610,6 @@ struct MemoryContextScope {
     ~MemoryContextScope() throw() { etMemContextS = previous; }
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *) throw();
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool) throw();
-
 enum DIALOGUE_TYPE {};
 enum DIALOGUE_SUBTYPE {};
 
@@ -2663,9 +2639,7 @@ struct QueuedDialogue {
     TESObjectREFR *pTarget;
     QueuedDialogue() throw() : eType(DIALOGUE_TYPE(0)), eSubtype(DIALOGUE_SUBTYPE(0)), pTopic(0), pInfo(0), pTarget(0) {}
     static void *operator new(size_t size) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 };
 
@@ -5760,10 +5734,6 @@ bool AIProcess::AimAtTarget(Actor* apActor, TESObjectREFR* apTarget, bool abHigh
 // @f4 0x140e48700  game/ai/AIProcess_High.cpp:10632
 namespace ns_AIProcess_PlayTorchUnequip {
 
-extern char MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();
-
 class BGSAction;
 class TESBoundObject;
 class Actor;
@@ -5788,9 +5758,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     TESObjectREFR() throw();
     static void* operator new(size_t size) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)->Allocate(size, 16, true);
+        return MemoryManager::Instance().Allocate(size, 16, true);
     }
     ObjectRefHandle GetHandle() throw();
     void SetObjectReference(TESBoundObject* apObject) {
@@ -6989,8 +6957,6 @@ extern const float real_7f7fffff;
 extern float fFlightLandingSearchRadiusBaseDefault_uValue_str;
 extern unsigned short iFlightLandingSearchMaxAttempts_uValue_str;
 extern void* pXMarker;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 extern TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* self);
 extern bool Actor_GetCurrentPathingRequest(const Actor* self, void* aspRet);
@@ -7005,8 +6971,6 @@ extern void Actor_BuildRequest_TESObjectCELL(Actor* self, const BSTSmartPointer<
 extern bool Actor_SetPathfindingGoal_BSTSmartPointer(Actor* self, const BSTSmartPointer<BSPathingRequest>& aspPathingRequest);
 extern void AIProcess_SetActorsAnimation(AIProcess* self, Actor* apActor, int emovemode, bool abCheckAlwaysRun);
 extern void BGSAIWorldLocationFactory_DestroySafe(const IAIWorldLocation* apLoc);
-extern void MemoryManager_UpdateInitState(MemoryManager* apInstanceBuffer, unsigned int* apuiInitFence);
-extern void* MemoryManager_Allocate(MemoryManager* self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
 extern TESWorldSpace* TESPackage_GetLocationWorld(TESPackage* self, Actor* apActor);
 extern TESObjectCELL* TESPackage_GetLocationCell(TESPackage* self, Actor* apActor);
 extern bool TES_GetLandHeight(TES* self, const NiPoint3& acoord, float& afHeight);
@@ -7029,9 +6993,7 @@ public:
 
 static inline void* MemoryManagerAllocate(unsigned __int64 aSize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, aSize, 0, false);
+    return MemoryManager::Instance().Allocate(aSize, 0, false);
 }
 
 // src: PC_PDB_2019 (AIProcess)

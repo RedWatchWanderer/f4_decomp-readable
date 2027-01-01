@@ -394,19 +394,15 @@ struct IOTask
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
 extern unsigned char EquippedWeaponData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* AimModel_dtor(void*);
 void* DeferredDeleter_Add_QueuedFile(void*);
 void* DeferredDeleter_Add_BSCloneReserver(void*);
 void* EquippedWeaponData_StopLoopingFireSounds(EquippedWeaponData*);
 void* BSTArray_dtor_AnimationStanceFireLocationData_NiPoint3(void*);
 void* MuzzleFlash_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* EquippedWeaponData_dtor(EquippedWeaponData* apArg1)
 {
@@ -415,22 +411,14 @@ void* EquippedWeaponData_dtor(EquippedWeaponData* apArg1)
     if (value != 0)
     {
         AimModel_dtor(value);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+        MemoryManager::Instance().Deallocate(value, false);
     }
     void* value9 = apArg1->pMuzzleFlash;
     if (apArg1->pMuzzleFlash != 0)
     {
         void* value5 = apArg1->pMuzzleFlash;
         MuzzleFlash_dtor(apArg1->pMuzzleFlash);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value5, 0);
+        MemoryManager::Instance().Deallocate(value5, false);
         value9 = value5;
     }
     if (apArg1->spWeaponPreload != 0)
@@ -2135,13 +2123,9 @@ struct BGSObjectInstance
     TBO_InstanceData* spInstanceData;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 void* BGSObjectInstance_ctor_TESForm(void*, void*, int);
 void* ActorEquipManager_EquipObject(void*, void*, void*, int, int, void*, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void AIProcess::ForceEquipmentWornQueue(Actor* apActor)
 {
@@ -2174,11 +2158,7 @@ void AIProcess::ForceEquipmentWornQueue(Actor* apActor)
                         value7->vf0(1);
                     }
                 }
-                if (MemoryManager_Instance_uiinitFence != 2)
-                {
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pitem, 0);
+                MemoryManager::Instance().Deallocate(pitem, false);
             }
             pitem = (Object3*)value->pListItemstoEquipUnequip;
         }
@@ -2200,10 +2180,6 @@ bool AIProcess_IsItemQueued(const uint64_t* const* fields) {
 namespace ns_AIProcess_AddQueuedItem {
 class Actor;
 class HeapManager;
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
-void* MemoryManager_Allocate(HeapManager* heap, size_t size, uint32_t alignment, bool aligned);
 
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -2260,9 +2236,7 @@ void AIProcess::AIProcess_AddQueuedItem(Actor* apActor, bool abEquip, TESForm* a
             pitem = *link;
         }
         if (!bfound) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(QueuedItem), 0, false);
+            void* memory = MemoryManager::Instance().Allocate(sizeof(QueuedItem), 0, false);
             QueuedItem* created = memory ? new (memory) QueuedItem() : 0;
             created->pObject = apObject;
             created->bEquip = abEquip;
@@ -2318,12 +2292,8 @@ struct IOTask
     long iRefCount;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 class IOManager;
 extern IOManager* pIOManager;
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
 void* IOManager_TryCancelTask(void*, void*, int);
 
 void AIProcess::RemoveQueuedItem(TESBoundObject* apObject, unsigned int auiStackIndex)
@@ -2357,11 +2327,7 @@ void AIProcess::RemoveQueuedItem(TESBoundObject* apObject, unsigned int auiStack
                         task2->vf0(1);
                     }
                 }
-                if (MemoryManager_Instance_uiinitFence != 2)
-                {
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pitem, 0);
+                MemoryManager::Instance().Deallocate(pitem, false);
             }
             else
             {
@@ -2376,12 +2342,9 @@ void AIProcess::RemoveQueuedItem(TESBoundObject* apObject, unsigned int auiStack
 
 // @f4 0x140e70e40  game/ai/AIProcess_MiddleHigh.cpp:1771
 namespace ns_AIProcess_RemoveAllQueuedItems {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 class IOManager;
 extern IOManager* pIOManager;
 
-void MemoryManager_UpdateInitState(void* manager, int* state);
 void IOManager_TryCancelTask(void* registry, void* object, int flag);
 
 inline long AtomicDecrement(volatile long* v)
@@ -2434,9 +2397,7 @@ void AIProcess::AIProcess_RemoveAllQueuedItems()
 		IOTask* ref = (IOTask*)pitem->spQueuedFiles;
 		if (ref && AtomicDecrement(&ref->refCount) == 0)
 			delete ref;
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(pitem, false);
+		MemoryManager::Instance().Deallocate(pitem, false);
 		pitem = o->pListItemstoEquipUnequip;
 	}
 }
@@ -8519,16 +8480,11 @@ namespace ns_AIProcess_ClearCurrentDataforProcess {
 // owned lists, releases the current owners and, when an actor is given and
 // the state data exists, restarts its processing.
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int BSUntypedPointerHandle_21_5_hNull;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(MemoryManager* heap, int* initState);
 
 static inline void HeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 struct Owner;
@@ -9924,11 +9880,6 @@ void* AIProcess_CreateMuzzleFlash(AIProcess* apArg1, Projectile* apArg2, TESObje
 
 // @f4 0x140e782a0  game/ai/AIProcess_MiddleHigh.cpp:9962
 namespace ns_AIProcess_ClearMuzzleFlash {
-extern "C" {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-}
-
 struct ResultObject
 {
     virtual void unk00();
@@ -9942,8 +9893,6 @@ struct ResultObject
 
 bool AIProcess_GetEquippedWeaponData(void* source, void* context, void** out);
 void MuzzleFlash_dtor(void* allocation);
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, void* object, int mode);
 
 void AIProcess_ClearMuzzleFlash(void* source, void* aEquipIndex, void* extra)
 {
@@ -9956,9 +9905,7 @@ void AIProcess_ClearMuzzleFlash(void* source, void* aEquipIndex, void* extra)
         if (allocation)
         {
             MuzzleFlash_dtor(allocation);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, 0);
+            MemoryManager::Instance().Deallocate(allocation, false);
         }
         result->allocation = 0;
     }
@@ -15976,10 +15923,6 @@ extern void BSTEventSource_bhkCharacterMoveFinishEvent_UnregisterSink(void *, vo
 extern void BSTEventSource_bhkCharacterStateChangeEvent_UnregisterSink(void *, void *) throw();
 extern void BSSimpleList_TESObjectREFR_RemoveAll(void *, void *, void *) throw();
 extern void BSSimpleList_TESObjectREFR_dtor(void *) throw();
-extern void MemoryManager_UpdateInitState(char *, unsigned *) throw();
-extern void MemoryManager_Deallocate(void *, void *, bool) throw();
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern IOManager *pIOManager;
 extern void IOManager_CancelTask(IOManager *, IOTask *, void *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
@@ -15992,9 +15935,7 @@ extern void ActiveEffectList_Revert(void *, void *) throw();
 extern void BSTArray_dtor_ActiveEffect(void *) throw();
 extern void BSTEventSource_ActorInventoryEvent_dtor(void *) throw();
 static inline void FreeStorage(void *p) throw() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, false);
+  MemoryManager::Instance().Deallocate(p, false);
 }
 struct NiObject {
   virtual ~NiObject();
@@ -16447,11 +16388,6 @@ struct NiNode
     int m_uiRefCount;
 };
 
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
-extern "C" void MemoryManager_Deallocate(void*, void*, int);
-
 void MiddleHighUtil_ClearDeferredHideLimbs(MiddleHighProcessData& apArg1)
 {
     Object2* pcurr = (Object2*)apArg1.pHeadDeferredHideLimb;
@@ -16478,11 +16414,7 @@ void MiddleHighUtil_ClearDeferredHideLimbs(MiddleHighProcessData& apArg1)
                     ptr2->DeleteThis();
                 }
             }
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptemp, 0);
+            MemoryManager::Instance().Deallocate(ptemp, false);
         } while (pcurr != 0);
         apArg1.pHeadDeferredHideLimb = pcurr;
         return;
@@ -16493,11 +16425,6 @@ void MiddleHighUtil_ClearDeferredHideLimbs(MiddleHighProcessData& apArg1)
 
 // @f4 0x140e85250  game/ai/AIProcess_MiddleHigh.cpp:437
 namespace ns_MiddleHighUtil_ClearPerks {
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(uint64_t*, int*);
-void MemoryManager_Deallocate(uint64_t*, void*, int);
 void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_dtor(void*);
 
@@ -16538,9 +16465,7 @@ void MiddleHighUtil_ClearPerks(MiddleHighProcessData& arData)
             BSTArrayHeapAllocator_dtor(elem);
         }
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, base, 0);
+        MemoryManager::Instance().Deallocate(base, false);
     }
     arData.pPerkData = 0;
 }
@@ -16662,10 +16587,6 @@ public:
     bool bEquip;                    // +0x38
 };
 
-extern "C" void MemoryManager_UpdateInitState(char* manager, int* state);
-
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern char TESForm_RTTI_Type_Descriptor;
 extern char TESBoundObject_RTTI_Type_Descriptor;
 
@@ -16687,10 +16608,8 @@ void MiddleHighUtil::LoadQueuedItems(QueuedItem*& arpItem, unsigned int auiCount
         do
         {
             --remaining;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-            QueuedItem* p = static_cast<QueuedItem*>(reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)->Allocate(0x40, 0, false));
+            QueuedItem* p = static_cast<QueuedItem*>(MemoryManager::Instance().Allocate(0x40, 0, false));
             if (p)
             {
                 p->pNext = 0;
@@ -16729,10 +16648,6 @@ void MiddleHighUtil::LoadQueuedItems(QueuedItem*& arpItem, unsigned int auiCount
 namespace ns_MiddleHighUtil_InitLoadGame_QueuedItems {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
-
 class QueuedFile
 {
 public:
@@ -16770,9 +16685,7 @@ void MiddleHighUtil_InitLoadGame_QueuedItems(QueuedItem** arpHead, BGSLoadFormBu
             QueuedFile* payload = pitem->spQueuedFiles;
             if (payload && AtomicDecrement(&payload->iRefCount) == 0)
                 payload->Destroy(1);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(pitem, false);
+            MemoryManager::Instance().Deallocate(pitem, false);
         }
         else
         {
@@ -19872,26 +19785,7 @@ int Entries::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_57b7808e
 
 // @f4 0x140e89730  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_d9fb5679 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -20527,26 +20421,7 @@ uint32_t BSTArray_BGSPerkEntry_ptr::BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_
 
 // @f4 0x140e89df0  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_SetAmmoItemInfoFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned

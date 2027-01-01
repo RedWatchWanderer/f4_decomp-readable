@@ -45,6 +45,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSShaderAccumulator.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x1427cc240  bsshader/shaders/BSLightingShaderProperty.cpp:708
 namespace ns_BSLightingShaderProperty_CopyMembers {
@@ -1717,11 +1718,7 @@ void* BSLightingShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSLightingShaderProperty_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

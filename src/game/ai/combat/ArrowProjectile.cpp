@@ -1104,11 +1104,6 @@ ArrowProjectile::ArrowProjectile()
 
 // @f4 0x140fa2cc0
 namespace ns_ArrowProjectile_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ArrowProjectile;
 
 void ArrowProjectile_dtor(ArrowProjectile* object);  // ArrowProjectile's destructor
@@ -1119,10 +1114,7 @@ void* ScalarDeletingDestructor(ArrowProjectile* object, unsigned int flags)
 {
     ArrowProjectile_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, true);
+        MemoryManager::Instance().Deallocate(object, true);
     }
     return object;
 }

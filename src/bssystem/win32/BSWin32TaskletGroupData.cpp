@@ -165,15 +165,11 @@ extern "C" void BSWin32TaskletGroupData_ForceProcess(BSWin32TaskletGroupData* se
 namespace ns_BSWin32TaskletGroupData_scalar_deleting_dtor {
 struct BSWin32TaskletGroupData;
 
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" void* BSWin32TaskletGroupData_vftable[];
 extern "C" void (*BSWin32TaskletGroupData_dtor_data)(BSWin32TaskletGroupData*, int);
 extern "C" void (*imp_DeleteCriticalSection)(CRITICAL_SECTION*);
 extern "C" BOOL (*imp_CloseHandle)(HANDLE);
 
-extern "C" void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-extern "C" void MemoryManager_Deallocate(void* allocator, void* block, bool aligned);
 extern "C" void BSTaskletGroupData_dtor(void* object);
 
 struct BSWin32TaskletGroupData
@@ -201,10 +197,7 @@ BSWin32TaskletGroupData* BSWin32TaskletGroupData_scalar_deleting_dtor(BSWin32Tas
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;

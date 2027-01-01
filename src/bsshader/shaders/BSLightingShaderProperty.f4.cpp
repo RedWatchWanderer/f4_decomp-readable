@@ -16,10 +16,6 @@
 
 // @f4 0x1427cc180  bsshader/shaders/BSLightingShaderProperty.cpp:696
 namespace ns_BSLightingShaderProperty_CreateClone {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-
 enum MEM_CONTEXT : int
 {
     kLighting = 0x1c
@@ -83,10 +79,6 @@ NiObject* BSLightingShaderProperty::CreateClone(NiCloningProcess& arCloneData)
 
 // @f4 0x1427cc9f0  bsshader/shaders/BSLightingShaderProperty.cpp:530
 namespace ns_BSLightingShaderProperty_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 void BSRenderPass_dtor(BSRenderPass* pass);
 void BSRenderPass_operator_delete(BSRenderPass* pass, size_t size);
 
@@ -140,10 +132,7 @@ BSLightingShaderProperty::~BSLightingShaderProperty()
 {
     if ((flags & 0x400000) > 0) {
         void* data = pEmitColor;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(data, false);
+        MemoryManager::Instance().Deallocate(data, false);
     }
     BSRenderPass* pass = pDepthRenderPass;
     if (pass) {

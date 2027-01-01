@@ -2865,18 +2865,11 @@ bool ArrayEqualFunctor_operator_call_BSTEventSink_ViewCasterUpdateEvent(void* ap
 
 // @f4 0x1409e3b20
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_ViewCasterUpdateEvent(void** self, uint32_t flags) {
@@ -2889,10 +2882,6 @@ void* BSTEventSink_scalar_deleting_dtor_ViewCasterUpdateEvent(void** self, uint3
 
 // @f4 0x1409e3b70
 namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
 class ViewCasterUpdateEvent;
 
 struct EventSourceOwner
@@ -2902,8 +2891,6 @@ struct EventSourceOwner
 };
 extern EventSourceOwner* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* object, bool aligned);
 void BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_UnregisterSink(void* sinkList, void* sink) throw();
 
 
@@ -2958,9 +2945,7 @@ BSTValueEventSource<ViewCasterUpdateEvent>* BSTValueEventSource_ViewCasterUpdate
     source->BSTValueEventSource<ViewCasterUpdateEvent>::~BSTValueEventSource();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, source, false);
+        MemoryManager::Instance().Deallocate(source, false);
     }
     return source;
 }
@@ -2971,10 +2956,6 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_ViewCasterUpdateEve
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSTGlobalEventEventSourceBSTValueRequestEventViewCasterUpdateEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventViewCasterUpdateEvent(void* object, uint32_t flags) {
@@ -2982,10 +2963,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventViewCasterUpdateEvent(v
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2996,10 +2974,6 @@ namespace ns_BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_scalar_deleting_dt
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_ViewCasterUpdateEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfViewCasterUpdateEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfViewCasterUpdateEvent(void* object, uint32_t flags) {
@@ -3007,10 +2981,7 @@ void* DeleteEventSourceOfViewCasterUpdateEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3018,11 +2989,6 @@ void* DeleteEventSourceOfViewCasterUpdateEvent(void* object, uint32_t flags) {
 
 // @f4 0x1409e3cf0
 namespace ns_ViewCasterUpdateData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: reasoned name. A heap object whose only non-trivial member is an optional value with its flag at +0x30.
 struct ViewCasterUpdateData {
     char unk00[0x30];
@@ -3037,10 +3003,7 @@ ViewCasterUpdateData* ViewCasterUpdateData_scalar_deleting_dtor(ViewCasterUpdate
         holder->eActorLifeState_hasValue = false;
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
     return holder;
 }

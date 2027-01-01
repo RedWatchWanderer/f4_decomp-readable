@@ -19,15 +19,11 @@ namespace ns_BSShaderManager_Initialize {
 // Renderer start-up: loads the shader package, builds the shader sets, fills the
 // shader callback tables and makes the eye cube map and the gore test texture set.
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) int etMemContextS;
-void MemoryManager_UpdateInitState(MemoryManager*, int*);
 
 static inline void* HeapAllocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct NiRefObject {

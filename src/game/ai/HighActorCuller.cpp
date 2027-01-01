@@ -410,11 +410,6 @@ RefCell42a* NiPointer_BSMultiBoundSphere_operator_assign(RefCell42a* self, RefCo
 
 // @f4 0x140e93710
 namespace ns_HighActorCuller_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class HighActorCuller;
 
 void HighActorCuller_dtor(HighActorCuller* object);  // HighActorCuller's destructor
@@ -425,10 +420,7 @@ void* ScalarDeletingDestructor(HighActorCuller* object, unsigned int flags)
 {
     HighActorCuller_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

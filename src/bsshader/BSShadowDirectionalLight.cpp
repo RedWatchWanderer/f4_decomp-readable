@@ -11,6 +11,7 @@
 #include "types/NiCullingProcess.h"
 #include "types/BSCullingProcess.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428ca600  bsshader/BSShadowDirectionalLight.cpp:115
 namespace ns_BSShadowDirectionalLight_dtor {
@@ -258,28 +259,14 @@ bool BSShadowDirectionalLight_lambda_1a5743d2_helper_func_cdecl(void* aHandle)
 }   // namespace ns_BSShadowDirectionalLight_lambda_1a5743d2_helper_func_cdecl
 
 // @f4 0x1428cd190  bsshader/BSShadowDirectionalLight.h:32
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void BSShadowDirectionalLight_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 
 // @f4 0x1428cd1d0
 namespace ns_BSShadowDirectionalLight_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSShadowDirectionalLight_dtor(void*, int);
 
 void* BSShadowDirectionalLight_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -287,11 +274,7 @@ void* BSShadowDirectionalLight_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShadowDirectionalLight_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

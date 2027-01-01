@@ -7,6 +7,7 @@
 #include "types/BSSkyShader.h"
 #include "enums/BSGraphics.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "MemoryManager.h"
 
 // @f4 0x14287abf0  bsshader/shaders/BSSkyShader.cpp:52
 namespace ns_BSSkyShader_ctor {
@@ -783,15 +784,7 @@ bool BSSkyShader_lambda_fdbdf0e6_helper_func_cdecl(void* aHandle)
 namespace ns_BSSkyShader_scalar_deleting_dtor {
 extern const unsigned char BSSkyShader_vftable_NiRefObject[];
 extern const unsigned char BSSkyShader_vftable_BSReloadShaderI[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern BSSkyShader* BSSkyShader_pInstance;
-
-// MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* initFence);
-
-// MemoryManager::Deallocate  // src: PDB 1.10.155
-extern void MemoryManager_Deallocate(void* cbuffer, void* ptr, bool zero);
 
 // BSShader::~BSShader  // src: PDB 1.10.155
 extern void BSShader_dtor(void* self);
@@ -811,10 +804,7 @@ BSSkyShader* BSSkyShader_scalar_deleting_dtor(BSSkyShader* self, unsigned int fl
     BSShader_dtor(self);
 
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;

@@ -286,9 +286,6 @@ void PlayerCamera::PlayerCamera_dtor(){
 // @f4 0x141248ee0  game/ai/camera/PlayerCamera.cpp:248
 namespace ns_PlayerCamera_SetCameraRoot {
 class TESCamera;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
 extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
@@ -342,9 +339,7 @@ public:
   unsigned uiID;
   TESCameraState(TESCamera *owner, unsigned state) : rCamera(owner), uiID(state) {}
   static void *operator new(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
   static void operator delete(void *);
 };

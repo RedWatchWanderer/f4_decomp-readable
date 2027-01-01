@@ -1125,8 +1125,6 @@ void __fastcall ReleaseInternalHandle_uint(uint32_t auiHandle) {
 }   // namespace ns_ReleaseInternalHandle_uint
 
 // @f4 0x1409c27e0  game/ai/FaceEmotionalIdles.cpp:612
-extern "C" void MemoryManager_UpdateInitState(void* lock, void* arg);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void BSFixedString_dtor(void* self);
 
 extern "C" void* pRawData;
@@ -1135,8 +1133,6 @@ extern "C" uint32_t state_uiNumStates;
 extern "C" void* state_pStateDataA;
 extern "C" void* state_pTransitionOffsetsPerStateA;
 extern "C" void* state_pTransitionData;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 extern "C" void FreeRawData()
 {
@@ -1144,10 +1140,7 @@ extern "C" void FreeRawData()
     if (rbx == nullptr) {
         return;
     }
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+    MemoryManager::Instance().Deallocate(rbx, false);
     void* rcx = state_pStateNamesA;
     pRawData = nullptr;
     if (rcx != nullptr) {
@@ -1162,10 +1155,7 @@ extern "C" void FreeRawData()
                 --rdi;
             } while (rdi >= 0);
         }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rsi, false);
+        MemoryManager::Instance().Deallocate(rsi, false);
     }
     state_uiNumStates = 0;
     state_pStateNamesA = nullptr;
@@ -1252,20 +1242,11 @@ struct StringArrayHeader
     uint32_t reserved;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BSFixedString_dtor(BSFixedString* string);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 inline void FreeStringStorage(void* allocation)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
+    MemoryManager::Instance().Deallocate(allocation, false);
 }
 
 void* BSFixedString::BSFixedString_vector_deleting_dtor(uint32_t flags)

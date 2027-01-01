@@ -204,12 +204,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 class ShaderMaterialBase_BSLightingShaderMaterialBase_ctor
 {
 public:
@@ -223,9 +217,7 @@ class BSLightingShaderMaterial : public ShaderMaterialBase_BSLightingShaderMater
 public:
     static void* operator new(size_t size) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     BSLightingShaderMaterial() throw() {}
@@ -325,11 +317,6 @@ struct CountedCopyBase
 	void BSLightingShaderMaterialBase_CopyMembers(const CountedCopyBase& a_other);
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
 // src: RTTI (??_7BSLightingShaderMaterialGlowmap@@6B@ at BSLightingShaderMaterialGlowmap_vftable, the vtable the inlined constructor installs).
 extern void* BSLightingShaderMaterialGlowmap_vftable;
 
@@ -361,9 +348,7 @@ struct GlowmapMaterialNew : CountedCopyBase
 // in place; null when the allocation fails.
 GlowmapMaterialNew* BSLightingShaderMaterialGlowmap_Create()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(GlowmapMaterialNew), 0, false);
+	void* memory = MemoryManager::Instance().Allocate(sizeof(GlowmapMaterialNew), 0, false);
 	return new (memory) GlowmapMaterialNew;
 }
 }   // namespace ns_BSLightingShaderMaterialGlowmap_Create
@@ -452,11 +437,6 @@ struct CountedCopyBase
 	void BSLightingShaderMaterialBase_CopyMembers(const CountedCopyBase& a_other);
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
 // src: RTTI (??_7BSLightingShaderMaterialParallax@@6B@ at BSLightingShaderMaterialParallax_vftable, the vtable the inlined constructor installs).
 extern void* BSLightingShaderMaterialParallax_vftable;
 
@@ -488,9 +468,7 @@ struct ParallaxMaterialNew : CountedCopyBase
 // in place; null when the allocation fails.
 ParallaxMaterialNew* BSLightingShaderMaterialParallax_Create()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(ParallaxMaterialNew), 0, false);
+	void* memory = MemoryManager::Instance().Allocate(sizeof(ParallaxMaterialNew), 0, false);
 	return new (memory) ParallaxMaterialNew;
 }
 }   // namespace ns_BSLightingShaderMaterialParallax_Create
@@ -579,11 +557,6 @@ struct CountedCopyBase
 	void BSLightingShaderMaterialBase_CopyMembers(const CountedCopyBase& a_other);
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
 // src: RTTI (??_7BSLightingShaderMaterialDismemberment@@6B@ at BSLightingShaderMaterialDismemberment_vftable, the vtable the inlined constructor installs).
 extern void* BSLightingShaderMaterialDismemberment_vftable;
 
@@ -615,9 +588,7 @@ struct DismembermentMaterialNew : CountedCopyBase
 // in place; null when the allocation fails.
 DismembermentMaterialNew* BSLightingShaderMaterialDismemberment_Create()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(DismembermentMaterialNew), 0, false);
+	void* memory = MemoryManager::Instance().Allocate(sizeof(DismembermentMaterialNew), 0, false);
 	return new (memory) DismembermentMaterialNew;
 }
 }   // namespace ns_BSLightingShaderMaterialDismemberment_Create
@@ -706,11 +677,6 @@ struct CountedCopyBase
 	void BSLightingShaderMaterialBase_CopyMembers(const CountedCopyBase& a_other);
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
 // src: RTTI (??_7BSLightingShaderMaterialFace@@6B@ at BSLightingShaderMaterialFace_vftable, the vtable the inlined constructor installs).
 extern void* BSLightingShaderMaterialFace_vftable;
 
@@ -742,9 +708,7 @@ struct FaceMaterialNew : CountedCopyBase
 // in place; null when the allocation fails.
 FaceMaterialNew* BSLightingShaderMaterialFace_Create()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(FaceMaterialNew), 0, false);
+	void* memory = MemoryManager::Instance().Allocate(sizeof(FaceMaterialNew), 0, false);
 	return new (memory) FaceMaterialNew;
 }
 }   // namespace ns_BSLightingShaderMaterialFace_Create

@@ -929,13 +929,9 @@ struct BSShaderData {
 };
 static_assert(sizeof(BSShaderData) == 480, "shader data size");
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern const char *BSShaderDataUtils_DefaultRootMaterialName;
 extern const NiColor NiColor_BLACK;
 
-void MemoryManager_UpdateInitState(void *, int *);
-void *MemoryManager_Allocate(void *, size_t, uint32_t, bool);
 BSShaderTextureSet *BSShaderTextureSet_ctor(void *);
 void BSFixedString_ctor(BSFixedString *);
 BSFixedString *BSFixedString_ctor_char(BSFixedString *, const char *);
@@ -1007,9 +1003,7 @@ void BSShaderData_LoadBinary(BSShaderData *shaderData, ScrapStreamer &arStreamer
   uint32_t version = 0;
   BSFixedString_ctor(&texName);
   if (!shaderData->spTextureSet) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void *storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSShaderTextureSet), 0, false);
+    void *storage = MemoryManager::Instance().Allocate(sizeof(BSShaderTextureSet), 0, false);
     BSShaderTextureSet *textures = storage ? BSShaderTextureSet_ctor(storage) : nullptr;
     BSShaderTextureSet *oldTextures = shaderData->spTextureSet;
     if (oldTextures != textures) {
@@ -1701,9 +1695,6 @@ struct BSShaderData {
     bool LoadFromJSON(Value* properties, int32_t materialType);
 };
 
-struct MemoryManager;
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" const NiColor NiColor_BLACK;
 const float degreesToRadians = 0.01745329252f;
 extern "C" const char* TILE_U_JSON_NAME;
@@ -1820,8 +1811,6 @@ extern "C" const char* TESSELLATION_DOMINANTUV_JSON_NAME;
 extern "C" const char* TESSELLATION_NORMALS_JSON_NAME;
 extern "C" const char* GRAYSCALE_TO_PALETTE_SCALE_JSON_NAME;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 BSShaderTextureSet* BSShaderTextureSet_ctor(void* storage);
 void LoadJSONTexture(const char* property, int32_t index, Value* properties, BSTextureSet* textures);
 void ParseColor(const char* text, NiColor* color);
@@ -1900,9 +1889,7 @@ bool BSShaderData::LoadFromJSON(Value* root, int32_t aeShaderType)
     Json_Value_ctor_ValueType(&val, Json::nullValue);
 
     if (!spTextureSet) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSShaderTextureSet), 0, false);
+        void* storage = MemoryManager::Instance().Allocate(sizeof(BSShaderTextureSet), 0, false);
         BSTextureSet* textureSet = storage ? BSShaderTextureSet_ctor(storage) : nullptr;
         BSTextureSet* previous = spTextureSet;
         if (previous != textureSet) {
@@ -2423,10 +2410,6 @@ struct BSShaderData {
     void BSShaderData_CopyTemplateData(const BSShaderData& arRhs);
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool aligned);
 NiRefObject* BSShaderTextureSet_ctor(void* storage);
 void BSShaderTextureSet_CopyTextureFileNames(NiRefObject* target, const NiRefObject* source);
 void BSFixedString_operator_assign(BSFixedString* target, const BSFixedString* source);
@@ -2546,9 +2529,7 @@ void BSShaderData::BSShaderData_CopyTemplateData(const BSShaderData& arRhs)
 
     if (arRhs.textureSet) {
         if (!target->textureSet) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x60, 0, false);
+            void* memory = MemoryManager::Instance().Allocate(0x60, 0, false);
             target->textureSet = memory ? BSShaderTextureSet_ctor(memory) : 0;
         }
         BSShaderTextureSet_CopyTextureFileNames(target->textureSet, arRhs.textureSet);
@@ -4683,10 +4664,6 @@ namespace BSStreamer
 
 // @f4 0x1427c9f70
 namespace ns_BSLightingShaderMaterial_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSLightingShaderMaterialBase_dtor(void*, int);
 
 void* BSLightingShaderMaterial_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -4694,11 +4671,7 @@ void* BSLightingShaderMaterial_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSLightingShaderMaterialBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

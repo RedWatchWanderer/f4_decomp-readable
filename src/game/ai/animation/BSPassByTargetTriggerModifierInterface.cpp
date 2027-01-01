@@ -16,6 +16,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "MemoryManager.h"
 
 // @f4 0x140f9b590  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSPassByTargetTriggerModifierInterface_lambda_3917b636_operator_call {
@@ -429,10 +430,6 @@ namespace ns_BSPassByTargetTriggerModifierInterface_scalar_deleting_dtor {
 extern void* BSTSingletonSDMBase_pinstanceS_BSPassByTargetTriggerModifierInterface;
 extern const void* const BSPassByTargetTriggerModifierInterface_vftable[];
 void BSIPassByTargetTriggerModifierSingleton_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSPassByTargetTriggerModifierInterface; REASONED; destroys the object and conditionally releases its storage.
 void* DeleteBSPassByTargetTriggerModifierInterface(void* object, uint32_t flags) {
@@ -440,10 +437,7 @@ void* DeleteBSPassByTargetTriggerModifierInterface(void* object, uint32_t flags)
     BSTSingletonSDMBase_pinstanceS_BSPassByTargetTriggerModifierInterface = nullptr;
     BSIPassByTargetTriggerModifierSingleton_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

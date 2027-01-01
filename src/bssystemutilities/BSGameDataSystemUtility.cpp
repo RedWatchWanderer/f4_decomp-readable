@@ -696,14 +696,8 @@ int GetIndexForDLCFilename(const char* apFilename)
 }   // namespace ns_GetIndexForDLCFilename
 
 // @f4 0x14292c030
-struct MemoryManager;
 struct Object;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSGameDataSystemUtility_dtor(Object* object);
 
 Object* BSGameDataSystemUtility_scalar_deleting_dtor(Object* object, uint32_t flags)
@@ -711,9 +705,7 @@ Object* BSGameDataSystemUtility_scalar_deleting_dtor(Object* object, uint32_t fl
     BSGameDataSystemUtility_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

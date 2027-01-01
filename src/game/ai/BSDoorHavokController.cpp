@@ -256,9 +256,6 @@ void BSDoorHavokController_Update(__int64 self, int unusedArg2)
 
 // @f4 0x140e90d70  game/ai/BSDoorHavokController.cpp:130
 namespace ns_BSDoorHavokController_ReenableDoors {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
 void BSSimpleList_TESObjectREFR_dtor(BSSimpleList<class TESObjectREFR*>* node) throw();
 
 class TESObjectREFR
@@ -423,9 +420,7 @@ void BSDoorHavokController::ReenableDoors()
             DoorsToReenable.m_item = node->m_item;
             node->m_pkNext = 0;
             BSSimpleList_TESObjectREFR_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(node, false);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         else
         {
@@ -555,13 +550,6 @@ bool BSDoorHavokController_lambda_bda9dc37_helper_func_cdecl(void* aHandle)
 
 // @f4 0x140e911c0
 namespace ns_BSDoorHavokController_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void NiTimeController_dtor(void* object);
 
@@ -578,9 +566,7 @@ void* BSDoorHavokController::BSDoorHavokController_scalar_deleting_dtor(unsigned
 {
 	this->BSDoorHavokController::~BSDoorHavokController();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

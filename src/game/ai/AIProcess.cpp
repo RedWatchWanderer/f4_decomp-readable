@@ -2522,16 +2522,8 @@ uint32_t AIProcess::AIProcess_GetPackageIdleDone() const
 
 // @f4 0x140e2ae10  game/ai/AIProcess.cpp:2052
 namespace ns_AIProcess_ClearAcquireList {
-struct MemoryManager {
-  void UpdateInitState(unsigned *);
-  void Deallocate(void *, bool);
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
 inline void FreeStorage(void *object) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);
-  MemoryManager_Instance_cbuffer.Deallocate(object, false);
+  MemoryManager::Instance().Deallocate(object, false);
 }
 struct ExtraDataList {
   long uiRefCount;
@@ -2634,17 +2626,10 @@ void AIProcess_SetFollower(uint8_t* fields, bool abFlag) {
 
 // @f4 0x140e2b400  game/ai/AIProcess.cpp:2089
 namespace ns_AIProcess_ClearObjectFromAcquireList_TESObjectREFR {
-struct MemoryManager {
-  void UpdateInitState(unsigned *);
-  void Deallocate(void *, bool);
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence, BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(unsigned *, TESObjectREFR *);
 inline void FreeStorage(void *object) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);
-  MemoryManager_Instance_cbuffer.Deallocate(object, false);
+  MemoryManager::Instance().Deallocate(object, false);
 }
 struct ExtraDataList {
   long uiRefCount;
@@ -7085,11 +7070,6 @@ void BSScrapArray_ObjectstoAcquire_dtor(void* apArg1)
 
 // @f4 0x140e33720  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_ObjectstoAcquire_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
 // Releases every node of a singly linked list, recursively releasing each node's own list.
 void BSSimpleList_ObjectstoAcquire_dtor(ListNode* list)
 {
@@ -7099,9 +7079,7 @@ void BSSimpleList_ObjectstoAcquire_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_ObjectstoAcquire_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         list->next = next;
     }
@@ -7391,20 +7369,10 @@ bool SearchEquippedItemsFunctor_operator_call(void* unused, EquippedItem* arItem
 
 // @f4 0x140e33d70
 namespace ns_BSSimpleList_ObjectstoAcquire_scalar_deleting_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 struct ReleasedObject;
@@ -7429,11 +7397,6 @@ ReleasedObject* ReleasedObject::BSSimpleList_ObjectstoAcquire_scalar_deleting_dt
 
 // @f4 0x140e33dd0
 namespace ns_BGSVisitProceduresInitActorAnimPose_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVIVisitProcedures@@)
 class IVisitProcedures {
 public:
@@ -7454,10 +7417,7 @@ void* BGSVisitProceduresInitActorAnimPose::ScalarDeletingDestructor(unsigned int
 {
     this->BGSVisitProceduresInitActorAnimPose::~BGSVisitProceduresInitActorAnimPose();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -7465,11 +7425,6 @@ void* BGSVisitProceduresInitActorAnimPose::ScalarDeletingDestructor(unsigned int
 
 // @f4 0x140e33e20
 namespace ns_BGSVisitProceduresProcess_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVIVisitProcedures@@)
 class IVisitProcedures {
 public:
@@ -7490,10 +7445,7 @@ void* BGSVisitProceduresProcess::ScalarDeletingDestructor(unsigned int flags)
 {
     this->BGSVisitProceduresProcess::~BGSVisitProceduresProcess();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -7506,12 +7458,7 @@ namespace ns_ObjectstoAcquire_scalar_deleting_dtor {
 
 extern "C" long _InterlockedDecrement(volatile long *Addend);
 
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-
 void ExtraDataList_dtor(void *block);
-void MemoryManager_UpdateInitState(void *heap, int32_t *state);
-void MemoryManager_Deallocate(void *heap, void *block, bool aligned);
 
 // The heap-tracked block held by the owner; its first word is a ref count.
 struct ExtraDataList
@@ -7534,15 +7481,11 @@ ObjectstoAcquire* ReleaseOwner(ObjectstoAcquire* self, uint32_t flags)
     if (block) {
         if (_InterlockedDecrement(&block->uiRefCount) == 0) {
             ExtraDataList_dtor(block);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+            MemoryManager::Instance().Deallocate(block, false);
         }
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -7592,12 +7535,6 @@ uint32_t BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_Add(ScrapEntryArray* se
 
 // @f4 0x140e33fc0  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_ObjectstoAcquire_AddHead {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed);
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
 void BSSimpleList_ObjectstoAcquire_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
                    void* apArg)
@@ -7614,10 +7551,7 @@ void BSSimpleList_ObjectstoAcquire_AddHead(ValueChainNode* head, void** item, Va
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ValueChainNode), 0, false);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -7636,19 +7570,13 @@ template unsigned int BSTArray<ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocato
 
 // @f4 0x140e340b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_Clear {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, uint32_t* apFence) throw();
-
 struct ExtraDataList
 {
     volatile long uiRefCount;
 
     static void operator delete(void* p) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 };
 void ClearEmbeddedList(ExtraDataList* p) throw();
@@ -7790,11 +7718,6 @@ void BSTArray_EquippedItem_BSTArrayHeapAllocator_Clear(BSTArray_EquippedItem* ap
 
 // @f4 0x140e34200  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_DestructItems {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void MemoryManager_Deallocate(MemoryManager*, void*, bool);
-
 struct ExtraDataList {
     long uiRefCount;
 };
@@ -7810,9 +7733,7 @@ struct ObjectstoAcquire {
         ExtraDataList* old = records;
         if (old && !_InterlockedDecrement(&old->uiRefCount)) {
             ExtraDataList_dtor(old);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, old, false);
+            MemoryManager::Instance().Deallocate(old, false);
         }
     }
 };
@@ -8123,18 +8044,8 @@ struct BSSimpleList_ObjectstoAcquire_ptr   // the members used here
     BSSimpleList_ObjectstoAcquire_ptr* m_pkNext;   // 0x08
 };
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void BSSimpleList_ObjectstoAcquire_RemoveAll(BSSimpleList_ObjectstoAcquire_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {

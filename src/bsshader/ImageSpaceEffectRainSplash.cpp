@@ -14,18 +14,12 @@
 
 // @f4 0x14287c900  bsshader/ImageSpaceEffectRainSplash.cpp:81
 namespace ns_ImageSpaceEffectRainSplash_Setup {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, unsigned*);
-
 struct ImageSpaceShaderParam : ImageSpaceEffectParam {};
 ImageSpaceShaderParam* ImageSpaceShaderParam_ctor(void*);
 void ImageSpaceShaderParam_ResizeConstantGroup(ImageSpaceShaderParam*, int, int);
 
 inline ImageSpaceShaderParam* CreateShaderParam() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(0x90, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x90, 0, false);
     return memory ? ImageSpaceShaderParam_ctor(memory) : 0;
 }
 
@@ -312,13 +306,8 @@ void NestedArray::BSTArray_dtor_ImageSpaceEffectRainSplash_SplashSize_ImageSpace
 
 // @f4 0x14287ce90
 namespace ns_BSTArray_scalar_deleting_dtor_ImageSpaceEffectRainSplash {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSTArrayBase_dtor(void* object);
 void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
 struct BSTArray_ImageSpaceEffectRainSplash_SplashSize {
@@ -337,9 +326,7 @@ void* BSTArray_scalar_deleting_dtor_ImageSpaceEffectRainSplash(BSTArray_ImageSpa
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -350,21 +337,13 @@ namespace ns_ImageSpaceEffectRainSplash_scalar_deleting_dtor {
 struct ImageSpaceEffectRainSplash_scalar_deleting_dtor_Object;
 
 void ImageSpaceEffectRainSplash_dtor(ImageSpaceEffectRainSplash_scalar_deleting_dtor_Object* object);
-void MemoryManager_UpdateInitState(void* pool, void* flag);
-void MemoryManager_Deallocate(void* pool, void* block, int alignment);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 // Scalar deleting destructor: runs the destructor body and releases the object on request.
 ImageSpaceEffectRainSplash_scalar_deleting_dtor_Object* ImageSpaceEffectRainSplash_scalar_deleting_dtor(ImageSpaceEffectRainSplash_scalar_deleting_dtor_Object* object, uint32_t flags)
 {
     ImageSpaceEffectRainSplash_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

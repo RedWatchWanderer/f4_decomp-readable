@@ -173,8 +173,6 @@ struct BSSimpleList_TESObjectREFR_ptr
     void* m_pkNext;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSSimpleList_TESObjectREFR_dtor(void*);
 void ActorPackage_dtor(void*);
 void ActorPackage_NullOut(void*);
@@ -186,16 +184,10 @@ void HighProcessData_dtor(void*);
 void AIProcess_RemoveAllQueuedItems(AIProcess*);
 void MiddleHighProcessData_dtor(void*);
 void CachedValues_dtor(void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 static inline void free_memory(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void AIProcess_dtor(AIProcess* apArg1)
@@ -260,12 +252,6 @@ void AIProcess_dtor(AIProcess* apArg1)
 
 // @f4 0x140e34d00  game/ai/AIProcess_High.cpp:11197
 namespace ns_AIProcess_MoveToHigh {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 struct MiddleLowProcessData {
     MiddleLowProcessData() : iHourPackageEvaluated(0) {}
 
@@ -295,27 +281,19 @@ void AIProcess::MoveToHigh()
 {
     ucProcessLevel = 0;
     if (pMiddleLow == 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 4, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(4, 0, false);
         pMiddleLow = memory ? new (memory) MiddleLowProcessData : 0;
     }
     if (pMiddleHigh == 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x4c0, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0x4c0, 0, false);
         pMiddleHigh = memory ? MiddleHighProcessData_ctor(memory) : 0;
     }
     if (pHigh == 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x5a0, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0x5a0, 0, false);
         pHigh = memory ? HighProcessData_ctor(memory) : 0;
     }
     if (pCachedValues == 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x60, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0x60, 0, false);
         pCachedValues = memory ? CachedValues_ctor(memory) : 0;
     }
 }
@@ -323,12 +301,6 @@ void AIProcess::MoveToHigh()
 
 // @f4 0x140e34fd0  game/ai/AIProcess_High.cpp:11221
 namespace ns_AIProcess_MoveToMiddleLow {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 struct MiddleLowProcessData {
     MiddleLowProcessData() : iHourPackageEvaluated(0) {}
 
@@ -362,7 +334,6 @@ struct AIProcess {
 void HighProcessData_dtor(HighProcessData* part);
 void MiddleHighProcessData_dtor(MiddleHighProcessData* part);
 void CachedValues_dtor(CachedValues* part);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void AIProcess::MoveToMiddleLow()
 {
@@ -370,31 +341,23 @@ void AIProcess::MoveToMiddleLow()
     ucProcessLevel = 2;
     if (part2) {
         HighProcessData_dtor(part2);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, part2, false);
+        MemoryManager::Instance().Deallocate(part2, false);
         pHigh = 0;
     }
     MiddleHighProcessData* part1 = pMiddleHigh;
     if (part1) {
         MiddleHighProcessData_dtor(part1);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, part1, false);
+        MemoryManager::Instance().Deallocate(part1, false);
         CachedValues* part3 = pCachedValues;
         pMiddleHigh = 0;
         if (part3) {
             CachedValues_dtor(part3);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, part3, false);
+            MemoryManager::Instance().Deallocate(part3, false);
         }
         pCachedValues = 0;
     }
     if (pMiddleLow == 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 4, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(4, 0, false);
         pMiddleLow = memory ? new (memory) MiddleLowProcessData : 0;
     }
 }
@@ -430,12 +393,8 @@ struct AIProcess // src: PDB 1.10.155
 extern void HighProcessData_dtor(HighProcessData *pHigh); // src: PDB 1.10.155 (HighProcessData::~HighProcessData)
 extern void MiddleHighProcessData_dtor(MiddleHighProcessData *pMiddleHigh); // src: PDB 1.10.155 (MiddleHighProcessData::~MiddleHighProcessData)
 extern void CachedValues_dtor(CachedValues *pCachedValues); // src: PDB 1.10.155 (CachedValues::~CachedValues)
-extern void MemoryManager_Deallocate(void *cbuffer, void *ptr, int b); // MemoryManager::Deallocate
-extern void MemoryManager_UpdateInitState(void *cbuffer, unsigned *uiinitFence); // MemoryManager::UpdateInitState
 
 // Globals
-extern unsigned char MemoryManager_Instance_cbuffer[]; // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence; // MemoryManager uiinitFence
 
 // AIProcess::MoveToLow  // src: PDB 1.10.155
 void AIProcess::MoveToLow()
@@ -445,43 +404,27 @@ void AIProcess::MoveToLow()
     if (pHigh != nullptr)
     {
         HighProcessData_dtor(pHigh);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pHigh, 0);
+        MemoryManager::Instance().Deallocate(pHigh, false);
         this->pHigh = nullptr;
     }
     MiddleHighProcessData *pMiddleHigh = this->pMiddleHigh;
     if (pMiddleHigh != nullptr)
     {
         MiddleHighProcessData_dtor(pMiddleHigh);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pMiddleHigh, 0);
+        MemoryManager::Instance().Deallocate(pMiddleHigh, false);
         CachedValues *pCachedValues = this->pCachedValues;
         this->pMiddleHigh = nullptr;
         if (pCachedValues != nullptr)
         {
             CachedValues_dtor(pCachedValues);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pCachedValues, 0);
+            MemoryManager::Instance().Deallocate(pCachedValues, false);
         }
         this->pCachedValues = nullptr;
     }
     MiddleLowProcessData *pMiddleLow = this->pMiddleLow;
     if (this->pMiddleLow != nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pMiddleLow, 0);
+        MemoryManager::Instance().Deallocate(pMiddleLow, false);
         this->pMiddleLow = nullptr;
     }
 }
@@ -1903,11 +1846,6 @@ DetectionEvent* AIProcess::GetActorsDetectionEvent() const
 
 // @f4 0x140e38000  game/ai/AIProcess_High.cpp:2908
 namespace ns_AIProcess_RemoveDetectionEvent {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct AIProcess {
     uint8_t unk00[0x10];
     uint8_t* pHigh;
@@ -1924,10 +1862,7 @@ extern "C" void AIProcess_RemoveDetectionEvent(AIProcess* self)
         return;
     }
     *reinterpret_cast<void**>(rax + 0x4b8) = nullptr;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pevent, false);
+    MemoryManager::Instance().Deallocate(pevent, false);
 }
 }   // namespace ns_AIProcess_RemoveDetectionEvent
 
@@ -11111,10 +11046,6 @@ static_assert(sizeof(EquippedItem) == 0x28, "Equipped item layout");
 extern void BGSLoadGameBuffer_LoadFormID(SaveReader*, void*);
 struct PackageState;
 extern __declspec(thread) int32_t etMemContextS;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, size_t, bool);
 extern PackageState* CachedValues_ctor(void*);
 extern void CachedValues_LoadGame(PackageState*, SaveReader*);
 extern void ActorPackage_LoadGame(void*, SaveReader*);
@@ -11177,8 +11108,7 @@ template<class T> inline void ReadHandleInto(SaveReader* reader, uint32_t& desti
     destination = GetHandle(dynamic_cast<T*>(TESForm_GetFormByNumericID(id)));
 }
 inline void* Allocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(SaveReader*, uint32_t*);
 void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(SaveReader*, uint32_t*);
@@ -11330,9 +11260,7 @@ void AIProcess::LoadGame(Actor& arActor, BGSLoadFormBuffer* apLoadGameBuffer)
         if (bcachedValuesExist) {
             void*& package = process->pCachedValues;
             if (!package) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x60, 0, false);
+                void* storage = MemoryManager::Instance().Allocate(0x60, 0, false);
                 package = storage ? CachedValues_ctor(storage) : 0;
             }
             CachedValues_LoadGame(static_cast<PackageState*>(package), apLoadGameBuffer);
@@ -11360,9 +11288,7 @@ void AIProcess::LoadGame(Actor& arActor, BGSLoadFormBuffer* apLoadGameBuffer)
             if (!reference)
                 continue;
             if (head.m_item) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSSimpleList_TESObjectREFR_ptr), 0, false);
+                void* storage = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_TESObjectREFR_ptr), 0, false);
                 BSSimpleList_TESObjectREFR_ptr* prior = storage ? new (storage) BSSimpleList_TESObjectREFR_ptr(head.m_item) : 0;
                 prior->m_pkNext = head.m_pkNext;
                 head.m_pkNext = prior;

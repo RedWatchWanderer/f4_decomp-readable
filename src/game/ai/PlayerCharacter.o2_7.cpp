@@ -15,26 +15,17 @@
 #include "types/BGSSaveFormBuffer.h"
 #include "types/CrimeGoldStruct.h"
 #include "types/SayOnceTimeStampStruct.h"
+#include "MemoryManager.h"
 
 // @f4 0x140ec6040  game/ai/PlayerCharacter.cpp:7537
 namespace ns_SetMapMarkerHelper {
-class MemoryManager;
 class TESWorldSpace;
 void SetMapMarkerHelper(uint32_t *a1,uint8_t *a2, uint8_t *a3, uint64_t *a4);
-class MemoryManager {
-    friend void SetMapMarkerHelper(uint32_t *a1,uint8_t *a2, uint8_t *a3, uint64_t *a4);
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 class TESWorldSpace {
 public:
     TESObjectCELL * GetPersistentCell() const;
 };
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 class TESObjectSTAT;
 extern TESObjectSTAT* pXMarkerHeading;
 class PlayerCharacter;
@@ -73,10 +64,7 @@ void SetMapMarkerHelper(uint32_t *arLocation,uint8_t *apSpace, uint8_t *arRefHan
     this_00 = spMapMarker[0];
     v6 = false;
     if (spMapMarker[0] == (uint8_t *)0x0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-        }
-        v2 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x110, 0x10, true)));
+        v2 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x110, 0x10, true)));
         if (v2 != (uint8_t *)0x0) {
             v3 = (uint8_t *)TESObjectREFR_ctor(v2);
             if (v3 != (uint8_t *)0x0) {

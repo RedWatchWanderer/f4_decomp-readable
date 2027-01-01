@@ -28,6 +28,7 @@
 #include "types/BSNavmesh.h"
 #include "types/BGSSoundOutput.h"
 #include "BSFixedString.h"
+#include "MemoryManager.h"
 
 // @f4 0x140e3b8f0  game/ai/AIProcess_High.cpp:6975
 namespace ns_AIProcess_CallforHelpQueued {
@@ -628,19 +629,12 @@ void AIProcess::ProcessAmbushWait_High(Actor* apActor)
 
 // @f4 0x140e690c0  game/ai/AIProcess_High.cpp:822
 namespace ns_HighProcessData_ctor {
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *apInstanceBuffer, unsigned *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned auiAlignment, bool abAlignmentRequired);
 extern float CombatFormulas_GetRandomBetween(float afMin, float afMax);
 extern void BSTArrayBase_ctor(BSTArrayBase *self);
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *self);
 
 __forceinline void *GameAllocate(unsigned __int64 aSize) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, aSize, 0, false);
+    return MemoryManager::Instance().Allocate(aSize, 0, false);
 }
 
 extern const NiPoint3 NiPoint3_ZERO;

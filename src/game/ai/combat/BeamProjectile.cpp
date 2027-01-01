@@ -1641,11 +1641,6 @@ extern "C" uint32_t ScaleBeamUtil_UpdateGeometryBoundFunc_operator_call(UpdateGe
 
 // @f4 0x140fa6bc0
 namespace ns_BSTEventSink_BSProceduralGeomEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSProceduralGeomEvent;
 
 template <class TEvent> class BSTEventSink;
@@ -1663,10 +1658,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSProceduralGeomEvent>* object, unsi
 {
     object->BSTEventSink<BSProceduralGeomEvent>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1676,7 +1668,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSProceduralGeomEvent>* object, unsi
 namespace ns_BeamProjectile_scalar_deleting_dtor {
 // Reference: saved FNV nialphacontroller.cpp retained-entry/base/delete workflow; target also tears down an embedded event sink and uses aligned MemoryManager release.
 struct TBO_InstanceData {virtual ~TBO_InstanceData();long uiRefCount;};inline void Release(TBO_InstanceData* p){if(p && !_InterlockedDecrement(&p->uiRefCount))delete p;}
-struct Member {void* field0;void BSTEventSource_BeamProjectileImpactEvent_dtor();};struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;extern const unsigned char BSTEventSink_BSProceduralGeomEvent_vftable[];
+struct Member {void* field0;void BSTEventSource_BeamProjectileImpactEvent_dtor();};extern const unsigned char BSTEventSink_BSProceduralGeomEvent_vftable[];
 // src: original RTTI BSTEventSink<BSProceduralGeomEvent> at offset270; concrete outer type remains unknown.
 class TESFileArray;
 class TESBoundObject;
@@ -1784,7 +1776,7 @@ TESObjectREFR* LaunchData_pShooter;
 CombatController* LaunchData_pShooterCombatController;
 TESForm* LaunchData_FromWeapon_pObject;
 TBO_InstanceData* LaunchData_FromWeapon_spInstanceData;void Projectile_dtor();BeamProjectile* BeamProjectile_scalar_deleting_dtor(unsigned);};
-BeamProjectile* BeamProjectile::BeamProjectile_scalar_deleting_dtor(unsigned flags){Release(LaunchData_FromWeapon_spInstanceData);sinkVtable=BSTEventSink_BSProceduralGeomEvent_vftable;member278.BSTEventSource_BeamProjectileImpactEvent_dtor();Projectile_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,true);}return this;}
+BeamProjectile* BeamProjectile::BeamProjectile_scalar_deleting_dtor(unsigned flags){Release(LaunchData_FromWeapon_spInstanceData);sinkVtable=BSTEventSink_BSProceduralGeomEvent_vftable;member278.BSTEventSource_BeamProjectileImpactEvent_dtor();Projectile_dtor();if(flags&1){MemoryManager::Instance().Deallocate(this,true);}return this;}
 }   // namespace ns_BeamProjectile_scalar_deleting_dtor
 
 // @f4 0x140fa6ca0  bscore/BSTArray.inl:584

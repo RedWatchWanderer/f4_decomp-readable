@@ -379,10 +379,6 @@ public:
 static_assert(sizeof(BSGeometry) == 0x160, "geometry size");
 static_assert(sizeof(NVFlex::DebrisInstanceData) == 0x30, "debris instance size");
 
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern "C" void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 extern "C" NVFlex::DebrisInstanceData* NVFlex_DebrisInstanceData_ctor(void*);
 
 NiPointer<NVFlex::DebrisInstanceData> NVFlex::DebrisInstanceDataOwner::CreateInstanceData()
@@ -392,9 +388,7 @@ NiPointer<NVFlex::DebrisInstanceData> NVFlex::DebrisInstanceDataOwner::CreateIns
         instance = m_instanceDataPool.Back();
         m_instanceDataPool.PopBack();
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(DebrisInstanceData), 0, false);
+        void* storage = MemoryManager::Instance().Allocate(sizeof(DebrisInstanceData), 0, false);
         instance = storage ? NVFlex_DebrisInstanceData_ctor(storage) : 0;
     }
 
@@ -711,13 +705,6 @@ void std_Func_class_operator_call_BSTArray_NVFlex_DebrisData_DebrisInstanceData_
 
 // @f4 0x1428dc950
 namespace ns_NiPointer_NVFlex_DebrisInstanceData_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
 struct NiRefObject {
     virtual void Destroy();
     virtual void DeleteThis();
@@ -738,9 +725,7 @@ NiPointer_NVFlex_DebrisInstanceData* NiPointer_NVFlex_DebrisInstanceData_scalar_
     }
 
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
 
     return holder;
@@ -748,10 +733,6 @@ NiPointer_NVFlex_DebrisInstanceData* NiPointer_NVFlex_DebrisInstanceData_scalar_
 }   // namespace ns_NiPointer_NVFlex_DebrisInstanceData_scalar_deleting_dtor
 
 // @f4 0x1428dc9c0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NVFlex_DebrisInstanceData_dtor(void*, int);
 
 void* NVFlex_DebrisInstanceData_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -759,11 +740,7 @@ void* NVFlex_DebrisInstanceData_scalar_deleting_dtor(void* apArg1, int apArg2)
     NVFlex_DebrisInstanceData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -779,11 +756,7 @@ struct DebrisInstanceDataOwner
     unsigned char m160; // +0x160
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NVFlex_DebrisInstanceDataOwner_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSGeometry_dtor(void*);
 void* BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_dtor(void*, int);
 
@@ -794,11 +767,7 @@ void* NVFlex_DebrisInstanceDataOwner_scalar_deleting_dtor(DebrisInstanceDataOwne
     BSGeometry_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

@@ -2152,24 +2152,6 @@ extern PlayerCharacter* pPlayer;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* allocation, bool aligned);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* fence);
-};
-
 // src: PC_PDB_2019 0x141b11be0
 class BSTSmallArrayHeapAllocatorCore {
 public:
@@ -2686,7 +2668,7 @@ template <class T>
 inline void DestroyActorAllocation(T* allocation)
 {
     allocation->~T();
-    MemoryManager::GetSingleton()->Deallocate(allocation, false);
+    MemoryManager::Instance().Deallocate(allocation, false);
 }
 
 // src: reasoned name based on the saved thread allocation context.
@@ -25274,18 +25256,6 @@ bool Actor::IsFollowing()
 
 // @f4 0x140d97900  game/ai/Actor.cpp:35368
 namespace ns_Actor_HideShieldHelper {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-// Returns the memory manager, initialising it on first use.
-inline MemoryManager* GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 struct BipedAnim;
 void BipedAnim_dtor(BipedAnim* data);
 
@@ -25298,7 +25268,7 @@ struct BSTSmartPointer_BipedAnim {
         BipedAnim* data = pPtr;
         if (data && _InterlockedDecrement(&data->uiRefCount) == 0) {
             BipedAnim_dtor(data);
-            GetMemoryManager()->Deallocate(data, false);
+            MemoryManager::Instance().Deallocate(data, false);
         }
     }
 
