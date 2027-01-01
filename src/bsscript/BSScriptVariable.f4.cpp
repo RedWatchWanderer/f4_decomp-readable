@@ -47,7 +47,6 @@ void BSScript_Variable::BSScript_Variable_FromString(const BSFixedString& asValu
 
 // @f4 0x1426ef370  bsscript/BSScriptVariable.cpp:198
 namespace ns_BSScript_Variable_FromVar {
-class MemoryManager;
 namespace BSScript {
 class TypeInfo;
 class Variable;
@@ -67,16 +66,7 @@ private:
     void Assign(BSScript::Variable const &);
 };
 }
-class MemoryManager {
-    friend class BSScript::Variable;
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope {
@@ -102,10 +92,7 @@ void BSScript::Variable::FromVar(BSScript::Variable const & apValue)
             *(uint64_t *)(self + 8) = 0;
         }
         else {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-            }
-            uint8_t *mem = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x10, 0, false)));
+            uint8_t *mem = ((uint8_t *)(MemoryManager::Instance().Allocate(0x10, 0, false)));
             if (mem != (uint8_t *)0x0) {
                 *(uint64_t *)mem = 0;
                 *(uint32_t *)mem = 0;

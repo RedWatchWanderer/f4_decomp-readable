@@ -1744,10 +1744,6 @@ void BSBatchRenderer_RenderPersistentPassListImpl(PersistentPassList& arPassList
 // @f4 0x1428804e0  bsshader/BSBatchRenderer.cpp:1913
 namespace ns_BSBatchRenderer_KillSDM {
 extern "C" void BSSimpleList_unsigned_int_RemoveAll(void* self, int a, int b);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool a);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void* BSBatchRenderer_CacheInfo;
 
 struct BSSimpleList_unsigned_int {
@@ -1775,10 +1771,7 @@ extern "C" void BSBatchRenderer_KillSDM()
             BSSimpleList_unsigned_int* cur = list->head;
             if (cur != nullptr) {
                 BSSimpleList_unsigned_int_RemoveAll(cur, 0, 0);
-                if (MemoryManager_Instance_uiinitFence != 2U) {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, cur, false);
+                MemoryManager::Instance().Deallocate(cur, false);
             }
             list->head = next;
             if (next == nullptr) {
@@ -2915,24 +2908,7 @@ CommandBufferPassesData* BSBatchRenderer::GetCommandBufferPasses(uint32_t auiGro
 
 // @f4 0x142881e70  bsshader/BSBatchRenderer.cpp:1187
 namespace ns_BSBatchRenderer_AllocateCommandBufferPassesData {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern unsigned BSGraphics_gState_uiFrameCount;
-
-class MemoryManager {
-public:
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned alignment, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned* state);
-};
 
 class BSBatchRenderer {
     struct CommandBufferPassesData {
@@ -2979,7 +2955,7 @@ BSBatchRenderer::CommandBufferPassesData* BSBatchRenderer::AllocateCommandBuffer
         data->uiFrame = BSGraphics_gState_uiFrameCount;
         CommandBufferPassesA_pBuffer[data->OwnerIndex].pData = 0;
     } else {
-        void* storage = MemoryManager::GetSingleton()->Allocate(sizeof(CommandBufferPassesData), 0, false);
+        void* storage = MemoryManager::Instance().Allocate(sizeof(CommandBufferPassesData), 0, false);
         data = storage ? new (storage) CommandBufferPassesData() : 0;
         *ppBufferPassesTail = data;
         ppBufferPassesTail = &data->pNext;
@@ -3352,10 +3328,6 @@ struct ArrayHeader {
     int32_t unk04;
 };
 
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(uint64_t*,int*);
-
 void* BSBatchRenderer_GeometryGroup_vector_deleting_dtor(GeometryGroup* data, uint32_t flags)
 {
     if (flags & 2)
@@ -3375,9 +3347,7 @@ void* BSBatchRenderer_GeometryGroup_vector_deleting_dtor(GeometryGroup* data, ui
         ArrayHeader* header = reinterpret_cast<ArrayHeader*>(data) - 1;
         if (flags & 1)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState((uint64_t*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            (*reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)).Deallocate(header, false);
+            MemoryManager::Instance().Deallocate(header, false);
         }
         return header;
     }
@@ -3390,9 +3360,7 @@ void* BSBatchRenderer_GeometryGroup_vector_deleting_dtor(GeometryGroup* data, ui
     }
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((uint64_t*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        (*reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)).Deallocate(data, false);
+        MemoryManager::Instance().Deallocate(data, false);
     }
     return data;
 }
@@ -3401,7 +3369,6 @@ void* BSBatchRenderer_GeometryGroup_vector_deleting_dtor(GeometryGroup* data, ui
 // @f4 0x1428828a0
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSSimpleList_unsigned_int_RemoveAll(void*, int, int);
 
@@ -3410,21 +3377,13 @@ void* BSSimpleList_unsigned_int_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSSimpleList_unsigned_int_RemoveAll(apArg1, 0, 0);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x142882900
 namespace ns_BSBatchRenderer_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSBatchRenderer_dtor(void*, int);
 
 void* BSBatchRenderer_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3432,11 +3391,7 @@ void* BSBatchRenderer_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSBatchRenderer_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3444,22 +3399,13 @@ void* BSBatchRenderer_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x142882960
 namespace ns_BSBatchRenderer_CommandBufferPassesData_scalar_deleting_dtor {
-struct MemoryManager;
 struct HeapObject;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* object, bool aligned);
 
 HeapObject* BSBatchRenderer_CommandBufferPassesData_scalar_deleting_dtor(HeapObject* object, uint32_t deleteFlags)
 {
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3467,20 +3413,11 @@ HeapObject* BSBatchRenderer_CommandBufferPassesData_scalar_deleting_dtor(HeapObj
 
 // @f4 0x1428829b0
 namespace ns_BSBatchRenderer_CommandBufferPassesDataEntry_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSBatchRenderer_CommandBufferPassesDataEntry_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3501,11 +3438,6 @@ struct BSBatchRenderer
     virtual ~BSBatchRenderer();
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSBatchRenderer_GeometryGroup_scalar_deleting_dtor(GeometryGroup* apArg1, int apArg2)
 {
     if (apArg1->pBatchRenderer != 0)
@@ -3515,11 +3447,7 @@ void* BSBatchRenderer_GeometryGroup_scalar_deleting_dtor(GeometryGroup* apArg1, 
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3528,18 +3456,13 @@ void* BSBatchRenderer_GeometryGroup_scalar_deleting_dtor(GeometryGroup* apArg1, 
 // @f4 0x142882a70
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSBatchRenderer_PassGroup_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4001,10 +3924,6 @@ bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiInd
 
 // @f4 0x1428833d0  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_unsigned_int_RemoveAll {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 struct BSSimpleList_unsigned_int;
 typedef void (*NodeCallback)(BSSimpleList_unsigned_int* node, void* arg);
 
@@ -4029,9 +3948,7 @@ void BSSimpleList_unsigned_int::BSSimpleList_unsigned_int_RemoveAll(NodeCallback
         {
             BSSimpleList_unsigned_int* node = m_pkNext;
             node->BSSimpleList_unsigned_int_RemoveAll(0, 0);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(node, false);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         m_pkNext = pkSave;
     }

@@ -1,33 +1,14 @@
 #define _VARIADIC_MAX 10
 #include "f4_common.h"
 #include <functional>
+#include "MemoryManager.h"
 
 // src: PC_PDB_2019 0x1425b47a0 (BSPlatform/BSBNetAccountManager.cpp)
-
-// src: PC_PDB_2019 (MemoryManager, reduced)
-class MemoryManager
-{
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer);
-    }
-
-    static char MemoryManager_Instance_cbuffer;            // the singleton's storage
-    static unsigned int MemoryManager_Instance_uiinitFence;    // its init fence
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
 
 // The game's global operator new (src: PC_PDB_2019, MemoryManager.h)
 inline void* operator new(size_t aSize)
 {
-    return MemoryManager::GetSingleton().Allocate(aSize, 0, false);
+    return MemoryManager::Instance().Allocate(aSize, 0, false);
 }
 
 namespace BSPlatform

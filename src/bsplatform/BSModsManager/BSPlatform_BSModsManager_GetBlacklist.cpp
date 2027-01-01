@@ -1,6 +1,7 @@
 #include <cstdint>
 #include <cstddef>
 #include "shared/DynamicMemoryManagementPol.h"
+#include "MemoryManager.h"
 #define _VARIADIC_MAX 10
 
 extern "C" {
@@ -8,14 +9,10 @@ extern "C" {
     extern unsigned int MemoryManager_Instance_uiinitFence;
 }
 extern void MemoryManager_UpdateInitState(char* mgr, unsigned int* state);
-extern void* MemoryManager_Allocate(char* mgr, size_t sz, unsigned int align, bool aligned);
 extern void MemoryManager_Deallocate(char* mgr, void* ptr, bool aligned);
 
 __forceinline void* __cdecl operator new(size_t sz) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 void __cdecl operator delete(void* p) throw();
 

@@ -35,12 +35,6 @@
 
 // @f4 0x1427d0380  bsshader/BSFadeNode.cpp:375
 namespace ns_BSFadeNode_CreateClone {
-class MemoryManager;
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class NiCloningProcess;
 
 // src: RTTI (.?AVBSFadeNode@@); the fields this function copies
@@ -64,10 +58,7 @@ inline void ClearFadeNodeFlags(uint64_t& flags, uint64_t bits) throw() { flags &
 // src: RTTI (slot 26 of BSFadeNode's vtable) and Gamebryo (CreateClone): a new BSFadeNode on the engine heap (0x1c0 bytes, 16-byte aligned) with the base members, the +0x198/+0x19C/+0x11C fields copied and flag bits 15, 37 and 49 cleared, then 14 and 29 set.
 BSFadeNode* CreateClone(BSFadeNode* object, NiCloningProcess& arCloneData)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x1c0, 0x10, true);
+    void* memory = MemoryManager::Instance().Allocate(0x1c0, 0x10, true);
     BSFadeNode* pNode = memory ? BSFadeNode_ctor(memory) : 0;
     NiNode_CopyMembers(object, pNode, arCloneData);
     ClearFadeNodeFlags(pNode->m_uFlags, 0x0002002000008000ull);
@@ -603,12 +594,8 @@ struct Object2
 
 extern NiRefObject* BSFadeNode_spFadeAlpha;
 extern Object2* BSFadeNode_spNullFadeNode;
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 class BSFixedString;
 extern BSFixedString* BSFadeNode_pFadeNodeAnimName;
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*);
 
 void BSFadeNode_KillSDM()
@@ -628,11 +615,7 @@ void BSFadeNode_KillSDM()
     {
         void* value3 = BSFadeNode_pFadeNodeAnimName;
         BSFixedString_dtor(BSFadeNode_pFadeNodeAnimName);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value3, 0);
+        MemoryManager::Instance().Deallocate(value3, false);
         value7 = value3;
     }
     BSFadeNode_pFadeNodeAnimName = 0;
@@ -1427,10 +1410,6 @@ void BSShaderPropertyLightData_dtor(BSShaderPropertyLightData* object)
 
 // @f4 0x1427d2f20
 namespace ns_BSFadeNode_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFadeNode_dtor(void*, int);
 
 void* BSFadeNode_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1438,11 +1417,7 @@ void* BSFadeNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFadeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -1450,9 +1425,6 @@ void* BSFadeNode_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1427d2f80
 namespace ns_BSFadeNode_FlattenedGeometryData_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -1477,9 +1449,7 @@ FlattenedGeometryData* BSFadeNode_FlattenedGeometryData_scalar_deleting_dtor(Fla
 	}
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }

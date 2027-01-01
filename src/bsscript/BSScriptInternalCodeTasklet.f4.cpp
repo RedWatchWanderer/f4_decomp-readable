@@ -7829,15 +7829,9 @@ public:
 };
 
 
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
 struct MemoryManagerHelper : public MemoryManager {
     static __forceinline void Free(void* p) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 };
 

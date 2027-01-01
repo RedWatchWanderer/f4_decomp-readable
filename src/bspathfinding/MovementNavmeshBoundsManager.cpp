@@ -296,17 +296,11 @@ struct BSTSmartPointer_NavmeshBoundsBuildObstacleOperation {
 
 extern "C" void BSPathingLocation_dtor(void* subObject);
 extern "C" void BSTArray_dtor_VelocityObstacle(void* subObject);
-extern "C" void MemoryManager_UpdateInitState(void* manager, void* state);
-extern "C" void MemoryManager_Deallocate(void* manager, void* object, int flags);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" int MemoryManager_Instance_cbuffer;
 
 // Hand an object back to the global pool, making sure the pool is primed first.  src: call site.
 static void ReleaseToPool(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 
 // Release the held reference; the flag requests that the owner be released as well.  src: reasoned name.
@@ -330,10 +324,6 @@ BSTSmartPointer_NavmeshBoundsBuildObstacleOperation* BSTSmartPointer_scalar_dele
 
 // @f4 0x1425324b0
 namespace ns_NavmeshBoundsBuildObstacleOperation_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct Member8
 {
 	char data[0x2b8];
@@ -359,9 +349,7 @@ NavmeshBoundsBuildObstacleOperation* NavmeshBoundsBuildObstacleOperation_scalar_
 	BSTArray_dtor_VelocityObstacle(&apThis->Polygons);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -455,10 +443,6 @@ struct Object3
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayHeapAllocator_Deallocate(BSTArray*);
 void* BSPathingLocation_dtor(void*);
 void* BSTArray_dtor_VelocityObstacle(void*);
@@ -486,11 +470,7 @@ void BSTArray_Clear_NavmeshBoundsBuildObstacleOperation(BSTArray* apArg1, unsign
                     {
                         BSPathingLocation_dtor(&value5->m2c0);
                         BSTArray_dtor_VelocityObstacle(&value5->m8);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                        {
-                            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value5, 0);
+                        MemoryManager::Instance().Deallocate(value5, false);
                     }
                     value10 = value5;
                 }
@@ -611,17 +591,6 @@ void BSTArray_MoveItems_NavmeshBoundsBuildObstacleOperation(CharPtrArray* array,
 
 // @f4 0x142532870  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_NavmeshBoundsBuildObstacleOperation {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-inline MemoryManager* GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 struct ShapeCache;
 struct ShapeList;
 void BSPathingLocation_dtor(ShapeCache* cache);
@@ -639,7 +608,7 @@ void BSTSmartPointerIntrusiveRefCount_Release_NavmeshBoundsBuildObstacleOperatio
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSPathingLocation_dtor(reinterpret_cast<ShapeCache*>(apPtr->cache));
         BSTArray_dtor_VelocityObstacle(reinterpret_cast<ShapeList*>(apPtr->list));
-        GetMemoryManager()->Deallocate(apPtr, false);
+        MemoryManager::Instance().Deallocate(apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_NavmeshBoundsBuildObstacleOperation

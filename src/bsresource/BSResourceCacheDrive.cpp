@@ -3200,18 +3200,8 @@ namespace ns_BSTSmartPointer_scalar_deleting_dtor_CacheDrive {
 struct Op { char pad00[0x8]; unsigned int uiRefCount; };   // the members used here
 struct BSTSmartPointer_BSResource_CacheDrive_Op { Op* pPtr; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTSmartPointer_scalar_deleting_dtor_CacheDrive(BSTSmartPointer_BSResource_CacheDrive_Op* self, uint32_t flags) {
@@ -3233,11 +3223,7 @@ struct CacheDrive;
 extern "C" {
 extern const void* const BSResource_CacheDrive_vftable[];
 extern const void* const BSResource_Location_vftable[];
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
 extern void (*lambda_b53adc36_operator_call_data)(CacheDrive* object);
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, CacheDrive* object, int mode);
 }
 
 struct Impl
@@ -3277,9 +3263,7 @@ void* BSResource_CacheDrive_scalar_deleting_dtor(CacheDrive* object, uint32_t fl
         lambda_b53adc36_operator_call_data(object);
 
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3287,12 +3271,6 @@ void* BSResource_CacheDrive_scalar_deleting_dtor(CacheDrive* object, uint32_t fl
 
 // @f4 0x141b8bd30
 namespace ns_BSResource_ICacheDriveOp_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (.?AVICacheDriveOp@BSResource@@)
 namespace BSResource {
     class ICacheDriveOp : public BSIntrusiveRefCounted {
@@ -3307,20 +3285,13 @@ void* ScalarDeletingDestructor(BSResource::ICacheDriveOp* object, unsigned int f
 {
     object->BSResource::ICacheDriveOp::~ICacheDriveOp();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 }   // namespace ns_BSResource_ICacheDriveOp_scalar_deleting_dtor
 
 // @f4 0x141b8bd80
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSResource_CacheDrive_Impl_dtor(void*, int);
 
 void* BSResource_CacheDrive_Impl_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3328,11 +3299,7 @@ void* BSResource_CacheDrive_Impl_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSResource_CacheDrive_Impl_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3340,19 +3307,12 @@ void* BSResource_CacheDrive_Impl_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x141b8bde0
 namespace ns_BSResource_CacheDrive_Task_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSResource_CacheDrive_Task_vftable[];
 void BSTArray_dtor_CacheDrive(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSResource_CacheDrive_Task_scalar_deleting_dtor(void** self, uint32_t flags) {

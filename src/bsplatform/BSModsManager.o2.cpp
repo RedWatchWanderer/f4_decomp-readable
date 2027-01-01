@@ -666,10 +666,6 @@ CompletionContext& CompletionContext::bnet_UniquePtr_bnet_UgcPagedContentListRes
 
 // @f4 0x142592610  VC/Memory:1517
 namespace ns_std_unique_ptr_operator_assign_uchar {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
-
 struct std_unique_ptr_unsigned_char_0
 {
     void* _Myptr;
@@ -686,9 +682,7 @@ std_unique_ptr_unsigned_char_0* std_unique_ptr_unsigned_char_0::std_unique_ptr_o
         void* old = _Myptr;
         if (incoming != old)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(old, false);
+            MemoryManager::Instance().Deallocate(old, false);
             _Myptr = incoming;
         }
     }
@@ -957,10 +951,6 @@ int std_Pmf_wrap_operator_call_char_BSStringT_1_DynamicMemoryManagementPol(std__
 
 // @f4 0x142592d90
 namespace ns_BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSModsManager {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPlatform_BSAsyncRequest_dtor_BSModsManager(void*, int);
 
 void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSModsManager(void* apArg1, int apArg2)
@@ -968,11 +958,7 @@ void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSModsManager(void* apArg1,
     BSPlatform_BSAsyncRequest_dtor_BSModsManager(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -980,10 +966,6 @@ void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSModsManager(void* apArg1,
 
 // @f4 0x142592df0
 namespace ns_BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSStringT {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPlatform_BSAsyncRequest_dtor_BSStringT(void*, int);
 
 void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSStringT(void* apArg1, int apArg2)
@@ -991,11 +973,7 @@ void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSStringT(void* apArg1, int
     BSPlatform_BSAsyncRequest_dtor_BSStringT(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1003,10 +981,6 @@ void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSStringT(void* apArg1, int
 
 // @f4 0x142592e50
 namespace ns_BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSTArray_BSUserContent {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPlatform_BSAsyncRequest_dtor_BSTArray_BSUserContent(void*, int);
 
 void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSTArray_BSUserContent(void* apArg1, int apArg2)
@@ -1014,11 +988,7 @@ void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSTArray_BSUserContent(void
     BSPlatform_BSAsyncRequest_dtor_BSTArray_BSUserContent(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1026,10 +996,6 @@ void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSTArray_BSUserContent(void
 
 // @f4 0x142592eb0
 namespace ns_BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSUserContent {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPlatform_BSAsyncRequest_dtor_BSUserContent(void*, int);
 
 void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSUserContent(void* apArg1, int apArg2)
@@ -1037,11 +1003,7 @@ void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSUserContent(void* apArg1,
     BSPlatform_BSAsyncRequest_dtor_BSUserContent(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1049,10 +1011,6 @@ void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSUserContent(void* apArg1,
 
 // @f4 0x142592f10
 namespace ns_BSPlatform_BSAsyncRequest_scalar_deleting_dtor_char {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPlatform_BSAsyncRequest_dtor_char(void*, int);
 
 void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_char(void* apArg1, int apArg2)
@@ -1060,11 +1018,7 @@ void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_char(void* apArg1, int apAr
     BSPlatform_BSAsyncRequest_dtor_char(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1072,24 +1026,6 @@ void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_char(void* apArg1, int apAr
 
 // @f4 0x142592f70
 namespace ns_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_scalar_deleting_dtor {
-struct MemoryManager
-{
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned); // frees a block
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 namespace bnet
 {
     // src: RTTI
@@ -1107,7 +1043,7 @@ namespace bnet
         this->BaseCallback::~BaseCallback();
         if (flags & 1)
         {
-            MemoryManager_Deallocate(&MemoryManager::GetSingleton(), this, false);
+            MemoryManager::Instance().Deallocate(this, false);
         }
         return this;
     }
@@ -6163,9 +6099,6 @@ void std_vector_char_bnet__impl_StdAllocator_char::AssignMove(std_vector_char_bn
 
 // @f4 0x142597740  VC/functional:239
 namespace ns_std_Func_impl_Copy_Callable_obj_Bind_1_BSModsManager {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -6187,9 +6120,7 @@ Object* std_Func_impl_Copy_Callable_obj_Bind_1_BSModsManager(Object* apThis, voi
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
+		_Where = MemoryManager::Instance().Allocate(0x48, 0, false);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -6205,9 +6136,6 @@ Object* std_Func_impl_Copy_Callable_obj_Bind_1_BSModsManager(Object* apThis, voi
 
 // @f4 0x1425977d0  VC/functional:239
 namespace ns_std_Func_impl_Copy_Callable_obj_Bind_1_BSModsManager_2 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -6229,9 +6157,7 @@ Object* std_Func_impl_Copy_BSModsManager_BSUserContent(Object* apThis, void* _Wh
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
+		_Where = MemoryManager::Instance().Allocate(0x48, 0, false);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -6247,14 +6173,6 @@ Object* std_Func_impl_Copy_BSModsManager_BSUserContent(Object* apThis, void* _Wh
 
 // @f4 0x142597860  VC/functional:239
 namespace ns_std_Func_impl_Copy_Callable_obj_Bind_1_BSModsManager_3 {
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-// Initialise the heap singleton.
-void MemoryManager_UpdateInitState(void* heap, int* state);
-// Allocate from the heap: size, alignment, aligned.
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
 // vftable of std::_Func_impl<_Callable_obj<_Bind<..., BSPlatform::BSModsManager ...>>> (src: RTTI)
 extern const void* const std_Func_impl_vftable_Callable_obj_Bind_1_2[];
 
@@ -6278,11 +6196,7 @@ std__Func_impl* std__Func_impl::Copy(void* _Where) const
 {
     if (_Where == NULL)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        _Where = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(std__Func_impl), 0, false);
+        _Where = MemoryManager::Instance().Allocate(sizeof(std__Func_impl), 0, false);
         if (_Where == NULL)
         {
             std::_Xbad_alloc();
@@ -6300,9 +6214,6 @@ std__Func_impl* std__Func_impl::Copy(void* _Where) const
 
 // @f4 0x1425978f0  VC/functional:239
 namespace ns_std_Func_impl_Copy_Pmf_wrap_BSModsManager {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -6323,9 +6234,7 @@ Object* std_Func_impl_Copy_Pmf_wrap_BSModsManager(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false);
+		_Where = MemoryManager::Instance().Allocate(0x38, 0, false);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -6340,9 +6249,6 @@ Object* std_Func_impl_Copy_Pmf_wrap_BSModsManager(Object* apThis, void* _Where)
 
 // @f4 0x142597970  VC/functional:239
 namespace ns_std_Func_impl_Copy_BSModsManager_3 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -6363,9 +6269,7 @@ Object* std_Func_impl_Copy_BSModsManager_3(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x40, 0, false);
+		_Where = MemoryManager::Instance().Allocate(0x40, 0, false);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -6380,9 +6284,6 @@ Object* std_Func_impl_Copy_BSModsManager_3(Object* apThis, void* _Where)
 
 // @f4 0x1425979f0  VC/functional:239
 namespace ns_std_Func_impl_Copy_Callable_obj_Bind_1_BSModsManager_4 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -6404,9 +6305,7 @@ Object* std_Func_impl_Copy_Callable_obj_Bind_1_BSModsManager_2(Object* apThis, v
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
+		_Where = MemoryManager::Instance().Allocate(0x48, 0, false);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -6427,20 +6326,12 @@ namespace ns_std_Func_impl_Delete_this_Callable_obj_Bind_1_BSModsManager {
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block
 // through the MemoryManager).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
-
 struct MemoryManagerAllocator
 {
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -6472,20 +6363,12 @@ namespace ns_std_Func_impl_Delete_this_Callable_obj_Bind_1_BSModsManager_2 {
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block
 // through the MemoryManager).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
-
 struct MemoryManagerAllocator
 {
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -6517,20 +6400,12 @@ namespace ns_std_Func_impl_Delete_this_Callable_obj_Bind_1_BSModsManager_3 {
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block
 // through the MemoryManager).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
-
 struct MemoryManagerAllocator
 {
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -6562,20 +6437,12 @@ namespace ns_std_Func_impl_Delete_this_Pmf_wrap_BSModsManager {
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block
 // through the MemoryManager).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
-
 struct MemoryManagerAllocator
 {
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -6607,20 +6474,12 @@ namespace ns_std_Func_impl_Delete_this_BSModsManager_3 {
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block
 // through the MemoryManager).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
-
 struct MemoryManagerAllocator
 {
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -6652,20 +6511,12 @@ namespace ns_std_Func_impl_Delete_this_Callable_obj_Bind_1_BSModsManager_4 {
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block
 // through the MemoryManager).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
-
 struct MemoryManagerAllocator
 {
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -6902,8 +6753,6 @@ void std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager_3(std__Func_impl* o
 }   // namespace ns_std_Func_impl_Do_call_Callable_obj_Bind_1_BSModsManager_3
 
 // @f4 0x142597f90  VC/functional:239
-extern "C" {
-}
 
 void std_Func_impl_Do_call_Pmf_wrap_BSModsManager(void* rcx, void* rdx, void* r8) {
     void* r9 = *(void**)((uint8_t*)rcx + 0x10);
@@ -7606,9 +7455,6 @@ Handle HandleFactory::std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platf
 
 // @f4 0x142598760  VC/functional:239
 namespace ns_std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -7630,9 +7476,7 @@ Object* std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager(Object* apThis, voi
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
+		_Where = MemoryManager::Instance().Allocate(0x48, 0, false);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -7654,11 +7498,6 @@ namespace std
 }
 
 extern const unsigned char std_Func_impl_vftable_Callable_obj_Bind_1_3[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* cbuffer, unsigned* initFence);                         // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-void* MemoryManager_Allocate(void* cbuffer, size_t size, unsigned int align, bool zeroed); // MemoryManager::Allocate       // src: PDB 1.10.155
 
 // Layout of the callable object stored by a std::function wrapper.
 struct std__Func_impl
@@ -7676,9 +7515,7 @@ void* std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager_2(std__Func_impl* sel
 {
     if (_Where == nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        _Where = (std__Func_impl*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x48, 0, false);
+        _Where = (std__Func_impl*)MemoryManager::Instance().Allocate(0x48, 0, false);
         if (_Where == nullptr)
         {
             std::_Xbad_alloc();
@@ -7696,9 +7533,6 @@ void* std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager_2(std__Func_impl* sel
 
 // @f4 0x142598880  VC/functional:239
 namespace ns_std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager_3 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -7720,9 +7554,7 @@ Object* std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager_3(Object* apThis, v
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
+		_Where = MemoryManager::Instance().Allocate(0x48, 0, false);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -7738,9 +7570,6 @@ Object* std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager_3(Object* apThis, v
 
 // @f4 0x142598910  VC/functional:239
 namespace ns_std_Func_impl_Move_Pmf_wrap_BSModsManager {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -7761,9 +7590,7 @@ Object* std_Func_impl_Move_Pmf_wrap_BSModsManager(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false);
+		_Where = MemoryManager::Instance().Allocate(0x38, 0, false);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -7778,9 +7605,6 @@ Object* std_Func_impl_Move_Pmf_wrap_BSModsManager(Object* apThis, void* _Where)
 
 // @f4 0x142598990  VC/functional:239
 namespace ns_std_Func_impl_Move_BSModsManager_3 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -7801,9 +7625,7 @@ Object* std_Func_impl_Move_BSModsManager_3(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x40, 0, false);
+		_Where = MemoryManager::Instance().Allocate(0x40, 0, false);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -7818,9 +7640,6 @@ Object* std_Func_impl_Move_BSModsManager_3(Object* apThis, void* _Where)
 
 // @f4 0x142598a10  VC/functional:239
 namespace ns_std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager_4 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -7842,9 +7661,7 @@ Object* std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager_4(Object* apThis, v
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
+		_Where = MemoryManager::Instance().Allocate(0x48, 0, false);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -8617,10 +8434,6 @@ namespace ns_std_allocator_allocate_Func_impl_Callable_obj_Bind_BSModsManager {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Item {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -8636,10 +8449,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
 // The allocator object; this function does not use it.
@@ -8661,22 +8471,12 @@ Item* Allocator::std_allocator_allocate_Func_impl_Callable_obj_Bind_BSModsManage
 
 // @f4 0x142599470  VC/xmemory0:590
 namespace ns_std_allocator_allocate_Func_impl_Callable_obj_Bind_BSModsManager_2 {
-struct MemoryManager;
 struct Allocator;
 typedef std::aligned_storage<0x48, 8>::type AllocatedEntry;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 inline void* Allocate(size_t bytes)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+    return MemoryManager::Instance().Allocate(bytes, 0, false);
 }
 
 AllocatedEntry* std_allocator_allocate_Func_impl_Callable_obj_Bind_BSModsManager_2(Allocator*, size_t _Count)
@@ -8700,10 +8500,6 @@ namespace ns_std_allocator_allocate_Func_impl_Callable_obj_Bind_BSModsManager_3 
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Item {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -8719,10 +8515,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
 // The allocator object; this function does not use it.
@@ -8748,10 +8541,6 @@ namespace ns_std_allocator_allocate_Bind_BSModsManager {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Item {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -8765,10 +8554,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
 // The allocator object; this function does not use it.
@@ -8794,10 +8580,6 @@ namespace ns_std_allocator_allocate_BSModsManager_3 {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Item {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -8812,10 +8594,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
 // The allocator object; this function does not use it.
@@ -8841,10 +8620,6 @@ namespace ns_std_allocator_allocate_Func_impl_Callable_obj_Bind_BSModsManager_4 
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Item {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -8860,10 +8635,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
 // The allocator object; this function does not use it.
@@ -9228,115 +9000,49 @@ void bnet_impl_StdAllocator_construct_FixedString_64(void *allocator, FixedStrin
 
 // @f4 0x142599e70  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager(void*, void* _Ptr, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager
 
 // @f4 0x142599eb0  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_2 {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_2(void*, void* _Ptr, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_2
 
 // @f4 0x142599ef0  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_3 {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_3(void*, void* _Ptr, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_3
 
 // @f4 0x142599f30  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_Bind_BSModsManager {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_allocator_deallocate_Bind_BSModsManager(void*, void* _Ptr, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_Bind_BSModsManager
 
 // @f4 0x142599f70  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_BSModsManager_3 {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_allocator_deallocate_BSModsManager_3(void*, void* _Ptr, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_BSModsManager_3
 
 // @f4 0x142599fb0  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_4 {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_4(void*, void* _Ptr, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_4
 
@@ -10089,11 +9795,6 @@ void bnet_UniquePtr_bnet_UgcPagedContentListResult_reset(CallbackSlot* slot) {
 
 // @f4 0x14259b040  VC/Memory:1584
 namespace ns_std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_0_reset {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct std_unique_ptr_unsigned_char_0 {
     void* _Myptr;
 };
@@ -10102,10 +9803,7 @@ extern "C" void std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_
 {
     void* old = self->_Myptr;
     if (_Ptr != old) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, old, false);
+        MemoryManager::Instance().Deallocate(old, false);
         self->_Myptr = _Ptr;
     }
 }

@@ -8,26 +8,10 @@
 #include "Setting.h"
 #include "NiObjectNET.h"
 #include "types/NiCloningProcess.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428bcdf0  bsshader/BSMeshLODTriShape.cpp:34
 namespace ns_BSMeshLODTriShape_CreateClone {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-    void* Allocate(size_t bytes, unsigned int alignment, bool alignmentRequired);
-
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
-
-
 extern __declspec(thread) unsigned int etMemContextS;
 class MemoryContext {
 public:
@@ -85,7 +69,7 @@ public:
     }
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
     virtual ~BSMeshLODTriShape();
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton()->Allocate(size, 16, true); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 16, true); }
     unsigned int uiNumPrimitivesA[3];
 };
 

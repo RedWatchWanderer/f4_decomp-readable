@@ -10,17 +10,11 @@
 #include "NiExtraData.h"
 
 // @f4 0x142843260  bsshader/BSPackedCombinedGeomDataExtra.cpp:40
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *self) throw();
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator *self) throw();
 
 static __forceinline void MemoryFree(void *apMem) throw() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), apMem, false);
+  MemoryManager::Instance().Deallocate(apMem, false);
 }
 
 namespace BSStaticTriShapeDB {

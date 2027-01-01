@@ -7,6 +7,7 @@
 #include "types/NiFloatInterpController.h"
 #include "types/BSNiAlphaPropertyTestRefController.h"
 #include "NiRefObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428c6710  bsshader/BSNiAlphaPropertyTestRefController.cpp:21
 namespace ns_BSNiAlphaPropertyTestRefController_CreateClone {
@@ -265,18 +266,11 @@ void BSNiAlphaPropertyTestRefController_dtor(BSNiAlphaPropertyTestRefController*
 // @f4 0x1428c6a90
 namespace ns_BSNiAlphaPropertyTestRefController_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void NiTimeController_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSNiAlphaPropertyTestRefController_scalar_deleting_dtor(void** self, uint32_t flags) {

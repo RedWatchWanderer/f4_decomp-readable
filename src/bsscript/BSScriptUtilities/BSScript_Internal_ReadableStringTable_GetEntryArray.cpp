@@ -1,15 +1,10 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
-
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
+#include "MemoryManager.h"
 
 class ScrapHeap;
-class MemoryManager;
 
-void MemoryManager_UpdateInitState(void* buffer, uint32_t* initFence);
-ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* mgr);
 void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, size_t align);
 void BSTArrayBase_ctor(BSTArrayBase* base) throw();
 
@@ -17,20 +12,6 @@ class ScrapHeap {
 public:
     void* Allocate(size_t size, size_t align) {
         return ScrapHeap_Allocate(this, size, align);
-    }
-};
-
-class MemoryManager {
-public:
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer);
-    }
-
-    ScrapHeap* GetThreadScrapHeap() {
-        return MemoryManager_GetThreadScrapHeap(this);
     }
 };
 
@@ -106,7 +87,7 @@ BSScrapArray<BSScript::Internal::ReadableStringTable::StringEntry>&
 BSScript::Internal::ReadableStringTable::GetEntryArray()
 {
     if (spEntries.m_ptr == 0) {
-        spEntries.reset(new (MemoryManager::GetSingleton()->GetThreadScrapHeap()) BSScrapArray<StringEntry>());
+        spEntries.reset(new (MemoryManager::Instance().GetThreadScrapHeap()) BSScrapArray<StringEntry>());
     }
     return *spEntries.m_ptr;
 }

@@ -2,39 +2,20 @@
 #include "f4_common.h"
 #include "NiObject.h"
 #include <new>
+#include "MemoryManager.h"
 
 // @f4 0x1428c7b10  bsshader/BSPSysLODModifier.cpp:96
 namespace ns_BSPSysLODModifier_CreateClone {
 // src: checked FO4 clone template; target RTTI identifies BSPSysLODModifier. Field defaults, base constructor/copy bindings and TLS category recovered independently.
-extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
+extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 struct Clone;struct Ctor_NiPSysModifier_ctor{virtual ~Ctor_NiPSysModifier_ctor();void* field8;void* field10;void* field18;void* field20;void* field28;Ctor_NiPSysModifier_ctor();void NiPSysModifier_CopyMembers(Ctor_NiPSysModifier_ctor*,Clone*);};
 struct BSPSysLODModifier:Ctor_NiPSysModifier_ctor{float fBeginLODDist,fEndLODDist,fEndEmitScale,fEndSizeScale;BSPSysLODModifier():fBeginLODDist(1.f),fEndLODDist(1.f),fEndEmitScale(1.f),fEndSizeScale(1.f){}virtual ~BSPSysLODModifier();BSPSysLODModifier* CreateClone(Clone&);};
-BSPSysLODModifier* BSPSysLODModifier::CreateClone(Clone& kCloning){Tag tag(0x3b);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(BSPSysLODModifier),0,false);BSPSysLODModifier* result=memory?new(memory)BSPSysLODModifier:0;NiPSysModifier_CopyMembers(result,&kCloning);result->fBeginLODDist=fBeginLODDist;result->fEndLODDist=fEndLODDist;result->fEndEmitScale=fEndEmitScale;result->fEndSizeScale=fEndSizeScale;return result;}
+BSPSysLODModifier* BSPSysLODModifier::CreateClone(Clone& kCloning){Tag tag(0x3b);void* memory=MemoryManager::Instance().Allocate(sizeof(BSPSysLODModifier),0,false);BSPSysLODModifier* result=memory?new(memory)BSPSysLODModifier:0;NiPSysModifier_CopyMembers(result,&kCloning);result->fBeginLODDist=fBeginLODDist;result->fEndLODDist=fEndLODDist;result->fEndEmitScale=fEndEmitScale;result->fEndSizeScale=fEndSizeScale;return result;}
 }   // namespace ns_BSPSysLODModifier_CreateClone
 
 // @f4 0x1428c7e40  bsshader/BSPSysLODModifier.cpp:111
 namespace ns_BSPSysLODModifier_CreateObject {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: PC_PDB_2019 0x141b0efd0
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -71,7 +52,7 @@ public:
 NiObject* BSPSysLODModifier::CreateObject()
 {
     MemoryContextScope context(0x3B);
-    void* memory = GetMemoryManager().MemoryManager_Allocate(sizeof(BSPSysLODModifier), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(BSPSysLODModifier), 0, false);
     if (memory) {
         return new (memory) BSPSysLODModifier;
     }

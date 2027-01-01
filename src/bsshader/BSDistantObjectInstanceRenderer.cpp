@@ -231,30 +231,6 @@ void BSDistantObjectInstanceRenderer::SetTextures(NiTexture * apDiffuse, NiTextu
 
 // @f4 0x142830180  bsshader/BSDistantObjectInstanceRenderer.cpp:102
 namespace ns_BSDistantObjectInstanceRenderer_RemoveBlock {
-// The engine heap.  src: PC_PDB_2019 (class name)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 namespace BSGraphics
 {
     class StructuredBuffer;
@@ -354,7 +330,7 @@ void BSDistantObjectInstanceRenderer::RemoveBlock(uint32_t auiHandle)
             BSGraphics_gRenderer.DecRef(geom.blocks[index].instanceBuffer);
             BSGraphics_gRenderer.DecRef(geom.blocks[index].visibilityBuffer);
             void* visibilityData = geom.blocks[index].visibilityData;
-            MemoryManager::GetSingleton().Deallocate(visibilityData, false);
+            MemoryManager::Instance().Deallocate(visibilityData, false);
             geom.blocks.Remove(index, 1);
             --uiGeomCount;
             return;
@@ -384,8 +360,6 @@ namespace BSGraphics {
 class StructuredBuffer;
 class Renderer;
 } // namespace BSGraphics
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern ScrapHeap *MemoryManager_GetThreadScrapHeap(MemoryManager *self);
 extern void *ScrapHeap_Allocate(ScrapHeap *self, unsigned __int64 aSize,
                            unsigned __int64 aAlignment);
 extern void ScrapHeap_Deallocate(ScrapHeap *self, void *apMem);
@@ -393,15 +367,7 @@ extern void BSGraphics_Renderer_WriteToStructuredBuffer(BSGraphics::Renderer *se
                           BSGraphics::StructuredBuffer *apBuffer,
                           void *apSource, unsigned int auiElementSize,
                           unsigned int auiElementCount);
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern BSGraphics::Renderer BSGraphics_gRenderer;
-
-static inline MemoryManager *GetMemoryManager() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-}
 
 class BSDistantObjectInstanceRenderer {
 public:
@@ -447,7 +413,7 @@ void BSDistantObjectInstanceRenderer::UpdateBlockVisibility(
     pBlock->State = 0;
     pBlock->uiActiveInstanceCount = 0;
     unsigned *pvis = static_cast<unsigned *>(ScrapHeap_Allocate(
-        MemoryManager_GetThreadScrapHeap(GetMemoryManager()), uicount * sizeof(unsigned), 8));
+        MemoryManager::Instance().GetThreadScrapHeap(), uicount * sizeof(unsigned), 8));
     for (unsigned i = 0; i < uicount; ++i) {
       unsigned uiID = pBlock->pIDs[i];
       if (aCheckFunc(uiID)) {
@@ -458,7 +424,7 @@ void BSDistantObjectInstanceRenderer::UpdateBlockVisibility(
     if (pBlock->uiActiveInstanceCount)
       BSGraphics_Renderer_WriteToStructuredBuffer(&BSGraphics_gRenderer, pBlock->pVisibility, pvis,
                     sizeof(unsigned), pBlock->uiActiveInstanceCount);
-    ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(GetMemoryManager()), pvis);
+    ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), pvis);
   }
 }
 }   // namespace ns_BSDistantObjectInstanceRenderer_UpdateBlockVisibility
@@ -844,17 +810,8 @@ void BSDistantObjectInstanceRenderer_CreateTransformBuffer(BSDistantObjectInstan
 
 // @f4 0x142830980  bsshader/BSDistantObjectInstanceRenderer.cpp:239
 namespace ns_BSDistantObjectInstanceRenderer_CreateVisibilityBuffer {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-
 class MemoryManager {
 public:
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
 
     ScrapHeap* GetThreadScrapHeap();
 
@@ -887,7 +844,7 @@ class BSDistantObjectInstanceRenderer {
 BSGraphics::StructuredBuffer* BSDistantObjectInstanceRenderer::CreateVisibilityBuffer(
     BSDistantObjectInstanceDataBlock* apInstanceData) {
     const unsigned count = apInstanceData->uiInstanceCount;
-    MemoryManager* memory = MemoryManager::GetSingleton();
+    ::MemoryManager* memory = &::MemoryManager::Instance();
     const size_t bytes = static_cast<size_t>(count) * sizeof(unsigned);
     unsigned* pbuf = static_cast<unsigned*>(memory->GetThreadScrapHeap()->Allocate(bytes, 8));
     for (unsigned i = 0; i < apInstanceData->uiInstanceCount; ++i)
@@ -895,7 +852,7 @@ BSGraphics::StructuredBuffer* BSDistantObjectInstanceRenderer::CreateVisibilityB
 
     BSGraphics::StructuredBuffer* presult = BSGraphics_gRenderer.CreateStructuredBuffer(
         sizeof(unsigned), apInstanceData->uiInstanceCount, true, true, pbuf, false, false);
-    MemoryManager::GetSingleton()->GetThreadScrapHeap()->Deallocate(pbuf);
+    ::MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pbuf);
     return presult;
 }
 }   // namespace ns_BSDistantObjectInstanceRenderer_CreateVisibilityBuffer
@@ -1330,10 +1287,6 @@ struct BSTriShape
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, InstancedGeom*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -1358,11 +1311,7 @@ InstancedGeom* BSDistantObjectInstanceRenderer_InstancedGeom_scalar_deleting_dto
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

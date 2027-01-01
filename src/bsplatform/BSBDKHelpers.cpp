@@ -32,6 +32,7 @@
 #include "enums/bnet_Status_ExtServerStatusResult_StatusEntry_Value.h"
 #include "enums/bnet_UgcType_AbuseType.h"
 #include "enums/bnet_UgcType_Sort.h"
+#include "MemoryManager.h"
 
 // @f4 0x14259bba0
 namespace ns_FormatWideStringV {
@@ -4769,11 +4770,6 @@ void ClearInlineScatterTable512(BSTScatterTableBase* table)
 }   // namespace ns_BSTScatterTableBase_dtor_BSPlatform_324
 
 // @f4 0x1425a64f0
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_bnet(OwnedObject* object, uint32_t flags)
 {
@@ -4781,9 +4777,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_bnet(OwnedObject* object, uint32
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4792,18 +4786,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_bnet(OwnedObject* object, uint32
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPlatform_BNetResult {
 struct BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr { char pad00[0x10]; BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* pNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSPlatform_BNetResult(BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* self, uint32_t flags) {

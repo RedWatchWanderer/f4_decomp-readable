@@ -54,11 +54,6 @@ void BSScript_Internal_VDescTable_Adopt(layout::Internal_VDescTable* self, layou
 
 // @f4 0x142794100  bsscript/BSScriptInternalVDescTable.cpp:59
 namespace ns_BSScript_Internal_VDescTable_RemoveTable {
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* fence);
-extern "C" void MemoryManager_Deallocate(void* cbuffer, void* memory, bool zero);
-
 namespace BSScript {
 
 struct TypeInfo
@@ -98,9 +93,7 @@ void VDescTable::RemoveTable()
             --slot;
             slot->First.~BSFixedString();
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
         pEntries = 0;
     }
 }
@@ -110,21 +103,13 @@ void VDescTable::RemoveTable()
 
 // @f4 0x142794390  bsscript/BSScriptInternalVDescTable.cpp:147
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-void* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 // Frees the held block into the current heap (MemoryManager_GetThreadScrapHeap) of the engine heap manager.
 void BSScript_Internal_StackIndexMap_dtor(void** holder)
 {
     if (*holder) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), *holder);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), *holder);
     }
 }
 
@@ -286,24 +271,6 @@ namespace BSScript
 
 // @f4 0x142794560
 namespace ns_BSTTuple_BSFixedString_BSScript_TypeInfo_vector_deleting_dtor {
-struct MemoryManager
-{
-	void MemoryManager_UpdateInitState(int32_t* a_state) throw();  // one-time singleton setup
-	void Deallocate(void* a_block, bool a_aligned) throw();
-
-	static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the MemoryManager singleton
-extern int32_t MemoryManager_Instance_uiinitFence;        // its init state (2 = ready)
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Instance_cbuffer;
-}
-
 // src: reasoned - vector deleting destructor of a 16-byte element type (count stored 8 bytes before the array).
 struct PooledElement
 {
@@ -325,32 +292,23 @@ void* PooledElement::BSTTuple_BSFixedString_BSScript_TypeInfo_vector_deleting_dt
 		while (--count >= 0)
 			(--element)->~PooledElement();
 		if (a_flags & 1)
-			MemoryManager::GetSingleton().Deallocate(header, false);
+			MemoryManager::Instance().Deallocate(header, false);
 		return header;
 	}
 	this->~PooledElement();
 	if (a_flags & 1)
-		MemoryManager::GetSingleton().Deallocate(this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	return this;
 }
 }   // namespace ns_BSTTuple_BSFixedString_BSScript_TypeInfo_vector_deleting_dtor
 
 // @f4 0x142794650
 namespace ns_BSScript_Internal_StackIndexMap_Slot_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSScript_Internal_StackIndexMap_Slot_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

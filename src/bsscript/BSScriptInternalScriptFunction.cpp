@@ -109,11 +109,8 @@ struct ScriptFunction
 	unsigned __int64 pLineNumbersA;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSScript_Internal_ScriptFunction_vftable[];
 extern void* BSScript_IFunction_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_ByteCode_PackedInstructionStream_dtor(void*);
 void BSScript_Internal_VDescTable_dtor(void*);
 
@@ -121,11 +118,7 @@ void BSScript_Internal_ScriptFunction_dtor(ScriptFunction* apThis)
 {
 	unsigned __int64 u782 = apThis->pLineNumbersA;
 	apThis->pVtable = BSScript_Internal_ScriptFunction_vftable;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u782, false);
+	MemoryManager::Instance().Deallocate((void*)u782, false);
 	apThis->sSourceFilename.~BSFixedString();
 	apThis->sDocString.~BSFixedString();
 	BSScript_ByteCode_PackedInstructionStream_dtor(&apThis->k48);
@@ -643,13 +636,6 @@ void* BSTSmartPointer_ctor_BSScript(void** self) { *self = NULL; return self; }
 
 // @f4 0x1427acea0
 namespace ns_BSScript_Internal_ScriptFunction_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* initializationState);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 struct ScriptFunction
 {
     ScriptFunction* BSScript_Internal_ScriptFunction_scalar_deleting_dtor(uint32_t destructionFlags);
@@ -662,11 +648,7 @@ ScriptFunction* ScriptFunction::BSScript_Internal_ScriptFunction_scalar_deleting
     BSScript_Internal_ScriptFunction_dtor(this);
     if (destructionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

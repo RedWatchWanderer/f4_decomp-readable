@@ -11,6 +11,7 @@
 #include <emmintrin.h>
 #include <immintrin.h>
 #include "types/BSEyeCenterExtraData.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428a28f0  bsshader/BSEyeCenterExtraData.cpp:26
 namespace ns_BSEyeCenterExtraData_CreateClone {
@@ -93,7 +94,6 @@ bool BSEyeCenterExtraData::IsEqual(NiObject* pkObject)
 
 // @f4 0x1428a2960  bsshader/BSEyeCenterExtraData.cpp:43
 namespace ns_BSEyeCenterExtraData_CreateObject {
-struct MemoryManager;
 struct EyeCenterExtraData;
 struct ExtraDataHeader
 {
@@ -102,13 +102,9 @@ struct ExtraDataHeader
     const char* name;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) int32_t etMemContextS;
 extern const void* const BSEyeCenterExtraData_vftable[];
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void NiExtraData_ctor(ExtraDataHeader* extra) throw();
 
 struct EyeCenterExtraData : ExtraDataHeader
@@ -146,11 +142,7 @@ EyeCenterExtraData* BSEyeCenterExtraData_CreateObject()
 {
     AllocationContext context;
     context.Enter(0x3b);
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(EyeCenterExtraData), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(EyeCenterExtraData), 0, false);
     EyeCenterExtraData* extra = storage ? new (storage) EyeCenterExtraData : 0;
     context.Leave();
     return extra;
@@ -249,11 +241,7 @@ struct BSEyeCenterExtraData
     void* m_pfValue; // +0x20
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiFloatsExtraData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiFree_NiMemoryDefines(void*, int);
 void* NiExtraData_dtor(void*);
 
@@ -265,11 +253,7 @@ void* BSEyeCenterExtraData_scalar_deleting_dtor(BSEyeCenterExtraData* apArg1, in
     NiExtraData_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -10,6 +10,7 @@
 #include "types/BSReloadShaderI.h"
 #include "types/BSShaderManager.h"
 #include "types/BSComputeShader.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428dccb0  bsshader/BSComputeShader.cpp:22
 namespace ns_BSComputeShader_ctor {
@@ -368,14 +369,10 @@ struct BSComputeShader
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
 extern unsigned char BSComputeShader_vftable_NiRefObject[];
 extern unsigned char BSComputeShader_vftable_BSReloadShaderI[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSShaderManager_UnregisterShaderLoader(void*, int);
 void* BSTScatterTableBase_dtor_ComputeShader(void*);
 
@@ -392,11 +389,7 @@ void* BSComputeShader_scalar_deleting_dtor(BSComputeShader* apArg1, int apArg2)
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

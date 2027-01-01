@@ -129,14 +129,9 @@ extern "C" BSVirtualPathingNode* BSVirtualPathingNode_ctor_BSNavmeshInfo(BSVirtu
 namespace ns_BSVirtualPathingNode_ctor_BSTSmartPointer_BSPathingDoor {
 extern "C" {
 void BSPathingLocation_ctor_2(void* object, const void* location, const void* door);
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_Allocate(void* pool, uint64_t size, uint32_t flags, bool clear);
 bool BSPathingLocation_ResolveNavMeshInfo(void* object);
 void* MovementMessageActivateDoor_ctor(void* block, const void* door);
 }
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 
 class BSPathingDoor;
 
@@ -163,9 +158,7 @@ public:
 BSVirtualPathingNode::BSVirtualPathingNode(const BSPathingLocation& arLocation, const BSTSmartPointer<BSPathingDoor, int>& aspDoor)
 {
     BSPathingLocation_ctor_2(this, &arLocation, &aspDoor);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* block = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x20, 0, false);
+    void* block = MemoryManager::Instance().Allocate(0x20, 0, false);
     if (block)
         block = MovementMessageActivateDoor_ctor(block, &aspDoor);
     *(void**)((uint8_t*)this + 0x30) = block;
@@ -219,19 +212,13 @@ struct BSVirtualPathingNode
     DoorMessage* spActionAtNode;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 DoorMessage* MovementMessageActivateDoor_ctor(void* storage, const DoorHandle* handle);
 BSVirtualPathingNode* BSPathingLocation_ctor(BSVirtualPathingNode* request);
 void BSPathingLocation_SetNavMeshInfo(BSVirtualPathingNode* request, Door* target);
 
 inline void* AllocateDoorMessage()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(DoorMessage), 0, false);
+    return MemoryManager::Instance().Allocate(sizeof(DoorMessage), 0, false);
 }
 
 BSVirtualPathingNode* BSVirtualPathingNode_ctor_BSTSmartPointer(BSVirtualPathingNode* request, Door* apNavMeshInfo,
@@ -391,10 +378,6 @@ struct MovementMessage
     int uiRefCount;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-Object2* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPathingLocation_ctor_2(Object2*, BSVirtualPathingNode*);
 __forceinline void Help_1(Object2*& result2, MovementMessage*& action)
 {
@@ -408,11 +391,7 @@ __forceinline void Help_1(Object2*& result2, MovementMessage*& action)
 Object2* BSVirtualPathingNode::Copy()
 {
     Object2* ret_p2;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Object2* pretNode = (Object2*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x38, 0, false);
+    Object2* pretNode = (Object2*)MemoryManager::Instance().Allocate(0x38, 0, false);
     if (pretNode != 0)
     {
         BSPathingLocation_ctor_2(pretNode, this);

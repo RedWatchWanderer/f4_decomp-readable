@@ -47,26 +47,6 @@ namespace BSCRC32 {
     void GenerateCRC(uint32_t& auiCRC, unsigned __int64 auiData, uint32_t auiStart);
 }
 
-class MemoryManager {
-public:
-    static MemoryManager& Instance();
-    void Deallocate(void* apBlock, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apManager, unsigned int* apState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
-
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T>
     static void Acquire(T* apPtr) { _InterlockedIncrement(&apPtr->uiRefCount); }
@@ -4458,7 +4438,6 @@ template void BoundScriptTable::ForEachImpl<BSScript::ObjBindPolicyInternal::Cop
 
 // @f4 0x1426e7a30  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_ClearBoundInfoFunctor {
-class MemoryManager;
 namespace BSScript {
 class BoundScript;
 }
@@ -4469,16 +4448,7 @@ public:
     void ClearProperties();
 };
 }
-class MemoryManager {
-    friend void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *a1,bool a2);
-public:
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;
 
 void BSFixedString_dtor(uint8_t *);
@@ -4519,10 +4489,7 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
                         if (interlockedDecrement == 0) {
                             ((BSScript::BoundScript *)(this_00))->ClearProperties();
                             BSFixedString_dtor((uint8_t *)(this_00 + 8));
-                            if (MemoryManager_Instance_uiinitFence != 2) {
-                                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-                            }
-                            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_00), false);
+                            MemoryManager::Instance().Deallocate((void *)(this_00), false);
                         }
                         }
                     }
@@ -4532,10 +4499,7 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
         }
         if (abFreeMemory) {
             v4 = *(uint8_t **)(self + 0x20);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-            }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v4), false);
+            MemoryManager::Instance().Deallocate((void *)(v4), false);
             *(uint32_t *)(self + 4) = 0;
             *(uint64_t *)(self + 0x20) = 0;
         }

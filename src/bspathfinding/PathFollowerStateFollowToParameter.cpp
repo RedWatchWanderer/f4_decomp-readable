@@ -15,6 +15,7 @@
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "fields/PathFollowerStateFollowPathToParameter.h"
 #include "types/ICheckEndReachedFunctor.h"
+#include "MemoryManager.h"
 
 // @f4 0x1425680a0  bspathfinding/PathFollowerStateFollowToParameter.cpp:56
 namespace ns_PathFollowerStateFollowPathToParameter_ctor {
@@ -44,12 +45,8 @@ uint64_t * PathFollowerStateFollowPathToParameter_ctor(uint64_t *self)
 namespace ns_PathFollowerStateFollowPathToParameter_dtor {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void MovementCorrection_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void IPathFollowerState_dtor(void* self);
 extern "C" void* PathFollowerStateFollowPathToParameter_vftable;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct PathIdleData {
     volatile long uiRefCount;
@@ -69,10 +66,7 @@ extern "C" void PathFollowerStateFollowPathToParameter_dtor(PathFollowerStateFol
         if (_InterlockedDecrement(&rbx->uiRefCount) == 0) {
             BSFixedString_dtor(reinterpret_cast<uint8_t*>(rbx) + 0x170);
             MovementCorrection_dtor(reinterpret_cast<uint8_t*>(rbx) + 4);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+            MemoryManager::Instance().Deallocate(rbx, false);
         }
     }
     IPathFollowerState_dtor(self);
@@ -695,13 +689,6 @@ contributing:
 
 // @f4 0x142568f80
 namespace ns_PathFollowerStateFollowPathToParameter_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 struct PathFollowerStateFollowPathToParameter
 {
     void PathFollowerStateFollowPathToParameter_dtor();
@@ -714,9 +701,7 @@ PathFollowerStateFollowPathToParameter::PathFollowerStateFollowPathToParameter_s
     PathFollowerStateFollowPathToParameter_dtor();
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
