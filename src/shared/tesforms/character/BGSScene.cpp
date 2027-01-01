@@ -2479,8 +2479,8 @@ void BGSScene_EvaluateOutsideActorAction(void* self, void* apRef, uint32_t aeAct
     if (apRef == 0)
         return;
 
-    int32_t iid = BGSScene_GetReferencesSceneID(self, apRef);
-    if (iid == -1)
+    unsigned int iid = BGSScene_GetReferencesSceneID(self, apRef);
+    if (iid == 0xFFFFFFFF)
         return;
 
     int32_t iSlot = BGSScene_GetSceneProgressionType(self, iid, aeAction);
@@ -2870,15 +2870,10 @@ void BGSScene_Revert(BGSScene* apThis, BGSLoadFormBuffer* apLoadGameBuffer)
     apThis->m_uFlags_Flags = 0;
     (&apThis->uiFlags)[0] &= 0xffffff7f;
     apThis->iCurrentActivePhase = 0xffffffff;
-    unsigned int actionIndex = 0;
-    if (apThis->ActionsA_iSize > 0)
+    for (unsigned int actionIndex = 0; actionIndex < apThis->ActionsA_iSize; ++actionIndex)
     {
-        do
-        {
-            BGSSceneAction* action = (BGSSceneAction*)(((void**)apThis->ActionsA_pBuffer)[actionIndex]);
-            action->Revert(apLoadGameBuffer);
-            ++actionIndex;
-        } while (actionIndex < apThis->ActionsA_iSize);
+        BGSSceneAction* action = (BGSSceneAction*)(((void**)apThis->ActionsA_pBuffer)[actionIndex]);
+        action->Revert(apLoadGameBuffer);
     }
     if (apThis->PhasesA_iSize > 0)
     {
@@ -8032,8 +8027,7 @@ void BSTScatterTableBase_dtor_BGSScene_float_BSTScatterTableHeapAllocator(Collec
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSScene_float_BSTScatterTableHeapAllocator(entry, &entry->owner);
                 entry->data = 0;
@@ -8085,8 +8079,7 @@ void BSTScatterTableBase_dtor_BGSScene_BGSKeywordForm(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSScene_BGSKeywordForm(entry, &entry->owner);
                 entry->data = 0;
@@ -8138,8 +8131,7 @@ void BSTScatterTableBase_dtor_BGSScene_SCENE_QUESTSTAGEDATA(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSScene_SCENE_QUESTSTAGEDATA(entry, &entry->owner);
                 entry->data = 0;

@@ -673,12 +673,12 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase(Scaleform_ArrayDat
 struct Unk {
     void* Data;
     void* Size;
-    void* unk10;
+    void* Policy;
 };
 
 // Returns the pointer-sized field at offset 0x10.
 void* Scaleform_ArrayDataBase_GetCapacity_ButtonRecord(Unk* obj) {
-    return obj->unk10;
+    return obj->Policy;
 }
 
 // @f4 0x14231e9e0  Scaleform/gfx/GFx_ButtonDef.h:167

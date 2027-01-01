@@ -2274,7 +2274,7 @@ size_t ArchiveFile::ReadFromArchive(void *apReadBuffer, size_t auiByteCount,
   size_t current = spArchive->m_uiCurrentFilePos;
   __int64 ibufferStartPos = current - spArchive->m_uiBufferReadSize;
   if (ibufferStartPos <= (__int64)uiarchivePos && current > uiarchivePos) {
-    size_t ipos = uiarchivePos - ibufferStartPos;
+    __int64 ipos = uiarchivePos - ibufferStartPos;
     additional = spArchive->m_uiBufferReadSize - ipos;
     if (additional > auiByteCount)
       additional = auiByteCount;
@@ -2369,7 +2369,7 @@ size_t ArchiveFile_ReadString_wchar_t(ArchiveStream* file, void* arString)
     if (file->source) {
         EnterCriticalSection(file->source->lock);
     }
-    int64_t uiarchivePos = ArchiveStreamPosition(file) + file->offset;
+    unsigned __int64 uiarchivePos = ArchiveStreamPosition(file) + file->offset;
     if (ArchiveStreamPosition(file->source) != uiarchivePos) {
         file->source->Seek(uiarchivePos, 0);
     }

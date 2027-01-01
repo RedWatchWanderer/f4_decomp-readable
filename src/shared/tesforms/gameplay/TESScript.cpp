@@ -3445,32 +3445,31 @@ void Script::AddPendingEnabledReference(TESObjectREFR* apRef)
                 previous = node;
                 node = node->m_pkNext;
             } while (node);
-            if (!node)
-                goto afterRemove;
-            if (node == &Script_ReferencesToDisable) {
-                if (nextNode) {
-                    Script_ReferencesToDisable_m_pkNext = nextNode->m_pkNext;
-                    Script_ReferencesToDisable.m_item = nextNode->m_item;
-                    nextNode->m_pkNext = 0;
-                    BSSimpleList_TESObjectREFR_RemoveAll(nextNode, 0, 0);
+            if (node) {
+                if (node == &Script_ReferencesToDisable) {
+                    if (nextNode) {
+                        Script_ReferencesToDisable_m_pkNext = nextNode->m_pkNext;
+                        Script_ReferencesToDisable.m_item = nextNode->m_item;
+                        nextNode->m_pkNext = 0;
+                        BSSimpleList_TESObjectREFR_RemoveAll(nextNode, 0, 0);
+                        if (MemoryManager_Instance_uiinitFence != 2)
+                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, nextNode, false);
+                    }
+                    else
+                        Script_ReferencesToDisable.m_item = 0;
+                }
+                else {
+                    previous->m_pkNext = node->m_pkNext;
+                    node->m_pkNext = 0;
+                    BSSimpleList_TESObjectREFR_RemoveAll(node, 0, 0);
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, nextNode, false);
+                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
                 }
-                else
-                    Script_ReferencesToDisable.m_item = 0;
-            }
-            else {
-                previous->m_pkNext = node->m_pkNext;
-                node->m_pkNext = 0;
-                BSSimpleList_TESObjectREFR_RemoveAll(node, 0, 0);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
             }
         }
 
-    afterRemove:
         if (!Script_IsPendingEnabledReference(apRef)) {
             if (Script_ReferencesToEnable) {
                 if (MemoryManager_Instance_uiinitFence != 2)
@@ -5722,7 +5721,7 @@ struct BSSimpleList_SCRIPT_REFERENCED_OBJECT_ptr {
 
 int BSSimpleList_SCRIPT_REFERENCED_OBJECT_ItemsInList(BSSimpleList_SCRIPT_REFERENCED_OBJECT_ptr* entry)
 {
-    int uiItems = 0;
+    unsigned int uiItems = 0;
     while (entry != nullptr)
     {
         if (entry->m_item != nullptr)
@@ -5744,7 +5743,7 @@ struct BSSimpleList_ScriptVariable_ptr {
 
 int BSSimpleList_ScriptVariable_ItemsInList(BSSimpleList_ScriptVariable_ptr* entry)
 {
-    int uiItems = 0;
+    unsigned int uiItems = 0;
     while (entry != nullptr)
     {
         if (entry->m_item != nullptr)

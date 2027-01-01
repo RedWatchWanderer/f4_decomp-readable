@@ -5947,7 +5947,7 @@ bool Script_SetTargetRefraction(const SCRIPT_PARAMETER* apParameters, const char
                    TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                    ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    void* pobj3D;
+    NiAVObject* pobj3D;
     float famount[4];
     void* pObject = apRefObject;
 
@@ -7778,10 +7778,10 @@ bool Cmd_SaveGame_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
                           uint32_t& auiOffset)
 {
     char pfilename[512];
-    uint32_t iflag1 = 0;
-    uint32_t iflag2 = 0;
-    uint32_t iflag3 = 0;
-    uint32_t iflag4 = 0;
+    int iflag1 = 0;
+    int iflag2 = 0;
+    int iflag3 = 0;
+    int iflag4 = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, pfilename, &iflag1,
                        &iflag2, &iflag3, &iflag4)) {
         return false;
@@ -7837,10 +7837,10 @@ bool Cmd_LoadGame_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
                           uint32_t& auiOffset)
 {
     char pfilename[512];
-    uint32_t iflag1 = 0;
-    uint32_t iflag2 = 0;
-    uint32_t iflag3 = 0;
-    uint32_t iflag4 = 0;
+    int iflag1 = 0;
+    int iflag2 = 0;
+    int iflag3 = 0;
+    int iflag4 = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, pfilename, &iflag1,
                        &iflag2, &iflag3, &iflag4)) {
         return false;
@@ -8927,17 +8927,17 @@ extern ControlMap* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 bool Script_ForceEnablePlayerControls(const ScriptParameters* apParameters, const uint8_t* apCompiledParams, ObjectReference* apRefObject,
     ObjectReference* apContainer, Script* apScript, ScriptState* apScriptLocals, double* afReturnValue, unsigned int& auiOffset)
 {
-    uint32_t imovement = 1;
-    uint32_t iactivate = 1;
-    uint32_t ifighting = 1;
-    uint32_t ipov = 1;
-    uint32_t ilooking = 1;
-    uint32_t isneaking = 1;
-    uint32_t imenu = 1;
-    uint32_t ijournal = 1;
-    uint32_t ivats = 1;
-    uint32_t ifavorites = 1;
-    uint32_t irunning = 1;
+    int imovement = 1;
+    int iactivate = 1;
+    int ifighting = 1;
+    int ipov = 1;
+    int ilooking = 1;
+    int isneaking = 1;
+    int imenu = 1;
+    int ijournal = 1;
+    int ivats = 1;
+    int ifavorites = 1;
+    int irunning = 1;
 
     if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
         &imovement, &ifighting, &ipov, &ilooking, &isneaking, &imenu,
@@ -10099,7 +10099,7 @@ bool Script_RunCellTest(const ScriptParameter* apParameters, const uint8_t* apCo
                    ObjectReference* apRefObject, ObjectReference* apContainer, Script* apScript,
                    ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    uint32_t ioptions = 0;
+    int ioptions = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
                         &ioptions))
         return false;
@@ -12626,7 +12626,7 @@ bool Cmd_SetFormKnown_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
                               uint32_t& auiOffset)
 {
     char pformString[512] = "";
-    int32_t uiknown = 0;
+    unsigned int uiknown = 0;
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, pformString, &uiknown)) {
         uint32_t uiformID = 0;
         sscanf_s(pformString, "%u", &uiformID);
@@ -13689,7 +13689,7 @@ bool Cmd_SetAngryWithPlayer_Execute(const SCRIPT_PARAMETER* apParameters, const 
                                     TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                     ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    uint32_t iflag = 0;
+    int iflag = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iflag)) {
         return false;
     }
@@ -15042,7 +15042,7 @@ bool Cmd_ShowLinkedLocations_Execute(const SCRIPT_PARAMETER* apParameters, const
                                      ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     TESForm* ploc = NULL;
-    TESForm* pkey = NULL;
+    BGSKeyword* pkey = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &ploc,
                        &pkey)) {
         return false;
@@ -15214,7 +15214,7 @@ bool Script::ResetContainer(const SCRIPT_PARAMETER *apParameters, const char *ap
                             TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
                             ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
   ResetContainerFunctor resetfunc;
-  int iall = 0;
+  unsigned int iall = 0;
   if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript,
                        apScriptLocals, &iall))
     return false;
@@ -15633,7 +15633,7 @@ bool Script_SetBoneTintRegionFunction(uint8_t *apParameters,const char* apCompil
     uint8_t *self;
     uint8_t *v3;
     uint8_t *this_00;
-    uint32_t iregionIndex;
+    int iregionIndex;
 
     if (apRefObject != (uint8_t *)0x0) {
         iregionIndex = 0x7fffffff;
@@ -16299,7 +16299,7 @@ char __fastcall Script_FireAssertFunction(
             assertText,
             ialsoCrash)) {
         if (ialsoCrash[0] != 0) {
-            int* puint = 0;
+            unsigned int* puint = 0;
             *puint = 0;
         }
         return 1;
@@ -16762,7 +16762,7 @@ bool Cmd_SendDialogueEvent_Execute(const SCRIPT_PARAMETER* apParameters, const c
                                    TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                    ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESObjectREFR* ptarget = NULL;
+    Actor* ptarget = NULL;
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &ptarget) &&
         apRefObject && AsActor(apRefObject)) {
         void* actordialogueevent[3];

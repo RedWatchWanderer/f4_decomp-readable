@@ -885,24 +885,20 @@ extern "C" bool BSFaceGenNiNode_QMorphLoaded(const BSFaceGenNiNode* self, uint8_
 {
     uint32_t uiobjCount = self->m_kChildren_m_usSize;
     bool bresult = false;
-    uint32_t i = 0;
-    if (uiobjCount != 0) {
-        do {
-            void* pobj = self->m_kChildren_m_pBase[i];
-            if (pobj != nullptr) {
-                void* ptri = reinterpret_cast<NiObject*>(pobj)->IsTriShape();
-                if (ptri != nullptr) {
-                    void* pmorph = BSFaceGenUtils_GetFaceGenMorphDataHead(ptri);
-                    if (pmorph != nullptr) {
-                        if (BSFaceGenMorphDataHead_MorphExists(pmorph, auiWhich)) {
-                            i = uiobjCount;
-                            bresult = true;
-                        }
+    for (uint32_t i = 0; i < uiobjCount; ++i) {
+        void* pobj = self->m_kChildren_m_pBase[i];
+        if (pobj != nullptr) {
+            BSTriShape* ptri = reinterpret_cast<NiObject*>(pobj)->IsTriShape();
+            if (ptri != nullptr) {
+                void* pmorph = BSFaceGenUtils_GetFaceGenMorphDataHead(ptri);
+                if (pmorph != nullptr) {
+                    if (BSFaceGenMorphDataHead_MorphExists(pmorph, auiWhich)) {
+                        i = uiobjCount;
+                        bresult = true;
                     }
                 }
             }
-            ++i;
-        } while (i < uiobjCount);
+        }
     }
     return bresult;
 }
@@ -1341,17 +1337,13 @@ void BSTScatterTableBase_KillTable_NiAVObject_BSTScatterTableScrapAllocator(BSTS
 {
     BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->Value);
-                    pentry->pNext = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
@@ -1834,8 +1826,7 @@ void BSTScatterTableBase_dtor_NiAVObject_BSTScatterTableScrapAllocator(EntryTabl
     Entry* entry = table->entries;
     if (entry)
     {
-        uint32_t remaining = table->capacity;
-        while (remaining--)
+        for (uint32_t remaining = table->capacity; remaining-- != 0;)
         {
             if (entry->next)
             {
@@ -2252,7 +2243,7 @@ void BSTScatterTableKernel_InitializeTable_NiAVObject_BSTScatterTableScrapAlloca
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->uiSize;
+    unsigned int uisize = obj->uiSize;
     while (uisize--)
     {
         *p = nullptr;

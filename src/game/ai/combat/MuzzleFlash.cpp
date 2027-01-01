@@ -381,14 +381,14 @@ void MuzzleFlash::Update(float afDelta, TESObjectREFR* apParentRef)
     }
     MuzzleFlash_Position3D(this, apParentRef, 1);
     spAVObject->SetAppCulled((bEnabled == 0));
-    unsigned char badjust1stPerson;
+    bool badjust1stPerson;
     if (apParentRef != 0 && apParentRef == TESObjectREFR_pPlayerRefr && PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0) != 0)
     {
-        badjust1stPerson = 1;
+        badjust1stPerson = true;
     }
     else
     {
-        badjust1stPerson = 0;
+        badjust1stPerson = false;
     }
     if (bEnabled != 0)
     {

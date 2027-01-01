@@ -8967,7 +8967,7 @@ void hknpHybridBroadPhaseInternals::assignBodiesToTrees(hknpBodyId* ids, hkUint8
     hkInplaceArray<hknpBodyId,64> bodiesToRemove[8];
     hkInplaceArray<hknpBodyId,64> bodiesToAdd[8];
     for (int i = 0; i < numIds; ++i) {
-        unsigned prevTree = bodies[ids[i].m_value].m_broadPhaseId >> 29;
+        int prevTree = bodies[ids[i].m_value].m_broadPhaseId >> 29;
         int newTree = layerIndices[i];
         if (prevTree == newTree && m_isTreeVolatile[newTree])
             continue;

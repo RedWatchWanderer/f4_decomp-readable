@@ -555,19 +555,15 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_TESObjectCELL_DebrisNode
 {
     BSTScatterTableEntry* pentry = pTable;
     if (pentry) {
-        uint32_t uisize = uiSize;
-        if (uisize) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    aFunctor(pentry, &pentry->Value);
-                    NiRefObject* s = pentry->Value;
-                    pentry->pNext = 0;
-                    if (s && AtomicDecrement(&s->m_uiRefCount) == 0)
-                        s->DeleteThis();
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = uiSize; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->Value);
+                NiRefObject* s = pentry->Value;
+                pentry->pNext = 0;
+                if (s && AtomicDecrement(&s->m_uiRefCount) == 0)
+                    s->DeleteThis();
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* block = pTable;
@@ -628,7 +624,7 @@ void BSTScatterTableBase_KillTable_lambda_3633d308(int64_t self,uint64_t aFuncto
     int64_t *v2;
     uint8_t *v3;
     int64_t *v4;
-    int uisize;
+    unsigned int uisize;
 
     if (*(int64_t *)(self + 0x20) != 0) {
         uisize = *(int *)(self + 4);
@@ -796,7 +792,7 @@ struct Object
     void* m0; // +0x0
     int m8; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* pKey; // +0x10
 };
 
 struct Object2
@@ -812,7 +808,7 @@ void SettingT_INIPrefSettingCollection_InitCollection();
 
 Object* SettingT_INIPrefSettingCollection_ctor_bool(Object* apID, void* abValue, unsigned char apArg1)
 {
-    apID->m10 = abValue;
+    apID->pKey = abValue;
     apID->m8 = 0;
     (*(unsigned char*)&apID->m8) = apArg1;
     apID->m0 = SettingT_INIPrefSettingCollection_vftable;

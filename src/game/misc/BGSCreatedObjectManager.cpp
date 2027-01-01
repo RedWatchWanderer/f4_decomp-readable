@@ -2330,16 +2330,12 @@ void BSTScatterTableBase_KillTable_MagicItem_BSTSetKeyValuePolicy(EntryTable* ta
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -2508,16 +2504,12 @@ extern "C" void FreeFunc_RunOn_BSTSet_MagicItem_BSTScatterTableDefaultHashPolicy
     BSTScatterTableBase_ForEachImpl_MagicItem(rbp, &local);
     void* rbx = *reinterpret_cast<void**>(rbp + 0x20);
     if (rbx != nullptr) {
-        uint32_t edi = *reinterpret_cast<uint32_t*>(rbp + 4);
-        if (edi != 0) {
-            do {
-                --edi;
-                if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 8) != nullptr) {
-                    BSTScatterTableKernel_NoOpFunctor_MagicItem_BSTSetKeyValuePolicy(rbx, rbx);
-                    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 8) = nullptr;
-                }
-                rbx = reinterpret_cast<uint8_t*>(rbx) + 0x10;
-            } while (edi != 0);
+        for (uint32_t edi = *reinterpret_cast<uint32_t*>(rbp + 4); edi-- != 0;) {
+            if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 8) != nullptr) {
+                BSTScatterTableKernel_NoOpFunctor_MagicItem_BSTSetKeyValuePolicy(rbx, rbx);
+                *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 8) = nullptr;
+            }
+            rbx = reinterpret_cast<uint8_t*>(rbx) + 0x10;
         }
         rbx = *reinterpret_cast<void**>(rbp + 0x20);
         if (MemoryManager_Instance_uiinitFence != 2U) {
@@ -2880,16 +2872,12 @@ void BSTScatterTableBase_dtor_MagicItem_BSTSetKeyValuePolicy(BSTScatterTableBase
     Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
-        uint32_t remaining = container->counts.count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->resource) {
-                    BSTScatterTableKernel_NoOpFunctor_MagicItem_BSTSetKeyValuePolicy(entry, entry);
-                    entry->resource = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->counts.count; remaining-- != 0;) {
+            if (entry->resource) {
+                BSTScatterTableKernel_NoOpFunctor_MagicItem_BSTSetKeyValuePolicy(entry, entry);
+                entry->resource = 0;
+            }
+            ++entry;
         }
         void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -3555,7 +3543,7 @@ void BSTScatterTableKernel_InitializeTable_BGSCreatedObjectManager(char* apThis,
 {
 	if (!apTable)
 		return;
-	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
+	for (unsigned int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
 		apTable->pNext = 0;
 }
 

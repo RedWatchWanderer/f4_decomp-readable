@@ -8090,17 +8090,13 @@ void BSTScatterTableBase_KillTable_BSFixedString_BGSCharacterMorph_BONE_MODIFIER
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -8147,17 +8143,13 @@ void BSTScatterTableBase_KillTable_BSFixedString_BGSCharacterMorph_BoneBaseScale
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -8210,8 +8202,7 @@ void BSTScatterTableBase_KillTable_TransformMinMax(BSTScatterTableBase* self, vo
 {
     TrackedHandleSlot* pentry = self->pTable;
     if (pentry) {
-        uint32_t uisize = self->uiSize;
-        while (uisize--) {
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
             if (pentry->link) {
                 aFunctor(pentry, &pentry->reserved);
                 pentry->link = nullptr;
@@ -8263,21 +8254,17 @@ extern "C" uint32_t BSTScatterTableBase_KillTable_BGSCharacterMorph_BONE_MODIFIE
 {
     Node* pentry = static_cast<Node*>(self->pTable);
     if (pentry != nullptr) {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->ptr10 != nullptr) {
-                    void* p = pentry->ptr08;
-                    if (MemoryManager_Instance_uiinitFence != 2U) {
-                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    }
-                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
-                    pentry->ptr10 = nullptr;
-                    BSFixedString_dtor(pentry);
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            if (pentry->ptr10 != nullptr) {
+                void* p = pentry->ptr08;
+                if (MemoryManager_Instance_uiinitFence != 2U) {
+                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
-                pentry = reinterpret_cast<Node*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
-            } while (uisize != 0);
+                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+                pentry->ptr10 = nullptr;
+                BSFixedString_dtor(pentry);
+            }
+            pentry = reinterpret_cast<Node*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
         }
         if (abFreeMemory != 0) {
             void* p = self->pTable;
@@ -8325,21 +8312,17 @@ extern "C" uint32_t BSTScatterTableBase_KillTable_BGSCharacterMorph_BoneBaseScal
 {
     Node* pentry = static_cast<Node*>(self->pTable);
     if (pentry != nullptr) {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->ptr10 != nullptr) {
-                    void* p = pentry->ptr08;
-                    if (MemoryManager_Instance_uiinitFence != 2U) {
-                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    }
-                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
-                    pentry->ptr10 = nullptr;
-                    BSFixedString_dtor(pentry);
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            if (pentry->ptr10 != nullptr) {
+                void* p = pentry->ptr08;
+                if (MemoryManager_Instance_uiinitFence != 2U) {
+                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
-                pentry = reinterpret_cast<Node*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
-            } while (uisize != 0);
+                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+                pentry->ptr10 = nullptr;
+                BSFixedString_dtor(pentry);
+            }
+            pentry = reinterpret_cast<Node*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
         }
         if (abFreeMemory != 0) {
             void* p = self->pTable;
@@ -10097,8 +10080,7 @@ void BSTScatterTableBase_dtor_Slider(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_Slider(entry, &entry->owner);
                 entry->data = 0;
@@ -10150,8 +10132,7 @@ void BSTScatterTableBase_dtor_TESRace(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESRace(entry, &entry->owner);
                 entry->data = 0;
@@ -10216,8 +10197,7 @@ void BSTScatterTableBase_dtor_BONE_MODIFIER_MIN_MAX(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -10285,8 +10265,7 @@ void BSTScatterTableBase_dtor_BoneBaseScales(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -10354,8 +10333,7 @@ void BSTScatterTableBase_dtor_TransformMinMax(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -14412,17 +14390,13 @@ extern "C" void BGSCharacterMorph_FacialBoneRegion_RemoveAllBones(FacialBoneRegi
 {
     Elem* rbx = static_cast<Elem*>(self->BoneMinMaxMap_pTable);
     if (rbx != nullptr) {
-        uint32_t edi = self->BoneMinMaxMap_uiSize;
-        if (edi != 0) {
-            do {
-                --edi;
-                if (rbx->unk10 != nullptr) {
-                    BSTScatterTableKernel_NoOpFunctor_TransformMinMax(rbx, &rbx->unk08);
-                    rbx->unk10 = nullptr;
-                    BSFixedString_dtor(rbx);
-                }
-                rbx = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(rbx) + 0x18);
-            } while (edi != 0);
+        for (uint32_t edi = self->BoneMinMaxMap_uiSize; edi-- != 0;) {
+            if (rbx->unk10 != nullptr) {
+                BSTScatterTableKernel_NoOpFunctor_TransformMinMax(rbx, &rbx->unk08);
+                rbx->unk10 = nullptr;
+                BSFixedString_dtor(rbx);
+            }
+            rbx = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(rbx) + 0x18);
         }
     } else {
         self->BoneMinMaxMap_uiSize = 0;

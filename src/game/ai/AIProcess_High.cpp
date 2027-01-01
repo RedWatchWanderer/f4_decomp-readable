@@ -6126,9 +6126,9 @@ struct AIProcess
 struct ActorProcess
 {
     char pad00[0x430];
-    void* unk430;
+    TESPackage* pCommandPackage;
     char pad438[0x595 - 0x438];
-    bool unk595;
+    bool bDoingCommand;
 };
 
 void AIProcess::SetCommandPackage(TESPackage* apPack)
@@ -6137,18 +6137,18 @@ void AIProcess::SetCommandPackage(TESPackage* apPack)
     if (process == NULL)
         return;
 
-    process->unk430 = apPack;
+    process->pCommandPackage = apPack;
 
     process = (ActorProcess*)pHigh;
     if (apPack == NULL)
     {
         if (process != NULL)
-            process->unk595 = false;
+            process->bDoingCommand = false;
     }
     else
     {
         if (process != NULL)
-            process->unk595 = true;
+            process->bDoingCommand = true;
     }
 }
 }   // namespace ns_AIProcess_SetCommandPackage
@@ -10785,7 +10785,7 @@ void AIProcess::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
     }
     apSaveGameBuffer->Write(pMiddleHigh->ucWeaponCullCounter);
     apSaveGameBuffer->Write(pMiddleHigh->bAnimWeaponCull);
-    int8_t archetypeChangeType = pMiddleHigh->eArchetypeChangeType;
+    unsigned char archetypeChangeType = pMiddleHigh->eArchetypeChangeType;
     apSaveGameBuffer->SaveData(archetypeChangeType);
     apSaveGameBuffer->Write(pMiddleHigh->bAvoidPlayer);
     const uint32_t equipped = (&pMiddleHigh->EquippedItems) ? pMiddleHigh->EquippedItems.size : 0;
@@ -11896,7 +11896,7 @@ void AIProcess::LoadGame(Actor& arActor, BGSLoadFormBuffer* apLoadGameBuffer)
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &process->pHigh->hiding, 1, 1);
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &process->pHigh->isDoingSayTo, 1, 1);
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &process->pHigh->clearTalkToListTimer, 4, 4);
-        uint8_t blipQueuedAway;
+        bool blipQueuedAway;
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &blipQueuedAway, 1, 1);
         bool bhasLipSyncAnim = false;
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bhasLipSyncAnim, 1, 1);
@@ -17984,6 +17984,12 @@ void AIProcess::SetSkippedLastUpdate(bool abVal) { if (pHigh) pHigh[0x56e] = abV
 // @f4 0x140e48680  game/ai/AIProcess_High.cpp:3999
 // Sets a flag and optionally copies a dword value from a source structure.
 // src: reasoned name
+struct AIProcess
+{
+    char pad0[0x10];
+    void* pHigh; // +0x10
+};
+
 void SetFlagAndCopyValue(void* pThis, unsigned char flag, void* pSrc)
 {
     void* pTarget = *(void**)((char*)pThis + 0x10);
@@ -17998,7 +18004,7 @@ void SetFlagAndCopyValue(void* pThis, unsigned char flag, void* pSrc)
     }
 
     *(unsigned char*)((char*)*(void**)((char*)pThis + 0x10) + 0x582) = flag;
-    *(unsigned char*)((char*)*(void**)((char*)pThis + 0x10) + 0x583) = 1;
+    *(unsigned char*)((char*)((AIProcess*)pThis)->pHigh + 0x583) = 1;
 }
 
 // @f4 0x140e486c0  game/ai/AIProcess_High.cpp:4011

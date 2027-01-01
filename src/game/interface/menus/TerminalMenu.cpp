@@ -2154,7 +2154,7 @@ void HackingGame_SetSelection(unsigned int auiIndex, unsigned int auiLine)
     if (low - x + 11 < 0)
         return;
 
-    int32_t uiConvertedIndex = (auiIndex - 7) + (k * 172 - auiLine * 28);
+    unsigned int uiConvertedIndex = (auiIndex - 7) + (k * 172 - auiLine * 28);
     if (uiConvertedIndex == auiIndex)
         return;
     if (HackingGame_uiCurIndex == uiConvertedIndex)
@@ -2259,7 +2259,7 @@ int HackingGame_GetColNum(uint32_t auiIndex)
 // @f4 0x140bcdf50  game/interface/menus/TerminalMenu.cpp:1284
 extern "C" int HackingGame_CommonPositions(const char* apString1, const char* apString2)
 {
-    int uicnt = 0;
+    unsigned int uicnt = 0;
     if (apString1 != nullptr && apString2 != nullptr) {
         uint32_t uilen = 0;
         if (*apString1 != '\0') {
@@ -5358,8 +5358,7 @@ void BSTScatterTableBase_dtor_TerminalMenu(Collection* object)
 {
     BSTScatterTableEntry_void_ptr_unsigned_int* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->pNext) {
                 BSTScatterTableKernel_NoOpFunctor_TerminalMenu(entry, &entry->owner);
                 entry->pNext = 0;

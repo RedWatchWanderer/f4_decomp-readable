@@ -165,7 +165,7 @@ extern "C" void BGSBipedObjectForm_SetFillsBipedSlot(void* rcx, uint32_t aeBiped
     };
 
     TargetStruct* target = (TargetStruct*)rcx;
-    uint32_t imask = 1 << aeBipedSlot;
+    int imask = 1 << aeBipedSlot;
 
     if (abVal != 0)
     {
@@ -180,11 +180,17 @@ extern "C" void BGSBipedObjectForm_SetFillsBipedSlot(void* rcx, uint32_t aeBiped
 // @f4 0x140138af0  shared/formcomponents/BGSBipedObjectForm.cpp:153
 // Returns a pointer to a sub-object selected by the type byte. // src: reasoned name
 
+struct TESForm
+{
+    char pad0[0x1A];
+    unsigned char cFormType; // +0x1A
+};
+
 void* SelectSubObject(void* self)
 {
     void* pbiped = 0;
     if (self) {
-        unsigned int kind = *(unsigned char*)((char*)self + 0x1a);
+        unsigned int kind = ((TESForm*)self)->cFormType;
         switch (kind) {
         case 0x1d:
             pbiped = (char*)self + 0x1e0;

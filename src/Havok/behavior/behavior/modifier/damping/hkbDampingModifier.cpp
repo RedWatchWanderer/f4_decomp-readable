@@ -191,9 +191,9 @@ struct hkbDampingModifier
     uint8_t unk00[0x6c];
     uint32_t m_dampedValue;
     uint8_t unk70[0x10];
-    __m128 unk80;
-    __m128 unk90;
-    __m128 unka0;
+    __m128 m_dampedVector;
+    __m128 m_vecErrorSum;
+    __m128 m_vecPreviousError;
     uint64_t unkb0;
 };
 
@@ -201,9 +201,9 @@ void hkbDampingModifier_activate(hkbDampingModifier* object)
 {
     object->m_dampedValue = 0;
     object->unkb0 = 0;
-    object->unk80 = _mm_setzero_ps();
-    object->unk90 = _mm_setzero_ps();
-    object->unka0 = _mm_setzero_ps();
+    object->m_dampedVector = _mm_setzero_ps();
+    object->m_vecErrorSum = _mm_setzero_ps();
+    object->m_vecPreviousError = _mm_setzero_ps();
 }
 }   // namespace ns_hkbDampingModifier_activate
 

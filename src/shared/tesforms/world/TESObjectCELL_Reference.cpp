@@ -4213,7 +4213,7 @@ typedef bool (*QueuePredicate)(const QueueRecord* record, void* context);
 
 int32_t Find_QueuedAttachData(const PagedQueue* arObjectArena, void* arValue, QueuePredicate arFunctor)
 {
-    int32_t iretIndex = 0;
+    unsigned int iretIndex = 0;
     QueueIterator current = arObjectArena->Begin();
     const QueueIterator end = arObjectArena->End();
     for (; current != end; ++iretIndex, current.Advance())
@@ -5692,8 +5692,7 @@ void BSTScatterTableBase_dtor_BSTTuple_BSPointerHandle(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSTTuple_BSPointerHandle(entry, &entry->owner);
                 entry->data = 0;

@@ -1573,7 +1573,7 @@ struct KeyedObject {
 // src: reasoned name (index of the element whose key at +0x60 equals *key, in read order; -1 when absent)
 int SegmentedPointerArray_IndexOfKey(SegmentedPointerArray* array, const uint32_t* key)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = array->Begin();
     void** end = array->Normalize(array->writeCursor);
     void** current = it.current;

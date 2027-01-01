@@ -1689,7 +1689,7 @@ void NiBound_Merge(NiBound* self, const NiBound* other);
 
 void NiNode::UpdateSelectedDownwardPass(NiUpdateData& arData, unsigned int uFlags)
 {
-    char boldUpdateValue = (char)(arData.Flags & 1);
+    bool boldUpdateValue = (arData.Flags & 1);
     if ((unsigned char)(m_uFlags.Flags >> 3) & 1)
         arData.Flags |= 1;
     else
@@ -1701,7 +1701,7 @@ void NiNode::UpdateSelectedDownwardPass(NiUpdateData& arData, unsigned int uFlag
             controller->Update(&arData);
     }
 
-    if (boldUpdateValue != 0)
+    if (boldUpdateValue)
         arData.Flags |= 1;
     else
         arData.Flags &= ~1;
@@ -2220,12 +2220,10 @@ void NiNode_UpdateTransforms(NiNode* table, void* arData)
 {
     NiAVObject_UpdateTransforms(table);
 
-    uint32_t i = 0;
-    while (i < table->m_kChildren_m_usSize) {
+    for (uint32_t i = 0; i < table->m_kChildren_m_usSize; ++i) {
         NiAVObject* pchild = table->m_kChildren_m_pBase[i];
         if (pchild != 0)
             pchild->UpdateTransforms(arData);
-        i++;
     }
 }
 }   // namespace ns_NiNode_UpdateTransforms

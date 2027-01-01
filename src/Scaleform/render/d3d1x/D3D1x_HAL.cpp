@@ -2446,7 +2446,7 @@ struct MemoryHeap
 struct HAL
 {
     uint8_t pad0[0x28];
-    void* m28;
+    void* Matrices;
     void* m30;
     void* m38;
     uint8_t pad40[0x40];
@@ -2521,9 +2521,9 @@ void Scaleform_Render_HAL_dtor(HAL* apArg1)
     Scaleform_Render_RenderQueue_dtor(&apArg1->m80);
     (&apArg1->m30)[0] = &Scaleform_Render_ProfileViews_vftable;
     (&apArg1->m38)[0] = &Scaleform_Render_ProfileModifier_vftable;
-    if (apArg1->m28 != 0)
+    if (apArg1->Matrices != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m28);
+        Scaleform_RefCountImpl_Release(apArg1->Matrices);
     }
     Scaleform_RefCountImplCore_dtor(apArg1);
 }
@@ -9235,15 +9235,13 @@ void Scaleform_ArrayBase_PopBack_BlendStackEntry(Scaleform_ArrayBase* owner, uin
     if (removed > oldSize) {
         BlendStackEntry* element = &owner->Data_Data[oldSize];
         uint64_t count = removed - oldSize;
-        if (count != 0) {
-            do {
-                if (element != 0) {
-                    element->unk00 = 0;
-                    element->unk08 = 0;
-                    element->unk10 = 0;
-                }
-                ++element;
-            } while (--count != 0);
+        for (; count != 0; --count) {
+            if (element != 0) {
+                element->unk00 = 0;
+                element->unk08 = 0;
+                element->unk10 = 0;
+            }
+            ++element;
         }
     }
 }
@@ -9918,16 +9916,13 @@ void Scaleform_ArrayData_Resize_BlendStackEntry(Scaleform_ArrayData* array, uint
 
     if (newSize > oldSize) {
         BlendStackEntry* element = &array->Data[oldSize];
-        uint64_t remaining = newSize - oldSize;
-        if (remaining != 0) {
-            do {
-                if (element != 0) {
-                    element->pPrimitive = 0;
-                    element->pRenderTarget = 0;
-                    element->pLayerAlpha = 0;
-                }
-                ++element;
-            } while (--remaining != 0);
+        for (uint64_t remaining = newSize - oldSize; remaining != 0; --remaining) {
+            if (element != 0) {
+                element->pPrimitive = 0;
+                element->pRenderTarget = 0;
+                element->pLayerAlpha = 0;
+            }
+            ++element;
         }
     }
 }
@@ -11862,7 +11857,7 @@ struct MatrixState;
 struct HAL
 {
     uint8_t pad0[0x28];
-    MatrixState* m28; // +0x28
+    MatrixState* Matrices; // +0x28
 };
 
 struct MatrixState
@@ -11875,7 +11870,7 @@ struct MatrixState
 
 void Scaleform_Render_HAL_SetUserMatrix_D3D1x_HAL(HAL* apArg1)
 {
-    apArg1->m28->vf2();
+    apArg1->Matrices->vf2();
 }
 }   // namespace ns_Scaleform_Render_HAL_SetUserMatrix_D3D1x_HAL
 
@@ -11887,7 +11882,7 @@ struct MatrixState;
 struct HAL
 {
     uint8_t pad0[0x28];
-    MatrixState* m28; // +0x28
+    MatrixState* Matrices; // +0x28
 };
 
 struct MatrixState
@@ -11901,7 +11896,7 @@ struct MatrixState
 
 void Scaleform_Render_HAL_SetUserMatrix_D3D1x_HAL_2(HAL* apArg1)
 {
-    apArg1->m28->vf3();
+    apArg1->Matrices->vf3();
 }
 }   // namespace ns_Scaleform_Render_HAL_SetUserMatrix_D3D1x_HAL_2
 
@@ -12722,15 +12717,13 @@ struct HAL
 void HAL::destroyBlendStates()
 {
     ID3D11BlendState** slot = BlendStates;
-    uint64_t remaining = 0x29;
-    do
+    for (uint64_t remaining = 0x29; remaining != 0; --remaining)
     {
         ID3D11BlendState* entry = *slot;
         if (entry != 0)
             entry->Release();
         ++slot;
-        --remaining;
-    } while (remaining != 0);
+    }
 
     memset(BlendStates, 0, 0x148);
 }
@@ -13997,7 +13990,7 @@ struct PrimitiveBatch
 unsigned __int64 HAL::setVertexArray(PrimitiveBatch* pbatch, Object* pmeshBase)
 {
     void* pb;
-    int offset;
+    unsigned int offset;
     int value = pmeshBase->m68;
     Object5* value2 = pmeshBase->m60;
     ID3D11DeviceContext* value3 = this->pDeviceContext;

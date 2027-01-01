@@ -809,7 +809,7 @@ struct UnkCollection
     uint64_t unk98;
     uint64_t unkA0;
     UnkCollectionEntry unkA8; // 0xA8
-    uint32_t unkB0;            // 0xB0
+    uint32_t BusyList;            // 0xB0
 };
 
 void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(UnkCollection* object);
@@ -823,7 +823,7 @@ void* BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_ctor(Un
     object->unk60 = BSQueuedResourceCollection_vftable_BSModelDB_1_IEntryDB;
     object->unk88 = 0x80000000;
     BSTArrayBase_ctor((uint32_t*)&object->unkA8);
-    object->unkB0 = 0xffffffff;
+    object->BusyList = 0xffffffff;
 
     return object;
 }

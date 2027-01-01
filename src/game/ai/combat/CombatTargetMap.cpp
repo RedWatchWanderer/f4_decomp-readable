@@ -6068,8 +6068,7 @@ void BSTScatterTableBase_dtor_CombatTargetReservation(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_CombatTargetReservation(entry, &entry->owner);
                 entry->data = 0;
@@ -9457,7 +9456,7 @@ unsigned int BSTArray_CombatTargetArc_BSScrapArrayAllocator_Add(Object* apThis, 
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x18);
-	Elem2_8* ploc = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	CombatTargetArc* ploc = (CombatTargetArc*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
 	if (ploc)
 	{
 	ploc->u0 = amValue->u0;

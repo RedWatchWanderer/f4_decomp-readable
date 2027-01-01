@@ -2296,25 +2296,19 @@ void InitImagespaceLUT()
     MemoryManager::AutoScrapBuffer buffer(0x4000, 8);
 
     uint8_t* ppixels = (uint8_t*)buffer.pPtr;
-    uint32_t k = 0;
-    do
+    for (uint32_t k = 0; k <= 0xff; k += 0x11)
     {
-        uint32_t j = 0;
-        do
+        for (uint32_t j = 0; j <= 0xff; j += 0x11)
         {
-            uint32_t i = 0;
-            do
+            for (uint32_t i = 0; i <= 0xff; i += 0x11)
             {
                 *ppixels++ = (uint8_t)i;
                 *ppixels++ = (uint8_t)j;
                 *ppixels++ = (uint8_t)k;
                 *ppixels++ = 0xff;
-                i += 0x11;
-            } while (i <= 0xff);
-            j += 0x11;
-        } while (j <= 0xff);
-        k += 0x11;
-    } while (k <= 0xff);
+            }
+        }
+    }
 
     D3D11_SUBRESOURCE_DATA srd;
     srd.pSysMem = buffer.pPtr;

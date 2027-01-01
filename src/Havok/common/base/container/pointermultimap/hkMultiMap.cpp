@@ -544,12 +544,10 @@ int hkMultiMap_findNumEntries(const hkMultiMap* object, uint64_t firstKey, uint6
     uint32_t mask = object->m_hashMod;
     hkMultiMap_Pair* entries = object->m_elem;
     int count = 0;
-    uint32_t index = ((uint32_t)(firstKey >> 4) * 0x9e3779b1u) & mask;
-    while (entries[index].key != -1)
+    for (uint32_t index = ((uint32_t)(firstKey >> 4) * 0x9e3779b1u) & mask; entries[index].key != -1; index = (index + 1) & mask)
     {
         if (entries[index].key == firstKey && entries[index].val == val)
             ++count;
-        index = (index + 1) & mask;
     }
     return count;
 }

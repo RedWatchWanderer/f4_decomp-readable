@@ -119,7 +119,7 @@ struct hkArrayUtilBase {};
 
 struct CandidatePoseInfo
 {
-    __m128 unk00;
+    __m128 m_reference;
     __m128 unk10;
 };
 
@@ -138,7 +138,7 @@ void hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_pushBack(hkArrayBase_h
     CandidatePoseInfo* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
-        slot->unk00 = t->unk00;
+        slot->m_reference = t->m_reference;
         slot->unk10 = t->unk10;
     }
 
@@ -153,7 +153,7 @@ namespace ns_hkArray_pushBack_hkaPoseMatchingUtility {
 
 struct CandidatePoseInfo
 {
-    __m128 unk00;
+    __m128 m_reference;
     __m128 unk10;
 };
 
@@ -175,7 +175,7 @@ void hkArray_pushBack_hkaPoseMatchingUtility(hkArray_hkaPoseMatchingUtility_Cand
     CandidatePoseInfo* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
-        slot->unk00 = e->unk00;
+        slot->m_reference = e->m_reference;
         slot->unk10 = e->unk10;
     }
 

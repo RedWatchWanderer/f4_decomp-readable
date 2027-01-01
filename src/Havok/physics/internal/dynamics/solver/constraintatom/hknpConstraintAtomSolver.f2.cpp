@@ -238,7 +238,7 @@ void hknpConstraintAtomSolver::exportImpl(const hknpSimulationThreadContext* tl,
         const ImmediateId immId = header->m_immediateId;
         const unsigned char constraintAtomFlags = header->m_flags;
         const ConstraintId constraintId = header->m_constraintId;
-        unsigned int schemaIndex = 0;
+        int schemaIndex = 0;
         while (schemas < schemasEnd)
         {
             switch (*schemas)

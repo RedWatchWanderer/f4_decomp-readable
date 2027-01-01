@@ -26,7 +26,7 @@ struct MeshContent
 struct Type2_0
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
+	unsigned __int64 SizeMask;
 	char pad10[0x10];
 	unsigned __int64 a20[1];
 };
@@ -43,7 +43,7 @@ unsigned char Scaleform_HashSetBase_GetAlt_MeshCacheItem(Scaleform_HashSetBase* 
 	Type2_0* v0 = apThis->pTable;
 	if (v0)
 	{
-	unsigned __int64 r0 = Scaleform_HashSetBase_findIndexCore_MeshCacheItem(apThis, key, (unsigned __int64)key->HashKey & v0->u8);
+	unsigned __int64 r0 = Scaleform_HashSetBase_findIndexCore_MeshCacheItem(apThis, key, (unsigned __int64)key->HashKey & v0->SizeMask);
 	if ((__int64)r0 >= 0)
 	{
 	if (pval)

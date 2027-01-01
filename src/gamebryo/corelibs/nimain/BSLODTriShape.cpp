@@ -529,7 +529,7 @@ struct ValueTable
 
 int BSLODTriShape_GetStartIndex(const ValueTable* table, uint32_t aLodLevel)
 {
-    int uistartPrimitive = 0;
+    unsigned int uistartPrimitive = 0;
     if ((aLodLevel & 0x80) > 0)
     {
         uint32_t uiactiveindex = aLodLevel & ~0x80u;

@@ -778,7 +778,7 @@ void hkArrayBase_CellInfo_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAlloca
     buffer->unk08 = 0;
     if (count >= 0)
     {
-        uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
         alloc->bufFree(buffer->data, numBytes);
     }
     buffer->data = 0;

@@ -121,7 +121,7 @@ void NiSkinData::SaveBinary(NiStream& kStream)
     NiObject::SaveBinary(kStream);
     m_kRootParentToSkin.SaveBinary(kStream);
     kStream.m_pkOstr->Write(m_uiBones);
-    bool bBoneVertData = m_pkBoneData[0].m_pkBoneVertData != 0;
+    unsigned char bBoneVertData = m_pkBoneData[0].m_pkBoneVertData != 0;
     kStream.m_pkOstr->Write(bBoneVertData);
     for (unsigned int i = 0; i < m_uiBones; ++i)
     {

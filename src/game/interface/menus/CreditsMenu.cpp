@@ -95,7 +95,7 @@ struct EventHandler
 // events of type 5 it is 0, and other events return what IMenu_ProcessMessage returns.
 uint32_t EventHandler::CreditsMenu_ProcessMessage(InputEvent* arMessage)
 {
-	uint32_t eresult = UIMR_HANDLED;
+	UI_MESSAGE_RESULTS eresult = UIMR_HANDLED;
 	if (arMessage->eType != 5) {
 		return IMenu_ProcessMessage(this, arMessage);
 	}

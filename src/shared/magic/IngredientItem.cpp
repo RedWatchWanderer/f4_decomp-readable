@@ -402,7 +402,7 @@ extern int32_t IngredientItem_iIngredientUseEffectThreshold_uValue_str;
 
 int IngredientItem::AddIngredientUse(uint16_t asUses)
 {
-    int uilearnedEffect = -1;
+    unsigned int uilearnedEffect = 0xFFFFFFFF;
     gamedata_usPlayerUses += asUses;
     const int32_t ithresholdExcess = gamedata_usPlayerUses - IngredientItem_iIngredientUseEffectThreshold_uValue_str;
     if (ithresholdExcess >= 0)
@@ -1099,8 +1099,14 @@ void IngredientItem::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 }   // namespace ns_IngredientItem_Revert
 
 // @f4 0x140075c20  shared/magic/IngredientItem.cpp:413
+struct ActorValue
+{
+    char pad0[0x28];
+    void* pALCHEMY; // +0x28
+};
+
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
-void* IngredientItem_GetAssociatedSkill() { void* p = BSTSingletonImplicit_ActorValue_QInstance(); return *(void**)((char*)p + 0x28); }
+void* IngredientItem_GetAssociatedSkill() { void* p = BSTSingletonImplicit_ActorValue_QInstance(); return ((ActorValue*)p)->pALCHEMY; }
 
 // @f4 0x140075c70  shared/magic/IngredientItem.cpp:401
 namespace ns_IngredientItem_InitFromChunk {
@@ -1740,8 +1746,7 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_uint64_BSTSetKeyValuePolicy()
     if (pTable)
     {
         Entry* entry = pTable;
-        uint32_t count = uiSize;
-        while (count--)
+        for (uint32_t count = uiSize; count-- != 0;)
         {
             if (entry->pNext)
             {

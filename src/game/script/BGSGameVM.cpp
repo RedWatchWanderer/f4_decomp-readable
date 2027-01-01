@@ -1,5 +1,6 @@
 // Functions of game/script/BGSGameVM in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/loaded_cells.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <emmintrin.h>
@@ -4966,14 +4967,12 @@ const char* BSFixedString_QString(void* self);
 bool ValidateUserLogName(void* asLogName)
 {
     bool bretVal = true;
-    const char* s = BSFixedString_QString(asLogName);
-    while (*s && bretVal) {
+    for (const char* s = BSFixedString_QString(asLogName); *s && bretVal; ++s) {
         char ccurChar = *s;
         if (isalnum(ccurChar) || ccurChar == ' ' || ccurChar == '_')
             bretVal = true;
         else
             bretVal = false;
-        ++s;
     }
     return bretVal;
 }
@@ -6622,77 +6621,9 @@ int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
 // @f4 0x14137a230  shared/fileio/TES.h:728
 namespace ns_TES_ForEachLoadedReference_lambda_d9281a0a {
 // src: PC_PDB_2019 0x14137a230
-struct GridDistantArray;
-struct NiDirectionalLight;
 class lambda_d9281a0a2b23aa21a9e0a0f8519828da;
-typedef lambda_d9281a0a2b23aa21a9e0a0f8519828da LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
-using BSContainer::ForEachResult;
-class TESObjectCELL;
-class GridCellArray {
-public:
-    ForEachResult GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_d9281a0a(const ForEachReferenceFunc<LoadedRefFunc>& func, TESObjectCELL* apStartCell);
-};
-
-
-class TESObjectCELL : public TESForm, public TESFullName {
-public:
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-    ForEachResult TESObjectCELL_ForEachReference_lambda_d9281a0a(const LoadedRefFunc& func);
-};
-
-namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-
-class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
-public:
-    GridDistantArray* pGridDistantA;
-    GridCellArray* pGridCellA;
-    NiNode* pObjRoot;
-    NiNode* pLODLandRoot;
-    NiNode* pObjLODWaterRoot;
-    NiDirectionalLight* pObjLight;
-    NiFogProperty* pObjFog;
-    int iCurrentGridX;
-    int iCurrentGridY;
-    int iCurrentQueuedX;
-    int iCurrentQueuedY;
-    TESObjectCELL* pInteriorCell;
-
-    TESObjectCELL* GetSkyCell() const;
-    template<class F> ForEachResult ForEachLoadedReference(const F& arFunc, TESObjectCELL* apStartCell) const;
-};
-
-extern TES* tes;
-
-// src: PC_PDB_2019 0x14137a230
-template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc, TESObjectCELL* apStartCell) const
-{
-    ForEachResult result;
-    TESObjectCELL* interior = tes->pInteriorCell;
-    // Q14: End the grid callback's lifetime before visiting an individual cell.
-    {
-        ForEachReferenceFunc<LoadedRefFunc> func(arFunc);
-        if (interior)
-            goto visitInterior;
-        result = pGridCellA->GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_d9281a0a(func, apStartCell);
-    }
-    if (result == BSContainer::Continue) {
-        TESObjectCELL* sky = GetSkyCell();
-        if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
-            result = sky->TESObjectCELL_ForEachReference_lambda_d9281a0a(arFunc);
-    }
-    goto done;
-
-visitInterior:
-    result = interior->TESObjectCELL_ForEachReference_lambda_d9281a0a(arFunc);
-done:
-    return result;
-}
 }   // namespace ns_TES_ForEachLoadedReference_lambda_d9281a0a
+template BSContainer::ForEachResult loaded_cells::TES::ForEachLoadedReference(const ns_TES_ForEachLoadedReference_lambda_d9281a0a::lambda_d9281a0a2b23aa21a9e0a0f8519828da& arFunc, loaded_cells::TESObjectCELL* apStartCell) const;
 
 // @f4 0x14137a380  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSScript_BGSGameVM {
@@ -6939,8 +6870,7 @@ int BSTScatterTableBase_KillTable_BSTSmartPointer_BSScript_BoundScript(EntryTabl
     BSTScatterTableEntry* pentry = self->entries;
     if (pentry != nullptr)
     {
-        uint32_t uisize = self->count;
-        while (uisize--)
+        for (uint32_t uisize = self->count; uisize-- != 0;)
         {
             if (pentry->pNext != 0)
             {
@@ -7026,29 +6956,24 @@ void BSTScatterTableBase_KillTable_PackageFragments(BSTScatterTableBase* list, E
     BSTScatterTableEntry* pentry = list->pTable;
     if (pentry != 0)
     {
-        uint32_t uisize = list->uiSize;
-        if (uisize != 0)
+        for (uint32_t uisize = list->uiSize; uisize-- != 0;)
         {
-            do
+            if (pentry->pNext != 0)
             {
-                --uisize;
-                if (pentry->pNext != 0)
+                aFunctor(pentry, &pentry->Value);
+                GameScript_FragmentSystem_PackageFragments* holder = pentry->Value;
+                pentry->pNext = 0;
+                if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
                 {
-                    aFunctor(pentry, &pentry->Value);
-                    GameScript_FragmentSystem_PackageFragments* holder = pentry->Value;
-                    pentry->pNext = 0;
-                    if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
+                    GameScript_FragmentSystem_PackageFragments_dtor(holder);
+                    if (MemoryManager_Instance_uiinitFence != 2)
                     {
-                        GameScript_FragmentSystem_PackageFragments_dtor(holder);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                        {
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
+                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     }
+                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
                 }
-                ++pentry;
-            } while (uisize != 0);
+            }
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -7115,23 +7040,19 @@ static inline void HeapFree(void* memory) {
 void BSTScatterTableBase_KillTable_PerkFragments(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->Value);
-                    GameScript_FragmentSystem_PerkFragments* shared = pentry->Value;
-                    pentry->pNext = 0;
-                    if (shared) {
-                        if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
-                            BSTScatterTableBase_KillTable_Fragment(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_Fragment, true);
-                            HeapFree(shared);
-                        }
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                GameScript_FragmentSystem_PerkFragments* shared = pentry->Value;
+                pentry->pNext = 0;
+                if (shared) {
+                    if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
+                        BSTScatterTableBase_KillTable_Fragment(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_Fragment, true);
+                        HeapFree(shared);
                     }
                 }
-                ++pentry;
-            } while (uisize != 0);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             HeapFree(table->entries);
@@ -7190,23 +7111,19 @@ static inline void HeapFree(void* memory) {
 void BSTScatterTableBase_KillTable_QuestFragments(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->Value);
-                    QuestFragments* shared = pentry->Value;
-                    pentry->pNext = 0;
-                    if (shared) {
-                        if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
-                            BSTScatterTableBase_KillTable_QuestStageFragments(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_QuestStageFragments, true);
-                            HeapFree(shared);
-                        }
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                QuestFragments* shared = pentry->Value;
+                pentry->pNext = 0;
+                if (shared) {
+                    if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
+                        BSTScatterTableBase_KillTable_QuestStageFragments(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_QuestStageFragments, true);
+                        HeapFree(shared);
                     }
                 }
-                ++pentry;
-            } while (uisize != 0);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             HeapFree(table->entries);
@@ -7262,29 +7179,24 @@ void BSTScatterTableBase_KillTable_SceneFragments(BSTScatterTableBase* list, Ent
     BSTScatterTableEntry* pentry = list->pTable;
     if (pentry != 0)
     {
-        uint32_t uisize = list->uiSize;
-        if (uisize != 0)
+        for (uint32_t uisize = list->uiSize; uisize-- != 0;)
         {
-            do
+            if (pentry->pNext != 0)
             {
-                --uisize;
-                if (pentry->pNext != 0)
+                aFunctor(pentry, &pentry->Value);
+                GameScript_FragmentSystem_SceneFragments* holder = pentry->Value;
+                pentry->pNext = 0;
+                if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
                 {
-                    aFunctor(pentry, &pentry->Value);
-                    GameScript_FragmentSystem_SceneFragments* holder = pentry->Value;
-                    pentry->pNext = 0;
-                    if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
+                    GameScript_FragmentSystem_SceneFragments_dtor(holder);
+                    if (MemoryManager_Instance_uiinitFence != 2)
                     {
-                        GameScript_FragmentSystem_SceneFragments_dtor(holder);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                        {
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
+                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     }
+                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
                 }
-                ++pentry;
-            } while (uisize != 0);
+            }
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -7351,23 +7263,19 @@ static inline void HeapFree(void* memory) {
 void BSTScatterTableBase_KillTable_TerminalFragments(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->Value);
-                    GameScript_FragmentSystem_TerminalFragments* shared = pentry->Value;
-                    pentry->pNext = 0;
-                    if (shared) {
-                        if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
-                            BSTScatterTableBase_KillTable_Fragment(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_Fragment, true);
-                            HeapFree(shared);
-                        }
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                GameScript_FragmentSystem_TerminalFragments* shared = pentry->Value;
+                pentry->pNext = 0;
+                if (shared) {
+                    if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
+                        BSTScatterTableBase_KillTable_Fragment(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_Fragment, true);
+                        HeapFree(shared);
                     }
                 }
-                ++pentry;
-            } while (uisize != 0);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             HeapFree(table->entries);
@@ -7411,17 +7319,13 @@ void BSTScatterTableBase_KillTable_BSScript_ErrorLogger(BSTScatterTableBase* con
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -7685,21 +7589,16 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_UserLogDeleteFunctor(voi
     BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* pentry = pTable;
     if (pentry)
     {
-        uint32_t uisize = uiSize;
-        if (uisize)
+        for (uint32_t uisize = uiSize; uisize-- != 0;)
         {
-            do
+            if (pentry->pNext)
             {
-                --uisize;
-                if (pentry->pNext)
-                {
-                    if (pentry->Value)
-                        delete pentry->Value;
-                    pentry->pNext = 0;
-                    pentry->Key.~BSFixedString_dtor_();
-                }
-                ++pentry;
-            } while (uisize != 0);
+                if (pentry->Value)
+                    delete pentry->Value;
+                pentry->pNext = 0;
+                pentry->Key.~BSFixedString_dtor_();
+            }
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -10606,8 +10505,7 @@ void BSTScatterTableBase_dtor_BSScript_ErrorLogger(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -10662,8 +10560,7 @@ void BSTScatterTableBase_dtor_uint64_uint(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_uint64_uint(entry, &entry->owner);
                 entry->data = 0;
@@ -16504,7 +16401,7 @@ public:
     {
         long& initBarrier = BSTSingletonImplicit_ScriptFoundCallback_QInstance_initBarrier;
 
-        long witness = initBarrier;
+        unsigned int witness = initBarrier;
         if (witness != 2)
         {
             witness = _InterlockedCompareExchange(&initBarrier, 1, 0);

@@ -605,13 +605,9 @@ extern "C" bool BSPathingStreamRead_ReadNumericIDArray_BSScrapArrayAllocator(BSP
     uint32_t isize;
     reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(self->vtable[4])(self, &isize);
     BSTArray_unsigned_int_BSScrapArrayAllocator_SetSize(arRetArray, isize);
-    uint32_t i = 0;
-    if (isize > 0) {
-        do {
-            uint32_t* elem = arRetArray->pBuffer + i;
-            reinterpret_cast< ::BSPathingStreamRead*>(self)->DoReadNumericID(*reinterpret_cast<unsigned int*>(elem));
-            ++i;
-        } while (i < isize);
+    for (uint32_t i = 0; i < isize; ++i) {
+        uint32_t* elem = arRetArray->pBuffer + i;
+        reinterpret_cast< ::BSPathingStreamRead*>(self)->DoReadNumericID(*reinterpret_cast<unsigned int*>(elem));
     }
     return true;
 }
@@ -1057,13 +1053,9 @@ extern "C" bool BSPathingStream_Trait_Read_BSPathingDoor(BSPathingStreamRead* se
     uint32_t isize;
     self->DoRead(isize);
     BSTArray_SetSize_BSPathingDoor(arRetVal, isize);
-    uint32_t i = 0;
-    if (isize > 0) {
-        do {
-            void** data = arRetVal->pBuffer;
-            BSTPathingFactoryManager_Read_BSPathingDoor(self, &data[i]);
-            ++i;
-        } while (i < isize);
+    for (uint32_t i = 0; i < isize; ++i) {
+        void** data = arRetVal->pBuffer;
+        BSTPathingFactoryManager_Read_BSPathingDoor(self, &data[i]);
     }
     return true;
 }

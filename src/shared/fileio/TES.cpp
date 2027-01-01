@@ -1,5 +1,7 @@
 // Functions of shared/fileio/TES in the original source (src: PDB 1.10.155).
 #include <float.h>
+#include "layout/TESWorldSpace.h"
+#include "shared/loaded_cells.h"
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "NiPoint3.h"
@@ -734,7 +736,7 @@ void TES::ResizeGrid(unsigned int aiNewGridSize) throw()
 
         GridArray_SetCenter(pnewGrid, tes->pGridCellA->iCenterX, tes->pGridCellA->iCenterY);
 
-        unsigned int inewOffset;
+        int inewOffset;
         unsigned int v10;
         if (ioldGridSize < aiNewGridSize)
         {
@@ -846,7 +848,7 @@ void TES::TES_UpdateCellAnimations(TaskQueue* apJobList)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     ScrapHeap_SetKeepPages(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer));
 
-    void* pcell = pInteriorCell;
+    TESObjectCELL* pcell = pInteriorCell;
     if (pcell)
     {
         BSWindModifier_SetWind(0.0f, 0.0f);
@@ -3627,7 +3629,7 @@ extern "C" void* TESObjectCELL_GetbhkWorld(void* self);
 
 extern "C" void TES_ToggleCollision()
 {
-    uint8_t bcol = (TES_bCollisionDisable == 0) ? 1 : 0;
+    bool bcol = (TES_bCollisionDisable == 0) ? true : false;
     TES_bCollisionDisable = bcol;
     void* rax = tes;
     void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x58);
@@ -3638,7 +3640,7 @@ extern "C" void TES_ToggleCollision()
         rcx = *reinterpret_cast<void**>(p);
     }
     if (rcx != nullptr) {
-        uint8_t al = (bcol == 0) ? 1 : 0;
+        uint8_t al = (!bcol) ? 1 : 0;
         *(reinterpret_cast<uint8_t*>(rcx) + 0x172) = al;
     }
 }
@@ -4803,14 +4805,12 @@ extern AllocatorNode* pAllOptimizationData;
 
 void TES_ClearOptimizationData()
 {
-    AllocatorNode* pcurr = pAllOptimizationData;
-    while (pcurr)
+    for (AllocatorNode* pcurr = pAllOptimizationData; pcurr; pcurr = pcurr->pNext)
     {
         uint32_t zero = 0;
         pcurr->pGetLandTexLastTex = reinterpret_cast<void*>(zero);
         pcurr->iGetLandTexLastX = 0x7fffffff;
         pcurr->iGetLandTexLastY = 0x7fffffff;
-        pcurr = pcurr->pNext;
     }
 }
 }   // namespace ns_TES_ClearOptimizationData
@@ -9577,9 +9577,10 @@ struct NiFogProperty;
 class GatherQueuedRefFunctor;
 typedef GatherQueuedRefFunctor LoadedRefFunc;
 
+class TESObjectCELL;
 class TESWorldSpace {
 public:
-    class TESObjectCELL* GetSkyCell();
+    TESObjectCELL* GetSkyCell();
 };
 namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 using BSContainer::ForEachResult;
@@ -9752,102 +9753,23 @@ BSContainer::ForEachResult TES::ForEachLoadedCell(
 }   // namespace ns_TES_ForEachLoadedCell_lambda_1476e22c
 
 // @f4 0x140103b20  shared/fileio/TES.h:728
-namespace ns_TES_ForEachLoadedReference_GatherQueuedRefFunctor {
-struct GridDistantArray;
-struct NiNode;
-struct NiDirectionalLight;
-struct NiFogProperty;
-class GatherQueuedRefFunctor;
-typedef GatherQueuedRefFunctor LoadedRefFunc;
-
-class TESWorldSpace {
-public:
-    class TESObjectCELL* GetSkyCell();
-};
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
-using BSContainer::ForEachResult;
-class TESObjectCELL;
-class GridCellArray {
-public:
-    ForEachResult ForEachAttachedCell(const ForEachReferenceFunc<LoadedRefFunc>& func);
-};
-
-class TESFileArray;
-struct TESForm {
-    virtual ~TESForm();
-    TESFileArray* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-};
-
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
-
-class TESObjectCELL : public TESForm, public TESFullName {
-public:
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-    ForEachResult ForEachReference(const GatherQueuedRefFunctor& func);
-};
-
-namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-class PositionPlayerEvent;
-template<class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
-
-class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
-public:
-    GridDistantArray* pGridDistantA;
-    GridCellArray* pGridCellA;
-    NiNode* pObjRoot;
-    NiNode* pLODLandRoot;
-    NiNode* pObjLODWaterRoot;
-    NiDirectionalLight* pObjLight;
-    NiFogProperty* pObjFog;
-    int iCurrentGridX;
-    int iCurrentGridY;
-    int iCurrentQueuedX;
-    int iCurrentQueuedY;
-    TESObjectCELL* pInteriorCell;
-    char pad60[0xd8 - 0x60];
-    TESWorldSpace* pWorldSpace;
-
-    template<class F> ForEachResult ForEachLoadedReference(const F& arFunc, TESObjectCELL* apStartCell) const;
-    template<class F> ForEachResult ForEachLoadedCell(const F& arFunc, TESObjectCELL* apStartCell) const;
-};
-
-extern TES* tes;
-
-// src: PC_PDB_2019 0x140103b20
-template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc, TESObjectCELL* apStartCell) const
+namespace loaded_cells {
+// Defined in this file, so the function below has it inline.
+class TESWorldSpace : public layout::TESWorldSpace
 {
-    ForEachResult result;
-    TESObjectCELL* interior = tes->pInteriorCell;
-    {
-        ForEachReferenceFunc<LoadedRefFunc> func(arFunc);
-        if (interior)
-            goto visitInterior;
-        GridCellArray* pGrid = pGridCellA;
-        result = pGrid->ForEachAttachedCell(func);
-    }
-    if (result == BSContainer::Continue) {
-        TESObjectCELL* sky = pWorldSpace ? pWorldSpace->GetSkyCell() : 0;
-        if (sky && sky->cCellState == 8)
-            result = sky->ForEachReference(arFunc);
-    }
-    goto done;
-
-visitInterior:
-    result = interior->ForEachReference(arFunc);
-done:
-    return result;
+public:
+    TESObjectCELL* GetSkyCell();
+};
+inline TESObjectCELL* TES::GetSkyCell() const
+{
+    return pWorldSpace ? static_cast<TESWorldSpace*>(pWorldSpace)->GetSkyCell() : nullptr;
 }
+}   // namespace loaded_cells
+namespace ns_TES_ForEachLoadedReference_GatherQueuedRefFunctor {
+// src: PC_PDB_2019 0x140103b20
+class GatherQueuedRefFunctor;
 }   // namespace ns_TES_ForEachLoadedReference_GatherQueuedRefFunctor
+template BSContainer::ForEachResult loaded_cells::TES::ForEachLoadedReference(const ns_TES_ForEachLoadedReference_GatherQueuedRefFunctor::GatherQueuedRefFunctor& arFunc, loaded_cells::TESObjectCELL* apStartCell) const;
 
 // @f4 0x140103bc0  shared/fileio/TES.h:833
 namespace ns_TES_ForEachLoadedReferenceWithinRadius_FilterReferencesForAllKeywordsOfSet_CollectReferences {

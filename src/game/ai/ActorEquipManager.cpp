@@ -1118,7 +1118,7 @@ void ActorEquipManager_RestoreLastOneHandItem(__int64 self, Actor* apEquipper, l
     TESForm* v1058;
     Actor* v1059;
     unsigned int v1060;
-    unsigned int iitemCount;
+    int iitemCount;
     layout::BGSObjectInstance* v1074;
     Actor* v1075;
     unsigned int uistack;
@@ -1159,7 +1159,7 @@ void ActorEquipManager_RestoreLastOneHandItem(__int64 self, Actor* apEquipper, l
                     v1058 = v1009->pObject;
                     v1059 = v1006;
                     v1060 = (unsigned int)(bequipped);
-                    iitemCount = (int)TESObjectREFR_GetInventoryObjectCount((__int64)(v1059), (__int64)(v1058));
+                    iitemCount = TESObjectREFR_GetInventoryObjectCount((__int64)(v1059), (__int64)(v1058));
                     if ((int)(iitemCount) > (int)0) {
                         if ((unsigned char)(v1060) != (unsigned char)0) {
                             if ((int)(iitemCount) <= (int)1) goto LocalL;

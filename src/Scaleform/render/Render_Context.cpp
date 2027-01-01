@@ -801,7 +801,7 @@ struct SecondNode
     SecondNode* unk00;
     SecondNode* unk08;
     uint64_t unk10;
-    SecondNode* unk18;
+    SecondNode* pOlderSnapshotPage;
     SecondNode* unk20;
 };
 
@@ -893,9 +893,9 @@ void Scaleform_Render_ContextImpl_Snapshot_dtor(Snapshot* object)
                 node->unk00 = reinterpret_cast<SecondNode*>(static_cast<uintptr_t>(-1));
                 node->unk08 = reinterpret_cast<SecondNode*>(static_cast<uintptr_t>(-1));
                 if (nextLink)
-                    nextLink->unk18 = node->unk18;
-                if (node->unk18)
-                    node->unk18->unk20 = node->unk20;
+                    nextLink->pOlderSnapshotPage = node->pOlderSnapshotPage;
+                if (node->pOlderSnapshotPage)
+                    node->pOlderSnapshotPage->unk20 = node->unk20;
                 (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(node);
             } while (head->unk08 != head);
         }

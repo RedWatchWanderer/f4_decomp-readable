@@ -2562,21 +2562,21 @@ namespace ns_ParseColorHelper {
 
 float ParseColorHelper(const uint8_t* apColorDef)
 {
-    uint8_t ones = apColorDef[1];
+    char ones = apColorDef[1];
     if ((uint8_t)(ones - 'A') <= 5)
-        ones = (uint8_t)(ones + 0xC9);
+        ones = (ones + 0xC9);
     else if ((uint8_t)(ones - 'a') <= 5)
-        ones = (uint8_t)(ones + 0xA9);
+        ones = (ones + 0xA9);
     else
-        ones = (uint8_t)(ones + 0xD0);
+        ones = (ones + 0xD0);
 
-    uint8_t sixteens = apColorDef[0];
+    char sixteens = apColorDef[0];
     if ((uint8_t)(sixteens - 'A') <= 5)
-        sixteens = (uint8_t)(sixteens + 0xC9);
+        sixteens = (sixteens + 0xC9);
     else if ((uint8_t)(sixteens - 'a') <= 5)
-        sixteens = (uint8_t)(sixteens + 0xA9);
+        sixteens = (sixteens + 0xA9);
     else
-        sixteens = (uint8_t)(sixteens + 0xD0);
+        sixteens = (sixteens + 0xD0);
 
     int value = ((int8_t)sixteens << 4) + (int8_t)ones;
     return (float)value * 0.003921569f;
@@ -4390,8 +4390,7 @@ struct BSStreamer_BaseT_BSStreamer_ScrapAllocator
 extern "C" BSStreamer_BaseT_BSStreamer_ScrapAllocator* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiColor(BSStreamer_BaseT_BSStreamer_ScrapAllocator* self, const uint8_t* aValue)
 {
     const uint8_t* p = aValue + 2;
-    uint64_t count = 2;
-    do
+    for (uint64_t count = 2; count != 0; --count)
     {
         self->pLoc[0] = p[-2];
         ++self->pLoc;
@@ -4406,8 +4405,7 @@ extern "C" BSStreamer_BaseT_BSStreamer_ScrapAllocator* BSStreamer_BaseT_BSStream
         self->pLoc[0] = p[3];
         ++self->pLoc;
         p += 6;
-        --count;
-    } while (count != 0);
+    }
     return self;
 }
 }   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiColor

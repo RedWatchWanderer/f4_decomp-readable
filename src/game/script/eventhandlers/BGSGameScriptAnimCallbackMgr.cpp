@@ -3728,29 +3728,24 @@ void BSTScatterTableBase_KillTable_AnimationEventCallback(BSTScatterTableBase* l
     BSTScatterTableEntry* pentry = list->pTable;
     if (pentry != 0)
     {
-        uint32_t uisize = list->uiSize;
-        if (uisize != 0)
+        for (uint32_t uisize = list->uiSize; uisize-- != 0;)
         {
-            do
+            if (pentry->pNext != 0)
             {
-                --uisize;
-                if (pentry->pNext != 0)
+                aFunctor(pentry, &pentry->Value);
+                AnimationEventCallback* holder = pentry->Value;
+                pentry->pNext = 0;
+                if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
                 {
-                    aFunctor(pentry, &pentry->Value);
-                    AnimationEventCallback* holder = pentry->Value;
-                    pentry->pNext = 0;
-                    if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
+                    GameScript_Internal_AnimationEventCallback_dtor(holder);
+                    if (MemoryManager_Instance_uiinitFence != 2)
                     {
-                        GameScript_Internal_AnimationEventCallback_dtor(holder);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                        {
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
+                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     }
+                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
                 }
-                ++pentry;
-            } while (uisize != 0);
+            }
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -3815,8 +3810,7 @@ int BSTScatterTableBase_KillTable_CallbackList(BSTScatterTableBase* self, EntryR
     BSTScatterTableEntry* pentry = self->pTable;
     if (pentry != nullptr)
     {
-        uint32_t uisize = self->uiSize;
-        while (uisize--)
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;)
         {
             if (pentry->pNext != 0)
             {

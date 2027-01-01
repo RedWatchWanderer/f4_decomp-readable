@@ -496,10 +496,10 @@ unsigned int BSScript::Object::DecRef()
         }
         else
         {
-            long uiresult = uioldValue - 1;
+            unsigned int uiresult = uioldValue - 1;
             if (_InterlockedCompareExchange(&uiRefCountAndHandleLock, uiresult, uioldValue) == uioldValue)
             {
-                return static_cast<unsigned int>(uiresult);
+                return uiresult;
             }
         }
     }
@@ -969,7 +969,7 @@ struct Walker {
 
 int BSScript_Object_CountRefsToRef(Walker* self, void* auiRef, void* arCountedRefs, uint32_t auiRecursionLeft)
 {
-    int uirefsToRef = 0;
+    unsigned int uirefsToRef = 0;
     if ((self->enabled & 1) && auiRecursionLeft != 0) {
         if (self == auiRef || self->tag == BSScript_Object_pHandlePolicy->EmptyHandle()) {
             int n = BSScript_ObjectTypeInfo_GetVariableCount(self->source);

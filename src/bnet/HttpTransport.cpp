@@ -109,62 +109,6 @@ bnet_HttpTransport_ctor::HttpTransport::HttpTransport(ClientPtr* a2, Src3* a3, O
     vt[8](p, ptr);
 }
 
-// @f4 0x1426b6ce0
-namespace ns_bnet_HttpTransport_dtor {
-extern char bnet_HttpTransport_vftable_Job[],bnet_HttpTransport_vftable_Observable[],bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_vftable[],bnet_impl_AsyncOperation_vftable[];
-extern void bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_Destroy(void*);
-extern void bnet_Job_dtor(void*);
-struct TransportState {unsigned __int64 field00,field08,field10,field18,field20; long active;};
-extern TransportState* bnet_HttpTransport_GetDataMapHeap(void*);
-struct JobStorage {void* vtable; unsigned __int64 field08,field10; ~JobStorage(){bnet_Job_dtor(this);}};
-struct AsyncStorage {void* vtable; ~AsyncStorage(){vtable=bnet_impl_AsyncOperation_vftable;}};
-struct ObservableStorage:AsyncStorage {unsigned __int64 field08,field10,field18,field20; ~ObservableStorage(){vtable=bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_vftable;bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_Destroy(this);}};
-struct ActiveFlag {bool active; ~ActiveFlag(){if(active)active=false;}};
-struct CallbackHandle {void* pointer; void(*destroy)(void*); ~CallbackHandle(){if(destroy)destroy(pointer);pointer=0;}};
-class bnet_HttpTransport_dtor:public JobStorage {public:ObservableStorage operation; unsigned field40; ActiveFlag observerActive; CallbackHandle callback; unsigned __int64 field58; bool registered; unsigned __int64 field68; ActiveFlag requestActive; ~bnet_HttpTransport_dtor();};
-// src: RTTI HttpTransport destructor, 0x1426b6ce0
-bnet_HttpTransport_dtor::~bnet_HttpTransport_dtor(){vtable=bnet_HttpTransport_vftable_Job;operation.vtable=bnet_HttpTransport_vftable_Observable;if(registered){_InterlockedExchange(&bnet_HttpTransport_GetDataMapHeap(this)->active,0);registered=false;}}
-}   // namespace ns_bnet_HttpTransport_dtor
-
-// @f4 0x1426b7200
-namespace ns_bnet_HttpTransport_CheckAcquireDataMapHeap {
-// Tries to take the shared lock (state from bnet_HttpTransport_GetDataMapHeap, flag at +0x28) once: on success the state records the
-// current holder (+0x20 = +0x10). Returns whether this object holds it (remembered at +0x60). Real names unknown.
-
-struct SharedState
-{
-    bool TryLock() { return _InterlockedExchange(&locked, 1) == 0; }
-
-    char unk00[0x10];
-    void* current;        // 10
-    char unk18[0x20 - 0x18];
-    void* holder;         // 20
-    long locked;          // 28
-};
-
-SharedState* bnet_HttpTransport_GetDataMapHeap();
-
-struct Locker
-{
-    bool TryAcquire();
-
-    char unk00[0x60];
-    bool acquired;   // 60
-};
-
-bool Locker::TryAcquire()
-{
-    if (!acquired) {
-        acquired = bnet_HttpTransport_GetDataMapHeap()->TryLock();
-        if (acquired) {
-            SharedState* state = bnet_HttpTransport_GetDataMapHeap();
-            state->holder = state->current;
-        }
-    }
-    return acquired;
-}
-}   // namespace ns_bnet_HttpTransport_CheckAcquireDataMapHeap
-
 // @f4 0x1426b7cf0
 struct Source
 {
@@ -238,23 +182,6 @@ extern "C" void* bnet_HttpTransport_OnCompleted(Cls* self, Cls_arg** arg)
     return reinterpret_cast<void*(*)(void*)>(vtbl5[1])(obj4);
 }
 }   // namespace ns_bnet_HttpTransport_OnCompleted
-
-// @f4 0x1426b8390
-namespace ns_bnet_HttpTransport_ReleaseDataMapHeap {
-uint64_t bnet_HttpTransport_GetDataMapHeap();
-
-void bnet_HttpTransport_ReleaseDataMapHeap(uint64_t arg1)
-{
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x60);
-    if (value1 == 0) {
-        return;
-    }
-    const uint64_t callResult1 = bnet_HttpTransport_GetDataMapHeap();
-    reinterpret_cast<std::atomic<uint32_t>*>(callResult1 + 0x28)->exchange(0);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x60) = 0;
-    return;
-}
-}   // namespace ns_bnet_HttpTransport_ReleaseDataMapHeap
 
 // @f4 0x1426d8b50
 namespace ns_bnet_HttpTransport_Cancel {

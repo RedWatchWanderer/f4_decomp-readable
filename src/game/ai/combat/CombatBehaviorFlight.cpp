@@ -582,6 +582,12 @@ void CombatBehaviorOrbit::CombatBehaviorOrbit_LoadGame(BGSLoadFormBuffer* apLoad
 
 // @f4 0x141150c10  game/ai/combat/CombatBehaviorFlight.cpp:630
 namespace ns_CombatBehaviorGroundAttack_SaveGame {
+struct CombatBehaviorGroundAttack
+{
+    char pad0[0x8];
+    void* spDisableActionController; // +0x8
+};
+
 class BGSSaveFormBuffer;
 class CombatBehaviorGroundAttack;
 void AITimer_SaveGame(void*, void*);
@@ -590,7 +596,7 @@ void CombatObjectT_Save_CombatObject(void*, void*);
 void CombatBehaviorGroundAttack_SaveGame(void* apArg1, void* apSaveGameBuffer)
 {
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(apArg1));
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apArg1) + 8));
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, ((CombatBehaviorGroundAttack*)apArg1)->spDisableActionController);
     AITimer_SaveGame(reinterpret_cast<uint8_t*>(apArg1) + 0x10, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorGroundAttack_SaveGame

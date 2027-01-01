@@ -1049,16 +1049,12 @@ struct BSGeometrySegmentData_EnableAllSegments_Struct {
 
 extern "C" void BSGeometrySegmentData_EnableAllSegments(BSGeometrySegmentData_EnableAllSegments_Struct* self)
 {
-    uint32_t uiarrayIndex = 0;
-    if (self->uiTotalNumSegments > 0) {
-        do {
-            uint8_t* entry = reinterpret_cast<uint8_t*>(self->pSegments) + static_cast<uint64_t>(uiarrayIndex) * 0x14;
-            if (entry[0x10] >= 1) {
-                entry[0x10] = 0;
-                self->bSegmentsChanged = 1;
-            }
-            ++uiarrayIndex;
-        } while (uiarrayIndex < self->uiTotalNumSegments);
+    for (uint32_t uiarrayIndex = 0; uiarrayIndex < self->uiTotalNumSegments; ++uiarrayIndex) {
+        uint8_t* entry = reinterpret_cast<uint8_t*>(self->pSegments) + static_cast<uint64_t>(uiarrayIndex) * 0x14;
+        if (entry[0x10] >= 1) {
+            entry[0x10] = 0;
+            self->bSegmentsChanged = 1;
+        }
     }
 }
 

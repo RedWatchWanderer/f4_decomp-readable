@@ -41,20 +41,20 @@ struct NiLight
 struct Object2
 {
     uint8_t pad0[0x120];
-    int m120;
-    int m124;
-    int m128;
-    int m12c;
-    int m130;
-    int m134;
-    int m138;
-    int m13c;
-    int m140;
-    int m144;
+    int m_kAmb_r;
+    int m_kAmb_g;
+    int m_kAmb_b;
+    int m_kDiff_r;
+    int m_kDiff_g;
+    int m_kDiff_b;
+    int m_kSpec_r;
+    int m_kSpec_g;
+    int m_kSpec_b;
+    int m_fDimmer;
     uint8_t pad148[0x8];
-    int m150;
-    int m154;
-    int m158;
+    int ModelBound_m_kCenter_x;
+    int ModelBound_m_kCenter_y;
+    int ModelBound_m_kCenter_z;
     float m15c;
 };
 
@@ -63,20 +63,20 @@ void NiAVObject_CopyMembers(void*, void*);
 void NiLight::CopyMembers(Object2* pDest)
 {
     NiAVObject_CopyMembers(this, pDest);
-    pDest->m144 = m_fDimmer;
-    pDest->m120 = m_kAmb_r;
-    pDest->m124 = m_kAmb_g;
-    pDest->m128 = m_kAmb_b;
-    pDest->m12c = m_kDiff_r;
-    pDest->m130 = m_kDiff_g;
-    pDest->m134 = m_kDiff_b;
-    pDest->m138 = m_kSpec_r;
-    pDest->m13c = m_kSpec_g;
-    pDest->m140 = m_kSpec_b;
+    pDest->m_fDimmer = m_fDimmer;
+    pDest->m_kAmb_r = m_kAmb_r;
+    pDest->m_kAmb_g = m_kAmb_g;
+    pDest->m_kAmb_b = m_kAmb_b;
+    pDest->m_kDiff_r = m_kDiff_r;
+    pDest->m_kDiff_g = m_kDiff_g;
+    pDest->m_kDiff_b = m_kDiff_b;
+    pDest->m_kSpec_r = m_kSpec_r;
+    pDest->m_kSpec_g = m_kSpec_g;
+    pDest->m_kSpec_b = m_kSpec_b;
     float value = ModelBound_m_fRadius;
-    pDest->m150 = ModelBound_m_kCenter_x;
-    pDest->m154 = ModelBound_m_kCenter_y;
-    pDest->m158 = ModelBound_m_kCenter_z;
+    pDest->ModelBound_m_kCenter_x = ModelBound_m_kCenter_x;
+    pDest->ModelBound_m_kCenter_y = ModelBound_m_kCenter_y;
+    pDest->ModelBound_m_kCenter_z = ModelBound_m_kCenter_z;
     (&pDest->m15c)[0] = value;
 }
 }   // namespace ns_NiLight_CopyMembers

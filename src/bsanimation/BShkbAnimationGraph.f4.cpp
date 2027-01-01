@@ -5048,11 +5048,11 @@ bool ReplaceRagdoll(hkbCharacter &arCharacterInstance, NiAVObject &arRoot,
                     } else {
                         if (table.capacity - table.freeCount > 0) {
                             if (!pragdollSystem->HasObject(hkbnpRagdollSkeletonRemapDataClass_sInstance)) {
-                                auto *premapData = new hkbnpRagdollSkeletonRemapData(ragdollSkeletonRemap);
+                                hkbnpRagdollSkeletonRemapData *premapData = new hkbnpRagdollSkeletonRemapData(ragdollSkeletonRemap);
                                 pragdollSystem->AccessSystemData()->m_referencedObjects.pushBack(premapData);
                                 hkReferencedObject_removeReference(premapData);
                             }
-                            auto *pnewRagdollToAnimMap = new hkaSkeletonMapper(mapper->m_mapping);
+                            hkaSkeletonMapper *pnewRagdollToAnimMap = new hkaSkeletonMapper(mapper->m_mapping);
                             pnewRagdollToAnimMap->m_mapping.m_skeletonA = pragdollSystem->GetSkeleton();
                             for (auto &mapping : pnewRagdollToAnimMap->m_mapping.m_simpleMappings)
                                 table.Remap(mapping.m_boneA);
@@ -5062,7 +5062,7 @@ bool ReplaceRagdoll(hkbCharacter &arCharacterInstance, NiAVObject &arRoot,
                             }
                             arCharacterInstance.m_setup->m_ragdollToAnimationSkeletonMapper
                                 .setAndDontIncrementRefCount(pnewRagdollToAnimMap);
-                            auto *pnewAnimToRagdollMap = new hkaSkeletonMapper(
+                            hkaSkeletonMapper *pnewAnimToRagdollMap = new hkaSkeletonMapper(
                                 arCharacterInstance.m_setup->m_animationToRagdollSkeletonMapper->m_mapping);
                             pnewAnimToRagdollMap->m_mapping.m_skeletonB = pragdollSystem->GetSkeleton();
                             for (auto &mapping : pnewAnimToRagdollMap->m_mapping.m_simpleMappings)
@@ -5075,7 +5075,7 @@ bool ReplaceRagdoll(hkbCharacter &arCharacterInstance, NiAVObject &arRoot,
                                 .setAndDontIncrementRefCount(pnewAnimToRagdollMap);
                         }
                         if (!pragdollSystem->HasObject(hkbnpRagdollScaledSkeletonClass_sInstance)) {
-                            auto *pscaledRagdollData = new hkbnpRagdollScaledSkeleton(fHk2BSScaleSC_BShkbAnimationGraph);
+                            hkbnpRagdollScaledSkeleton *pscaledRagdollData = new hkbnpRagdollScaledSkeleton(fHk2BSScaleSC_BShkbAnimationGraph);
                             pragdollSystem->AccessSystemData()->m_referencedObjects.pushBack(pscaledRagdollData);
                             pscaledRagdollData->removeReference();
                             const hkaSkeleton *pragdollSkel = pragdollSystem->GetSkeleton();
@@ -5104,7 +5104,7 @@ bool ReplaceRagdoll(hkbCharacter &arCharacterInstance, NiAVObject &arRoot,
                         current->setRigidBodyDisabled(bodyId, (body.m_collisionFilterInfo & 0x4000) != 0);
                     }
                     MarkRagdoll mark = {pragdollSystem};
-                    unsigned i = 0;
+                    int i = 0;
                     int result = 0;
                     NiAVObject *object = &arRoot;
                     if (object) {

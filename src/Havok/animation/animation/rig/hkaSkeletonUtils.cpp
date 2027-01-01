@@ -586,11 +586,9 @@ public:
 // src: PC_PDB_2019 0x141886f40
 void hkaSkeletonUtils::getAncestors(const hkaSkeleton& skeleton, short startBone, hkArray<short, hkContainerHeapAllocator>& bonesOut)
 {
-    short parent = skeleton.m_parentIndices.m_data[startBone];
-    while (parent != -1)
+    for (short parent = skeleton.m_parentIndices.m_data[startBone]; parent != -1; parent = skeleton.m_parentIndices.m_data[parent])
     {
         bonesOut.pushBack(parent);
-        parent = skeleton.m_parentIndices.m_data[parent];
     }
 }
 }   // namespace ns_hkaSkeletonUtils_getAncestors

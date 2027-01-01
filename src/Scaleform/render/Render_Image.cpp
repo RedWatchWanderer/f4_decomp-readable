@@ -2772,7 +2772,7 @@ struct Image;
 struct SubImage
 {
     uint8_t pad0[0x28];
-    Image* m28; // +0x28
+    Image* pImage; // +0x28
 };
 
 struct Image
@@ -2791,7 +2791,7 @@ struct Image
 
 void Scaleform_Render_SubImage_Decode(SubImage* apArg1)
 {
-    apArg1->m28->Decode();
+    apArg1->pImage->Decode();
 }
 }   // namespace ns_Scaleform_Render_SubImage_Decode
 
@@ -4568,19 +4568,19 @@ struct Scaleform_Render_SubImage
 
 struct Scaleform_Render_Rect_unsigned_long
 {
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
-    int mc; // +0xc
+    unsigned long x1; // +0x0
+    unsigned long y1; // +0x4
+    unsigned long x2; // +0x8
+    unsigned long y2; // +0xc
 };
 
 
 Scaleform_Render_Rect_unsigned_long* Scaleform_Render_SubImage_GetRect(Scaleform_Render_SubImage* apArg1, Scaleform_Render_Rect_unsigned_long* apArg2)
 {
-    apArg2->m0 = apArg1->SubRect_x1;
-    apArg2->m4 = apArg1->SubRect_y1;
-    apArg2->m8 = apArg1->SubRect_x2;
-    apArg2->mc = apArg1->SubRect_y2;
+    apArg2->x1 = apArg1->SubRect_x1;
+    apArg2->y1 = apArg1->SubRect_y1;
+    apArg2->x2 = apArg1->SubRect_x2;
+    apArg2->y2 = apArg1->SubRect_y2;
     return apArg2;
 }
 }   // namespace ns_Scaleform_Render_SubImage_GetRect
@@ -5928,7 +5928,7 @@ struct Texture;
 struct TextureImage
 {
     uint8_t pad0[0x10];
-    Texture* m10; // +0x10
+    Texture* pTexture; // +0x10
 };
 
 struct Texture
@@ -5952,7 +5952,7 @@ struct Texture
 
 void Scaleform_Render_TextureImage_Map(TextureImage* apArg1)
 {
-    apArg1->m10->vf13();
+    apArg1->pTexture->vf13();
 }
 }   // namespace ns_Scaleform_Render_TextureImage_Map
 
@@ -7590,7 +7590,7 @@ struct Texture;
 struct MappedTextureBase
 {
     uint8_t pad0[0x8];
-    Texture* m8; // +0x8
+    Texture* pTexture; // +0x8
     void* m10; // +0x10
 };
 
@@ -7603,9 +7603,9 @@ struct Texture
 
 void* Scaleform_Render_MappedTextureBase_Unmap(MappedTextureBase* apArg1)
 {
-    void* value = apArg1->m8;
-    apArg1->m8->m48 = 0;
-    apArg1->m8 = 0;
+    void* value = apArg1->pTexture;
+    apArg1->pTexture->m48 = 0;
+    apArg1->pTexture = 0;
     apArg1->m10 = 0;
     return value;
 }

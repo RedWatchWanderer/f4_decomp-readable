@@ -991,17 +991,13 @@ void BSTScatterTableBase_KillTable_BSFixedString_PersistentStringInfo(Container*
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -1048,17 +1044,13 @@ void BSTScatterTableBase_KillTable_BSFixedString_StringFileInfo(Container* conta
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -1121,8 +1113,7 @@ int BSTScatterTableBase_KillTable_PersistentStringInfo_BSContainer(HouseRefTable
     HouseRefEntry* pentry = self->pTable;
     if (pentry != nullptr)
     {
-        uint32_t uisize = self->uiSize;
-        while (uisize--)
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;)
         {
             if (pentry->pNext != 0)
             {
@@ -1861,8 +1852,7 @@ void BSTScatterTableBase_dtor_PersistentStringInfo(EntryTable* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -1930,8 +1920,7 @@ void BSTScatterTableBase_dtor_StringFileInfo(EntryTable* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -2816,7 +2805,7 @@ struct SortedArray {
 
 // Binary search; index of key or -1.
 uint32_t SortedArray::StringFileInfo_GetIndexForID(uint32_t auiID) {
-    uint32_t iindex = 0xffffffff;
+    int iindex = -1;
     if (uiNumEntries) {
         uint32_t low = 0;
         uint32_t uihigh = uiNumEntries;
@@ -2830,7 +2819,7 @@ uint32_t SortedArray::StringFileInfo_GetIndexForID(uint32_t auiID) {
             } else {
                 iindex = uimid;
             }
-        } while (low < uihigh && iindex == 0xffffffff);
+        } while (low < uihigh && iindex == -1);
     }
     return iindex;
 }

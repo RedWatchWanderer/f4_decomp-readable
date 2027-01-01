@@ -11050,10 +11050,10 @@ struct CombatPathingRequestGeneric {
     uint64_t field150;
     uint64_t field158;
     uint64_t field160;
-    uint64_t field168;
+    uint64_t GoalData_pSearch;
     uint64_t field170;
-    uint64_t field178;
-    uint64_t field180;
+    uint64_t SearchData_pSearch;
+    uint64_t SearchData_pRequest;
     uint64_t field188;
     void CopyTo(CombatPathingRequestGeneric* out);
 };
@@ -11063,10 +11063,10 @@ struct CombatPathingRequestGeneric {
 void CombatPathingRequestGeneric::CopyTo(CombatPathingRequestGeneric* apRequest)
 {
     CombatPathingRequest_CopyTo(this, apRequest);
-    apRequest->field168 = field168;
+    apRequest->GoalData_pSearch = GoalData_pSearch;
     apRequest->field170 = field170;
-    apRequest->field178 = field178;
-    apRequest->field180 = field180;
+    apRequest->SearchData_pSearch = SearchData_pSearch;
+    apRequest->SearchData_pRequest = SearchData_pRequest;
     apRequest->field188 = field188;
 }
 }   // namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyAvoidThreat
@@ -15811,7 +15811,7 @@ extern SingletonArray BSTSingletonImplicit_instance_CombatBehaviorContextAvoidTh
 // src: reasoned name (thread-safe accessor of a function-static BSTArray singleton)
 SingletonArray* GetSingletonArray()
 {
-    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextAvoidThreat;
+    unsigned int witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextAvoidThreat;
     if (witness != 2) {
         witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextAvoidThreat, 1, 0);
         if (witness == 1) {

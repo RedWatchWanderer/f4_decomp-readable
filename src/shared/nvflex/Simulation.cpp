@@ -742,9 +742,9 @@ struct GlobalData;
 struct GlobalData
 {
     uint8_t pad0[0x700];
-    float m700;
-    float m704;
-    float m708;
+    float LastKnownGoodPosition_x;
+    float LastKnownGoodPosition_y;
+    float LastKnownGoodPosition_z;
 };
 
 struct Simulation
@@ -843,9 +843,9 @@ void Simulation::tick(float dt)
     if (numActive == 0) {
         GlobalData* g = (GlobalData*)pPlayer;
         NiPoint3* u = simUpper;
-        u->x = g->m700;
-        u->y = g->m704;
-        u->z = g->m708;
+        u->x = g->LastKnownGoodPosition_x;
+        u->y = g->LastKnownGoodPosition_y;
+        u->z = g->LastKnownGoodPosition_z;
         NiPoint3* l = simLower;
         l->x = u->x;
         l->y = u->y;
@@ -1093,14 +1093,14 @@ void BSTArray_hknpBodyId_BSTArrayHeapAllocator_ConstructItems_hknpBodyId(ValueAr
 // @f4 0x14026e7a0  Havok/common/base/math/vector/sse/hksseintvector.inl:343
 // A 32-byte block whose first 16 bytes form an aligned 128-bit field.
 struct Unk32 {
-    __m128i unk00;
+    __m128i m_quad;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
 };
 
 // Copies the first 16-byte aligned block from src to dst.
 void hkIntVector_load_4(Unk32* dst, const Unk32* src) {
-    dst->unk00 = src->unk00;
+    dst->m_quad = src->m_quad;
 }
 
 // @f4 0x14026e7b0  Havok/common/base/math/vector/sse/hksseintvector.inl:477

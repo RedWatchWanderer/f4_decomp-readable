@@ -296,14 +296,14 @@ struct hkbnpRagdollInterface;
 struct hkbnpRagdollInterface
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* m_ragdoll; // +0x18
 };
 
 void hknpRagdoll_setPoseWorldSpace(void*);
 
 void hkbnpRagdollInterface_setPoseWorldSpace(hkbnpRagdollInterface* apArg1)
 {
-    hknpRagdoll_setPoseWorldSpace(apArg1->m18);
+    hknpRagdoll_setPoseWorldSpace(apArg1->m_ragdoll);
 }
 }   // namespace ns_hkbnpRagdollInterface_setPoseWorldSpace
 

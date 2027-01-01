@@ -356,7 +356,7 @@ extern int (*NiAnimationKey_ms_fillderived[])(void* p, int a, uint8_t flag);
 
 int NiKeyBasedInterpolator::NiKeyBasedInterpolator_FillDerivedValues(uint16_t usChannel)
 {
-    int uiNumKeys = GetA(usChannel);
+    unsigned int uiNumKeys = GetA(usChannel);
     int eType = GetB(usChannel);
     uint8_t ucSize = GetFlag(usChannel);
     void* pkKeys = GetPtr(usChannel);

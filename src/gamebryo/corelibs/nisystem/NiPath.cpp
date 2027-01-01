@@ -48,7 +48,7 @@ size_t NiPath_ConvertToRelative(char *pcRelativePath, size_t stRelBytes, const c
   NiPath_RemoveDotDots(acRelativeToHere);
   char *pcAbsoluteNoRoot = NiPath_StripAbsoluteBase_NiPath_Win32(acAbsolutePath);
   char *pcRelativeNoRoot = NiPath_StripAbsoluteBase_NiPath_Win32(acRelativeToHere);
-  size_t dtRoot1Size = pcAbsoluteNoRoot - acAbsolutePath;
+  __int64 dtRoot1Size = pcAbsoluteNoRoot - acAbsolutePath;
   if (dtRoot1Size != size_t(pcRelativeNoRoot - acRelativeToHere))
     return 0;
   if (_strnicmp(acAbsolutePath, acRelativeToHere, dtRoot1Size))

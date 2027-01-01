@@ -139,8 +139,7 @@ public:
     {
         Entry* entry = entries;
         if (entry) {
-            unsigned int remaining = capacity;
-            while (remaining--) {
+            for (unsigned int remaining = capacity; remaining-- != 0;) {
                 if (entry->next) {
                     visit(entry->key, entry->value);
                     entry->next = nullptr;

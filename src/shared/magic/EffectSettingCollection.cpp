@@ -342,11 +342,9 @@ public:
 
 void EffectSettingCollection::ClearData()
 {
-    BSSimpleList<EffectSetting*>* it = this;
-    while (it && it->m_item)
+    for (BSSimpleList<EffectSetting*>* it = this; it && it->m_item; it = it->m_pkNext)
     {
         delete it->m_item;
-        it = it->m_pkNext;
     }
     while (m_pkNext)
     {

@@ -4207,23 +4207,19 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_QueuedReference(Visit_BS
 {
 	BSTScatterTableEntry* pentry = pTable;
 	if (pentry) {
-		uint32_t uisize = uiSize;
-		if (uisize) {
-			do {
-				--uisize;
-				if (pentry->pNext) {
-					Key_BSTScatterTableBase_KillTable_QueuedReference key;
-					key.key = pentry->Key;
-					aFunctor(&key, &pentry->Value);
-					pentry->pNext = 0;
-					QueuedReference* value = pentry->Value;
-					if (value) {
-						if (_InterlockedDecrement(&value->iRefCount) == 0)
-							value->Destroy(1);
-					}
+		for (uint32_t uisize = uiSize; uisize-- != 0;) {
+			if (pentry->pNext) {
+				Key_BSTScatterTableBase_KillTable_QueuedReference key;
+				key.key = pentry->Key;
+				aFunctor(&key, &pentry->Value);
+				pentry->pNext = 0;
+				QueuedReference* value = pentry->Value;
+				if (value) {
+					if (_InterlockedDecrement(&value->iRefCount) == 0)
+						value->Destroy(1);
 				}
-				++pentry;
-			} while (uisize);
+			}
+			++pentry;
 		}
 		if (abFreeMemory) {
 			BSTScatterTableEntry* memory = pTable;
@@ -6890,7 +6886,7 @@ struct HashMap
     uint32_t unk00;
     uint32_t count;
     uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t uiLastFree;
     uint32_t unk10;
     uint32_t unk14;
     void* allocator;
@@ -6908,20 +6904,16 @@ void BSTScatterTableBase_dtor_QueuedReference(HashMap* map)
 {
     BSTScatterTableEntry* entry = map->buckets;
     if (entry != 0) {
-        uint32_t remaining = map->count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->pNext != 0) {
-                    uint32_t key = entry->Key;
-                    BSTScatterTableKernel_NoOpFunctor_QueuedReference(&key, &entry->Value);
-                    QueuedReference* value = entry->Value;
-                    entry->pNext = 0;
-                    if (value != 0 && _InterlockedDecrement(&value->iRefCount) == 0)
-                        value->unk00(1);
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = map->count; remaining-- != 0;) {
+            if (entry->pNext != 0) {
+                uint32_t key = entry->Key;
+                BSTScatterTableKernel_NoOpFunctor_QueuedReference(&key, &entry->Value);
+                QueuedReference* value = entry->Value;
+                entry->pNext = 0;
+                if (value != 0 && _InterlockedDecrement(&value->iRefCount) == 0)
+                    value->unk00(1);
+            }
+            ++entry;
         }
         entry = map->buckets;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -6930,11 +6922,11 @@ void BSTScatterTableBase_dtor_QueuedReference(HashMap* map)
         map->count = 0;
         map->unk08 = 0;
         map->buckets = 0;
-        map->unk0c = 0;
+        map->uiLastFree = 0;
     } else {
         map->count = 0;
         map->unk08 = 0;
-        map->unk0c = 0;
+        map->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_QueuedReference
@@ -10160,7 +10152,7 @@ namespace BSTLocklessQueue
 	template <class T, int SIZE, int FLAGS>
 	void PtrMultiProdCons<T, SIZE, FLAGS>::Add(T* apElement)
 	{
-		long i = uiQueueAlloced;
+		unsigned int i = uiQueueAlloced;
 		for (;;)
 		{
 			if ((((i + 1) ^ uiQueueFetched) & (SIZE - 1)) == 0)
@@ -10179,7 +10171,7 @@ namespace BSTLocklessQueue
 		}
 		QueueA[i & (SIZE - 1)] = apElement;
 
-		for (long j = uiQueueEnd; QueueA[j & (SIZE - 1)] != 0; j = uiQueueEnd)
+		for (unsigned int j = uiQueueEnd; QueueA[j & (SIZE - 1)] != 0; j = uiQueueEnd)
 		{
 			if (uiQueueEnd == uiQueueAlloced)
 				break;
@@ -11358,10 +11350,9 @@ void ProcessEmbeddedRegion(uint8_t* object, bool abFullQueue)
     if (abFullQueue) {
         uint8_t* source = object + 0x100;
         uint8_t* destination = source + 0x88600;
-        uint64_t remaining = 0x200;
-        do {
+        for (uint64_t remaining = 0x200; remaining != 0; --remaining) {
             BSResource_EntryBucketQueue_Process_lambda_73303f84(destination, &source);
-        } while (--remaining);
+        }
     } else {
         uint8_t* source = object + 0x100;
         BSResource_EntryBucketQueue_Process_lambda_73303f84(source + 0x88600, &source);
@@ -11386,7 +11377,7 @@ void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* arena
 uint32_t BSResource_EntryDB_BGSCombinedCellGeometryDB_ModelDB_DBTraits_Force(uint8_t* arena, HandleStateWord** arHandle)
 {
     HandleStateWord* pentry = *arHandle;
-    uint32_t eresult = BSResource::EC_NONE;
+    BSResource::ErrorCode eresult = BSResource::EC_NONE;
 
     uint32_t state = pentry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
@@ -11419,7 +11410,7 @@ void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* arena, HandleStateW
 uint32_t BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_Force(uint8_t* arena, HandleStateWord** arHandle)
 {
     HandleStateWord* pentry = *arHandle;
-    uint32_t eresult = BSResource::EC_NONE;
+    BSResource::ErrorCode eresult = BSResource::EC_NONE;
 
     uint32_t state = pentry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
@@ -12401,7 +12392,7 @@ struct RingQueue {
 
 void* RingQueuePop(RingQueue* q)
 {
-    long i = q->uiQueueStart;
+    unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
     for (;;) {
         if (i == tail)
@@ -12416,7 +12407,7 @@ void* RingQueuePop(RingQueue* q)
     void* pelement = *slot;
     *slot = nullptr;
 
-    long j = q->uiQueueFetched;
+    unsigned int j = q->uiQueueFetched;
     for (;;) {
         if (q->QueueA[q->uiQueueFetched & 0x1fff] != nullptr)
             break;
@@ -12453,12 +12444,12 @@ struct BSTLocklessQueue_PtrMultiProdCons
 
 QueueEntry* BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Next_TRI()
 {
-    long i = read.index;
+    unsigned int i = read.index;
     for (;;)
     {
         if (i == published.index)
             return 0;
-        const long next = static_cast<long>(static_cast<uint32_t>(i) + 1);
+        const long next = static_cast<long>(i + 1);
         if (_InterlockedCompareExchange(&read.index, next, i) == i)
             break;
         i = read.index;
@@ -12466,10 +12457,10 @@ QueueEntry* BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons
 
     QueueEntry* pelement = 0;
     std::swap(pelement, QueueA[i & slotMask]);
-    long j = retired.index;
+    unsigned int j = retired.index;
     while (!QueueA[retired.index & slotMask] && retired.index != read.index &&
            _InterlockedCompareExchange(&retired.index,
-               static_cast<long>(static_cast<uint32_t>(j) + 1), j) == j)
+               static_cast<long>(j + 1), j) == j)
     {
         j = retired.index;
     }
@@ -12494,21 +12485,21 @@ struct PointerRingQueue {
 void* PopPointerRingQueue(PointerRingQueue* queue)
 {
     const uint32_t slotMask = PointerRingQueue::capacity - 1;
-    long i = queue->readClaimed.sequence;
+    unsigned int i = queue->readClaimed.sequence;
     while (i != queue->writeCompleted.sequence) {
-        const long next = static_cast<long>(static_cast<uint32_t>(i) + 1);
+        const long next = static_cast<long>(i + 1);
         if (_InterlockedCompareExchange(&queue->readClaimed.sequence, next, i) == i) {
-            const uint32_t index = static_cast<uint32_t>(i) & slotMask;
+            const uint32_t index = i & slotMask;
             void*& slot = queue->QueueA[index];
             void* pelement = slot;
             slot = nullptr;
 
-            long j = queue->readCompleted.sequence;
+            unsigned int j = queue->readCompleted.sequence;
             while (!queue->QueueA[static_cast<uint32_t>(queue->readCompleted.sequence) & slotMask]) {
                 if (queue->readCompleted.sequence == queue->readClaimed.sequence) {
                     break;
                 }
-                const long nextCompleted = static_cast<long>(static_cast<uint32_t>(j) + 1);
+                const long nextCompleted = static_cast<long>(j + 1);
                 if (_InterlockedCompareExchange(&queue->readCompleted.sequence, nextCompleted, j) != j) {
                     break;
                 }

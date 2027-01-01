@@ -1453,10 +1453,10 @@ void TESFurniture_SetupSpecial(int64_t self)
 
 {
   int64_t instance;
-  char bval;
+  bool bval;
 
   instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-  bval = (char)(reinterpret_cast<IKeywordFormBase*>(self + 0xd8)->HasKeyword(reinterpret_cast<const BGSKeyword*>(*(uint64_t *)(instance + 0x708)), nullptr));
+  bval = (reinterpret_cast<IKeywordFormBase*>(self + 0xd8)->HasKeyword(reinterpret_cast<const BGSKeyword*>(*(uint64_t *)(instance + 0x708)), nullptr));
   if (bval != '\0') {
     ((fields::TESFurniture *)self)->iFurnFlags = ((fields::TESFurniture *)self)->iFurnFlags | 0x20000000;
     return;
@@ -3294,8 +3294,7 @@ void BSTScatterTableBase_dtor_TESFurniture(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESFurniture(entry, &entry->owner);
                 entry->data = 0;

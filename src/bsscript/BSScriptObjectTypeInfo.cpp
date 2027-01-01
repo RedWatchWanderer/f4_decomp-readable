@@ -3524,7 +3524,7 @@ void ObjectTypeInfo::QuickSortRecursive(PropertyInfo* apBase, unsigned auiCount)
             BSSwap_BSScript_ObjectTypeInfo_PropertyInfo(apBase, apBase + 1);
         return;
     }
-    int uimid = static_cast<int>(auiCount / 2);
+    unsigned int uimid = auiCount / 2;
 
     const char* pivot = BSFixedString_QString(&apBase[uimid].name);
     BSSwap_BSScript_ObjectTypeInfo_PropertyInfo(apBase, &apBase[uimid]);

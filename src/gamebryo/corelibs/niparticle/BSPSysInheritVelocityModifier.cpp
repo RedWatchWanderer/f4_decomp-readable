@@ -30,9 +30,9 @@ struct BSPSysInheritVelocityModifier
 struct Arg1
 {
 	char pad00[0x54];
-	unsigned int u54;
-	unsigned int u58;
-	unsigned int u5c;
+	unsigned int fChanceToInherit;
+	unsigned int fVelocityMultiplier;
+	unsigned int fVelocityVariation;
 };
 
 void NiPSysModifier_CopyMembers();
@@ -40,10 +40,10 @@ void NiPSysModifier_CopyMembers();
 void BSPSysInheritVelocityModifier::CopyMembers(Arg1* apDest)
 {
 	NiPSysModifier_CopyMembers();
-	apDest->u54 = u54;
-	apDest->u58 = u58;
+	apDest->fChanceToInherit = u54;
+	apDest->fVelocityMultiplier = u58;
 	unsigned int u5c2 = fVelocityVariation;
-	apDest->u5c = u5c2;
+	apDest->fVelocityVariation = u5c2;
 }
 }   // namespace ns_BSPSysInheritVelocityModifier_CopyMembers
 

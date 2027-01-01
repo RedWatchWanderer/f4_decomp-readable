@@ -312,7 +312,7 @@ unsigned int CExpression::GetNextToken(char** appInput, char* apToken, EXPRESSIO
     while (*tmp)
     {
         char ch = *tmp;
-        unsigned short stmp1Endian = *reinterpret_cast<const unsigned short*>(tmp + 1);
+        short stmp1Endian = *reinterpret_cast<const unsigned short*>(tmp + 1);
         if (ch == 'X' && ((stmp1Endian >= 0x1000 && stmp1Endian <= 0x1331) || (stmp1Endian >= 0x100 && stmp1Endian <= 0x308)))
         {
             short sSize = *reinterpret_cast<const short*>(tmp + 3) + 5;
@@ -323,7 +323,7 @@ unsigned int CExpression::GetNextToken(char** appInput, char* apToken, EXPRESSIO
         }
         else if (ch == 'G' || ch == 'Z' || ch == 'f' || ch == 'l' || ch == 'r' || ch == 's')
         {
-            for (int i = 0; i < 3; ++i)
+            for (unsigned int i = 0; i < 3; ++i)
                 tok[i] = tmp[i];
             tok += 3;
             tmp += 3;
@@ -343,7 +343,7 @@ unsigned int CExpression::GetNextToken(char** appInput, char* apToken, EXPRESSIO
         }
         else if (ch == 'z')
         {
-            for (int i = 0; i < 9; ++i)
+            for (unsigned int i = 0; i < 9; ++i)
                 tok[i] = tmp[i];
             tok += 9;
             tmp += 9;

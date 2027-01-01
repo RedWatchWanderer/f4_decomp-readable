@@ -590,7 +590,7 @@ bool IsSelectedValue(int aeType)
 // Maps a compact index to the nth head-part type that is its own unique type.
 unsigned int BGSHeadPart_GetUniqueHeadPartTypeAtIndex(unsigned int auiIndex)
 {
-    int uicursor = 0;
+    unsigned int uicursor = 0;
     unsigned int eret = BGSHeadPart::HeadPartCount;
     int i = 0;
 

@@ -156,10 +156,10 @@ void NiPSysCollider_LoadBinary(NiPSysCollider* self, NiStream& stream)
 {
 	NiObject_LoadBinary(self, &stream);
 	StreamRead(&stream, &self->m_fBounce, 4);
-	char bSpawnOnCollide;
+	unsigned char bSpawnOnCollide;
 	StreamRead(&stream, &bSpawnOnCollide, 1);
 	self->m_bSpawnOnCollide = bSpawnOnCollide != 0;
-	char bDieOnCollide;
+	unsigned char bDieOnCollide;
 	StreamRead(&stream, &bDieOnCollide, 1);
 	self->m_bDieOnCollide = bDieOnCollide != 0;
 	NiStream_ReadLinkID(&stream);

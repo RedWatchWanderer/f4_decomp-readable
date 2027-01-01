@@ -255,7 +255,7 @@ struct Counter {
 
 // Returns three times the sum of the first counts when bit 7 is set.
 int32_t Counter::BSMergeInstancedTriShape_GetStartIndex(uint32_t aLodLevel) const {
-    int32_t startPrimitive = 0;
+    unsigned int startPrimitive = 0;
     if ((aLodLevel & 0x80) > 0) {
         uint32_t activeindex = aLodLevel & ~0x80u;
         for (uint32_t i = 0; i < activeindex; ++i) {

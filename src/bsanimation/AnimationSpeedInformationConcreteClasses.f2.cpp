@@ -805,8 +805,8 @@ AnimationSpeedInformationTypes::GraphSpeedInputResponse CollectionAnimationSpeed
     AdjustmentArena& arStateAdjustementToMakeA) const
 {
     AnimationSpeedInformationTypes::GraphSpeedInputResponse response = AnimationSpeedInformationTypes::GraphSpeedInputResponse::GSIR_NO_SPEED_INFO_AVAILABLE;
-    int uibinIndex = -1;
-    int uibestIndex = -1;
+    unsigned int uibinIndex = 0xFFFFFFFF;
+    unsigned int uibestIndex = 0xFFFFFFFF;
     unsigned int ui = 0;
     bool negativeFound = false;
     float bestDelta = FLT_MAX;
@@ -818,7 +818,7 @@ AnimationSpeedInformationTypes::GraphSpeedInputResponse CollectionAnimationSpeed
 
         do
         {
-            if (uibinIndex != -1 || negativeFound)
+            if (uibinIndex != 0xFFFFFFFF || negativeFound)
                 break;
 
             unsigned int contourIndex = ui;
@@ -830,11 +830,11 @@ AnimationSpeedInformationTypes::GraphSpeedInputResponse CollectionAnimationSpeed
 
                 if (absDelta <= real_3d4ccccd)
                 {
-                    uibinIndex = (int)ui;
+                    uibinIndex = ui;
                 }
                 else if (fcompareValue < zero && ui == 0)
                 {
-                    uibinIndex = -1;
+                    uibinIndex = 0xFFFFFFFF;
                     if (fcompareValue >= lowThreshold)
                         uibinIndex = 0;
                     negativeFound = true;
@@ -842,18 +842,18 @@ AnimationSpeedInformationTypes::GraphSpeedInputResponse CollectionAnimationSpeed
                 else if (absDelta < bestDelta)
                 {
                     bestDelta = absDelta;
-                    uibestIndex = (int)ui;
+                    uibestIndex = ui;
                 }
             }
         } while (++ui < ContourA.size);
     }
 
-    if (uibinIndex == -1 && uibestIndex != -1)
+    if (uibinIndex == 0xFFFFFFFF && uibestIndex != 0xFFFFFFFF)
         uibinIndex = uibestIndex;
 
-    if ((unsigned int)uibinIndex < ContourA.size)
+    if (uibinIndex < ContourA.size)
     {
-        AnimationSpeedContour* contour = ((AnimationSpeedContour**)ContourA.data)[(unsigned int)uibinIndex];
+        AnimationSpeedContour* contour = ((AnimationSpeedContour**)ContourA.data)[uibinIndex];
         if (contour)
             response = AnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirection(contour, &arRequestedSpeedC, afDirectionC, &arLastStateAdjustementMadeAC, &arGraphSpeedInput, &arStateAdjustementToMakeA);
     }

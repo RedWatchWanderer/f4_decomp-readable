@@ -398,16 +398,10 @@ void BSTScatterTableBase_dtor_NiObjectNET(ResourceTable* table)
     BSTScatterTableEntry* entry = table->entries;
     if (entry)
     {
-        uint32_t remaining = table->capacity;
-        if (remaining)
+        for (uint32_t remaining = table->capacity; remaining-- != 0;)
         {
-            do
-            {
-                --remaining;
-                entry->Clear();
-                ++entry;
-            }
-            while (remaining);
+            entry->Clear();
+            ++entry;
         }
 
         BSTScatterTableEntry* storage = table->entries;
@@ -453,18 +447,14 @@ extern "C" void BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(BSTS
 {
     void* rbx = self->pTable;
     if (rbx != nullptr) {
-        uint32_t edi = self->uiSize;
-        if (edi != 0) {
-            do {
-                --edi;
-                Elem* elem = static_cast<Elem*>(rbx);
-                if (elem->unk08 != nullptr) {
-                    BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTSetKeyValuePolicy(elem, elem);
-                    elem->unk08 = nullptr;
-                    BSFixedString_dtor(elem);
-                }
-                rbx = reinterpret_cast<uint8_t*>(rbx) + 0x10;
-            } while (edi != 0);
+        for (uint32_t edi = self->uiSize; edi-- != 0;) {
+            Elem* elem = static_cast<Elem*>(rbx);
+            if (elem->unk08 != nullptr) {
+                BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTSetKeyValuePolicy(elem, elem);
+                elem->unk08 = nullptr;
+                BSFixedString_dtor(elem);
+            }
+            rbx = reinterpret_cast<uint8_t*>(rbx) + 0x10;
         }
         void* blk = self->pTable;
         if (MemoryManager_Instance_uiinitFence != 2U) {
@@ -5710,11 +5700,9 @@ extern "C" void BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases_bool(void*
     if (abFullQueue) {
         uint8_t* base = reinterpret_cast<uint8_t*>(self) + 0x100;
         uint8_t* p = base + 0x22600;
-        uint64_t count = 0x40;
-        do {
+        for (uint64_t count = 0x40; count != 0; --count) {
             BSResource_EntryBucketQueue_Process_lambda_f0b46634(p, &base);
-            --count;
-        } while (count != 0);
+        }
     } else {
         uint8_t* base = reinterpret_cast<uint8_t*>(self) + 0x100;
         BSResource_EntryBucketQueue_Process_lambda_f0b46634(base + 0x22600, &base);
@@ -8606,7 +8594,7 @@ struct OutputInfoStream
 // src: reasoned name
 void OutputInfoStream::Seek(int64_t aiNumBytes)
 {
-    int64_t ulscratch;
+    unsigned __int64 ulscratch;
     int result = BSSystemFile_DoSeek(&File_uiFlags, aiNumBytes, BSSystemFile::SM_CUR, &ulscratch);
     File_uiFlags = (File_uiFlags & 0x80000000) | result;
 }

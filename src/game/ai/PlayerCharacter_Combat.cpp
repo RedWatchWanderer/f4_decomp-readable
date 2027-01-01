@@ -3004,34 +3004,26 @@ static inline bool AcceptGroup(__int64 a1, __int64 group)
 
 void CombatManager_ForEachCombatGroupMember_PlayerEvaluateCombatFunctor(__int64 self, __int64 arFunctor)
 {
-    uint32_t i = 0;
-    if (0 < ((fields::CombatManager *)self)->CombatGroups_m_usSize) {
-        do {
-            __int64* arr = *(__int64* *)&((fields::CombatManager *)self)->CombatGroups_m_pBase;
-            __int64 group = arr[i];
-            if (group != 0) {
-                if (AcceptGroup(arFunctor, group)) {
-                    uint32_t j = 0;
-                    if (*(uint32_t*)(group + 0x30) > j) {
-                        do {
-                            __int64 members = *(__int64*)(group + 0x20);
-                            uint32_t handle = *(uint32_t*)(members + (__int64)j * 0x18);
-                            int64_t spmember = GetSmartPointer(handle);
-                            if (spmember != 0) {
-                                PlayerEvaluateCombatFunctor_operator_call_Actor((void*)arFunctor, (void*)spmember);
-                                __int64 ref = spmember + 0x20;
-                                long n = _InterlockedDecrement((long*)(ref + 8));
-                                if ((n & 0x3ff) == 0) {
-                                    ((NiRefObject*)ref)->DeleteThis();
-                                }
-                            }
-                            j++;
-                        } while (j < *(uint32_t*)(group + 0x30));
+    for (uint32_t i = 0; i < ((fields::CombatManager *)self)->CombatGroups_m_usSize; ++i) {
+        __int64* arr = *(__int64* *)&((fields::CombatManager *)self)->CombatGroups_m_pBase;
+        __int64 group = arr[i];
+        if (group != 0) {
+            if (AcceptGroup(arFunctor, group)) {
+                for (uint32_t j = 0; j < *(uint32_t*)(group + 0x30); ++j) {
+                    __int64 members = *(__int64*)(group + 0x20);
+                    uint32_t handle = *(uint32_t*)(members + (__int64)j * 0x18);
+                    int64_t spmember = GetSmartPointer(handle);
+                    if (spmember != 0) {
+                        PlayerEvaluateCombatFunctor_operator_call_Actor((void*)arFunctor, (void*)spmember);
+                        __int64 ref = spmember + 0x20;
+                        long n = _InterlockedDecrement((long*)(ref + 8));
+                        if ((n & 0x3ff) == 0) {
+                            ((NiRefObject*)ref)->DeleteThis();
+                        }
                     }
                 }
             }
-            i++;
-        } while (i < ((fields::CombatManager *)self)->CombatGroups_m_usSize);
+        }
     }
 }
 }   // namespace ns_CombatManager_ForEachCombatGroupMember_PlayerEvaluateCombatFunctor

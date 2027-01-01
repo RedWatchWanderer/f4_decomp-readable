@@ -99,6 +99,12 @@ void hkbMirrorModifier_cloneNode(uint64_t self)
 // @f4 0x141eef460  Havok/behavior/behavior/modifier/mirror/hkbMirrorModifier.cpp:43
 // src: PC_PDB_2019 0x141eef460 (declaration types; members are read and written at byte offsets)
 
+struct hkbCharacterSetup
+{
+    char pad0[0x20];
+    uint64_t m_animationSkeleton; // +0x20
+};
+
 uint8_t* hkbCharacterSetup_getMirroredSkeleton(uint8_t*);
 void hkbMirrorModifierUtils_modifyInternal(uint8_t*, uint8_t*, uint8_t*, uint8_t*, uint8_t*, uint8_t*);
 
@@ -111,7 +117,7 @@ void hkbMirrorModifier_modify(uint8_t* self, uint8_t* context, uint8_t* inOut)
     t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x78);
     mirroredSkeleton = hkbCharacterSetup_getMirroredSkeleton((uint8_t*)t1);
     if (((uint64_t)mirroredSkeleton != (uint64_t)0)) {
-        hkbMirrorModifierUtils_modifyInternal(self, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x20), mirroredSkeleton, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x20) + 0x38), (uint8_t*)((uint64_t)(int64_t)*(int16_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(context) + 0x30)) + 0x14) + *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(context) + 0x30))), inOut);
+        hkbMirrorModifierUtils_modifyInternal(self, (uint8_t*)((hkbCharacterSetup*)t1)->m_animationSkeleton, mirroredSkeleton, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)((hkbCharacterSetup*)t1)->m_animationSkeleton + 0x38), (uint8_t*)((uint64_t)(int64_t)*(int16_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(context) + 0x30)) + 0x14) + *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(context) + 0x30))), inOut);
     }
 }
 

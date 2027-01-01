@@ -42,11 +42,11 @@ namespace ns_hkbExtrapolatingTransitionEffect_update {
 struct hkbExtrapolatingTransitionEffect
 {
     uint8_t unk000[0x130];
-    float unk130;
+    float m_timeRemaining;
     uint8_t unk134[0x288 - 0x134];
-    int unk288;
+    int m_additivePose_m_size;
     uint8_t unk28c[0x2a4 - 0x28c];
-    uint8_t unk2a4;
+    uint8_t m_isFromGeneratorActive;
 };
 
 class hkbCharacter;
@@ -68,7 +68,7 @@ void hkbExtrapolatingTransitionEffect_update(hkbExtrapolatingTransitionEffect* s
     hkbBlendingTransitionEffect_update(source, context);
 
     hkbBehaviorGraph_requestUpdateActiveNodes(GetContext(context), context, source,
-                  source->unk2a4 != 0 && (source->unk288 > 0 || 0.0f > source->unk130));
+                  source->m_isFromGeneratorActive != 0 && (source->m_additivePose_m_size > 0 || 0.0f > source->m_timeRemaining));
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffect_update
 

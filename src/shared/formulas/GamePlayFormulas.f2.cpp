@@ -91,6 +91,13 @@ uint32_t GamePlayFormulas_GetHackingWordCount(float afPlayerIntelligence) {
 
 // @f4 0x140664b80  shared/formulas/GamePlayFormulas.cpp:1077
 namespace ns_GamePlayFormulas_GetExperienceReward {
+struct ActorValue
+{
+    char pad0[0xD0];
+    void* pEXPERIENCE; // +0xD0
+    void* pHEALTH; // +0xD8
+};
+
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 
 extern "C" uint8_t lambda_1472f570_operator_call_helper[];
@@ -113,9 +120,9 @@ extern "C" float GamePlayFormulas_GetExperienceReward(int aeActivity, int aeDiff
     }
     void* instance = BSTSingletonImplicit_ActorValue_QInstance();
     float xmm6 = 1.0f;
-    void* rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(instance) + 0xd0);
+    void* rbx = ((ActorValue*)instance)->pEXPERIENCE;
     void* instance2 = BSTSingletonImplicit_ActorValue_QInstance();
-    if (rbx == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(instance2) + 0xd8)) {
+    if (rbx == ((ActorValue*)instance2)->pHEALTH) {
         Cls* p = *reinterpret_cast<Cls**>(
             lambda_1472f570_operator_call_helper + static_cast<int64_t>(aeDifficulty) * 8 + 0x3729f50);
         xmm6 = p->unk08;

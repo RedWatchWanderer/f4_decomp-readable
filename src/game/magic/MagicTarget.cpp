@@ -2600,8 +2600,8 @@ struct ActiveEffect {
 
 extern "C" void MagicTarget_HandleTransferEffect(MagicTarget* self, Cls_b** arspEffect, Cls_b* arNewTarget)
 {
-    void* plistFrom = reinterpret_cast< ::MagicTarget*>(self)->GetActiveEffectList();
-    void* plistTo = reinterpret_cast< ::MagicTarget*>(arNewTarget)->GetActiveEffectList();
+    ActiveEffectList* plistFrom = reinterpret_cast< ::MagicTarget*>(self)->GetActiveEffectList();
+    ActiveEffectList* plistTo = reinterpret_cast< ::MagicTarget*>(arNewTarget)->GetActiveEffectList();
     ActiveEffect* peffectToTransfer = *reinterpret_cast<ActiveEffect**>(arspEffect);
     if (plistFrom != nullptr && plistTo != nullptr && peffectToTransfer != nullptr) {
         peffectToTransfer->uiFlags &= 0xbfffffffU;
@@ -11268,26 +11268,22 @@ struct KeywordDispelFunctor {
 
 extern "C" void BGSKeywordForm_ForEachKeyword_KeywordDispelFunctor(BGSKeywordForm* self, KeywordDispelFunctor* arFunc)
 {
-    uint32_t i = 0;
-    if (self->uiNumKeywords > 0) {
-        do {
-            void* item = self->pKeywordsA[i];
-            if (item != nullptr && BGSKeyword_IsType(item, ::BGSKeyword::DispelEffect)) {
-                void* p = arFunc->spThisEffect;
-                if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x58) != nullptr) {
-                    arFunc->pCurrentKeyword = item;
-                    void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x58);
-                    void** vtbl = *reinterpret_cast<void***>(q);
-                    void* r = reinterpret_cast<void*(*)(void*)>(vtbl[7])(q);
-                    if (r != nullptr) {
-                        ++*(reinterpret_cast<uint8_t*>(r) + 0x18);
-                        BSTArray_ForEach_KeywordDispelFunctor(r, arFunc);
-                        --*(reinterpret_cast<uint8_t*>(r) + 0x18);
-                    }
+    for (uint32_t i = 0; i < self->uiNumKeywords; ++i) {
+        void* item = self->pKeywordsA[i];
+        if (item != nullptr && BGSKeyword_IsType(item, ::BGSKeyword::DispelEffect)) {
+            void* p = arFunc->spThisEffect;
+            if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x58) != nullptr) {
+                arFunc->pCurrentKeyword = item;
+                void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x58);
+                void** vtbl = *reinterpret_cast<void***>(q);
+                void* r = reinterpret_cast<void*(*)(void*)>(vtbl[7])(q);
+                if (r != nullptr) {
+                    ++*(reinterpret_cast<uint8_t*>(r) + 0x18);
+                    BSTArray_ForEach_KeywordDispelFunctor(r, arFunc);
+                    --*(reinterpret_cast<uint8_t*>(r) + 0x18);
                 }
             }
-            ++i;
-        } while (i < self->uiNumKeywords);
+        }
     }
 
     void** vtbl = *reinterpret_cast<void***>(self);

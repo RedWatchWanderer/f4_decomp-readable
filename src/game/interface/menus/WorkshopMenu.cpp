@@ -1275,13 +1275,13 @@ uint32_t WorkshopMenu_lambda_60567912_operator_call(void* apArg1, Form* apForm)
         }
         else
         {
-            int i = 0;
+            unsigned int i = 0;
             uint32_t found = -1;
             do
             {
-                if ((uint32_t)i >= 7)
+                if (i >= 7)
                     break;
-                const char* s = BSGameDataSystemUtility_GetDLCMasterFile((uint32_t)i);
+                const char* s = BSGameDataSystemUtility_GetDLCMasterFile(i);
                 if (_stricmp(name, s) == 0)
                     found = i + 1;
                 i++;
@@ -1549,8 +1549,7 @@ struct BSScrapArray_BGSPerk_ptr {
 };
 
 void nsWorkshopMenu_CollectPerksFromRecipe(const BGSConstructibleObject& arRecipe, BSScrapArray_BGSPerk_ptr* arOutA) {
-    TESConditionItem* pitem = arRecipe.Conditions;
-    while (pitem) {
+    for (TESConditionItem* pitem = arRecipe.Conditions; pitem; pitem = pitem->pNext) {
         if (static_cast<uint32_t>(pitem->Data_FunctionData_iFunction) + 0x1000u == 0x11C0u) {
             void* pperk = pitem->m_o20;
             if (pperk) {
@@ -1567,7 +1566,6 @@ void nsWorkshopMenu_CollectPerksFromRecipe(const BGSConstructibleObject& arRecip
                 }
             }
         }
-        pitem = pitem->pNext;
     }
 }
 }   // namespace ns_nsWorkshopMenu_CollectPerksFromRecipe

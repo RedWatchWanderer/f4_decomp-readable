@@ -593,7 +593,7 @@ bool BGSTerminal::BGSTerminal_Load(TESFile* apFile)
     if (apFile->m_currentform.sFormVersion < 111) {
         unsigned int uibodyItems = 0;
         unsigned int menuCount = 0;
-        for (int esearchChunk = apFile->GetTESChunk(); esearchChunk; esearchChunk = apFile->GetTESChunk()) {
+        for (CHUNK_ID esearchChunk = apFile->GetTESChunk(); esearchChunk; esearchChunk = apFile->GetTESChunk()) {
             if (esearchChunk == 'TXTB')
                 ++uibodyItems;
             else if (esearchChunk == 'TXTI')
@@ -606,7 +606,7 @@ bool BGSTerminal::BGSTerminal_Load(TESFile* apFile)
         MenuItemA.SetAllocSize(menuCount);
     }
 
-    for (int chunkid = apFile->GetTESChunk(); chunkid; chunkid = apFile->GetTESChunk()) {
+    for (CHUNK_ID chunkid = apFile->GetTESChunk(); chunkid; chunkid = apFile->GetTESChunk()) {
         switch (chunkid) {
         case 'ADTC':
             if (loadingMenuItem) {

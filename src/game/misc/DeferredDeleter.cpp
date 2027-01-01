@@ -7883,7 +7883,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_ptr_128_0 {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_ptr_128_0::BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Add(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
@@ -7892,7 +7892,7 @@ void BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_ptr_128_0::BSTLocklessQueu
         }
     }
     QueueA[i & 0x7f] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x7f]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -7970,7 +7970,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_ptr_64_0 {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_ptr_64_0::BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Add(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x3f) == 0) {
             Sleep(0);
@@ -7979,7 +7979,7 @@ void BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_ptr_64_0::BSTLocklessQueue_Pt
         }
     }
     QueueA[i & 0x3f] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x3f]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -8065,7 +8065,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0 {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0::BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Add(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x7) == 0) {
             Sleep(0);
@@ -8074,7 +8074,7 @@ void BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0::BSTLocklessQueue_PtrMu
         }
     }
     QueueA[i & 0x7] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x7]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -8152,7 +8152,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0xfff) == 0) {
             Sleep(0);
@@ -8161,7 +8161,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BS
         }
     }
     QueueA[i & 0xfff] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0xfff]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -8239,7 +8239,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
@@ -8248,7 +8248,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BS
         }
     }
     QueueA[i & 0x7f] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x7f]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -8326,7 +8326,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BSAnimationGraphManager(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
@@ -8335,7 +8335,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BS
         }
     }
     QueueA[i & 0x7f] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x7f]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -8413,7 +8413,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BipedAnim(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
@@ -8422,7 +8422,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_Bi
         }
     }
     QueueA[i & 0x7f] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x7f]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -8500,7 +8500,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_Add(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
@@ -8509,7 +8509,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_NiPoin
         }
     }
     QueueA[i & 0x7f] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x7f]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -8587,7 +8587,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0 {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0::BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0_Add(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0xfff) == 0) {
             Sleep(0);
@@ -8596,7 +8596,7 @@ void BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0::BSTLockles
         }
     }
     QueueA[i & 0xfff] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0xfff]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -8674,7 +8674,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0 {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0::BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_Add(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x1f) == 0) {
             Sleep(0);
@@ -8683,7 +8683,7 @@ void BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0::BSTLocklessQ
         }
     }
     QueueA[i & 0x1f] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x1f]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -8761,7 +8761,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0 {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Add(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
@@ -8770,7 +8770,7 @@ void BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0::BSTLocklessQu
         }
     }
     QueueA[i & 0x7f] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x7f]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -8848,7 +8848,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0 {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0::BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Add(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
@@ -8857,7 +8857,7 @@ void BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0::BSTLocklessQu
         }
     }
     QueueA[i & 0x7f] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x7f]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {

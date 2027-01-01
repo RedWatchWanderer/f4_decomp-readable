@@ -893,7 +893,12 @@ float NiControllerSequence_GetKeyTimeAt_BSFixedString(NiControllerSequence* self
                 v1096 = (__int64)(v1093 << (unsigned char)4);
                 v1097 = (__int64)(v1094 + v1096);
                 v1103 = (unsigned char)((NiTextKeyMatch *)v1095)->IsKeyMatch(*(const BSFixedString *)v1097);
-                if (v1103 != (unsigned char)0) goto LCopy;
+                if (v1103 != (unsigned char)0) {
+                    v1148 = (unsigned int)(v1045);
+                    v1149 = (__int64)(v1148 + v1148);
+                    v1112 = (float)(*(float*)((char*)(v1092) + (v1149)*8));
+                    goto LocalL;
+                }
                 v1045 = (unsigned int)(v1045 + (unsigned int)1);
             } while (v1045 < v1091);
         }
@@ -910,11 +915,6 @@ float NiControllerSequence_GetKeyTimeAt_BSFixedString(NiControllerSequence* self
     t22 = (__int64)((__int64)NiRefObject_ms_uiObjects);
     _InterlockedDecrement((long*)(t22));
     return (float)(v1143);
-    LCopy:;
-    v1148 = (unsigned int)(v1045);
-    v1149 = (__int64)(v1148 + v1148);
-    v1112 = (float)(*(float*)((char*)(v1092) + (v1149)*8));
-    goto LocalL;
 }
 }   // namespace ns_NiControllerSequence_GetKeyTimeAt_BSFixedString
 
@@ -4709,14 +4709,9 @@ void NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_Realloc(NiTSet_unsigned
     {
         uint64_t bytes = (uint64_t)uiNewSize << 2;
         pNewBase = (uint32_t*)NiMalloc_uint64(bytes);
-        uint32_t i = 0;
-        if (array->m_uiUsed > 0)
+        for (uint32_t i = 0; i < array->m_uiUsed; ++i)
         {
-            do
-            {
-                pNewBase[i] = array->m_pBase[i];
-                ++i;
-            } while (i < array->m_uiUsed);
+            pNewBase[i] = array->m_pBase[i];
         }
     }
     else

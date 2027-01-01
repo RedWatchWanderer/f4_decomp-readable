@@ -104,7 +104,7 @@ void LoadBinary(NiCollisionData* data, NiStream& kStream)
     NiCollisionObject_LoadBinary(data, kStream);
     CollisionLoadBinary(kStream, data->m_ePropagationMode);
     CollisionLoadBinary(kStream, data->m_eCollisionMode);
-    bool bABV;
+    unsigned char bABV;
     CollisionLoadBinary(kStream, bABV);
     if (bABV) {
         data->m_pkModelABV = NiBoundingVolume_CreateFromStream(kStream);

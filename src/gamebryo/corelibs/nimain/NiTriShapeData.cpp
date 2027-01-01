@@ -175,7 +175,7 @@ void NiTriShapeData::SaveBinary(NiStream& kStream)
 {
     NiTriBasedGeomData::SaveBinary(kStream);
     kStream.m_pkOstr->Write(&m_uiTriListLength, 4);
-    bool bHasList = m_pusTriList != 0;
+    unsigned char bHasList = m_pusTriList != 0;
     kStream.m_pkOstr->Write(&bHasList, 1);
     if (bHasList)
     {
@@ -783,7 +783,7 @@ struct NiTriShapeData
 
 void NiTriShapeData::Replace(uint32_t auiTriangles, void* pusTriList)
 {
-    void* ptrilist = (void*)_InterlockedExchange64((int64_t*)&m_pusTriList, (int64_t)pusTriList);
+    unsigned short* ptrilist = (unsigned short*)_InterlockedExchange64((int64_t*)&m_pusTriList, (int64_t)pusTriList);
     if (pusTriList != ptrilist && ptrilist != NULL)
         NiFree(ptrilist);
     m_usTriangles = auiTriangles;

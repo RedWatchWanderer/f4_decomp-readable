@@ -661,7 +661,7 @@ struct hknpBodyId
 
 struct Object3
 {
-    __m128 m0;
+    __m128 m_quad;
 };
 
 struct hkVector4f
@@ -693,7 +693,7 @@ bool bhkNPCollisionObject::GetLinearVelocity(hkVector4f& arLinVel)
         int value5 = value4->m_value;
         void* result3 = bhkPhysicsSystem_getWorld(spSystem);
         Object3* result4 = (Object3*)(hknpWorld_getBodyLinearVelocity(result3, value5));
-        arLinVel.m_quad = result4->m0;
+        arLinVel.m_quad = result4->m_quad;
         return true;
     }
     return false;

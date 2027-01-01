@@ -19104,7 +19104,7 @@ bool Script_GetIsWarningAboutConditionFunction(ConditionCheckParams& arData, voi
     {
         BGSVisitProceduresCheckGuardWarnTarget checkWarnTargetVisitor;
         BGSVisitProceduresCheckGuardWarnTarget_ctor(&checkWarnTargetVisitor);
-        void* pproc = pactor->pCurrentProcess;
+        AIProcess* pproc = pactor->pCurrentProcess;
         if (pproc)
         {
             void* pactorPack = AIProcess_GetActorPackageThatIsRunning(pproc);

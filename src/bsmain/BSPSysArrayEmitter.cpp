@@ -596,7 +596,7 @@ struct BSPSysArrayEmitter
 	volatile unsigned int u78;
 	char pad7c[0x4];
 	void** pVtable80;
-	volatile unsigned __int64 u88;
+	volatile unsigned __int64 aObjects_m_pBase;
 	volatile unsigned int u90;
 	volatile unsigned int u94;
 };
@@ -612,7 +612,7 @@ BSPSysArrayEmitter* BSPSysArrayEmitter_ctor(BSPSysArrayEmitter* apThis)
 	apThis->u90 = 0;
 	apThis->pVtable80 = NiTPrimitiveArray_NiPointer_NiAVObject_vftable;
 	apThis->u94 = 0x10000;
-	apThis->u88 = 0;
+	apThis->aObjects_m_pBase = 0;
 	return apThis;
 }
 }   // namespace ns_BSPSysArrayEmitter_ctor

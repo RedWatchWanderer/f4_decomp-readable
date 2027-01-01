@@ -1194,8 +1194,7 @@ int BSTScatterTableBase_KillTable_BGSMaterialSwap(BSTScatterTableBase* table, Ca
 {
     BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* pentry = table->pTable;
     if (pentry != 0) {
-        uint32_t uisize = table->uiSize;
-        while (uisize--) {
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
             if (pentry->pNext != 0) {
                 aFunctor(pentry, &pentry->stringB);
                 pentry->pNext = 0;
@@ -1628,14 +1627,14 @@ struct Object {
     uint8_t pad0[0x8];
     uintptr_t vtable;
     uint8_t pad10[0x8];
-    uintptr_t field18;
+    uintptr_t pNext;
 };
 
 void BSFixedString_dtor(Object* obj);
 
 void BSTScatterTableEntry_dtor_BGSMaterialSwap(Object* obj)
 {
-    obj->field18 = 0;
+    obj->pNext = 0;
     BSFixedString_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 8));
     BSFixedString_dtor(obj);
 }
@@ -2155,14 +2154,14 @@ struct Object {
     uint8_t pad0[0x8];
     uintptr_t vtable;
     uint8_t pad10[0x8];
-    uintptr_t field18;
+    uintptr_t pNext;
 };
 
 void BSFixedString_dtor(Object* obj);
 
 void BSTScatterTableKernel_DestructEntry_BGSMaterialSwap(Object* apEntry)
 {
-    apEntry->field18 = 0;
+    apEntry->pNext = 0;
     BSFixedString_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(apEntry) + 8));
     BSFixedString_dtor(apEntry);
 }
@@ -2404,7 +2403,7 @@ void BSTScatterTableKernel_InitializeTable_BGSMaterialSwap(char* apThis, Entry20
 {
 	if (!apTable)
 		return;
-	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
+	for (unsigned int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
 		apTable->pNext = 0;
 }
 

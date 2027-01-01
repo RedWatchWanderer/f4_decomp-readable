@@ -1667,7 +1667,7 @@ bool CombatGroup::CheckSplitGroupForTarget(Actor& arTarget)
     BSAutoReadAndWriteLock readAndWriteLock(Lock);
     uint32_t uimemberCount = MemberArray.size;
     Actor* pinvalidTargetMember = 0;
-    int uiinvalidTargetMemberIndex = -1;
+    unsigned int uiinvalidTargetMemberIndex = 0xFFFFFFFF;
     for (uint32_t i = 0; i < uimemberCount; ++i) {
         if (pinvalidTargetMember)
             break;
@@ -1676,7 +1676,7 @@ bool CombatGroup::CheckSplitGroupForTarget(Actor& arTarget)
             pinvalidTargetMember = spmember;
         else
             pinvalidTargetMember = 0;
-        uiinvalidTargetMemberIndex = pinvalidTargetMember ? i : -1;
+        uiinvalidTargetMemberIndex = pinvalidTargetMember ? i : 0xFFFFFFFF;
     }
 
     if (pinvalidTargetMember && uimemberCount > 1) {
@@ -1697,7 +1697,7 @@ bool CombatGroup::CheckSplitGroupForTarget(Actor& arTarget)
             return false;
         }
     }
-    return uiinvalidTargetMemberIndex == -1;
+    return uiinvalidTargetMemberIndex == 0xFFFFFFFF;
 }
 }   // namespace ns_CombatGroup_CheckSplitGroupForTarget
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

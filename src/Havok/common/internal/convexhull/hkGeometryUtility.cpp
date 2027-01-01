@@ -936,12 +936,10 @@ extern "C" void MinBoundingSphereFinder_SimplexBoundingSphere_dtor(void* self);
 extern "C" void MinBoundingSphereFinder_dtor(void* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x380;
-    int count = 4;
-    do {
+    for (int count = 4; count >= 0; --count) {
         p -= 0xB0;
         MinBoundingSphereFinder_SimplexBoundingSphere_dtor(p);
-        --count;
-    } while (count >= 0);
+    }
 }
 
 // @f4 0x1416a2240

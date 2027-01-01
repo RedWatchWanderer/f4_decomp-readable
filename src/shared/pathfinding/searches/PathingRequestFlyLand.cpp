@@ -123,7 +123,7 @@ struct Arg1
 	unsigned int u170;
 	unsigned int u174;
 	unsigned int u178;
-	unsigned short u17c;
+	unsigned short MaxSearchAttempts;
 	unsigned char u17e;
 };
 
@@ -137,7 +137,7 @@ void PathingRequestFlyLand_CopyTo(Object* apThis, Arg1* apArg1)
 	apArg1->u170 = apThis->eLandingType;
 	apArg1->u174 = apThis->SearchRadius;
 	apArg1->u178 = apThis->SphereRadius;
-	apArg1->u17c = (unsigned short)apThis->MaxSearchAttempts;
+	apArg1->MaxSearchAttempts = (unsigned short)apThis->MaxSearchAttempts;
 	apArg1->u17e = (unsigned char)apThis->bSearchOverrideGoalAngle;
 	PathingRequestFly_CopyTo();
 }

@@ -2356,21 +2356,17 @@ extern "C" uint32_t Find_BSInputEnableLayer(BSTArray* arArray, uint32_t* arValue
 {
     uint32_t isize = arArray->iSize;
     uint32_t iretIndex = 0xFFFFFFFF;
-    uint32_t i = aiStartIndex;
-    if (i < isize) {
-        do {
-            if (iretIndex != 0xFFFFFFFF) {
-                break;
-            }
-            void* base = arArray->pBuffer;
-            std::atomic_signal_fence(std::memory_order_seq_cst);
-            uint32_t off = i;
-            void* elem = static_cast<uint8_t*>(base) + static_cast<uint64_t>(off) * 8;
-            if (arFunctor(elem, *arValue)) {
-                iretIndex = i;
-            }
-            ++i;
-        } while (i < isize);
+    for (uint32_t i = aiStartIndex; i < isize; ++i) {
+        if (iretIndex != 0xFFFFFFFF) {
+            break;
+        }
+        void* base = arArray->pBuffer;
+        std::atomic_signal_fence(std::memory_order_seq_cst);
+        uint32_t off = i;
+        void* elem = static_cast<uint8_t*>(base) + static_cast<uint64_t>(off) * 8;
+        if (arFunctor(elem, *arValue)) {
+            iretIndex = i;
+        }
     }
     return iretIndex;
 }
@@ -3248,8 +3244,7 @@ void BSTScatterTableBase_KillTable_BGSGameScriptHandlePolicy(HashMap* map, Entry
     MapEntry* pentry = map->entries;
     if (pentry)
     {
-        uint32_t uisize = map->capacity;
-        while (uisize--)
+        for (uint32_t uisize = map->capacity; uisize-- != 0;)
         {
             if (pentry->next)
             {
@@ -3618,8 +3613,7 @@ void BSTScatterTableBase_dtor_uint64_bool(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_uint64_bool(entry, &entry->owner);
                 entry->data = 0;

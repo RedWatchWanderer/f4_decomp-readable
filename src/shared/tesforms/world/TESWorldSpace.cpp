@@ -754,7 +754,7 @@ protected:
 // Returns the linear index of cell (aiX, aiY) within the file's offset grid, or -1.
 int TESWorldSpace::GetIndexForCellCoord(TESFile* apFile, int aiX, int aiY)
 {
-    LocalOFFSET_DATA* pdata = GetOffsetData(apFile);
+    TESWorldSpace::OFFSET_DATA* pdata = GetOffsetData(apFile);
     if (!pdata)
         return -1;
 
@@ -1569,7 +1569,7 @@ extern void *BGSLocation_GetEncounterZone(void *source, bool create);
 // src: reasoned — uses cached data or requests a creatable fallback from the
 // object.
 void *ResolveCachedOrCreatedData(layout::TESWorldSpace* object) {
-  void *pzone =
+  BGSEncounterZone *pzone =
       object->pEncounterZone;
   if (!pzone) {
     void *ploc = TESWorldSpace_GetLocation(object);
@@ -2320,7 +2320,7 @@ void TESWorldSpace::ReleaseCell(TESObjectCELL* cell) {
         int x;
         int icelly;
         cell->GetDataXandY(x, icelly);
-        const uint32_t key = (static_cast<uint32_t>(static_cast<int16_t>(x)) << 16) | static_cast<uint16_t>(icelly);
+        const int key = (static_cast<uint32_t>(static_cast<int16_t>(x)) << 16) | static_cast<uint16_t>(icelly);
         CellMapLock.Lock();
         uint32_t hash;
         BSCRC32::GenerateCRC(hash, key, 0);
@@ -4193,7 +4193,7 @@ struct LOADED_CELL_DATA {
 bool TESWorldSpace::GetFlightMaxHeightAtPoint(const NiPoint3& aPoint, float afRadius, float& afOutMaxHeight) const
 {
     bool bResult = true;
-    int uiradius = ((unsigned int)afRadius + 127) & ~127;
+    unsigned int uiradius = ((unsigned int)afRadius + 127) & ~127;
     int iX = (int)aPoint.x;
     int istartX = iX - uiradius;
     int iendX = iX + uiradius;
@@ -4542,13 +4542,11 @@ public:
 	virtual bool IsKeysEqual(T_Key k0, T_Key k1) const { return k0 == k1; }
 
 	bool GetAt(T_Key key, T_Data& data) {
-		Item* item = m_ppkHashTable[KeyToHashIndex(key)];
-		while (item) {
+		for (Item* item = m_ppkHashTable[KeyToHashIndex(key)]; item; item = item->m_pkNext) {
 			if (IsKeysEqual(key, item->m_key)) {
 				data = item->m_val;
 				return true;
 			}
-			item = item->m_pkNext;
 		}
 		return false;
 	}
@@ -6256,16 +6254,12 @@ struct BSTScatterTableBase {
 void BSTScatterTableBase::BSTScatterTableBase_KillTable_lambda_93906626(SlotListener* aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry* pentry = pTable;
     if (pentry) {
-        uint32_t uisize = uiSize;
-        if (uisize) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    TESWorldSpace_lambda_93906626_operator_call(aFunctor, pentry->Key, pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize);
+        for (uint32_t uisize = uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                TESWorldSpace_lambda_93906626_operator_call(aFunctor, pentry->Key, pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = pTable;
@@ -7341,8 +7335,7 @@ void BSTScatterTableBase_dtor_int_TESObjectCELL(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_int_TESObjectCELL(entry, &entry->owner);
                 entry->data = 0;
@@ -7394,8 +7387,7 @@ void BSTScatterTableBase_dtor_BSSimpleList_TESObjectREFR(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSSimpleList_TESObjectREFR(entry, &entry->owner);
                 entry->data = 0;
@@ -7447,8 +7439,7 @@ void BSTScatterTableBase_dtor_BSTArray_NiPointer(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSTArray_NiPointer(entry, &entry->owner);
                 entry->data = 0;
@@ -7500,8 +7491,7 @@ void BSTScatterTableBase_dtor_uint_BGSLocation(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_uint_BGSLocation(entry, &entry->owner);
                 entry->data = 0;

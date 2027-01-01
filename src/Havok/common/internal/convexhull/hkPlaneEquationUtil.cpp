@@ -271,7 +271,6 @@ void hkPlaneEquationUtil::weldXsortedVertices(float weldTolerance,
     int needed;
     float scratchForTolerance;
 
-
     remaining = verts.getSize() - 1;
     cur = verts.begin();
     tol = _mm_load_ss(&weldTolerance);
@@ -292,17 +291,17 @@ loopTop:
     minX = _mm_sub_ps(_mm_shuffle_ps(currVec, currVec, 0),
                       _mm_shuffle_ps(xTolPacked, xTolPacked, 0));
 
-checkScan:
-    scanVec = scan->m_quad;
-    scanX = _mm_shuffle_ps(scanVec, scanVec, 0);
-    if (_mm_ucomilt_ss(scanX, minX))
-        goto copyVertex;
-    dist = DistanceSum(scanVec, currVec);
-    if (_mm_ucomilt_ss(dist, tol))
-        goto secondLoop;
-    scan = scan - 1;
-    if (scan >= verts.begin())
-        goto checkScan;
+    do
+    {
+        scanVec = scan->m_quad;
+        scanX = _mm_shuffle_ps(scanVec, scanVec, 0);
+        if (_mm_ucomilt_ss(scanX, minX))
+            break;
+        dist = DistanceSum(scanVec, currVec);
+        if (_mm_ucomilt_ss(dist, tol))
+            goto secondLoop;
+        scan = scan - 1;
+    } while (scan >= verts.begin());
 
 copyVertex:
     copiedValue = cur->m_quad;
@@ -322,15 +321,15 @@ secondLoop:
         goto skipVertex;
     refVec = scan->m_quad;
 
-scanLoop:
-    dist = DistanceSum(refVec, (cur + 1)->m_quad);
-    if (!_mm_ucomilt_ss(dist, tol))
-        goto skipVertex;
-    cur = cur + 1;
-    remaining = remaining - 1;
-    inner = inner - 1;
-    if (inner >= 0)
-        goto scanLoop;
+    do
+    {
+        dist = DistanceSum(refVec, (cur + 1)->m_quad);
+        if (!_mm_ucomilt_ss(dist, tol))
+            break;
+        cur = cur + 1;
+        remaining = remaining - 1;
+        inner = inner - 1;
+    } while (inner >= 0);
 
 skipVertex:
     cur = cur + 1;
@@ -541,7 +540,7 @@ struct hkArrayUtilBase {};
 
 struct IntersectionPoint
 {
-    __m128 unk00;
+    __m128 m_location;
     __m128 unk10;
 };
 
@@ -560,7 +559,7 @@ void hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_pushBack(hkArrayBase_hkPl
     IntersectionPoint* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
-        slot->unk00 = t->unk00;
+        slot->m_location = t->m_location;
         slot->unk10 = t->unk10;
     }
 
@@ -579,7 +578,7 @@ struct hkArrayUtilBase {};
 struct VisitedEdge
 {
     __m128 unk00;
-    __m128 unk10;
+    __m128 m_intersectionLineDir;
 };
 
 struct hkArrayBase_hkPlaneEquationUtil_VisitedEdge
@@ -598,7 +597,7 @@ void hkArrayBase_hkPlaneEquationUtil_VisitedEdge_pushBack(hkArrayBase_hkPlaneEqu
     if (slot != 0)
     {
         slot->unk00 = t->unk00;
-        slot->unk10 = t->unk10;
+        slot->m_intersectionLineDir = t->m_intersectionLineDir;
     }
 
     ++array->m_size;
@@ -752,7 +751,7 @@ namespace ns_hkArray_pushBack_IntersectionPoint {
 
 struct IntersectionPoint
 {
-    __m128 unk00;
+    __m128 m_location;
     __m128 unk10;
 };
 
@@ -774,7 +773,7 @@ void hkArray_pushBack_IntersectionPoint(hkArray_hkPlaneEquationUtil_Intersection
     IntersectionPoint* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
-        slot->unk00 = e->unk00;
+        slot->m_location = e->m_location;
         slot->unk10 = e->unk10;
     }
 
@@ -790,7 +789,7 @@ namespace ns_hkArray_pushBack_VisitedEdge {
 struct VisitedEdge
 {
     __m128 unk00;
-    __m128 unk10;
+    __m128 m_intersectionLineDir;
 };
 
 struct hkArray_hkPlaneEquationUtil_VisitedEdge
@@ -812,7 +811,7 @@ void hkArray_pushBack_VisitedEdge(hkArray_hkPlaneEquationUtil_VisitedEdge* array
     if (slot != 0)
     {
         slot->unk00 = e->unk00;
-        slot->unk10 = e->unk10;
+        slot->m_intersectionLineDir = e->m_intersectionLineDir;
     }
 
     ++array->m_size;

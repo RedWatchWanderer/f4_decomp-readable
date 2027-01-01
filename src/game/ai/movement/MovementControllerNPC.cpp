@@ -4910,8 +4910,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_MovementArbiter(EntryCal
     if (pTable)
     {
         Entry* pentry = pTable;
-        uint32_t uisize = uiSize;
-        while (uisize--)
+        for (uint32_t uisize = uiSize; uisize-- != 0;)
         {
             if (pentry->pNext)
             {

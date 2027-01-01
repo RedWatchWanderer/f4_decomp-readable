@@ -13241,7 +13241,7 @@ struct CombatBehaviorThread
 struct Object
 {
 	char pad00[0x28];
-	unsigned int u28;
+	unsigned int Data1;
 };
 
 struct Blob2
@@ -13265,7 +13265,7 @@ void CombatBehaviorTreeNodeObject1_CombatBehaviorFlee_float_Enter(Object* apThis
 	{
 	v2->u0 = 0;
 	v2->u8 = 0;
-	v2->u10 = apThis->u28;
+	v2->u10 = apThis->Data1;
 	}
 	CombatBehaviorFlee_Enter((Blob3*)(apThread->Stack_pBuffer + (unsigned __int64)apThread->uiStackPosition), v2);
 }

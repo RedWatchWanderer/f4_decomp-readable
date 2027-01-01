@@ -137,7 +137,7 @@ void BSNavmesh::CreateGrid() {
         float fMinX = FLT_MAX;
         float fMaxY = -FLT_MAX;
         float fMaxX = -FLT_MAX;
-        for (int i = 0; i < 3; ++i) {
+        for (unsigned int i = 0; i < 3; ++i) {
             NiPoint3 vertex = Vertices[ptri.Vertices[i]].Location;
             verts[i] = vertex;
             if (verts[i].x < fMinX)
@@ -159,7 +159,7 @@ void BSNavmesh::CreateGrid() {
         unsigned int uiMinColumn = vertCell[0][0];
         unsigned int uiMaxRow = vertCell[0][1];
         unsigned int uiMinRow = vertCell[0][1];
-        for (int i = 1; i < 3; ++i) {
+        for (unsigned int i = 1; i < 3; ++i) {
             if (vertCell[i][0] < uiMinColumn)
                 uiMinColumn = vertCell[i][0];
             if (vertCell[i][0] > uiMaxColumn)

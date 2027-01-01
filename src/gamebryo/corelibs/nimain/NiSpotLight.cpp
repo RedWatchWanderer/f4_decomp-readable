@@ -381,9 +381,9 @@ struct Object
 	unsigned int u74;
 	unsigned int u78;
 	char pad7c[0x114];
-	unsigned int u190;
-	unsigned int u194;
-	unsigned int u198;
+	unsigned int m_kWorldDir_x;
+	unsigned int m_kWorldDir_y;
+	unsigned int m_kWorldDir_z;
 };
 
 void NiAVObject_UpdateWorldData();
@@ -391,10 +391,10 @@ void NiAVObject_UpdateWorldData();
 void NiSpotLight_UpdateWorldData(Object* apThis)
 {
 	NiAVObject_UpdateWorldData();
-	apThis->u190 = apThis->u70;
-	apThis->u194 = apThis->u74;
+	apThis->m_kWorldDir_x = apThis->u70;
+	apThis->m_kWorldDir_y = apThis->u74;
 	unsigned int u782 = apThis->u78;
-	apThis->u198 = u782;
+	apThis->m_kWorldDir_z = u782;
 }
 
 // @f4 0x141bd4aa0

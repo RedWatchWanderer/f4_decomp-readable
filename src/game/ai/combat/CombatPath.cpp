@@ -536,7 +536,7 @@ void CombatPath_Start(__int64 self)
     __int64 v1056;
     __int64 v1069;
     unsigned int interlockedDecrement;
-    unsigned char bresult;
+    bool bresult;
     unsigned int v1103;
     unsigned int v1104;
     unsigned int v1105;
@@ -596,7 +596,7 @@ void CombatPath_Start(__int64 self)
         return;
     }
     *(int*)((char*)((__int64)(self)) + 24) = (int)((int)8);
-    bresult = (unsigned char)CombatPath_StartQueuedPath();
+    bresult = CombatPath_StartQueuedPath();
     v1103 = (unsigned int)((int)6);
     v1104 = (unsigned int)((int)2);
     v1105 = (unsigned int)((bresult != (unsigned char)0) ? v1104 : v1103);
@@ -4924,7 +4924,7 @@ extern "C" void CombatPathDestinationRef_SetupRequest(void* self);
 extern "C" void CombatPathDestinationActor_SetupRequest(void* self, void* obj)
 {
     CombatPathDestinationRef_SetupRequest(self);
-    void* prequest = reinterpret_cast<CombatPath*>(obj)->GetRequest();
+    CombatPathingRequest* prequest = reinterpret_cast<CombatPath*>(obj)->GetRequest();
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(prequest) + 0x148) = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x38);
 }
 

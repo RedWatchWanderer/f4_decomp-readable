@@ -3515,16 +3515,12 @@ void BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(BSTScatterTableB
 {
     Entry* entry = table->pTable;
     if (entry) {
-        uint32_t count = table->counts.uiSize;
-        if (count != 0) {
-            do {
-                --count;
-                if (entry->item) {
-                    BSTScatterTableKernel_NoOpFunctor_BGSAnimationSubGraphDataSingleton(entry, &entry->key);
-                    entry->item = 0;
-                }
-                ++entry;
-            } while (count != 0);
+        for (uint32_t count = table->counts.uiSize; count-- != 0;) {
+            if (entry->item) {
+                BSTScatterTableKernel_NoOpFunctor_BGSAnimationSubGraphDataSingleton(entry, &entry->key);
+                entry->item = 0;
+            }
+            ++entry;
         }
         void* memory = table->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)

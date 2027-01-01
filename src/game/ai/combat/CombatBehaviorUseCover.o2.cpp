@@ -307,8 +307,8 @@ void CombatBehaviorThread_Ascend(CombatBehaviorThread* context);
 void CombatBehaviorChildSelector_RandomChoiceChildSelector_Enter(const char* prefixedName)
 {
     void* table = CombatBehaviorAccessors::GetNode();
-    int uichildIndex = RandomChoiceChildSelector_SelectChild(prefixedName + 1, table, -1);
-    if (uichildIndex != -1) {
+    unsigned int uichildIndex = RandomChoiceChildSelector_SelectChild(prefixedName + 1, table, -1);
+    if (uichildIndex != 0xFFFFFFFF) {
         CombatBehaviorThread_Descend_uint(CombatBehaviorController_pCurrentThread, uichildIndex);
         return;
     }
@@ -2076,7 +2076,7 @@ struct Object;
 struct Object
 {
 	char pad00[0x170];
-	unsigned __int64 u170;
+	unsigned __int64 GoalData_spCoverSearch;
 };
 
 void CombatPathingRequest_FinishedBuilding();
@@ -2085,7 +2085,7 @@ void CombatCoverSearch_FinishedPath(unsigned __int64);
 void CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyFindFlankCover(Object* apThis)
 {
 	CombatPathingRequest_FinishedBuilding();
-	CombatCoverSearch_FinishedPath(apThis->u170);
+	CombatCoverSearch_FinishedPath(apThis->GoalData_spCoverSearch);
 }
 }   // namespace ns_CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyFindFlankCover
 
@@ -5909,7 +5909,7 @@ extern SingletonArray BSTSingletonImplicit_instance_CombatBehaviorContextCover;
 // src: reasoned name (thread-safe accessor of a function-static BSTArray singleton)
 SingletonArray* GetSingletonArray()
 {
-    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextCover;
+    unsigned int witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextCover;
     if (witness != 2) {
         witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextCover, 1, 0);
         if (witness == 1) {

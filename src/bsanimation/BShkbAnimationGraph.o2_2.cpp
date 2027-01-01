@@ -4014,7 +4014,7 @@ void hkArrayBase_hkStringPtr_clearAndDeallocate(hkArrayBase_hkStringPtr* self, h
     self->m_size = 0;
     if ((int32_t)capacity >= 0)
     {
-        uint32_t numBytes = (capacity & 0x3fffffff) * 8;
+        int numBytes = (capacity & 0x3fffffff) * 8;
         alloc->m_pVtable->m_vfunc20(alloc, self->m_data, numBytes);
     }
 

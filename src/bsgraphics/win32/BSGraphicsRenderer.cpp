@@ -6031,15 +6031,15 @@ struct Arg1;
 struct Arg1
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
-	unsigned __int64 u10;
+	unsigned __int64 pVB;
+	unsigned __int64 pIB;
 };
 
 void BSGraphics_CreateTriShapeDataAccess(unsigned __int64, unsigned __int64);
 
 void BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(void*, Arg1* apTriShape)
 {
-	BSGraphics_CreateTriShapeDataAccess(apTriShape->u8, apTriShape->u10);
+	BSGraphics_CreateTriShapeDataAccess(apTriShape->pVB, apTriShape->pIB);
 }
 }   // namespace ns_BSGraphics_Renderer_GetTriShapeDataAccess_TriShape
 
@@ -6050,15 +6050,15 @@ struct Arg1;
 struct Arg1
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
-	unsigned __int64 u10;
+	unsigned __int64 pVB;
+	unsigned __int64 pIB;
 };
 
 void BSGraphics_CreateTriShapeDataAccess(unsigned __int64, unsigned __int64);
 
 void BSGraphics_Renderer_GetDynamicTriShapeStaticDataAccess(void*, Arg1* apTriShape)
 {
-	BSGraphics_CreateTriShapeDataAccess(apTriShape->u8, apTriShape->u10);
+	BSGraphics_CreateTriShapeDataAccess(apTriShape->pVB, apTriShape->pIB);
 }
 }   // namespace ns_BSGraphics_Renderer_GetDynamicTriShapeStaticDataAccess
 
@@ -8078,6 +8078,12 @@ BSGraphics::Texture* BSGraphics::Renderer::CreateTextureFromBuffer(
 
 // @f4 0x141d0f050  bsgraphics/win32/BSGraphicsRenderer.cpp:5327
 namespace ns_BSGraphics_Renderer_CreateTextureFromFile {
+struct BSD3DResourceCreator
+{
+    char pad0[0x90];
+    void* TextureCache_pAlloc; // +0x90
+};
+
 struct ID3D11Device;
 struct ID3D11ShaderResourceView;
 struct ID3D11UnorderedAccessView;
@@ -8161,7 +8167,7 @@ BSGraphics::Texture* BSGraphics::Renderer::CreateTextureFromFile(char const* apF
     if (DirectX::CreateShaderResourceView(dev, (const DirectX::Image*)image.data[9], image.data[0], data, &pview) >= 0)
     {
         void* pool = *(void**)((char*)this + 0x18);
-        void* raw = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_64_BSGraphics(*(void**)((char*)pool + 0x90));
+        void* raw = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_64_BSGraphics(((BSD3DResourceCreator*)pool)->TextureCache_pAlloc);
         if (raw)
         {
             ((unsigned long long*)raw)[0] = 0;
@@ -8180,12 +8186,12 @@ BSGraphics::Texture* BSGraphics::Renderer::CreateTextureFromFile(char const* apF
         *(void**)pbsgtex = pview;
         if (abSupportUnorderedAccess)
         {
-            void* presource;
+            ID3D11Resource* presource;
             void** manager;
             ((::ID3D11ShaderResourceView *)pview)->GetResource((ID3D11Resource **)&presource);
             manager = (void**)BSGraphics_pDevice;
-            ((::ID3D11Device *)manager)->CreateUnorderedAccessView((ID3D11Resource *)presource, nullptr, (::ID3D11UnorderedAccessView **)((char*)pbsgtex + 0x10));
-            ((ID3D11Resource *)presource)->Release();
+            ((::ID3D11Device *)manager)->CreateUnorderedAccessView(presource, nullptr, (::ID3D11UnorderedAccessView **)((char*)pbsgtex + 0x10));
+            presource->Release();
         }
     }
     return pbsgtex;
@@ -9023,14 +9029,14 @@ struct TextureHeader;
 struct TextureHeader
 {
 	char pad00[0x4];
-	unsigned char u4;
+	unsigned char uiMipCount;
 };
 
 void BSGraphics_Renderer_CreateTextureArrayEmpty_TextureHeader_BSGraphicsRenderer(unsigned __int64, TextureHeader*, unsigned __int64, unsigned int);
 
 void BSGraphics_Renderer_CreateTextureArrayEmpty_TextureHeader_BSGraphicsRenderer_2(unsigned __int64 auiArg0, TextureHeader* arHeader, unsigned __int64 auiSliceCount)
 {
-	BSGraphics_Renderer_CreateTextureArrayEmpty_TextureHeader_BSGraphicsRenderer(auiArg0, arHeader, auiSliceCount, arHeader->u4);
+	BSGraphics_Renderer_CreateTextureArrayEmpty_TextureHeader_BSGraphicsRenderer(auiArg0, arHeader, auiSliceCount, arHeader->uiMipCount);
 }
 }   // namespace ns_BSGraphics_Renderer_CreateTextureArrayEmpty_TextureHeader_BSGraphicsRenderer_2
 
@@ -12156,6 +12162,14 @@ void BSGraphics_Renderer_RegisterForZPrePass(uint64_t self, uint64_t abFirstPers
 // @f4 0x141d126f0  bsgraphics/win32/BSGraphicsRenderer.cpp:10084
 namespace ns_BSGraphics_Renderer_RegisterForAlphaTestZPrePass {
 // rewrite: sign (insights R1780)
+struct NiColorA
+{
+    char pad0[0x4];
+    uint32_t g; // +0x4
+    uint32_t b; // +0x8
+    uint32_t a; // +0xC
+};
+
 
 // src: PC_PDB_2019 0x141d126f0 (declaration types; members are read and written at byte offsets)
 
@@ -12178,9 +12192,9 @@ void BSGraphics_Renderer_RegisterForAlphaTestZPrePass(uint8_t* self, bool abFirs
             *(uint64_t*)(((uint8_t*)(uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305310) = (uint64_t)apSegmentData;
             *(uint64_t*)(((uint8_t*)(uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305320) = (uint64_t)apTexture;
             *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305330) = *(uint32_t*)((uint8_t*)(uint8_t*)arTexCoordTransform);
-            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305334) = *(uint32_t*)((uint8_t*)(uint8_t*)arTexCoordTransform + 0x4);
-            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305338) = *(uint32_t*)((uint8_t*)(uint8_t*)arTexCoordTransform + 0x8);
-            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x630533c) = *(uint32_t*)((uint8_t*)(uint8_t*)arTexCoordTransform + 0xc);
+            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305334) = ((NiColorA*)arTexCoordTransform)->g;
+            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305338) = ((NiColorA*)arTexCoordTransform)->b;
+            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x630533c) = ((NiColorA*)arTexCoordTransform)->a;
             *(uint64_t*)(((uint8_t*)(uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305328) = (uint64_t)apAlpha;
             *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305340) = aClampMode;
             *(uint16_t*)(((uint8_t*)(uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x630531e) = (uint16_t)aDepthBiasMode;
@@ -12198,9 +12212,9 @@ void BSGraphics_Renderer_RegisterForAlphaTestZPrePass(uint8_t* self, bool abFirs
             *(uint64_t*)(((uint8_t*)(uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5310) = (uint64_t)apSegmentData;
             *(uint64_t*)(((uint8_t*)(uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5320) = (uint64_t)apTexture;
             *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5330) = *(uint32_t*)((uint8_t*)(uint8_t*)arTexCoordTransform);
-            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5334) = *(uint32_t*)((uint8_t*)(uint8_t*)arTexCoordTransform + 0x4);
-            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5338) = *(uint32_t*)((uint8_t*)(uint8_t*)arTexCoordTransform + 0x8);
-            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e533c) = *(uint32_t*)((uint8_t*)(uint8_t*)arTexCoordTransform + 0xc);
+            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5334) = ((NiColorA*)arTexCoordTransform)->g;
+            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5338) = ((NiColorA*)arTexCoordTransform)->b;
+            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e533c) = ((NiColorA*)arTexCoordTransform)->a;
             *(uint64_t*)(((uint8_t*)(uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5328) = (uint64_t)apAlpha;
             *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5340) = aClampMode;
             *(uint16_t*)(((uint8_t*)(uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e531e) = (uint16_t)aDepthBiasMode;
@@ -15414,15 +15428,13 @@ extern "C" void BSGraphics_Renderer_DestroyCubeMapRenderTarget(Renderer* self, u
     reinterpret_cast<void(*)(void*)>(vtbl[2])(p2548);
 
     uint8_t* slot = base + 0x2518;
-    uint64_t i = 6;
-    do {
+    for (uint64_t i = 6; i != 0; --i) {
         void* p = *reinterpret_cast<void**>(slot);
         void** vt = *reinterpret_cast<void***>(p);
         reinterpret_cast<void(*)(void*)>(vt[2])(p);
         *reinterpret_cast<void**>(slot) = nullptr;
         slot += 8;
-        --i;
-    } while (i != 0);
+    }
 
     void* p2510 = *reinterpret_cast<void**>(base + 0x2510);
     if (p2510 != nullptr) {
@@ -15771,13 +15783,13 @@ extern "C" __declspec(dllimport) int __stdcall ReadFile(void*, void*, int, void*
 
 void Renderer::CopyRenderTargetToClipboard(unsigned int apArg2)
 {
-    int uiread;
+    unsigned long uiread;
     void* value = ((void**)this)[(((unsigned __int64)(unsigned int)apArg2) * 3) + (((unsigned __int64)(unsigned int)apArg2) * 3) + 333];
     EnterCriticalSection(Data_RendererLock);
     BSGraphics_SaveD3D11TextureToFile(value, "clip.bmp", BSGraphics::TEXTURE_FILE_FORMAT_BMP, 1, 0);
     LeaveCriticalSection(Data_RendererLock);
     void* hfile = CreateFileA("clip.bmp", 0x80000000, 0, 0, 3, 0x80, 0);
-    int uisize = GetFileSize(hfile, 0);
+    unsigned int uisize = GetFileSize(hfile, 0);
     void* result6 = GetProcessHeap();
     void* buf = HeapAlloc(result6, 0, uisize);
     int bok = ReadFile(hfile, buf, uisize, &uiread, 0);
@@ -15819,15 +15831,14 @@ extern "C" uint8_t BSGraphics_OcclusionQueryA[];
 extern "C" void BSGraphics_ShutdownOcclusionQueries()
 {
     uint8_t* entry = BSGraphics_OcclusionQueryA;
-    uint64_t count = 0x100;
-    do {
+    for (uint64_t count = 0x100; count != 0; --count) {
         void* obj = *reinterpret_cast<void**>(entry);
         if (obj != nullptr) {
             void** vtable = *reinterpret_cast<void***>(obj);
             reinterpret_cast<void(*)(void*)>(vtable[2])(obj);
         }
         entry += 0x10;
-    } while (--count);
+    }
 }
 }   // namespace ns_BSGraphics_ShutdownOcclusionQueries
 
@@ -18171,7 +18182,7 @@ struct Desc20 {
 namespace BSGraphics {
 // src: PC_PDB_2019 0x141d18f10
 Texture* CreateTextureArrayHelper(D3D11_TEXTURE2D_DESC& arDesc, const TextureHeader& arHeader) {
-    void* pD3DTex2D = 0;
+    ID3D11Texture2D* pD3DTex2D = 0;
     int hr = ((ID3D11Device *)BSGraphics_pDevice)->CreateTexture2D((const ::D3D11_TEXTURE2D_DESC *)&arDesc, nullptr, (ID3D11Texture2D **)&pD3DTex2D);
     if (hr < 0 || !pD3DTex2D) return 0;
 
@@ -19685,7 +19696,7 @@ void BSGraphics_CreateShaderCache_PixelShader(void* apFilename, unsigned int aui
 {
     unsigned char pcachefilename[272];
     unsigned char uibytesWritten[6];
-    int uisize;
+    unsigned int uisize;
     if (BSGraphics_bShaderCache_uValue_str != 0)
     {
         BSsprintf_char_uint64(pcachefilename, 0x104, "Data/ShaderCache/%s%X.psc", apFilename, auiID);
@@ -22101,7 +22112,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0 {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0::BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x3) == 0) {
             Sleep(0);
@@ -22110,7 +22121,7 @@ void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0::BSTLocklessQueue_PtrMul
         }
     }
     QueueA[i & 0x3] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x3]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -22143,7 +22154,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0 {
 // src: reasoned name (reserves a slot, stores the item, then advances the publish cursor over filled slots)
 void PushPointer(BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0* ring, void* apElement)
 {
-    long i = ring->uiQueueAlloced;
+    unsigned int i = ring->uiQueueAlloced;
     for (;;) {
         if (((ring->uiQueueFetched ^ (i + 1)) & 0xff) == 0) {
             Sleep(0);
@@ -22156,7 +22167,7 @@ void PushPointer(BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0* ring, voi
         i = ring->uiQueueAlloced;
     }
     ring->QueueA[i & 0xff] = apElement;
-    long j = ring->uiQueueEnd;
+    unsigned int j = ring->uiQueueEnd;
     while (ring->QueueA[j & 0xff]) {
         if (ring->uiQueueEnd == ring->uiQueueAlloced) {
             break;
@@ -22232,7 +22243,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0 {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0::BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x1f) == 0) {
             Sleep(0);
@@ -22241,7 +22252,7 @@ void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0::BSTLocklessQueue_PtrMu
         }
     }
     QueueA[i & 0x1f] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x1f]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -22274,7 +22285,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0 {
 // src: reasoned name (reserves a slot, stores the item, then advances the publish cursor over filled slots)
 void PushPointer(BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0* ring, void* apElement)
 {
-    long i = ring->uiQueueAlloced;
+    unsigned int i = ring->uiQueueAlloced;
     for (;;) {
         if (((ring->uiQueueFetched ^ (i + 1)) & 0xff) == 0) {
             Sleep(0);
@@ -22287,7 +22298,7 @@ void PushPointer(BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0* ring, void
         i = ring->uiQueueAlloced;
     }
     ring->QueueA[i & 0xff] = apElement;
-    long j = ring->uiQueueEnd;
+    unsigned int j = ring->uiQueueEnd;
     while (ring->QueueA[j & 0xff]) {
         if (ring->uiQueueEnd == ring->uiQueueAlloced) {
             break;
@@ -22363,7 +22374,7 @@ struct BSTLocklessQueue_PtrMultiProdCons {
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
 void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_BSGraphics_OcclusionQuery_512_0_Add(void* apElement) {
-    long i;
+    unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x1ff) == 0) {
             Sleep(0);
@@ -22372,7 +22383,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_BSGrap
         }
     }
     QueueA[i & 0x1ff] = apElement;
-    long j = uiQueueEnd;
+    unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x1ff]) {
         do {
             if (uiQueueEnd == uiQueueAlloced) {
@@ -24889,7 +24900,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0 {
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
 void* PopPointer(BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0* ring)
 {
-    long i = ring->uiQueueStart;
+    unsigned int i = ring->uiQueueStart;
     for (;;) {
         if (i == ring->uiQueueEnd)
             return 0;
@@ -24899,7 +24910,7 @@ void* PopPointer(BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0* ring)
     }
     void* pelement = ring->QueueA[i & 0xff];
     ring->QueueA[i & 0xff] = 0;
-    long j = ring->uiQueueFetched;
+    unsigned int j = ring->uiQueueFetched;
     while (!ring->QueueA[ring->uiQueueFetched & 0xff]) {
         if (ring->uiQueueFetched == ring->uiQueueStart)
             break;
@@ -24926,7 +24937,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0 {
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
 void* PopPointer(BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0* ring)
 {
-    long i = ring->uiQueueStart;
+    unsigned int i = ring->uiQueueStart;
     for (;;) {
         if (i == ring->uiQueueEnd)
             return 0;
@@ -24936,7 +24947,7 @@ void* PopPointer(BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0* ring)
     }
     void* pelement = ring->QueueA[i & 0x1f];
     ring->QueueA[i & 0x1f] = 0;
-    long j = ring->uiQueueFetched;
+    unsigned int j = ring->uiQueueFetched;
     while (!ring->QueueA[ring->uiQueueFetched & 0x1f]) {
         if (ring->uiQueueFetched == ring->uiQueueStart)
             break;
@@ -24963,7 +24974,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0 {
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
 void* PopPointer(BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0* ring)
 {
-    long i = ring->uiQueueStart;
+    unsigned int i = ring->uiQueueStart;
     for (;;) {
         if (i == ring->uiQueueEnd)
             return 0;
@@ -24973,7 +24984,7 @@ void* PopPointer(BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0* ring)
     }
     void* pelement = ring->QueueA[i & 0xff];
     ring->QueueA[i & 0xff] = 0;
-    long j = ring->uiQueueFetched;
+    unsigned int j = ring->uiQueueFetched;
     while (!ring->QueueA[ring->uiQueueFetched & 0xff]) {
         if (ring->uiQueueFetched == ring->uiQueueStart)
             break;
@@ -25000,7 +25011,7 @@ struct RingQueue {
 
 void* RingQueuePop(RingQueue* q)
 {
-    long i = q->uiQueueStart;
+    unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
     for (;;) {
         if (i == tail)
@@ -25015,7 +25026,7 @@ void* RingQueuePop(RingQueue* q)
     void* pelement = *slot;
     *slot = nullptr;
 
-    long j = q->uiQueueFetched;
+    unsigned int j = q->uiQueueFetched;
     for (;;) {
         if (q->QueueA[q->uiQueueFetched & 0x1ff] != nullptr)
             break;
@@ -25785,7 +25796,7 @@ struct BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0 {
 // src: reasoned name (tries to reserve a slot; when the ring is full returns false, else stores the item and advances the publish cursor over filled slots)
 bool TryPushPointer(BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0* ring, void* apElement)
 {
-    long i = ring->uiQueueAlloced;
+    unsigned int i = ring->uiQueueAlloced;
     for (;;) {
         if (((ring->uiQueueFetched ^ (i + 1)) & 0xff) == 0)
             return false;
@@ -25794,7 +25805,7 @@ bool TryPushPointer(BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0* ring, v
         i = ring->uiQueueAlloced;
     }
     ring->QueueA[i & 0xff] = apElement;
-    long j = ring->uiQueueEnd;
+    unsigned int j = ring->uiQueueEnd;
     while (ring->QueueA[j & 0xff]) {
         if (ring->uiQueueEnd == ring->uiQueueAlloced)
             break;

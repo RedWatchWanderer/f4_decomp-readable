@@ -205,8 +205,7 @@ void BSFurnitureMarkerNode_LoadBinary(BSFurnitureMarkerNode* self, NiStream& str
     loadedMarker.pActorMustHaveKeyword = 0;
     loadedMarker.Heading = 0.0f;
 
-    uint32_t ui = 0;
-    while (ui < uimarks) {
+    for (uint32_t ui = 0; ui < uimarks; ++ui) {
         NiPoint3_LoadBinary(&loadedMarker, &stream);
 
         reader = stream.m_pkIstr;
@@ -223,8 +222,6 @@ void BSFurnitureMarkerNode_LoadBinary(BSFurnitureMarkerNode* self, NiStream& str
         dest->Heading = loadedMarker.Heading;
         dest->pActorMustHaveKeyword = loadedMarker.pActorMustHaveKeyword;
         dest->AllowedAnimations = loadedMarker.AllowedAnimations;
-
-        ++ui;
     }
 }
 }   // namespace ns_BSFurnitureMarkerNode_LoadBinary

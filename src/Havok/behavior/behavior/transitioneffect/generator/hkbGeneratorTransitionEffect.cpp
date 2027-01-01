@@ -659,7 +659,7 @@ struct HkbTransitionEffect
     uint64_t unk40;
     uint64_t unk48;
     HkbGeneratorSub generatorSub;
-    uint64_t unk90;
+    uint64_t m_patchedBindingInfo;
 };
 
 extern "C" {
@@ -677,7 +677,7 @@ HkbTransitionEffect* hkbTransitionEffect_ctor_hkFinishLoadedObjectFlag(HkbTransi
     hkbGeneratorPartitionInfo_ctor(&object->generatorSub);
     const void*& vtableSlot = object->vtable;
     vtableSlot = hkbTransitionEffect_vftable;
-    object->unk90 = 0;
+    object->m_patchedBindingInfo = 0;
     return object;
 }
 

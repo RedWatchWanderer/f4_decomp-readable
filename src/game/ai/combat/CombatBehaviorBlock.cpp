@@ -4216,7 +4216,7 @@ struct InitializationWait
 
 TransferList* BSTSingletonImplicit_QInstance_CombatBehaviorContextMelee()
 {
-    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextMelee;
+    unsigned int witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextMelee;
     if (witness != 2)
     {
         witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextMelee, 1, 0);

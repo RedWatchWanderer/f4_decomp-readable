@@ -6010,7 +6010,7 @@ struct Object;
 struct Object
 {
 	char pad00[0x170];
-	unsigned __int64 u170;
+	unsigned __int64 GoalData_spCoverSearch;
 };
 
 void CombatPathingRequest_FinishedBuilding();
@@ -6019,7 +6019,7 @@ void CombatCoverSearch_FinishedPath(unsigned __int64);
 void CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyInvestigateLocation(Object* apThis)
 {
 	CombatPathingRequest_FinishedBuilding();
-	CombatCoverSearch_FinishedPath(apThis->u170);
+	CombatCoverSearch_FinishedPath(apThis->GoalData_spCoverSearch);
 }
 }   // namespace ns_CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyInvestigateLocation
 
@@ -13340,7 +13340,7 @@ extern SingletonArray BSTSingletonImplicit_instance_CombatBehaviorContextSearch;
 // src: reasoned name (thread-safe accessor of a function-static BSTArray singleton)
 SingletonArray* GetSingletonArray()
 {
-    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextSearch;
+    unsigned int witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextSearch;
     if (witness != 2) {
         witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextSearch, 1, 0);
         if (witness == 1) {

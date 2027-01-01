@@ -304,7 +304,7 @@ void BSTextureSet::AttemptPrefetch(TextureHandle* apOutHandles, PrefetchArgs con
     PrefetchArgs const* args = apArgsA;
     size_t remaining = auiArgCount;
     do {
-        const int itype = args->eTextureType;
+        const BSShaderProperty::TextureTypeEnum itype = args->eTextureType;
         const bool bSRGB = args->bSRGB;
         const char* pname = ((::BSTextureSet *)this)->GetTextureFilename(itype);
         if (pname != nullptr) {

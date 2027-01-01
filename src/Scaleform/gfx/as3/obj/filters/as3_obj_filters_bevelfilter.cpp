@@ -7076,7 +7076,7 @@ struct BevelFilter
 {
     void* m0; // +0x0
     uint8_t pad8[0x38];
-    void* m40; // +0x40
+    void* FilterData; // +0x40
 };
 
 struct MemoryHeap
@@ -7103,7 +7103,7 @@ void* Scaleform_Render_BevelFilter_ctor_uint(void*, float, float, int);
 void* Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_ctor(BevelFilter* apArg1)
 {
     Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apArg1);
-    apArg1->m40 = 0;
+    apArg1->FilterData = 0;
     (&apArg1->m0)[0] = Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_vftable;
     void* result2 = Scaleform_Memory_pGlobalHeap->Alloc(0 + 0x48, 0);
     void* value4 = 0;
@@ -7112,11 +7112,11 @@ void* Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_ctor(BevelFilter* apArg
         void* result3 = Scaleform_Render_BevelFilter_ctor_uint(result2, 4.0f, 4.0f, 0 + 1);
         value4 = result3;
     }
-    if (apArg1->m40 != 0)
+    if (apArg1->FilterData != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m40);
+        Scaleform_RefCountImpl_Release(apArg1->FilterData);
     }
-    apArg1->m40 = value4;
+    apArg1->FilterData = value4;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_ctor
@@ -7629,7 +7629,7 @@ struct ColorMatrixFilter
 {
     void* m0; // +0x0
     uint8_t pad8[0x38];
-    void* m40; // +0x40
+    void* FilterData; // +0x40
 };
 
 struct MemoryHeap
@@ -7656,7 +7656,7 @@ void* Scaleform_Render_ColorMatrixFilter_ctor(void*);
 void* Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_ctor(ColorMatrixFilter* apArg1)
 {
     Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apArg1);
-    apArg1->m40 = 0;
+    apArg1->FilterData = 0;
     (&apArg1->m0)[0] = Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_vftable;
     void* result2 = Scaleform_Memory_pGlobalHeap->Alloc(0 + 0x68, 0);
     void* value4 = 0;
@@ -7665,11 +7665,11 @@ void* Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_ctor(ColorMatrixF
         void* result3 = Scaleform_Render_ColorMatrixFilter_ctor(result2);
         value4 = result3;
     }
-    if (apArg1->m40 != 0)
+    if (apArg1->FilterData != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m40);
+        Scaleform_RefCountImpl_Release(apArg1->FilterData);
     }
-    apArg1->m40 = value4;
+    apArg1->FilterData = value4;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_ctor
@@ -7956,7 +7956,7 @@ struct DropShadowFilter
 {
     void* m0; // +0x0
     uint8_t pad8[0x38];
-    void* m40; // +0x40
+    void* FilterData; // +0x40
 };
 
 struct MemoryHeap
@@ -7983,7 +7983,7 @@ void* Scaleform_Render_ShadowFilter_ctor_uint(void*, float, float, float, float,
 void* Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_ctor(DropShadowFilter* apArg1)
 {
     Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apArg1);
-    apArg1->m40 = 0;
+    apArg1->FilterData = 0;
     (&apArg1->m0)[0] = Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_vftable;
     void* result2 = Scaleform_Memory_pGlobalHeap->DestroyArena(0 + 0x48, 0);
     void* value4 = 0;
@@ -7992,11 +7992,11 @@ void* Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_ctor(DropShadowFil
         void* result3 = Scaleform_Render_ShadowFilter_ctor_uint(result2, 0.7853982f, 4.0f, 4.0f, 4.0f, 1);
         value4 = result3;
     }
-    if (apArg1->m40 != 0)
+    if (apArg1->FilterData != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m40);
+        Scaleform_RefCountImpl_Release(apArg1->FilterData);
     }
-    apArg1->m40 = value4;
+    apArg1->FilterData = value4;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_ctor

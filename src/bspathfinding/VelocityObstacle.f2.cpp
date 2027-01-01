@@ -105,7 +105,7 @@ public:
 bool VelocityObstacle_Polygon_GetSide(Polygon* self, const NiPoint3& point)
 {
     float bestDist = FLT_MAX;
-    int iclosestEdge = -1;
+    unsigned int iclosestEdge = 0xFFFFFFFF;
     for (uint32_t i = 0; i < self->Vertices_iSize - 1; ++i)
     {
         float dist = BSNavmeshMath::DistanceFromSegment(point, self->m_points[i], self->m_points[i + 1], 0, 0);

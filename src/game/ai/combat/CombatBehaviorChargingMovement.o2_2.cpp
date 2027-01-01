@@ -5578,9 +5578,9 @@ struct Object3;
 struct Object
 {
     uint8_t pad0[0x78];
-    BSPathingSolution* m78; // +0x78
+    BSPathingSolution* spPath; // +0x78
     uint8_t pad80[0x48];
-    int mc8; // +0xc8
+    int fPathLength; // +0xc8
 };
 
 struct BSPathingSolution
@@ -5599,14 +5599,14 @@ bool CombatCoveredPath_GetPathDistance(Object*, Object3*, void*);
 bool CombatSharedPathT_CombatCoveredPath_GetPathDistance(Object* arfPathDistance, Object3* apArg1)
 {
     bool ret_p2;
-    if (arfPathDistance->m78 != 0 && arfPathDistance->m78->CurrentPathingNodes_iSize != 0)
+    if (arfPathDistance->spPath != 0 && arfPathDistance->spPath->CurrentPathingNodes_iSize != 0)
     {
         ret_p2 = true;
-        apArg1->m0 = arfPathDistance->mc8;
+        apArg1->m0 = arfPathDistance->fPathLength;
     }
     else
     {
-        auto t1 = arfPathDistance->m78;
+        auto t1 = arfPathDistance->spPath;
         ret_p2 = CombatCoveredPath_GetPathDistance(arfPathDistance, apArg1, t1);
     }
     return ret_p2;
@@ -12419,7 +12419,7 @@ void CombatSharedPathT_CombatPath_RetryPath(CombatSharedPathT_CombatPath* apThis
 	if (apThis->eInternalState == 7)
 	{
 	unsigned char startRetryWaitTimer = CombatPath_StartRetryWaitTimer(apThis);
-	unsigned int estate = (unsigned char)startRetryWaitTimer ? CombatPath::REQUEUING : CombatPath::FAILED;
+	CombatPath::STATE estate = (unsigned char)startRetryWaitTimer ? CombatPath::REQUEUING : CombatPath::FAILED;
 	unsigned int u142;
 	u142 = 6;
 	if ((estate) != CombatPath::FAILED)

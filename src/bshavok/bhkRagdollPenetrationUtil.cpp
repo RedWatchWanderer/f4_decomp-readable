@@ -902,7 +902,7 @@ struct BSTObjectArena {
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
 int SegmentedPointerArray_IndexOf(BSTObjectArena* arObjectArena, void* const* arValue)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     void** end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     void** current = it.current;
@@ -968,7 +968,7 @@ struct BSTObjectArena_bhkRagdollSystem_ptr_BSTObjectArenaScrapAlloc_32 {
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
 int SegmentedPointerArray_IndexOf(BSTObjectArena_bhkRagdollSystem_ptr_BSTObjectArenaScrapAlloc_32* arObjectArena, void* const* arValue)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     void** end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     void** current = it.current;

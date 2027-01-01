@@ -240,9 +240,9 @@ struct TimerEventHandler
 void TimerEventHandler::Update(uint32_t* out)
 {
     ContextSave_GameScript_TimerEventHandler_Update save(0x12);
-    int uicurTime = GameVM_GetCurrentVMTime(rGameVM);
+    unsigned int uicurTime = GameVM_GetCurrentVMTime(rGameVM);
     int b = GameVM_GetCurrentVMMenuModeTime(rGameVM);
-    int uicurGameTime = GameVM_GetCurrentVMGameTime(rGameVM);
+    unsigned int uicurGameTime = GameVM_GetCurrentVMGameTime(rGameVM);
     {
         TimerEventHandler* r = this;
         BGSGameScriptTimerEventHandler_lambda_f46d4e0c_operator_call(&r, &listA, uicurTime);
@@ -7893,8 +7893,8 @@ void BSTBinaryHeap_MoveUp_WaitingTimer(void* list, int index);
 // src: reasoned; finds the index (BSTArray_Add_TimerEventHandler) and removes it (BSTBinaryHeap_MoveUp_WaitingTimer); true when it was found. Name unknown.
 bool BSTBinaryHeap_PushImpl_WaitingTimer(void* list)
 {
-    int iindex = BSTArray_Add_TimerEventHandler(list);
-    bool bresult = iindex != -1;
+    unsigned int iindex = BSTArray_Add_TimerEventHandler(list);
+    bool bresult = iindex != 0xFFFFFFFF;
     if (bresult) {
         BSTBinaryHeap_MoveUp_WaitingTimer(list, iindex);
     }

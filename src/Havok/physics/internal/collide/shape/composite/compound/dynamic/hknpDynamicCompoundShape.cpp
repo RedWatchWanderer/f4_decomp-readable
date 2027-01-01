@@ -28005,12 +28005,12 @@ void hkArray_unsigned_short_hkContainerHeapAllocator_swap(Data* firstObject, Dat
     secondObject->m_data = d;
 
     uint32_t savedDword8FromSecond = secondObject->m_size;
-    uint32_t s = firstObject->m_size;
+    int s = firstObject->m_size;
     firstObject->m_size = savedDword8FromSecond;
     secondObject->m_size = s;
 
     uint32_t savedDwordCFromSecond = secondObject->m_capacityAndFlags;
-    uint32_t c = firstObject->m_capacityAndFlags;
+    int c = firstObject->m_capacityAndFlags;
     firstObject->m_capacityAndFlags = savedDwordCFromSecond;
     secondObject->m_capacityAndFlags = c;
 }
@@ -28032,12 +28032,12 @@ extern "C" void hkArray_hkcdDynamicTree_Codec32_hkContainerHeapAllocator_swap(hk
     a->m_data = d;
 
     uint32_t src_f08 = a->m_size;
-    uint32_t s = dest->m_size;
+    int s = dest->m_size;
     dest->m_size = src_f08;
     a->m_size = s;
 
     uint32_t src_f0c = a->m_capacityAndFlags;
-    uint32_t c = dest->m_capacityAndFlags;
+    int c = dest->m_capacityAndFlags;
     dest->m_capacityAndFlags = src_f0c;
     a->m_capacityAndFlags = c;
 }

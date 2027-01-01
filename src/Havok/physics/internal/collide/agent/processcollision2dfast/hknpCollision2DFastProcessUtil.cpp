@@ -1229,11 +1229,11 @@ unsigned int hknpCollision2DFastProcessUtil_checkIfBestQuadIsStillValid(const hk
     int cachedBestQuad1 = manifoldCache->m_bestQuad[1];
     int cachedBestQuad2 = manifoldCache->m_bestQuad[2];
     int cachedBestQuad3 = manifoldCache->m_bestQuad[3];
-    int vI0 = vertexIsValid(manifoldVerticesInMemory, cachedBestQuad0);
-    int vI1 = vertexIsValid(manifoldVerticesInMemory, cachedBestQuad1);
-    int vI2 = vertexIsValid(manifoldVerticesInMemory, cachedBestQuad2);
-    int vI3 = vertexIsValid(manifoldVerticesInMemory, cachedBestQuad3);
-    int allValid = vI0 & vI1 & vI2 & vI3;
+    unsigned int vI0 = vertexIsValid(manifoldVerticesInMemory, cachedBestQuad0);
+    unsigned int vI1 = vertexIsValid(manifoldVerticesInMemory, cachedBestQuad1);
+    unsigned int vI2 = vertexIsValid(manifoldVerticesInMemory, cachedBestQuad2);
+    unsigned int vI3 = vertexIsValid(manifoldVerticesInMemory, cachedBestQuad3);
+    unsigned int allValid = vI0 & vI1 & vI2 & vI3;
     if (!allValid)
     {
         if (!vI0)

@@ -23,7 +23,7 @@ bool __fastcall BSTreadTransfInterpolator_Update_NiQuatTransform(BSTreadTransfIn
     int elerpType = data->m_eType;
     unsigned char uclerpSize = data->m_ucKeySize;
     float currentTime = afTime;
-    void* plerpKeys = data->m_pkKeys;
+    NiFloatKey* plerpKeys = data->m_pkKeys;
 
     if (uinumLerpKeys != 0)
     {

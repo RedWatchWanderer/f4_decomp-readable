@@ -77,13 +77,13 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x43];
-    unsigned char m43; // +0x43
+    unsigned char m_type; // +0x43
 };
 
 
 bool hkbNode_isValid(Object* apArg1)
 {
-    return (apArg1->m43 != 0);
+    return (apArg1->m_type != 0);
 }
 
 // @f4 0x1418bb690  Havok/behavior/behavior/node/hkbNode.cpp:57

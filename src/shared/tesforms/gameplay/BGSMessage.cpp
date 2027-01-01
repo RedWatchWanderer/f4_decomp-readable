@@ -794,16 +794,12 @@ increment:
 
 endCheck:
     if (!valid)
-        goto falseReturn;
-    if (eState != 0)
-        goto falseReturn;
-    if (uinumArgs > 10)
-        goto falseReturn;
-    goto trueReturn;
-falseReturn:
+        return false;
+    if (eState == 0)
+    {
+        if (uinumArgs <= 10) return true;
+    }
     return false;
-trueReturn:
-    return true;
 }
 
 // @f4 0x1404b5e30  shared/tesforms/character/BGSBaseAlias.h:166

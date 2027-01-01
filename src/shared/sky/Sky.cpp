@@ -1886,7 +1886,7 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
     __int64 v1014;
     unsigned int v1015;
     unsigned int uisoundFormID;
-    unsigned char baddSound; __int64 v1004s;
+    bool baddSound; __int64 v1004s;
     __int64 v1017;
     __int64 v1018;
     __int64 v1019;
@@ -1931,14 +1931,11 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
                 if (v1014 != (__int64)0) {
                     v1015 = (unsigned int)(*(int*)((char*)(v1013) + 8));
                     uisoundFormID = (unsigned int)(*(int*)((char*)(v1014) + 20));
-                    if (v1015 == (unsigned int)1) {
-                        if ((unsigned char)(*(unsigned char*)bPrecipitation_uValue_str) == (unsigned char)(v1012)) {
-                            std::atomic_signal_fence(std::memory_order_seq_cst); baddSound = (unsigned char)((unsigned char)0);
-                            goto LCopy;
-                        }
+                    if (v1015 != (unsigned int)1 || (unsigned char)(*(unsigned char*)bPrecipitation_uValue_str) != (unsigned char)(v1012)) {
+                        baddSound = ((unsigned char)1);
+                    } else {
+                        std::atomic_signal_fence(std::memory_order_seq_cst); baddSound = ((unsigned char)0);
                     }
-                    baddSound = (unsigned char)((unsigned char)1);
-                    LCopy:;
                     if ((__int64)(baddSound) & 1) { v1017 = (__int64)(*(__int64*)((char*)(v1011) + 880)); } else { v1017 = (__int64)(*(__int64*)((char*)(v1011) + 880)); }
                     if ((unsigned char)(baddSound) != (unsigned char)0) {
                         LType:;
@@ -1951,15 +1948,13 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
                                 } else {
                                     v1020 = (unsigned int)((unsigned int)(v1012));
                                 }
-                                if (v1020 == uisoundFormID) {
-                                    if ((__int64)*(__int64*)((char*)(v1018) + 8) == v1010) {
-                                        if ((int)*(int*)((char*)(v1018) + 24) == (int)(v1015)) {
-                                            std::atomic_signal_fence(std::memory_order_seq_cst); baddSound = (unsigned char)((unsigned char)0);
-                                            goto L1406548bb;
-                                        }
+                                if (v1020 == uisoundFormID && (__int64)*(__int64*)((char*)(v1018) + 8) == v1010) {
+                                    if ((int)*(int*)((char*)(v1018) + 24) == (int)(v1015)) {
+                                        std::atomic_signal_fence(std::memory_order_seq_cst); baddSound = ((unsigned char)0);
+                                        goto L1406548bb;
                                     }
                                 }
-                                baddSound = (unsigned char)((unsigned char)1);
+                                baddSound = ((unsigned char)1);
                                 L1406548bb:;
                                 v1017 = (__int64)(*(__int64*)((char*)(v1017) + 8));
                                 if ((unsigned char)(baddSound) != (unsigned char)0) goto LType;
@@ -2065,13 +2060,11 @@ struct Sky
 // src: reasoned name
 void Sky::StopPlayingAllWeatherSounds()
 {
-    BSSimpleList_SkySound_ptr* pCurrentNode = pSkySoundList;
-    while (pCurrentNode != NULL)
+    for (BSSimpleList_SkySound_ptr* pCurrentNode = pSkySoundList; pCurrentNode != NULL; pCurrentNode = pCurrentNode->m_pkNext)
     {
         if (pCurrentNode->m_item == NULL)
             break;
         BSSoundHandle_Stop(pCurrentNode->m_item);
-        pCurrentNode = pCurrentNode->m_pkNext;
     }
 }
 }   // namespace ns_Sky_StopPlayingAllWeatherSounds
@@ -2599,6 +2592,13 @@ void Sky_Revert(void* apArg1)
 // @f4 0x140655540  shared/sky/Sky.cpp:4068
 namespace ns_Sky_RemoveReferenceEffect {
 // rewrite: vol (insights L0646)
+struct Sky
+{
+    char pad0[0x420];
+    uint64_t spCurrentReferenceEffect; // +0x420
+    uint64_t spLastReferenceEffect; // +0x428
+};
+
 
 // src: PC_PDB_2019 0x140655540 (declaration types; members are read and written at byte offsets)
 
@@ -2629,7 +2629,7 @@ void Sky_RemoveReferenceEffect(uint8_t* apEffect)
         if ((*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x420) == (uint64_t)apEffect)) {
             t1 = ((Vol_420_uint64_t*)((uint8_t*)(uint8_t*)t0))->f;
             if ((t1 != (uint64_t)0)) {
-                *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x420) = (uint64_t)0;
+                ((Sky*)t0)->spCurrentReferenceEffect = (uint64_t)0;
                 interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
                 if ((interlockedDecrement == 0)) {
                     ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))(t1);
@@ -2645,7 +2645,7 @@ void Sky_RemoveReferenceEffect(uint8_t* apEffect)
             if ((t3 == (uint64_t)apEffect)) {
                 t4 = ((Vol_428_uint64_t*)((uint8_t*)(uint8_t*)t0))->f;
                 if ((t4 != (uint64_t)0)) {
-                    *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x428) = (uint64_t)0;
+                    ((Sky*)t0)->spLastReferenceEffect = (uint64_t)0;
                     interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t4 + 0x8));
                     if ((interlockedDecrement2 == 0)) {
                         ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t4) + 0x8))(t4);

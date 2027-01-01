@@ -763,14 +763,14 @@ struct GFxLineCursor
     void* m68;
     uint8_t m70;
     uint8_t pad71[0x3fu];
-    void* mb0;
+    void* CharInfoHolder_pFormat;
     void* CharInfoHolder_Index;
     unsigned short CharInfoHolder_Character;
     uint8_t padc2[0x6];
     void* mc8;
     int RightMargin;
     char padd4[0x4];
-    void* md8;
+    void* GlyphIns_pGlyphs;
     void* GlyphIns_pNextFormatData;
     void* me8;
     int32_t GlyphIns_FormatDataIndex;
@@ -778,7 +778,7 @@ struct GFxLineCursor
     void* mf8;
     uint32_t FontScaleFactor;
     bool pad104[0x4];
-    void* m108;
+    void* RLCharIter_pParagraph;
     void* RLCharIter_ParaText;
     void* RLCharIter_IndexMap;
     void* RLCharIter_MirroredBits;
@@ -786,7 +786,7 @@ struct GFxLineCursor
     unsigned int RLCharIter_Index;
     int RLCharIter_VIndex;
     uint8_t pad134[0x4];
-    void* m138;
+    void* RLCharIter_PlaceHolder_pFormat;
     void* RLCharIter_PlaceHolder_Index;
     unsigned short RLCharIter_PlaceHolder_Character;
     bool pad14a[0x6];
@@ -813,25 +813,25 @@ void* Scaleform_Render_Text_GFxLineCursor_ctor_DocView(GFxLineCursor* apArg1, vo
     (&apArg1->m60)[0] = 0;
     (&apArg1->m68)[0] = 0;
     Scaleform_Render_Text_Paragraph_CharactersIterator_ctor(&apArg1->m70, ppara, (0));
-    (&apArg1->mb0)[0] = 0;
+    (&apArg1->CharInfoHolder_pFormat)[0] = 0;
     (&apArg1->CharInfoHolder_Index)[0] = 0;
     (&apArg1->CharInfoHolder_Character)[0] = 0;
     (&apArg1->mc8)[0] = 0;
     apArg1->RightMargin = 0;
-    (&apArg1->md8)[0] = 0;
+    (&apArg1->GlyphIns_pGlyphs)[0] = 0;
     (&apArg1->GlyphIns_pNextFormatData)[0] = 0;
     (&apArg1->me8)[0] = 0;
     (&apArg1->GlyphIns_FormatDataIndex)[0] = 0;
     (&apArg1->mf8)[0] = 0;
     (&apArg1->FontScaleFactor)[0] = 0x3f800000;
-    (&apArg1->m108)[0] = 0;
+    (&apArg1->RLCharIter_pParagraph)[0] = 0;
     (&apArg1->RLCharIter_ParaText)[0] = 0;
     (&apArg1->RLCharIter_IndexMap)[0] = 0;
     (&apArg1->RLCharIter_MirroredBits)[0] = 0;
     (&apArg1->RLCharIter_ParaLen)[0] = 0;
     (&apArg1->RLCharIter_Index)[0] = 0xffffffff;
     (&apArg1->RLCharIter_VIndex)[0] = 0;
-    (&apArg1->m138)[0] = 0;
+    (&apArg1->RLCharIter_PlaceHolder_pFormat)[0] = 0;
     (&apArg1->RLCharIter_PlaceHolder_Index)[0] = 0;
     (&apArg1->RLCharIter_PlaceHolder_Character)[0] = 0;
     *(unsigned short*)(((((uint8_t*)apArg1))) + 0x151) = 0;
@@ -9564,7 +9564,7 @@ struct DocView;
 struct DocumentText
 {
     uint8_t pad0[0x48];
-    DocView* m48; // +0x48
+    DocView* pDocument; // +0x48
 };
 
 struct DocView
@@ -9576,7 +9576,7 @@ struct DocView
 
 void Scaleform_Render_Text_DocView_DocumentText_OnTextInserting_char(DocumentText* apArg1)
 {
-    apArg1->m48->OnDocumentChanged(2);
+    apArg1->pDocument->OnDocumentChanged(2);
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_DocumentText_OnTextInserting_char
 
@@ -9588,7 +9588,7 @@ struct DocView;
 struct DocumentText
 {
     uint8_t pad0[0x48];
-    DocView* m48; // +0x48
+    DocView* pDocument; // +0x48
 };
 
 struct DocView
@@ -9600,7 +9600,7 @@ struct DocView
 
 void Scaleform_Render_Text_DocView_DocumentText_OnTextInserting_wchar_t(DocumentText* apArg1)
 {
-    apArg1->m48->OnDocumentChanged(2);
+    apArg1->pDocument->OnDocumentChanged(2);
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_DocumentText_OnTextInserting_wchar_t
 
@@ -9612,7 +9612,7 @@ struct DocView;
 struct DocumentText
 {
     uint8_t pad0[0x48];
-    DocView* m48; // +0x48
+    DocView* pDocument; // +0x48
 };
 
 struct DocView
@@ -9624,7 +9624,7 @@ struct DocView
 
 void Scaleform_Render_Text_DocView_DocumentText_OnTextRemoving(DocumentText* apArg1)
 {
-    apArg1->m48->OnDocumentChanged(2);
+    apArg1->pDocument->OnDocumentChanged(2);
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_DocumentText_OnTextRemoving
 
@@ -10435,12 +10435,10 @@ void Scaleform_ArrayData_Resize_DocView(Scaleform_ArrayData* collection, uint64_
     Scaleform_ArrayDataBase_ResizeNoConstruct_DocView(collection, collection, newSize);
     if (newSize > oldCount) {
         Element* element = collection->Data + oldCount;
-        uint64_t remaining = newSize - oldCount;
-        while (remaining != 0) {
+        for (uint64_t remaining = newSize - oldCount; remaining != 0; --remaining) {
             if (element)
                 element->unk28 = 0;
             ++element;
-            --remaining;
         }
     }
 }

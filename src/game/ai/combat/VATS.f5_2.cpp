@@ -2117,7 +2117,7 @@ void VATS::SetProjectileLaunchData(ProjectileLaunchData& arLaunchData, NiAVObjec
                 _mm_store_ps(&poseCenter.x,
                     _mm_mul_ps(_mm_mul_ps(_mm_add_ps(aabbHK.m_max.getQuad(), aabbHK.m_min.getQuad()), g_vectorfConstants_18_m128_f32_0), vHk2BSScaleSC_VATS));
                 NiPoint3 kCenterToAimObj = spCommand->spAimAtObj->m_kWorld.m_Translate - poseCenter;
-                for (int i = 0; i < 2; ++i)
+                for (unsigned int i = 0; i < 2; ++i)
                     centerToAimObjProj[i] = kCenterToAimObj.Dot(aimPlaneBasisVecs[i]);
                 aimObjToExtentProj[0] = halfExtent0 - fabsf(centerToAimObjProj[0]);
                 aimObjToExtentProj[1] = halfExtent1 - fabsf(centerToAimObjProj[1]);

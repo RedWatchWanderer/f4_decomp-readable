@@ -63,7 +63,7 @@ static inline void ReadBytes(NiStream* stream, void* buffer, uint32_t size)
 
 void NiRotData_LoadBinary(NiRotData* self, NiStream& stream)
 {
-    int eRotType;
+    NiAnimationKey::KeyType eRotType;
     uint32_t uiNumKeys;
 
     NiObject_LoadBinary(self, &stream);
@@ -389,8 +389,8 @@ extern "C" void NiRotData_ReplaceAnim(NiRefObject*, void*, int, int);
 void NiRotData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiRotData* apArg4)
 {
     NiRefObject* spDeepCopy;
-    int uiNewNumKeys;
-    void* pkNewKeys;
+    unsigned int uiNewNumKeys;
+    NiAnimationKey* pkNewKeys;
     (&spDeepCopy)[0] = 0;
     NiObject_CreateDeepCopy(this, &spDeepCopy, fEndTime, apArg4);
     NiRefObject* value8 = spDeepCopy;

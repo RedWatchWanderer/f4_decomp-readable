@@ -26,10 +26,10 @@ struct BSPSysLODModifier
 struct Arg1
 {
 	char pad00[0x30];
-	unsigned int u30;
-	unsigned int u34;
-	unsigned int u38;
-	unsigned int u3c;
+	unsigned int fBeginLODDist;
+	unsigned int fEndLODDist;
+	unsigned int fEndEmitScale;
+	unsigned int fEndSizeScale;
 };
 
 void NiPSysModifier_CopyMembers();
@@ -37,11 +37,11 @@ void NiPSysModifier_CopyMembers();
 void BSPSysLODModifier::CopyMembers(Arg1* pkDest)
 {
 	NiPSysModifier_CopyMembers();
-	pkDest->u30 = u30;
-	pkDest->u34 = u34;
-	pkDest->u38 = u38;
+	pkDest->fBeginLODDist = u30;
+	pkDest->fEndLODDist = u34;
+	pkDest->fEndEmitScale = u38;
 	unsigned int u3c2 = fEndSizeScale;
-	pkDest->u3c = u3c2;
+	pkDest->fEndSizeScale = u3c2;
 }
 }   // namespace ns_BSPSysLODModifier_CopyMembers
 

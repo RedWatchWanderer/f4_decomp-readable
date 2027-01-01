@@ -1977,8 +1977,7 @@ void BSTScatterTableBase_dtor_TESObjectREFR_bool_BSTScatterTableHeapAllocator(BS
     if (map->pTable)
     {
         MapEntry* entry = map->pTable;
-        uint32_t remaining = map->uiSize;
-        while (remaining--)
+        for (uint32_t remaining = map->uiSize; remaining-- != 0;)
         {
             if (entry->next)
             {

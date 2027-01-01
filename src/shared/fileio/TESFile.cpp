@@ -1094,7 +1094,7 @@ extern "C" void TESFile_StartGroup(TESFile* self, FORM* apNewGroupData)
     if (p == nullptr) {
         return;
     }
-    void* pgroup = self->m_grouplist_m_item;
+    FORM_GROUP* pgroup = self->m_grouplist_m_item;
     reinterpret_cast<NiFile*>(p)->Seek(reinterpret_cast<__int64>(nullptr), NiFile_ms_iSeekEnd);
     void* q = self->m_pFile;
     int32_t c = *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(q) + 0x60);
@@ -1831,7 +1831,7 @@ protected:
 
 void TESFile::TESFile_TESRewindChunk()
 {
-    int32_t currentoffset = m_fileoffset + 0x18;
+    unsigned int currentoffset = m_fileoffset + 0x18;
     chunkHeader.type = 0;
     chunkHeader.size = 0;
     if (m_currentform_form == formEnumString_2_iFormString || !(flags & 0x40000))
@@ -5798,8 +5798,7 @@ void BSTScatterTableBase_dtor_uint_TESFile(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_uint_TESFile(entry, &entry->owner);
                 entry->data = 0;

@@ -2159,7 +2159,7 @@ struct Object
 {
     uint8_t pad0[0x8];
     void* m8;
-    int m10;
+    unsigned int uiAllocSize;
     uint8_t pad14[0x4];
     unsigned char m18;
 };
@@ -2196,15 +2196,15 @@ int BSTArray_Add_NiPointer_BGSAttackData(Object* aP0, Object2* aP1, float apArg1
     StackObj20 tmp;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     tmp.m8 = aP0;
-    int iindex = BSTArrayBase_AddUninitialized(&aP0->m18, &tmp, aP0->m10, 0x10);
-    if (iindex != -1)
+    unsigned int iindex = BSTArrayBase_AddUninitialized(&aP0->m18, &tmp, aP0->uiAllocSize, 0x10);
+    if (iindex != 0xFFFFFFFF)
     {
         NiRefObject* value4 = aP1->m0;
         if (value4 != 0)
         {
             _InterlockedIncrement((long*)&value4->m_uiRefCount);
         }
-        Object4* sub = (Object4*)((uint8_t*)aP0->m8 + ((uint64_t)(uint32_t)iindex << 4));
+        Object4* sub = (Object4*)((uint8_t*)aP0->m8 + ((uint64_t)iindex << 4));
         if (sub != 0)
         {
             sub->m0 = value4;

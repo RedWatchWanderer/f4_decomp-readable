@@ -1351,8 +1351,7 @@ void TESObjectLAND::AddTexturePercent(uint8_t acBlock, uint16_t asVertIndex, TES
         if (!(0.0f <= scale)) {
             scale = 0.0f;
         }
-        uint16_t itex = 0;
-        do {
+        for (uint16_t itex = 0; itex < 0xc; ++itex) {
             float value = GetTexturePercent(acBlock, asVertIndex, itex);
             if (itex == itexindex) {
                 value = value + afPercent;
@@ -1361,8 +1360,7 @@ void TESObjectLAND::AddTexturePercent(uint8_t acBlock, uint16_t asVertIndex, TES
                 value = value * scale;
             }
             SetTexturePercent(acBlock, asVertIndex, itex, ClampPercent(value));
-            itex = itex + 1;
-        } while (itex < 0xc);
+        }
     }
 }
 }   // namespace ns_TESObjectLAND_AddTexturePercent

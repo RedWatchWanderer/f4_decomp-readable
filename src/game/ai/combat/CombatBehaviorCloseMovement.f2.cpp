@@ -76,13 +76,13 @@ unsigned char CombatInventory_CanChangeEquipment(void*);
 
 int CombatBehaviorContextCloseMovement_CheckShouldFallbackToRanged()
 {
-    unsigned char bresult = 0;
+    bool bresult = false;
     CombatInventory* pinventory = CombatBehaviorAccessors::GetCombatController()->pCombatInventory;
     if (fCombatRangedDistance_uValue_str < pinventory->fOptimalMaxRange)
     {
         if (CombatInventory_CanChangeEquipment(pinventory) != 0)
         {
-            bresult = 1;
+            bresult = true;
         }
     }
     return bresult;

@@ -1264,7 +1264,7 @@ struct Obj {
 
 extern "C" int BGSCombinedCellGeometryDB_LoadTask_UnpackVisit(Obj* self, void* apGeom)
 {
-    int eresult = BSVisit::Continue;
+    BSVisit::BSVisitControl eresult = BSVisit::Continue;
     if (self->eState != 6) {
         VTable* vtbl = *reinterpret_cast<VTable**>(apGeom);
         void* ptri = vtbl->func50(apGeom);

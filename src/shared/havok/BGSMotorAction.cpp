@@ -1277,13 +1277,13 @@ void hknpBSWorld_unmarkForRead(__int64);
 
 int BGSMotorAction_Action_Attach(__int64 obj, __int64 apWorld)
 {
-    unsigned char bres;
+    bool bres;
     __int64 value2;
     unsigned int value3;
     __int64 value4;
     __int64 value5;
     bres = *(unsigned char*)(obj + 0x31) == 0;
-    if (bres != 0) {
+    if (bres) {
         value2 = apWorld;
         value3 = 1;
         if (bhkAutoWorldMark_UseEmptyMarks == 0) {

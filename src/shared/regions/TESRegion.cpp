@@ -1832,11 +1832,11 @@ void* BSSimpleList_TESRegionData_GetNext(PointerField* self)
 // @f4 0x14028c1a0  bscore/BSSimpleList.inl:86
 struct UnkObject {
     uint64_t m_item;
-    void* unk08;
+    void* m_pkNext;
 };
 
 void* BSSimpleList_TESRegionPointList_GetNext(UnkObject* self) {
-    return self->unk08;
+    return self->m_pkNext;
 }
 
 // @f4 0x14028c1b0  shared/regions/TESRegionDataWeather.h:58

@@ -65,13 +65,13 @@ struct HksGlobal
 {
     uint8_t pad0[0x1c8];
     void* m1c8; // +0x1c8
-    void* m1d0; // +0x1d0
+    void* m_registry_v; // +0x1d0
 };
 
 struct Object3
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* v; // +0x8
     unsigned char m10; // +0x10
 };
 
@@ -81,7 +81,7 @@ int hkbInternal_hks_debug_getregistry(lua_State* s)
     HksGlobal* value = s->m_global;
     Object3* value2 = s->m_apistack_top;
     s->m_apistack_top->m0 = s->m_global->m1c8;
-    value2->m8 = value->m1d0;
+    value2->v = value->m_registry_v;
     s->m_apistack_top = (Object3*)&value2->m10;
     return 1;
 }
@@ -1909,11 +1909,9 @@ int hkbInternal_hks_io_lines_file(lua_State* s)
     *top = *base;
     s->top = top + 1;
     hkbInternal_HksObject* end = s->base + 1;
-    hkbInternal_HksObject* o = top + 1;
-    while (o < end)
+    for (hkbInternal_HksObject* o = top + 1; o < end; ++o)
     {
         o->t = 0;
-        o = o + 1;
     }
     end->v.f = 0.0f;
     end->t = 3;
@@ -4242,11 +4240,9 @@ int hkbInternal_hks_os_difftime(lua_State* s)
     int64_t startTime = hkbInternal_luaL_checkinteger((EvalContext*)s, 2);
 
     HksObject* usedEnd = s->m_apistack_base;
-    HksObject* cursor = s->m_apistack_top;
-    while (cursor < usedEnd)
+    for (HksObject* cursor = s->m_apistack_top; cursor < usedEnd; ++cursor)
     {
         cursor->t = 0;
-        ++cursor;
     }
     s->m_apistack_top = usedEnd;
 
@@ -7363,12 +7359,8 @@ int string_reverse(HksLuaState* s)
     HksLuaBuffer b;
     const char* str = hkbInternal_luaL_checklstring(s, 1, &len);
     hkbInternal_luaL_buffinit(s, &b);
-    const char* p = str + len - 1;
-    if (p >= str) {
-        do {
-            hkbInternal_luaL_addchar(&b, *p);
-            --p;
-        } while (p >= str);
+    for (const char* p = str + len - 1; p >= str; --p) {
+        hkbInternal_luaL_addchar(&b, *p);
     }
     hkbInternal_luaL_pushresult(&b);
     return 1;
@@ -25609,8 +25601,7 @@ struct NodeB
 void NodeB::destroy(lua_State* s)
 {
     void** slot = m_children;
-    uint64_t count = 14;
-    do
+    for (uint64_t count = 14; count != 0; --count)
     {
         void* node = *slot;
         if (node != NULL)
@@ -25620,7 +25611,7 @@ void NodeB::destroy(lua_State* s)
             *slot = NULL;
         }
         ++slot;
-    } while (--count != 0);
+    }
 }
 }   // namespace ns_hkbInternal_hks_GettableProfiler_NodeB_destroy
 

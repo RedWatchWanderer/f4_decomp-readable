@@ -308,7 +308,7 @@ void Actor::CalculateDetectionFormula(Actor& arTarget, DetectionData& arDetectio
         int16_t best = arDetectionData.DetectionLevel.sSoundLevel;
         if (arDetectionData.DetectionLevel.sVisualLevel > best) best = arDetectionData.DetectionLevel.sVisualLevel;
         if (best < 0) {
-            int ereaction = GetFactionFightReaction(&arTarget);
+            FIGHT_REACTION ereaction = GetFactionFightReaction(&arTarget);
             if (ereaction != 2 && ereaction != 3) {
                 bool go = true;
                 if (!pCombatController && !arTarget.pCombatController) {

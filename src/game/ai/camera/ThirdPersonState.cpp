@@ -1009,7 +1009,7 @@ struct Object2
 
 struct Object3
 {
-    void* m0; // +0x0
+    void* pData; // +0x0
 };
 
 extern int UserEvents_QTogglePOV_local_static_guard;
@@ -1046,7 +1046,7 @@ bool ThirdPersonState_ShouldHandleEvent(ThirdPersonState* apArg1, InputEvent* ap
         {
             Object3* result7 = UserEvents_QZoomOut(UserEvents_QZoomIn_ZoomInStr);
             Object2* result8 = apArg2->QUserEvent();
-            if (result8->m0 != result7->m0)
+            if (result8->m0 != result7->pData)
             {
                 goto tail_p2;
             }

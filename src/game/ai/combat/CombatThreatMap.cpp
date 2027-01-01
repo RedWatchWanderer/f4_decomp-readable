@@ -5296,9 +5296,9 @@ extern "C" void BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_Insert(voi
 extern "C" int32_t SortedInsert_CombatThreat(void* arArray, void* arValue, void* arFunctor)
 {
     void* local;
-    int32_t uiindex = FindFirstGreaterEqualSorted_NiPointer_CombatThreat_SortThreatFunctor_BSScrapArrayAllocator_bool(arArray, arValue, arFunctor, &local);
-    if (uiindex != -1) {
-        BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_Insert(arArray, (uint32_t)uiindex, arValue);
+    unsigned int uiindex = FindFirstGreaterEqualSorted_NiPointer_CombatThreat_SortThreatFunctor_BSScrapArrayAllocator_bool(arArray, arValue, arFunctor, &local);
+    if (uiindex != 0xFFFFFFFF) {
+        BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_Insert(arArray, uiindex, arValue);
     }
     return uiindex;
 }

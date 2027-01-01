@@ -1349,7 +1349,7 @@ hkResult BSClothUtils::BSTransformSet::notifyBeginAccess(const hclTransformSetUs
         }
 
         bool buseDefaultStiffness = false;
-        for (unsigned int i = 0; i < BoneMap.size; ++i)
+        for (int i = 0; i < BoneMap.size; ++i)
         {
             if (TransformsNeededForScaling.get(i))
             {
@@ -2318,7 +2318,7 @@ struct Object2
 struct Object3
 {
     uint8_t pad0[0x38];
-    int m38; // +0x38
+    unsigned int Size; // +0x38
 };
 
 struct NiRefObject
@@ -2338,10 +2338,10 @@ int BSTObjectArena_Add_NiAVObject_NiPointer(Object3* aP0, Object* apArg1)
     {
         result->m0 = apArg1->m0;
     }
-    int value5 = aP0->m38 - 1;
+    int value5 = aP0->Size - 1;
     if (apArg1->m0 != 0)
     {
-        int value2 = aP0->m38 - 1;
+        int value2 = aP0->Size - 1;
         NiRefObject* value3 = apArg1->m0;
         long count0 = _InterlockedDecrement((long*)&apArg1->m0->m_uiRefCount);
         if (count0 == 0)

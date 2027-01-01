@@ -588,15 +588,9 @@ extern void hkaQuantizedAnimationBuilder_appendData_ushort(uint64_t, uint64_t);
 
 void hkaQuantizedAnimationBuilder_appendElements_StaticScalar(uint64_t self,int64_t *data)
 {
-  int index;
-
   hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor((uint64_t)(self), (uint64_t)(2));
-  index = 0;
-  if (0 < (int)data[1]) {
-    do {
-      hkaQuantizedAnimationBuilder_appendData_ushort((uint64_t)(self), (uint64_t)(*data + 0x10 + (int64_t)index * 0x20));
-      index = index + 1;
-    } while (index < (int)data[1]);
+  for (int index = 0; index < (int)data[1]; ++index) {
+    hkaQuantizedAnimationBuilder_appendData_ushort((uint64_t)(self), (uint64_t)(*data + 0x10 + (int64_t)index * 0x20));
   }
   return;
 }
@@ -607,15 +601,9 @@ extern void hkaQuantizedAnimationBuilder_appendData_ushort(uint64_t, uint64_t);
 
 void hkaQuantizedAnimationBuilder_appendElements_StaticRotation(uint64_t self,int64_t *data)
 {
-  int index;
-
   hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor((uint64_t)(self), (uint64_t)(2));
-  index = 0;
-  if (0 < (int)data[1]) {
-    do {
-      hkaQuantizedAnimationBuilder_appendData_ushort((uint64_t)(self), (uint64_t)(*data + 0x10 + (int64_t)index * 0x20));
-      index = index + 1;
-    } while (index < (int)data[1]);
+  for (int index = 0; index < (int)data[1]; ++index) {
+    hkaQuantizedAnimationBuilder_appendData_ushort((uint64_t)(self), (uint64_t)(*data + 0x10 + (int64_t)index * 0x20));
   }
   return;
 }
@@ -626,15 +614,9 @@ extern void hkaQuantizedAnimationBuilder_appendData_ushort(uint64_t, uint64_t);
 
 void hkaQuantizedAnimationBuilder_appendElements_DynamicScalar(uint64_t self,int64_t *data)
 {
-  int index;
-
   hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor((uint64_t)(self), (uint64_t)(2));
-  index = 0;
-  if (0 < (int)data[1]) {
-    do {
-      hkaQuantizedAnimationBuilder_appendData_ushort((uint64_t)(self), (uint64_t)(*data + 0x22 + (int64_t)index * 0x30));
-      index = index + 1;
-    } while (index < (int)data[1]);
+  for (int index = 0; index < (int)data[1]; ++index) {
+    hkaQuantizedAnimationBuilder_appendData_ushort((uint64_t)(self), (uint64_t)(*data + 0x22 + (int64_t)index * 0x30));
   }
   return;
 }
@@ -645,15 +627,9 @@ extern void hkaQuantizedAnimationBuilder_appendData_ushort(uint64_t, uint64_t);
 
 void hkaQuantizedAnimationBuilder_appendElements_DynamicRotation(uint64_t self,int64_t *data)
 {
-  int index;
-
   hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor((uint64_t)(self), (uint64_t)(2));
-  index = 0;
-  if (0 < (int)data[1]) {
-    do {
-      hkaQuantizedAnimationBuilder_appendData_ushort((uint64_t)(self), (uint64_t)(*data + 2 + (int64_t)index * 4));
-      index = index + 1;
-    } while (index < (int)data[1]);
+  for (int index = 0; index < (int)data[1]; ++index) {
+    hkaQuantizedAnimationBuilder_appendData_ushort((uint64_t)(self), (uint64_t)(*data + 2 + (int64_t)index * 4));
   }
   return;
 }
@@ -1550,7 +1526,7 @@ struct hkArrayUtilBase {};
 
 struct StaticRotation
 {
-    __m128 unk00;
+    __m128 m_value;
     __m128 unk10;
 };
 
@@ -1569,7 +1545,7 @@ void hkArrayBase_hkaQuantizedAnimationBuilder_StaticRotation_pushBack(hkArrayBas
     StaticRotation* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
-        slot->unk00 = t->unk00;
+        slot->m_value = t->m_value;
         slot->unk10 = t->unk10;
     }
 
@@ -1587,7 +1563,7 @@ struct hkArrayUtilBase {};
 
 struct StaticScalar
 {
-    __m128 unk00;
+    __m128 m_value;
     __m128 unk10;
 };
 
@@ -1606,7 +1582,7 @@ void hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar_pushBack(hkArrayBase_
     StaticScalar* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
-        slot->unk00 = t->unk00;
+        slot->m_value = t->m_value;
         slot->unk10 = t->unk10;
     }
 
@@ -1977,7 +1953,7 @@ namespace ns_hkArray_pushBack_StaticRotation {
 
 struct StaticRotation
 {
-    __m128 unk00;
+    __m128 m_value;
     __m128 unk10;
 };
 
@@ -1999,7 +1975,7 @@ void hkArray_pushBack_StaticRotation(hkArray_hkaQuantizedAnimationBuilder_Static
     StaticRotation* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
-        slot->unk00 = e->unk00;
+        slot->m_value = e->m_value;
         slot->unk10 = e->unk10;
     }
 
@@ -2014,7 +1990,7 @@ namespace ns_hkArray_pushBack_StaticScalar {
 
 struct StaticScalar
 {
-    __m128 unk00;
+    __m128 m_value;
     __m128 unk10;
 };
 
@@ -2036,7 +2012,7 @@ void hkArray_pushBack_StaticScalar(hkArray_hkaQuantizedAnimationBuilder_StaticSc
     StaticScalar* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
-        slot->unk00 = e->unk00;
+        slot->m_value = e->m_value;
         slot->unk10 = e->unk10;
     }
 

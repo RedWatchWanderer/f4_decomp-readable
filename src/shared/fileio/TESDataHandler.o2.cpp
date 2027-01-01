@@ -1382,9 +1382,9 @@ struct StreamBase
 
 long StreamBase::IncRef()
 {
-    long uiwitness = uiFlags;
+    unsigned int uiwitness = uiFlags;
     long comparand;
-    long uinewval;
+    unsigned int uinewval;
     long result;
     do
     {
@@ -1642,7 +1642,7 @@ bool TESForm_IsInFile(const VersionedOwner* owner)
 {
     VersionedEntry* entry = *reinterpret_cast<VersionedEntry* const*>(reinterpret_cast<const uint8_t*>(owner) + 8);
     if (entry) {
-        uint32_t stored = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(entry) + 8);
+        uint32_t stored = ((TESFileArray*)entry)->uiNumElements;
         return TESFileArray_IndexInArray(entry) != stored;
     }
     return false;
@@ -2917,7 +2917,7 @@ extern "C" NavMeshObstacleCoverManager BSTSingletonImplicit_NavMeshObstacleCover
 // src: PDB 1.10.155 BSTSingletonImplicit<NavMeshObstacleCoverManager>::QInstance
 extern "C" NavMeshObstacleCoverManager* BSTSingletonImplicit_NavMeshObstacleCoverManager_QInstance()
 {
-    long witness = BSTSingletonImplicit_NavMeshObstacleCoverManager_QInstance_initBarrier;
+    unsigned int witness = BSTSingletonImplicit_NavMeshObstacleCoverManager_QInstance_initBarrier;
     if (witness != 2)
     {
         witness = _InterlockedCompareExchange(&BSTSingletonImplicit_NavMeshObstacleCoverManager_QInstance_initBarrier, 1, 0);

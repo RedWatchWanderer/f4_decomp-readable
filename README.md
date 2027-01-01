@@ -17,10 +17,13 @@ history under their own names.
 - Virtual functions called by name, in place of calls through a table (reading and writing files is now `stream->Read(...)`),
   and about 15,000 declarations of virtual functions with their original names.
 - Simpler flow without `goto` in about 260 functions. In a blind comparison of 56 of them, the new version read better 53 times.
+  Several hundred loops are now one plain `for` loop.
+- Original types for about 1,100 local variables.
 - All original parameters for 2,430 more functions, with their original types.
 - A first trial of shared classes: about 1,100 local copies of `NiPoint3`, `NiPointer`, `hkArray` and `TESObjectREFR` replaced by one definition each.
 - Text and number constants written out, in place of compiler labels.
-- Exception handling written the way the game has it, for 21 more functions.
+- Exception handling written the way the game has it, for 111 more functions: real classes, containers, lambdas and `std::function` in place of imitations.
+  One function is left that still differs.
 - Original small functions called again, in place of their written-out code: about 850 calls so far, such as `NiPoint3::Dot` and
   `MemoryManager::Instance`.
 - The game's global variables under their original names (`pPlayer`, not `pPlayer_2`), and over 1,100 pointers to them with the original class.
@@ -33,6 +36,7 @@ made wrong on purpose, AI reviewers judged without knowing which: they found 55 
 (45 of them exchanged on purpose) they found 43 of the 45 and called 2 of the other 255 wrong. Much of this work was done with AI tools (Claude, with reviews by other models).
 
 **What is still rough.** Most files still have their own copies of the types they use, and many functions still use raw offsets.
+In two functions of the Umbra library, some branches never run on PC and leave no code; what stands inside them is an assumption, and the comments there say so.
 
 The rest of this page comes from the main project.
 
@@ -56,13 +60,13 @@ The project was run on [f4decomp.com](https://f4decomp.com), after the same work
 
 - Functions matched: 273,058 of 273,101.
 - Bytes matched: 39,782,651 of 39,784,765.
-- Listed in this repository: 269,826 functions in 15,000 files. The others in the count are small pieces the compiler makes from their parent
+- Listed in this repository: 269,826 functions in 15,039 files. The others in the count are small pieces the compiler makes from their parent
   function (cleanup code and thunks) and have no source of their own.
 
 The 43 functions still missing are pieces nobody has been able to write as normal source, mostly linker stubs and code from Microsoft's runtime library.
 
 "Matched" means the code bytes are the game's and every call and data reference leads to the same address. The comparison also checks the
-exception-handling data and counts it apart: 91 functions (`tools/exception_data.json`) have the game's code but describe their cleanup slightly differently.
+exception-handling data and counts it apart: 1 function (`tools/exception_data.json`) has the game's code but describes its cleanup slightly differently.
 
 **It runs.** [f4_decomp_exe](https://github.com/momusdigital/f4_decomp_exe) links all of this source into one image, checks each function again, and builds an
 executable from your own copy of the game that runs these functions in place of the game's code. The game's data stays your own copy's.

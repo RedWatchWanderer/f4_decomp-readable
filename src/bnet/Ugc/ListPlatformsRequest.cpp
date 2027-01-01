@@ -1,66 +1,35 @@
 // Functions of bnet/Ugc/ListPlatformsRequest in the original source (src: PDB 1.10.155).
-#include "f4_common.h"
-#include <vector>
-#include <new>
-#include <memory>
-#include <stdexcept>
-#include <intrin.h>
-#include "enums/bnet_BNetServer.h"
 
-// @f4 0x142633a70
+#include "shared/bnet_http_request.h"
 
-struct RequestBase
+namespace bnet
 {
-    RequestBase(int kind, void* params, const char* path, int flags, void* context, bool retry);
-    virtual ~RequestBase();
-};
+enum Platform;
 
-struct ListPlatformsRequest;
-void bnet_BaseHttpRequest_AddBNETKey(ListPlatformsRequest* self);
-void bnet_BaseHttpRequest_AddFingerprint(ListPlatformsRequest* self);
-
-struct ListPlatformsRequest : RequestBase
+namespace Ugc
 {
-    __forceinline ListPlatformsRequest(void* params, void* context)
-        : RequestBase(bnet::Ugc, params, "/ugc-static/list/platforms", 0, context, false)
-    {
-        bnet_BaseHttpRequest_AddBNETKey(this);
-        bnet_BaseHttpRequest_AddFingerprint(this);
-    }
+typedef Callback<UniquePtr<_impl::FixedVector<Platform, 10, true, _impl::StdAllocator<Platform> > >, HttpResponseInfo> ListPlatformsCallback;
+
+class ListPlatformsRequest : public HttpRequest<ListPlatformsCallback>
+{
+public:
+    ListPlatformsRequest(const GlobalInfo& arInfo, const ListPlatformsCallback& arCallback);
     virtual ~ListPlatformsRequest();
-};
 
-// src: RTTI
-ListPlatformsRequest* ListPlatformsRequest_ctor(ListPlatformsRequest* self, void* params, void* context)
-{
-    self->ListPlatformsRequest::ListPlatformsRequest(params, context);
-    return self;
+    virtual UniquePtr<BaseCallback> ApplyResponse(HttpResponse&& aResponse);
+};
+}
 }
 
+// @f4 0x142633a70
+bnet::Ugc::ListPlatformsRequest::ListPlatformsRequest(const GlobalInfo& arInfo, const ListPlatformsCallback& arCallback)
+    : HttpRequest<ListPlatformsCallback>(BNetServer::Ugc, arInfo, "/ugc-static/list/platforms", HttpMethod::Get, arCallback, false)
+{
+    AddBNETKey();
+    AddFingerprint();
+}
 
-// @f4 0x142633c10
-struct Member {
-    ~Member();   // 0x14260c2a0
-};
-
-struct Base {
-    virtual ~Base();   // 0x14260c030
-};
-
-struct HttpRequest : public Base {
-    char unk08[0x215d0];
-    Member m_member;
-    char unk_215d9[0x106f];
-    void* m_cb_ctx;
-    void (*m_cb_fn)(void*);
-
-    virtual ~HttpRequest();
-};
-
-// src: PDB 1.10.155
-HttpRequest::~HttpRequest() {
-    if (m_cb_fn) {
-        m_cb_fn(m_cb_ctx);
-    }
-    m_cb_ctx = 0;
+// @f4 0x142633c10 (the deleting destructor: 0x142633e80)
+bnet::Ugc::ListPlatformsRequest::~ListPlatformsRequest()
+{
 }

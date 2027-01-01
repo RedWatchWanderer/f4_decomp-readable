@@ -377,7 +377,7 @@ void NiPathInterpolator_LinkObject(NiPathInterpolator* object, void* kStream)
     SharedObject_141c214a0* valueObject = object->m_spPathData;
     if (valueObject != 0)
     {
-        int32_t uiNumPathKeys = valueObject->unk10;
+        unsigned int uiNumPathKeys = valueObject->unk10;
         void* context = valueObject->m_pkKeys;
         if (uiNumPathKeys != 0)
         {

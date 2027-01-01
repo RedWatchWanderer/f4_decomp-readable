@@ -187,7 +187,7 @@ struct BSXAudio2DataSrc
 extern "C" unsigned int BSXAudio2DataSrc_GetDecayMS(BSXAudio2DataSrc* self)
 {
     unsigned short t = self->type;
-    int uiloopEnd = 0;
+    unsigned int uiloopEnd = 0;
     switch (t)
     {
     case 1:
@@ -196,7 +196,7 @@ extern "C" unsigned int BSXAudio2DataSrc_GetDecayMS(BSXAudio2DataSrc* self)
         if ((low & 1) != 0)
             uiloopEnd = self->RiffData_uiPCMLoopEnd;
         else
-            uiloopEnd = (int)BSXAudio2DataSrc_GetTotalSamples(self);
+            uiloopEnd = BSXAudio2DataSrc_GetTotalSamples(self);
         break;
     }
     case 0x166:
@@ -225,10 +225,10 @@ extern "C" unsigned int BSXAudio2DataSrc_GetDecayMS(BSXAudio2DataSrc* self)
             result = (unsigned int)self->f38;
             break;
         }
-        if ((unsigned int)uiloopEnd != result)
+        if (uiloopEnd != result)
         {
             float f = (float)(unsigned __int64)(unsigned int)self->f24;
-            float t = (float)(unsigned __int64)(unsigned int)uiloopEnd;
+            float t = (float)(unsigned __int64)uiloopEnd;
             float k = 1000.0f / f;
             result = (unsigned int)(k * t) + 1;
         }
@@ -2785,8 +2785,7 @@ void BSTScatterTableBase_dtor_BSXAudio2DataSrc(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSXAudio2DataSrc(entry, &entry->owner);
                 entry->data = 0;

@@ -1272,7 +1272,7 @@ unsigned char BSScript_Internal_ReadableTypeTable_Init(__int64 self, __int64 aIn
     unsigned int v1033;
 
     unsigned int v1039;
-    unsigned char bretVal;
+    bool bretVal;
 
     __int64 rmap;
     unsigned int v1063;
@@ -1304,11 +1304,11 @@ unsigned char BSScript_Internal_ReadableTypeTable_Init(__int64 self, __int64 aIn
         v1039 = (int)((int (*)(__int64, int, __int64))(*(__int64*)((char*)(v1031) + 32)))((__int64)(aInput), (int)((int)(v1033)), (__int64)(v1032));
         if (v1039 == (unsigned int)0) {
             uistructTypeCount = (unsigned int)(v_lh1);
-            bretVal = (unsigned char)((unsigned char)1);
+            bretVal = ((unsigned char)1);
             goto LocalL;
         }
     }
-    bretVal = (unsigned char)((unsigned char)0);
+    bretVal = ((unsigned char)0);
     LocalL:;
 
     rmap = (__int64)BSScript_Internal_ReadableTypeTable_GetSaveTypeInfo((__int64)(self));
@@ -3842,7 +3842,7 @@ __int64 BSScript_MakeFullyQualifiedStructName(__int64 a0, __int64 asParentObjTyp
         __int64 n1 = (__int64)strlen(s1);
         __int64 n2 = (__int64)strlen(s2);
         __int64 sumMinus2 = n1 + n2 - 2;
-        __int64 uistrLen = sumMinus2 + 4;
+        unsigned __int64 uistrLen = sumMinus2 + 4;
         __int64 v_lh0;
         MemoryManager_AutoScrapBuffer_ctor_uint64((__int64)&v_lh0, uistrLen, 8);
         __int64 v1074 = v_lh0;
@@ -5125,20 +5125,16 @@ void BSTScatterTableBase_KillTable_BSScript_ObjectTypeInfo_BSTScatterTableScrapA
 {
     BSTScatterTableEntry* pentry = map->pTable;
     if (pentry != 0) {
-        uint32_t uisize = map->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    aFunctor(pentry, &pentry->Value);
-                    pentry->pNext = 0;
-                    ObjectTypeInfo* object = pentry->Value;
-                    if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
-                        delete object;
-                    pentry->Key.~BSFixedString();
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = map->uiSize; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
+                ObjectTypeInfo* object = pentry->Value;
+                if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
+                    delete object;
+                pentry->Key.~BSFixedString();
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(map->pThreadScrapHeap, map->pTable);
@@ -5178,24 +5174,20 @@ extern "C" void BSTScatterTableBase_KillTable_BSScript_StructTypeInfo_BSTScatter
 {
     Elem* pentry = static_cast<Elem*>(self->pTable);
     if (pentry != nullptr) {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->unk10 != nullptr) {
-                    aFunctor(pentry, &pentry->unk08);
-                    void* rc = pentry->unk08;
-                    pentry->unk10 = nullptr;
-                    if (rc != nullptr) {
-                        if (_InterlockedDecrement(&static_cast<RefCounted*>(rc)->refCount) == 0) {
-                            void** vtbl = *reinterpret_cast<void***>(rc);
-                            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rc, 1);
-                        }
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            if (pentry->unk10 != nullptr) {
+                aFunctor(pentry, &pentry->unk08);
+                void* rc = pentry->unk08;
+                pentry->unk10 = nullptr;
+                if (rc != nullptr) {
+                    if (_InterlockedDecrement(&static_cast<RefCounted*>(rc)->refCount) == 0) {
+                        void** vtbl = *reinterpret_cast<void***>(rc);
+                        reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rc, 1);
                     }
-                    BSFixedString_dtor(pentry);
                 }
-                pentry = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
-            } while (uisize != 0);
+                BSFixedString_dtor(pentry);
+            }
+            pentry = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
         }
         if (abFreeMemory != 0) {
             ScrapHeap_Deallocate(self->pThreadScrapHeap, self->pTable);

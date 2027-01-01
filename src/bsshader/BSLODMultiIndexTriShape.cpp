@@ -77,7 +77,7 @@ struct BSLODMultiIndexTriShape
 {
 	void** pVtable;
 	char pad08[0x150];
-	volatile unsigned char u158;
+	volatile unsigned char ucType;
 	char pad159[0x97];
 	volatile unsigned __int64 u1f0;
 	volatile unsigned __int64 u1f8;
@@ -89,7 +89,7 @@ extern void* BSLODMultiIndexTriShape_vftable[];
 BSLODMultiIndexTriShape* BSLODMultiIndexTriShape_ctor(BSLODMultiIndexTriShape* apThis)
 {
 	BSMultiIndexTriShape_ctor(apThis);
-	apThis->u158 = 6;
+	apThis->ucType = 6;
 	apThis->pVtable = BSLODMultiIndexTriShape_vftable;
 	apThis->u1f0 = 0;
 	apThis->u1f8 = 0;

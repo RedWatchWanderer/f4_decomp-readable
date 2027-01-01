@@ -254,7 +254,7 @@ protected:
 // src: PC_PDB_2019 0x140f44870
 void PlayerControls::HandleMovementInput()
 {
-    int uiNewMoveMode = 0;
+    unsigned int uiNewMoveMode = 0;
     if (Data.bAutoMove)
         Data.MoveInputVec.y = 1.0f;
 
@@ -2941,7 +2941,7 @@ struct ActivateHandler
 struct Type
 {
 	char pad00[0xa5c];
-	unsigned int ua5c;
+	unsigned int hLoopingActivateRef;
 };
 
 struct Local10
@@ -2977,7 +2977,7 @@ void ActivateHandler::HandleLoopingActivate(ButtonEvent* apArg1)
 	bProcessingLoopingActivate = 1;
 	Type* v0 = pPlayer;
 	BSPointerHandle_TESObjectREFR* activatePickRef = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster, &kLocal10);
-	v0->ua5c = activatePickRef->iBits;
+	v0->hLoopingActivateRef = activatePickRef->iBits;
 	apArg1->eHandled = InputEvent::HR_HANDLED_STOP;
 	if (!spInputLayer)
 	{
@@ -2996,7 +2996,7 @@ void ActivateHandler::HandleLoopingActivate(ButtonEvent* apArg1)
 	{
 	PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_END_LOOPING_ACTIVATE, ActionInput::AP_TRY);
 	bProcessingLoopingActivate = 0;
-	pPlayer->ua5c = BSUntypedPointerHandle_21_5_hNull;
+	pPlayer->hLoopingActivateRef = BSUntypedPointerHandle_21_5_hNull;
 	apArg1->eHandled = InputEvent::HR_HANDLED_STOP;
 	ActivateHandler_ReenableInput(this);
 	}

@@ -1458,9 +1458,9 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
-    void* m20; // +0x20
-    int m28; // +0x28
+    void* pNext; // +0x18
+    void* Data; // +0x20
+    unsigned int UserFlags; // +0x28
 };
 
 void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
@@ -1468,9 +1468,9 @@ void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
 void* BSResource_Entry_ctor_ScaleformFile(Object* apArg1)
 {
     BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
-    apArg1->m18 = 0;
-    apArg1->m20 = 0;
-    apArg1->m28 = 0;
+    apArg1->pNext = 0;
+    apArg1->Data = 0;
+    apArg1->UserFlags = 0;
     return apArg1;
 }
 }   // namespace ns_BSResource_Entry_ctor_ScaleformFile
@@ -4648,7 +4648,7 @@ namespace BSTLocklessQueue
 	template <class T, int SIZE, int FLAGS>
 	T* PtrMultiProdCons<T, SIZE, FLAGS>::Next()
 	{
-		long i = uiQueueStart;
+		unsigned int i = uiQueueStart;
 		while (i != uiQueueEnd)
 		{
 			if (_InterlockedCompareExchange(&uiQueueStart, i + 1, i) == i)
@@ -4656,7 +4656,7 @@ namespace BSTLocklessQueue
 				T* pelement = Buffer[i & (SIZE - 1)];
 				Buffer[i & (SIZE - 1)] = 0;
 
-				for (long j = iReleaseIndex; Buffer[iReleaseIndex & (SIZE - 1)] == 0; j = iReleaseIndex)
+				for (unsigned int j = iReleaseIndex; Buffer[iReleaseIndex & (SIZE - 1)] == 0; j = iReleaseIndex)
 				{
 					if (iReleaseIndex == uiQueueStart)
 						break;

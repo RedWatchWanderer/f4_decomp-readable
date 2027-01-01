@@ -1862,7 +1862,7 @@ struct Param {
 
 int PassengerInteraction_lambda_e152ac11_operator_call(Context* ctx, Param* p)
 {
-    int interactionResult = 1;
+    BSContainer::ForEachResult interactionResult = BSContainer::Continue;
     if (p->pPtr) {
         if (p->pPtr->QInteractMethod() == interactionResult) {
             Obj* o = p->pPtr;
@@ -1871,7 +1871,7 @@ int PassengerInteraction_lambda_e152ac11_operator_call(Context* ctx, Param* p)
                 if (*(void**)((uint8_t*)o + 0x20) == *in->apSeatKeyword) {
                     *in->bseatAvailable = 0;
                 }
-                interactionResult = (*in->bseatAvailable != 0) ? 1 : 0;
+                interactionResult = (*in->bseatAvailable != 0) ? BSContainer::Continue : BSContainer::Stop;
             }
         }
     }
@@ -3082,16 +3082,12 @@ extern void BSTScatterTableKernel_NoOpFunctor_RefrInteraction(Record* record, ui
 void BSTScatterTableBase_dtor_RefrInteraction(BSTScatterTableBase* owner) {
     Record* records = owner->pTable;
     if (records != 0) {
-        uint32_t remaining = owner->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (records->field_10 != 0) {
-                    BSTScatterTableKernel_NoOpFunctor_RefrInteraction(records, &records->field_08);
-                    records->field_10 = 0;
-                }
-                ++records;
-            } while (remaining != 0);
+        for (uint32_t remaining = owner->uiSize; remaining-- != 0;) {
+            if (records->field_10 != 0) {
+                BSTScatterTableKernel_NoOpFunctor_RefrInteraction(records, &records->field_08);
+                records->field_10 = 0;
+            }
+            ++records;
         }
         owner->uiSize = 0;
         owner->uiFree = 0;

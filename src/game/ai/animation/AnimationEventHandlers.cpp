@@ -5364,7 +5364,7 @@ struct Arg2;
 
 struct Result0
 {
-	unsigned __int64 u0;
+	unsigned __int64 pData;
 };
 
 struct Arg2
@@ -5378,7 +5378,7 @@ unsigned char GetUpEndImpl(unsigned __int64);
 unsigned char RagdollAndGetUpHandler_executeHandler(void*, unsigned __int64 arActor, Arg2* arPayload)
 {
 	Result0* stateExitPayload = BSAnimationGraphEventUtils_QStateExitPayload();
-	if (arPayload->pData == stateExitPayload->u0)
+	if (arPayload->pData == stateExitPayload->pData)
 	{
 	return GetUpEndImpl(arActor);
 
@@ -7719,14 +7719,14 @@ struct Arg1;
 struct Arg1
 {
 	char pad00[0x300];
-	unsigned __int64 u300;
+	unsigned __int64 pCurrentProcess;
 };
 
 unsigned char AIProcess_SetWeaponBonesCulled(unsigned __int64, Arg1*, unsigned int, unsigned int);
 
 unsigned char UncullWeaponsHandler_executeHandler(void*, Arg1* arActor)
 {
-	unsigned __int64 u3002 = arActor->u300;
+	unsigned __int64 u3002 = arActor->pCurrentProcess;
 	if (u3002)
 	{
 	unsigned char setWeaponBonesCulled = AIProcess_SetWeaponBonesCulled(u3002, arActor, 0, WEAPON_CULL_ANIMATION);

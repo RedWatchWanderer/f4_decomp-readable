@@ -302,7 +302,7 @@ void BGSQuestObjective_Load(Target* target, Reader* reader)
         switch (chunkid) {
         case 0x4A424F51u:
             if (reader->m_actualChunkSize == 4) {
-                uint32_t itemp = 0;
+                int itemp = 0;
                 TESFile_GetChunkData_uint(reader, &itemp, 4);
                 target->usIndex = (uint16_t)itemp;
             } else {
@@ -388,23 +388,18 @@ void BGSQuestObjective_ClearTargetList(BGSQuestObjective* apThis)
 {
     if (apThis->pTargetsA != 0)
     {
-        unsigned int i = 0;
-        if (i < apThis->uiNumTargets)
+        for (unsigned int i = 0; i < apThis->uiNumTargets; ++i)
         {
-            do
+            void* target = (apThis->pTargetsA)[i];
+            if (target != 0)
             {
-                void* target = (apThis->pTargetsA)[i];
-                if (target != 0)
+                TESQuestTarget_dtor(target);
+                if (MemoryManager_Instance_uiinitFence != 2)
                 {
-                    TESQuestTarget_dtor(target);
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                    {
-                        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    }
-                    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, target, 0);
+                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
-                ++i;
-            } while (i < apThis->uiNumTargets);
+                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, target, 0);
+            }
         }
         void* targets = apThis->pTargetsA;
         if (MemoryManager_Instance_uiinitFence != 2)

@@ -153,8 +153,7 @@ extern "C" void NiLookAtInterpolator_LoadBinary(Cls_141c3e1e0* self, Src_141c3e1
     NiQuatTransform_LoadBinary(&self->unk30, src);
 
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x50;
-    uint64_t count = 3;
-    do {
+    for (uint64_t count = 3; count != 0; --count) {
         void* rax2 = NiStream_ResolveLinkID(src);
         void* rcx = *reinterpret_cast<void**>(p);
         if (rcx != rax2) {
@@ -171,8 +170,7 @@ extern "C" void NiLookAtInterpolator_LoadBinary(Cls_141c3e1e0* self, Src_141c3e1
             }
         }
         p += 8;
-        --count;
-    } while (count != 0);
+    }
 }
 
 // @f4 0x141c3e2a0  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:378

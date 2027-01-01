@@ -94,17 +94,13 @@ void BSTScatterTableBase_dtor_SavedDirectAtModifierData(BSTScatterTableBase* map
 {
     MapEntry* entry = map->pTable;
     if (entry != 0) {
-        uint32_t remaining = map->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->next != 0) {
-                    BSTScatterTableKernel_NoOpFunctor_SavedDirectAtModifierData(entry, &entry->unk08);
-                    entry->next = 0;
-                    BSFixedString_dtor((ValueHandle*)entry);
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = map->uiSize; remaining-- != 0;) {
+            if (entry->next != 0) {
+                BSTScatterTableKernel_NoOpFunctor_SavedDirectAtModifierData(entry, &entry->unk08);
+                entry->next = 0;
+                BSFixedString_dtor((ValueHandle*)entry);
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(map->pThreadScrapHeap, map->pTable);
         map->uiSize = 0;
@@ -149,17 +145,13 @@ void ScrapHeap_Deallocate(void* heap, void* memory);
 void BSTScatterTableBase_dtor_SavedLayerGeneratorData(BSTScatterTableBase* container) {
     Entry* entry = container->pTable;
     if (entry) {
-        uint32_t remaining = container->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->field_10) {
-                    BSTScatterTableKernel_NoOpFunctor_SavedLayerGeneratorData(entry, &entry->field_08);
-                    entry->field_10 = 0;
-                    entry->key.~BSFixedString();
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->uiSize; remaining-- != 0;) {
+            if (entry->field_10) {
+                BSTScatterTableKernel_NoOpFunctor_SavedLayerGeneratorData(entry, &entry->field_08);
+                entry->field_10 = 0;
+                entry->key.~BSFixedString();
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(container->pThreadScrapHeap, container->pTable);
         container->uiSize = 0;
@@ -267,20 +259,15 @@ void BSTScatterTableBase_dtor_SavedPoseMatchingGenData(BSTScatterTableBase* tabl
     HashEntry* entry = table->pTable;
     if (entry != 0)
     {
-        uint32_t remaining = table->uiSize;
-        if (remaining != 0)
+        for (uint32_t remaining = table->uiSize; remaining-- != 0;)
         {
-            do
+            if (entry->next != 0)
             {
-                --remaining;
-                if (entry->next != 0)
-                {
-                    BSTScatterTableKernel_NoOpFunctor_SavedPoseMatchingGenData(entry, &entry->value);
-                    entry->next = 0;
-                    BSFixedString_dtor((ValueHandle*)entry);
-                }
-                ++entry;
-            } while (remaining != 0);
+                BSTScatterTableKernel_NoOpFunctor_SavedPoseMatchingGenData(entry, &entry->value);
+                entry->next = 0;
+                BSFixedString_dtor((ValueHandle*)entry);
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
         table->uiSize = 0;
@@ -564,8 +551,7 @@ void BSTScatterTableBase_dtor_BSFixedString_bool_BSTScatterTableScrapAllocator(E
     Entry* entry = table->entries;
     if (entry)
     {
-        uint32_t remaining = table->capacity;
-        while (remaining--)
+        for (uint32_t remaining = table->capacity; remaining-- != 0;)
         {
             if (entry->next)
             {

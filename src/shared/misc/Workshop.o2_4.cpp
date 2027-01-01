@@ -4309,7 +4309,7 @@ unsigned char Workshop_GetSelectedNodeInRowHasChildren(unsigned __int64 auiRow)
 // Compares two values according to a comparison mode (1..6).
 int PowerUtils_CheckLogicGate(int aMode, unsigned int aValue, unsigned int aTest)
 {
-	int result = 0;
+	unsigned int result = 0;
 	switch (aMode) {
 	case 1: result = aValue == aTest; break;
 	case 2: result = aTest >= 1; break;
@@ -5816,8 +5816,8 @@ void* TESObjectREFR_GetHandle(void*, void*);
 bool PowerUtils_IsConnectedToOutput(void* arLogicGate, void* arChild)
 {
     unsigned char tmp[4];
-    int linkTypeA;
-    int linkTypeB;
+    unsigned int linkTypeA;
+    unsigned int linkTypeB;
     unsigned char tmp4[4];
     Object* tmp5;
     unsigned char tmp6;
@@ -9174,16 +9174,11 @@ struct TESObjectREFR
 float Workshop_GetRestrictedBuildRadius(TESObjectREFR* arItem)
 {
     Actor* pActor;
-    if (arItem == nullptr)
-        goto clearActor;
-    pActor = arItem->IsActor();
-    if (pActor == nullptr)
-        goto clearActor;
-    if (!pActor->IsImmobile() || Workshop_IsMannequin(arItem))
-        goto clearActor;
-    goto haveActor;
-
-clearActor:
+    if (arItem != nullptr)
+    {
+        pActor = arItem->IsActor();
+        if (pActor != nullptr && pActor->IsImmobile() && !Workshop_IsMannequin(arItem)) goto haveActor;
+    }
     pActor = nullptr;
 
 haveActor:
@@ -12807,7 +12802,7 @@ void  BSTEventSource_PickRefUpdateEvent_Notify(void* target, Message* message);
 // Sets the value and sends a notification when it changed.
 void Workshop_SetPowerConnectionType(unsigned int aLinkType)
 {
-    int32_t oldType = Workshop_CurrentPowerConnectionType;
+    unsigned int oldType = Workshop_CurrentPowerConnectionType;
     Workshop_CurrentPowerConnectionType = aLinkType;
     if (aLinkType != oldType)
     {

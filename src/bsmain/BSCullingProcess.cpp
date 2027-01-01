@@ -114,9 +114,8 @@ namespace ns_BSCuller_SetClipPlanes {
 void BSCuller_SetClipPlanes(__m128* dst, const __m128* apPlanes) {
     // Byte distance from the advancing source pointer to the destination block.
     ptrdiff_t dstOffset = (char*)dst - (const char*)apPlanes;
-    size_t remaining = 6;
 
-    while (remaining--) {
+    for (size_t remaining = 6; remaining != 0; --remaining) {
         __m128 chunk = _mm_loadu_ps((const float*)apPlanes);
         ++apPlanes;
         *(__m128*)((char*)apPlanes + dstOffset - 16) = chunk;
@@ -2864,8 +2863,7 @@ void BSTScatterTableBase_KillTable_NiAVObject_BSTScatterTableHeapAllocator(BSTSc
     BSTScatterTableEntry_NiAVObject_ptr_bool* pentry = self->pTable;
     if (pentry)
     {
-        int uisize = self->uiSize;
-        while (uisize--)
+        for (unsigned int uisize = self->uiSize; uisize-- != 0;)
         {
             if (pentry->pNext)
             {
@@ -3276,8 +3274,7 @@ void BSTScatterTableBase_dtor_NiAVObject_bool(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_NiAVObject_bool(entry, &entry->owner);
                 entry->data = 0;

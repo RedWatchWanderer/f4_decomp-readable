@@ -108,7 +108,7 @@ void bhkNPCollisionObjectBase::SetSceneGraphTransformAndNotify(const NiTransform
     {
         NiTransform local;
         // Q14: Capture the parent once before initializing its inverse.
-        if (const NiAVObject *pparent = pobj->m_pkParent)
+        if (const NiNode *pparent = pobj->m_pkParent)
         {
             NiTransform parentInvTransf;
             parentInvTransf.m_fScale = 1.0f;

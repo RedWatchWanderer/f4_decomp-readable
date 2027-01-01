@@ -543,14 +543,14 @@ struct BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0 {
 // src: reasoned name
 void* BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next() {
     for (;;) {
-        long i = uiQueueStart;
+        unsigned int i = uiQueueStart;
         if (i == uiQueueEnd) {
             return nullptr;
         }
         if (_InterlockedCompareExchange(&uiQueueStart, i + 1, i) == i) {
             void* pelement = QueueA[i & 0x1ff];
             QueueA[i & 0x1ff] = nullptr;
-            long j = uiQueueFetched;
+            unsigned int j = uiQueueFetched;
             if (!QueueA[uiQueueFetched & 0x1ff]) {
                 do {
                     if (uiQueueFetched == uiQueueStart) {

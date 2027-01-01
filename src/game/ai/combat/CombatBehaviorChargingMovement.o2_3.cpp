@@ -3592,7 +3592,7 @@ void CombatPath_SetState(CombatPathT* object, int value);
 
 void CombatPathT_UpdateDestination_CombatBehaviorChargingMovement(CombatPathT* object)
 {
-    int eresult;
+    CombatPathDestination::UPDATE_RESULT eresult;
     if (object->eState == 2 && (object->flags & 1))
         eresult = CombatPathDestination::UPDATED;
     else

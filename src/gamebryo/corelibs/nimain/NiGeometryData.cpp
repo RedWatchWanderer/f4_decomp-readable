@@ -323,9 +323,9 @@ void NiGeometryData::SaveBinary(NiStream & kStream)
     int64_t v2;
     int64_t v3;
     uint32_t uiNumberOfNormals;
-    char bHasVertex;
-    char bHasNormal;
-    char bHasColor;
+    unsigned char bHasVertex;
+    unsigned char bHasNormal;
+    unsigned char bHasColor;
     uint16_t home_20;
     uint32_t  uiIgnoredGroupID;
 

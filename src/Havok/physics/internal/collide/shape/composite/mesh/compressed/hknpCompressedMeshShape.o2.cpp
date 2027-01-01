@@ -3400,8 +3400,8 @@ void hkcdStaticMeshTree_Decoder_getPrimitiveVerticesIds(hkcdStaticMeshTree_Decod
     uint32_t sharedBase = (uint32_t)obj->m_mesh->m_sections_m_size << 16;
 
     for (int i = 0; i < 4; ++i) {
-        uint32_t index = primitive->m_indices[i];
-        if ((int32_t)index >= obj->m_firstSharedIndex)
+        int index = primitive->m_indices[i];
+        if (index >= obj->m_firstSharedIndex)
             ids[i] = (uint32_t)obj->m_sharedVerticesIndex[index] + sharedBase;
         else
             ids[i] = index + packedBase;
@@ -3418,7 +3418,7 @@ struct hknpCompressedMeshShapeCinfo;
 struct Object
 {
     uint8_t pad0[0x8];
-    GeometryProvider* m8; // +0x8
+    GeometryProvider* m_provider; // +0x8
 };
 
 struct GeometryProvider
@@ -3437,7 +3437,7 @@ struct hknpCompressedMeshShapeCinfo
 
 void hkcdStaticMeshTree_BuildGeometryProvider_getVertex(Object* apArg1)
 {
-    apArg1->m8->m_cInfo->getVertex();
+    apArg1->m_provider->m_cInfo->getVertex();
 }
 }   // namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_getVertex
 

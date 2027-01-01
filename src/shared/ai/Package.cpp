@@ -5728,7 +5728,7 @@ void TESPackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
     if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(iFormID))
         return;
     apSaveGameBuffer->SaveDataEndian(&PackData, 12, 1, 0);
-    char csavedDataFlags = 0;
+    unsigned char csavedDataFlags = 0;
     if (pPackLoc)
         csavedDataFlags = 1;
     if (pPackTarg)
@@ -5867,7 +5867,7 @@ void TESPackage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             PackData.iPackFlags |= 0x10000;
     } else {
         apLoadGameBuffer->LoadDataEndian(&PackData, 12, 1);
-        char csavedDataFlags = 0;
+        unsigned char csavedDataFlags = 0;
         apLoadGameBuffer->LoadDataEndian(&csavedDataFlags, 1, 1);
         if (csavedDataFlags & 1) {
             void* memory = GetMemoryManager().Allocate(sizeof(PackageLocation), 0, false);

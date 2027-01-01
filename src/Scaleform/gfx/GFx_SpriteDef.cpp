@@ -4545,14 +4545,12 @@ void Scaleform_ArrayData::Scaleform_ArrayData_Resize_TimelineDef_264(size_t newS
     this->Size = newSize;
     if (newSize > size) {
         Frame* p = this->Data + size;
-        size_t count = newSize - size;
-        while (count != 0) {
+        for (size_t count = newSize - size; count != 0; --count) {
             if (p != nullptr) {
                 p->pTagPtrList = 0;
                 p->TagCount = 0;
             }
             ++p;
-            --count;
         }
     }
 }

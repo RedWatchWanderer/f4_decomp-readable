@@ -1974,13 +1974,9 @@ extern "C" bool BSPathingStream_Trait_BSTArray_BSFixedString_BSScrapArrayAllocat
     uint32_t isize;
     reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(self->vtable[4])(self, &isize);
     BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(arRetVal, isize);
-    uint32_t i = 0;
-    if (isize > 0) {
-        do {
-            void** data = arRetVal->pBuffer;
-            reinterpret_cast< ::BSPathingStreamRead*>(self)->DoRead(*reinterpret_cast<BSFixedString*>(&data[i]));
-            ++i;
-        } while (i < isize);
+    for (uint32_t i = 0; i < isize; ++i) {
+        void** data = arRetVal->pBuffer;
+        reinterpret_cast< ::BSPathingStreamRead*>(self)->DoRead(*reinterpret_cast<BSFixedString*>(&data[i]));
     }
     return true;
 }

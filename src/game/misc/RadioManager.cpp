@@ -235,20 +235,15 @@ __int64 BSReadWriteLock_UnlockRead(__int64);
 
 __int64 RadioManager_EnumeratePlayerDiscoveredStations(__int64 arStationsA)
 {
-    unsigned int count;
     __int64 value;
     __int64 cursor = *(__int64*)(arStationsA + 0x28);
     if (cursor != 0) {
-        count = *(int*)(arStationsA + 0xc);
-        if (count != 0) {
-            do {
-                --count;
-                if (*(__int64*)(cursor + 8) != 0) {
-                    BSTScatterTableKernel_NoOpFunctor_float_BSTSetKeyValuePolicy(cursor, cursor);
-                    *(__int64*)(cursor + 8) = 0;
-                }
-                cursor += 16;
-            } while (count != 0);
+        for (unsigned int count = *(int*)(arStationsA + 0xc); count-- != 0;) {
+            if (*(__int64*)(cursor + 8) != 0) {
+                BSTScatterTableKernel_NoOpFunctor_float_BSTSetKeyValuePolicy(cursor, cursor);
+                *(__int64*)(cursor + 8) = 0;
+            }
+            cursor += 16;
         }
         value = *(__int64*)(arStationsA + 0x28);
         if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
@@ -2820,9 +2815,9 @@ uint32_t TrySyncPlayback(char* arNewRcvr)
         void* f8;
     };
     Local20 out1;
-    uint8_t bsynced;
+    bool bsynced;
     out1.f0 = arNewRcvr;
-    bsynced = 0x0;
+    bsynced = false;
     out1.f8 = &bsynced;
     BSTScatterTableBase_ForEachImpl_lambda_8f3db67f(TransmitterMap_at_8, &out1);
     uint8_t value2 = bsynced;
@@ -7816,17 +7811,13 @@ void BSTScatterTableBase_KillTable_BSPointerHandle_RangeInfo(Table* table, void 
 {
     Entry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    uint32_t key = pentry->Key;
-                    aFunctor(&key, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                uint32_t key = pentry->Key;
+                aFunctor(&key, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             Entry* storage = table->pTable;
@@ -7873,17 +7864,13 @@ void BSTScatterTableBase_KillTable_BSPointerHandle_ReceiverData(Table* table, vo
 {
     Entry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    uint32_t key = pentry->Key;
-                    aFunctor(&key, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                uint32_t key = pentry->Key;
+                aFunctor(&key, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             Entry* storage = table->pTable;
@@ -7930,17 +7917,13 @@ void BSTScatterTableBase_KillTable_BSPointerHandle_RepeaterData(Table* table, vo
 {
     Entry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    uint32_t key = pentry->Key;
-                    aFunctor(&key, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                uint32_t key = pentry->Key;
+                aFunctor(&key, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             Entry* storage = table->pTable;
@@ -7987,17 +7970,13 @@ void BSTScatterTableBase_KillTable_BSPointerHandle_TransmitterData(Table* table,
 {
     Entry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    uint32_t key = pentry->Key;
-                    aFunctor(&key, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                uint32_t key = pentry->Key;
+                aFunctor(&key, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             Entry* storage = table->pTable;
@@ -10641,8 +10620,7 @@ void BSTScatterTableBase_dtor_uint_SceneChannel(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_uint_SceneChannel(entry, &entry->owner);
                 entry->data = 0;
@@ -13355,7 +13333,7 @@ void BSTScatterTableHeapAllocator_Deallocate_Handles(void*, void* apBlock)
 namespace ns_StaticObjectCache_RangeInfo_256_FindFirstFree {
 int StaticObjectCache_RangeInfo_256_FindFirstFree(uint8_t* object)
 {
-    int uipos = -1;
+    unsigned int uipos = 0xFFFFFFFF;
     uint64_t offset = 0;
     uint32_t bit = 0;
     while (bit < 0x100)
@@ -13380,7 +13358,7 @@ int StaticObjectCache_RangeInfo_256_FindFirstFree(uint8_t* object)
         }
         bit += 8;
         ++offset;
-        if (uipos == -1)
+        if (uipos == 0xFFFFFFFF)
             continue;
         break;
     }
@@ -13401,9 +13379,9 @@ struct SlotBitmap
 // Returns the index of the first clear bit in the 64-bit usage map, or -1 when all are set.
 int SlotBitmap::StaticObjectCache_ReceiverData_64_FindFirstFree() const
 {
-    int uipos = -1;
+    unsigned int uipos = 0xFFFFFFFF;
     size_t index = 0;
-    for (uint32_t bit = 0; uipos == -1 && bit < 64; bit += 8, ++index)
+    for (uint32_t bit = 0; uipos == 0xFFFFFFFF && bit < 64; bit += 8, ++index)
     {
         uint8_t c = ObjectStatus[index];
         if (c != 0xFF)
@@ -13437,7 +13415,7 @@ struct BitMapObj {
 
 // src: reasoned from disassembly
 int StaticObjectCache_RepeaterData_16_FindFirstFree(BitMapObj* obj) {
-    int uipos = -1;
+    unsigned int uipos = 0xFFFFFFFF;
     uint64_t i = 0;
     uint32_t base = 0;
     do {
@@ -13462,7 +13440,7 @@ int StaticObjectCache_RepeaterData_16_FindFirstFree(BitMapObj* obj) {
         }
         base += 8;
         ++i;
-    } while (uipos == -1);
+    } while (uipos == 0xFFFFFFFF);
     return uipos;
 }
 }   // namespace ns_StaticObjectCache_RepeaterData_16_FindFirstFree
@@ -13476,7 +13454,7 @@ struct BitMapObj {
 
 // src: reasoned from disassembly
 int StaticObjectCache_SceneChannel_32_FindFirstFree(BitMapObj* obj) {
-    int uipos = -1;
+    unsigned int uipos = 0xFFFFFFFF;
     uint64_t i = 0;
     uint32_t base = 0;
     do {
@@ -13501,7 +13479,7 @@ int StaticObjectCache_SceneChannel_32_FindFirstFree(BitMapObj* obj) {
         }
         base += 8;
         ++i;
-    } while (uipos == -1);
+    } while (uipos == 0xFFFFFFFF);
     return uipos;
 }
 }   // namespace ns_StaticObjectCache_SceneChannel_32_FindFirstFree
@@ -13515,7 +13493,7 @@ struct BitMapObj {
 
 // src: reasoned from disassembly
 int StaticObjectCache_TransmitterData_64_FindFirstFree(BitMapObj* obj) {
-    int uipos = -1;
+    unsigned int uipos = 0xFFFFFFFF;
     uint64_t i = 0;
     uint32_t base = 0;
     do {
@@ -13540,7 +13518,7 @@ int StaticObjectCache_TransmitterData_64_FindFirstFree(BitMapObj* obj) {
         }
         base += 8;
         ++i;
-    } while (uipos == -1);
+    } while (uipos == 0xFFFFFFFF);
     return uipos;
 }
 }   // namespace ns_StaticObjectCache_TransmitterData_64_FindFirstFree

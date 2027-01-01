@@ -4195,8 +4195,7 @@ void BSTScatterTableBase_dtor_BSTSet(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSTSet(entry, &entry->owner);
                 entry->data = 0;
@@ -4248,8 +4247,7 @@ void BSTScatterTableBase_dtor_BSTTuple3(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSTTuple3(entry, &entry->owner);
                 entry->data = 0;
@@ -6879,15 +6877,15 @@ void Workshop_FindWorkshopEditItem_operator_call(void* apThis, BSPointerHandle_T
 {
     int tmp;
     void* spref;
-    unsigned char hasLinks;
-    int linkType;
+    bool hasLinks;
+    unsigned int linkType;
     PickRefUpdateEvent tmp5;
     tmp = ahRef->iBits;
     Workshop_SetSelectedEditItem(&tmp, ahRef, arContactPoint);
     spref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, &spref);
     linkType = 0;
-    hasLinks = 0;
+    hasLinks = false;
     Object2* value3 = (Object2*)spref;
     unsigned char result3 = SplineUtils_GetClosestConnectionType(spref, arContactPoint, 0, &linkType, &hasLinks);
     if (result3 != 0)
@@ -12607,7 +12605,7 @@ struct FuncImpl
 
 void* PowerUtils_PowerGrid_FindRadiatorToPowerItem(void* self, void* arRefr)
 {
-    void* presult = 0;
+    TESObjectREFR* presult = 0;
     Capture capture;
     capture.arRefr = arRefr;
     capture.self = self;

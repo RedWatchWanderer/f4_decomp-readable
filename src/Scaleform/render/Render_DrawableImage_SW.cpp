@@ -1347,7 +1347,7 @@ struct DIPixelProvider;
 struct DICommandContext
 {
     uint8_t pad0[0x8];
-    HAL* m8; // +0x8
+    HAL* pHAL; // +0x8
 };
 
 struct HAL
@@ -1486,7 +1486,7 @@ void Scaleform_Render_DICommand_GetPixels_ExecuteSW(DICommand_GetPixels* apArg1,
 {
     Scaleform_Render_ImageSwizzlerContext mappedSwizzler;
     int tmp2;
-    TextureManager* result = (TextureManager*)(context->m8->vf61(context, dest));
+    TextureManager* result = (TextureManager*)(context->pHAL->vf61(context, dest));
     ImageSwizzler* result2 = result->GetImageSwizzler();
     mappedSwizzler.pImage = dest;
     mappedSwizzler.pCurrentScanline = 0;
@@ -1506,12 +1506,10 @@ void Scaleform_Render_DICommand_GetPixels_ExecuteSW(DICommand_GetPixels* apArg1,
         {
             mappedSwizzler.Swizzler->CacheScanline(&mappedSwizzler, cur);
             int value7 = apArg1->SourceRect_x1;
-            cur2 = value7;
-            while ((cur2) < apArg1->SourceRect_x2)
+            for (cur2 = value7; (cur2) < apArg1->SourceRect_x2; ++cur2)
             {
                 mappedSwizzler.Swizzler->GetPixelInScanline(&tmp2, &mappedSwizzler, cur2);
                 apArg1->Provider->WriteNextPixel(tmp2);
-                cur2 = cur2 + 1;
             }
             cur = cur + 1;
         } while ((cur) < apArg1->SourceRect_y2);

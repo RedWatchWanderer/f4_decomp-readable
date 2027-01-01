@@ -21,7 +21,7 @@ struct Arg1;
 struct Arg1
 {
 	char pad00[0x10];
-	unsigned short u10;
+	unsigned short m_uFlags;
 };
 
 void NiTimeController_CopyMembers();
@@ -29,7 +29,7 @@ void NiTimeController_CopyMembers();
 void BSDoorHavokController_CopyMembers(void*, Arg1* apArg1)
 {
 	NiTimeController_CopyMembers();
-	apArg1->u10 = apArg1->u10 & 0xfff7;
+	apArg1->m_uFlags = apArg1->m_uFlags & 0xfff7;
 }
 
 // @f4 0x140e90ab0  game/ai/BSDoorHavokController.cpp:40

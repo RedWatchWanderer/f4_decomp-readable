@@ -136,8 +136,8 @@ struct BGSReferenceEffect {
 // Papyrus VisualEffect.Stop.
 void GameScript_mem_VisualEffect_Stop(BSScript::IVirtualMachine* apVM, uint32_t auiStackID, BGSReferenceEffect* apSelf, TESObjectREFR* arg1) {
     if (arg1) {
-        void* part = apSelf->tData_pArtObject;
-        void* pshader = apSelf->tData_pEffectShader;
+        BGSArtObject* part = apSelf->tData_pArtObject;
+        TESEffectShader* pshader = apSelf->tData_pEffectShader;
         if (part) {
             ProcessLists_FinishModelEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, arg1, part);
         }

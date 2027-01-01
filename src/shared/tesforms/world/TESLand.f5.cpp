@@ -357,7 +357,7 @@ bool TESObjectLAND::LoadVerticesIntoArrays()
                     if (!(ivertcount & 7)) {
                         VERTEX_TEXTURE* pdata = (VERTEX_TEXTURE*)ourMalloc(ivertcount);
                         pfile->GetChunkData(pdata, ivertcount);
-                        for (unsigned int i = 0; i < ivertcount / 8; ++i)
+                        for (int i = 0; i < ivertcount / 8; ++i)
                             SetTexturePercent((unsigned char)ilastblock, pdata[i].sPosition, (unsigned short)ilayer, pdata[i].fOpacity);
                         ourFree(pdata);
                     } else {

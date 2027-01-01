@@ -67,7 +67,7 @@ QueuedTerrainUpgrade::QueuedTerrainUpgrade(TerrainNode* apNode)
     pHandle[3].pEntry = 0;
     eContentType = 1;
     pNode = apNode;
-    for (int i = 0; i < 4; i++)
+    for (unsigned int i = 0; i < 4; i++)
     {
         TerrainNode* pchild = apNode->pChildren ? &apNode->pChildren[i] : 0;
         BGSBtrDB_Request(&NewChunks[i], pchild, (pchild->uiNodeState >> 21) & 0x3fc, pchild->sBaseCellX, pchild->sBaseCellY);
@@ -294,8 +294,7 @@ struct BGSQueuedTerrainUpgrade
 void BGSQueuedTerrainUpgrade::BGSQueuedTerrainUpgrade_Cancel()
 {
     DeferredResource** slot = NewChunks;
-    size_t remaining = 4;
-    do
+    for (size_t remaining = 4; remaining != 0; --remaining)
     {
         DeferredResource* resource = *slot;
         if (resource)
@@ -311,7 +310,7 @@ void BGSQueuedTerrainUpgrade::BGSQueuedTerrainUpgrade_Cancel()
             }
         }
         ++slot;
-    } while (--remaining);
+    }
     bCancelled = true;
 }
 }   // namespace ns_BGSQueuedTerrainUpgrade_Cancel

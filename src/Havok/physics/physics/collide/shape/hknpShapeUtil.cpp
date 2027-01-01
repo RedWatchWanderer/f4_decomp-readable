@@ -2715,9 +2715,9 @@ namespace ns_hkArray_hkTransformf_hkContainerHeapAllocator_pushBack {
 struct hkTransformf
 {
     __m128 unk00;
-    __m128 unk10;
-    __m128 unk20;
-    __m128 unk30;
+    __m128 m_rotation_m_col1;
+    __m128 m_rotation_m_col2;
+    __m128 m_translation;
 };
 
 struct hkArray_hkTransformf
@@ -2737,9 +2737,9 @@ void hkArray_hkTransformf_hkContainerHeapAllocator_pushBack(hkArray_hkTransformf
 
     hkTransformf* slot = array->m_data + array->m_size;
     slot->unk00 = e->unk00;
-    slot->unk10 = e->unk10;
-    slot->unk20 = e->unk20;
-    slot->unk30 = e->unk30;
+    slot->m_rotation_m_col1 = e->m_rotation_m_col1;
+    slot->m_rotation_m_col2 = e->m_rotation_m_col2;
+    slot->m_translation = e->m_translation;
 
     ++array->m_size;
 }

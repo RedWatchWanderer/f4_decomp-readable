@@ -360,8 +360,8 @@ extern "C" void* NiBoolData_ReplaceAnim(void*, void*, int, int);
 void NiBoolData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiBoolData* apArg4)
 {
     NiRefObject* spDeepCopy;
-    int uiNewNumKeys;
-    void* pkNewKeys;
+    unsigned int uiNewNumKeys;
+    NiAnimationKey* pkNewKeys;
     (&spDeepCopy)[0] = 0;
     NiObject_CreateDeepCopy(this, &spDeepCopy, fEndTime, apArg4);
     Object4* value8 = (Object4*)spDeepCopy;

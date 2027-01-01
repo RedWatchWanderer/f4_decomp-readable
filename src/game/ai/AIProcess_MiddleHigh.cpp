@@ -2106,19 +2106,19 @@ struct MiddleHighProcessData
 
 struct Object3
 {
-    void* m0;
-    void* m8;
-    int m10;
-    int m14;
-    void* m18;
+    QueuedItem* pNext;
+    void* pObject;
+    unsigned int EquipParams_uiStackID;
+    unsigned int EquipParams_uiNumber;
+    void* EquipParams_pEquipSlot;
     uint8_t pad20[0x9];
-    unsigned char m29;
-    unsigned char m2a;
-    unsigned char m2b;
-    unsigned char m2c;
+    bool EquipParams_bForceEquip;
+    bool EquipParams_bPlayEquipSounds;
+    bool EquipParams_bApplyNow;
+    bool EquipParams_bLocked;
     uint8_t pad2d[0x3];
-    IOTask* m30;
-    unsigned char m38;
+    IOTask* spQueuedFiles;
+    bool bEquip;
 };
 
 struct TBO_InstanceData
@@ -2157,11 +2157,11 @@ void AIProcess::ForceEquipmentWornQueue(Actor* apActor)
         Object3* pitem = (Object3*)value->pListItemstoEquipUnequip;
         while (pitem != 0)
         {
-            value->pListItemstoEquipUnequip = pitem->m0;
-            if (pitem->m38 != 0)
+            value->pListItemstoEquipUnequip = pitem->pNext;
+            if (pitem->bEquip != 0)
             {
-                BGSObjectInstance_ctor_TESForm(&tmp, pitem->m8, 0);
-                ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apActor, &tmp, pitem->m10, pitem->m14, pitem->m18, 0, pitem->m29, pitem->m2a, pitem->m2b, pitem->m2c);
+                BGSObjectInstance_ctor_TESForm(&tmp, pitem->pObject, 0);
+                ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apActor, &tmp, pitem->EquipParams_uiStackID, pitem->EquipParams_uiNumber, pitem->EquipParams_pEquipSlot, 0, pitem->EquipParams_bForceEquip, pitem->EquipParams_bPlayEquipSounds, pitem->EquipParams_bApplyNow, pitem->EquipParams_bLocked);
                 if (tmp.spInstanceData != 0)
                 {
                     TBO_InstanceData* value5 = tmp.spInstanceData;
@@ -2171,10 +2171,10 @@ void AIProcess::ForceEquipmentWornQueue(Actor* apActor)
                         value5->vf0(1);
                     }
                 }
-                if (pitem->m30 != 0)
+                if (pitem->spQueuedFiles != 0)
                 {
-                    IOTask* value7 = pitem->m30;
-                    if (_InterlockedDecrement((long*)&pitem->m30->iRefCount) == 0)
+                    IOTask* value7 = pitem->spQueuedFiles;
+                    if (_InterlockedDecrement((long*)&pitem->spQueuedFiles->iRefCount) == 0)
                     {
                         value7->vf0(1);
                     }
@@ -6791,7 +6791,7 @@ struct TargetObject
     uint64_t unk_field_141;
     uint64_t unk_field_142;
     uint64_t unk_field_143;
-    uint32_t unk478;
+    uint32_t iCurrentFurnitureMarkerId;
 };
 
 extern "C" void AIProcess_SetFurnitureMarkerID(AIProcess* rcx, uint32_t aiId)
@@ -6808,7 +6808,7 @@ extern "C" void AIProcess_SetFurnitureMarkerID(AIProcess* rcx, uint32_t aiId)
 
     if (target != nullptr)
     {
-        target->unk478 = aiId;
+        target->iCurrentFurnitureMarkerId = aiId;
     }
 }
 }   // namespace ns_AIProcess_SetFurnitureMarkerID
@@ -6816,13 +6816,19 @@ extern "C" void AIProcess_SetFurnitureMarkerID(AIProcess* rcx, uint32_t aiId)
 // @f4 0x140e75370  game/ai/AIProcess_MiddleHigh.cpp:4717
 namespace ns_AIProcess_GetCurrentFurniture {
 // name: callers IsCurrentFurnitureRef/Obj, CurrentFurnitureHasKeyword
+struct AIProcess
+{
+    char pad0[0x8];
+    char* pMiddleHigh; // +0x8
+};
+
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 // src: reasoned name (returns the value at offset 0x3a4 of the object held at +8, or a global default)
 uint32_t* AIProcess_GetCurrentFurnitureHandle(void* self, uint32_t* out)
 {
-    char* obj = *(char**)((char*)self + 8);
+    char* obj = ((AIProcess*)self)->pMiddleHigh;
     uint32_t* value;
     if (obj) {
         value = (uint32_t*)(obj + 0x3a4);
@@ -7476,7 +7482,7 @@ struct TargetObject
     uint64_t unk_field_141;
     uint64_t unk_field_142;
     uint64_t unk_field_143;
-    uint32_t unk478;
+    uint32_t iCurrentFurnitureMarkerId;
 };
 
 extern "C" void AIProcess_SetFurnitureIndex(AIProcess* rcx, uint32_t aiIndex)
@@ -7493,7 +7499,7 @@ extern "C" void AIProcess_SetFurnitureIndex(AIProcess* rcx, uint32_t aiIndex)
 
     if (target != nullptr)
     {
-        target->unk478 = aiIndex;
+        target->iCurrentFurnitureMarkerId = aiIndex;
     }
 }
 }   // namespace ns_AIProcess_SetFurnitureIndex
@@ -12750,6 +12756,14 @@ extern "C" void AIProcess_StartKillMoveTimer(AIProcess_StartKillMoveTimer_Object
 }
 
 // @f4 0x140e79d90  game/ai/AIProcess_MiddleHigh.cpp:6568
+struct MiddleHighProcessData
+{
+    char pad0[0x45C];
+    float fStaggerTimer; // +0x45C
+    float fMountDismountSafetyTimer; // +0x460
+    float RangeWaypointIdleTimer; // +0x464
+};
+
 extern "C" {
     extern float fStaggerMaxDuration_uValue_str;
 }
@@ -12764,7 +12778,7 @@ extern "C" void AIProcess_StartStaggerTimer(AIProcess_StartStaggerTimer_Object* 
 
     if (target != nullptr) {
         float val = fStaggerMaxDuration_uValue_str;
-        *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(target) + 0x45c) = val;
+        ((MiddleHighProcessData*)target)->fStaggerTimer = val;
     }
 }
 
@@ -12783,7 +12797,7 @@ extern "C" void AIProcess_StartMountDismountTimer(AIProcess_StartMountDismountTi
 
     if (target != nullptr) {
         float val = fMountDismountTimeoutG_uValue_str;
-        *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(target) + 0x460) = val;
+        ((MiddleHighProcessData*)target)->fMountDismountSafetyTimer = val;
     }
 }
 
@@ -12865,7 +12879,7 @@ float AIProcess_GetRangeWaypointIdleTimeRemaining(void* self)
 {
     void* obj = *(void* *)&((fields::AIProcess *)self)->pMiddleHigh;
     float result = 0.0f;
-    if (obj) result = *(float*)((char*)obj + 0x464) - AITimer_fTimer;
+    if (obj) result = ((MiddleHighProcessData*)obj)->RangeWaypointIdleTimer - AITimer_fTimer;
     return result;
 }
 
@@ -13101,7 +13115,7 @@ void AIProcess::LoadCharController(BGSLoadFormBuffer* apLoadGameBuffer)
             pController->SetBumperEnabled(btemp);
 
             if (pactor) {
-                int uisitState = pactor->state.DoGetSitSleepState();
+                unsigned int uisitState = pactor->state.DoGetSitSleepState();
                 if (uisitState == 3 || uisitState == 7) {
                     pController->SetTrueState((hknpCharacterState::hknpCharacterStateType)(((Actor_V*)pactor)->DoesFloat() ? 6 : 0));
                     pController->SetLinearVelocityImpl(g_vectorfConstants_2_m128_f32_0);
@@ -18927,7 +18941,7 @@ struct SegmentedPointerArray {
 int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value,
     const ArrayEqualFunctor<BSClothExtraData*,BSClothExtraData*>& arFunctor)
 {
-    int iretIndex = 0;
+    unsigned int iretIndex = 0;
     SegmentIterator it = array->Begin();
     void** end = array->Normalize(array->writeCursor);
     void** current = it.current;

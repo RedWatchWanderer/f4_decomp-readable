@@ -1131,21 +1131,17 @@ struct AttachTechniqueKeywordFinder {
 
 extern "C" void BGSKeywordForm_ForEachKeyword(BGSKeywordForm* self, AttachTechniqueKeywordFinder* arFunc)
 {
-    uint32_t i = 0;
-    if (self->uiNumKeywords > 0) {
-        do {
-            void* item = self->pKeywordsA[i];
-            void* name = (void *)((BGSKeyword *)item)->GetFormEditorID();
-            if (name != nullptr) {
-                if (strncmp(reinterpret_cast<const char*>(name), reinterpret_cast<const char*>(arFunc), arFunc->uiLen) == 0) {
-                    arFunc->pResult = name;
-                    i = self->uiNumKeywords;
-                }
+    for (uint32_t i = 0; i < self->uiNumKeywords; ++i) {
+        void* item = self->pKeywordsA[i];
+        void* name = (void *)((BGSKeyword *)item)->GetFormEditorID();
+        if (name != nullptr) {
+            if (strncmp(reinterpret_cast<const char*>(name), reinterpret_cast<const char*>(arFunc), arFunc->uiLen) == 0) {
+                arFunc->pResult = name;
+                i = self->uiNumKeywords;
             }
-            ++i;
-        } while (i < self->uiNumKeywords);
+        }
     }
-    void* pdef = self->GetDefaultKeyword();
+    BGSKeyword* pdef = self->GetDefaultKeyword();
     if (pdef != nullptr) {
         void** vtbl3 = *reinterpret_cast<void***>(pdef);
         void* name2 = reinterpret_cast<void*(*)(void*)>(vtbl3[0x3a])(pdef);

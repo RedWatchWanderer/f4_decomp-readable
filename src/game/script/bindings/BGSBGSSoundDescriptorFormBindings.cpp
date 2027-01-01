@@ -1459,7 +1459,7 @@ struct NativeFunction
 bool BSScript_NativeFunction1_MarshallAndDispatch_BGSSoundDescriptorForm(NativeFunction *self, __int64 arSelf, __int64 arVM,
                    unsigned int auiStackID, __int64 arRetVal, const StackFrame *arStackFrame)
 {
-    int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    unsigned int uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     __int64 p1;
     if (arStackFrame->uiSize > 0)
     {

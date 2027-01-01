@@ -37,30 +37,30 @@ struct BaseSubobject
 struct MeshMaterial
 {
     void* vtable;
-    uint32_t unk08;
+    uint32_t m_memSizeAndRefCount;
     uint32_t unk0c;
     BaseSubobject base;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint32_t unk24;
+    uint64_t m_textures_m_data;
+    int m_textures_m_size;
+    int m_textures_m_capacityAndFlags;
     uint64_t unk28;
     __m128 unk30;
     __m128 unk40;
     __m128 unk50;
     __m128 unk60;
-    uint64_t unk70;
+    uint64_t m_userData;
     uint64_t unk78;
 };
 
 MeshMaterial* hkMemoryMeshMaterial_ctor_char(MeshMaterial* material)
 {
     material->vtable = hkMemoryMeshMaterial_vftable;
-    material->unk08 = 0xffff0001;
+    material->m_memSizeAndRefCount = 0xffff0001;
     hkStringPtr_ctor_char(&material->base);
-    material->unk24 = 0x80000000;
-    memset(&material->unk18, 0, 8);
-    material->unk20 = 0;
-    memset(&material->unk70, 0, 8);
+    material->m_textures_m_capacityAndFlags = 0x80000000;
+    memset(&material->m_textures_m_data, 0, 8);
+    material->m_textures_m_size = 0;
+    memset(&material->m_userData, 0, 8);
     memset(&material->unk78, 0, 8);
     material->unk30 = g_vectorfConstants_3_m128_f32_0;
     material->unk40 = g_vectorfConstants_32_m128_f32_0;

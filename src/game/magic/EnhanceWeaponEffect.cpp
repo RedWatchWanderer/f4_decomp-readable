@@ -1630,7 +1630,7 @@ void* AIProcess_ForEachEquippedWeapon_lambda_83504d80(void*, void*);
 
 void EnhanceWeaponEffect::EnhanceWeaponEffect_ClearWeaponEnchantment()
 {
-    void* ptargetActor;
+    Actor* ptargetActor;
     void* penchantment;
     StackObj20 tmp3;
     void* value5 = 0;
@@ -1891,7 +1891,7 @@ struct ActorInventoryEvent
 struct Object3
 {
     uint8_t pad0[0x130];
-    void* m130;
+    void* pLEFT_WEAPON_SPEED_MULT;
 };
 
 struct Object4
@@ -1924,7 +1924,7 @@ int EnhanceWeaponEffect_ProcessEvent(Object* apThis, const ActorInventoryEvent& 
 {
     Actor* pactor;
     Object4* sink;
-    void* psecondaryActorValue;
+    ActorValueInfo* psecondaryActorValue;
     Object3* instance;
     bool bleft;
     uint64_t equipSlot;
@@ -1937,10 +1937,10 @@ int EnhanceWeaponEffect_ProcessEvent(Object* apThis, const ActorInventoryEvent& 
     pactor = MagicTarget_GetTargetAsActor(*(void**)((uint8_t*)apThis - 0x60));
     uint8_t* base = (uint8_t*)apThis;
     sink = (Object4*)(base - 0xb8);
-    psecondaryActorValue = (void *)((EnhanceWeaponEffect *)sink)->GetAdditionalActorValue();
+    psecondaryActorValue = (ActorValueInfo *)((EnhanceWeaponEffect *)sink)->GetAdditionalActorValue();
     instance = (Object3*)BSTSingletonImplicit_ActorValue_QInstance();
-    if ((*(void**)(base - 0x20) == instance->m130) ||
-        ((psecondaryActorValue != 0) && ((instance = (Object3*)BSTSingletonImplicit_ActorValue_QInstance(), psecondaryActorValue == instance->m130))))
+    if ((*(void**)(base - 0x20) == instance->pLEFT_WEAPON_SPEED_MULT) ||
+        ((psecondaryActorValue != 0) && ((instance = (Object3*)BSTSingletonImplicit_ActorValue_QInstance(), psecondaryActorValue == instance->pLEFT_WEAPON_SPEED_MULT))))
     {
         bleft = true;
     }
@@ -2115,8 +2115,8 @@ void* AIProcess_ForEachEquippedItem_lambda_46c95da9(void*, unsigned char, void*)
 uint8_t EnhanceWeaponEffect::SetWeaponEnchantment()
 {
     void* penchantment;
-    void* ptargetActor;
-    int uiequipMask;
+    Actor* ptargetActor;
+    unsigned int uiequipMask;
     void* tmp4;
     StackObj20 tmp5;
     void* value5 = 0;
@@ -2146,7 +2146,7 @@ uint8_t EnhanceWeaponEffect::SetWeaponEnchantment()
             tmp5.m10 = &uiequipMask;
             tmp4 = &tmp5;
             AIProcess_ForEachEquippedItem_lambda_46c95da9((&result4->pCurrentProcess)[0], 0x2b, &tmp4);
-            if ((unsigned int)uiequipMask > 1)
+            if (uiequipMask > 1)
             {
                 if ((uiequipMask & 1) == 0)
                 {

@@ -1300,9 +1300,9 @@ struct BSScrapArray_BSScript_Variable {
 };
 
 struct Src {
-    const void* f00;
+    const void* _Object_arMenuName;
     uint64_t f08;
-    const bool* f10;
+    const bool* _Object_abOpening;
 };
 
 // src: PC_PDB_2019 0x1413380f0
@@ -1311,11 +1311,11 @@ bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 2);
     {
         Variable tmp(TypeInfo(2));
-        BSScript_Variable_FromString(&tmp, src.f00);
+        BSScript_Variable_FromString(&tmp, src._Object_arMenuName);
         tmp.Swap(arArgs.pBuffer[0]);
     }
     {
-        bool b1 = *src.f10;
+        bool b1 = *src._Object_abOpening;
         Variable tmp(TypeInfo(5));
         if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::BOOL) {
             tmp.value = b1 ? 1ull : 0ull;
@@ -4119,24 +4119,20 @@ void BSTScatterTableBase_KillTable_EventRegistrationObjectList(EntryTable* table
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    aFunctor(pentry, &pentry->Value);
-                    EventRegistrationObjectList* value = pentry->Value;
-                    pentry->pNext = 0;
-                    if (value) {
-                        if (_InterlockedDecrement(reinterpret_cast<long*>(&value->uiRefCount)) == 0) {
-                            BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&value->field_10, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
-                            ReleaseStorage(value);
-                        }
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->Value);
+                EventRegistrationObjectList* value = pentry->Value;
+                pentry->pNext = 0;
+                if (value) {
+                    if (_InterlockedDecrement(reinterpret_cast<long*>(&value->uiRefCount)) == 0) {
+                        BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&value->field_10, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
+                        ReleaseStorage(value);
                     }
-                    pentry->Key.~BSFixedString();
                 }
-                ++pentry;
-            } while (uisize != 0);
+                pentry->Key.~BSFixedString();
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ReleaseStorage(table->entries);
@@ -6857,9 +6853,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* _Callee__Object_arMenuName;
-    void* _Callee__Object_aVM;
-    void* _Callee__Object_abOpening;
+    void* arMenuName;
+    void* aVM;
+    void* abOpening;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -6875,9 +6871,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_3f5623e4_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_3f5623e4;
-        copy->_Callee__Object_arMenuName = impl->_Callee__Object_arMenuName;
-        copy->_Callee__Object_aVM = impl->_Callee__Object_aVM;
-        copy->_Callee__Object_abOpening = impl->_Callee__Object_abOpening;
+        copy->arMenuName = impl->arMenuName;
+        copy->aVM = impl->aVM;
+        copy->abOpening = impl->abOpening;
     }
     return copy;
 }
@@ -6911,8 +6907,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvent;
-    void* _Callee__Object___this;
+    void* arEvent;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -6928,8 +6924,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_55872eda_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_55872eda;
-        copy->_Callee__Object_arEvent = impl->_Callee__Object_arEvent;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvent = impl->arEvent;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -6963,9 +6959,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* _Callee__Object_arEventName;
-    void* _Callee__Object_aVM;
-    void* _Callee__Object_apAssocMessage;
+    void* arEventName;
+    void* aVM;
+    void* apAssocMessage;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -6981,9 +6977,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_756bd238_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_756bd238;
-        copy->_Callee__Object_arEventName = impl->_Callee__Object_arEventName;
-        copy->_Callee__Object_aVM = impl->_Callee__Object_aVM;
-        copy->_Callee__Object_apAssocMessage = impl->_Callee__Object_apAssocMessage;
+        copy->arEventName = impl->arEventName;
+        copy->aVM = impl->aVM;
+        copy->apAssocMessage = impl->apAssocMessage;
     }
     return copy;
 }
@@ -7026,7 +7022,7 @@ struct Lambda3f5623e4FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda3f5623e4FuncImpl() {}
 
-    void* _Callee__Object_arMenuName;
+    void* arMenuName;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -7111,7 +7107,7 @@ struct Lambda756bd238FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda756bd238FuncImpl() {}
 
-    void* _Callee__Object_arEventName;
+    void* arEventName;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -7278,9 +7274,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* _Callee__Object_arMenuName;
-    void* _Callee__Object_aVM;
-    void* _Callee__Object_abOpening;
+    void* arMenuName;
+    void* aVM;
+    void* abOpening;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -7296,9 +7292,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_3f5623e4_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_3f5623e4;
-        copy->_Callee__Object_arMenuName = impl->_Callee__Object_arMenuName;
-        copy->_Callee__Object_aVM = impl->_Callee__Object_aVM;
-        copy->_Callee__Object_abOpening = impl->_Callee__Object_abOpening;
+        copy->arMenuName = impl->arMenuName;
+        copy->aVM = impl->aVM;
+        copy->abOpening = impl->abOpening;
     }
     return copy;
 }
@@ -7372,9 +7368,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* _Callee__Object_arEventName;
-    void* _Callee__Object_aVM;
-    void* _Callee__Object_apAssocMessage;
+    void* arEventName;
+    void* aVM;
+    void* apAssocMessage;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -7390,9 +7386,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_756bd238_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_756bd238;
-        copy->_Callee__Object_arEventName = impl->_Callee__Object_arEventName;
-        copy->_Callee__Object_aVM = impl->_Callee__Object_aVM;
-        copy->_Callee__Object_apAssocMessage = impl->_Callee__Object_apAssocMessage;
+        copy->arEventName = impl->arEventName;
+        copy->aVM = impl->aVM;
+        copy->apAssocMessage = impl->apAssocMessage;
     }
     return copy;
 }

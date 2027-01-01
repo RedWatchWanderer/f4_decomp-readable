@@ -1607,7 +1607,7 @@ struct Info { uint8_t unk00[0x51]; bool bVoiceDone; };
 struct TESObjectREFR { uint8_t unk00[0x100]; ExtraDataList* spExtraList; };
 bool TESObjectREFR_IsTalking(const TESObjectREFR* self)
 {
-    Info* psayextra = (Info*)GetSayToTopicInfoExtraData(self->spExtraList);
+    ExtraSayToTopicInfo* psayextra = (ExtraSayToTopicInfo*)GetSayToTopicInfoExtraData(self->spExtraList);
     bool bdone = false;
     if (psayextra) bdone = !psayextra->bVoiceDone;
     return bdone;
@@ -2218,7 +2218,7 @@ extern "C" void TESObjectREFR_SayToCallBack(void* apRef, bool abSucceeded)
     if (pform == nullptr) {
         return;
     }
-    void* pref = reinterpret_cast<TESForm*>(pform)->IsReference();
+    TESObjectREFR* pref = reinterpret_cast<TESForm*>(pform)->IsReference();
     if (pref == nullptr) {
         return;
     }
@@ -8626,7 +8626,7 @@ extern "C" void BSUtilities_GetObjectByName(void* self, void* name, uint8_t flag
 
 extern "C" void TESObjectREFR_GetLookAtNode(void* self)
 {
-    void* p3d = reinterpret_cast< ::TESObjectREFR*>(self)->Get3D();
+    NiAVObject* p3d = reinterpret_cast< ::TESObjectREFR*>(self)->Get3D();
     if (p3d != nullptr) {
         BSUtilities_GetObjectByName(p3d, &FixedStrings_strLookAtNode, 1, 1);
     }
@@ -9706,7 +9706,7 @@ extern "C" void BGSScene_SetCurrentActionComplete(void* self, void* obj, uint32_
 
 extern "C" void TESObjectREFR_SetCurrentSceneActionComplete(TESObjectREFR* self, uint32_t aeType)
 {
-    void* pscene = reinterpret_cast< ::TESObjectREFR*>(self)->GetCurrentScene();
+    BGSScene* pscene = reinterpret_cast< ::TESObjectREFR*>(self)->GetCurrentScene();
     if (pscene != nullptr) {
         BGSScene_SetCurrentActionComplete(pscene, self, aeType);
     }
@@ -12001,7 +12001,7 @@ void TESObjectREFR::TESObjectREFR_AddReferenceItem(TESObjectREFR* apObject, int3
     if (apObject == pPlayer->pCommandTarget)
         PlayerCharacter_SetCurrentCommandTarget(pPlayer, false);
 
-    int32_t iammocount = ExtraDataList_GetAmmoCount(apObject->spExtraList);
+    unsigned int iammocount = ExtraDataList_GetAmmoCount(apObject->spExtraList);
     if (iammocount)
     {
         ExtraDataList_SetAmmoCount(apObject->spExtraList, 0);
@@ -25866,7 +25866,7 @@ uint32_t BGSWaterCollisionManager_ProcessBody(hknpBodyId id, void* world, float 
 
 // src: reasoned name (TESObjectREFR virtual slot 193; tests the id against the parent cell's world)
 bool TESObjectREFR_ProcessInWater(TESObjectREFR* ref, hknpBodyId aBodyId, float afWaterHeight, float afDeltaTime) {
-    void* pphysicsWorld;
+    hknpBSWorld* pphysicsWorld;
     if (ref->pParentCell)
         pphysicsWorld = TESObjectCELL_GetbhkWorld(ref->pParentCell)->spWorldNP;
     else
@@ -26447,6 +26447,12 @@ extern "C" void TESObjectREFR_HasKeywordHelper(TESObjectREFR* self, void* apKeyw
 // @f4 0x140412240  shared/tesforms/world/TESObjectREFR.cpp:15620
 namespace ns_TESObjectREFR_FreeLoadedData {
 // src: PC_PDB_2019 0x140412240 (declaration types; members are read and written at byte offsets)
+struct LOADED_REF_DATA
+{
+    char pad0[0x8];
+    uint64_t m_spData3D; // +0x8
+};
+
 
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t MemoryManager_Instance_uiinitFence[];
@@ -26464,7 +26470,7 @@ void TESObjectREFR_FreeLoadedData(uint8_t* self)
     uint8_t* sayToExtra;
     t0 = *(uint64_t *)&((fields::TESObjectREFR *)self)->pLoadedData;
     if ((t0 != (uint64_t)0)) {
-        t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8);
+        t1 = ((LOADED_REF_DATA*)t0)->m_spData3D;
         if ((t1 != (uint64_t)0)) {
             ((NiRefObject *)t1)->DecRefCount();
         }

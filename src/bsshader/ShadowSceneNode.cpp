@@ -483,7 +483,7 @@ class ShadowSceneNode {public:
 // src: PC_PDB_2019 0x14280fc30
 unsigned int ShadowSceneNode::AddAllLightsFromNode_Recurse(NiNode* apNode, float afDefaultRadius)
 {
-	unsigned int itotal = 0;
+	int itotal = 0;
 	float zero = 0.0f;
 	for (unsigned int i = 0; i < apNode->m_kChildren_m_usSize; i++) {
 		NiAVObject* pobj = apNode->m_kChildren_m_pBase[i];
@@ -3058,7 +3058,7 @@ void AddToAccumArray(uint64_t apAccumA, uint64_t apNode)
         if (((*(uint64_t*)((uint8_t*)(uint8_t*)apAccumA) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
             *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)apAccumA) + ((uint64_t)addUninitialized * (uint64_t)8))) = apNode;
             if ((apNode != (uint64_t)0)) {
-                _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)apNode + 0x8));
+                _InterlockedIncrement(&((NiAVObject*)apNode)->m_uiRefCount);
                 return;
             } else {
                 return;

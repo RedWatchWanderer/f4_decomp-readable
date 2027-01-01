@@ -269,8 +269,8 @@ extern "C" uint64_t ReleaseTagC;
 extern "C" uint8_t BGSAnimSoundStateManager_IsAnimSoundTag(uint64_t* arTag, uint32_t aPayloadLen)
 {
     uint64_t value = *arTag;
-    uint8_t isSoundTag = (value == ReleaseAllTagC);
-    if (isSoundTag != 0 || aPayloadLen == 0) {
+    bool isSoundTag = (value == ReleaseAllTagC);
+    if (isSoundTag || aPayloadLen == 0) {
         return isSoundTag;
     }
     if (value == PlayTagC || value == PlayAtTagC || value == StopTagC || value == ReleaseTagC) {
@@ -1616,27 +1616,23 @@ extern "C" void BSTScatterTableBase_KillTable_AnimSoundEntry(Cls* self, void (*a
 {
     Entry* pentry = static_cast<Entry*>(self->pTable);
     if (pentry != nullptr) {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->unk10 != nullptr) {
-                    aFunctor(pentry, &pentry->unk08);
-                    RefCounted* rbx = static_cast<RefCounted*>(pentry->unk08);
-                    pentry->unk10 = nullptr;
-                    if (rbx != nullptr) {
-                        if (_InterlockedDecrement(&rbx->refCount) == 0) {
-                            BSFixedString_dtor(reinterpret_cast<uint8_t*>(rbx) + 0x10);
-                            if (MemoryManager_Instance_uiinitFence != 2) {
-                                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                            }
-                            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            if (pentry->unk10 != nullptr) {
+                aFunctor(pentry, &pentry->unk08);
+                RefCounted* rbx = static_cast<RefCounted*>(pentry->unk08);
+                pentry->unk10 = nullptr;
+                if (rbx != nullptr) {
+                    if (_InterlockedDecrement(&rbx->refCount) == 0) {
+                        BSFixedString_dtor(reinterpret_cast<uint8_t*>(rbx) + 0x10);
+                        if (MemoryManager_Instance_uiinitFence != 2) {
+                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                         }
+                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
                     }
-                    BSFixedString_dtor(pentry);
                 }
-                pentry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
-            } while (uisize != 0);
+                BSFixedString_dtor(pentry);
+            }
+            pentry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
         }
         if (abFreeMemory != 0) {
             void* block = self->pTable;

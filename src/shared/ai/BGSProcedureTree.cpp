@@ -3690,7 +3690,7 @@ void BGSProcedureTreeRandomExecState::BGSProcedureTreeRandomExecState_CreateNewP
     for (uint32_t i = 0; i < ipermutationArraySize; ++i)
         iPermutationA[i] = i;
     for (uint32_t n = ipermutationArraySize - 1; n > 0; --n) {
-        uint32_t j = BSRandom_Int_2(0, n);
+        int j = BSRandom_Int_2(0, n);
         uint32_t* p = &iPermutationA[n];
         uint32_t tmp = *p;
         *p = iPermutationA[j];

@@ -3626,14 +3626,13 @@ struct CountingRecordStream {
 // src: reasoned transfer of three consecutive 28-byte records.
 void TransferThreeRecords(void *records, CountingRecordStream *arStream) {
   uint8_t *record = static_cast<uint8_t *>(records);
-  uint64_t remaining = 3;
-  do {
+  for (uint64_t remaining = 3; remaining != 0; --remaining) {
     typedef uint64_t (*Transfer)(CountingRecordStream *, void *, uint64_t);
     uint64_t transferred =
         reinterpret_cast<Transfer>(arStream->vtable[5])(arStream, record, 0x1C);
     record += 0x1C;
     arStream->m_uiAbsoluteCurrentPos += transferred;
-  } while (--remaining);
+  }
 }
 
 // @f4 0x1416b23f0  bsanimation/AnimationStanceData.cpp:148
@@ -3653,12 +3652,11 @@ struct NiBinaryStream {
 // Reads three twelve-byte records into the destination.
 void AnimationStanceNodeLocationData_NiPoint3_LoadBinary(char* dest, NiBinaryStream* arStream)
 {
-    int64_t count = 3;
-    do {
+    for (int64_t count = 3; count != 0; --count) {
         size_t size = arStream->vtable->read(arStream, dest, 12);
         dest += 12;
         arStream->m_uiAbsoluteCurrentPos += size;
-    } while (--count != 0);
+    }
 }
 }   // namespace ns_AnimationStanceNodeLocationData_NiPoint3_LoadBinary
 

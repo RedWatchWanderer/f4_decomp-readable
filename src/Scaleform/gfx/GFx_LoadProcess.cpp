@@ -552,7 +552,7 @@ struct MemoryHeap
 struct Object2
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* pImage; // +0x18
 };
 
 struct RefCountVImpl
@@ -597,11 +597,11 @@ SubImageResource::SubImageResource(Object2* pbase, Object6* baseid, Scaleform_Re
 {
     int tmp;
     tmp = 3;
-    void* result = Scaleform_Memory_pGlobalHeap->vf14(pbase->m18, 0x40, &tmp);
+    void* result = Scaleform_Memory_pGlobalHeap->vf14(pbase->pImage, 0x40, &tmp);
     RefCountVImpl* value4;
     if (result != 0)
     {
-        RefCountVImpl* result2 = (RefCountVImpl*)(Scaleform_Render_SubImage_ctor(result, pbase->m18, rect));
+        RefCountVImpl* result2 = (RefCountVImpl*)(Scaleform_Render_SubImage_ctor(result, pbase->pImage, rect));
         value4 = result2;
     }
     else
@@ -1032,15 +1032,13 @@ void Scaleform_GFx_LoadStates_dtor(LoadStates* apArg1)
     unsigned __int64 value2 = (&apArg1->SubstituteFontMovieDefs_Data_Size)[0];
     void* value3 = (uint8_t*)apArg1->SubstituteFontMovieDefs_Data_Data + (value2 - 1) * 8;
     Object2* cur = (Object2*)value3;
-    unsigned __int64 cur2 = value2;
-    while ((cur2) != 0)
+    for (unsigned __int64 cur2 = value2; (cur2) != 0; --cur2)
     {
         if (cur->m0 != 0)
         {
             Scaleform_GFx_Resource_Release(cur->m0);
         }
         cur = (Object2*)((uint8_t*)cur - 0x8);
-        cur2 = cur2 - 1;
     }
     if (apArg1->SubstituteFontMovieDefs_Data_Data != 0)
     {

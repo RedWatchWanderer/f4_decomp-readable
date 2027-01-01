@@ -3218,18 +3218,14 @@ void BSTScatterTableBase_KillTable_Variable(BSTScatterTableBase* map, EntryCallb
 {
     BSTScatterTableEntry_BSFixedString_BSScript_Variable* pentry = map->pTable;
     if (pentry != 0) {
-        uint32_t uisize = map->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    aFunctor(pentry, &pentry->Value);
-                    pentry->pNext = 0;
-                    BSScript_Variable_Cleanup((Variable*)&pentry->Value);
-                    BSFixedString_dtor(&pentry->key);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = map->uiSize; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
+                BSScript_Variable_Cleanup((Variable*)&pentry->Value);
+                BSFixedString_dtor(&pentry->key);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(map->pThreadScrapHeap, map->pTable);
@@ -3323,7 +3319,7 @@ void BSTScatterTableBase_KillTable_ClearQueuedObjects(BSTScatterTableBase* apArg
 {
     BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject tmp;
     Object2* table;
-    int uisize;
+    unsigned int uisize;
     Object3* cur;
     int value;
     void* obj;

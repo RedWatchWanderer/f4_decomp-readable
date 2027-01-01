@@ -2955,7 +2955,7 @@ uint32_t BGSMod_Property_Mod_StepValue_int(void* table, uint32_t oldHandle, uint
 // src: reasoned name (replaces the owner's handle with the one the source links to, or none)
 void UpdateLinkedHandle(TESObjectARMO_InstanceData* arData, void* arMod, TESBoundObject* apObj, bool acRank)
 {
-    uint32_t ibasedata = apObj && apObj->GetBaseInstanceData() ? apObj->GetBaseInstanceData()->uiValue : 0;
+    int ibasedata = apObj && apObj->GetBaseInstanceData() ? apObj->GetBaseInstanceData()->uiValue : 0;
     arData->uiValue = BGSMod_Property_Mod_StepValue_int(arMod, arData->uiValue, ibasedata, acRank);
 }
 }   // namespace ns_ModuiValue

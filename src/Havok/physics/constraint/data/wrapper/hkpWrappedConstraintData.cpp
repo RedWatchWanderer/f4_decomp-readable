@@ -114,14 +114,14 @@ struct hkpWrappedConstraintData;
 struct hkpWrappedConstraintData
 {
     uint8_t pad0[0x18];
-    hkpConstraintData* m18; // +0x18
+    hkpConstraintData* m_constraintData; // +0x18
 };
 
 
 
 void hkpWrappedConstraintData_getConstraintInfo(hkpWrappedConstraintData* apArg1)
 {
-    apArg1->m18->getConstraintInfo();
+    apArg1->m_constraintData->getConstraintInfo();
 }
 }   // namespace ns_hkpWrappedConstraintData_getConstraintInfo
 
@@ -224,7 +224,7 @@ struct hkpConstraintData;
 struct hkpWrappedConstraintData
 {
     uint8_t pad0[0x18];
-    hkpConstraintData* m18; // +0x18
+    hkpConstraintData* m_constraintData; // +0x18
 };
 
 struct hkpConstraintData
@@ -254,7 +254,7 @@ struct hkpConstraintData
 
 void hkpWrappedConstraintData_getSolverResults(hkpWrappedConstraintData* apArg1)
 {
-    apArg1->m18->getSolverResults();
+    apArg1->m_constraintData->getSolverResults();
 }
 }   // namespace ns_hkpWrappedConstraintData_getSolverResults
 

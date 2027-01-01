@@ -704,7 +704,7 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, Event* arEvent,
     const TESBoundObject* v1006;
     __int64 v1007;
     unsigned int v1008;
-    unsigned char isStimpak;
+    bool isStimpak;
     __int64 v1010;
     unsigned char v1011;
     unsigned int v1012;
@@ -731,13 +731,13 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, Event* arEvent,
             if (v1007 != (__int64)0) {
                 v1008 = (unsigned int)(*(int*)((char*)(v1007) + 20));
                 if ((int)v1006->iFormID == (int)(v1008)) {
-                    isStimpak = (unsigned char)((unsigned char)1);
+                    isStimpak = ((unsigned char)1);
                     v1010 = (unsigned int)((unsigned int)0);
                     goto LocalL;
                 }
             }
             v1010 = (__int64)((__int64)(*(__int64*)RadAwayObject_pForm));
-            isStimpak = (unsigned char)((unsigned char)0);
+            isStimpak = ((unsigned char)0);
             LocalL:;
             std::atomic_signal_fence(std::memory_order_seq_cst); if (v1010 != (__int64)0) {
                 v1010 = (unsigned int)(*(int*)((char*)(v1010) + 20));
@@ -990,6 +990,22 @@ uint32_t PipboyStatsData_PopulateActiveEffectsFunctor_operator_call(PopulateActi
 
 // @f4 0x140c41390  game/interface/PipboyStatsData.cpp:391
 namespace ns_PipboyStatsData_GetKeyByActorValue {
+struct ActorValue
+{
+    char pad0[0xC8];
+    void* pENDURANCE_CONDITION; // +0xC8
+    char padD0[0x48];
+    void* pLEFT_ATTACK_CONDITION; // +0x118
+    char pad120[0x8];
+    void* pLEFT_MOBILITY_CONDITION; // +0x128
+    char pad130[0x48];
+    void* pPERCEPTION_CONDITION; // +0x178
+    char pad180[0x78];
+    void* pRIGHT_ATTACK_CONDITION; // +0x1F8
+    char pad200[0x8];
+    void* pRIGHT_MOBILITY_CONDITION; // +0x208
+};
+
 class PipboyStatsData;
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" uint8_t PipboyStatsData_LArmConditionKeySC;
@@ -1003,27 +1019,27 @@ extern "C" uint8_t PipboyStatsData_DefaultConditionKeySC;
 extern "C" void* PipboyStatsData_GetKeyByActorValue(PipboyStatsData* self, void* arActorValue)
 {
     void* rax = BSTSingletonImplicit_ActorValue_QInstance();
-    if (arActorValue == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x118)) {
+    if (arActorValue == ((ActorValue*)rax)->pLEFT_ATTACK_CONDITION) {
         return &PipboyStatsData_LArmConditionKeySC;
     }
     rax = BSTSingletonImplicit_ActorValue_QInstance();
-    if (arActorValue == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x1f8)) {
+    if (arActorValue == ((ActorValue*)rax)->pRIGHT_ATTACK_CONDITION) {
         return &PipboyStatsData_RArmConditionKeySC;
     }
     rax = BSTSingletonImplicit_ActorValue_QInstance();
-    if (arActorValue == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x128)) {
+    if (arActorValue == ((ActorValue*)rax)->pLEFT_MOBILITY_CONDITION) {
         return &PipboyStatsData_LLegConditionKeySC;
     }
     rax = BSTSingletonImplicit_ActorValue_QInstance();
-    if (arActorValue == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x208)) {
+    if (arActorValue == ((ActorValue*)rax)->pRIGHT_MOBILITY_CONDITION) {
         return &PipboyStatsData_RLegConditionKeySC;
     }
     rax = BSTSingletonImplicit_ActorValue_QInstance();
-    if (arActorValue == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x178)) {
+    if (arActorValue == ((ActorValue*)rax)->pPERCEPTION_CONDITION) {
         return &PipboyStatsData_HeadConditionKeySC;
     }
     rax = BSTSingletonImplicit_ActorValue_QInstance();
-    if (arActorValue == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0xc8)) {
+    if (arActorValue == ((ActorValue*)rax)->pENDURANCE_CONDITION) {
         return &PipboyStatsData_TorsoConditionKeySC;
     }
     return &PipboyStatsData_DefaultConditionKeySC;
@@ -1734,7 +1750,7 @@ int nsPipboyStatsData_GetEffectIconID(BSTSmartPointer_ActiveEffect* arspEffect)
         void* value2 = arspEffect->pPtr->pSpell;
         if (arspEffect->pPtr->pSpell != 0)
         {
-            void* peffectSource = arspEffect->pPtr->pSpell;
+            MagicItem* peffectSource = arspEffect->pPtr->pSpell;
             if (arspEffect->pPtr->pSpell->GetSpellType() == 0xa)
             {
                 auto t1 = arspEffect->pPtr->pDisplacementSpell;

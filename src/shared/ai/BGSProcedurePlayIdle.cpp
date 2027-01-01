@@ -2115,7 +2115,7 @@ void BSTArray_unsigned_int_BSScrapArrayAllocator_Swap(ElementList* self, uint32_
 // @f4 0x140014990  bscore/BSTArray.inl:1272
 void BSTArrayInternal_SwapItems_unsigned_int_4_Swap(int* apItem1, int* apItem2)
 {
-	int ctemp = *apItem1;
+	unsigned int ctemp = *apItem1;
 	*apItem1 = *apItem2;
 	*apItem2 = ctemp;
 }

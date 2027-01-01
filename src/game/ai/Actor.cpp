@@ -1081,7 +1081,7 @@ extern "C" void AIProcess_ForEachEquippedItem_lambda_bc7914cb(void* aObject, uns
 // src: reasoned name
 void ActorSounds_StopAllLoopingFireSounds(const Actor& self)
 {
-    void* pproc = self.pCurrentProcess;
+    AIProcess* pproc = self.pCurrentProcess;
     if (pproc == NULL)
         return;
 
@@ -3006,7 +3006,7 @@ BGSBodyPartData* Actor::GetBodyPartData() const
     void* g = BGSBodyPartData_pPlayerBodyPartData;
     void* pretVal = nullptr;
     if (g && (const void*)this == TESObjectREFR_pPlayerRefr) pretVal = g;
-    void* prace = ((Actor *)this)->GetVisualsRace();
+    TESRace* prace = ((Actor *)this)->GetVisualsRace();
     if (pretVal == nullptr) {
         pretVal = nullptr;
         if (prace != nullptr) pretVal = TESRace_GetBodyPartData(prace);
@@ -5325,7 +5325,7 @@ extern "C" void Actor_ClearWaterEffects(Actor* self)
 {
     void* rax = self->pLoadedData;
     if (rax != nullptr) {
-        rax = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x10);
+        rax = ((LOADED_REF_DATA*)rax)->pCurrentWaterType;
         if (rax != nullptr) {
             goto label34;
         }
@@ -7347,7 +7347,7 @@ extern "C" void Actor_SetIntimidatedbyPlayer(Actor* self, bool abIntimidate)
     self->uiFlags &= 0xFFFFFBFFU;
     if (abIntimidate != 0) {
         int32_t edx = AIProcess_iCurrentGameYear;
-        int32_t iday = AIProcess_cCurrentGameDay;
+        unsigned int iday = AIProcess_cCurrentGameDay;
         iday += iAINumberDaysToStayIntimidated_uValue_str;
         edx <<= 4;
         edx |= AIProcess_eCurrentGameMonth;
@@ -7396,7 +7396,7 @@ extern "C" void Actor_SetBribedbyPlayer(Actor* self, bool abBribe)
     if (abBribe) {
         self->uiFlags |= 0x400;
         int edx = AIProcess_iCurrentGameYear;
-        int iday = AIProcess_cCurrentGameDay;
+        unsigned int iday = AIProcess_cCurrentGameDay;
         iday += iAINumberDaysToStayBribed_uValue_str;
         edx <<= 4;
         edx |= AIProcess_eCurrentGameMonth;
@@ -8329,7 +8329,7 @@ void Actor::UpdateCombatData()
         {
             return;
         }
-        void* pcombatController = pCombatController;
+        CombatController* pcombatController = pCombatController;
         hCurrentCombatTarget = pCombatController->hTarget;
         if (CombatController_IsSearching(pcombatController) != 0)
         {
@@ -10941,7 +10941,7 @@ extern "C" bool TESWorldSpace_PlayerFollowersCantWarpHere(void* self);
 extern "C" bool Actor_IsInPlayerFollowerWarpRestrictedArea(Actor* self)
 {
     bool retValue = false;
-    void* pCurrentCell = self->pParentCell;
+    TESObjectCELL* pCurrentCell = self->pParentCell;
     if (pCurrentCell != nullptr) {
         retValue = TESObjectCELL_PlayerFollowersCantWarpHere(pCurrentCell);
     }
@@ -11728,7 +11728,7 @@ unsigned char Actor_RecalcLeveledActor(__int64 self, int auiCurrentTime)
             v1084 = (__int64)(v1022);
             v1085 = (__int64)(v1006);
             ((Actor *)v1085)->SetObjectReference((TESBoundObject *)v1084);
-            uistartID = (unsigned int)(*(int*)((char*)(v1005) + 20));
+            uistartID = (unsigned int)(((TESBoundObject*)v1005)->iFormID);
             v1100 = (unsigned int)((unsigned int)0);
             v1101 = (unsigned int)((unsigned int)0);
             v1102 = (__int64)(v1006);
@@ -13617,11 +13617,11 @@ struct Actor {
 extern "C" bool Actor_IsGraphSetGraphDriven(Actor* self)
 {
     bool bhasGraphManager = IAnimationGraphManagerHolder_HasAnimationGraphManager(&self->unk48);
-    uint8_t bgraphDriven;
+    bool bgraphDriven;
     if (!bhasGraphManager && self->eModelState == MODEL_STATE_LOADED) {
-        bgraphDriven = 0;
+        bgraphDriven = false;
     } else {
-        bgraphDriven = 1;
+        bgraphDriven = true;
     }
     BGSSaveLoadGame* g = pSaveLoadGame;
     if (g != nullptr) {
@@ -13630,17 +13630,17 @@ extern "C" bool Actor_IsGraphSetGraphDriven(Actor* self)
         if (bit != 0) {
             void* p = self->pCurrentProcess;
             if (p != nullptr) {
-                uint8_t bunused = 0;
+                bool bunused = false;
                 AIProcess_GetLastGraphMotionVariables(p, &bunused, &bgraphDriven);
             }
         }
     }
-    uint8_t bwantAnimationSynced = 0;
+    bool bwantAnimationSynced = false;
     if (bhasGraphManager) {
         reinterpret_cast<IAnimationGraphManagerHolder*>(self->unk48)->GetGraphVariableImpl(5, *reinterpret_cast<bool*>(&bgraphDriven));
         reinterpret_cast<IAnimationGraphManagerHolder*>(self->unk48)->GetGraphVariableImpl(7, *reinterpret_cast<bool*>(&bwantAnimationSynced));
     }
-    if (bgraphDriven != 0 || bwantAnimationSynced != 0) {
+    if (bgraphDriven || bwantAnimationSynced) {
         return true;
     }
     return false;
@@ -14350,14 +14350,14 @@ unsigned char Actor::CheckRelationshipValueforCrime(unsigned int aiCrimegold, TE
 	{
 	if (((unsigned char)(pe02->u70 >> 5) & 1))
 	{
-	unsigned int icrimegold;
-	icrimegold = (unsigned int)aiCrimegold;
+	int icrimegold;
+	icrimegold = aiCrimegold;
 	if (apTarget)
 	{
 	float u1002 = ExtraDataList_GetFavorCost(apTarget->spExtraList);
 	icrimegold = (unsigned int)aiCrimegold + (int)(u1002);
 	}
-	unsigned char calculateRelationshipShouldIgnoreCrime = PlayerCharacter_CalculateRelationshipShouldIgnoreCrime(pPlayer, this, (int)icrimegold < 1 ? 1 : icrimegold);
+	unsigned char calculateRelationshipShouldIgnoreCrime = PlayerCharacter_CalculateRelationshipShouldIgnoreCrime(pPlayer, this, icrimegold < 1 ? 1 : icrimegold);
 	return !(unsigned char)calculateRelationshipShouldIgnoreCrime;
 	}
 	}
@@ -20554,7 +20554,7 @@ static inline bool IsRagdollState(unsigned int state)
 
 unsigned char Actor_ShouldBeRagdolled(__int64 actor)
 {
-    unsigned char bgraphWantsRagdoll = 0;
+    bool bgraphWantsRagdoll = false;
     unsigned int actorFlags = ((fields::Actor *)actor)->m_uFlags_Flags;
     __int64 self = actor;
     unsigned int lethalValue = actorFlags >> 0x1f;
@@ -20575,7 +20575,7 @@ unsigned char Actor_ShouldBeRagdolled(__int64 actor)
         __int64 outParam = (__int64)&bgraphWantsRagdoll;
         unsigned int request = 10;
         unsigned char graphResult = ((IAnimationGraphManagerHolder *)graphThis)->GetGraphVariableImpl((int)request, *(bool *)outParam);
-        if (graphResult != 0 && bgraphWantsRagdoll != 0) return 1;
+        if (graphResult != 0 && bgraphWantsRagdoll) return 1;
         return 0;
     }
     return 1;
@@ -22700,7 +22700,7 @@ extern "C" void BGSScene_EvaluateOutsideActorAction(void* self, void* obj, uint3
 extern "C" void Actor_CombatStateActiveChange(void* self, uint8_t flag)
 {
     if (flag) {
-        void* pscene = reinterpret_cast<Actor*>(self)->GetCurrentScene();
+        BGSScene* pscene = reinterpret_cast<Actor*>(self)->GetCurrentScene();
         if (pscene != nullptr) {
             BGSScene_EvaluateOutsideActorAction(pscene, self, ACTOR_ACTION_COMBAT, 0);
         }
@@ -29761,15 +29761,13 @@ void Actor_ClearCachedFactionFightReaction_bool(void* arg, bool flag);
 
 void Actor::RemoveEnemyFlagFromAllFactions()
 {
-    BSSimpleList_Crime_ptr* pcrimelist = ExtraDataList_GetPlayerCrimeList(spExtraList);
-    while (pcrimelist != 0) {
+    for (BSSimpleList_Crime_ptr* pcrimelist = ExtraDataList_GetPlayerCrimeList(spExtraList); pcrimelist != 0; pcrimelist = pcrimelist->m_pkNext) {
         Crime* pcrime = pcrimelist->m_item;
         if (pcrime == 0)
             break;
         void* p = pcrime->pCrimeFaction;
         if (p != 0)
             TESFaction_SetPCAnEnemy(p, 0, 0);
-        pcrimelist = pcrimelist->m_pkNext;
     }
     uint32_t flags = uiFlags;
     if (((uint8_t)(flags >> 11) & 1) != 0)

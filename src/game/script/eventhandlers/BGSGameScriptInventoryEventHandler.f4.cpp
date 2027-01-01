@@ -69,17 +69,13 @@ void InventoryEventHandler::DropAllRunningData()
     AutoLock guard(&InventoryFilterLock);
     FilterEntry* entry = InventoryFilters_pTable;
     if (entry) {
-        uint32_t remaining = InventoryFilters_uiSize;
-        if (remaining) {
-            do {
-                remaining--;
-                if (entry->next) {
-                    BSTScatterTableKernel_NoOpFunctor_InventoryFilter(entry, &entry->value);
-                    entry->next = 0;
-                    BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(entry);
-                }
-                entry++;
-            } while (remaining);
+        for (uint32_t remaining = InventoryFilters_uiSize; remaining-- != 0;) {
+            if (entry->next) {
+                BSTScatterTableKernel_NoOpFunctor_InventoryFilter(entry, &entry->value);
+                entry->next = 0;
+                BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(entry);
+            }
+            entry++;
         }
     } else {
         InventoryFilters_uiSize = 0;

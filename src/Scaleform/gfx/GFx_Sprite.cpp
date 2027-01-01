@@ -1358,7 +1358,6 @@ void Scaleform_GFx_Sprite_ExecuteImportedInitActions(__int64 value, __int64 psou
     __int64 value4;
     unsigned int value5;
     __int64 value6;
-    unsigned int index2;
     __int64 ptr3;
     unsigned char flag;
     __int64 value7;
@@ -1375,19 +1374,15 @@ void Scaleform_GFx_Sprite_ExecuteImportedInitActions(__int64 value, __int64 psou
             actionsList.first = 0;
             actionsList.second = (unsigned int)0;
             if ((unsigned char)((Callback)*(__int64*)(ptr2 + 0x60))(value6, value4, (int)value5) != 0) {
-                index2 = 0;
-                if ((unsigned int)actionsList.second > index2) {
-                    do {
-                        ptr3 = *(__int64*)((char*)(__int64)actionsList.first + (__int64)index2 * 8);
-                        flag = ((Callback2)*(__int64*)((char*)*(__int64*)ptr3 + 0x28))(ptr3);
-                        value7 = ptr3;
-                        if (flag != 0) {
-                            Scaleform_GFx_GFxInitImportActions_ExecuteInContext(value7, value, psourceMovie, 1);
-                        } else {
-                            ((Callback3)*(__int64*)((char*)*(__int64*)ptr3 + 0x10))(value7, value, 0);
-                        }
-                        ++index2;
-                    } while (index2 < (unsigned int)actionsList.second);
+                for (unsigned int index2 = 0; index2 < (unsigned int)actionsList.second; ++index2) {
+                    ptr3 = *(__int64*)((char*)(__int64)actionsList.first + (__int64)index2 * 8);
+                    flag = ((Callback2)*(__int64*)((char*)*(__int64*)ptr3 + 0x28))(ptr3);
+                    value7 = ptr3;
+                    if (flag != 0) {
+                        Scaleform_GFx_GFxInitImportActions_ExecuteInContext(value7, value, psourceMovie, 1);
+                    } else {
+                        ((Callback3)*(__int64*)((char*)*(__int64*)ptr3 + 0x10))(value7, value, 0);
+                    }
                 }
             }
             ++index;
@@ -1717,7 +1712,7 @@ struct TimelineDef;
 struct Sprite
 {
     uint8_t pad0[0x110];
-    TimelineDef* m110; // +0x110
+    TimelineDef* pDef; // +0x110
 };
 
 struct TimelineDef
@@ -1741,7 +1736,7 @@ struct TimelineDef
 
 void Scaleform_GFx_Sprite_GetLabeledFrame(Sprite* apArg1)
 {
-    apArg1->m110->GetLabeledFrame();
+    apArg1->pDef->GetLabeledFrame();
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GetLabeledFrame
 
@@ -5951,7 +5946,7 @@ struct Sprite;
 struct Sprite
 {
     uint8_t pad0[0xf8];
-    void* mf8; // +0xf8
+    void* mDisplayList_pCachedChar; // +0xf8
 };
 
 void Scaleform_GFx_DisplayObject_SetName(void*);
@@ -5959,7 +5954,7 @@ void Scaleform_GFx_DisplayObject_SetName(void*);
 void Scaleform_GFx_Sprite_SetName(Sprite* apArg1)
 {
     Scaleform_GFx_DisplayObject_SetName(apArg1);
-    apArg1->mf8 = 0;
+    apArg1->mDisplayList_pCachedChar = 0;
 }
 }   // namespace ns_Scaleform_GFx_Sprite_SetName
 

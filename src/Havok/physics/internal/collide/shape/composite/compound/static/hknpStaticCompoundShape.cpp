@@ -52424,7 +52424,7 @@ int64_t hkcdDynamicTree_DynamicStorage_allocateNode_CodecRawUlong(hkcdDynamicTre
         GrowTag tag;
         hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUlong(pool, &tag, 1);
     }
-    int64_t newNode = pool->m_firstFree;
+    unsigned __int64 newNode = pool->m_firstFree;
     pool->m_firstFree = pool->m_nodes_m_data[static_cast<int32_t>(newNode)].next;
     return newNode;
 }
@@ -57328,11 +57328,11 @@ void hkArray_hkcdDynamicTree_CodecRawUlong_hkContainerHeapAllocator_swap(hkArray
     this_->m_data = a->m_data;
     a->m_data = d;
 
-    unsigned int c = this_->m_size;
+    int c = this_->m_size;
     this_->m_size = a->m_size;
     a->m_size = c;
 
-    unsigned int s = this_->m_capacityAndFlags;
+    int s = this_->m_capacityAndFlags;
     this_->m_capacityAndFlags = a->m_capacityAndFlags;
     a->m_capacityAndFlags = s;
 }
@@ -57370,7 +57370,7 @@ extern uint64_t hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUlong(uint64
 int64_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUlong(DynamicStorage* self,layout::hkResult* res)
 {
   int value1;
-  int64_t newNode;
+  unsigned __int64 newNode;
   int *codecRawUlong;
   uint8_t buffer8 [8];
 

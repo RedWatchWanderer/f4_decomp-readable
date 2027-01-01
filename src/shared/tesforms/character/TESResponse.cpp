@@ -4139,8 +4139,7 @@ void BSTScatterTableBase_dtor_TESResponse_uint(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESResponse_uint(entry, &entry->owner);
                 entry->data = 0;
@@ -4204,19 +4203,14 @@ void BSTScatterTableBase_dtor_BGSCameraPath(PointerRegistry* table)
     BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr* entry = table->entries;
     if (entry)
     {
-        uint32_t remaining = table->capacity;
-        if (remaining)
+        for (uint32_t remaining = table->capacity; remaining-- != 0;)
         {
-            do
+            if (entry->pNext)
             {
-                --remaining;
-                if (entry->pNext)
-                {
-                    BSTScatterTableKernel_NoOpFunctor_BGSCameraPath(&entry->key, &entry->Value);
-                    entry->pNext = 0;
-                }
-                ++entry;
-            } while (remaining);
+                BSTScatterTableKernel_NoOpFunctor_BGSCameraPath(&entry->key, &entry->Value);
+                entry->pNext = 0;
+            }
+            ++entry;
         }
         FreeSlots(table->entries);
         table->capacity = 0;
@@ -4262,8 +4256,7 @@ void BSTScatterTableBase_dtor_TESResponse_BGSSoundDescriptorForm(Collection* obj
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESResponse_BGSSoundDescriptorForm(entry, &entry->owner);
                 entry->data = 0;
@@ -4315,8 +4308,7 @@ void BSTScatterTableBase_dtor_TESIdleForm(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESIdleForm(entry, &entry->owner);
                 entry->data = 0;

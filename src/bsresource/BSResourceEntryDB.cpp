@@ -70,18 +70,18 @@ struct AtomicValue {
 };
 
 struct Record {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
     AtomicValue index;
     uint64_t data;
 };
 
 Record* BSResource_EntryBase_ctor_uint(Record* dest, const Record* arID, uint32_t auiInitialCtrl)
 {
-    dest->unk00 = arID->unk00;
-    dest->unk04 = arID->unk04;
-    dest->unk08 = arID->unk08;
+    dest->NameID_uiFile = arID->NameID_uiFile;
+    dest->NameID_uiExt = arID->NameID_uiExt;
+    dest->NameID_uiDir = arID->NameID_uiDir;
     dest->index = AtomicValue(auiInitialCtrl + 1);
     dest->data = 0;
     return dest;
@@ -2129,7 +2129,7 @@ struct EntryQueue {
 __int64 __fastcall BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_PopAll(EntryQueue* queue, PostFlushNotify** arpHead, PostFlushNotify*** arppTail)
 {
     unsigned int spin = 0;
-    unsigned char bresult = 0;
+    bool bresult = false;
 
     while (_InterlockedCompareExchange(&queue->Lock, 1L, 0L) != 0L)
     {
@@ -2150,7 +2150,7 @@ __int64 __fastcall BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Pop
     if (head != nullptr)
     {
         *arpHead = head;
-        bresult = 1;
+        bresult = true;
         *arppTail = queue->ppTail;
         *headSlot = nullptr;
         queue->ppTail = headSlot;

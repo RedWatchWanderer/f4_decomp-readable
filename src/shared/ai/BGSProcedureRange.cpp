@@ -2672,8 +2672,8 @@ extern void BSTArray_Add_BGSProcedureRangeExecState(void*, void*);
 void AddUnique_BGSProcedureRangeExecState(void* arArray, void* arValue)
 {
     uint64_t tmp;
-    int uielementIndex = Find_BGSProcedureRangeExecState(arArray, arValue, 0, &tmp);
-    if (uielementIndex == -1) {
+    unsigned int uielementIndex = Find_BGSProcedureRangeExecState(arArray, arValue, 0, &tmp);
+    if (uielementIndex == 0xFFFFFFFF) {
         BSTArray_Add_BGSProcedureRangeExecState(arArray, arValue);
     }
 }

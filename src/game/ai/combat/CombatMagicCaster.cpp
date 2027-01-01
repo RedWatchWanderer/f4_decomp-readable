@@ -949,7 +949,7 @@ struct CombatMagicItemSkillChecker : MagicItemTraversalFunctor {
 
 BSContainer::ForEachResult CombatMagicItemSkillChecker::operator()(EffectItem* apEffect) {
     EffectSetting* psetting = apEffect->pEffectSetting;
-    void* pinfo = psetting->data_pAssociatedSkill;
+    ActorValueInfo* pinfo = psetting->data_pAssociatedSkill;
     if (pinfo != 0) {
         int level = psetting->data_iMinimumSkill;
         float value = pCaster->source.GetActorValue(pinfo);

@@ -2657,17 +2657,13 @@ struct TESWaterSystem {
 
 extern "C" void TESWaterSystem_HideAllDisplacementWater(TESWaterSystem* self)
 {
-    uint32_t i = 0;
-    if (self->WaterDisplacements_iSize > 0) {
-        do {
-            void* pdisplacement = self->WaterDisplacements_pBuffer[i];
-            void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pdisplacement) + 0x30);
-            void** vtbl = *reinterpret_cast<void***>(obj);
-            typedef void (*Fn)(void*, uint8_t);
-            reinterpret_cast<Fn>(vtbl[0x168 / 8])(obj, 1);
-            reinterpret_cast<uint8_t*>(pdisplacement)[0x28] &= 0xFE;
-            ++i;
-        } while (i < self->WaterDisplacements_iSize);
+    for (uint32_t i = 0; i < self->WaterDisplacements_iSize; ++i) {
+        void* pdisplacement = self->WaterDisplacements_pBuffer[i];
+        void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pdisplacement) + 0x30);
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        typedef void (*Fn)(void*, uint8_t);
+        reinterpret_cast<Fn>(vtbl[0x168 / 8])(obj, 1);
+        reinterpret_cast<uint8_t*>(pdisplacement)[0x28] &= 0xFE;
     }
 }
 }   // namespace ns_TESWaterSystem_HideAllDisplacementWater

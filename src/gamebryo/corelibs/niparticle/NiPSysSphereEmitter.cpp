@@ -18,7 +18,7 @@ struct Object
 struct Arg1
 {
 	char pad00[0x78];
-	unsigned int u78;
+	unsigned int m_fEmitterRadius;
 };
 
 void NiPSysVolumeEmitter_CopyMembers();
@@ -27,7 +27,7 @@ void NiPSysSphereEmitter_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiPSysVolumeEmitter_CopyMembers();
 	unsigned int u782 = apThis->u78;
-	apArg1->u78 = u782;
+	apArg1->m_fEmitterRadius = u782;
 }
 
 // @f4 0x141c79520  gamebryo/corelibs/niparticle/NiPSysSphereEmitter.cpp:94

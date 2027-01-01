@@ -48,6 +48,18 @@ void BSMultiIndexTriShape::BSMultiIndexTriShape_CopyMembers(BSMultiIndexTriShape
 // @f4 0x1428be020  bsshader/BSMultiIndexTriShape.cpp:94
 namespace ns_BSMultiIndexTriShape_ctor {
 // src: PC_PDB_2019 0x1428be020 (declaration types; members are read and written at byte offsets)
+struct BSMultiIndexTriShape
+{
+    char pad0[0x158];
+    uint8_t ucType; // +0x158
+    char pad159[0x17];
+    uint64_t pAltIndexBuffer; // +0x170
+    uint32_t uiAltPrimCount; // +0x178
+    char pad17C[0x44];
+    uint64_t spAdditionalShaderProperty; // +0x1C0
+    bool bUseAdditionalTriList; // +0x1C8
+};
+
 
 extern uint8_t BSMultiIndexTriShape_vftable[];
 void BSTriShape_ctor(uint8_t*);
@@ -57,19 +69,19 @@ uint64_t BSMultiIndexTriShape_ctor(uint64_t self)
     uint64_t t0;
     BSTriShape_ctor((uint8_t*)self);
     *(uint64_t*)((uint8_t*)(uint8_t*)self) = (uint64_t)BSMultiIndexTriShape_vftable;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x170) = (uint64_t)0;
-    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x178) = 0;
-    ((uint64_t*)((uint8_t*)(uint8_t*)self + 0x1c0))[0] = (uint64_t)0;
-    *(uint8_t*)((uint8_t*)(uint8_t*)self + 0x1c8) = (uint8_t)0x0;
+    ((BSMultiIndexTriShape*)self)->pAltIndexBuffer = (uint64_t)0;
+    ((BSMultiIndexTriShape*)self)->uiAltPrimCount = 0;
+    (&((BSMultiIndexTriShape*)self)->spAdditionalShaderProperty)[0] = (uint64_t)0;
+    ((BSMultiIndexTriShape*)self)->bUseAdditionalTriList = (uint8_t)0x0;
     *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x1cc) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x1d4) = (uint64_t)0;
     ((uint64_t*)((uint8_t*)(uint8_t*)self + 0x1dc))[0] = (uint64_t)0;
-    t0 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x1c0);
+    t0 = ((BSMultiIndexTriShape*)self)->spAdditionalShaderProperty;
     if ((t0 != (uint64_t)0)) {
-        *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x1c0) = (uint64_t)0;
+        ((BSMultiIndexTriShape*)self)->spAdditionalShaderProperty = (uint64_t)0;
         ((NiRefObject *)t0)->DecRefCount();
     }
-    *(uint8_t*)((uint8_t*)(uint8_t*)self + 0x158) = (uint8_t)0x7;
+    ((BSMultiIndexTriShape*)self)->ucType = (uint8_t)0x7;
     return self;
 }
 }   // namespace ns_BSMultiIndexTriShape_ctor
@@ -221,7 +233,7 @@ struct BSLightingShaderProperty
     virtual void vf40();
     virtual void vf41();
     virtual void* SetupGeometry(void*);
-    int m8; // +0x8
+    unsigned int m_uiRefCount; // +0x8
     uint8_t padc[0x4c];
     Object6* m58; // +0x58
 };
@@ -327,7 +339,7 @@ void BSMultiIndexTriShape::CloneAdditionalShaderProperty(BSShaderProperty* apArg
             if (spAdditionalShaderProperty != (void*)pcloneprop)
             {
                 Object9* value14 = spAdditionalShaderProperty;
-                _InterlockedIncrement((long*)&pcloneprop->m8);
+                _InterlockedIncrement((long*)&pcloneprop->m_uiRefCount);
                 spAdditionalShaderProperty = (Object9*)pcloneprop;
                 if (value14 != 0)
                 {

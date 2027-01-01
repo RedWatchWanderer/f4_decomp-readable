@@ -145,16 +145,12 @@ struct NiUnionBV {
 extern "C" void NiUnionBV_RemoveAllBoundingVolumes(NiUnionBV* self)
 {
     uint16_t si = 0;
-    uint32_t i = si;
-    if (si < self->m_kBoundingVolume_m_usSize) {
-        do {
-            void* rcx = self->m_kBoundingVolume_m_pBase[i];
-            if (rcx != nullptr) {
-                void** rax = *static_cast<void***>(rcx);
-                reinterpret_cast<void(*)(void*, int)>(rax[2])(rcx, 1);
-            }
-            ++i;
-        } while (i < self->m_kBoundingVolume_m_usSize);
+    for (uint32_t i = si; i < self->m_kBoundingVolume_m_usSize; ++i) {
+        void* rcx = self->m_kBoundingVolume_m_pBase[i];
+        if (rcx != nullptr) {
+            void** rax = *static_cast<void***>(rcx);
+            reinterpret_cast<void(*)(void*, int)>(rax[2])(rcx, 1);
+        }
     }
     uint16_t dx = si;
     if (si < self->m_kBoundingVolume_m_usSize) {

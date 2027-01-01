@@ -5437,6 +5437,12 @@ void CreationClub::AddAsyncRequest_NoCreate(AsyncModRequest* apAddRequest)
 
 // @f4 0x140b54e20  game/interface/menus/CreationClubMenu.cpp:919
 namespace ns_CreationClub_DoLinkedLogin {
+struct BSSystemUtility
+{
+    char pad0[0xA8];
+    void* pUserAuthNotificationCallback; // +0xA8
+};
+
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern "C" void BSPlatform_BSBethesdaPlatform_Logout(void* self);
 extern "C" void CreationClub_ShowSpinnerText(const char* text);
@@ -5449,7 +5455,7 @@ extern "C" void CreationClub_DoLinkedLogin()
     BSPlatform_BSBethesdaPlatform_Logout(BSTSingletonSDMBase_pinstanceS_BSPlatform);
     CreationClub_ShowSpinnerText("$Logging you in...");
     void* obj = BSSystemUtility_QInstance();
-    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0xA8) = &CreationClub_SteamAuthLoginCallback;
+    ((BSSystemUtility*)obj)->pUserAuthNotificationCallback = &CreationClub_SteamAuthLoginCallback;
     void* obj2 = BSSystemUtility_QInstance();
     BSSystemUtility_AuthenticateUser(obj2);
 }

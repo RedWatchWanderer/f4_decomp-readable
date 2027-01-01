@@ -94,7 +94,7 @@ struct ShapeDataInterface
     int x1; // +0x0
     int y1; // +0x4
     unsigned int x2; // +0x8
-    unsigned int mc; // +0xc
+    unsigned int y2; // +0xc
 };
 
 struct Object2
@@ -117,7 +117,7 @@ void* Scaleform_Render_ComputeBoundsFillAndStrokesSimplified(ShapeDataInterface*
     apArg1->x1 = 0x7149f2ca;
     apArg1->y1 = 0x7149f2ca;
     apArg1->x2 = 0xf149f2ca;
-    apArg1->mc = 0xf149f2ca;
+    apArg1->y2 = 0xf149f2ca;
     Scaleform_Render_ExpandBoundsToFill_Scaleform_Render_Matrix2x4_float(shape, trans, apArg1);
     if (shape->GetStrokeStyleCount() != 0)
     {
@@ -3496,19 +3496,19 @@ struct Object
 
 struct Object2
 {
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
-    int mc; // +0xc
+    int x1; // +0x0
+    int y1; // +0x4
+    int x2; // +0x8
+    int y2; // +0xc
 };
 
 
 Object2* Scaleform_Render_ShapeMeshProvider_GetIdentityBounds(Object* apArg1, Object2* apArg2)
 {
-    apArg2->m0 = apArg1->m60;
-    apArg2->m4 = apArg1->m64;
-    apArg2->m8 = apArg1->m68;
-    apArg2->mc = apArg1->m6c;
+    apArg2->x1 = apArg1->m60;
+    apArg2->y1 = apArg1->m64;
+    apArg2->x2 = apArg1->m68;
+    apArg2->y2 = apArg1->m6c;
     return apArg2;
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetIdentityBounds
@@ -7044,8 +7044,7 @@ void Scaleform_ArrayData_Resize_Render_StrokeStyleType(Scaleform_ArrayData* arra
     if (newSize <= oldCount)
         return;
     StrokeStyleType* element = array->Data + oldCount;
-    uint64_t remaining = newSize - oldCount;
-    while (remaining != 0)
+    for (uint64_t remaining = newSize - oldCount; remaining != 0; --remaining)
     {
         if (element)
         {
@@ -7053,7 +7052,6 @@ void Scaleform_ArrayData_Resize_Render_StrokeStyleType(Scaleform_ArrayData* arra
             element->pDashes = 0;
         }
         ++element;
-        --remaining;
     }
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_Render_StrokeStyleType

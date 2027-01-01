@@ -144,16 +144,12 @@ struct CombatBehaviorTreeNode {
 extern "C" void CombatBehaviorTreeNode_dtor(CombatBehaviorTreeNode* self)
 {
     self->vtable = &CombatBehaviorTreeNode_vftable;
-    uint32_t i = 0;
-    if (self->uiChildCount > 0) {
-        do {
-            void* item = self->pChildArray[i];
-            if (item != nullptr) {
-                void** vt = *reinterpret_cast<void***>(item);
-                reinterpret_cast<void(*)(void*, int)>(vt[0])(item, 1);
-            }
-            ++i;
-        } while (i < self->uiChildCount);
+    for (uint32_t i = 0; i < self->uiChildCount; ++i) {
+        void* item = self->pChildArray[i];
+        if (item != nullptr) {
+            void** vt = *reinterpret_cast<void***>(item);
+            reinterpret_cast<void(*)(void*, int)>(vt[0])(item, 1);
+        }
     }
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 8);
 }

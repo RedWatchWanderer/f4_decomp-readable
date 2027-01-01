@@ -224,6 +224,13 @@ void hkbPoseMatchingGenerator_handleEvent(int64_t self,uint64_t context,int *e)
 // @f4 0x1419bcb30  Havok/behavior/behavior/generator/posematching/hkbPoseMatchingGenerator.cpp:391
 namespace ns_hkbPoseMatchingGenerator_deactivate {
 // rewrite: shlmul (insights R1800)
+struct hkaPoseMatchingUtility
+{
+    char pad0[0x8];
+    int m_candidatePoses_m_size; // +0x8
+    int m_candidatePoses_m_capacityAndFlags; // +0xC
+};
+
 
 // src: PC_PDB_2019 0x1419bcb30 (declaration types; members are read and written at byte offsets)
 
@@ -242,13 +249,13 @@ void hkbPoseMatchingGenerator_deactivate(uint8_t* self, uint8_t* context)
     hkbBlenderGenerator_deactivate(self, context);
     t0 = *(uint64_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_poseMatchingUtility;
     if ((t0 != (uint64_t)0)) {
-        t1 = *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0xc);
-        *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x8) = 0;
+        t1 = ((hkaPoseMatchingUtility*)t0)->m_candidatePoses_m_capacityAndFlags;
+        ((hkaPoseMatchingUtility*)t0)->m_candidatePoses_m_size = 0;
         if (((int32_t)t1 >= 0)) {
             ((hkMemoryAllocator *)hkContainerHeapAllocator_s_alloc)->bufFree((void *)(*(uint64_t*)((uint8_t*)(uint8_t*)t0)), ((t1 & 0x3fffffff) * 32));
         }
         *(uint64_t*)((uint8_t*)(uint8_t*)t0) = (uint64_t)0;
-        *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0xc) = 0x80000000u;
+        ((hkaPoseMatchingUtility*)t0)->m_candidatePoses_m_capacityAndFlags = 0x80000000u;
         t2 = hkMemoryRouter_s_memoryRouter;
         r3 = TlsGetValue(t2);
         ((hkMemoryAllocator *)(*(uint64_t*)((uint8_t*)(uint8_t*)r3 + 0x58)))->blockFree((void *)t0, 0x30);

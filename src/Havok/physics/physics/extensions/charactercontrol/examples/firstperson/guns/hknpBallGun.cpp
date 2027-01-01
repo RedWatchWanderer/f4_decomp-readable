@@ -65,15 +65,10 @@ void hknpBallGun::reset(hknpWorld* world)
         --queue->m_elementsInUse;
 
         int lastBody = m_listeners_m_size - 1;
-        int64_t bodyIndex = lastBody;
-        if (lastBody >= 0)
+        for (int64_t bodyIndex = lastBody; bodyIndex >= 0; --bodyIndex)
         {
-            do
-            {
-                hknpBallBody* body = m_listeners_m_data[bodyIndex];
-                body->vf5(bodyId, world);
-                --bodyIndex;
-            } while (bodyIndex >= 0);
+            hknpBallBody* body = m_listeners_m_data[bodyIndex];
+            body->vf5(bodyId, world);
         }
 
         hknpWorld_removeBodies(world, &bodyId, 1, hknpActivationMode::ACTIVATE);
@@ -139,7 +134,7 @@ struct Object;
 
 struct Object
 {
-    void* m0; // +0x0
+    void* m_data; // +0x0
     void* m8; // +0x8
     void* m10; // +0x10
 };
@@ -147,7 +142,7 @@ struct Object
 
 Object* hkQueue_hknpBodyId_ctor(Object* apArg1)
 {
-    apArg1->m0 = 0;
+    apArg1->m_data = 0;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
     return apArg1;

@@ -5598,7 +5598,7 @@ extern SingletonArray BSTSingletonImplicit_instance_CombatBehaviorContextMagic;
 // src: reasoned name (thread-safe accessor of a function-static BSTArray singleton)
 SingletonArray* GetSingletonArray()
 {
-    long witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextMagic;
+    unsigned int witness = BSTSingletonImplicit_initBarrier_CombatBehaviorContextMagic;
     if (witness != 2) {
         witness = _InterlockedCompareExchange(&BSTSingletonImplicit_initBarrier_CombatBehaviorContextMagic, 1, 0);
         if (witness == 1) {
