@@ -1305,7 +1305,7 @@ extern "C" void TESObjectLAND_ClearLandShaderBuffers();
 extern "C" void TESObjectCELL_Detach(void* object, bool release, uint32_t flags);
 
 // Releases the referenced object and the owned pointer, then shuts down.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void TES::DetachAllCells()
 {
     if (BSTSingletonSDMBase_pinstanceS_TESDataHandler != NULL)

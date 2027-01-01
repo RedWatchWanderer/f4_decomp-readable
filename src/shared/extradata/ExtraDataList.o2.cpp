@@ -7192,7 +7192,7 @@ struct BGSSaveGameBuffer {
     void SaveSimpleData(unsigned char value);
 };
 
-// src: reasoned name (appends one byte to a growing byte buffer)
+// src: PDB 1.10.155 (name) (appends one byte to a growing byte buffer)
 void BGSSaveGameBuffer::SaveSimpleData(unsigned char aData)
 {
     uint32_t nextCount = iBufferPosition + 1;

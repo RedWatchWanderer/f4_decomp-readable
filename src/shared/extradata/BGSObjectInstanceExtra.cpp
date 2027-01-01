@@ -7000,7 +7000,7 @@ struct BSTScatterTableScrapAllocator {
     BSTScatterTableScrapAllocator();
 };
 
-// src: reasoned name; initializes the memory manager and acquires its context.
+// src: PDB 1.10.155 (name); initializes the memory manager and acquires its context.
 BSTScatterTableScrapAllocator::BSTScatterTableScrapAllocator()
 {
     pThreadScrapHeap = ::MemoryManager::Instance().GetThreadScrapHeap();
@@ -7191,7 +7191,7 @@ struct INSTANCE_FILTER {
 };
 extern void BSTArrayBase_ctor(BSTArrayBase* elements);
 
-// src: reasoned name; initializes an empty tagged array and its scrap allocator.
+// src: PDB 1.10.155 (name); initializes an empty tagged array and its scrap allocator.
 INSTANCE_FILTER::INSTANCE_FILTER() : uiLevelOverride(0), tag(0), bEpic(0)
 {
     BSTArrayBase_ctor(&elements);

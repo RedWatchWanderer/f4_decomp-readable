@@ -43,7 +43,7 @@ struct NiExtraData
     void CopyMembers(NiExtraData* dest, void* container);
 };
 
-// Copies this entry's pointer into another entry.  src: reasoned name
+// Copies this entry's pointer into another entry.  src: PDB 1.10.155 (name)
 void NiExtraData::CopyMembers(NiExtraData* pDest, void* kCloning)
 {
     NiObject_CopyMembers(this, pDest, kCloning);

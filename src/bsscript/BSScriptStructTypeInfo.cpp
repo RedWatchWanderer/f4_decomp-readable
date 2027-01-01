@@ -459,7 +459,7 @@ struct BSScript_StructTypeInfo_StructVar
 };
 
 // Looks the key up and returns the stride field of the record it names.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 uint32_t StructTypeInfo::GetVariableUserFlags(const uint64_t* asName, bool abCheckValid)
 {
     if (eLinkedValid == 3 || !abCheckValid)

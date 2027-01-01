@@ -1873,7 +1873,7 @@ __forceinline IProcedure* D1050Make(BSTFactoryManager* registry, void* const& na
     return object;
 }
 
-// src: reasoned name (touches two registered types; the real name is not known yet).
+// src: PDB 1.10.155 (name) (touches two registered types).
 // Makes and at once deletes one object of each of the two registered types.
 void UnitTestBGSProcedureSitSleep()
 {

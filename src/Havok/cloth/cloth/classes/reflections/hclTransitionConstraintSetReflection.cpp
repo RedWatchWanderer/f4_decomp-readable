@@ -15,7 +15,7 @@ void cleanupLoadedObjecthclTransitionConstraintSetPerParticle()
 
 // @f4 0x141e03da0  Havok/cloth/cloth/classes/reflections/hclTransitionConstraintSetReflection.cpp:130
 namespace ns_cleanupLoadedObjecthclTransitionConstraintSet {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclTransitionConstraintSet;
 

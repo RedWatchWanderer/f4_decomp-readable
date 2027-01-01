@@ -4390,7 +4390,7 @@ __forceinline G2BF0Entry* G2BF0Find(TESTopicInfo* const& key)
     return found;
 }
 
-// src: reasoned name (a form's filed value; the real name is not known yet).
+// src: PDB 1.10.155 (name) (a form's filed value).
 // The value filed for the form when it has one, else the one filed for its base form, else NULL.
 void* TESTopicInfo::GetSoundOutputModel()
 {

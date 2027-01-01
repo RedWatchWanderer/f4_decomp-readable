@@ -1253,7 +1253,7 @@ struct PlayerCamera {
     uint8_t QFreeRotationMode();
 };
 
-// Tells whether the node is usable.  src: reasoned name
+// Tells whether the node is usable.  src: PDB 1.10.155 (name)
 uint8_t PlayerCamera::QFreeRotationMode()
 {
     TESCameraState* pNode = spCurrentState;

@@ -891,7 +891,7 @@ extern "C" __declspec(dllimport) void* __cdecl bsearch(const void* key, const vo
                                             size_t width, int (__cdecl* compare)(const void*, const void*));
 
 // Tells whether every key of the three groups is present in the value table.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool BoneSet::ContainsTriangle(const uint16_t* pusTriangle, const VertexInteractions* pkVertex)
 {
     for (uint32_t v = 0; v < 3; ++v) {

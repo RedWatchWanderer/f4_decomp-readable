@@ -140,7 +140,7 @@ public:
 };
 
 // Initialises the horse camera state.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 HorseCameraState::HorseCameraState(TESCamera* arCamera, unsigned int auiID)
     : ThirdPersonState(arCamera, auiID)
 {

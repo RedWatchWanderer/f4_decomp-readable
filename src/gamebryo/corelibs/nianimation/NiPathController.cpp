@@ -1377,7 +1377,7 @@ struct NiPathController
 };
 
 // Refreshes the value when the object is dirty.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void NiPathController::SetConstantVelocityData()
 {
     if (m_uFlags & 1)

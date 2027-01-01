@@ -2688,7 +2688,7 @@ struct SubHandle {
     hknpThreadSafetyCheck* m_pSub;
 };
 
-// Resets the four sub-systems and returns the saved field.  src: reasoned name
+// Resets the four sub-systems and returns the saved field.  src: PDB 1.10.155 (name)
 void* hknpWorld::accessMaterialLibrary()
 {
     SubHandle handle;

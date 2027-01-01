@@ -1165,7 +1165,7 @@ struct TESObjectMISC {
     void SetDefaultMod(void* arg);
 };
 
-// Feeds the object's id into the table until the table accepts it.  src: reasoned name
+// Feeds the object's id into the table until the table accepts it.  src: PDB 1.10.155 (name)
 void TESObjectMISC::SetDefaultMod(void* apMod)
 {
     if (cFormType != MISC_ID)

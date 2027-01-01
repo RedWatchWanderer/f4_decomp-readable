@@ -6595,7 +6595,7 @@ struct BSTObjectArena {
 };
 
 // Releases remaining queued smart-pointer items and frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) { pCurrHeadPos->~Item(); ++pCurrHeadPos; if (pCurrHeadPos >= &pHead->cBuffer[32]) PopFront(); --Size; }
     while (pHead != NULL) { PopFront(); }

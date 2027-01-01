@@ -963,7 +963,7 @@ struct NiGeometryData {
     void SetConsistency(unsigned short bits);
 };
 
-// src: reasoned; replaces bits 12-14 of the flags unless the linked record is locked. Name unknown.
+// src: reasoned; replaces bits 12-14 of the flags unless the linked record is locked.
 void NiGeometryData::SetConsistency(unsigned short eConsistency)
 {
     NiAdditionalGeometryData* record = m_spAdditionalGeomData;

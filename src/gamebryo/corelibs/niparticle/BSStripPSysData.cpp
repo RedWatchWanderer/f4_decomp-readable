@@ -477,7 +477,7 @@ struct BSStripPSysData {
     unsigned short GetPointCount(unsigned short i) const;
 };
 
-// src: reasoned; the 16-bit count of entry i. Name unknown.
+// src: reasoned; the 16-bit count of entry i.
 unsigned short BSStripPSysData::GetPointCount(unsigned short ausParticle) const
 {
     return pStripList[ausParticle].count;
@@ -563,7 +563,7 @@ struct BSStripPSysData {
     float GetPointLastUpdateTime(unsigned short i) const;
 };
 
-// src: reasoned; the +0x1c float of entry i. Name unknown.
+// src: reasoned; the +0x1c float of entry i.
 float BSStripPSysData::GetPointLastUpdateTime(unsigned short ausParticle) const
 {
     return pStripList[ausParticle].fLastTime;
@@ -587,7 +587,7 @@ struct BSStripPSysData {
     NiPoint3* GetPointPoint(unsigned short i, unsigned short j) const;
 };
 
-// src: reasoned; address of item j of entry i. Name unknown.
+// src: reasoned; address of item j of entry i.
 NiPoint3* BSStripPSysData::GetPointPoint(unsigned short ausParticle, unsigned short ausPoint) const
 {
     return &pStripList[ausParticle].pPointList[ausPoint];

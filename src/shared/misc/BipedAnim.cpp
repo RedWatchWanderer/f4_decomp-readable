@@ -1280,7 +1280,7 @@ struct BipedAnim {
 
 bool IAnimationGraphManagerHolder_SetGraphVariable_float(void* target, void* argument, float value);
 
-// BipedAnim_SetBipObjectGraphVar_float: forwards to the target of an indexed entry, or fails when there is none.  src: reasoned name (placeholder kept)
+// BipedAnim_SetBipObjectGraphVar_float: forwards to the target of an indexed entry, or fails when there is none.  src: PDB 1.10.155 (name)
 bool BipedAnim::SetBipObjectGraphVar(int aeBipedObject, void* arVariable, float afValue)
 {
     BIPOBJECT* pbipObj = &entries[aeBipedObject];
@@ -2357,7 +2357,7 @@ class NiAVObject;
 extern "C" void BSVisit_TraverseScenegraphGeometries_lambda_79cae000(void* aObject, int** aValue);
 
 // Forwards the parameter by address to the callee.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BipedAnim::HideHeadTri(NiAVObject* apObj, int aeBipedObject)
 {
     int* pCount = &aeBipedObject;

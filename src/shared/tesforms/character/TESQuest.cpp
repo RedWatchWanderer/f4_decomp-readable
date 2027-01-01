@@ -3118,7 +3118,7 @@ struct TESQuest {
 };
 
 // Reports whether the key is present with bit 0 of the entry's flag byte set.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool TESQuest::IsStageDone(uint16_t ausIndex)
 {
     uint32_t uichain = StageTable_pTableA[ausIndex & StageTable_uiMask];
@@ -5329,7 +5329,7 @@ struct TESQuest {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed) throw();   // hashes a key
 void TESQuest_OnLocAliasRemoved(TESQuest* owner, void* value, BGSLocAlias* item) throw(); // handles the removed value
 
-// src: reasoned name (removes an item's entry; the real name is not known yet).
+// src: PDB 1.10.155 (name) (removes an item's entry).
 // Under the map's write lock, removes the item's id from the map (keeping the chain intact) and hands the removed
 // value (or NULL) and the item on.
 void TESQuest::ClearLocAlias(BGSLocAlias* item)
@@ -7877,7 +7877,7 @@ struct TESQuest {
     void RemoveBranch(int32_t kind, BGSDialogueBranch* key);
 };
 
-// src: reasoned name (removes a key from one of the owner's maps; the real name is not known yet).
+// src: PDB 1.10.155 (name) (removes a key from one of the owner's maps).
 // Removes the key from the map of the given kind (keeping the chain intact) and destroys and frees its list.
 void TESQuest::RemoveBranch(int32_t aeType, BGSDialogueBranch* key)
 {
@@ -8966,7 +8966,7 @@ inline bool E0600Bit(uint32_t flags, int bit)
     return (flags >> bit) & 1;
 }
 
-// src: reasoned name (clears an object's pending work; the real name is not known yet).
+// src: PDB 1.10.155 (name) (clears an object's pending work).
 // Takes every pending item off the front of the list (the last one takes its place), shuts it down unless the
 // object is shutting down and deletes it; resets the buffer unless it is the empty one; destroys every element.
 void TESQuest::ClearAliasArray()

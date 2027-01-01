@@ -831,7 +831,7 @@ struct UI3DSceneManager {
     void GetScreenPointFromWorldPoint(NiPoint3& pRecord, void* pSource);
 };
 
-// Forwards the record to the interpolation routine.  src: reasoned name
+// Forwards the record to the interpolation routine.  src: PDB 1.10.155 (name)
 void UI3DSceneManager::GetScreenPointFromWorldPoint(NiPoint3& arOutPoint, void* arWorldLocation)
 {
     NiCamera_WorldPtToScreenPt3(spUICamera, arWorldLocation, &arOutPoint,
@@ -909,7 +909,7 @@ struct UI3DSceneManager
 };
 
 // Updates the active sub-object and runs the shared update.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void UI3DSceneManager::RefreshSchemeLights()
 {
     unsigned int n = eLightScheme;

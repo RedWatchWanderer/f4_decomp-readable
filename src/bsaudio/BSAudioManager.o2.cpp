@@ -2582,7 +2582,7 @@ struct BSGameSound {
     void* GetSize() const;
 };
 
-// src: reasoned; slot 1 of the voice when it has one of the 0x3000000 flags, else null. Name unknown.
+// src: reasoned; slot 1 of the voice when it has one of the 0x3000000 flags, else null.
 void* BSGameSound::GetSize() const
 {
     BSAudioDataSrcBase* voice = this->spSource;
@@ -2620,7 +2620,7 @@ struct BSGameSound {
     unsigned long long GetSoundHash() const;
 };
 
-// src: reasoned; the 64-bit id (high half at +0x50, low half at +0x48). Name unknown.
+// src: reasoned; the 64-bit id (high half at +0x50, low half at +0x48).
 unsigned long long BSGameSound::GetSoundHash() const
 {
     return ((unsigned long long)File_uiDir << 32) | File_uiFile;
@@ -2991,7 +2991,7 @@ struct SoundMessageList {
     bool IsEmpty() const;
 };
 
-// src: reasoned; true when both pointers are null. Name unknown.
+// src: reasoned; true when both pointers are null.
 bool SoundMessageList::IsEmpty() const
 {
     return pHead == 0 && pTail == 0;
@@ -6119,7 +6119,7 @@ struct BSAudioManagerThread {
     void Resume() const;
 };
 
-// src: Windows import (ReleaseSemaphore); releases the semaphore once when the flag is set. Name unknown.
+// src: Windows import (ReleaseSemaphore); releases the semaphore once when the flag is set.
 void BSAudioManagerThread::Resume() const
 {
     if (bSuspended) {
@@ -7879,7 +7879,7 @@ struct BSAudioManagerThread {
     void Suspend();
 };
 
-// src: Windows import (ReleaseSemaphore, WaitForSingleObject); wakes the worker and waits until it signals done. Name unknown.
+// src: Windows import (ReleaseSemaphore, WaitForSingleObject); wakes the worker and waits until it signals done.
 void BSAudioManagerThread::Suspend()
 {
     bSuspended = true;

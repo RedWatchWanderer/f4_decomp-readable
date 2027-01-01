@@ -9763,7 +9763,7 @@ public:
     static bool CheckIntersection(const Shape& shapeA, const Shape& shapeB);
 };
 
-// src: reasoned name (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
+// src: PDB 1.10.155 (name) (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
 template <>
 bool CheckIntersectionDispatcher<AABB, AABB>::CheckIntersection(const Shape& arShape1, const Shape& arShape2)
 {
@@ -11019,7 +11019,7 @@ public:
     static bool CheckIntersection(const Shape& shapeA, const Shape& shapeB);
 };
 
-// src: reasoned name (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
+// src: PDB 1.10.155 (name) (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
 template <>
 bool CheckIntersectionDispatcher<Point, Sphere>::CheckIntersection(const Shape& arShape1, const Shape& arShape2)
 {
@@ -11063,7 +11063,7 @@ public:
     static bool CheckIntersection(const Shape& shapeA, const Shape& shapeB);
 };
 
-// src: reasoned name (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
+// src: PDB 1.10.155 (name) (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
 template <>
 bool CheckIntersectionDispatcher<Sphere, Sphere>::CheckIntersection(const Shape& arShape1, const Shape& arShape2)
 {
@@ -11313,7 +11313,7 @@ public:
     static bool CheckIntersection(const Shape& shapeA, const Shape& shapeB);
 };
 
-// src: reasoned name (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
+// src: PDB 1.10.155 (name) (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
 template <>
 bool CheckIntersectionDispatcher<Sphere, Point>::CheckIntersection(const Shape& arShape1, const Shape& arShape2)
 {
@@ -11453,7 +11453,7 @@ struct ShapeCollection {
 
 void BSTSmallArrayHeapAllocatorCore_Deallocate(ShapeCollection* array);  // frees the items
 
-// src: reasoned name (one instance of a clear template). Frees the items, when there are any, and empties the array.
+// src: PDB 1.10.155 (name) (one instance of a clear template). Frees the items, when there are any, and empties the array.
 void ShapeCollection::Clear()
 {
     void* items = (capacityAndFlag & 0x80000000) ? inlineItems : ShapeArray_ExtendedBuffer_Core_Buffer;

@@ -339,7 +339,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) { pCurrHeadPos->~Item(); Page* cur = pHead; ++pCurrHeadPos; if (pCurrHeadPos >= &cur->cBuffer[32]) PopFrontPage(cur, cur->pNext); --Size; }
     while (pHead != NULL) { PopFrontPage(pHead, pHead->pNext); }
@@ -4805,7 +4805,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -8474,7 +8474,7 @@ struct OutputInfoStream
 };
 
 // Seeks and keeps the high flag bit.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void OutputInfoStream::Seek(int64_t aiNumBytes)
 {
     unsigned __int64 ulscratch;

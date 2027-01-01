@@ -523,7 +523,7 @@ struct NiParticlesData {
     void ReplaceRadii(void* buffer);
 };
 
-// src: reasoned; frees the old +0x48 buffer (NiFree) and takes the new one. Name unknown.
+// src: reasoned; frees the old +0x48 buffer (NiFree) and takes the new one.
 void NiParticlesData::ReplaceRadii(void* pfRadii)
 {
     NiFree_NiMemoryDefines(m_pfRadii);
@@ -541,7 +541,7 @@ struct NiParticlesData {
     void ReplaceSizes(void* buffer);
 };
 
-// src: reasoned; frees the old +0x50 buffer (NiFree) and takes the new one. Name unknown.
+// src: reasoned; frees the old +0x50 buffer (NiFree) and takes the new one.
 void NiParticlesData::ReplaceSizes(void* pfSizes)
 {
     NiFree_NiMemoryDefines(m_pfSizes);
@@ -583,7 +583,7 @@ struct NiParticlesData {
     void ReplaceRotationAngles(void* buffer);
 };
 
-// src: reasoned; frees the old +0x58 buffer (NiFree) and takes the new one. Name unknown.
+// src: reasoned; frees the old +0x58 buffer (NiFree) and takes the new one.
 void NiParticlesData::ReplaceRotationAngles(void* pfRotationAngles)
 {
     NiFree_NiMemoryDefines(m_pfRotationAngles);
@@ -628,7 +628,7 @@ struct NiParticlesData {
     void ReplaceTextureIndices(void* buffer);
 };
 
-// src: reasoned; frees the old +0x70 buffer (NiFree) and takes the new one. Name unknown.
+// src: reasoned; frees the old +0x70 buffer (NiFree) and takes the new one.
 void NiParticlesData::ReplaceTextureIndices(void* pucTextureIndices)
 {
     NiFree_NiMemoryDefines(m_pucTextureIndices);

@@ -2532,7 +2532,7 @@ struct MagicTarget
     void ForEachActiveEffect(void* argument);
 };
 
-// src: reasoned name — calls the getter and applies the argument to a live result.
+// src: PDB 1.10.155 (name) — calls the getter and applies the argument to a live result.
 void MagicTarget::ForEachActiveEffect(void* arFunc)
 {
     ActiveEffectList* plist = m_pVtable->m_pfnGet(this);
@@ -3400,7 +3400,7 @@ struct CollectUsedUniqueIDsFunctor
     uint16_t GetUnusedID();
 };
 
-// src: reasoned name — returns the first id that the table does not contain.
+// src: PDB 1.10.155 (name) — returns the first id that the table does not contain.
 uint16_t CollectUsedUniqueIDsFunctor::GetUnusedID()
 {
     QuickSort_unsigned_short_BSScrapArrayAllocator(this);

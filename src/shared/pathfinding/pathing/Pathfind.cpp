@@ -7929,7 +7929,7 @@ static inline BSTScatterTableEntry* AllocEntries(void* alloc, uint32_t n) {
 }
 
 // Doubles scatter table capacity, clears buckets, and re-inserts active entries.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTScatterTableBase::Rehash()
 {
     uint32_t uioldsize = uiSize;

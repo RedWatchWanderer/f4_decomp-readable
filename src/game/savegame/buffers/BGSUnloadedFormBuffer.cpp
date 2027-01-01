@@ -184,7 +184,7 @@ struct BGSUnloadedFormBuffer {
 extern "C" int32_t LoadGameSizeFromBuffer_char_uint(const uint8_t* pData, int32_t* pOut, uint32_t uiType);
 
 // Reads the pair of typed values and returns the second when set, else the
-// first.  src: reasoned name
+// first.  src: PDB 1.10.155 (name)
 int32_t BGSUnloadedFormBuffer::GetUncompressedSize()
 {
     uint8_t* pData = Buffer;

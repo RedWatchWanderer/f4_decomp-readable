@@ -8,7 +8,7 @@
 #include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141de40d0  Havok/behavior/behavior/classes/reflections/hkbGeneratorTransitionEffectReflection.cpp:196
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbGeneratorTransitionEffect_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -20,7 +20,7 @@ void finishLoadedObjecthkbGeneratorTransitionEffect(void* apThis)
 
 // @f4 0x141de40f0  Havok/behavior/behavior/classes/reflections/hkbGeneratorTransitionEffectReflection.cpp:202
 namespace ns_cleanupLoadedObjecthkbGeneratorTransitionEffect {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbGeneratorTransitionEffect;
 

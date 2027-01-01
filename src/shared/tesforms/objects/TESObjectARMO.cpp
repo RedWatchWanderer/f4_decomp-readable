@@ -218,7 +218,7 @@ enum COMPONENT_ID
     COMPONENT_ID_CKWD = 0x44574b43,   // the keywords
 };
 
-// src: reasoned name (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
+// src: PDB 1.10.155 (name) (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
 // Returns the component with the given id of a piece of armor, or null.
 BaseFormComponent* GetComponentsARMO(TESForm* apForm, unsigned int auiType)
 {
@@ -666,7 +666,7 @@ struct Reader
 
 extern "C" void TESFile_GetChunkData_uint(TESFile* stream, uint8_t* buffer, uint32_t size);
 
-// Reads the serialized bytes into the object.  src: reasoned name
+// Reads the serialized bytes into the object.  src: PDB 1.10.155 (name)
 void InstanceData::Load(TESFile* apFile)
 {
     Reader reader;

@@ -1904,7 +1904,7 @@ enum COMPONENT_ID
     COMPONENT_ID_CKWD = 0x44574b43,   // the keywords
 };
 
-// src: reasoned name (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
+// src: PDB 1.10.155 (name) (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
 // Returns the component with the given id of a weapon, or null.
 BaseFormComponent* GetComponentsWEAP(TESForm* apForm, unsigned int auiType)
 {
@@ -3546,7 +3546,7 @@ extern "C" bool BSFlattenedBoneTree_ForEachChild_lambda_78d495c7(NiAVObject* pNo
 extern "C" NiAVObject* BSFlattenedBoneTree_GetOrCreateBoneNode_int(NiAVObject* pNode, int32_t iIndex, bool* pbFlag);
 
 // Returns the projectile node for the object.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 NiAVObject* TESObjectWEAP::GetFireNode(NiAVObject* pObject, NiAVObject* apWeaponBone, bool abActorShooter)
 {
     NiAVObject* pChosen = apWeaponBone != NULL ? apWeaponBone : pObject;

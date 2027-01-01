@@ -6,7 +6,7 @@
 #include <stddef.h>
 
 // @f4 0x141e06030  Havok/physics/physics/classes/reflections/hknpDummyShapeReflection.cpp:72
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hknpDummyShape_ctor(void* apThis);
 
@@ -18,7 +18,7 @@ void finishLoadedObjecthknpDummyShape(void* apThis)
 
 // @f4 0x141e06050  Havok/physics/physics/classes/reflections/hknpDummyShapeReflection.cpp:78
 namespace ns_cleanupLoadedObjecthknpDummyShape {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpDummyShape;
 

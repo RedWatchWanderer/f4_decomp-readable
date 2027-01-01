@@ -7284,7 +7284,7 @@ struct AIProcess {
     bool GetFurnitureSubgraphID(void** result);
 };
 
-// AIProcess_GetFurnitureSubgraphID: copies the pointer at +0x470 of the linked object and reports whether it is set.  src: reasoned name (placeholder kept)
+// AIProcess_GetFurnitureSubgraphID: copies the pointer at +0x470 of the linked object and reports whether it is set.  src: PDB 1.10.155 (name)
 bool AIProcess::GetFurnitureSubgraphID(void** arFurnitureSubgraphID)
 {
     if (pMiddleHigh)
@@ -10809,7 +10809,7 @@ struct AIProcess
     void AddActorToDeadBodyArray(BSPointerHandle_Actor* value);
 };
 
-// src: reasoned name — appends one value when the owner exists.
+// src: PDB 1.10.155 (name) — appends one value when the owner exists.
 void AIProcess::AddActorToDeadBodyArray(BSPointerHandle_Actor* pHandle)
 {
     MiddleHighProcessData* object = pMiddleHigh;

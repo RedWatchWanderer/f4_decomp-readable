@@ -13754,7 +13754,7 @@ struct State {
     void exec_add_i();
 };
 
-// Walks the object chain and issues the update.  src: reasoned name
+// Walks the object chain and issues the update.  src: PDB 1.10.155 (name)
 void State::exec_add_i()
 {
     const uint32_t value = 0x79;
@@ -14457,7 +14457,7 @@ struct VM {
     void exec_decrement_i();
 };
 
-// Releases the held resource when the status flag is set.  src: reasoned name
+// Releases the held resource when the status flag is set.  src: PDB 1.10.155 (name)
 void VM::exec_decrement_i()
 {
     HeldObject* pObject = OpStack_pCurrent;
@@ -19508,7 +19508,7 @@ extern "C" bool* Scaleform_GFx_AS3_Value_Convert2Int32(Sub* p, bool* found, uint
 // Applies the looked-up value.  src: reasoned name
 extern "C" void Scaleform_GFx_AS3_Value_SetSInt32(Sub* p, uint32_t value);
 
-// Looks up and applies the value.  src: reasoned name
+// Looks up and applies the value.  src: PDB 1.10.155 (name)
 void VM::exec_increment_i()
 {
     Sub* p = OpStack_pCurrent;

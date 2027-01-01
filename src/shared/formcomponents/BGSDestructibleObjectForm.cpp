@@ -1673,7 +1673,7 @@ struct BGSDestructibleObjectForm {
 };
 
 // Clears the block's flag, returns its payload to the heap manager and drops
-// the block pointer.  src: reasoned name
+// the block pointer.  src: PDB 1.10.155 (name)
 void BGSDestructibleObjectForm::ClearStages()
 {
     if (pData == NULL)

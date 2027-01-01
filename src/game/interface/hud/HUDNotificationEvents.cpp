@@ -92,7 +92,7 @@ struct ExperienceModelData {
     float ConvertProgressToExperience(float value) const;
 };
 
-// src: reasoned name. Maps the value through the record's scale and offsets.
+// src: PDB 1.10.155 (name). Maps the value through the record's scale and offsets.
 float ExperienceModelData::ConvertProgressToExperience(float aProgress) const
 {
     return aProgress * PointsInThisLevel + CurrentLevelThreshhold - ChangeData_InitialExperiencePoints;

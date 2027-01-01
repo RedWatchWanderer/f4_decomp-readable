@@ -77,7 +77,7 @@ public:
     EffectArray EffectA;  // 0x28
 };
 
-// src: reasoned name — constructs the audio effect chain form.
+// src: PDB 1.10.155 (name) — constructs the audio effect chain form.
 BGSAudioEffectChain::BGSAudioEffectChain()
 {
     cFormType = 0x95;

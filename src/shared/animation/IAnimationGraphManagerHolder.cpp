@@ -103,7 +103,7 @@ public:
     bool HasAnimationGraphManager();
 };
 
-// src: reasoned name. Whether virtual slot 4 hands an object back; the object itself is released at once.
+// src: PDB 1.10.155 (name). Whether virtual slot 4 hands an object back; the object itself is released at once.
 bool IAnimationGraphManagerHolder::HasAnimationGraphManager()
 {
     BSAnimationGraphManager* spmanager = 0;
@@ -1043,7 +1043,7 @@ inline void ReleaseResult(BSAnimationGraphManager* pResult)
         delete pResult;
 }
 
-// Collects the result and runs the handler under the thread flag.  src: reasoned name
+// Collects the result and runs the handler under the thread flag.  src: PDB 1.10.155 (name)
 bool IAnimationGraphManagerHolder::SetAnimationGraphTargets(void* arNodeToAnimateA, bool abMapBonesC)
 {
     bool breturnVal = false;
@@ -1817,7 +1817,7 @@ public:
     void SetDefaultTargets();
 };
 
-// src: reasoned name. Passes what virtual slot 22 gives to 0x14081daa0 with true.
+// src: PDB 1.10.155 (name). Passes what virtual slot 22 gives to 0x14081daa0 with true.
 void IAnimationGraphManagerLoadingTask::SetDefaultTargets()
 {
     IAnimationGraphManagerHolder_SetAnimationGraphTargets(Get(), true);
@@ -3312,7 +3312,7 @@ struct BSTObjectArena {
 };
 
 // Releases queued reference-counted object pointers and frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -3874,7 +3874,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining smart-pointer items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();

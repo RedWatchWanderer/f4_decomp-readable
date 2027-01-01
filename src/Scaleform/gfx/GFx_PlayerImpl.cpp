@@ -9105,7 +9105,7 @@ struct MovieImpl {
     void* GetDraggingCharacter(unsigned int i) const;
 };
 
-// src: reasoned; the first pointer of 48-byte entry i. Name unknown.
+// src: reasoned; the first pointer of 48-byte entry i.
 void* MovieImpl::GetDraggingCharacter(unsigned int mouseIndex) const
 {
     return CurrentDragStates[mouseIndex].pCharacter;
@@ -17473,7 +17473,7 @@ namespace Scaleform
             void ResetKeyboardState();
         };
 
-        // src: reasoned name (sits between MovieImpl::ResetFocusStates at 0x1421080c0 and FocusGroupDescr::ResetTabableArray at 0x1421081d0; tail-calls KeyboardState::ResetState on the member at +0x2230)
+        // src: PDB 1.10.155 (name) (sits between MovieImpl::ResetFocusStates at 0x1421080c0 and FocusGroupDescr::ResetTabableArray at 0x1421081d0; tail-calls KeyboardState::ResetState on the member at +0x2230)
         void MovieImpl::ResetKeyboardState()
         {
             m_keyboardState.ResetState();

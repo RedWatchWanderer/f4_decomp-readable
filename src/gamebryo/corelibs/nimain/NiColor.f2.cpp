@@ -10,7 +10,7 @@ struct NiColor {
     void Clamp();
 };
 
-// src: reasoned; clamps each channel to at most 1. Name unknown.
+// src: reasoned; clamps each channel to at most 1.
 void NiColor::Clamp()
 {
     if (r > 1.0f) {

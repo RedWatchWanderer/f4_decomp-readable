@@ -1149,7 +1149,7 @@ protected:
 };
 
 // Returns the value of the entry the iterator points at.
-// src: reasoned name; sits with getIterator (0x141ac4480) and getNext (0x141ac44e0) of the same
+// src: PDB 1.10.155 (name); sits with getIterator (0x141ac4480) and getNext (0x141ac44e0) of the same
 // hkStringMap instance, which forward to hkCachedHashMap in the same way.
 template <typename V, typename ALLOC>
 V hkStringMap<V, ALLOC>::getValue(Iterator i) const

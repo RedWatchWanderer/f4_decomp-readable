@@ -139,7 +139,7 @@ public:
     BSGeometry* spGeometry;  // 0x38
 };
 
-// Removes the effect's key from the map and releases its target.  src: reasoned name
+// Removes the effect's key from the map and releases its target.  src: PDB 1.10.155 (name)
 BSTempEffectSPG::~BSTempEffectSPG() throw()
 {
     uint64_t& ruiKey = pSPGData;

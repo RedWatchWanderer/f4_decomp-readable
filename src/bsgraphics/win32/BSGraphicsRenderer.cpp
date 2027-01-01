@@ -12852,7 +12852,7 @@ struct Renderer {
     void* GetScaleformTextureTypeFromRenderTarget(unsigned int i) const;
 };
 
-// src: reasoned; the first pointer of 48-byte entry i. Name unknown.
+// src: reasoned; the first pointer of 48-byte entry i.
 void* Renderer::GetScaleformTextureTypeFromRenderTarget(unsigned int auiTarget) const
 {
     return entries[auiTarget].value;
@@ -12875,7 +12875,7 @@ struct Renderer {
     void* GetScaleformSurfaceType(unsigned int i) const;
 };
 
-// src: reasoned; the third pointer of 48-byte entry i. Name unknown.
+// src: reasoned; the third pointer of 48-byte entry i.
 void* Renderer::GetScaleformSurfaceType(unsigned int auiTarget) const
 {
     return entries[auiTarget].value;
@@ -12896,7 +12896,7 @@ struct Renderer {
     void* GetScaleformDepthSurfaceType(unsigned int i) const;
 };
 
-// src: reasoned; the first pointer of 0x98-byte entry i. Name unknown.
+// src: reasoned; the first pointer of 0x98-byte entry i.
 void* Renderer::GetScaleformDepthSurfaceType(unsigned int auiTarget) const
 {
     return entries[auiTarget].value;

@@ -17,7 +17,7 @@ struct Value {
     bool isDouble();
 };
 
-// src: reasoned; true for type 3 (real) or when either test holds (a numeric check). Name unknown.
+// src: reasoned; true for type 3 (real) or when either test holds (a numeric check).
 bool Value::isDouble()
 {
     return type == 3 || Json_Value_isInt64(this) || Json_Value_isUInt64(this);

@@ -14370,7 +14370,7 @@ struct ComponentBuilderFunctor
 };
 
 // Resets the array and stores the new value.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void ComponentBuilderFunctor::ResetItems(TESObjectMISC* apObject)
 {
     pObject = apObject;

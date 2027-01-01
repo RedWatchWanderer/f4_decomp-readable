@@ -2015,7 +2015,7 @@ struct Actor {
 
 char* BSTSingletonImplicit_ActorValue_QInstance(Actor* self);
 
-// Actor_GetArmorRating: passes the pointer at +0xa8 of a looked-up object to the receiver.  src: reasoned name (placeholder kept)
+// Actor_GetArmorRating: passes the pointer at +0xa8 of a looked-up object to the receiver.  src: PDB 1.10.155 (name)
 float Actor::GetArmorRating()
 {
     char* source = BSTSingletonImplicit_ActorValue_QInstance(this);

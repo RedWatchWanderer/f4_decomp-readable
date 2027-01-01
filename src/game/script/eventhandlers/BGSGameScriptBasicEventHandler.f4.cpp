@@ -1657,7 +1657,7 @@ struct BasicEventHandler {
 };
 
 // Dispatches a Papyrus basic event with a single object handle argument.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 uint32_t BasicEventHandler::ProcessEvent(const TESFurnitureEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
@@ -2257,7 +2257,7 @@ struct BasicEventHandler {
 };
 
 // Dispatches a Papyrus basic event with a single object handle argument.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 uint32_t BasicEventHandler::ProcessEvent(const TESOpenCloseEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
@@ -3909,7 +3909,7 @@ struct BasicEventHandler {
 };
 
 // Dispatches a Papyrus basic event with a single object handle argument.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 uint32_t BasicEventHandler::ProcessEvent(const PowerOnEvent& ev, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);

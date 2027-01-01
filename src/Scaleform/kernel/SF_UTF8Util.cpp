@@ -409,7 +409,7 @@ namespace UTF8Util {
 
 void EncodeChar(char* pbuffer, intptr_t* pindex, unsigned long ucsCharacter);
 
-// src: reasoned name (the UTF-8 helpers of the Scaleform GFx library, UTF8Util)
+// src: PDB 1.10.155 (name) (the UTF-8 helpers of the Scaleform GFx library, UTF8Util)
 // appends the character as UTF-8 at *pindex and advances it; characters above 0x7FFFFFFF are skipped
 void EncodeChar(char* pbuffer, intptr_t* pindex, unsigned long ucs_character)
 {

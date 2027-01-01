@@ -4946,7 +4946,7 @@ struct RadiationDamageRegistrationList
 };
 
 // Applies the six arguments.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void RadiationDamageRegistrationList::DumpEventInformationToLog(void* apLinePrefix, void* aEventTarget, void* aObjToFind, void* aScriptName, void* aVM)
 {
     Args args;

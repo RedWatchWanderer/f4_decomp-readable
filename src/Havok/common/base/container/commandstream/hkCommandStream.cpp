@@ -216,7 +216,7 @@ struct hkPrimaryCommandDispatcher {
     void* exec(const hkCommand* message) const;
 };
 
-// src: reasoned; passes the message to slot 4 of the handler its kind selects. Name unknown.
+// src: reasoned; passes the message to slot 4 of the handler its kind selects.
 void* hkPrimaryCommandDispatcher::exec(const hkCommand* command) const
 {
     return handlers[command->m_primaryType]->exec(command);
@@ -246,7 +246,7 @@ struct hkPrimaryCommandDispatcher {
     void print(const Message* message) const;
 };
 
-// src: reasoned; passes the message to slot 5 of the handler its kind selects. Name unknown.
+// src: reasoned; passes the message to slot 5 of the handler its kind selects.
 void hkPrimaryCommandDispatcher::print(const Message* command) const
 {
     handlers[command->kind]->print(command);

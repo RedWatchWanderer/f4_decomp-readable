@@ -1502,7 +1502,7 @@ struct CombatBehaviorGunBurstFire {
 
 void AITimer_SaveGame(void* part, void* argument);  // handles one part
 
-// src: reasoned name (one instance of a template). Hands each of the three parts and the argument to 0x140e8f060.
+// src: PDB 1.10.155 (name) (one instance of a template). Hands each of the three parts and the argument to 0x140e8f060.
 void CombatBehaviorGunBurstFire::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     AITimer_SaveGame(&UpdateTimer, apSaveGameBuffer);
@@ -1524,7 +1524,7 @@ struct CombatBehaviorGunBurstFire {
 
 void AITimer_LoadGame(void* part, void* argument);  // handles one part
 
-// src: reasoned name (one instance of a template). Hands each of the three parts and the argument to 0x140e8f110.
+// src: PDB 1.10.155 (name) (one instance of a template). Hands each of the three parts and the argument to 0x140e8f110.
 void CombatBehaviorGunBurstFire::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     AITimer_LoadGame(&UpdateTimer, apLoadGameBuffer);
@@ -4840,7 +4840,7 @@ struct CombatBehaviorStack {
 
 void CombatBehaviorGunReload_scalar_deleting_dtor(void* entry, uint32_t unk);  // destroys one 0x4-byte entry
 
-// src: reasoned name (one instance of a template). Destroys the top 0x4-byte entry and pops it.
+// src: PDB 1.10.155 (name) (one instance of a template). Destroys the top 0x4-byte entry and pops it.
 void CombatBehaviorStack::Deallocate()
 {
     CombatBehaviorGunReload_scalar_deleting_dtor(pBuffer + (uiSize - 0x4), 0);
@@ -4865,7 +4865,7 @@ struct CombatBehaviorStack {
     void Deallocate();
 };
 
-// src: reasoned name (one instance of a stack pop template). Destroys the top 0x20-byte element and pops it.
+// src: PDB 1.10.155 (name) (one instance of a stack pop template). Destroys the top 0x20-byte element and pops it.
 void CombatBehaviorStack::Deallocate()
 {
     reinterpret_cast<StackElement*>(pBuffer + (uiSize - 0x20))->CombatBehaviorGunReloadBehindCover_dtor();
@@ -8955,7 +8955,7 @@ struct IdTarget {
     uint32_t id;  // 6C
 };
 
-// src: reasoned name. True unless the record names an id that its target does not have.
+// src: PDB 1.10.155 (name). True unless the record names an id that its target does not have.
 bool CombatAimController::IsCombatTarget() const
 {
     uint32_t id = this->hTarget;

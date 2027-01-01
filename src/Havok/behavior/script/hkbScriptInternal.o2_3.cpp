@@ -8018,7 +8018,7 @@ struct lua_State
     HksObject* base;     // 0x50: first slot of the running function
 };
 
-// src: reasoned name (the same code as hkbInternal::lua_settop, named like its neighbours hksi_lua_settable and hksi_lua_setfield)
+// src: PDB 1.10.155 (name) (the same code as hkbInternal::lua_settop, named like its neighbours hksi_lua_settable and hksi_lua_setfield)
 // Sets the top of the stack like lua_settop of Lua 5.1: new slots become nil, a negative index counts from the top.
 void hksi_lua_settop(lua_State* s, int index)
 {

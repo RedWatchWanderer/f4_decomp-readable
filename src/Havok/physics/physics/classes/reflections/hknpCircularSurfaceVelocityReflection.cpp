@@ -7,7 +7,7 @@
 
 // @f4 0x141e04400  Havok/physics/physics/classes/reflections/hknpCircularSurfaceVelocityReflection.cpp:69
 namespace ns_finishLoadedObjecthknpCircularSurfaceVelocity {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hknpCircularSurfaceVelocity_vftable;
 
@@ -22,7 +22,7 @@ void finishLoadedObjecthknpCircularSurfaceVelocity(void* p)
 
 // @f4 0x141e04420  Havok/physics/physics/classes/reflections/hknpCircularSurfaceVelocityReflection.cpp:75
 namespace ns_cleanupLoadedObjecthknpCircularSurfaceVelocity {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpCircularSurfaceVelocity;
 

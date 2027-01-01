@@ -107,7 +107,7 @@ public:
     BSFixedString CustomRendererName;  // +0x10
 };
 
-// src: reasoned name (event sink slot). Turns the menu's render target on or off to follow whether the menu is open.
+// src: PDB 1.10.155 (name) (event sink slot). Turns the menu's render target on or off to follow whether the menu is open.
 int FlatScreenModel::ProcessEvent(const void* event, void* source)
 {
     UIRenderTarget* prenderer = Interface3D_Renderer_GetByName(CustomRendererName);

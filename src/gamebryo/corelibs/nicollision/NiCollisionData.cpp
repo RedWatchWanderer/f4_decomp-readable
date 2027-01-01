@@ -714,7 +714,7 @@ struct NiCollisionData {
     int TestCollisionProcessing(unsigned int width, unsigned int height) const;
 };
 
-// src: reasoned; 1 when forced or when both counts exceed 1. Name unknown.
+// src: reasoned; 1 when forced or when both counts exceed 1.
 int NiCollisionData::TestCollisionProcessing(unsigned int ePropagationMode1, unsigned int ePropagationMode2) const
 {
     return m_bAuxCallbacks || (ePropagationMode1 > ::NiCollisionData::PROPAGATE_ON_FAILURE && ePropagationMode2 > ::NiCollisionData::PROPAGATE_ON_FAILURE);
@@ -758,7 +758,7 @@ struct NiCollisionData {
     void DestroyOBB();
 };
 
-// src: reasoned; deletes the owned object and clears the pointer. Name unknown.
+// src: reasoned; deletes the owned object and clears the pointer.
 void NiCollisionData::DestroyOBB()
 {
     if (m_pkOBBRoot) {

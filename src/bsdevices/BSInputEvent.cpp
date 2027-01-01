@@ -286,7 +286,7 @@ struct KinectEvent {
     void Init(void* first, void* second);
 };
 
-// src: reasoned; resets the event value, copies both names (BSFixedString_operator_assign) and clears the handled flag. Name unknown.
+// src: reasoned; resets the event value, copies both names (BSFixedString_operator_assign) and clears the handled flag.
 void KinectEvent::Init(void* astrEventName, void* astrHeard)
 {
     eHandled = InputEvent::HR_UNHANDLED;

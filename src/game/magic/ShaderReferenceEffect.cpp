@@ -1886,7 +1886,7 @@ BSContainer::ForEachResult ShaderReferenceEffect_lambda_37f25bcc_operator_call_L
 
 // @f4 0x140c81f00  game/magic/ShaderReferenceEffect.cpp:472
 namespace ns_MagicNodeFilterFunction {
-// Same code as 0x140ae29d0 (matched). Original name unknown.
+// Same code as 0x140ae29d0 (matched).
 
 extern void* FixedStrings_strHeadMagicNode;
 extern void* FixedStrings_strLeftMagicNode;

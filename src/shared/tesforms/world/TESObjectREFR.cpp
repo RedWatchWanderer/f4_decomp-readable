@@ -12937,7 +12937,7 @@ struct TESObjectREFR
 extern "C" void BGSInventoryList_FindAndWriteStackDataForItem(void* component, void* a2, void* a3, bool a4);
 
 // Forwards the call to the wrapped component when there is one.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void TESObjectREFR::FindAndWriteStackDataForInventoryItem(void* arCompareFunc, void* arWriteFunc, bool abAlwaysContinue)
 {
     if (pInventoryList != NULL)
@@ -12963,7 +12963,7 @@ extern "C" void* TESForm_GetFormComponent_2(void* converter, uint32_t type);
 extern "C" void* TESContainer_GetObjectCount(void* converter, void* arg);
 
 // Resolves the argument through the owner's converter, or through the typed
-// converter when the direct one is absent.  src: reasoned name
+// converter when the direct one is absent.  src: PDB 1.10.155 (name)
 void* TESObjectREFR::GetInventoryObjectCount(void* apObject)
 {
     if (apObject == NULL)
@@ -14453,7 +14453,7 @@ struct TESObjectREFR
     BGSInventoryItem* GetInventoryItem();
 };
 
-// src: reasoned name — resolves an index and returns the matching entry.
+// src: PDB 1.10.155 (name) — resolves an index and returns the matching entry.
 BGSInventoryItem* TESObjectREFR::GetInventoryItem()
 {
     if (pInventoryList != NULL)
@@ -14800,7 +14800,7 @@ struct TESObjectREFR
 // Handles the event with the resolved value.  src: reasoned name
 extern "C" void TESObjectREFR_AttachEmbeddedWeapon(TESObjectREFR* self, Arg* arg, void* value);
 
-// src: reasoned name — forwards the event when its type and operands match.
+// src: PDB 1.10.155 (name) — forwards the event when its type and operands match.
 void TESObjectREFR::NotifyInventoryItemAdded(Arg* apObject)
 {
     if (apObject->cFormType == 0x2b && apObject->m_pField2e0 != NULL && pLoadedData != NULL)

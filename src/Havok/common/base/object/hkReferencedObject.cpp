@@ -625,7 +625,7 @@ struct hkReferencedObjectLock {
     void unlock();
 };
 
-// src: Windows import (LeaveCriticalSection); drops one level and leaves the section at zero, clearing the thread marker. Name unknown.
+// src: Windows import (LeaveCriticalSection); drops one level and leaves the section at zero, clearing the thread marker.
 void hkReferencedObjectLock::unlock()
 {
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));

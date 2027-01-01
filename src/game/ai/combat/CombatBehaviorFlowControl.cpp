@@ -626,7 +626,7 @@ struct RandomChoiceChildSelector
     int SelectChild(CombatBehaviorTreeNode* object);
 };
 
-// src: reasoned name — compares the object's value with the global one.
+// src: PDB 1.10.155 (name) — compares the object's value with the global one.
 int RandomChoiceChildSelector::SelectChild(CombatBehaviorTreeNode* apNode)
 {
     float fchance = ((VFunc*)*(void***)apNode)[10](apNode);

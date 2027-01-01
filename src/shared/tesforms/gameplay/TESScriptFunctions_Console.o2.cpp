@@ -4508,7 +4508,7 @@ uint32_t call_v460_v168(FlagObj* self, FormV460* apRef) {
 
 // @f4 0x140535000  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:8603
 namespace ns_ConsoleShaderError {
-// Same code as 0x1400e33f0 (matched). Original name unknown.
+// Same code as 0x1400e33f0 (matched).
 
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 void ConsoleLog_PrintLine(void*, void*);

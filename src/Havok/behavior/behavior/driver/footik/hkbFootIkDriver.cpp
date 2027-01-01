@@ -1163,7 +1163,7 @@ struct hkbCharacter {
     unsigned int getCapabilities();
 };
 
-// src: reasoned; the flags after hkbCharacter_clearUnsupportedBits updates a copy. Name unknown.
+// src: reasoned; the flags after hkbCharacter_clearUnsupportedBits updates a copy.
 unsigned int hkbCharacter::getCapabilities()
 {
     unsigned int currentCapabilities = m_effectiveCapabilities;
@@ -1181,7 +1181,7 @@ struct hkbCharacter {
     bool isCapableOf(int mask);
 };
 
-// src: reasoned; true when all the mask bits are set in the flags hkbCharacter_clearUnsupportedBits computes. Name unknown.
+// src: reasoned; true when all the mask bits are set in the flags hkbCharacter_clearUnsupportedBits computes.
 bool hkbCharacter::isCapableOf(int mask)
 {
     unsigned int flags = m_effectiveCapabilities;

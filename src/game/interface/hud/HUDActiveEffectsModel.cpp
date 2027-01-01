@@ -295,7 +295,7 @@ struct PlayerActiveEffectIcons {
     bool HasIcons() const;
 };
 
-// src: reasoned name. Whether any of the four words has a bit set.
+// src: PDB 1.10.155 (name). Whether any of the four words has a bit set.
 bool PlayerActiveEffectIcons::HasIcons() const
 {
     return (word3 | word2 | word1 | word0) != 0;
@@ -313,7 +313,7 @@ struct PlayerActiveEffectIcons {
     uint64_t GetMergedField() const;
 };
 
-// src: reasoned name. Returns the four words or-ed together.
+// src: PDB 1.10.155 (name). Returns the four words or-ed together.
 uint64_t PlayerActiveEffectIcons::GetMergedField() const
 {
     return word3 | word2 | word1 | word0;
@@ -2418,7 +2418,7 @@ struct EffectItem {
 
 int32_t EffectItem_GetDuration(EffectItem* object);  // the whole-number part
 
-// src: reasoned name. The whole-number part plus the record's base value (none when flags 0x600 are set).
+// src: PDB 1.10.155 (name). The whole-number part plus the record's base value (none when flags 0x600 are set).
 float EffectItem::GetFullDuration()
 {
     EffectSetting* record = pEffectSetting;

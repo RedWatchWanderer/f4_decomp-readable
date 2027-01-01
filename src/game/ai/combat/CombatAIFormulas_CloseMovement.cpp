@@ -534,7 +534,7 @@ float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatCircleChanceMin_uValue_str;
 extern float fCombatCircleChanceMax_uValue_str;
 
-// src: reasoned name (passes the float at offset 0x7C of the object Actor_GetCombatStyle returns, with the two global limits
+// src: PDB 1.10.155 (name) (passes the float at offset 0x7C of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatCircleChanceMin_uValue_str and fCombatCircleChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcCircleChance(Actor* object)
 {
@@ -560,7 +560,7 @@ float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatCircleDistantChanceMin_uValue_str;
 extern float fCombatCircleDistantChanceMax_uValue_str;
 
-// src: reasoned name (passes the float at offset 0x7C of the object Actor_GetCombatStyle returns, with the two global limits
+// src: PDB 1.10.155 (name) (passes the float at offset 0x7C of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatCircleDistantChanceMin_uValue_str and fCombatCircleDistantChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcCircleDistantChance(Actor* object)
 {
@@ -706,7 +706,7 @@ float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatFlankingStalkTimeMin_uValue_str;
 extern float fCombatFlankingStalkTimeMax_uValue_str;
 
-// src: reasoned name (passes the float at offset 0x88 of the object Actor_GetCombatStyle returns, with the two global limits
+// src: PDB 1.10.155 (name) (passes the float at offset 0x88 of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatFlankingStalkTimeMin_uValue_str and fCombatFlankingStalkTimeMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcStalkTime(Actor* object)
 {

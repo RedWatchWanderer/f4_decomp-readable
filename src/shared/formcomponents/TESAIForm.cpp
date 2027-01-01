@@ -101,7 +101,7 @@ public:
 };
 
 // Initialises the AI form.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 TESAIForm::TESAIForm()
 {
     PackageList_ctor(&AIPackList_listPackages_m_item);

@@ -354,7 +354,7 @@ void TESForm_LoadForm(TESFurniture* form);
 void TESForm_SetInitialized(TESFurniture* form, bool flag);
 void TESFurniture_LoadFurnitureData(TESFurniture* form, TESFile* file);
 
-// src: reasoned name (reads every subrecord of the furniture record)
+// src: PDB 1.10.155 (name) (reads every subrecord of the furniture record)
 bool TESFurniture::Load(TESFile* apFile)
 {
     TESForm_LoadForm(this);
@@ -1513,7 +1513,7 @@ public:
 extern "C" TESForm* TESForm_GetFormByEditorID_BSFixedString(BSFixedString& aName);
 
 // Looks up the named record and keeps it only when it has the wanted type.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 TESForm* LookupKeyword(const char* apKeywordName)
 {
     TESForm* result = NULL;

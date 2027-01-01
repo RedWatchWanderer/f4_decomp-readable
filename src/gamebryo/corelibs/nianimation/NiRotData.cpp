@@ -328,7 +328,7 @@ private:
     KeyType m_eType;
 };
 
-// src: reasoned name, forwards the rotation keys and time interval to the key adjustment routine.
+// src: PDB 1.10.155 (name), forwards the rotation keys and time interval to the key adjustment routine.
 void NiRotData::GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTime) {
     if (m_uiNumKeys > 0) {
         NiAnimationKey* pkKeys = m_pkKeys;

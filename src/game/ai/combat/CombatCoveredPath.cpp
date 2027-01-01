@@ -12927,7 +12927,7 @@ struct CombatCoveredPathParameters {
     float QStopDistance() const;
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
+// src: PDB 1.10.155 (name) (one instance of a field getter). Returns the field.
 float CombatCoveredPathParameters::QStopDistance() const
 {
     return fStopDistance;
@@ -12936,7 +12936,7 @@ float CombatCoveredPathParameters::QStopDistance() const
 
 // @f4 0x1408bce20  game/ai/combat/CombatState.h:105
 
-// src: reasoned name. Whether the record is enabled and not blocked.
+// src: PDB 1.10.155 (name). Whether the record is enabled and not blocked.
 bool CombatState::QTargetUnknown() const
 {
     if (bTargetLost && !bTargetSuspected) {
@@ -12967,7 +12967,7 @@ struct CombatCoverSearchData {
     void* QThreatLocation();
 };
 
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
+// src: PDB 1.10.155 (name) (one instance of a member getter). Returns the address of the embedded member.
 void* CombatCoverSearchData::QThreatLocation()
 {
     return member;
@@ -12996,7 +12996,7 @@ struct CombatSuppressiveFireRequest {
     void* QThreatLocation();
 };
 
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
+// src: PDB 1.10.155 (name) (one instance of a member getter). Returns the address of the embedded member.
 void* CombatSuppressiveFireRequest::QThreatLocation()
 {
     return member;
@@ -13028,7 +13028,7 @@ struct CombatSuppressiveFireBehavior {
     bool QValid();
 };
 
-// src: reasoned name. Whether there is something and room for one item (two when the counts differ).
+// src: PDB 1.10.155 (name). Whether there is something and room for one item (two when the counts differ).
 bool CombatSuppressiveFireBehavior::QValid()
 {
     if (hSuppressor) {
@@ -14771,7 +14771,7 @@ struct CombatPathingSearchPolicyCovered {
     void SetData(const NiPoint3& position, const void* direction);
 };
 
-// src: reasoned name. Sets the position and the heading from the direction.
+// src: PDB 1.10.155 (name). Sets the position and the heading from the direction.
 void CombatPathingSearchPolicyCovered::SetData(const NiPoint3& arStart, const void* arDirection)
 {
     Start.x = arStart.x;

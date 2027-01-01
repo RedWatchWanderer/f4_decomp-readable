@@ -3067,7 +3067,7 @@ struct BucketTable {
     BucketTable* GetLock(unsigned short index);
 };
 
-// src: reasoned; address of entry 0x8000 + the low seven bits of the index. Name unknown.
+// src: reasoned; address of entry 0x8000 + the low seven bits of the index.
 BucketTable* BucketTable::GetLock(unsigned short ausCRC)
 {
     return &this[(unsigned long long)(ausCRC & 0x7f) + 0x8000];
@@ -3089,7 +3089,7 @@ struct Entry
 // Resolves the value slot.  src: reasoned name
 extern "C" uint32_t BSStringPool_Entry_GetLength(void* p);
 
-// Computes the shifted value.  src: reasoned name
+// Computes the shifted value.  src: PDB 1.10.155 (name)
 uint64_t Entry::GetSizeInBytes()
 {
     uint32_t value;

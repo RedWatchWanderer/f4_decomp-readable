@@ -745,7 +745,7 @@ public:
     int m_large_size_to_row_lut[MEMORY_LARGE_ROWS];      // 0x198
 };
 
-// src: reasoned name (fills hkThreadMemory size<->row lookup tables) 0x141e21730
+// src: PDB 1.10.155 (name) (fills hkThreadMemory size<->row lookup tables) 0x141e21730
 // Builds the size-to-row and row-to-size lookup tables.
 void hkThreadMemory::initLookupTables()
 {

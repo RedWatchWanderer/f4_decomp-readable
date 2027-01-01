@@ -66,7 +66,7 @@ bool HUDCompassMarker_lambda_4b841932_operator_call(void* context, ManagedObject
 
 void BSGFxShaderFXTarget_SetToHUDColor(HUDCompassMarkerBase* object, uint8_t value);  // takes the object and the byte
 
-// src: reasoned name (one instance of a forwarding template). Calls 0x1420f1d40 with the object and its byte at +0xb0.
+// src: PDB 1.10.155 (name) (one instance of a forwarding template). Calls 0x1420f1d40 with the object and its byte at +0xb0.
 void HUDCompassMarkerBase::SetCompassMarkerColor()
 {
     BSGFxShaderFXTarget_SetToHUDColor(this, bShowHUDWarningColor);

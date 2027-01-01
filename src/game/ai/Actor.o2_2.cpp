@@ -802,7 +802,7 @@ struct BSPointerHandleSmartPointer {
     Actor* m_pObject;   // +0x00
 };
 
-// Tests whether the object may be used.  src: reasoned name
+// Tests whether the object may be used.  src: PDB 1.10.155 (name)
 bool IsCriminalValid(BSPointerHandleSmartPointer* aspCriminal)
 {
     Actor* pObject = aspCriminal->m_pObject;

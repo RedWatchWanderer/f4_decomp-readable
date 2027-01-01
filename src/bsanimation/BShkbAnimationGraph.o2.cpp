@@ -6790,7 +6790,7 @@ struct BSTObjectArena {
 };
 
 // Returns the start iterator of a chunked pointer queue, stepping across full pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 Iter BSTObjectArena::Begin() const {
     return (pCurrHeadPos == pCurrAddPos)
         ? Iter(EndPtr(), NULL)
@@ -7617,7 +7617,7 @@ struct BSTObjectArena {
 };
 
 // Destroys queued string entries and optionally releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -7698,7 +7698,7 @@ struct BSTObjectArena {
 };
 
 // Destroys queued string pairs and optionally frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -7777,7 +7777,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining 144-byte items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -7856,7 +7856,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining 16-byte items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -7990,7 +7990,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining string-pair items and recycles or frees active pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) { pCurrHeadPos->~Item(); ++pCurrHeadPos; if (pCurrHeadPos >= &pHead->cBuffer[32]) PopFront(abFreeMemory); --Size; }
     while (pHead != NULL) { PopFront(abFreeMemory); }
@@ -8051,7 +8051,7 @@ struct BSTObjectArena {
 };
 
 // Destroys queued 32-byte string entries and optionally frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -8132,7 +8132,7 @@ struct BSTObjectArena {
 };
 
 // Destroys queued 40-byte string pairs and optionally frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -8211,7 +8211,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining 160-byte items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -8290,7 +8290,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining 112-byte items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -8373,7 +8373,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining string-pair items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -8424,7 +8424,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and recycles or frees active pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) { pCurrHeadPos->~Item(); ++pCurrHeadPos; if (pCurrHeadPos >= &pHead->cBuffer[32]) PopFront(abFreeMemory); --Size; }
     while (pHead != NULL) { PopFront(abFreeMemory); }
@@ -8522,7 +8522,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining string-pair items and recycles or frees active pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) { pCurrHeadPos->~Item(); ++pCurrHeadPos; if (pCurrHeadPos >= &pHead->cBuffer[32]) PopFront(abFreeMemory); --Size; }
     while (pHead != NULL) { PopFront(abFreeMemory); }
@@ -8583,7 +8583,7 @@ struct BSTObjectArena {
 };
 
 // Destroys queued string items and optionally frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();

@@ -1611,7 +1611,7 @@ extern "C" IdArray* BGSScene_GetActorProgressionFlags(void* owner);
 
 // Finds the key's position in the id array, then reads the two flag bits that
 // belong to the slot and returns 1 for the first set bit, 2 for the second, or
-// 0 when neither is set.  src: reasoned name
+// 0 when neither is set.  src: PDB 1.10.155 (name)
 uint32_t BGSScene::GetSceneProgressionType(uint32_t aiAliasID, uint32_t aeAction)
 {
     void* owner = pTemplateScene;
@@ -2517,7 +2517,7 @@ struct BGSScene_SetCurrentActionCompleteFunctor {
 extern "C" int32_t BGSScene_SetCurrentActionCompleteFunctor_operator_call(BGSScene_SetCurrentActionCompleteFunctor* pContext, void* pElement);
 
 // Visits the elements until one of them stops the walk.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BGSScene::SetCurrentActionComplete(TESObjectREFR* apRef, int32_t aeType)
 {
     BGSScene_SetCurrentActionCompleteFunctor func;

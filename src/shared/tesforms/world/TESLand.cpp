@@ -791,7 +791,7 @@ struct Record
 };
 
 // Reads the record and marks the object as updated.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void TESObjectLAND::AssignTexture(void* aCoord, TESLandTexture* apTexture)
 {
     Record coordData;
@@ -3823,7 +3823,7 @@ void TESObjectLAND::RemoveTextureFromArrays(unsigned char acBlock, unsigned shor
 
 // @f4 0x1403a9200  shared/tesforms/world/TESLand.cpp:144
 namespace ns_UpdateGrassVisibility {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void TESObjectCELL_ShowGrass(void* apThis);
 

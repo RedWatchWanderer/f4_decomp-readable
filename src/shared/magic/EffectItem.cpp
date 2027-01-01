@@ -526,7 +526,7 @@ public:
 };
 extern void EffectItem_RecalculateRawCost(EffectItem* effect);
 
-// src: reasoned name; updates the effect parameter when the base effect permits it.
+// src: PDB 1.10.155 (name); updates the effect parameter when the base effect permits it.
 bool EffectItem::SetMagnitude(float afMagnitude)
 {
     if (!pEffectSetting->HasNoMagnitude() && afMagnitude >= 0.0f) {
@@ -583,7 +583,7 @@ public:
 };
 extern void EffectItem_RecalculateRawCost(EffectItem* effect);
 
-// src: reasoned name; updates the effect parameter when the base effect permits it.
+// src: PDB 1.10.155 (name); updates the effect parameter when the base effect permits it.
 bool EffectItem::SetArea(int32_t aiArea)
 {
     if (!pEffectSetting->HasNoArea() && aiArea >= 0) {
@@ -640,7 +640,7 @@ public:
 };
 extern void EffectItem_RecalculateRawCost(EffectItem* effect);
 
-// src: reasoned name; updates the effect parameter when the base effect permits it.
+// src: PDB 1.10.155 (name); updates the effect parameter when the base effect permits it.
 bool EffectItem::SetDuration(int32_t aiDuration)
 {
     if (!pEffectSetting->HasNoDuration() && aiDuration >= 0) {

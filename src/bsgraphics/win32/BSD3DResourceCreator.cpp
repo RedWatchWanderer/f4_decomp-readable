@@ -3988,7 +3988,7 @@ namespace ns_WaitPresentBarrier {
 extern "C" volatile uint32_t BSGraphics_PresentBarrier;
 extern "C" __declspec(dllimport) void Sleep(uint32_t milliseconds);
 
-// src: reasoned name — waits for the global flag to clear.
+// src: PDB 1.10.155 (name) — waits for the global flag to clear.
 void WaitPresentBarrier()
 {
     while (BSGraphics_PresentBarrier)
@@ -8355,7 +8355,7 @@ struct D3DBufferHeap {
 extern "C" void BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_FreeAccess_Insert(ScatterTree* tree, StoreBlock* node, StoreBlock** found);
 
 // Adds an entry to its bucket, or to the overflow tree when its key has no
-// direct bucket.  src: reasoned name
+// direct bucket.  src: PDB 1.10.155 (name)
 void D3DBufferHeap::InsertFreeBlock(StoreBlock* node)
 {
     uint32_t list = ((node->Size >> 8) & 0x1FFFFF) - 1;

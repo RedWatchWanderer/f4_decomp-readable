@@ -112,7 +112,7 @@ struct BSTaskThread {
     void SignalTask();
 };
 
-// src: Windows imports (GetCurrentThreadId, SetEvent); wakes the thread unless called from it. Name unknown.
+// src: Windows imports (GetCurrentThreadId, SetEvent); wakes the thread unless called from it.
 void BSTaskThread::SignalTask()
 {
     if (GetCurrentThreadId() != m_ThreadID) {
@@ -244,7 +244,7 @@ struct BSTaskThread {
     void WaitTask(unsigned int milliseconds) const;
 };
 
-// src: Windows import (WaitForSingleObjectEx); waits on the thread handle, not alertable. Name unknown.
+// src: Windows import (WaitForSingleObjectEx); waits on the thread handle, not alertable.
 void BSTaskThread::WaitTask(unsigned int aTimeoutMS) const
 {
     WaitForSingleObjectEx(TaskEvent, aTimeoutMS, 0);
@@ -1330,7 +1330,7 @@ struct IOManager {
     void UnregisterAllResourceDB();
 };
 
-// src: reasoned; clears the count when there is a buffer. Name unknown.
+// src: reasoned; clears the count when there is a buffer.
 void IOManager::UnregisterAllResourceDB()
 {
     if (ResourceDBA_pBuffer) {

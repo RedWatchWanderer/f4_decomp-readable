@@ -1378,7 +1378,7 @@ struct BSCompoundFrustum {
 
 extern "C" void BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_SetSize(BSCompoundFrustum_FunctionOp** dataSlot, uint32_t newCapacity);
 
-// Consumes a balanced type run from the front or pushes a new run start.  src: reasoned name
+// Consumes a balanced type run from the front or pushes a new run start.  src: PDB 1.10.155 (name)
 void BSCompoundFrustum::MakeIntoIntersection()
 {
     BSCompoundFrustum_FunctionOp* data = kFunctionOperators_pBuffer;

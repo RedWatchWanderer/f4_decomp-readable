@@ -3331,7 +3331,7 @@ struct TESObjectWEAP
 };
 
 // Picks the value and divides it by the matching scale.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 float TESObjectWEAP::GetFireTime(InstanceData* apData)
 {
     float v = TESObjectWEAP_fDefaultFireSeconds;

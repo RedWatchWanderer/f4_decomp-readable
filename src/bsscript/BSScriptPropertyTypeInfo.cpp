@@ -132,7 +132,7 @@ public:
 
 // A property getter declares no parameters, so the caller's slots are filled
 // with the shared empty name and an unset value and nothing is reported.
-// src: reasoned name (the setter twin's slot reports its single argument)
+// src: PDB 1.10.155 (name) (the setter twin's slot reports its single argument)
 void AutoPropGetFunction::GetParam(uint32_t index, BSFixedString& arsParamName, TypeInfo* arkParamType) const
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {

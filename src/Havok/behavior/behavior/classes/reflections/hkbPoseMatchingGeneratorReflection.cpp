@@ -31,7 +31,7 @@ void finishLoadedObjecthkbPoseMatchingGenerator(uint64_t *p)
 
 // @f4 0x1418d14e0  Havok/behavior/behavior/classes/reflections/hkbPoseMatchingGeneratorReflection.cpp:293
 namespace ns_cleanupLoadedObjecthkbPoseMatchingGenerator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbPoseMatchingGenerator;
 

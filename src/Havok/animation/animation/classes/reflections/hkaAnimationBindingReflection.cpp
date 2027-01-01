@@ -5,7 +5,7 @@
 #include <stdint.h>
 
 // @f4 0x1418b8c20  Havok/animation/animation/classes/reflections/hkaAnimationBindingReflection.cpp:110
-// Same code as 0x141df8ec0 (matched). Original name unknown.
+// Same code as 0x141df8ec0 (matched).
 
 uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthkaAnimationBinding(uint64_t p)
 
 // @f4 0x1418b8c50  Havok/animation/animation/classes/reflections/hkaAnimationBindingReflection.cpp:116
 namespace ns_cleanupLoadedObjecthkaAnimationBinding {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkaAnimationBinding;
 

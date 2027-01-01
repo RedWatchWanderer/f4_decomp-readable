@@ -93,7 +93,7 @@ public:
     void UpdateData();
 };
 
-// src: reasoned name (the pure virtual slot 2 of PipboySubMenu that every page overrides to refill its data object)
+// src: PDB 1.10.155 (name) (the pure virtual slot 2 of PipboySubMenu that every page overrides to refill its data object)
 // Rebuilds the RadioList array of the page's data object from the known radio stations.
 void PipboyRadioMenu::UpdateData()
 {

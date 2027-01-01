@@ -745,7 +745,7 @@ struct StatsEventList {
 
 void* BSTArray_ConditionalRemove_lambda_ef217828(void* list, void** item, bool flag);
 
-// src: reasoned; passes the address of its second argument to BSTArray_ConditionalRemove_lambda_ef217828 for the list at +8. Name unknown.
+// src: reasoned; passes the address of its second argument to BSTArray_ConditionalRemove_lambda_ef217828 for the list at +8.
 void StatsEventList::Unregister(void* aspObject)
 {
     void* local = aspObject;
@@ -771,7 +771,7 @@ struct StatsEventList {
     void DispatchEvents(void* first, int second, void* third);
 };
 
-// src: reasoned; adds an item built from the three values to the +8 list. Name unknown.
+// src: reasoned; adds an item built from the three values to the +8 list.
 void StatsEventList::DispatchEvents(void* aStat, int aValue, void* arVM)
 {
     BSTArray_ConditionalRemove_lambda_1c5c8b85(Objects_pBuffer, Item(aStat, aValue, arVM), true);

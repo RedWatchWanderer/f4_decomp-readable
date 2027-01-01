@@ -339,7 +339,7 @@ struct InventoryUserUIInterfaceEntry {
     bool GetIsFavorite();
 };
 
-// Invokes the handler on the first word.  src: reasoned name
+// Invokes the handler on the first word.  src: PDB 1.10.155 (name)
 bool InventoryUserUIInterfaceEntry::GetIsFavorite()
 {
     bool result = false;
@@ -1005,7 +1005,7 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // the default value
 
 void BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Clear(void* part, bool flag);  // works on the part
 
-// src: reasoned name. Resets the value, works on the part at +0x60 with true and sets the flag at +0x78.
+// src: PDB 1.10.155 (name). Resets the value, works on the part at +0x60 with true and sets the flag at +0x78.
 void InventoryUserUIInterface::Reset()
 {
     hInventoryRef = BSUntypedPointerHandle_21_5_hNull;

@@ -1093,7 +1093,7 @@ struct TESObjectARMA {
 // The follow-up call.  src: traced callee
 extern "C" void TESObjectARMA_UpdateBipedFacebonesModel(void* pSelf, int index, bool bFlag);
 
-// Applies the element handler and then the follow-up.  src: reasoned name
+// Applies the element handler and then the follow-up.  src: PDB 1.10.155 (name)
 void TESObjectARMA::SetBipedModel(int aeSex, void* apModelName)
 {
     BGSModelMaterialSwap* pElement = &m_elements[aeSex];

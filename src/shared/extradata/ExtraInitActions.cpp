@@ -278,7 +278,7 @@ struct ExtraInitActions {
     void Prepend(InitActionI** aAction);
 };
 
-// Moves the pointer in and releases the replaced one.  src: reasoned name
+// Moves the pointer in and releases the replaced one.  src: PDB 1.10.155 (name)
 void ExtraInitActions::Prepend(InitActionI** aAction)
 {
     InitActionI* v = *aAction;

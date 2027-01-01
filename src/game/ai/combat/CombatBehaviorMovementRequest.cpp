@@ -285,7 +285,7 @@ struct CombatBehaviorContextMovementRequest {
 extern "C" void CombatStaticBlackboard_LoadGame_CombatBehaviorContextMovementRequest(CombatBehaviorContextMovementRequest* self);
 extern "C" void* CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(void* arg);
 
-// Rebinds the owner's reference-counted object.  src: reasoned name
+// Rebinds the owner's reference-counted object.  src: PDB 1.10.155 (name)
 void CombatBehaviorContextMovementRequest::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     CombatStaticBlackboard_LoadGame_CombatBehaviorContextMovementRequest(this);
@@ -1995,7 +1995,7 @@ struct CombatBehaviorStack {
     void Deallocate();
 };
 
-// src: reasoned name (one instance of a stack pop template). Destroys the top 0x18-byte element and pops it.
+// src: PDB 1.10.155 (name) (one instance of a stack pop template). Destroys the top 0x18-byte element and pops it.
 void CombatBehaviorStack::Deallocate()
 {
     reinterpret_cast<StackElement*>(pBuffer + (uiSize - 0x18))->CombatBehaviorAcquireResource_dtor();
@@ -2069,7 +2069,7 @@ struct ObjectStackEntry {
     NiRefObject* object;  // 00
 };
 
-// src: reasoned name (one instance of a template). Destroys the top 0x8-byte entry, which releases the object it
+// src: PDB 1.10.155 (name) (one instance of a template). Destroys the top 0x8-byte entry, which releases the object it
 // holds, then pops it.
 void CombatBehaviorStack::Deallocate()
 {
@@ -2090,7 +2090,7 @@ struct CombatBehaviorStack {
 
 void CombatBehaviorWaitForMovementRequest_scalar_deleting_dtor(void* entry, uint32_t unk);  // destroys one 0x8-byte entry
 
-// src: reasoned name (one instance of a template). Destroys the top 0x8-byte entry and pops it.
+// src: PDB 1.10.155 (name) (one instance of a template). Destroys the top 0x8-byte entry and pops it.
 void CombatBehaviorStack::Deallocate()
 {
     CombatBehaviorWaitForMovementRequest_scalar_deleting_dtor(pBuffer + (uiSize - 0x8), 0);
@@ -4778,7 +4778,7 @@ struct CombatBlackboardMemberBase {
     void* Name;  // 8
 };
 
-// src: reasoned name (one instance of a comparison template). Whether the object's pointer at +0x8 is the one
+// src: PDB 1.10.155 (name) (one instance of a comparison template). Whether the object's pointer at +0x8 is the one
 // the handle holds.
 bool FindCombatBlackboardMember(const CombatBlackboardMemberBase* apMember, const BSFixedString* arName)
 {
@@ -4822,7 +4822,7 @@ extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread; 
 void CombatBehaviorThread_SetFailed(ThreadState* state, bool flag);  // the first step
 void CombatBehaviorThread_Ascend(ThreadState* state);  // the second step
 
-// src: reasoned name (one instance of a template). Runs both steps on this thread's state object, the first with
+// src: PDB 1.10.155 (name) (one instance of a template). Runs both steps on this thread's state object, the first with
 // the flag.
 void CombatBehaviorAccessors::Finish(bool flag)
 {

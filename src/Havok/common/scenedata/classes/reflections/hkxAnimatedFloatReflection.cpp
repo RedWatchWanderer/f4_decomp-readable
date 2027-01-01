@@ -10,7 +10,7 @@
 
 // @f4 0x141ab9340  Havok/common/scenedata/classes/reflections/hkxAnimatedFloatReflection.cpp:71
 namespace ns_finishLoadedObjecthkxAnimatedFloat {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkxAnimatedFloat_vftable;
 
@@ -25,7 +25,7 @@ void finishLoadedObjecthkxAnimatedFloat(void* p)
 
 // @f4 0x141ab9360  Havok/common/scenedata/classes/reflections/hkxAnimatedFloatReflection.cpp:77
 namespace ns_cleanupLoadedObjecthkxAnimatedFloat {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkxAnimatedFloat;
 

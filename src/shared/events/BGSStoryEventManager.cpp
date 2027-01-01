@@ -339,7 +339,7 @@ struct BGSStoryEventManager {
     BGSRegisteredStoryEvent* GetEventData(uint32_t index);
 };
 
-// BGSStoryEventManager_GetEventData: returns the address of the record at an index.  src: reasoned name (placeholder kept)
+// BGSStoryEventManager_GetEventData: returns the address of the record at an index.  src: PDB 1.10.155 (name)
 BGSRegisteredStoryEvent* BGSStoryEventManager::GetEventData(uint32_t auiIndex)
 {
     return &RegisteredEventArray_pBuffer[auiIndex];

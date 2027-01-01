@@ -955,7 +955,7 @@ struct MemoryHeapMH {
 };
 
 // Runs one request through the owner's handler, passing a scratch buffer.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void MemoryHeapMH::allocMem(void* parentInfo, void* thisPtr, void* size,
                    void* info, bool globalLocked)
 {

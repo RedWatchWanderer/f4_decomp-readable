@@ -565,7 +565,7 @@ struct BSPathingStreamRead
 extern "C" void BSTArray_SetSize_BSPathingDoor(BSTArray* dest, uint32_t count);
 extern "C" void BSTPathingFactoryManager_Read_BSPathingDoor(BSPathingStreamRead* self, void** item);
 
-// Copies every entry of the source into the destination list.  src: reasoned name
+// Copies every entry of the source into the destination list.  src: PDB 1.10.155 (name)
 bool BSPathingStreamRead::Read(BSTArray* arRetVal)
 {
     uint32_t count;

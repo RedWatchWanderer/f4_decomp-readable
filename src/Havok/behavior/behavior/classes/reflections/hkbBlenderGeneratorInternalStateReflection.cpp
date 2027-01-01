@@ -8,7 +8,7 @@
 
 // @f4 0x141de04d0  Havok/behavior/behavior/classes/reflections/hkbBlenderGeneratorInternalStateReflection.cpp:76
 namespace ns_finishLoadedObjecthkbBlenderGeneratorInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbBlenderGeneratorInternalState_vftable;
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkbBlenderGeneratorInternalState(void* p)
 
 // @f4 0x141de04f0  Havok/behavior/behavior/classes/reflections/hkbBlenderGeneratorInternalStateReflection.cpp:82
 namespace ns_cleanupLoadedObjecthkbBlenderGeneratorInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbBlenderGeneratorInternalState;
 

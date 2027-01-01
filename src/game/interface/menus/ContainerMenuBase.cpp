@@ -3264,7 +3264,7 @@ void BSFixedString_ctor_char(void* string, const char* text);
 void atexit_atonexit(void* destructor);
 void BSFixedString_operator_assign(void* destination, void* source);
 
-// Assigns the shared static name to the owner's field.  src: reasoned name
+// Assigns the shared static name to the owner's field.  src: PDB 1.10.155 (name)
 void Inventory3DManager::ClearInterface3DRenderer()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {

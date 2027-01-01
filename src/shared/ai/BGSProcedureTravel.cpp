@@ -1402,7 +1402,7 @@ inline bool ProcessLevelFromPackage(const ActorPackage* package)
     return (package->iModifiedPackageFlag >> 13) & 1;
 }
 
-// src: reasoned name (a capturing visitor over actors; the real name is not known yet).
+// src: PDB 1.10.155 (name) (a capturing visitor over actors).
 // Updates an actor's process level (the player excepted): from its distance against the fixed limit when the process
 // uses it, from the package when the package sets it, or from its distance against the given radius (and four times
 // that) otherwise.

@@ -12642,13 +12642,13 @@ class CombatBehaviorStack
 public:
     void CheckBuffer(uint32_t auiSize);
 
-    // Address of the value stored at auiOffset.  src: reasoned name
+    // Address of the value stored at auiOffset.  src: PDB 1.10.155 (name)
     void* GetData(uint32_t auiOffset) const { return pBuffer + auiOffset; }
     // A value slot on a stack: the stack and the slot's offset.  src: reasoned name
     struct Handle
     {
         Handle(CombatBehaviorStack* apStack, uint32_t auiOffset) : pStack(apStack), uiOffset(auiOffset) {}
-        // Address of the slot (0 without a stack).  src: reasoned name
+        // Address of the slot (0 without a stack).  src: PDB 1.10.155 (name)
         void* GetData() const
         {
             void* pdata = 0;

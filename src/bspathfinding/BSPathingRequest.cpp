@@ -1121,7 +1121,7 @@ static inline Elem& Last(BSPathingRequest* self)
     return self->OptionalStartArray_pBuffer[self->OptionalStartArray_iSize - 1];
 }
 
-// Appends a copy of a value and marks the new element.  src: reasoned name
+// Appends a copy of a value and marks the new element.  src: PDB 1.10.155 (name)
 void BSPathingRequest::AddOptionalStart(const void* aLocation, bool abUseInitialHeading, float afInitialPathHeading, bool aStartsMovingC)
 {
     BSTArray_BSPathingStart_BSTArrayHeapAllocator_Add_BSPathingRequest_2(&OptionalStartArray_pBuffer);

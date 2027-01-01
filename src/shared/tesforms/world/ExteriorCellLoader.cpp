@@ -1062,7 +1062,7 @@ struct ExteriorCellLoader
     void FinishLoadingAllQueuedCells();
 };
 
-// src: reasoned name — drains the queue until the two indices meet.
+// src: PDB 1.10.155 (name) — drains the queue until the two indices meet.
 void ExteriorCellLoader::FinishLoadingAllQueuedCells()
 {
     while ((QueuedCellMap_uiSize - QueuedCellMap_uiFree) != 0)
@@ -3486,7 +3486,7 @@ struct BSTObjectArena {
 };
 
 // Releases queued smart pointers and optionally frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();

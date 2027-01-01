@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 // @f4 0x141df1170  Havok/behavior/custom/classes/reflections/BSDistTriggerModifierReflection.cpp:141
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void BSDistTriggerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -15,7 +15,7 @@ void finishLoadedObjectBSDistTriggerModifier(void* apThis)
 
 // @f4 0x141df1190  Havok/behavior/custom/classes/reflections/BSDistTriggerModifierReflection.cpp:147
 namespace ns_cleanupLoadedObjectBSDistTriggerModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct BSDistTriggerModifier;
 

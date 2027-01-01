@@ -281,7 +281,7 @@ float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatSpecialAttackChanceMin_uValue_str;
 extern float fCombatSpecialAttackChanceMax_uValue_str;
 
-// src: reasoned name (passes the float at offset 0x6C of the object Actor_GetCombatStyle returns, with the two global limits
+// src: PDB 1.10.155 (name) (passes the float at offset 0x6C of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatSpecialAttackChanceMin_uValue_str and fCombatSpecialAttackChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcSpecialAttackChance(Actor* object)
 {

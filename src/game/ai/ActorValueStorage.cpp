@@ -668,7 +668,7 @@ struct WriteLockGuard
     }
 };
 
-// src: reasoned name — rebuilds a cache under the write lock.
+// src: PDB 1.10.155 (name) — rebuilds a cache under the write lock.
 void ActorValueStorage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     ThreadFlagGuard flag(0x65);

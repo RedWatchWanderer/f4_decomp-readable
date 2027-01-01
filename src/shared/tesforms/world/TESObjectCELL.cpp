@@ -5850,7 +5850,7 @@ extern "C" BGSListForm* ExtraDataList_GetLockList(void* p);
 extern "C" int BGSListForm_QSizeOfArray(BGSListForm* r);
 
 // Returns true unless the result is missing or the type is the special one.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool TESObjectCELL::GetHasLockList()
 {
     BGSListForm* r = ExtraDataList_GetLockList(spExtraList);
@@ -7562,7 +7562,7 @@ struct TESObjectCELL {
 };
 
 // Selects the value for the target and applies it.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void TESObjectCELL::SetWaterType(TESWaterForm* apWater)
 {
     void* pdefwater = pDefaultWater;
@@ -13341,7 +13341,7 @@ struct TESObjectCELL
     void SetAllRefsLoaded();
 };
 
-// src: reasoned name (marks every reference of a cell as loaded)
+// src: PDB 1.10.155 (name) (marks every reference of a cell as loaded)
 void TESObjectCELL::SetAllRefsLoaded()
 {
     LOADED_CELL_DATA* pLoadedData = this->pLoadedData;
@@ -15127,7 +15127,7 @@ struct TESObjectCELL
 extern "C" void TESObjectCELL_CellRefLockEnter(void* pOwner);
 extern "C" void* ExtraDataList_GetPrimitive(void* pObject);
 
-// Processes the entries of type 0x41.  src: reasoned name
+// Processes the entries of type 0x41.  src: PDB 1.10.155 (name)
 void TESObjectCELL::DetachHavokForActors()
 {
     TESObjectCELL_CellRefLockEnter(this);

@@ -4513,7 +4513,7 @@ extern "C" uint8_t MemoryManager_Instance_uiinitFence[];
 extern "C" void MemoryManager_UpdateInitState(void* heap, void* info);
 extern "C" void* MemoryManager_Allocate(void* heap, uint32_t size, uint32_t flags, uint32_t align);
 
-// Allocates the record on first use and stores the argument.  src: reasoned name
+// Allocates the record on first use and stores the argument.  src: PDB 1.10.155 (name)
 void TESNPC::SetFacialHairColor(BGSColorForm* apCol)
 {
     if (pHeadRelatedData == NULL && apCol != NULL)
@@ -7567,7 +7567,7 @@ int32_t TESActorBase_GetSex(TESNPC* reference);                                 
 void BGSCharacterTint_Entries_SetEntryData(Entries* list, void* source, uint16_t unk1, float unk2, uint32_t unk3);  // fills the list
 void BGSCharacterTint_Entries_scalar_deleting_dtor(Entries* list, uint32_t flags);                                  // deletes the list
 
-// src: reasoned name (rebuilds a reference's list; the real name is not known yet).
+// src: PDB 1.10.155 (name) (rebuilds a reference's list).
 // When the owner has a holder for the reference's kind: makes the reference's list on first use, fills it from the
 // holder's first entry, and deletes it again when it stays empty.
 void TESNPC::SetTintingData(uint16_t ausID, float afValue, uint32_t auiColor)
@@ -11048,7 +11048,7 @@ struct Owner {
 
 extern "C" void BSVisit_TraverseScenegraphNodes_lambda_989850a1(Owner* self, uint32_t* value);
 
-// Looks up a value into a local scratch slot.  src: reasoned name
+// Looks up a value into a local scratch slot.  src: PDB 1.10.155 (name)
 void ResetFaceBones(Owner* apRoot)
 {
     uint32_t scaleBones;

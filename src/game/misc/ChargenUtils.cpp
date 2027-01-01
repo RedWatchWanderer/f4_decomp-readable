@@ -4750,7 +4750,7 @@ extern "C" void* BGSCharacterTint_Entries_GetEntryByID(void* pTable, uint16_t ui
 
 // The scale applied to the looked-up byte.  src: reasoned name
 
-// Returns the element's scaled value or its virtual fallback.  src: reasoned name
+// Returns the element's scaled value or its virtual fallback.  src: PDB 1.10.155 (name)
 float BGSChargenUtils::GetFacePartCustomizationEntryValue(uint32_t auiGroupIndex, uint32_t auiEntryIndex)
 {
     if (auiGroupIndex >= FacePartCustomizationGroupEntriesA_iSize ||

@@ -12,7 +12,7 @@
 
 // @f4 0x141ab8620  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedBoolReflection.cpp:71
 namespace ns_finishLoadedObjecthkxSparselyAnimatedBool {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkxSparselyAnimatedBool_vftable;
 
@@ -27,7 +27,7 @@ void finishLoadedObjecthkxSparselyAnimatedBool(void* p)
 
 // @f4 0x141ab8640  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedBoolReflection.cpp:77
 namespace ns_cleanupLoadedObjecthkxSparselyAnimatedBool {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkxSparselyAnimatedBool;
 

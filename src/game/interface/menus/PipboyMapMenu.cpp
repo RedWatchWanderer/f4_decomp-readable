@@ -422,7 +422,7 @@ struct PipboyMapMenu
 };
 
 // Releases the sub-record's object and marks the sub-record ready.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void PipboyMapMenu::ClearMapPageObj()
 {
     Value* sub = &MapPageObj;

@@ -735,7 +735,7 @@ public:
     BSReadWriteLock Lock;
 };
 
-// src: reasoned name (MovementPathManagerArbiter virtual slot 16; removes the agent's entry from the list)
+// src: PDB 1.10.155 (name) (MovementPathManagerArbiter virtual slot 16; removes the agent's entry from the list)
 bool MovementPathManagerArbiter::RemoveAgent(MovementAgent* const& aspAgent) throw()
 {
     BSWriteLocker locker(&Lock);

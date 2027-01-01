@@ -1930,7 +1930,7 @@ struct hknpWorld
 };
 
 // Rebuilds the sub-object and returns the masked flags.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 unsigned int hknpWorld::getBodyCapacity()
 {
     struct SubHandle { void* m_pSub; };

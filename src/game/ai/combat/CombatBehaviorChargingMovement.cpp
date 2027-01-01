@@ -195,7 +195,7 @@ extern "C" float AITimer_fTimer;
 // Finds the entry for a key, appending one when missing.  src: reasoned name
 extern "C" int32_t BSTArray_Add_CombatProblematicTargets(CombatProblematicTargets* self, const int32_t* key);
 
-// Accumulates delta into the value of the entry for key.  src: reasoned name
+// Accumulates delta into the value of the entry for key.  src: PDB 1.10.155 (name)
 void CombatProblematicTargets::Add(const layout::BSPointerHandle_TESObjectREFR* ahTarget, float delta)
 {
     uint32_t count = Targets_iSize;
@@ -1126,7 +1126,7 @@ struct CombatBehaviorContextChargingMovement {
 
 bool CombatBehaviorContextChargingMovement_QCanSideswipe(CombatBehaviorContextChargingMovement* check);  // the check
 
-// src: reasoned name. Whether the time is up and the check passes.
+// src: PDB 1.10.155 (name). Whether the time is up and the check passes.
 bool CombatBehaviorContextChargingMovement::QCanStartSideswipe()
 {
     return !(AllowSideswipe - AITimer_fTimer > 0.0f) && CombatBehaviorContextChargingMovement_QCanSideswipe(this);
@@ -1646,7 +1646,7 @@ extern float fCombatChargingProblematicTargetIgnoreSeconds_uValue_str;  // the r
 
 void CombatProblematicTargets_Add(void* tracker, const uint32_t* value, float rate);  // feeds the tracker
 
-// src: reasoned name. Feeds a copy of the value to the tracker at the usual rate and clears the pending flag.
+// src: PDB 1.10.155 (name). Feeds a copy of the value to the tracker at the usual rate and clears the pending flag.
 void CombatBehaviorContextChargingMovement::AddProblematicFlipThrowTarget(const layout::BSPointerHandle_TESObjectREFR* ahRef)
 {
     uint32_t copy = ahRef->iBits;
@@ -4854,7 +4854,7 @@ struct CombatPathingGoalPolicyCharge {
 void CombatPathingGoalPolicyFindTargetLocation_SaveGame(CombatPathingGoalPolicyCharge* record);  // the first step
 void CombatObjectT_Save_CombatObject(void* target, void* value);  // the call
 
-// src: reasoned name. Runs the first step, then calls 0x14108bbf0 on the target with the value at +0x30.
+// src: PDB 1.10.155 (name). Runs the first step, then calls 0x14108bbf0 on the target with the value at +0x30.
 void CombatPathingGoalPolicyCharge::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatPathingGoalPolicyFindTargetLocation_SaveGame(this);
@@ -5619,7 +5619,7 @@ struct CombatPathingSearchPolicyWithdraw {
 void CombatPathingSearchPolicyStandard_LoadGame(CombatPathingSearchPolicyWithdraw* object);  // the first step
 void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* data, uint32_t size, uint32_t count);  // writes the data
 
-// src: reasoned name (one instance of a save template). Runs the first step, then writes the 4-byte value.
+// src: PDB 1.10.155 (name) (one instance of a save template). Runs the first step, then writes the 4-byte value.
 void CombatPathingSearchPolicyWithdraw::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatPathingSearchPolicyStandard_LoadGame(this);
@@ -10697,7 +10697,7 @@ struct CombatBehaviorStack {
     void Deallocate();
 };
 
-// src: reasoned name (one instance of a stack pop template). Destroys the top 0x20-byte element and pops it.
+// src: PDB 1.10.155 (name) (one instance of a stack pop template). Destroys the top 0x20-byte element and pops it.
 void CombatBehaviorStack::Deallocate()
 {
     reinterpret_cast<StackElement*>(pBuffer + (uiSize - 0x20))->CombatBehaviorAdvance_dtor();
@@ -10758,7 +10758,7 @@ struct CombatBehaviorStack {
     void Deallocate();
 };
 
-// src: reasoned name (one instance of a stack pop template). Destroys the top 0x40-byte element and pops it.
+// src: PDB 1.10.155 (name) (one instance of a stack pop template). Destroys the top 0x40-byte element and pops it.
 void CombatBehaviorStack::Deallocate()
 {
     reinterpret_cast<StackElement*>(pBuffer + (uiSize - 0x40))->CombatBehaviorChargePast_dtor();
@@ -10853,7 +10853,7 @@ struct ObjectStackEntry {
     NiRefObject* object;  // 00
 };
 
-// src: reasoned name (one instance of a template). Destroys the top 0x18-byte entry, which releases the object it
+// src: PDB 1.10.155 (name) (one instance of a template). Destroys the top 0x18-byte entry, which releases the object it
 // holds, then pops it.
 void CombatBehaviorStack::Deallocate()
 {
@@ -10879,7 +10879,7 @@ struct CombatBehaviorStack {
     void Deallocate();
 };
 
-// src: reasoned name (one instance of a stack pop template). Destroys the top 0x40-byte element and pops it.
+// src: PDB 1.10.155 (name) (one instance of a stack pop template). Destroys the top 0x40-byte element and pops it.
 void CombatBehaviorStack::Deallocate()
 {
     reinterpret_cast<StackElement*>(pBuffer + (uiSize - 0x40))->CombatBehaviorFlipDynamicObject_dtor();
@@ -10904,7 +10904,7 @@ struct CombatBehaviorStack {
     void Deallocate();
 };
 
-// src: reasoned name (one instance of a stack pop template). Destroys the top 0x20-byte element and pops it.
+// src: PDB 1.10.155 (name) (one instance of a stack pop template). Destroys the top 0x20-byte element and pops it.
 void CombatBehaviorStack::Deallocate()
 {
     reinterpret_cast<StackElement*>(pBuffer + (uiSize - 0x20))->CombatBehaviorAdvance_dtor();
@@ -10929,7 +10929,7 @@ struct CombatBehaviorStack {
     void Deallocate();
 };
 
-// src: reasoned name (one instance of a stack pop template). Destroys the top 0x38-byte element and pops it.
+// src: PDB 1.10.155 (name) (one instance of a stack pop template). Destroys the top 0x38-byte element and pops it.
 void CombatBehaviorStack::Deallocate()
 {
     reinterpret_cast<StackElement*>(pBuffer + (uiSize - 0x38))->CombatBehaviorSideswipe_dtor();
@@ -10954,7 +10954,7 @@ struct CombatBehaviorStack {
     void Deallocate();
 };
 
-// src: reasoned name (one instance of a stack pop template). Destroys the top 0x18-byte element and pops it.
+// src: PDB 1.10.155 (name) (one instance of a stack pop template). Destroys the top 0x18-byte element and pops it.
 void CombatBehaviorStack::Deallocate()
 {
     reinterpret_cast<StackElement*>(pBuffer + (uiSize - 0x18))->CombatBehaviorSprintAway_dtor();
@@ -10995,7 +10995,7 @@ struct ObjectStackEntry {
     NiRefObject* object;  // 00
 };
 
-// src: reasoned name (one instance of a template). Destroys the top 0x8-byte entry, which releases the object it
+// src: PDB 1.10.155 (name) (one instance of a template). Destroys the top 0x8-byte entry, which releases the object it
 // holds, then pops it.
 void CombatBehaviorStack::Deallocate()
 {
@@ -11021,7 +11021,7 @@ struct CombatBehaviorStack {
     void Deallocate();
 };
 
-// src: reasoned name (one instance of a stack pop template). Destroys the top 0x30-byte element and pops it.
+// src: PDB 1.10.155 (name) (one instance of a stack pop template). Destroys the top 0x30-byte element and pops it.
 void CombatBehaviorStack::Deallocate()
 {
     reinterpret_cast<StackElement*>(pBuffer + (uiSize - 0x30))->CombatBehaviorWithdraw_dtor();

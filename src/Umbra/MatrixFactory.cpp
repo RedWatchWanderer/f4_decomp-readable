@@ -236,7 +236,7 @@ namespace Umbra
         static Matrix4x4 ortho(float left, float right, float bottom, float top, float zNear, float zFar);
     };
 
-    // src: reasoned name (Umbra::MatrixFactory sibling of frustumLH at 0x1428f9170 and rotateX at 0x1428fb2d0)
+    // src: PDB 1.10.155 (name) (Umbra::MatrixFactory sibling of frustumLH at 0x1428f9170 and rotateX at 0x1428fb2d0)
     Matrix4x4 MatrixFactory::ortho(float left, float right, float bottom, float top, float zNear, float zFar)
     {
         Matrix4x4 result;

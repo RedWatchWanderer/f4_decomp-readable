@@ -690,7 +690,7 @@ enum COMPONENT_ID
     COMPONENT_ID_CCUS = 0x53554343   // the sound of using it for crafting
 };
 
-// src: reasoned name (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
+// src: PDB 1.10.155 (name) (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
 // Returns the component with the given id of an ingestible, or null.
 BaseFormComponent* GetComponentsALCH(TESForm* apForm, unsigned int auiType)
 {

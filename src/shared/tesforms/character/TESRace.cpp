@@ -1722,7 +1722,7 @@ __forceinline void* L31C0Allocate(size_t size)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-// src: reasoned name (adds an item to a kind's list; the real name is not known yet).
+// src: PDB 1.10.155 (name) (adds an item to a kind's list).
 // Makes the kind's holder and its item list on first use, then appends the item.
 void TESRace::AddAvailableHairColor(int32_t aeSex, BGSColorForm* apColor)
 {
@@ -2030,7 +2030,7 @@ inline bool P3780Bit(uint32_t flags, int bit)
     return (flags >> bit) & 1;
 }
 
-// src: reasoned name (rebuilds the model names; the real name is not known yet).
+// src: PDB 1.10.155 (name) (rebuilds the model names).
 // For each of the two models (the first for both when flag 9 is set): splits its path and stores the name built
 // from the parts in the object's names at +0x348.
 void TESRace::InitializeRootBehaviorGraphNames()
@@ -2871,7 +2871,7 @@ struct TESRace {
     bool QCanUseWeapons();
 };
 
-// Tells whether any of the low selection bits is set.  src: reasoned name
+// Tells whether any of the low selection bits is set.  src: PDB 1.10.155 (name)
 bool TESRace::QCanUseWeapons()
 {
     return (uiValidEquipTypes & 0x1fe) > 0;
@@ -4543,7 +4543,7 @@ struct TESRace
 };
 
 // Checks whether the sub-object accepts the singleton's value.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool TESRace::GetIsVampire()
 {
     BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();

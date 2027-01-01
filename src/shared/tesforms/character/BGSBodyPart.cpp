@@ -444,7 +444,7 @@ struct BGSBodyPart
     void ClearData();
 };
 
-// Calls the sub-object's slot and clears two pointers.  src: reasoned name
+// Calls the sub-object's slot and clears two pointers.  src: PDB 1.10.155 (name)
 void BGSBodyPart::ClearData()
 {
     ExplosionSpecialDebris.m_pVtable->slot3(&ExplosionSpecialDebris);
@@ -578,7 +578,7 @@ struct ValueRef {
 // Runs the operation on the object with the value.  src: traced callee
 extern "C" void BSVisit_TraverseScenegraphGeometries_lambda_85893f47(void* pObject, ValueRef* pRef);
 
-// Runs the operation when the object is present.  src: reasoned name
+// Runs the operation when the object is present.  src: PDB 1.10.155 (name)
 void BGSBodyPart::HideOnCrippleGeometry(uint32_t auIndex, NiAVObject* apObj)
 {
     if (apObj == NULL)

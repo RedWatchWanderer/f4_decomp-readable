@@ -186,7 +186,7 @@ void BSThread_SetThreadPriority(PathManagerImpl* self, int priority);
 
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* handle);
 
-// Starts the pathing server thread and resets its work state.  src: reasoned name
+// Starts the pathing server thread and resets its work state.  src: PDB 1.10.155 (name)
 bool PathManagerImpl::Initialize()
 {
     BSThread_Initialize(this, 0x10000, "Pathing Server");

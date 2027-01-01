@@ -2612,7 +2612,7 @@ void SystemUtilitySaveDataEventCallback(int32_t aeSaveDataEvent)
 }   // namespace ns_SystemUtilitySaveDataEventCallback
 
 // @f4 0x140d40170  game/misc/Main.cpp:2378
-// Same code as 0x1416dcfd0 (matched). Original name unknown.
+// Same code as 0x1416dcfd0 (matched).
 int SystemUtilityDialogIdleCallback()
 {
     return BSMsgDialogSystemUtility::USER_RESPONSE_NONE;
@@ -2779,7 +2779,7 @@ bool InitCopyProtection()
 }   // namespace ns_InitCopyProtection
 
 // @f4 0x140d40c00  game/misc/Main.cpp:3064
-// Same code as 0x142302720 (matched). Original name unknown.
+// Same code as 0x142302720 (matched).
 int NoWin32FaultHandler(void* self) { return 1; }
 
 // @f4 0x140d40c10  game/misc/Main.cpp:3069
@@ -8032,7 +8032,7 @@ struct BSTObjectArena {
 };
 
 // Drains remaining uint32 items and releases all active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         Page* cur = pHead;

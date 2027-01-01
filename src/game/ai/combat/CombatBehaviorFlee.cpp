@@ -1088,7 +1088,7 @@ bool CombatPathingGoalPolicyFlee::IsGoal(const CombatNavmeshSearchNode& arNode)
 // @f4 0x14113edd0  game/ai/combat/CombatBehaviorFlee.cpp:771
 namespace ns_GetPlayer {
 class TESObjectREFR;
-// Same code as 0x140043c10 (matched). Original name unknown.
+// Same code as 0x140043c10 (matched).
 
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
@@ -4010,7 +4010,7 @@ struct CombatBehaviorStack {
     void Deallocate();
 };
 
-// src: reasoned name (one instance of a stack pop template). Destroys the top 0x28-byte element and pops it.
+// src: PDB 1.10.155 (name) (one instance of a stack pop template). Destroys the top 0x28-byte element and pops it.
 void CombatBehaviorStack::Deallocate()
 {
     reinterpret_cast<StackElement*>(pBuffer + (uiSize - 0x28))->CombatBehaviorFleeToCover_dtor();

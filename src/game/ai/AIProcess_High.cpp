@@ -3244,7 +3244,7 @@ struct AIProcess
 extern "C" void BGSAnimationSystemUtils_ReleaseSubGraph(void* aObject, void* aPoint, bool aFlag);
 
 // Applies the two requested attachment points.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void AIProcess::ReleaseFurnitureSubGraphs(void* arActor, bool aReleaseLoading, bool aReleaseCurrent)
 {
     MiddleHighProcessData* target = pMiddleHigh;
@@ -5237,7 +5237,7 @@ struct AIProcess
     DialogueItem* GetGreetingInfo();
 };
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 DialogueItem* AIProcess::GetGreetingInfo()
 {
     HighProcessData* node = pHigh;
@@ -16950,7 +16950,7 @@ struct ValueTarget
     uint32_t m_uiField2C0;  // 0x2c0
 };
 
-// src: reasoned name — copies the global float's bit pattern into the target word.
+// src: PDB 1.10.155 (name) — copies the global float's bit pattern into the target word.
 void AIProcess::ResetBumpTimer()
 {
     ValueTarget* target = (ValueTarget*)pHigh;

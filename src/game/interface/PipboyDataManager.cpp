@@ -410,7 +410,7 @@ extern "C" void UI_EndMenuStateChange(void* manager);
 extern "C" void PipboyStatusData_Update(void* object);
 extern "C" void PipboyThrottleManager_Update(void* object);
 
-// Tears down the eleven slots and the owned subsystems.  src: reasoned name
+// Tears down the eleven slots and the owned subsystems.  src: PDB 1.10.155 (name)
 void PipboyDataManager::Update()
 {
     for (int i = 0; i < 11; ++i)

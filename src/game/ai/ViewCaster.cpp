@@ -1900,7 +1900,7 @@ uint32_t ViewCaster_lambda_f4ea12b0_operator_call(VisitedItem* const& item)
 // @f4 0x1409e2330  game/ai/ViewCaster.cpp:231
 bool TESContainer_ContainerCanHoldForm(void* object);  // the test
 
-// src: reasoned name. True when the first object passes 0x14014f2a0 and the second does not.
+// src: PDB 1.10.155 (name). True when the first object passes 0x14014f2a0 and the second does not.
 bool IsPreferrablePickTarget(void* apRef1, void* apRef2)
 {
     if (TESContainer_ContainerCanHoldForm(apRef1) && !TESContainer_ContainerCanHoldForm(apRef2)) {

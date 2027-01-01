@@ -9,7 +9,7 @@
 
 // @f4 0x141e08700  Havok/physics/physics/classes/reflections/hknpVehicleDefaultEngineReflection.cpp:76
 namespace ns_finishLoadedObjecthknpVehicleDefaultEngine {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hknpVehicleDefaultEngine_vftable;
 
@@ -24,7 +24,7 @@ void finishLoadedObjecthknpVehicleDefaultEngine(void* p)
 
 // @f4 0x141e08720  Havok/physics/physics/classes/reflections/hknpVehicleDefaultEngineReflection.cpp:82
 namespace ns_cleanupLoadedObjecthknpVehicleDefaultEngine {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpVehicleDefaultEngine;
 

@@ -17,7 +17,7 @@ void cleanupLoadedObjecthclVolumeConstraintApplyData()
 
 // @f4 0x141e04b40  Havok/cloth/cloth/classes/reflections/hclVolumeConstraintReflection.cpp:172
 namespace ns_cleanupLoadedObjecthclVolumeConstraint {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclVolumeConstraint;
 

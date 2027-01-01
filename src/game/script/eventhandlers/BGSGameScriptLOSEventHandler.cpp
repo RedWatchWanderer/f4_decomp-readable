@@ -3804,7 +3804,7 @@ struct LOSDirectEventData {
     void ChangeNodes(void* pFirst, void* pSecond);
 };
 
-// Copies the two fixed strings into the object.  src: reasoned name
+// Copies the two fixed strings into the object.  src: PDB 1.10.155 (name)
 //
 // The second source is saved in rdi across the first assignment, and the
 // second assignment becomes the tail `lea rcx,[rbx+0x38]; mov rdx,rdi; jmp`.

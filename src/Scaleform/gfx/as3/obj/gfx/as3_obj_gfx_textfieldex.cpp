@@ -14450,7 +14450,7 @@ static inline void Release(Scaleform_GFx_ASStringNode* object)
         Scaleform_GFx_ASStringNode_ReleaseNode(object);
 }
 
-// Points the destination at the first object of the owner's table.  src: reasoned name
+// Points the destination at the first object of the owner's table.  src: PDB 1.10.155 (name)
 void SystemEx::describeType(Scaleform_GFx_ASStringNode** result)
 {
     Scaleform_GFx_ASStringNode* temp;

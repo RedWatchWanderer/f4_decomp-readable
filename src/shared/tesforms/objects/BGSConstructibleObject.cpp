@@ -1261,7 +1261,7 @@ struct BGSConstructibleObject
     bool PlayerPassesConditions();
 };
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool BGSConstructibleObject::PlayerPassesConditions()
 {
     if (Conditions)

@@ -160,7 +160,7 @@ struct CameraCollisionRig {
     void Destroy();
 };
 
-// src: reasoned name (one instance of a template). Deletes the held object when there is one and forgets it.
+// src: PDB 1.10.155 (name) (one instance of a template). Deletes the held object when there is one and forgets it.
 void CameraCollisionRig::Destroy()
 {
     if (pImpl) {
@@ -255,7 +255,7 @@ struct CameraCollisionRig {
     void Reset();
 };
 
-// src: reasoned name. Restarts the held object's stamps at now with a rate of one.
+// src: PDB 1.10.155 (name). Restarts the held object's stamps at now with a rate of one.
 void CameraCollisionRig::Reset()
 {
     CameraCollisionRigImpl* object = pImpl;

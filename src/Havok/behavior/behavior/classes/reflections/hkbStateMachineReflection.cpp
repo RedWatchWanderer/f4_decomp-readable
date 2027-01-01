@@ -189,7 +189,7 @@ void* getVtablehkbStateMachineTransitionInfoArray()
 }   // namespace ns_getVtablehkbStateMachineTransitionInfoArray
 
 // @f4 0x141de7320  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:522
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbStateMachine_EventPropertyArray_vftable;
 
@@ -203,7 +203,7 @@ void finishLoadedObjecthkbStateMachineEventPropertyArray(void* p)
 
 // @f4 0x141de7340  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:528
 namespace ns_cleanupLoadedObjecthkbStateMachineEventPropertyArray {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct EventPropertyArray;
 

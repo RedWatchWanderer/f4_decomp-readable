@@ -508,7 +508,7 @@ extern TaskManager* pPlayer;  // the object the event is sent to
 
 void BGSEntryPoint_HandleEntryPoint(uint32_t event, TaskManager* target, void* subject, void* result);  // sends the event
 
-// src: reasoned name. Asks for a float about the subject with event 0x4a (zero when unanswered).
+// src: PDB 1.10.155 (name). Asks for a float about the subject with event 0x4a (zero when unanswered).
 float EntryPoint_FilterActivation(void* arPickRefInstance)
 {
     float entryPointResult = 0.0f;
@@ -530,7 +530,7 @@ struct BSStringT_char_1 {
     uint32_t value;  // 08
 };
 
-// src: reasoned name (a getter returning a small struct). Asks for the answer about the subject with event 0x51.
+// src: PDB 1.10.155 (name) (a getter returning a small struct). Asks for the answer about the subject with event 0x51.
 BSStringT_char_1* EntryPoint_GetPerkActivateText(BSStringT_char_1* answer, void* arPickRefInstance)
 {
     answer->pString = 0;

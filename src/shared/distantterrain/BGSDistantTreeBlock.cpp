@@ -918,7 +918,7 @@ inline bool B09C0Bit(uint32_t value, int bit)
     return (value >> bit) & 1;
 }
 
-// src: reasoned name (refreshes cached slot flags; the real name is not known yet).
+// src: PDB 1.10.155 (name) (refreshes cached slot flags).
 // For every slot of every group: finds the slot's base object (trying the form id under each loaded file index), then
 // sets the slot's flag when the base is of kind 8 without its part's bit 0, or has form flag 11 or 5. A changed flag
 // marks the group dirty; any set flag marks the owner dirty.

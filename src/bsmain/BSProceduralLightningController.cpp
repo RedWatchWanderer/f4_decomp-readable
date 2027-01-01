@@ -2051,7 +2051,7 @@ struct BSProceduralLightningTasklet {
     long IncRef();
 };
 
-// src: reasoned; atomically increments the +0xbc count and returns the new value. Name unknown.
+// src: reasoned; atomically increments the +0xbc count and returns the new value.
 long BSProceduralLightningTasklet::IncRef()
 {
     return _InterlockedIncrement(&uiRefCount);

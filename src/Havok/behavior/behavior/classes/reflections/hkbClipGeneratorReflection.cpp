@@ -80,7 +80,7 @@ void target(hkbClipTrigger* self) {
 }
 
 // @f4 0x1418e1d70  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorReflection.cpp:366
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbClipTriggerArray_vftable;
 
@@ -94,7 +94,7 @@ void finishLoadedObjecthkbClipTriggerArray(void* p)
 
 // @f4 0x1418e1d90  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorReflection.cpp:372
 namespace ns_cleanupLoadedObjecthkbClipTriggerArray {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbClipTriggerArray;
 

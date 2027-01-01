@@ -13262,7 +13262,7 @@ struct XML
 };
 
 // addr: 0x142172460
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void XML::AS3childIndex(int* result)
 {
     *result = -1;

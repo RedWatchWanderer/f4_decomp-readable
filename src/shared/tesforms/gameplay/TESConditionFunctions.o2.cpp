@@ -3194,7 +3194,7 @@ struct LockGuard {
     }
 };
 
-// Checks the flag and runs the guarded lookup.  src: reasoned name
+// Checks the flag and runs the guarded lookup.  src: PDB 1.10.155 (name)
 bool Actor::IsSeatedOnMount()
 {
     if ((flags & 0xc0000) == 0x80000) {

@@ -8538,7 +8538,7 @@ struct BGSSaveLoadFileEntry {
 
 void BGSSaveLoadFileEntry_LoadData(BGSSaveLoadFileEntry* self);
 
-// BGSSaveLoadFileEntry_GetSaveGameNumber: returns the index, computing it on first use (-1 means not computed).  src: reasoned name (placeholder kept)
+// BGSSaveLoadFileEntry_GetSaveGameNumber: returns the index, computing it on first use (-1 means not computed).  src: PDB 1.10.155 (name)
 int BGSSaveLoadFileEntry::GetSaveGameNumber()
 {
     if (uiSaveGameNumber == -1)

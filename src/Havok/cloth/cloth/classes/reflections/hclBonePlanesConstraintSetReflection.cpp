@@ -11,7 +11,7 @@ void cleanupLoadedObjecthclBonePlanesConstraintSetBonePlane()
 
 // @f4 0x141df5b70  Havok/cloth/cloth/classes/reflections/hclBonePlanesConstraintSetReflection.cpp:125
 namespace ns_cleanupLoadedObjecthclBonePlanesConstraintSet {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclBonePlanesConstraintSet;
 

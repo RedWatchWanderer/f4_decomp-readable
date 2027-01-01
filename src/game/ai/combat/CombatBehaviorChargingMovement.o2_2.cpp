@@ -2600,7 +2600,7 @@ extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread; 
 void CombatBehaviorThread_SetFailed(ThreadState* state, bool flag);  // the first step
 void CombatBehaviorThread_Ascend(ThreadState* state);  // the second step
 
-// src: reasoned name (one instance of a template). Runs both steps on this thread's state object.
+// src: PDB 1.10.155 (name) (one instance of a template). Runs both steps on this thread's state object.
 void CombatBehaviorAccessors::Fail()
 {
     ThreadState* pthread = CombatBehaviorController_pCurrentThread;
@@ -2779,7 +2779,7 @@ void CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyWithdra
 
 uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
 
-// src: reasoned name (one instance of a lookup template). Looks the name up and returns the id it gives (0 when
+// src: PDB 1.10.155 (name) (one instance of a lookup template). Looks the name up and returns the id it gives (0 when
 // there is none).
 uint32_t CombatPathingGoalPolicy::GenerateClassType(const char* apString)
 {
@@ -2793,7 +2793,7 @@ uint32_t CombatPathingGoalPolicy::GenerateClassType(const char* apString)
 
 uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
 
-// src: reasoned name (one instance of a lookup template). Looks the name up and returns the id it gives (0 when
+// src: PDB 1.10.155 (name) (one instance of a lookup template). Looks the name up and returns the id it gives (0 when
 // there is none).
 uint32_t CombatPathingRequest::GenerateClassType(const char* apString)
 {
@@ -2807,7 +2807,7 @@ uint32_t CombatPathingRequest::GenerateClassType(const char* apString)
 
 uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
 
-// src: reasoned name (one instance of a lookup template). Looks the name up and returns the id it gives (0 when
+// src: PDB 1.10.155 (name) (one instance of a lookup template). Looks the name up and returns the id it gives (0 when
 // there is none).
 uint32_t CombatPathingSearchPolicy::GenerateClassType(const char* apString)
 {
@@ -4557,7 +4557,7 @@ struct ThreadStateMode {
     uint32_t mode;  // 148
 };
 
-// src: reasoned name. Whether this thread's state object is in mode 1.
+// src: PDB 1.10.155 (name). Whether this thread's state object is in mode 1.
 bool CombatBehaviorAccessors::GetFailed()
 {
     return reinterpret_cast<ThreadStateMode*>(CombatBehaviorController_pCurrentThread)->mode == 1;
@@ -4779,7 +4779,7 @@ struct ActorState {
     uint32_t GetMeleeAttackState() const;
 };
 
-// src: reasoned name. Returns the 3-bit field at bits 25-27.
+// src: PDB 1.10.155 (name). Returns the 3-bit field at bits 25-27.
 uint32_t ActorState::GetMeleeAttackState() const
 {
     return (bits >> 25) & 7;
@@ -10270,7 +10270,7 @@ struct CombatBehaviorThread {
     bool QAborted() const;
 };
 
-// src: reasoned name. Whether the state is 2.
+// src: PDB 1.10.155 (name). Whether the state is 2.
 bool CombatBehaviorThread::QAborted() const
 {
     return eStatus == ::CombatBehaviorThread::ABORTED;
@@ -10383,7 +10383,7 @@ struct CombatActorHitEvent {
     void* QAttacker() const;
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
+// src: PDB 1.10.155 (name) (one instance of a field getter). Returns the field.
 void* CombatActorHitEvent::QAttacker() const
 {
     return pAttacker;
@@ -10398,7 +10398,7 @@ struct CombatMeleeAttackEvent {
     void* QAttacker() const;
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
+// src: PDB 1.10.155 (name) (one instance of a field getter). Returns the field.
 void* CombatMeleeAttackEvent::QAttacker() const
 {
     return pAttacker;
@@ -10617,7 +10617,7 @@ struct CombatBehaviorThread {
     bool QCompleted() const;
 };
 
-// src: reasoned name. Whether the pointer at +0x138 is null.
+// src: PDB 1.10.155 (name). Whether the pointer at +0x138 is null.
 bool CombatBehaviorThread::QCompleted() const
 {
     return pCurrentNode == 0;

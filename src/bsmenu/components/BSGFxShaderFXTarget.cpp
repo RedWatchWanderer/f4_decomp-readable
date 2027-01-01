@@ -1147,7 +1147,7 @@ struct BSTObjectArena {
 };
 
 // Drains remaining 20-byte items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         Page* cur = pHead;

@@ -201,7 +201,7 @@ extern "C" void MemoryManager_UpdateInitState(void* memoryManager, int32_t* stat
 extern "C" BGSAttackDataMap* BGSAttackDataMap_ctor(void* memory);
 
 // Creates the owner's object once and stores it with an added reference.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BGSAttackDataForm::AllocateData()
 {
     if (spAttackDataMap != NULL)

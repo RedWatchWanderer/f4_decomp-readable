@@ -13,7 +13,7 @@
 
 // @f4 0x141ddfd80  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphInternalStateReflection.cpp:72
 namespace ns_finishLoadedObjecthkbBehaviorGraphInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbBehaviorGraphInternalState_vftable;
 
@@ -28,7 +28,7 @@ void finishLoadedObjecthkbBehaviorGraphInternalState(void* p)
 
 // @f4 0x141ddfda0  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphInternalStateReflection.cpp:78
 namespace ns_cleanupLoadedObjecthkbBehaviorGraphInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbBehaviorGraphInternalState;
 

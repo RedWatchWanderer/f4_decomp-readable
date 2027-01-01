@@ -349,7 +349,7 @@ void SitWaitMenu_UpdateSitWaitVisibility(void* obj);
 void ControlMap_SetInputContext(void* a, uint32_t b, uint8_t c);
 
 
-// SitWaitMenu_UpdateSitWaitVisibilityAndInputContext - src: reasoned name (flag-change state update at 0x61/0x68)
+// SitWaitMenu_UpdateSitWaitVisibilityAndInputContext - src: PDB 1.10.155 (name) (flag-change state update at 0x61/0x68)
 void SitWaitMenu::UpdateSitWaitVisibilityAndInputContext() {
     uint8_t oldFlag = bMenuCanBeVisible;
     SitWaitMenu_UpdateSitWaitVisibility(this);

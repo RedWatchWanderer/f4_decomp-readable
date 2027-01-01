@@ -12,7 +12,7 @@
 #include "fields/hkbExtrapolatingTransitionEffect.h"
 
 // @f4 0x141de3590  Havok/behavior/behavior/classes/reflections/hkbExtrapolatingTransitionEffectReflection.cpp:81
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbExtrapolatingTransitionEffect_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -24,7 +24,7 @@ void finishLoadedObjecthkbExtrapolatingTransitionEffect(void* apThis)
 
 // @f4 0x141de35b0  Havok/behavior/behavior/classes/reflections/hkbExtrapolatingTransitionEffectReflection.cpp:87
 namespace ns_cleanupLoadedObjecthkbExtrapolatingTransitionEffect {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbExtrapolatingTransitionEffect;
 

@@ -408,7 +408,7 @@ struct Actor
 };
 
 // Returns the object's value, or a fallback.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 float Actor::GetEquippedWeight()
 {
     if (Actor_IsOnMount(this))
@@ -6726,7 +6726,7 @@ struct TESIdleForm {
 extern "C" void BSFixedString_operator_assign_2(BSFixedString* target, const BSFixedString& source);
 
 // Interns the caller's text and stores it into the object's name slot.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void TESIdleForm::SetAnimEventName(const char* apName)
 {
     BSFixedString_operator_assign_2(&AnimEventName, BSFixedString(apName));
@@ -7530,7 +7530,7 @@ struct ActorState
     bool SetFlyState(unsigned int aValue);
 };
 
-// Stores the three-bit field.  src: reasoned name
+// Stores the three-bit field.  src: PDB 1.10.155 (name)
 bool ActorState::SetFlyState(unsigned int aeState)
 {
     m_uiValue = aeState;

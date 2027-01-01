@@ -1605,7 +1605,7 @@ enum COMPONENT_ID
     COMPONENT_ID_FEIM = 0x4d494546   // the featured item message
 };
 
-// src: reasoned name (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
+// src: PDB 1.10.155 (name) (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
 // Returns the component with the given id of a book, or null.
 BaseFormComponent* GetComponentsBOOK(TESForm* apForm, unsigned int auiType)
 {

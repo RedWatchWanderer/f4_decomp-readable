@@ -7695,7 +7695,7 @@ struct BSAudioManager {
     uint32_t IsAudioRunningDisabled();
 };
 
-// Returns bit 5 of the flags word.  // src: reasoned name (flag test getter)
+// Returns bit 5 of the flags word.  // src: PDB 1.10.155 (name) (flag test getter)
 uint32_t BSAudioManager::IsAudioRunningDisabled() {
     return (uiStateFlags >> 5) & 1;
 }
@@ -9603,7 +9603,7 @@ struct ExtraDataList {
     void RemoveAllDefault(bool abDelete);
 };
 
-// Updates the object under its write lock.  src: reasoned name
+// Updates the object under its write lock.  src: PDB 1.10.155 (name)
 void ExtraDataList::RemoveAllDefault(bool abDelete)
 {
     LockGuard guard(&ExtraRWLock);

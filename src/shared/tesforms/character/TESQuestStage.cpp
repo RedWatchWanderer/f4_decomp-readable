@@ -647,7 +647,7 @@ struct TESQuestStageItem
 };
 
 // Assigns the value, defaulting it when absent.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void TESQuestStageItem::SetConditions(TESCondition* apCond)
 {
     if (apCond != NULL)

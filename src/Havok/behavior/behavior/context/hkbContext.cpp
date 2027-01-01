@@ -290,7 +290,7 @@ struct hkbContext {
 
 void* hkbWorld_getUp(void* primary);
 
-// src: reasoned; hkbWorld_getUp on the primary object, or the fallback record's +0x10 value. Name unknown.
+// src: reasoned; hkbWorld_getUp on the primary object, or the fallback record's +0x10 value.
 void* hkbContext::getWorldUpWS() const
 {
     hkbCharacter* inner = m_character;

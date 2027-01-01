@@ -2477,7 +2477,7 @@ static __forceinline Node* NodeFromLink(void* link)
 }
 
 // Removes every table entry with the key, then notifies the list.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void MovieImpl::UnregisterFonts(void* pdefImpl)
 {
     uint64_t index = 0;

@@ -8,7 +8,7 @@
 
 // @f4 0x141de1240  Havok/behavior/behavior/classes/reflections/hkbComputeDirectionModifierInternalStateReflection.cpp:69
 namespace ns_finishLoadedObjecthkbComputeDirectionModifierInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbComputeDirectionModifierInternalState_vftable;
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkbComputeDirectionModifierInternalState(void* p)
 
 // @f4 0x141de1260  Havok/behavior/behavior/classes/reflections/hkbComputeDirectionModifierInternalStateReflection.cpp:75
 namespace ns_cleanupLoadedObjecthkbComputeDirectionModifierInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbComputeDirectionModifierInternalState;
 

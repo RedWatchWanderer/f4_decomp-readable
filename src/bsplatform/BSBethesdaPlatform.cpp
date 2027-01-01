@@ -218,7 +218,7 @@ namespace BSPlatform
 
 // @f4 0x1425772d0  bsplatform/BSBethesdaPlatform.cpp:65
 namespace ns_OnBDKError {
-// Same code as 0x141085560 (matched). Original name unknown.
+// Same code as 0x141085560 (matched).
 
 void BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetErrorResult(void*, void*, void*);
 

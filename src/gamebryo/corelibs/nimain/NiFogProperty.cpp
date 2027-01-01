@@ -605,7 +605,7 @@ struct NiFogProperty {
     NiFogProperty* SetField(unsigned short value, unsigned short mask, unsigned char shift);
 };
 
-// src: reasoned; replaces the masked bits of the +0x28 flags with value << shift, returning the object. Name unknown.
+// src: reasoned; replaces the masked bits of the +0x28 flags with value << shift, returning the object.
 NiFogProperty* NiFogProperty::SetField(unsigned short uVal, unsigned short uMask, unsigned char uPos)
 {
     m_uFlags = (uVal << uPos) | (m_uFlags & ~uMask);
@@ -622,7 +622,7 @@ struct NiFogProperty {
     void SetFogFunction(unsigned short value);
 };
 
-// src: reasoned; stores the two-bit value in bits 1-2 of the flags. Name unknown.
+// src: reasoned; stores the two-bit value in bits 1-2 of the flags.
 void NiFogProperty::SetFogFunction(unsigned short eFunc)
 {
     m_uFlags &= 0xfff9;

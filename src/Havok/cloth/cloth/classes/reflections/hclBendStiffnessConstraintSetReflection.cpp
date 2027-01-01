@@ -14,7 +14,7 @@ void cleanupLoadedObjecthclBendStiffnessConstraintSetLink()
 
 // @f4 0x141df4d60  Havok/cloth/cloth/classes/reflections/hclBendStiffnessConstraintSetReflection.cpp:131
 namespace ns_cleanupLoadedObjecthclBendStiffnessConstraintSet {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclBendStiffnessConstraintSet;
 

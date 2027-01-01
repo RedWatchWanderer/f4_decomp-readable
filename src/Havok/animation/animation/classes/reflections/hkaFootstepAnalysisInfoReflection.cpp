@@ -16,7 +16,7 @@
 
 // @f4 0x141e12b70  Havok/animation/animation/classes/reflections/hkaFootstepAnalysisInfoReflection.cpp:81
 namespace ns_finishLoadedObjecthkaFootstepAnalysisInfo {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkaFootstepAnalysisInfo_ctor(void* apThis);
 
@@ -29,7 +29,7 @@ void finishLoadedObjecthkaFootstepAnalysisInfo(void* p)
 
 // @f4 0x141e12b90  Havok/animation/animation/classes/reflections/hkaFootstepAnalysisInfoReflection.cpp:87
 namespace ns_cleanupLoadedObjecthkaFootstepAnalysisInfo {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkaFootstepAnalysisInfo;
 
@@ -66,7 +66,7 @@ const void* getVtablehkaFootstepAnalysisInfo()
 }   // namespace ns_getVtablehkaFootstepAnalysisInfo
 
 // @f4 0x141e12bd0  Havok/animation/animation/classes/reflections/hkaFootstepAnalysisInfoReflection.cpp:149
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkaFootstepAnalysisInfoContainer_vftable;
 
@@ -80,7 +80,7 @@ void finishLoadedObjecthkaFootstepAnalysisInfoContainer(void* p)
 
 // @f4 0x141e12bf0  Havok/animation/animation/classes/reflections/hkaFootstepAnalysisInfoReflection.cpp:155
 namespace ns_cleanupLoadedObjecthkaFootstepAnalysisInfoContainer {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkaFootstepAnalysisInfoContainer;
 

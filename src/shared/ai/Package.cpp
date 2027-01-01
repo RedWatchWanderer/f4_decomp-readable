@@ -727,7 +727,7 @@ struct TESPackage
 };
 
 // Sets or clears the 0x800 flag when the object's id is in the reserved range.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void TESPackage::SetIsCreated(bool abVal)
 {
     if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, iFormID))
@@ -1643,7 +1643,7 @@ struct TESPackage
 };
 
 // Assigns the value, defaulting it when absent.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void TESPackage::SetPackageSchedule(PackageSchedule* apPackSched)
 {
     if (apPackSched != NULL)
@@ -1686,7 +1686,7 @@ struct TESPackage
 };
 
 // Assigns the value, defaulting it when absent.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void TESPackage::SetPackageConditions(TESCondition* apPackCond)
 {
     if (apPackCond != NULL)

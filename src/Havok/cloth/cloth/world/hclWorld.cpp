@@ -896,7 +896,7 @@ static __forceinline void AddRef16(volatile long* aValue)
 }
 
 // Keeps the entry alive and appends it to the owner's array.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void hclWorld::addAction(hclAction* action)
 {
     if (*(unsigned short*)((char*)action + 0x0A) != 0)

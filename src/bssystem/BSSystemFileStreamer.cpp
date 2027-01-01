@@ -3430,7 +3430,7 @@ struct Streamer {
     void* GetThreadEventFlag() const;
 };
 
-// src: Windows import (TlsGetValue); this thread value for the context TLS slot. Name unknown.
+// src: Windows import (TlsGetValue); this thread value for the context TLS slot.
 void* Streamer::GetThreadEventFlag() const
 {
     return TlsGetValue(ThreadEventTls);

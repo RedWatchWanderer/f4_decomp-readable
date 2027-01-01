@@ -248,7 +248,7 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern "C" bool BSInputEnableManager_UserEventEnabled(void* a1, int a2);
 
 // Tests the state.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool BSIdleInputWatcher::ShouldCheckForIdleness()
 {
     if (byDisableCount == 0) {

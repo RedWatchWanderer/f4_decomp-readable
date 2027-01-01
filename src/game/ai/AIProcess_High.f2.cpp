@@ -141,7 +141,7 @@ struct ActorState {
 };
 
 // Updates the actor's mode and its target, clamping the value.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void AIProcess::FadeOut(Actor* unused, TESObjectREFR* apRef, bool abTeleport)
 {
     if (pHigh == NULL)

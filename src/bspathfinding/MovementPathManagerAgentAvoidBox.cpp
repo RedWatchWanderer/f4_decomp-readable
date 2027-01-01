@@ -1650,7 +1650,7 @@ struct MovementAvoidBoxResultSignal {
 };
 
 // Copies the slot while its state word is free, returning whether it did.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool MovementAvoidBoxResultSignal::TryGet(Result* arRetValue)
 {
     bool bret = _InterlockedCompareExchange((long*)&eState, -1, 1) == 1;

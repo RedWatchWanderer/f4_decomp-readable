@@ -1776,7 +1776,7 @@ struct VATS {
     void SetLastProjectile(Projectile* const* source);
 };
 
-// src: reasoned name (an NiPointer<TESObjectREFR> assignment, written out). Takes a reference to the new object,
+// src: PDB 1.10.155 (name) (an NiPointer<TESObjectREFR> assignment, written out). Takes a reference to the new object,
 // stores it and drops the old one's reference.
 void VATS::SetLastProjectile(Projectile* const* aspProjectile)
 {

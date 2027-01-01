@@ -417,7 +417,7 @@ struct TagScope {
 };
 
 // Erases the element at the given index, compacting the tail.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void Manager::RemoveAtChecked(uint32_t auiIndex)
 {
     TagScope scope;

@@ -4843,7 +4843,7 @@ extern "C" Iface* pPlayer;
 extern "C" int32_t iPCStartSpellSkillLevel_uValue_str;
 extern "C" void Actor_AddSpell(void* iface, SpellItem* self);
 
-// Tests the flag and distance before reporting the object.  src: reasoned name
+// Tests the flag and distance before reporting the object.  src: PDB 1.10.155 (name)
 int SetStartSpellFunctor(SpellItem* apForm)
 {
     A* a = apForm->vtbl->slot400(apForm);
@@ -5294,7 +5294,7 @@ struct ByteContext {
     uint8_t* abShow;   // +0x08
 };
 
-// Forwards the two byte arguments to the processor.  src: reasoned name
+// Forwards the two byte arguments to the processor.  src: PDB 1.10.155 (name)
 void EnableLightEffects(void* apRoot, uint8_t abShow, uint8_t abRecurse)
 {
     if (!apRoot)

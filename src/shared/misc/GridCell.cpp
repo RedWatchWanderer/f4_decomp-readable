@@ -580,7 +580,7 @@ struct GridCellArray
 // Applies the grid node to the argument.  src: reasoned name
 extern "C" void TESObjectCELL_RunReferenceMovement(GridNode* pNode, void* pArg);
 
-// Visits every populated cell of the square grid.  src: reasoned name
+// Visits every populated cell of the square grid.  src: PDB 1.10.155 (name)
 void GridCellArray::RunReferenceMovement(void* arOutRefsToMoveToNewSpacesA)
 {
     for (uint32_t x = 0; x < iDimension; ++x)

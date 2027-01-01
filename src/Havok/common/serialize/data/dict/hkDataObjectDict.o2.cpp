@@ -889,7 +889,7 @@ struct hkDataClassDict {
 
 void hkDataWorldDict_ObjectTracker_intern(void* data, void* result);
 
-// src: reasoned; hkDataWorldDict_ObjectTracker_intern on the inner object +0x10 data into *result; returns result. Name unknown.
+// src: reasoned; hkDataWorldDict_ObjectTracker_intern on the inner object +0x10 data into *result; returns result.
 void* hkDataClassDict::intern(void* result) const
 {
     hkDataWorldDict_ObjectTracker_intern(m_world->m_tracker, result);
@@ -1038,7 +1038,7 @@ struct hkDataClassDict {
 
 void hkDataWorldDict_ObjectTracker_internClassNameHandle(void* data, void* result);
 
-// src: reasoned; hkDataWorldDict_ObjectTracker_internClassNameHandle on the inner object +0x10 data into *result; returns result. Name unknown.
+// src: reasoned; hkDataWorldDict_ObjectTracker_internClassNameHandle on the inner object +0x10 data into *result; returns result.
 void* hkDataClassDict::internClassNameHandle(void* result) const
 {
     hkDataWorldDict_ObjectTracker_internClassNameHandle(m_world->m_tracker, result);

@@ -333,7 +333,7 @@ static __forceinline void ReleaseThread(Impl* t, CacheDrive* h)
     return;
 }
 // Releases the thread held by the owner, shutting it down when it is
-// still running.  src: reasoned name
+// still running.  src: PDB 1.10.155 (name)
 void CacheDrive::Exit()
 {
     if (!spImpl)
@@ -848,7 +848,7 @@ public:
     void InitialCachingComplete();
 };
 
-// src: reasoned; runs vtable slot 7 once and marks the object started. Name unknown.
+// src: reasoned; runs vtable slot 7 once and marks the object started.
 void Task::InitialCachingComplete()
 {
     if (!bInitialCachingCompleted) {

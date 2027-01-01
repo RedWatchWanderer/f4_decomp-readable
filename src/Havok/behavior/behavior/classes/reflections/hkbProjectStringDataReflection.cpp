@@ -10,7 +10,7 @@
 #include "havok_base.h"
 
 // @f4 0x1418e2390  Havok/behavior/behavior/classes/reflections/hkbProjectStringDataReflection.cpp:78
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbProjectStringData_ctor(void* apThis);
 
@@ -22,7 +22,7 @@ void finishLoadedObjecthkbProjectStringData(void* apThis)
 
 // @f4 0x1418e23b0  Havok/behavior/behavior/classes/reflections/hkbProjectStringDataReflection.cpp:84
 namespace ns_cleanupLoadedObjecthkbProjectStringData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbProjectStringData;
 

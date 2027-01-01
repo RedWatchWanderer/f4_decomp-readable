@@ -1231,7 +1231,7 @@ struct BGSHackTerminal
     uint32_t iSuccess;
 };
 
-// src: reasoned name (constructor of a reference-handle plus value pair)
+// src: PDB 1.10.155 (name) (constructor of a reference-handle plus value pair)
 BGSHackTerminal::BGSHackTerminal(TESObjectREFR* apComputer, uint32_t aiSuccess) :
     hComputer(apComputer),
     iSuccess(aiSuccess)
@@ -1268,7 +1268,7 @@ struct BGSPickPocket
     uint32_t iSuccess;
 };
 
-// src: reasoned name (constructor of a reference-handle plus value pair)
+// src: PDB 1.10.155 (name) (constructor of a reference-handle plus value pair)
 BGSPickPocket::BGSPickPocket(TESObjectREFR* apTarget, uint32_t aiSuccess) :
     hTarget(apTarget),
     iSuccess(aiSuccess)

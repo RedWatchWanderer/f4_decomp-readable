@@ -40,7 +40,7 @@ void finishLoadedObjecthkcdPlanarEntity(void* p, int finishing)
 
 // @f4 0x141de9450  Havok/geometry/collide/classes/reflections/hkcdPlanarEntityReflection.cpp:76
 namespace ns_cleanupLoadedObjecthkcdPlanarEntity {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkcdPlanarEntity;
 

@@ -1811,7 +1811,7 @@ struct CombatBehaviorTreeNode {
     void SetName(const char* text);
 };
 
-// src: reasoned name. Sets the name from text, through a temporary BSFixedString.
+// src: PDB 1.10.155 (name). Sets the name from text, through a temporary BSFixedString.
 void CombatBehaviorTreeNode::SetName(const char* apName)
 {
     BSFixedString temporary;

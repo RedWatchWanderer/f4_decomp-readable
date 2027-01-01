@@ -288,7 +288,7 @@ private:
     BSNavmeshGrid grid;
 };
 
-// src: reasoned name, confirmed by the registered symbol
+// src: PDB 1.10.155 (name), confirmed by the registered symbol
 unsigned short BSNavmesh::FindTriangleForLocation(const NiPoint3& arLocation, FindTriangleForLocationFilter& arFilter, float& arfOutZDiff) const
 {
     const unsigned short invalidTriangle = 0xffff;
@@ -379,7 +379,7 @@ private:
     BSNavmeshGrid MeshGrid;
 };
 
-// src: reasoned name, confirmed by the registered symbol
+// src: PDB 1.10.155 (name), confirmed by the registered symbol
 bool BSNavmesh::FindClosestTriangleForLocation(const NiPoint3& arLocation, FindTriangleForLocationFilter& arFilter,
                                                unsigned short& arRetTriIndex, bool& arbRetOnTriangle, float* apfClosestZ) const
 {

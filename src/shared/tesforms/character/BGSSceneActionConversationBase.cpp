@@ -452,7 +452,7 @@ public:
     DialogueTargetIDArray iHeadTrackTargetA; // 68 DTID
 };
 
-// src: reasoned name (vtable slot 5 of BGSSceneActionConversationBase: copies another action's data)
+// src: PDB 1.10.155 (name) (vtable slot 5 of BGSSceneActionConversationBase: copies another action's data)
 void BGSSceneActionConversationBase::Copy(const BGSSceneActionConversationBase& apCopy)
 {
     BGSSceneAction_Copy(apCopy);

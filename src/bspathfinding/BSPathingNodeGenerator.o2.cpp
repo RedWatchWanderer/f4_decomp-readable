@@ -61,7 +61,7 @@ struct PathSmootherAddNodeForLargeZDeltaFunctor
     void* rOutNodes;
 };
 
-// src: reasoned name unknown; kept as the placeholder.
+// src: PDB 1.10.155 (name).
 // Builds the array, reserves room for 0x20 entries, then stores the arguments (the rate scaled by a constant).
 PathSmootherAddNodeForLargeZDeltaFunctor::PathSmootherAddNodeForLargeZDeltaFunctor(void* arOutNodes, void* arStart, void* arEnd, void* arUnitDelta, float afActorRadius, float afActorHeight, uint8_t abCanFloat)
 {

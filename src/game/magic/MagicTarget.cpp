@@ -1869,7 +1869,7 @@ extern "C" bool EffectItem_IsUsageMonitorEffect(EffectItem* effect);
 extern "C" void BSTArray_ForEach_lambda_fcde67ea(RefObject* hitManager, void** filter);
 
 // Applies the entry's effect through the hit manager unless its settings match.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool MagicTarget::IsLastEffect(void* apSpell, ActiveEffect* apLastEffect)
 {
     bool bislast = false;
@@ -4966,7 +4966,7 @@ extern "C" int32_t EffectItem_GetDuration(void* self);
 extern "C" void MagicFormulas_CalcActiveEffectMagnitude(float first, float second, float third,
                               float fourth, float fifth);
 
-// Re-applies the effect with the state's current parameters.  src: reasoned name
+// Re-applies the effect with the state's current parameters.  src: PDB 1.10.155 (name)
 float CalcEffectiveMagnitude(EffectItem* apEffectItem)
 {
     // Each parameter is read from the state as it is muted, so the muted flag

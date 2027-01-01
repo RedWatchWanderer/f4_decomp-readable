@@ -8236,7 +8236,7 @@ struct TESQuest {
 };
 
 // Checks one element and decrements the counter by the result.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 //
 // Returning the same bool that is subtracted keeps the result in eax for the
 // return and makes cl zero-extend it into edx for the subtraction.

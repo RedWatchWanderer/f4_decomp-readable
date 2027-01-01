@@ -476,7 +476,7 @@ struct ExtraDismemberedLimbs {
 };
 
 // Reports whether two entry lists hold the same entries in the same order.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool ExtraDismemberedLimbs::CheckDismemberedLimbsIdentical(ExtraDismemberedLimbs* apDismemberedLimbs)
 {
     if (apDismemberedLimbs->sLimbs != sLimbs)
@@ -5292,7 +5292,7 @@ extern __declspec(thread) int etMemContextS[1];
 // invoked with the removed entry and the context instead of the default free.
 extern void BSSimpleList_TESObjectREFR_Remove(void* list, const void* key, void (*callback)(void*, void*), void* context);
 
-// src: reasoned name (guard-wrapped list removal, no RTTI provenance)
+// src: PDB 1.10.155 (name) (guard-wrapped list removal, no RTTI provenance)
 void ExtraLitWaterRefs::RemoveReference(uint64_t apRef)
 {
     int saved = etMemContextS[0];
@@ -8995,7 +8995,7 @@ struct ExtraAliasInstanceArray {
 
 void BSTArray_ConditionalRemove_BGSRefAliasInstanceData(void* items, void** item, uint32_t flags) throw();
 
-// src: reasoned name (adds an item to the list under its write lock, in memory context 0x5e)
+// src: PDB 1.10.155 (name) (adds an item to the list under its write lock, in memory context 0x5e)
 void ExtraAliasInstanceArray::RemoveAlias(void* apAlias)
 {
     ScopedMemoryContext context(0x5e);
@@ -10253,7 +10253,7 @@ extern "C" void BGSQuestInstanceText_ParseString(void* target, void* payload, ui
 extern "C" void ReplaceTagsWithText_TextPairParserFunc(void* target, void* payload);
 
 // Forwards both payloads of the owner to the given target.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void ExtraTextDisplayData::ReplaceTagsInString(void* arInOutString)
 {
     if (pOwnerQuest != NULL)
@@ -10874,7 +10874,7 @@ extern "C" void ExtraAttachedArrows3D_DataItem_LoadGame(DataItem* element, void*
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* reader, void* destination, uint32_t size, uint32_t size2);
 
 // Reads the element array and the two trailing words from the stream.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void ExtraAttachedArrows3D::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     uint32_t count = (uint32_t)BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
@@ -14534,7 +14534,7 @@ static inline void WriteValue(BGSSaveFormBuffer* writer, T value)
     writer->iBufferPosition = next;
 }
 
-// src: reasoned name — serialises the payload.
+// src: PDB 1.10.155 (name) — serialises the payload.
 void ExtraRadioReceiver::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     WriteValue(apSaveGameBuffer, Data_fFrequency);

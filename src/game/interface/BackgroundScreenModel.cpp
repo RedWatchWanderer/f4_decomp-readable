@@ -233,7 +233,7 @@ struct BackgroundScreenModel {
     void Hide();
 };
 
-// src: reasoned name. Handles the pending work once and clears the flag.
+// src: PDB 1.10.155 (name). Handles the pending work once and clears the flag.
 void BackgroundScreenModel::Hide()
 {
     if (bShowing) {

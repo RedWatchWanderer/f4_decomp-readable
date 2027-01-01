@@ -1360,7 +1360,7 @@ struct ThreadFlagGuard
     ~ThreadFlagGuard() throw() { etMemContextS = m_uSaved; }
 };
 
-// src: reasoned name — resolves or builds the entry for the packed key pair.
+// src: PDB 1.10.155 (name) — resolves or builds the entry for the packed key pair.
 void TESDataHandler::UnloadCell(int16_t aiX, int16_t aiY, TESWorldSpace* apWorldSpace)
 {
     ThreadFlagGuard flag(0x67);
@@ -2028,7 +2028,7 @@ struct TESDataHandler
 };
 
 // Runs the update under a temporary thread-local value.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void TESDataHandler::ClearFileList()
 {
     int old = etMemContextS;

@@ -1927,7 +1927,7 @@ bool CompareObjectFormTypes(const TESForm* apObj1, const TESForm* apObj2)
 
 // @f4 0x1409d04f0  game/ai/PowerArmor.cpp:165
 namespace ns_CompareObjects {
-// Same code as 0x14042f280 (matched). Original name unknown.
+// Same code as 0x14042f280 (matched).
 bool CompareObjects(const void* apObj1, const void* apObj2)
 {
     return apObj1 == apObj2;
@@ -4248,7 +4248,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;  // the handler
 
 void TESDataHandler_ForEachFormOfType_lambda_0676c622(void* handler, uint32_t request, SubjectAnswerContext* context);  // runs the request
 
-// src: reasoned name. Runs request 0x8f for the subject and returns its answer (null when none).
+// src: PDB 1.10.155 (name). Runs request 0x8f for the subject and returns its answer (null when none).
 void* GetModConstructedByObject(void* subject)
 {
     void* answer = 0;

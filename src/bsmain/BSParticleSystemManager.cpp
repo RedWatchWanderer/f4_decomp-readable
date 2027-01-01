@@ -2282,7 +2282,7 @@ struct NiParticles {
     unsigned int GetActiveVertexCount() const;
 };
 
-// src: reasoned; the inner object slot 41 value, widened. Name unknown.
+// src: reasoned; the inner object slot 41 value, widened.
 unsigned int NiParticles::GetActiveVertexCount() const
 {
     return m_spModelData->GetActiveVertexCount();

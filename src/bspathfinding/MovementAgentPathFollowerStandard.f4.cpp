@@ -2266,7 +2266,7 @@ class MovementAgentPathFollowerStandard {
     bool bNextActionNormalized;
 };
 
-// src: reasoned name, confirmed by the registered symbol
+// src: PDB 1.10.155 (name), confirmed by the registered symbol
 void MovementAgentPathFollowerStandard::PrepareActionAtNode(const PathFollowerStateUpdateData& arUpdateData, unsigned int nodeIndex)
 {
     const BSPathingSolution& path = *spPath.get();

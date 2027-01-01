@@ -3266,7 +3266,7 @@ struct Actor
 extern "C" float TESObjectREFR_SetAngleOnReferenceY(Actor* self, float a2);
 
 // Clamps the input to the scaled range and applies it.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void Actor::SetBanking(float afAngle)
 {
     float v;

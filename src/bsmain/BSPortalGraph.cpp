@@ -859,7 +859,7 @@ inline NiTListItem_BSOcclusionShape_ptr* Find(NiTListItem_BSOcclusionShape_ptr**
     return NULL;
 }
 
-// Finds the entry whose key matches and removes it.  src: reasoned name
+// Finds the entry whose key matches and removes it.  src: PDB 1.10.155 (name)
 void BSPortalGraph::RemoveOccluder(BSOcclusionShape* apOccluder)
 {
     if (apOccluder != NULL)

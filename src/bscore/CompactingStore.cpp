@@ -1626,7 +1626,7 @@ struct Store {
     void EndBatchDeallocate();
 };
 
-// src: Windows import (TlsSetValue); CompactingStore_Store_ProcessBatchDeallocate, then clears this thread slot. Name unknown.
+// src: Windows import (TlsSetValue); CompactingStore_Store_ProcessBatchDeallocate, then clears this thread slot.
 void Store::EndBatchDeallocate()
 {
     CompactingStore_Store_ProcessBatchDeallocate(this);
@@ -2738,7 +2738,7 @@ struct BSTObjectArena {
 };
 
 // Clears queued pointer slots and frees all active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -3079,7 +3079,7 @@ struct BSTObjectArena {
 };
 
 // Clears queued uint64 items and optionally releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         *pCurrHeadPos = 0;

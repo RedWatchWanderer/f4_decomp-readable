@@ -5035,7 +5035,7 @@ struct Tessellator {
     void addStrokerEdge(uint32_t from, uint32_t to);
 };
 
-// Queues a link between two different IDs.  src: reasoned name
+// Queues a link between two different IDs.  src: PDB 1.10.155 (name)
 void Tessellator::addStrokerEdge(uint32_t ia, uint32_t ib)
 {
     StrokerEdgeType e;

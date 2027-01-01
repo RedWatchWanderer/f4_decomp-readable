@@ -6591,7 +6591,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -6747,7 +6747,7 @@ struct BSTObjectArena {
 };
 
 // Drains remaining uint32 items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         Page* cur = pHead;
@@ -12366,7 +12366,7 @@ typedef void (*DeleteObjectFn)(void* object, int flags);
 extern "C" void BSScrapArrayAllocator_Deallocate(void* list);
 
 // Deletes every object the list still holds, then optionally releases the
-// storage and resets the count.  src: reasoned name
+// storage and resets the count.  src: PDB 1.10.155 (name)
 void BSTArray::Clear(bool abFreeMemory)
 {
     BSTTuple* entries = pBuffer;
@@ -12689,7 +12689,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining 16-byte items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -12855,7 +12855,7 @@ struct BSTObjectArena {
 };
 
 // Clears queued uint32 entries and optionally frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         Page* cur = pHead;

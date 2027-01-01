@@ -6,7 +6,7 @@
 #include "shared/hkTypeInfo.h"
 
 // @f4 0x141de6130  Havok/behavior/behavior/classes/reflections/hkbRigidBodyRagdollControlsModifierReflection.cpp:118
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbRigidBodyRagdollControlsModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -18,7 +18,7 @@ void finishLoadedObjecthkbRigidBodyRagdollControlsModifier(void* apThis)
 
 // @f4 0x141de6150  Havok/behavior/behavior/classes/reflections/hkbRigidBodyRagdollControlsModifierReflection.cpp:124
 namespace ns_cleanupLoadedObjecthkbRigidBodyRagdollControlsModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbRigidBodyRagdollControlsModifier;
 

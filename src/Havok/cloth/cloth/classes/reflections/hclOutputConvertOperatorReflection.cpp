@@ -8,7 +8,7 @@
 
 // @f4 0x141dff2b0  Havok/cloth/cloth/classes/reflections/hclOutputConvertOperatorReflection.cpp:78
 namespace ns_cleanupLoadedObjecthclOutputConvertOperator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclOutputConvertOperator;
 

@@ -19985,7 +19985,7 @@ struct CombatCoverEdge
 };
 
 // Applies the negated position.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void CombatCoverEdge::GetHeading()
 {
     NiPoint3 v;

@@ -187,7 +187,7 @@ struct BSCompanionAutodiscover {
     void Initialize();
 };
 
-// src: a string in the executable ("Auto-discover"); starts the discovery thread. Name unknown.
+// src: a string in the executable ("Auto-discover"); starts the discovery thread.
 void BSCompanionAutodiscover::Initialize()
 {
     bShouldRun = true;
@@ -207,7 +207,7 @@ struct BSCompanionAutodiscover {
     void Shutdown();
 };
 
-// src: reasoned; clears the running flag and stops the discovery thread. Name unknown.
+// src: reasoned; clears the running flag and stops the discovery thread.
 void BSCompanionAutodiscover::Shutdown()
 {
     bShouldRun = false;

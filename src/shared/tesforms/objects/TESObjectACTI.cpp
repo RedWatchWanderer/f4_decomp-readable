@@ -2090,7 +2090,7 @@ static __forceinline bool FindEntry(uint32_t uiHash, uint32_t uiKey, MapEntry** 
 }
 
 // Returns the enabled flag of the row this object names, true when absent.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool TESObjectACTI::QRadioStartsActive()
 {
     uint32_t uiKey = iFormID;

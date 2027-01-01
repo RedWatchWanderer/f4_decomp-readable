@@ -265,7 +265,7 @@ struct NiTimeController {
     NiTimeController* SetField(unsigned short uVal, unsigned short uMask, unsigned char uPos);
 };
 
-// src: reasoned; replaces the masked bits of the +0x10 flags with value << shift, returning the object. Name unknown.
+// src: reasoned; replaces the masked bits of the +0x10 flags with value << shift, returning the object.
 NiTimeController* NiTimeController::SetField(unsigned short uVal, unsigned short uMask, unsigned char uPos)
 {
     m_uFlags = (uVal << uPos) | (m_uFlags & ~uMask);

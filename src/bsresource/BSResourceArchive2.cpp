@@ -256,7 +256,7 @@ struct DataReader {
     void* GetData(void* a, void* b);
 };
 
-// src: reasoned; BSResource_Archive2_DataReader_DataLoader_GetData on the owner with this object and the two values. Name unknown.
+// src: reasoned; BSResource_Archive2_DataReader_DataLoader_GetData on the owner with this object and the two values.
 void* DataReader::GetData(void* apBuffer, void* aSize)
 {
     return BSResource_Archive2_DataReader_DataLoader_GetData(pDataLoader, this, apBuffer, aSize);
@@ -274,7 +274,7 @@ struct DataReader {
     int NextString();
 };
 
-// src: reasoned; BSResource_Archive2_DataReader_StringLoader_NextString on the resource with this object, or 8 without a resource. Name unknown.
+// src: reasoned; BSResource_Archive2_DataReader_StringLoader_NextString on the resource with this object, or 8 without a resource.
 int DataReader::NextString()
 {
     void* resource = this->pStringLoader;
@@ -328,7 +328,7 @@ struct DataReader {
     unsigned int QCurrentStringLength() const;
 };
 
-// src: reasoned; the resource 16-bit value, or 0 without a resource. Name unknown.
+// src: reasoned; the resource 16-bit value, or 0 without a resource.
 unsigned int DataReader::QCurrentStringLength() const
 {
     StringLoader* resource = this->pStringLoader;
@@ -4245,7 +4245,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) { pCurrHeadPos->~Item(); Page* cur = pHead; ++pCurrHeadPos; if (pCurrHeadPos >= &cur->cBuffer[32]) PopFrontPage(cur, cur->pNext); --Size; }
     while (pHead != NULL) { PopFrontPage(pHead, pHead->pNext); }
@@ -5966,7 +5966,7 @@ struct BSTObjectArena {
 };
 
 // Destroys conditional queued strings and optionally frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();

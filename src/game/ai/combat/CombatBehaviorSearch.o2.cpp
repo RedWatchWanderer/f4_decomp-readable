@@ -13303,7 +13303,7 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextSearch(void* 
 
 // @f4 0x1411b5ec0  game/ai/combat/CombatBehaviorSearch.h:51
 namespace ns_CombatBehaviorContextSearch_QCurrentSearchPriority {
-// Same code as 0x142136180 (matched). Original name unknown.
+// Same code as 0x142136180 (matched).
 
 struct CombatBehaviorContextSearch
 {

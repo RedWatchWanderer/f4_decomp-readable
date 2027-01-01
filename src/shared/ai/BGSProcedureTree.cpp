@@ -221,7 +221,7 @@ __forceinline IProcedureTreeItem* L5810Make(BSTFactoryManager* registry, const B
     return object;
 }
 
-// src: reasoned name (makes an object from its type name chunk; the real name is not known yet).
+// src: PDB 1.10.155 (name) (makes an object from its type name chunk).
 // When the current chunk is ANAM, reads the type name, makes the object through the registered factory and lets it
 // load itself; returns it (or NULL).
 IProcedureTreeItem* LoadProcedureTreeItem(L5810Loader* apFile)

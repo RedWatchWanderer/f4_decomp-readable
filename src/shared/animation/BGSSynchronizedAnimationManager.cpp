@@ -1638,7 +1638,7 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_SynchronizedAnimationSingleton
 class ISynchronizedAnimationSingleton;
 extern ISynchronizedAnimationSingleton* ISynchronizedAnimationSingleton_pInstance;        // a pointer cleared with it
 
-// src: reasoned name (one instance of a lazy-static teardown, the partner of the initializer that fills
+// src: PDB 1.10.155 (name) (one instance of a lazy-static teardown, the partner of the initializer that fills
 // BSTSingletonSDMBase_pinstanceS_SynchronizedAnimationSingleton). Clears the companion pointer, then destroys the cached result (without freeing it) and forgets it.
 void SynchronizedAnimationSingleton::KillSDM()
 {
@@ -5287,7 +5287,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and releases active and free-list pages to the pool allocator.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) { pCurrHeadPos->~Item(); Page* cur = pHead; ++pCurrHeadPos; if (pCurrHeadPos >= &cur->cBuffer[32]) PopFrontPage(cur, cur->pNext); --Size; }
     while (pHead != NULL) { PopFrontPage(pHead, pHead->pNext); }
@@ -7032,7 +7032,7 @@ struct BSTObjectArena {
 
 // Destructs every queued item, then unlinks every remaining page and, when
 // freePages is set, returns the whole free list to the pool.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory)
 {
     while (Size != 0) {

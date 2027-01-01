@@ -4246,7 +4246,7 @@ struct hkbClipGenerator {
     float getEndOfClipLocalTime();
 };
 
-// src: reasoned; hkbClipGenerator_getDurationLocalTime's value plus the data +0x9c bonus. Name unknown.
+// src: reasoned; hkbClipGenerator_getDurationLocalTime's value plus the data +0x9c bonus.
 float hkbClipGenerator::getEndOfClipLocalTime()
 {
     return hkbClipGenerator_getDurationLocalTime(this) + m_animationControl->m_cropStartAmountLocalTime;

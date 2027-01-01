@@ -1588,7 +1588,7 @@ extern "C" void* BSFixedString_QEmptyString_empty;
 extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;
 
 // Fills the caller's name from the static "." and forwards the request to the
-// owner's handler.  src: reasoned name
+// owner's handler.  src: PDB 1.10.155 (name)
 void GameVM::GetStackFrame(unsigned int auiStackID, unsigned int auiFrame, BSFixedString* arsFrame)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
@@ -4146,7 +4146,7 @@ struct GameVM {
     void UpdateGameTimeImpl();
 };
 
-// Stores the current game time in milliseconds.  src: reasoned name
+// Stores the current game time in milliseconds.  src: PDB 1.10.155 (name)
 //
 // The conversion goes through int64_t so cl keeps the game's 64-bit
 // `cvttss2si rax, xmm0` and then stores the low dword.  Keeping the
@@ -4608,7 +4608,7 @@ struct EventCallbackAdapter
 };
 
 // Asks the held target, or answers false when there is none.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool EventCallbackAdapter::SaveImpl()
 {
     IEventCallback* target = m_pTarget;

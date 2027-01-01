@@ -586,7 +586,7 @@ inline bool HasFlag2(FoundRecord7C* record)
     return (record->uiFlags >> 2) & 1;
 }
 
-// src: reasoned name. Whether the key's record exists and has flag bit 2.
+// src: PDB 1.10.155 (name). Whether the key's record exists and has flag bit 2.
 bool CanTunnel(void* key)
 {
     FoundRecord7C* pmaterial = TES_GetMaterial(tes, key);
@@ -1981,7 +1981,7 @@ void CombatPathController_Finish()
 
 uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
 
-// src: reasoned name (one instance of a template). Looks the name up and returns the id it gives.
+// src: PDB 1.10.155 (name) (one instance of a template). Looks the name up and returns the id it gives.
 uint32_t CombatEvent::GenerateClassType(const char* apClassName)
 {
     uint32_t id;

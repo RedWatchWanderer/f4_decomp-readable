@@ -1027,7 +1027,7 @@ struct LockGuard {
 };
 
 // Reads the holder's float value while holding its lock.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 float TESObjectREFR::GetRadioMaxWeakSignalDistance()
 {
     ExtraDataList* holder = spExtraList;

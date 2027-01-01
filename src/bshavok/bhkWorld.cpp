@@ -1768,7 +1768,7 @@ struct bhkWorld {
     void FinishClothStep() const;
 };
 
-// src: reasoned; hclWorld_firePostSimulateCallback on the target with 0.016 (one 60 Hz frame), when there is one. Name unknown.
+// src: reasoned; hclWorld_firePostSimulateCallback on the target with 0.016 (one 60 Hz frame), when there is one.
 void bhkWorld::FinishClothStep() const
 {
     void* target = spClothWorld;
@@ -4024,7 +4024,7 @@ struct bhkPickData {
     void* GetAllCollectorRayHitSize() const;
 };
 
-// src: reasoned; slot 5 of the target unless disabled (then null). Name unknown.
+// src: reasoned; slot 5 of the target unless disabled (then null).
 void* bhkPickData::GetAllCollectorRayHitSize() const
 {
     if (eCollectorType == bhkPickData_COLLECTOR_TYPE::ALL_HIT) {
@@ -4111,7 +4111,7 @@ struct bhkPickData {
     void SortAllCollectorHits() const;
 };
 
-// src: reasoned; hknpAllHitsCollector_sortHits on the target unless disabled. Name unknown.
+// src: reasoned; hknpAllHitsCollector_sortHits on the target unless disabled.
 void bhkPickData::SortAllCollectorHits() const
 {
     if (eCollectorType == bhkPickData_COLLECTOR_TYPE::ALL_HIT) {
@@ -4137,7 +4137,7 @@ struct bhkPickData {
     void AddAllCollectorRayHit() const;
 };
 
-// src: reasoned; slot 3 of the target unless disabled or missing. Name unknown.
+// src: reasoned; slot 3 of the target unless disabled or missing.
 void bhkPickData::AddAllCollectorRayHit() const
 {
     if (eCollectorType == bhkPickData_COLLECTOR_TYPE::ALL_HIT) {
@@ -4440,7 +4440,7 @@ struct hknpBodyManager
 // Runs the query for the record.  src: reasoned name
 void hknpBodyManager_relocateBodyBuffer(hknpBodyManager* aRecord, int* aOut, unsigned int aFlags, int aLimit);
 
-// Starts the query for the record with the raised limit.  src: reasoned name
+// Starts the query for the record with the raised limit.  src: PDB 1.10.155 (name)
 void onBodyBufferFullSignal(void* aUnused, hknpBodyManager* apBodyManager)
 {
     int out;
@@ -4513,7 +4513,7 @@ void onBreakableConstraintForceExceeded(hknpWorld** arInput, const ConstraintEnt
 
 // @f4 0x141d73240  bshavok/bhkWorld.cpp:469
 namespace ns_ProcessTaskScheduleFn {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched).
 void bhkTaskSchedule_Process();
 
 void ProcessTaskScheduleFn(void)
@@ -14164,7 +14164,7 @@ struct bhkMultithreadedSystem {
     void WaitJobsComplete() const;
 };
 
-// src: Windows import (WaitForSingleObjectEx); waits forever on the handle, not alertable. Name unknown.
+// src: Windows import (WaitForSingleObjectEx); waits forever on the handle, not alertable.
 void bhkMultithreadedSystem::WaitJobsComplete() const
 {
     WaitForSingleObjectEx(JobsComplete, 0xffffffff, 0);

@@ -11,7 +11,7 @@
 
 // @f4 0x141de2750  Havok/behavior/behavior/classes/reflections/hkbEventDrivenModifierInternalStateReflection.cpp:66
 namespace ns_finishLoadedObjecthkbEventDrivenModifierInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbEventDrivenModifierInternalState_vftable;
 
@@ -26,7 +26,7 @@ void finishLoadedObjecthkbEventDrivenModifierInternalState(void* p)
 
 // @f4 0x141de2770  Havok/behavior/behavior/classes/reflections/hkbEventDrivenModifierInternalStateReflection.cpp:72
 namespace ns_cleanupLoadedObjecthkbEventDrivenModifierInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbEventDrivenModifierInternalState;
 

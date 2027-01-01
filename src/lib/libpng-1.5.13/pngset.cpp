@@ -147,7 +147,7 @@ void png_set_pHYs(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, ui
 // @f4 0x142467920
 // name: libpng: caller is png_handle_sBIT (sBIT strings); valid |= PNG_INFO_sBIT
 
-// src: reasoned name (copies a 5-byte value into a target's fields and sets a flag; null-guarded)
+// src: PDB 1.10.155 (name) (copies a 5-byte value into a target's fields and sets a flag; null-guarded)
 void png_set_sBIT(void* owner, void* target, const void* value)
 {
     if (owner && target) {
@@ -339,7 +339,7 @@ extern "C" int  png_set_text_2(void* self, void* a, void* b, uint32_t c);
 // src: reasoned name
 struct Self;
 
-// src: reasoned name — reports when the store failed.
+// src: PDB 1.10.155 (name) — reports when the store failed.
 void png_set_text(Self* self, void* a, void* b, uint32_t c)
 {
     if (png_set_text_2(self, a, b, c))

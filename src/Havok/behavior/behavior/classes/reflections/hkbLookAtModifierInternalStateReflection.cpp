@@ -10,7 +10,7 @@
 
 // @f4 0x141de51c0  Havok/behavior/behavior/classes/reflections/hkbLookAtModifierInternalStateReflection.cpp:68
 namespace ns_finishLoadedObjecthkbLookAtModifierInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbLookAtModifierInternalState_vftable;
 
@@ -25,7 +25,7 @@ void finishLoadedObjecthkbLookAtModifierInternalState(void* p)
 
 // @f4 0x141de51e0  Havok/behavior/behavior/classes/reflections/hkbLookAtModifierInternalStateReflection.cpp:74
 namespace ns_cleanupLoadedObjecthkbLookAtModifierInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbLookAtModifierInternalState;
 

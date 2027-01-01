@@ -833,7 +833,7 @@ struct BSAnimationGraphChannel
 };
 
 // Compares the held object's identity with the given value and drops the
-// temporary reference.  src: reasoned name
+// temporary reference.  src: PDB 1.10.155 (name)
 bool ChannelFindFunctor(BSAnimationGraphChannel** aspAnimGraphChannel, const BSFixedString* arChannelName)
 {
     BSAnimationGraphChannel* pObject = *aspAnimGraphChannel;

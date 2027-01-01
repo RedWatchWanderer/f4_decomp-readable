@@ -4878,7 +4878,7 @@ public:
     static float CalculateDistance(const Shape& shapeA, const Shape& shapeB);
 };
 
-// src: reasoned name (named versions of CalculateDistanceDispatcher<ShapeA, ShapeB>::CalculateDistance fill the same table; the pair follows from the entry)
+// src: PDB 1.10.155 (name) (named versions of CalculateDistanceDispatcher<ShapeA, ShapeB>::CalculateDistance fill the same table; the pair follows from the entry)
 template <>
 float CalculateDistanceDispatcher<HalfSpace, Sphere>::CalculateDistance(const Shape& arShape1, const Shape& arShape2)
 {
@@ -4971,7 +4971,7 @@ public:
     static float CalculateDistance(const Shape& shapeA, const Shape& shapeB);
 };
 
-// src: reasoned name (named versions of CalculateDistanceDispatcher<ShapeA, ShapeB>::CalculateDistance fill the same table; the pair follows from the entry)
+// src: PDB 1.10.155 (name) (named versions of CalculateDistanceDispatcher<ShapeA, ShapeB>::CalculateDistance fill the same table; the pair follows from the entry)
 template <>
 float CalculateDistanceDispatcher<Point, Sphere>::CalculateDistance(const Shape& arShape1, const Shape& arShape2)
 {
@@ -5017,7 +5017,7 @@ public:
     static float CalculateDistance(const Shape& shapeA, const Shape& shapeB);
 };
 
-// src: reasoned name (named versions of CalculateDistanceDispatcher<ShapeA, ShapeB>::CalculateDistance fill the same table; the pair follows from the entry)
+// src: PDB 1.10.155 (name) (named versions of CalculateDistanceDispatcher<ShapeA, ShapeB>::CalculateDistance fill the same table; the pair follows from the entry)
 template <>
 float CalculateDistanceDispatcher<Sphere, Sphere>::CalculateDistance(const Shape& arShape1, const Shape& arShape2)
 {
@@ -5148,7 +5148,7 @@ public:
     static float CalculateDistance(const Shape& shapeA, const Shape& shapeB);
 };
 
-// src: reasoned name (named versions of CalculateDistanceDispatcher<ShapeA, ShapeB>::CalculateDistance fill the same table; the pair follows from the entry)
+// src: PDB 1.10.155 (name) (named versions of CalculateDistanceDispatcher<ShapeA, ShapeB>::CalculateDistance fill the same table; the pair follows from the entry)
 template <>
 float CalculateDistanceDispatcher<Sphere, HalfSpace>::CalculateDistance(const Shape& arShape1, const Shape& arShape2)
 {
@@ -5197,7 +5197,7 @@ public:
     static float CalculateDistance(const Shape& shapeA, const Shape& shapeB);
 };
 
-// src: reasoned name (named versions of CalculateDistanceDispatcher<ShapeA, ShapeB>::CalculateDistance fill the same table; the pair follows from the entry)
+// src: PDB 1.10.155 (name) (named versions of CalculateDistanceDispatcher<ShapeA, ShapeB>::CalculateDistance fill the same table; the pair follows from the entry)
 template <>
 float CalculateDistanceDispatcher<Sphere, Point>::CalculateDistance(const Shape& arShape1, const Shape& arShape2)
 {
@@ -5370,7 +5370,7 @@ public:
     static bool CheckIntersection(const Shape& shapeA, const Shape& shapeB);
 };
 
-// src: reasoned name (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
+// src: PDB 1.10.155 (name) (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
 template <>
 bool CheckIntersectionDispatcher<AABB, Point>::CheckIntersection(const Shape& arShape1, const Shape& arShape2)
 {
@@ -5418,7 +5418,7 @@ public:
     static bool CheckIntersection(const Shape& shapeA, const Shape& shapeB);
 };
 
-// src: reasoned name (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
+// src: PDB 1.10.155 (name) (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
 template <>
 bool CheckIntersectionDispatcher<HalfSpace, Point>::CheckIntersection(const Shape& arShape1, const Shape& arShape2)
 {
@@ -5493,7 +5493,7 @@ public:
     static bool CheckIntersection(const Shape& shapeA, const Shape& shapeB);
 };
 
-// src: reasoned name (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
+// src: PDB 1.10.155 (name) (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
 template <>
 bool CheckIntersectionDispatcher<Point, AABB>::CheckIntersection(const Shape& arShape1, const Shape& arShape2)
 {
@@ -5541,7 +5541,7 @@ public:
     static bool CheckIntersection(const Shape& shapeA, const Shape& shapeB);
 };
 
-// src: reasoned name (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
+// src: PDB 1.10.155 (name) (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
 template <>
 bool CheckIntersectionDispatcher<Point, HalfSpace>::CheckIntersection(const Shape& arShape1, const Shape& arShape2)
 {
@@ -5590,7 +5590,7 @@ public:
     static bool CheckIntersection(const Shape& shapeA, const Shape& shapeB);
 };
 
-// src: reasoned name (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
+// src: PDB 1.10.155 (name) (named versions of CheckIntersectionDispatcher<ShapeA, ShapeB>::CheckIntersection fill the same table; the pair follows from the entry)
 template <>
 bool CheckIntersectionDispatcher<Sphere, HalfSpace>::CheckIntersection(const Shape& arShape1, const Shape& arShape2)
 {

@@ -1086,7 +1086,7 @@ struct TESFaction {
 
 extern "C" int32_t BGSListForm_GetItemIndex(BGSListForm* object);
 
-// Tells whether the owner's object accepts the current request.  src: reasoned name
+// Tells whether the owner's object accepts the current request.  src: PDB 1.10.155 (name)
 bool TESFaction::IsFactionInCrimeGroup()
 {
     BGSListForm* object = this->object;
@@ -1898,7 +1898,7 @@ __forceinline BSTScatterTableEntry_TESNPC_ptr_unsigned_int* A5EB0Find(BSTHashMap
     return found;
 }
 
-// src: reasoned name (changes a key's count; the real name is not known yet).
+// src: PDB 1.10.155 (name) (changes a key's count).
 // Makes the count map on first use, then sets the key's count to its current count plus the change (never below 0).
 void TESFaction::ModCrimeGoldValue(TESNPC* apNPC, int32_t aiValue)
 {

@@ -3017,7 +3017,7 @@ struct TaskQueueInterface
     void QueueUpdate3D(TESObjectREFR* object, uint32_t argument);
 };
 
-// src: reasoned name — raises the object's event, dispatching it under the lock.
+// src: PDB 1.10.155 (name) — raises the object's event, dispatching it under the lock.
 void TaskQueueInterface::QueueUpdate3D(TESObjectREFR* apRef, uint32_t aiFlags)
 {
     if (!apRef)
@@ -5725,7 +5725,7 @@ struct TaskQueueInterface
     void QueueInventoryItemStackUpdated(const layout::BSPointerHandle_TESObjectREFR* value, TESBoundObject* payload);
 };
 
-// src: reasoned name — posts the value and payload to the sink, or queues them.
+// src: PDB 1.10.155 (name) — posts the value and payload to the sink, or queues them.
 void TaskQueueInterface::QueueInventoryItemStackUpdated(const layout::BSPointerHandle_TESObjectREFR* ahOwner, TESBoundObject* apObject)
 {
     if (!apObject)
@@ -8289,7 +8289,7 @@ struct BSPackedTaskQueue {
     bool Process();
 };
 
-// Drains the buffer until the predicate returns false.  src: reasoned name
+// Drains the buffer until the predicate returns false.  src: PDB 1.10.155 (name)
 bool BSPackedTaskQueue::Process()
 {
     uint8_t task[0x80];

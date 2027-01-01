@@ -4143,7 +4143,7 @@ struct CombatBehaviorStack {
 
 void CombatBehaviorWaitForEvent_scalar_deleting_dtor(void* entry, uint32_t unk);  // destroys one 0x8-byte entry
 
-// src: reasoned name (one instance of a template). Destroys the top 0x8-byte entry and pops it.
+// src: PDB 1.10.155 (name) (one instance of a template). Destroys the top 0x8-byte entry and pops it.
 void CombatBehaviorStack::Deallocate()
 {
     CombatBehaviorWaitForEvent_scalar_deleting_dtor(pBuffer + (uiSize - 0x8), 0);
@@ -4168,7 +4168,7 @@ struct CombatBehaviorStack {
     void Deallocate();
 };
 
-// src: reasoned name (one instance of a stack pop template). Destroys the top 0x50-byte element and pops it.
+// src: PDB 1.10.155 (name) (one instance of a stack pop template). Destroys the top 0x50-byte element and pops it.
 void CombatBehaviorStack::Deallocate()
 {
     reinterpret_cast<StackElement*>(pBuffer + (uiSize - 0x50))->CombatBehaviorCheckUnreachableTarget_dtor();

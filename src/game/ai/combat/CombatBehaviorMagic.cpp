@@ -784,7 +784,7 @@ struct CombatBehaviorContextMagic {
     float CalcDualCastMagicChance();
 };
 
-// Returns the scaled sample from the thread's world state.  src: reasoned name
+// Returns the scaled sample from the thread's world state.  src: PDB 1.10.155 (name)
 float CombatBehaviorContextMagic::CalcDualCastMagicChance()
 {
     ActorMagicCaster* first = pMagicCaster;
@@ -1292,7 +1292,7 @@ extern "C" void CombatBehaviorThread_SetFailed(TlsHolder* holder, bool flag);
 extern "C" void CombatBehaviorThread_Ascend(TlsHolder* holder);
 
 // Resolves the current entry and writes its position when it is displayable.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void CombatBehaviorCastConcentrationSpell::Enter()
 {
     TlsHolder* holder = CombatBehaviorController_pCurrentThread;

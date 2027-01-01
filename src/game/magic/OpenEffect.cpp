@@ -160,7 +160,7 @@ struct ActiveEffectFactory_CheckTargetArgs
 extern "C" bool TESObjectREFR_IsReferenceFormType(int code);
 
 // Whether the owner's service is present and active, is not blocked, and one
-// of the two input buttons is held.  src: reasoned name
+// of the two input buttons is held.  src: PDB 1.10.155 (name)
 extern "C" bool CheckOpenEffectTarget(ActiveEffectFactory_CheckTargetArgs* arArgs)
 {
     return arArgs->pTarget

@@ -45,7 +45,7 @@ void finishLoadedObjecthkpPointToPathConstraintData(ConstraintData* p, int finis
 
 // @f4 0x141de0ed0  Havok/physics/constraint/classes/reflections/hkpPointToPathConstraintDataReflection.cpp:99
 namespace ns_cleanupLoadedObjecthkpPointToPathConstraintData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkpPointToPathConstraintData;
 

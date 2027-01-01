@@ -3335,7 +3335,7 @@ public:
     BSSpinLock* m_lock;
 };
 
-// Returns the lookup record's value under the object's lock.  src: reasoned name
+// Returns the lookup record's value under the object's lock.  src: PDB 1.10.155 (name)
 uint32_t ExtraDataList::GetTransCellCount()
 {
     LockGuard guard(lock);

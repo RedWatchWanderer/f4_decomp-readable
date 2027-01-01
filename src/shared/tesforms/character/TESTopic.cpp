@@ -1504,7 +1504,7 @@ struct TESTopic {
 
 void TESTopic_Compact(TESTopic* owner, void* unk);   // prepares the list
 
-// src: reasoned name (inserts into the owner's list; the real name is not known yet).
+// src: PDB 1.10.155 (name) (inserts into the owner's list).
 // Inserts the item at the index (at most the end), moving the later items up; a full list is regrown to twice its
 // capacity (at least 2) first.
 void TESTopic::InsertTopicInfoAt(uint32_t auiIndex, TESTopicInfo* apInfo)

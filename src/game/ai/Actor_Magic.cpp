@@ -6017,7 +6017,7 @@ struct Actor
     void UpdateCastPowers(float amount);
 };
 
-// src: reasoned name — advances the schedule times, dropping expired entries.
+// src: PDB 1.10.155 (name) — advances the schedule times, dropping expired entries.
 void Actor::UpdateCastPowers(float afElapsedTime)
 {
     ThreadFlagGuard guard;

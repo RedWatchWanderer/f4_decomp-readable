@@ -11,7 +11,7 @@
 
 // @f4 0x141dedcb0  Havok/behavior/utilities/classes/reflections/hkbCameraShakeEventPayloadReflection.cpp:111
 namespace ns_finishLoadedObjecthkbCameraShakeEventPayload {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbCameraShakeEventPayload_vftable;
 
@@ -26,7 +26,7 @@ void finishLoadedObjecthkbCameraShakeEventPayload(void* p)
 
 // @f4 0x141dedcd0  Havok/behavior/utilities/classes/reflections/hkbCameraShakeEventPayloadReflection.cpp:117
 namespace ns_cleanupLoadedObjecthkbCameraShakeEventPayload {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbCameraShakeEventPayload;
 

@@ -1334,7 +1334,7 @@ struct BSInputEnableLayer {
     long DecRef();
 };
 
-// src: reasoned; drops a reference and tells the global table (BSInputEnableManager_LayerFreed) when only its own reference remains. Name unknown.
+// src: reasoned; drops a reference and tells the global table (BSInputEnableManager_LayerFreed) when only its own reference remains.
 long BSInputEnableLayer::DecRef()
 {
     unsigned int uinewValue = _InterlockedDecrement(&uiRefCount);

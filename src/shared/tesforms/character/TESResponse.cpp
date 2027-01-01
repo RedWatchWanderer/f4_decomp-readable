@@ -866,7 +866,7 @@ bool TESFile_GetSmallFile(void* file);                                // whether
 void TESResponse_GetAudioQuestTopicCombined(R24F0Form* topic, char* buffer, uint32_t size);  // the topic's name
 void BSsprintf_char_uint64(char* buffer, uint32_t size, const char* format, ...);  // formats text
 
-// src: reasoned name (a response's file name; the real name is not known yet).
+// src: PDB 1.10.155 (name) (a response's file name).
 // Builds the response's file name: "New Response" for response 0, else the info's editor id or its file-local id
 // (with the topic's name in front when asked) followed by the response number.
 void TESResponse::GetAudioFilename(char* apDest, R24F0Form* apOwnerTopic, R24F0Form* apOwnerInfo, bool abIncludeQuestAndTopic) const

@@ -3,7 +3,7 @@
 
 // @f4 0x141df35e0  Havok/behavior/physicsbridge/classes/reflections/hkbnpPhysicsInterfaceReflection.cpp:87
 namespace ns_finishLoadedObjecthkbnpPhysicsInterface {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbnpPhysicsInterface_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -16,7 +16,7 @@ void finishLoadedObjecthkbnpPhysicsInterface(void* p)
 
 // @f4 0x141df3600  Havok/behavior/physicsbridge/classes/reflections/hkbnpPhysicsInterfaceReflection.cpp:93
 namespace ns_cleanupLoadedObjecthkbnpPhysicsInterface {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbnpPhysicsInterface;
 

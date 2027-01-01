@@ -562,7 +562,7 @@ struct LevelUpMenu {
 };
 
 // Selects the perk menu screen and publishes the perk count to it.
-// src: reasoned name ("perkCount", "UIPerkMenuChoosePerk")
+// src: PDB 1.10.155 (name) ("perkCount", "UIPerkMenuChoosePerk")
 void LevelUpMenu::SelectPerk(void* auiPerkID, unsigned int auiRank)
 {
     PlayerCharacter_SelectPerk(pPlayer);

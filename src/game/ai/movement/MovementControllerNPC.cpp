@@ -2494,7 +2494,7 @@ struct MovementControllerNPC
     void DoSetNodeFollowing();
 };
 
-// src: reasoned name — enters the movement state when the update succeeds.
+// src: PDB 1.10.155 (name) — enters the movement state when the update succeeds.
 void MovementControllerNPC::DoSetNodeFollowing()
 {
     if (MovementControllerAI_ActivateSet(this, BSTSingletonExplicit_pInstanceS_ActiveSetForNodeFollowingActorDescription))

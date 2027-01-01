@@ -8579,7 +8579,7 @@ private:
     GFx::DisplayObjectBase* pDispObj;   // 0x60
 };
 
-// src: reasoned name, the setter of InteractiveObject.mouseEnabled
+// src: PDB 1.10.155 (name), the setter of InteractiveObject.mouseEnabled
 void InteractiveObject::mouseEnabledSet(const Value&, bool value)
 {
     pDispObj->CharToInteractiveObject()->SetMouseEnabled(value);

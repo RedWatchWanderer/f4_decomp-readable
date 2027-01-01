@@ -63,7 +63,7 @@ struct BGSSceneActionTimer {
 extern "C" float CombatFormulas_GetRandomBetween(float target, float current);
 
 // Seeds the output from the current value and recomputes it when the target
-// differs.  src: reasoned name
+// differs.  src: PDB 1.10.155 (name)
 void BGSSceneActionTimer::ComputeSeconds()
 {
     float current = fSeconds;

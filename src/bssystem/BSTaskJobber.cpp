@@ -55,7 +55,7 @@ struct Task {
     void TaskYield();
 };
 
-// src: reasoned; BSTaskJobber_YieldTask on the task owner with the task. Name unknown.
+// src: reasoned; BSTaskJobber_YieldTask on the task owner with the task.
 void Task::TaskYield()
 {
     BSTaskJobber_YieldTask(pOwner, this);
@@ -212,7 +212,7 @@ struct BSTaskJobber {
     bool AttachTask(Task* node);
 };
 
-// Pushes the node under the spin lock.  src: reasoned name
+// Pushes the node under the spin lock.  src: PDB 1.10.155 (name)
 bool BSTaskJobber::AttachTask(Task* apTask)
 {
     bool acquired = _InterlockedCompareExchange(&kListProtect, 1, 0) == 0;

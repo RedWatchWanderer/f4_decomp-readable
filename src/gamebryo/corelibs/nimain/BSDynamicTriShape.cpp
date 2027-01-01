@@ -538,7 +538,7 @@ struct BSDynamicTriShape {
     void* LockDynamicDataForRead();
 };
 
-// Takes the object's lock and reads its value.  src: reasoned name
+// Takes the object's lock and reads its value.  src: PDB 1.10.155 (name)
 void* BSDynamicTriShape::LockDynamicDataForRead()
 {
     BSSpinLock_Lock(&DynamicDataAccessSpinLock_OwningThread, false);

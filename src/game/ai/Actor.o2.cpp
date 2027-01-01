@@ -2431,7 +2431,7 @@ extern "C" void* AIProcess_CreateActorKnowledge(AIProcess* owner, Actor* context
 extern "C" LookupRecord* ActorKnowledge_RequestDetectionState(void* table, uint32_t index);
 
 // Reports whether the record selected for the given source has bit 2 set.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool Actor::RequestLOS(Actor* apTarget, uint32_t aePriority)
 {
     AIProcess* owner;
@@ -2475,7 +2475,7 @@ struct AIProcess
 void* AIProcess_CreateActorKnowledge(AIState* aState, void* aOwner, void* aTarget);
 void* ActorKnowledge_RequestDetectionState(void* aProcess, int aMode);
 
-// True when the actor has a live AI process whose flag is set.  src: reasoned name
+// True when the actor has a live AI process whose flag is set.  src: PDB 1.10.155 (name)
 bool Actor::Request360LOS(Actor* apTarget, int aePriority)
 {
     if (apTarget)
@@ -4133,7 +4133,7 @@ inline void ReleasePathObject(PathObject* pObject)
 }
 
 // Returns the fly-land request id when the context resolves to one, else 0.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 int32_t Actor::GetFlightLandingRequestType()
 {
     PathObject* pObject = NULL;
@@ -8398,7 +8398,7 @@ struct Target {
 // Looks the world object up.  src: traced callee
 extern "C" Target* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(void* self);
 
-// Forwards the payload to the sub-object's slot.  src: reasoned name
+// Forwards the payload to the sub-object's slot.  src: PDB 1.10.155 (name)
 void Actor::IsHorse()
 {
     Target* pTarget = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(this);

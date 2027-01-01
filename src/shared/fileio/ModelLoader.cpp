@@ -3152,7 +3152,7 @@ void QueuedPlayer_BackgroundClone(QueuedPlayer* self)
 }   // namespace ns_QueuedPlayer_BackgroundClone
 
 // @f4 0x1400e6790  shared/fileio/ModelLoader.cpp:1657
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched).
 
 void UpdateQueueCallback()
 {

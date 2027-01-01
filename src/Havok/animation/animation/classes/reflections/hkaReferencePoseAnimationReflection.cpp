@@ -6,7 +6,7 @@
 
 // @f4 0x141e13b40  Havok/animation/animation/classes/reflections/hkaReferencePoseAnimationReflection.cpp:69
 namespace ns_finishLoadedObjecthkaReferencePoseAnimation {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkaReferencePoseAnimation_vftable;
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthkaReferencePoseAnimation(void* p)
 
 // @f4 0x141e13b60  Havok/animation/animation/classes/reflections/hkaReferencePoseAnimationReflection.cpp:75
 namespace ns_cleanupLoadedObjecthkaReferencePoseAnimation {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkaReferencePoseAnimation;
 

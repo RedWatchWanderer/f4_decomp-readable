@@ -3797,7 +3797,7 @@ public:
         }
     }
 
-    // src: reasoned name
+    // src: PDB 1.10.155 (name)
     void SetTextureRenderTarget(uint32_t slot, int target, TextureAddressMode addressMode, bool copy)
     {
         SetTextureRenderTarget(slot, target, copy);
@@ -4799,7 +4799,7 @@ public:
     CubeMapRenderTargetData cubeMapRenderTargets[1];   // 2540
     uint64_t unk2580;
 
-    // src: reasoned name
+    // src: PDB 1.10.155 (name)
     void SetTextureCubeMap(uint32_t slot, int target)
     {
         void* view = cubeMapRenderTargets[target].resourceView;
@@ -7653,7 +7653,7 @@ public:
     CubeMapRenderTargetData cubeMapRenderTargets[1];   // 2540
     uint64_t unk2580;
 
-    // src: reasoned name
+    // src: PDB 1.10.155 (name)
     void SetCSTextureRenderTarget(uint32_t slot, uint32_t target, bool copy)
     {
         void* view = copy ? renderTargets[target].copyResourceView : renderTargets[target].resourceView;
@@ -8319,7 +8319,7 @@ struct RenderTargetManager {
     bool QIsAcquiredRenderTarget(int i) const;
 };
 
-// src: reasoned; true when id i is set (not -1). Name unknown.
+// src: reasoned; true when id i is set (not -1).
 bool RenderTargetManager::QIsAcquiredRenderTarget(int aRenderTarget) const
 {
     return ids[aRenderTarget] != -1;
@@ -8334,7 +8334,7 @@ struct RenderTargetManager {
     bool QIsAcquiredDepthStencil(int i) const;
 };
 
-// src: reasoned; true when id i of the second table is set (not -1). Name unknown.
+// src: reasoned; true when id i of the second table is set (not -1).
 bool RenderTargetManager::QIsAcquiredDepthStencil(int aDepthStencilTarget) const
 {
     return ids[aDepthStencilTarget] != -1;
@@ -8349,7 +8349,7 @@ struct RenderTargetManager {
     bool QIsAcquiredCubemap(int i) const;
 };
 
-// src: reasoned; true when id i of the third table is set (not -1). Name unknown.
+// src: reasoned; true when id i of the third table is set (not -1).
 bool RenderTargetManager::QIsAcquiredCubemap(int aCubemapTarget) const
 {
     return CubeMapRenderTargetIdA[aCubemapTarget] != -1;
@@ -11093,7 +11093,7 @@ struct RendererShadowState {
     void SetCSTextureDirty(int n);
 };
 
-// src: reasoned; sets bit n of the +0x1c mask. Name unknown.
+// src: reasoned; sets bit n of the +0x1c mask.
 void RendererShadowState::SetCSTextureDirty(int aiFlag)
 {
     uiCSTextureDirty |= 1 << aiFlag;
@@ -12540,7 +12540,7 @@ struct RendererShadowState {
     void SetCSTextureStateDirty(int n);
 };
 
-// src: reasoned; sets bit n of the +0x20 mask. Name unknown.
+// src: reasoned; sets bit n of the +0x20 mask.
 void RendererShadowState::SetCSTextureStateDirty(int aiFlag)
 {
     uiCSTextureStateDirty |= 1 << aiFlag;
@@ -12555,7 +12555,7 @@ struct RendererShadowState {
     void SetCSUAVDirty(int n);
 };
 
-// src: reasoned; sets bit n of the +0x24 mask. Name unknown.
+// src: reasoned; sets bit n of the +0x24 mask.
 void RendererShadowState::SetCSUAVDirty(int aiFlag)
 {
     uiCSUAVDirty |= 1 << aiFlag;
@@ -16698,7 +16698,7 @@ struct RendererShadowState {
     void SetVSTextureStateDirty(int n);
 };
 
-// src: reasoned; sets bit n of the +8 mask. Name unknown.
+// src: reasoned; sets bit n of the +8 mask.
 void RendererShadowState::SetVSTextureStateDirty(int aiFlag)
 {
     uiVSTextureStateDirty |= 1 << aiFlag;

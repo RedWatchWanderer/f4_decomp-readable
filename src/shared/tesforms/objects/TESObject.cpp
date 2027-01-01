@@ -2341,7 +2341,7 @@ struct TESBoundObject {
 // Looks the form up by type.  src: traced callee
 extern "C" IFormFactory* IFormFactory_GetFormFactory(uint8_t ucType);
 
-// Runs the form's handler.  src: reasoned name
+// Runs the form's handler.  src: PDB 1.10.155 (name)
 void TESBoundObject::GetPropertyBridge()
 {
     IFormFactory* pForm = IFormFactory_GetFormFactory(cFormType);

@@ -6654,7 +6654,7 @@ struct CombatBehaviorContextGrenade {
     void* QAimController();
 };
 
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
+// src: PDB 1.10.155 (name) (one instance of a member getter). Returns the address of the embedded member.
 void* CombatBehaviorContextGrenade::QAimController()
 {
     return member;
@@ -6669,7 +6669,7 @@ struct CombatGroup {
     CombatBlackboard* QCombatBlackboard() const;
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
+// src: PDB 1.10.155 (name) (one instance of a field getter). Returns the field.
 CombatBlackboard* CombatGroup::QCombatBlackboard() const
 {
     return pCombatBlackboard;
@@ -6723,7 +6723,7 @@ struct CombatInventory {
     float QEffectiveDistanceMin() const;
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
+// src: PDB 1.10.155 (name) (one instance of a field getter). Returns the field.
 float CombatInventory::QEffectiveDistanceMin() const
 {
     return fEffectiveDistanceMin;
@@ -6739,7 +6739,7 @@ struct CombatAimController {
     uint32_t QEnabled() const;
 };
 
-// src: reasoned name (one instance of a flag-test template). 1 when bit 1 of the flags is clear.
+// src: PDB 1.10.155 (name) (one instance of a flag-test template). 1 when bit 1 of the flags is clear.
 uint32_t CombatAimController::QEnabled() const
 {
     return (uint8_t)~(Flags >> 1) & 1;
@@ -6779,7 +6779,7 @@ struct CombatInventoryItemSlot {
     const BGSEquipSlot* QEquipSlot() const;
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
+// src: PDB 1.10.155 (name) (one instance of a field getter). Returns the field.
 const BGSEquipSlot* CombatInventoryItemSlot::QEquipSlot() const
 {
     return pEquipSlot;
@@ -6794,7 +6794,7 @@ struct CombatBehaviorEquipContext {
     void* QEquippedItem();
 };
 
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
+// src: PDB 1.10.155 (name) (one instance of a member getter). Returns the address of the embedded member.
 void*CombatBehaviorEquipContext::QEquippedItem()
 {
     return member;
@@ -6821,7 +6821,7 @@ struct CombatBehaviorContextGrenade {
     float QExplosionRadius() const;
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
+// src: PDB 1.10.155 (name) (one instance of a field getter). Returns the field.
 float CombatBehaviorContextGrenade::QExplosionRadius() const
 {
     return fExplosionRadius;
@@ -6871,7 +6871,7 @@ struct CombatProjectileAimController {
     void* QImpactLocation();
 };
 
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
+// src: PDB 1.10.155 (name) (one instance of a member getter). Returns the address of the embedded member.
 void* CombatProjectileAimController::QImpactLocation()
 {
     return member;
@@ -6887,7 +6887,7 @@ struct CombatProjectileAimController {
     float QImpactTime() const;
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
+// src: PDB 1.10.155 (name) (one instance of a field getter). Returns the field.
 float CombatProjectileAimController::QImpactTime() const
 {
     return fImpactTime;
@@ -7374,7 +7374,7 @@ public:
     void Start();
 };
 
-// src: reasoned name. Acts once the duration has passed since the start, unless finished.
+// src: PDB 1.10.155 (name). Acts once the duration has passed since the start, unless finished.
 void CombatAimController::Start()
 {
     if (AITimer_fTimer - UpdateTimer_fStartTime >= UpdateTimer_fTargetTime && IsRunning()) {

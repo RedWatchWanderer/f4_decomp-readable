@@ -287,7 +287,7 @@ extern "C" void BSScript_ICachedErrorMessage_dtor(void* message);
 extern "C" char BSScript_Internal_CachedErrorMessageImpl_lambda_3dbd811f_vftable[];
 
 // Emits a cached script error for the request when the owner's state belongs to
-// the expected object.  src: reasoned name
+// the expected object.  src: PDB 1.10.155 (name)
 void AnimationEventCallback::DumpEventInformationToLog(void* apLinePrefix, void* aObject, void* aScriptName, void* arLogger)
 {
     if (pTargetObj == NULL)
@@ -6916,7 +6916,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining smart-pointer items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();

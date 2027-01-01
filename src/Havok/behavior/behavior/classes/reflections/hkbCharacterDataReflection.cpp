@@ -6,7 +6,7 @@
 
 // @f4 0x1418ba9d0  Havok/behavior/behavior/classes/reflections/hkbCharacterDataReflection.cpp:113
 namespace ns_finishLoadedObjecthkbCharacterData {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbCharacterData_ctor(void* apThis);
 
@@ -19,7 +19,7 @@ void finishLoadedObjecthkbCharacterData(void* p)
 
 // @f4 0x1418ba9f0  Havok/behavior/behavior/classes/reflections/hkbCharacterDataReflection.cpp:119
 namespace ns_cleanupLoadedObjecthkbCharacterData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbCharacterData;
 

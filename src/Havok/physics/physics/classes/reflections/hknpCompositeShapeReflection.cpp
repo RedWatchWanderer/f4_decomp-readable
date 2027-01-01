@@ -32,7 +32,7 @@ void finishLoadedObjecthknpCompositeShape(CompositeShape* p, int finishing)
 
 // @f4 0x1417c2670  Havok/physics/physics/classes/reflections/hknpCompositeShapeReflection.cpp:76
 namespace ns_cleanupLoadedObjecthknpCompositeShape {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpCompositeShape;
 

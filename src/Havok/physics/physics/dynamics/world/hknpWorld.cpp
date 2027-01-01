@@ -21394,7 +21394,7 @@ struct hknpSimulationContext {
     hknpSimulationThreadContext* getThreadContext(int i);
 };
 
-// src: reasoned; address of entry i. Name unknown.
+// src: reasoned; address of entry i.
 hknpSimulationThreadContext* hknpSimulationContext::getThreadContext(int i)
 {
     return &entries[i];
@@ -21475,7 +21475,7 @@ struct hknpConstraint {
     bool isEnabled() const;
 };
 
-// src: reasoned; true when bit 2 of the +0x16 byte is clear. Name unknown.
+// src: reasoned; true when bit 2 of the +0x16 byte is clear.
 bool hknpConstraint::isEnabled() const
 {
     return !bit2;

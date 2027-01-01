@@ -1336,7 +1336,7 @@ struct MoviePlayer
 // ReleaseSemaphore from the delay-loaded kernel import.  src: reasoned name
 extern "C" int (*imp_ReleaseSemaphore)(void* semaphore, int32_t count, int32_t* previous);
 
-// Releases one count and records that the object was released.  src: reasoned name
+// Releases one count and records that the object was released.  src: PDB 1.10.155 (name)
 void MoviePlayer::SignalBinkOpen()
 {
     imp_ReleaseSemaphore(OpenBinkSema, 1, NULL);

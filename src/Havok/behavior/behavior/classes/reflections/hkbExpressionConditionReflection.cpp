@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1419b3380  Havok/behavior/behavior/classes/reflections/hkbExpressionConditionReflection.cpp:81
-// Same code as 0x141df8ec0 (matched). Original name unknown.
+// Same code as 0x141df8ec0 (matched).
 
 uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthkbExpressionCondition(uint64_t p)
 
 // @f4 0x1419b33b0  Havok/behavior/behavior/classes/reflections/hkbExpressionConditionReflection.cpp:87
 namespace ns_cleanupLoadedObjecthkbExpressionCondition {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbExpressionCondition;
 

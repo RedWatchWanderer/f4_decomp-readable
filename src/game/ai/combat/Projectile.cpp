@@ -5905,7 +5905,7 @@ struct Projectile {
     bool Check3DLoaded();
 };
 
-// Tells whether the object's sound should start now.  src: reasoned name
+// Tells whether the object's sound should start now.  src: PDB 1.10.155 (name)
 bool Projectile::Check3DLoaded()
 {
     uint8_t bit8 = (uint8_t)(uiFlags >> 8) & 1;

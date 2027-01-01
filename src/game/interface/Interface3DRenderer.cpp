@@ -913,7 +913,7 @@ struct Renderer {
 extern uint32_t BSGraphics_gState_uiScreenWidth;  // the value used when the selector is set
 extern uint32_t uPipboyTargetWidth_uValue_str;  // the value used when it is clear
 
-// src: reasoned name (one instance of a template). Picks one of two global values by the selector.
+// src: PDB 1.10.155 (name) (one instance of a template). Picks one of two global values by the selector.
 uint32_t Renderer::Offscreen_GetRenderTargetWidth() const
 {
     return omsize == 0 ? uPipboyTargetWidth_uValue_str : BSGraphics_gState_uiScreenWidth;
@@ -932,7 +932,7 @@ struct Renderer {
 extern uint32_t BSGraphics_gState_uiScreenHeight;  // the value used when the selector is set
 extern uint32_t uPipboyTargetHeight_uValue_str;  // the value used when it is clear
 
-// src: reasoned name (one instance of a template). Picks one of two global values by the selector.
+// src: PDB 1.10.155 (name) (one instance of a template). Picks one of two global values by the selector.
 uint32_t Renderer::Offscreen_GetRenderTargetHeight() const
 {
     return omsize == 0 ? uPipboyTargetHeight_uValue_str : BSGraphics_gState_uiScreenHeight;
@@ -953,7 +953,7 @@ struct Renderer {
 
 void BSFixedString_operator_shl(void* string, const void* text);  // assigns the string
 
-// src: reasoned name. Stores the id and assigns both strings.
+// src: PDB 1.10.155 (name). Stores the id and assigns both strings.
 void Renderer::Offscreen_SetDisplayMode(uint32_t aeMode, const void* apScreenGeomName, const void* apScreenMaterialName)
 {
     this->screenmode = aeMode;

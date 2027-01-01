@@ -1146,7 +1146,7 @@ extern "C" uint32_t* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_1
 
 // Looks the argument's name up among the object's entries, from the object's
 // starting slot to the end of its range, and records the relative slot in a
-// freshly allocated record.  src: reasoned name
+// freshly allocated record.  src: PDB 1.10.155 (name)
 void BSGeometrySegmentData::GetSubSegmentIndicesForBone(uint32_t index, void* arBoneName, void* arOutSubSegmentIndices)
 {
     const void* name = BSFixedString_QString(arBoneName);
@@ -2668,7 +2668,7 @@ struct BSGeometrySegmentData {
     void ClearDrawData();
 };
 
-// src: reasoned; clears every bucket and the element count. Name unknown.
+// src: reasoned; clears every bucket and the element count.
 void BSGeometrySegmentData::ClearDrawData()
 {
     memset(pSegmentDrawData, 0, (unsigned long long)uiTotalNumSegments * 8);
@@ -2759,7 +2759,7 @@ inline void BSGeometrySegmentData::MergeOverlappingDraws()
     }
 }
 
-// src: reasoned name (adds a triangle range to the draw list)
+// src: PDB 1.10.155 (name) (adds a triangle range to the draw list)
 void BSGeometrySegmentData::AddRangeToDrawData(uint32_t auiStartIndex, uint32_t auiNumPrimitives)
 {
     const uint32_t uinewStartPrimitive = auiStartIndex / 3;

@@ -632,7 +632,7 @@ struct DialogueCameraState {
     void SetCameraRotation(float x, float y, float z);
 };
 
-// src: reasoned name. Stores the three floats at +0x1f4.
+// src: PDB 1.10.155 (name). Stores the three floats at +0x1f4.
 void DialogueCameraState::SetCameraRotation(float afXRot, float afYRot, float afZRot)
 {
     CamRotation_x = afXRot;
@@ -710,7 +710,7 @@ struct DialogueCameraState {
 
 extern bool bDialgoueCameraPlayShootCameras_uValue_str;  // whether the flag may change
 
-// src: reasoned name. Stores the flag at +0x219 while bDialgoueCameraPlayShootCameras_uValue_str allows it.
+// src: PDB 1.10.155 (name). Stores the flag at +0x219 while bDialgoueCameraPlayShootCameras_uValue_str allows it.
 void DialogueCameraState::SetPlayOpening(bool abPlayOpening)
 {
     if (bDialgoueCameraPlayShootCameras_uValue_str) {
@@ -1821,7 +1821,7 @@ struct DialogueCameraState {
 
 void BGSCameraShot_FreeCamera(ReleasedTarget* target);  // lets the target go
 
-// src: reasoned name. Lets the target go and clears it with its data; a full reset also clears the extra fields.
+// src: PDB 1.10.155 (name). Lets the target go and clears it with its data; a full reset also clears the extra fields.
 void DialogueCameraState::ClearCurrentCamera(bool abAlsoClearPath)
 {
     if (pCamera) {

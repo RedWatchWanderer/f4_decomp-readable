@@ -100,7 +100,7 @@ extern "C" bool SubtitleManager_DisplayNextSubtitle(SubtitleManager* self);
 extern "C" void BSTValueEventSource_HUDSubtitleDisplayEvent_ClearValueIfHasValue(void* field);
 
 // Drops stale entries from the registry, then refreshes its current id.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void SubtitleManager::UpdateSubtitles()
 {
     BSReadWriteLock_LockForWrite(nsSubtitleMgr_SubtitleLock);

@@ -68,7 +68,7 @@ struct hknpManifoldStatusEvent {
     void* getStatusAsString() const;
 };
 
-// src: reasoned; the global table entry for the object's type byte. Name unknown.
+// src: reasoned; the global table entry for the object's type byte.
 void*hknpManifoldStatusEvent::getStatusAsString() const
 {
     return text_hknpCollideEvents[m_status];

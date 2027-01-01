@@ -158,7 +158,7 @@ extern "C" unsigned int TESFile_GetTESChunk(Reader* reader);
 extern "C" void TESFile_GetChunkDataStructStream_QUEST_TARGET_FILEDATA(Reader* reader, QUEST_TARGET_FILEDATA* parsed);
 
 // Parses a QSTA record into the caller's record structure.
-// src: reasoned name (QSTA record parser; 0x41545351 is "QSTA")
+// src: PDB 1.10.155 (name) (QSTA record parser; 0x41545351 is "QSTA")
 void TESQuestTarget::Load(Reader* apFile)
 {
     if (!apFile)
@@ -229,7 +229,7 @@ struct TESQuestTarget {
 };
 
 // Sets the object, through a temporary when no object is supplied.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void TESQuestTarget::SetConditions(TESCondition* apCond)
 {
     if (apCond)

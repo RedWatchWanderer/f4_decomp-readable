@@ -9677,7 +9677,7 @@ inline float Abs(float value)
     return value < 0.0f ? -value : value;
 }
 
-// Compares the interpolated value against a scaled tolerance.  src: reasoned name
+// Compares the interpolated value against a scaled tolerance.  src: PDB 1.10.155 (name)
 bool CombatTargetLocationAngle::CheckAngle(float afAngle, float afAngleMult)
 {
     float v = GetAngleDelta_BGSProcedureActivate(fAngle, afAngle, afAngleMult);

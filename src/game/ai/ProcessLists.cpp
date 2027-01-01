@@ -827,7 +827,7 @@ struct ProcessLists {
 };
 
 // Removes the first occurrence of a value from one of the owner's indexed
-// arrays, under the global lock.  src: reasoned name
+// arrays, under the global lock.  src: PDB 1.10.155 (name)
 void ProcessLists::RemoveReference(const layout::BSPointerHandle_Actor* ahActor, int aWhichList)
 {
     BSSpinLock_Lock(&ProcessArraysLock, 0);

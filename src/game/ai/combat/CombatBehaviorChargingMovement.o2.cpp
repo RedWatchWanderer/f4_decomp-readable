@@ -10494,7 +10494,7 @@ struct CombatPathingRequest {
 
 bool CombatPathingSearchArea_CheckLocation_float(RangeChild* child, float value, float radius);  // the child's test
 
-// src: reasoned name (one instance of a template). The child's test with the owner's radius; true without a child.
+// src: PDB 1.10.155 (name) (one instance of a template). The child's test with the owner's radius; true without a child.
 bool CombatPathingRequest::CheckLocation(float arLocation)
 {
     if (spSearchArea && !CombatPathingSearchArea_CheckLocation_float(spSearchArea, arLocation, ActorAttributes_fRadius)) {
@@ -10612,7 +10612,7 @@ struct CombatPathingRequest {
 
 bool CombatPathingSearchArea_CheckPreferredLocation(RangeChild* child, float value, float radius);  // the child's test
 
-// src: reasoned name (one instance of a template). The child's test with the owner's radius; false without a child.
+// src: PDB 1.10.155 (name) (one instance of a template). The child's test with the owner's radius; false without a child.
 bool CombatPathingRequest::CheckLocationPreferred(float arLocation)
 {
     if (spSearchArea && CombatPathingSearchArea_CheckPreferredLocation(spSearchArea, arLocation, ActorAttributes_fRadius)) {

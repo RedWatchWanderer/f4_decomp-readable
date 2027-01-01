@@ -167,7 +167,7 @@ struct HUDMeterBase {
     void SetBackgroundPercent(float percent);
 };
 
-// src: reasoned name. Shows the percentage as a fraction on the display's "Percent" member, if there is a display.
+// src: PDB 1.10.155 (name). Shows the percentage as a fraction on the display's "Percent" member, if there is a display.
 void HUDMeterBase::SetBackgroundPercent(float afPercent)
 {
     char* display = OptionalBarMC;

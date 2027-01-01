@@ -482,7 +482,7 @@ struct CombatController {
     void Disarmed();
 };
 
-// src: reasoned name (one instance of a forwarding template). Forwards to the held target.
+// src: PDB 1.10.155 (name) (one instance of a forwarding template). Forwards to the held target.
 void CombatController::Disarmed()
 {
     CombatState_Disarmed(pCombatState);
@@ -847,7 +847,7 @@ struct CombatController {
     void DamagedByAttacker();
 };
 
-// src: reasoned name (one instance of a forwarding template). Forwards to the held target.
+// src: PDB 1.10.155 (name) (one instance of a forwarding template). Forwards to the held target.
 void CombatController::DamagedByAttacker()
 {
     CombatState_DamagedByAttacker(pCombatState);
@@ -1573,7 +1573,7 @@ struct CombatController {
 void CombatBehaviorController_Abort(void* part);  // tears the part down
 void CombatController_UpdateStance(CombatController* record);  // the follow-up
 
-// src: reasoned name. Sets the flag at +0x18b, tears the object at +0x60 down and runs 0x14089ed70.
+// src: PDB 1.10.155 (name). Sets the flag at +0x18b, tears the object at +0x60 down and runs 0x14089ed70.
 void CombatController::PauseCombat()
 {
     bPaused = true;
@@ -1586,7 +1586,7 @@ void CombatController::PauseCombat()
 
 void CombatController_StartBehaviorController(CombatController* record);  // the follow-up
 
-// src: reasoned name. Clears the flag at +0x18b, then runs 0x1408a2680.
+// src: PDB 1.10.155 (name). Clears the flag at +0x18b, then runs 0x1408a2680.
 void CombatController::UnPauseCombat()
 {
     bPaused = false;
@@ -1606,7 +1606,7 @@ struct CombatController {
 void CombatBehaviorController_Abort(void* part);  // tears the part down
 void CombatController_StartBehaviorController(CombatController* record);  // the follow-up
 
-// src: reasoned name. Tears the object at +0x60 down, then runs 0x1408a2680.
+// src: PDB 1.10.155 (name). Tears the object at +0x60 down, then runs 0x1408a2680.
 void CombatController::ShutdownCombat()
 {
     CombatBehaviorController_Abort(pBehaviorController);
@@ -2329,7 +2329,7 @@ struct CombatController {
     void RemoveViewController(CombatViewController* arg);
 };
 
-// Passes the argument by address and resets when it matches.  src: reasoned name
+// Passes the argument by address and resets when it matches.  src: PDB 1.10.155 (name)
 void CombatController::RemoveViewController(CombatViewController* apViewController)
 {
     void* saved = apViewController;
@@ -10126,7 +10126,7 @@ inline bool HasFailed(uint32_t flags)
     return (flags >> 4) & 1;
 }
 
-// src: reasoned name. Whether the request is started (bit 0) and neither finished (bit 1), paused (bit 14) nor
+// src: PDB 1.10.155 (name). Whether the request is started (bit 0) and neither finished (bit 1), paused (bit 14) nor
 // failed (bit 4).
 bool CombatAimController::QAimEnabled()
 {
@@ -10305,7 +10305,7 @@ struct AITimer {
     float QEndTime() const;
 };
 
-// src: reasoned name. Returns the sum of the two floats.
+// src: PDB 1.10.155 (name). Returns the sum of the two floats.
 float AITimer::QEndTime() const
 {
     return fTargetTime + fStartTime;

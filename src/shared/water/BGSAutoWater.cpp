@@ -610,7 +610,7 @@ extern float fInclusiveSpanC;  // the margin around a point
 
 void BoundBuilder_Coalesce(BoundBuilder* list, AreaRect** grown);  // merges the rectangles overlapping a grown one
 
-// src: reasoned name (adds a point to a set of areas; the real name is not known yet).
+// src: PDB 1.10.155 (name) (adds a point to a set of areas).
 // When a rectangle contains the point, grows it to keep the margin around the point and, if it grew and there are
 // others, merges the ones it now overlaps. Otherwise adds a new rectangle of the margin around the point.
 void BoundBuilder::AddPoint(const NiPoint3* arWaterPoint)

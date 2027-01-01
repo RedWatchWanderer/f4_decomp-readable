@@ -11,7 +11,7 @@
 
 // @f4 0x141ab98a0  Havok/common/scenedata/classes/reflections/hkxAnimatedMatrixReflection.cpp:71
 namespace ns_finishLoadedObjecthkxAnimatedMatrix {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkxAnimatedMatrix_vftable;
 
@@ -26,7 +26,7 @@ void finishLoadedObjecthkxAnimatedMatrix(void* p)
 
 // @f4 0x141ab98c0  Havok/common/scenedata/classes/reflections/hkxAnimatedMatrixReflection.cpp:77
 namespace ns_cleanupLoadedObjecthkxAnimatedMatrix {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkxAnimatedMatrix;
 

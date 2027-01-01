@@ -1309,7 +1309,7 @@ public:
 
         void* operator new(size_t size) { return GetMemoryManager().Allocate(size, 0, false); }
 
-        // src: reasoned name (reads the completion info back)
+        // src: PDB 1.10.155 (name) (reads the completion info back)
         void LoadGame(BGSLoadGameBuffer* buffer)
         {
             buffer->LoadFormID(hActor);

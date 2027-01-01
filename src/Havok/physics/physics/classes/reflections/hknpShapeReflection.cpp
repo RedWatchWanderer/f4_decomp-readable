@@ -76,7 +76,7 @@ void* getVtablehknpShape()
 
 // @f4 0x1414d8490  Havok/physics/physics/classes/reflections/hknpShapeReflection.cpp:195
 namespace ns_finishLoadedObjecthknpShapeMassProperties {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hknpShapeMassProperties_ctor(void* apThis);
 
@@ -89,7 +89,7 @@ void finishLoadedObjecthknpShapeMassProperties(void* p)
 
 // @f4 0x1414d84b0  Havok/physics/physics/classes/reflections/hknpShapeReflection.cpp:201
 namespace ns_cleanupLoadedObjecthknpShapeMassProperties {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpShapeMassProperties;
 

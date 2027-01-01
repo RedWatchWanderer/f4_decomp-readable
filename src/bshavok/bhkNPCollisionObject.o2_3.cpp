@@ -47,7 +47,7 @@ struct bhkNPCollisionObject
     bool GetAabb(void* argument);
 };
 
-// src: reasoned name — looks the value up and applies it.
+// src: PDB 1.10.155 (name) — looks the value up and applies it.
 bool bhkNPCollisionObject::GetAabb(void* arAabbOut)
 {
     if (bhkPhysicsSystem_getWorld(spSystem))

@@ -1002,7 +1002,7 @@ struct CombatBehaviorController {
 };
 
 // Registers the entry in the table, growing it until the insert succeeds.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void CombatBehaviorController::AddResource(CombatBehaviorResource* apResource)
 {
     Map* pMap = (Map*)((char*)this + 8);
@@ -3926,7 +3926,7 @@ static inline BSTScatterTableEntry_unsigned_int_CombatBehaviorThread_ptr* AllocE
 }
 
 // Doubles scatter table capacity, clears buckets, and re-inserts active entries.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTScatterTableBase::Rehash()
 {
     uint32_t uioldsize = uiSize;

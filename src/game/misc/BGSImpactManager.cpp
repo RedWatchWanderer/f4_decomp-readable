@@ -355,7 +355,7 @@ static __forceinline void Unlock(BSSpinLock* lock)
     }
 }
 
-// Reads the value under the lock.  src: reasoned name
+// Reads the value under the lock.  src: PDB 1.10.155 (name)
 int ImpactDebugDataManager::GetDebugLogLevel()
 {
     BSSpinLock_Lock(&DebugDataLock, 0);

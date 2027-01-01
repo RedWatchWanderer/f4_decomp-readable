@@ -4879,7 +4879,7 @@ struct ActorVtbl {
     bool (*IsBlocked)(Actor* actor);
 };
 
-// src: reasoned name (all disabling conditions must be clear)
+// src: PDB 1.10.155 (name) (all disabling conditions must be clear)
 bool Actor::HasBlood() {
     if (!bDisableAllGore_uValue_str && !(*reinterpret_cast<ActorVtbl**>(this))->IsBlocked(this) && eCriticalStage == 0) {
         TESRace* state = this->pRace;
@@ -5910,7 +5910,7 @@ struct Actor
     bool GetInjured();
 };
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool Actor::GetInjured()
 {
     bool binjured = false;
@@ -6355,7 +6355,7 @@ struct Actor {
     void StopSprinting();
 };
 
-// Queries the sub-object and runs the follow-up when positive.  src: reasoned name
+// Queries the sub-object and runs the follow-up when positive.  src: PDB 1.10.155 (name)
 void Actor::StopSprinting()
 {
     bool positive;
@@ -17518,7 +17518,7 @@ extern "C" float Actor_GetNormalizedSpeedFromMoveMode(Actor* self, uint8_t a, ui
 // Stores the value into the target.  src: reasoned name
 extern "C" float IMovementState_DenormalizeSpeed(void* target, float value);
 
-// Computes the value and stores it into the object's field.  src: reasoned name
+// Computes the value and stores it into the object's field.  src: PDB 1.10.155 (name)
 float Actor::GetPathGoalSpeed()
 {
     return IMovementState_DenormalizeSpeed(&field128, Actor_GetNormalizedSpeedFromMoveMode(this, 0, 0));
@@ -20393,7 +20393,7 @@ extern "C" TaskQueueInterface* TaskQueueInterface_pInstance;
 
 // The object; only the sub-object pointer at +0x300 is read.  src: reasoned name
 
-// src: reasoned name — picks the routing path and forwards the request.
+// src: PDB 1.10.155 (name) — picks the routing path and forwards the request.
 void Actor::Reset3D(bool abReloadAll, uint32_t auiAdditionalFlags, bool abQueueReset, uint32_t auiExcludeFlags)
 {
     uint8_t flag;
@@ -29482,7 +29482,7 @@ struct Object
 };
 
 // Computes the inner object's value for the looked-up argument.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 int Actor::GetActorAssistance()
 {
     Object* obj = (Object*)BSTSingletonImplicit_ActorValue_QInstance(this);
@@ -29520,7 +29520,7 @@ struct Target {
 // Looks the world object up.  src: traced callee
 extern "C" Target* BSTSingletonImplicit_ActorValue_QInstance(void* self);
 
-// Returns the sub-object's float value as an integer.  src: reasoned name
+// Returns the sub-object's float value as an integer.  src: PDB 1.10.155 (name)
 int Actor::GetActorConfidence()
 {
     Target* pTarget = BSTSingletonImplicit_ActorValue_QInstance(this);

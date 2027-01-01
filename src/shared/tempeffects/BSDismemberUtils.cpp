@@ -4396,7 +4396,7 @@ struct BSTObjectArena {
 };
 
 // Releases remaining smart-pointer items and returns pages via the queue allocator.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -5309,7 +5309,7 @@ struct BSTObjectArena {
 };
 
 // Empties the queue: releases every held object, then drains the remaining pages and the free list.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool freePages) {
     while (Size != 0) {
         NiRefObject* obj = pCurrHeadPos->obj;

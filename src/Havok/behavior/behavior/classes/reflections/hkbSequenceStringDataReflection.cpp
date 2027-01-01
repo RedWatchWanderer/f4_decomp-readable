@@ -11,7 +11,7 @@
 
 // @f4 0x1419cceb0  Havok/behavior/behavior/classes/reflections/hkbSequenceStringDataReflection.cpp:70
 namespace ns_finishLoadedObjecthkbSequenceStringData {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbSequenceStringData_vftable;
 
@@ -26,7 +26,7 @@ void finishLoadedObjecthkbSequenceStringData(void* p)
 
 // @f4 0x1419cced0  Havok/behavior/behavior/classes/reflections/hkbSequenceStringDataReflection.cpp:76
 namespace ns_cleanupLoadedObjecthkbSequenceStringData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbSequenceStringData;
 

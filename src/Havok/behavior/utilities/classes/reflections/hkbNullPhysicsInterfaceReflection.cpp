@@ -36,7 +36,7 @@ void finishLoadedObjecthkbNullPhysicsInterface(Object* p)
 
 // @f4 0x141dee7b0  Havok/behavior/utilities/classes/reflections/hkbNullPhysicsInterfaceReflection.cpp:68
 namespace ns_cleanupLoadedObjecthkbNullPhysicsInterface {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbNullPhysicsInterface;
 

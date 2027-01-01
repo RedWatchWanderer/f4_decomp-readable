@@ -4126,7 +4126,7 @@ __int64 __fastcall CheckObstacles3DFunctor(
 
 // @f4 0x14075e4e0  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:2218
 namespace ns_ValidateTask {
-// Same code as 0x142302720 (matched). Original name unknown.
+// Same code as 0x142302720 (matched).
 int ValidateTask(void* self) { return BSContainer::Continue; }
 }   // namespace ns_ValidateTask
 

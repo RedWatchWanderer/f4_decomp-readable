@@ -742,7 +742,7 @@ struct Element12
 void BSMaterialDB_QueuedHandles_AddRequest(void* aObject, void* aElement, bool aFlag);
 
 // Builds one cached object for each entry and feeds it the element.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void TESModel::QueueMaterials(BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles* arQueuedTask)
 {
     for (unsigned int i = 0; i < NumMaterials; ++i)

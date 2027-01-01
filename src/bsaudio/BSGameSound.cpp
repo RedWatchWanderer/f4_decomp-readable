@@ -844,7 +844,7 @@ public:
     void Stop();
 };
 
-// src: reasoned; clears flag 0x2000 and calls vtable slot 20. Name unknown.
+// src: reasoned; clears flag 0x2000 and calls vtable slot 20.
 void BSGameSound::Stop()
 {
     uiStateFlags &= ~0x2000u;
@@ -1082,7 +1082,7 @@ public:
     void SetEmitterPosition(const NiPoint3& position);
 };
 
-// src: reasoned; stores the position and calls vtable slot 27 to apply it. Name unknown.
+// src: reasoned; stores the position and calls vtable slot 27 to apply it.
 void BSGameSound::SetEmitterPosition(const NiPoint3& arPosition)
 {
     BackupPosition = arPosition;

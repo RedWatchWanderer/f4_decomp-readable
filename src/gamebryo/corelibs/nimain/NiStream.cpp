@@ -2184,7 +2184,7 @@ struct NiStream
 };
 
 // Resets the sub-object under the global lock.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void NiStream::FreeLoadData()
 {
     EnterCriticalSection(NiStream_ms_kCleanupCriticalSection);
@@ -6183,7 +6183,7 @@ public:
     bool m_bCopy;                      // 20
 };
 
-// src: reasoned name (Gamebryo NiTStringTemplateMap::SetValue)
+// src: PDB 1.10.155 (name) (Gamebryo NiTStringTemplateMap::SetValue)
 void NiTStringTemplateMap::SetValue(NiTMapItem* pkItem, const char* pcKey, CreateFunction val)
 {
     if (m_bCopy)

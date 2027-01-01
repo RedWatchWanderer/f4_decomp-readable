@@ -1560,7 +1560,7 @@ struct Self
 };
 
 // Resolves the scene-graph node for the reference's extra data.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void FindActorEyeObject(Self* self, NiPointer_NiAVObject* arNode)
 {
     if (self == NULL)
@@ -2335,7 +2335,7 @@ struct HighProcessData
 };
 
 // Returns the object's payload when its state is valid.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void* GetLipAnim_Util(HighProcessData* arData)
 {
     if (arData->hLipSynchAnim != NULL)
@@ -10062,7 +10062,7 @@ struct BSTObjectArena {
 };
 
 // Destroys queued string items and optionally frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item_140e6c0d0();

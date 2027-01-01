@@ -11,7 +11,7 @@
 
 // @f4 0x141dee900  Havok/behavior/utilities/classes/reflections/hkbParticleSystemEventPayloadReflection.cpp:188
 namespace ns_finishLoadedObjecthkbParticleSystemEventPayload {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbParticleSystemEventPayload_vftable;
 
@@ -26,7 +26,7 @@ void finishLoadedObjecthkbParticleSystemEventPayload(void* p)
 
 // @f4 0x141dee920  Havok/behavior/utilities/classes/reflections/hkbParticleSystemEventPayloadReflection.cpp:194
 namespace ns_cleanupLoadedObjecthkbParticleSystemEventPayload {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbParticleSystemEventPayload;
 

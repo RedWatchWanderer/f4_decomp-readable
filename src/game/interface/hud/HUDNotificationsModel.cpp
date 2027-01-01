@@ -704,7 +704,7 @@ struct HUDNotificationsModel {
     bool CanDisplayXPChange(const ExperienceModelData& value);
 };
 
-// src: reasoned name. True when the value is not required, or the matcher has a key equal to it.
+// src: PDB 1.10.155 (name). True when the value is not required, or the matcher has a key equal to it.
 bool HUDNotificationsModel::CanDisplayXPChange(const ExperienceModelData& arData)
 {
     return !arData.ChangeData_SyncedXP || (CurrentSyncedXP_hasValue && XPChangeData_operator_eq(CurrentSyncedXP_AlignedBuffer, &arData));

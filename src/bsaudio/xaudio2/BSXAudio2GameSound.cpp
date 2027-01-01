@@ -3210,7 +3210,7 @@ struct BSGameSound {
     bool IsEnvelopeLoop() const;
 };
 
-// src: reasoned; true when flag bit 13 or bit 12 is set. Name unknown.
+// src: reasoned; true when flag bit 13 or bit 12 is set.
 bool BSGameSound::IsEnvelopeLoop() const
 {
     return (uiSoundTypeFlags & 0x2000) != 0 || (uiSoundTypeFlags & 0x1000) != 0;
@@ -3339,7 +3339,7 @@ struct RiffMetaData {
     bool QIsxWMA() const;
 };
 
-// src: reasoned; true when the record type is 0x161. Name unknown.
+// src: reasoned; true when the record type is 0x161.
 bool RiffMetaData::QIsxWMA() const
 {
     return 0x161 == rFormatData->WavFmt_Format_wFormatTag;

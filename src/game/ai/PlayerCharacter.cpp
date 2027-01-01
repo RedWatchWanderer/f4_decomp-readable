@@ -22399,7 +22399,7 @@ struct PlayerCharacter {
     void RefreshMagicForUI();
 };
 
-// src: reasoned name — refreshes the owner's sub-object when the manager allows.
+// src: PDB 1.10.155 (name) — refreshes the owner's sub-object when the manager allows.
 void PlayerCharacter::RefreshMagicForUI()
 {
     UI* manager = (UI*)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;

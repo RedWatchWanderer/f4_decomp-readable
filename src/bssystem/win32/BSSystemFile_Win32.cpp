@@ -519,7 +519,7 @@ struct BSSystemFile {
     int DoSetEndOfFile() const;
 };
 
-// src: Windows import (SetEndOfFile, GetLastError); 0 on success, else the translated error (BSTranslateFileError_ulong). Name unknown.
+// src: Windows import (SetEndOfFile, GetLastError); 0 on success, else the translated error (BSTranslateFileError_ulong).
 int BSSystemFile::DoSetEndOfFile() const
 {
     if (SetEndOfFile(hFile)) {
@@ -554,7 +554,7 @@ extern "C" int BSSystemFile_DoGetSize(const BSSystemFile* self, uint64_t* auiSiz
 extern "C" __declspec(dllimport) int __stdcall FlushFileBuffers(void* file);
 
 
-// src: Windows import (FlushFileBuffers); 0 when the buffers were flushed, else error 6. Name unknown.
+// src: Windows import (FlushFileBuffers); 0 when the buffers were flushed, else error 6.
 int BSSystemFile::DoFlush() const
 {
     return FlushFileBuffers(hFile) ? BSSystemFile::EC_NONE : BSSystemFile::EC_FAILED;
@@ -758,7 +758,7 @@ struct BSSystemFile {
     int DoClose() const;
 };
 
-// src: Windows import (CloseHandle); closes the file handle. Name unknown.
+// src: Windows import (CloseHandle); closes the file handle.
 int BSSystemFile::DoClose() const
 {
     return CloseHandle(hFile);

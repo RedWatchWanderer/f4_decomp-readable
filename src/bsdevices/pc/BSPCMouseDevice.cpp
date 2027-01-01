@@ -196,7 +196,7 @@ struct BSPCMouseDevice {
     void ProcessWinPCStandardInput(void* unused, Point16 point);
 };
 
-// src: reasoned; widens and stores the two coordinates. Name unknown.
+// src: reasoned; widens and stores the two coordinates.
 void BSPCMouseDevice::ProcessWinPCStandardInput(void* awParam, Point16 alParam)
 {
     uiCurrCursorPosX = alParam.x;

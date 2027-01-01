@@ -275,7 +275,7 @@ struct QuickContainerStateData {
     bool IsStealingMode() const;
 };
 
-// src: reasoned name (one instance of a test template). Whether the kind is 6 or 7.
+// src: PDB 1.10.155 (name) (one instance of a test template). Whether the kind is 6 or 7.
 bool QuickContainerStateData::IsStealingMode() const
 {
     return eMode - 6 <= 1;
@@ -323,7 +323,7 @@ struct QuickContainerStateData {
     bool IsBasicContainer() const;
 };
 
-// src: reasoned name. Whether the kind is 6 or 0.
+// src: PDB 1.10.155 (name). Whether the kind is 6 or 0.
 bool QuickContainerStateData::IsBasicContainer() const
 {
     uint32_t kind = eMode;
@@ -343,7 +343,7 @@ struct QuickContainerStateData {
     bool ShouldHideItemList() const;
 };
 
-// src: reasoned name (one instance of a test template). Whether the kind is 4 or 5.
+// src: PDB 1.10.155 (name) (one instance of a test template). Whether the kind is 4 or 5.
 bool QuickContainerStateData::ShouldHideItemList() const
 {
     return eMode - 4 <= 1;
@@ -1250,7 +1250,7 @@ struct HUDQuickContainerDataModel {
     bool GetRolloverSuppressed();
 };
 
-// src: reasoned name (one instance of a template). Reads the flag under the lock.
+// src: PDB 1.10.155 (name) (one instance of a template). Reads the flag under the lock.
 bool HUDQuickContainerDataModel::GetRolloverSuppressed()
 {
     BSAutoSpinLock locker(&RolloverSuppressed_DataLock);
@@ -6423,7 +6423,7 @@ struct BGSInventoryList {
     void ForEach(LockedVisitor& visitor);
 };
 
-// src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
+// src: PDB 1.10.155 (name) (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
 void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {

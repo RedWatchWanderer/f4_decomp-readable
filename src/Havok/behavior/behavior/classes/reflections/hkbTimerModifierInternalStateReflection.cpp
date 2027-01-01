@@ -9,7 +9,7 @@
 
 // @f4 0x141de7920  Havok/behavior/behavior/classes/reflections/hkbTimerModifierInternalStateReflection.cpp:66
 namespace ns_finishLoadedObjecthkbTimerModifierInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbTimerModifierInternalState_vftable;
 
@@ -24,7 +24,7 @@ void finishLoadedObjecthkbTimerModifierInternalState(void* p)
 
 // @f4 0x141de7940  Havok/behavior/behavior/classes/reflections/hkbTimerModifierInternalStateReflection.cpp:72
 namespace ns_cleanupLoadedObjecthkbTimerModifierInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbTimerModifierInternalState;
 

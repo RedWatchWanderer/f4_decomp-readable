@@ -1931,7 +1931,7 @@ extern "C" Result* CombatState_GetUnreachableTarget();
 extern "C" float AITimer_fTimer;
 // The value used when the lookup fails.  src: reasoned name
 
-// Subtracts the looked-up value from the base.  src: reasoned name
+// Subtracts the looked-up value from the base.  src: PDB 1.10.155 (name)
 float CombatState::GetUnreachableTargetTime(Actor* apTarget) const
 {
     Result* punreachableTarget = CombatState_GetUnreachableTarget();

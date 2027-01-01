@@ -1308,7 +1308,7 @@ struct ScopedLock
     BSSpinLock* m_pLock;
 };
 
-// src: reasoned name — looks the key up under the map's lock and returns its value.
+// src: PDB 1.10.155 (name) — looks the key up under the map's lock and returns its value.
 uint64_t AnimationSpeedInformationHelperSingleton::GetSpeedInformationForSubgraph(const SubgraphIdentifier* arIdentifierC)
 {
     ScopedLock guard(&InternalsLock);
