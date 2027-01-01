@@ -68,6 +68,9 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/TESObjectCELL.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+struct AutoLoadDoorRolloverEvent;
+
 // @f4 0x14033ac40  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -3329,7 +3332,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_AutoLoadDoorRolloverEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_AutoLoadDoorRolloverEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTEventSink<AutoLoadDoorRolloverEvent>*,BSTEventSink<AutoLoadDoorRolloverEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

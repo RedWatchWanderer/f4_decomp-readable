@@ -6243,7 +6243,7 @@ struct TESObjectREFR
 };
 
 // True for a live reference (flag bits 5 and 14 clear) whose 0xe0 field is pJailMarker.
-bool TESObjectREFR_IsSelectableJailRef(const TESObjectREFR* apRef)
+bool TESObjectREFR_IsSelectableJailRef(const TESObjectREFR* apRef, __int64)
 {
     bool aflag = false;
     if (apRef)
@@ -6503,7 +6503,7 @@ public:
     TESObjectCELL* pParentCell;     // b8
 };
 
-bool TESObjectREFR_IsRefInExterior(TESObjectREFR* apRef)
+bool TESObjectREFR_IsRefInExterior(TESObjectREFR* apRef, __int64)
 {
     if (!apRef || static_cast<bool>((apRef->iFormFlags >> 5) & 1) || static_cast<bool>((apRef->iFormFlags >> 14) & 1))
         return false;

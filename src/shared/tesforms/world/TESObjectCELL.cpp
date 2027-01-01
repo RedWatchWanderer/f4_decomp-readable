@@ -108,6 +108,8 @@
 #include "layout/NiPointer_TESObjectREFR.h"
 #include "layout/TESObjectCELL.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1403ac1f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectCELL_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -21719,7 +21721,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_TESObjectCELL(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_TESObjectCELL(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<NiPointer<TESObjectREFR>,TESObjectREFR*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

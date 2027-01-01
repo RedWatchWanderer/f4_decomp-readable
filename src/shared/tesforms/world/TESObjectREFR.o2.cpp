@@ -134,6 +134,8 @@
 #include "layout/BSTSmartPointer_Stack.h"
 #include "layout/ContainerObject.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140414390  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:785
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCastShapeFuncs_castShapeConvex_TESObjectREFR {
@@ -7802,7 +7804,8 @@ uint32_t Find_BSTEventSink_Activation_Event(BSTEventSinkActivation_EventPtrArray
 }   // namespace ns_Find_BSTEventSink_Activation_Event
 
 // @f4 0x14041af00  bscore/bstarrayalg.h:197
-uint32_t Find_TBO_InstanceData(uint8_t* arr, const uint64_t* key, uint32_t start)
+uint32_t Find_TBO_InstanceData(uint8_t* arr, const uint64_t* key, uint32_t start,
+    const ArrayEqualFunctor<TBO_InstanceData*,TBO_InstanceData*>& arFunctor)
 {
     uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 520);
     uint32_t idx = static_cast<uint32_t>(-1);
@@ -7888,7 +7891,8 @@ struct BSTArray_EquipSlotData
     uint32_t iSize;
 };
 
-int Find_TESObjectREFR(BSTArray_EquipSlotData* arArray, SearchValue* arValue, uint32_t aiStartIndex)
+int Find_TESObjectREFR(BSTArray_EquipSlotData* arArray, SearchValue* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<EquipSlotData,BGSEquipSlot const*>& arFunctor)
 {
     uint32_t isize = arArray->iSize;
     int result = -1;
@@ -7932,7 +7936,8 @@ int Find_EquipSlotData_BSTArrayHeapAllocator_BGSEquipSlot_TESObjectREFR(BSTArray
 }   // namespace ns_Find_EquipSlotData_BSTArrayHeapAllocator_BGSEquipSlot_TESObjectREFR
 
 // @f4 0x14041b0b0  bscore/bstarrayalg.h:197
-int32_t Find_BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(const void* self, const uint64_t* val, uint32_t startIdx,
+    const ArrayEqualFunctor<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount> >& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;

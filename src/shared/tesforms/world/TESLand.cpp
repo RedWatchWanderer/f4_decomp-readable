@@ -76,6 +76,8 @@
 #include "types/NavMeshArray.h"
 #include "layout/TESObjectLAND.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x14039c3b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESLand_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -4121,7 +4123,8 @@ uint32_t BSScrapArrayOfPointers::AddUnique(void* const& arValue)
 }   // namespace ns_AddUnique_TESGrass_BSScrapArrayAllocator
 
 // @f4 0x1403a9900  bscore/bstarrayalg.h:197
-int32_t Find_BGSTextureSet_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_BGSTextureSet_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
+    const ArrayEqualFunctor<BGSTextureSet*,BGSTextureSet*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
@@ -4160,7 +4163,7 @@ int Find_BGSTextureSet_BSScrapArrayAllocator_BGSTextureSet(BSTArray_BGSTextureSe
 }   // namespace ns_Find_BGSTextureSet_BSScrapArrayAllocator_BGSTextureSet
 
 // @f4 0x1403a99a0  bscore/bstarrayalg.h:197
-int32_t Find_TESGrass(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_TESGrass(const void* self, const uint64_t* val, uint32_t startIdx, const ArrayEqualFunctor<TESGrass*,TESGrass*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
