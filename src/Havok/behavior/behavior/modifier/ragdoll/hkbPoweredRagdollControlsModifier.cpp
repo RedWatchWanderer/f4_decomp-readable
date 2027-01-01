@@ -85,15 +85,6 @@ public:
 };
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
 class hkbGeneratorSyncInfo;
-class hkbGenerator : public hkbNode {
-protected:
-    hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
-    HK_FORCE_INLINE hkbGenerator(hkbNodeType nodeType) : hkbNode(nodeType), m_syncInfo(0) {}
-public:
-    hkbGeneratorPartitionInfo m_partitionInfo;  // +50
-    hkbGeneratorSyncInfo* m_syncInfo;                           // +78
-    uint64_t pad80;
-};
 class hkbBoneWeightArray : public hkReferencedObject {
 };
 // How hard the powered ragdoll drives toward the pose.  src: modding community (Havok headers)
@@ -501,13 +492,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

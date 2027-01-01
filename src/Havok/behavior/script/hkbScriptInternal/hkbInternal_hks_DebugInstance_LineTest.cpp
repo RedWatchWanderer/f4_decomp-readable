@@ -195,10 +195,6 @@ struct lua_State : hks::ChunkHeader
 
 namespace hks
 {
-struct HksGlobal
-{
-    unsigned char unknown000[0x5a8];
-};
 }
 
 // src: PC_PDB_2019 0x141a11630

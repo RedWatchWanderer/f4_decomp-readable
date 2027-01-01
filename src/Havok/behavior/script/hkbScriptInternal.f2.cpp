@@ -357,25 +357,7 @@ namespace hkbInternal { namespace hks {
 	};
 }}
 namespace hkbInternal {
-	struct lua_State : public hkbInternal::hks::ChunkHeader
-	{
-		enum Status {};
-		hkbInternal::hks::HksGlobal* m_global;
-		hkbInternal::hks::CallStack m_callStack;
-		hkbInternal::hks::ApiStack m_apistack;
-		hkbInternal::hks::UpValue* pending;
-		hkbInternal::HksObject globals;
-		hkbInternal::HksObject m_cEnv;
-		hkbInternal::hks::CallSite* m_callsites;
-		int m_numberOfCCalls;
-		void* m_context;
-		hkbInternal::hks::InternString* m_name;
-		hkbInternal::lua_State* m_next;
-		hkbInternal::lua_State* m_nextStateStack;
-		hkbInternal::lua_State::Status m_status;
-		hkbInternal::HksError m_error;
-		hkbInternal::hks::DebugHook m_debugHook;
-	};
+	struct lua_State;
 }
 namespace hkbInternal {
 	int hks_obj_rawequal(hkbInternal::lua_State * s, hkbInternal::HksObject const * a, hkbInternal::HksObject const * b);
@@ -1576,15 +1558,6 @@ namespace hkbInternal { namespace hks {
     {
     public:
         struct ActivationRecord;
-        // Havok/script/vm/virtualmachine/kernel/callstack.h:33  (size 0x18)
-        struct ActivationRecord
-        {
-            hkbInternal::HksObject* m_base;   // 0x0
-            const hkbInternal::hksInstruction* m_returnAddress;   // 0x8
-            short m_tailCallDepth;   // 0x10
-            short m_numVarargs;   // 0x12
-            int m_numExpectedReturns;   // 0x14
-        };
         hkbInternal::hks::CallStack::ActivationRecord* m_records;   // 0x0
         hkbInternal::hks::CallStack::ActivationRecord* m_lastrecord;   // 0x8
         hkbInternal::hks::CallStack::ActivationRecord* m_current;   // 0x10
@@ -2361,10 +2334,7 @@ namespace hkbInternal {
 	};
 }
 namespace hkbInternal {
-	struct hksInstruction
-	{
-		unsigned int code;
-	};
+	struct hksInstruction;
 }
 namespace hkbInternal { namespace hks {
 	int stringToNumber(char const * strptr, unsigned __int64 len, float & dd);

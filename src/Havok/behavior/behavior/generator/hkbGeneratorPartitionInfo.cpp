@@ -407,21 +407,7 @@ typedef hkBitFieldBase<hkBitFieldStorage<hkArray<hkUint32, hkContainerHeapAlloca
 
 class hkaBone;
 
-class hkaSkeleton : public hkReferencedObject
-{
-public:
-    struct LocalFrameOnBone;
-    struct Partition;
-
-    hkStringPtr m_name;
-    hkArray<hkInt16, hkContainerHeapAllocator> m_parentIndices;
-    hkArray<hkaBone, hkContainerHeapAllocator> m_bones;
-    hkArray<hkQsTransformf, hkContainerHeapAllocator> m_referencePose;
-    hkArray<float, hkContainerHeapAllocator> m_referenceFloats;
-    hkArray<hkStringPtr, hkContainerHeapAllocator> m_floatSlots;
-    hkArray<LocalFrameOnBone, hkContainerHeapAllocator> m_localFrames;
-    hkArray<Partition, hkContainerHeapAllocator> m_partitions;
-};
+class hkaSkeleton;
 
 class hkbGeneratorPartitionInfo
 {

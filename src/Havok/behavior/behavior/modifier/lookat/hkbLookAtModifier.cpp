@@ -78,24 +78,8 @@ protected:
 public:
     bool m_enable;          // +50
 };
-// A list of bones.  src: modding community (Buffout 4 PDB)
-class hkbBoneIndexArray : public hkbBindable {
-public:
-    // src: PC_PDB_2019 (bound name)
-    hkbBoneIndexArray(const hkbBoneIndexArray& other);
-    uint8_t m_boneIndices[0x10];
-};
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
 class hkbGeneratorSyncInfo;
-class hkbGenerator : public hkbNode {
-protected:
-    hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
-    HK_FORCE_INLINE hkbGenerator(hkbNodeType nodeType) : hkbNode(nodeType), m_syncInfo(0) {}
-public:
-    hkbGeneratorPartitionInfo m_partitionInfo;  // +50
-    hkbGeneratorSyncInfo* m_syncInfo;                           // +78
-    uint64_t pad80;
-};
 // hkVector4f zero constant (g_vectorfConstants[HK_QUADREAL_0])  // src: reasoned (four zeros)
 extern const hkVector4f g_vectorfConstants_2_m128_f32_0;
 
@@ -478,13 +462,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

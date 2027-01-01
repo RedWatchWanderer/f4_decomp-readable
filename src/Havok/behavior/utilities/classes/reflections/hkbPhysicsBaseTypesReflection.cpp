@@ -290,13 +290,6 @@ struct hkbRigidBodySetup
     uint64_t m_shapeSetup_m_fileName;
 };
 
-struct hkMemoryAllocator
-{
-    virtual void unk00();
-    virtual void blockAlloc();
-    virtual void blockFree(hkbRigidBodySetup* arg, uint32_t size);
-};
-
 struct ThreadContext
 {
     uint64_t m_data;

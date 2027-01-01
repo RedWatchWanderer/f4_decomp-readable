@@ -560,11 +560,6 @@ public:
         unsigned int m_time0;
     };
 
-    struct TimerBeginListCommand : public TimerCommand
-    {
-        const char* m_nameOfFirstSplit;
-    };
-
     static hkMonitorStream& getInstance() { return *hkMonitorStream_m_instance.getData(); }
 
     char* getEnd() { return m_end; }
@@ -1011,7 +1006,7 @@ struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigne
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
 struct hkArray_short {void* m_data;int m_size;unsigned m_capacityAndFlags;void release(unsigned elementSize){unsigned cap=m_capacityAndFlags;m_size=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(m_data,(cap&0x3fffffffu)*elementSize);m_data=0;m_capacityAndFlags=0x80000000u;}};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void blockFree(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};struct BSDirectAtModifier{void* vtable;unsigned short field08,size;unsigned field0c;void* m_variableBindingSet;void* m_cachedBindables_m_data;void* field20;void* field28;void* m_userData;void* m_name;void* field40;void* m_nodeInfo;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;hkArray_short m_boneChainIndices;void hkbNode_dtor();BSDirectAtModifier* BSDirectAtModifier_scalar_deleting_dtor(unsigned);};
+struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};struct BSDirectAtModifier{void* vtable;unsigned short field08,size;unsigned field0c;void* m_variableBindingSet;void* m_cachedBindables_m_data;void* field20;void* field28;void* m_userData;void* m_name;void* field40;void* m_nodeInfo;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;hkArray_short m_boneChainIndices;void hkbNode_dtor();BSDirectAtModifier* BSDirectAtModifier_scalar_deleting_dtor(unsigned);};
 BSDirectAtModifier* BSDirectAtModifier::BSDirectAtModifier_scalar_deleting_dtor(unsigned flags){m_boneChainIndices.release(2);hkbNode_dtor();if(flags&1){unsigned bytes=size==0xffff?0x1b0:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->blockFree(this,bytes);}return this;}
 }   // namespace ns_BSDirectAtModifier_scalar_deleting_dtor
 

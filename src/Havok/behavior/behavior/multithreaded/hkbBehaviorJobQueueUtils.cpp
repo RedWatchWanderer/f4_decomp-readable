@@ -31,13 +31,9 @@ public:
         JOB_STATUS_DONE = 0
     };
 
-    struct DynamicData
-    {
-    };
+    struct DynamicData;
 
-    struct JobQueueEntry
-    {
-    };
+    struct JobQueueEntry;
 
     struct hkJobHandlerFuncs
     {

@@ -158,10 +158,7 @@ struct NodeBehaviorPair {
   hkbBehaviorGraph *m_behavior;
 };
 
-class hkbNode {
-public:
-  virtual void slot0();
-};
+class hkbNode;
 struct hkbNodeInfo {
   hkbNode *m_nodeTemplate;
 };

@@ -22,9 +22,7 @@ void hkbBindable_collectBindables(void* arg, TargetObject* target)
 namespace ns_hkbBindable_copyVariablesToMembers {
 class hkbBehaviorGraph;
 class hkbBindable;
-struct hkbSyncVariableSetup {
-  char m_data[0x50];
-};
+struct hkbSyncVariableSetup;
 
 class hkbVariableBindingSet : public hkReferencedObject {
 public:

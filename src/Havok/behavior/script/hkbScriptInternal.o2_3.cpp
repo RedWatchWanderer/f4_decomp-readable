@@ -812,12 +812,7 @@ namespace ns_hkbInternal_hks_CallStack_getCurrentFunction {
 // that turns the element data pointer of the array at +0x50 of its argument back into the block
 // header the memory manager keeps in front of that data.
 
-// The block header the memory manager puts in front of an array's element data.
-struct HksObject
-{
-    unsigned __int64 m_flags;      // 0x00
-    unsigned __int64 v;       // 0x08
-};
+struct HksObject;
 
 // The array whose element data the helper is given: the allocator state sits at +0x50 of it.
 class lua_State
@@ -2564,9 +2559,7 @@ Object2* hkbInternal_hks_CodeGenerator_ExpDescription_getStructIndex(Object* apA
 namespace ns_hkbInternal_hks_getTableWeakness {
 namespace hkbInternal {
 
-struct lua_State {
-    uint8_t reserved[0x68];
-};
+struct lua_State;
 
 struct HksObject {
     union {
@@ -2588,7 +2581,7 @@ struct HksString {
 
 namespace hks {
 
-struct Metatable {};
+struct Metatable;
 
 enum Metamethod : int {
     M_MODE = 0
@@ -2791,8 +2784,7 @@ struct lua_State : hks::ChunkHeader {
 
 namespace hks {
 
-struct Metatable {
-};
+struct Metatable;
 
 struct HashTable {
     void* m_next;
@@ -2991,8 +2983,7 @@ struct lua_State : hks::ChunkHeader {
 
 namespace hks {
 
-struct Metatable {
-};
+struct Metatable;
 
 struct HashTable {
     void* m_next;
@@ -3196,10 +3187,7 @@ struct HashTable {
     HksObject getByString(HksObject key) const;
 };
 
-struct UserData {
-    uint8_t unk00[0x18];
-    Metatable* metatable;
-};
+struct UserData;
 
 struct StructInst {
     uint8_t unk00[0x20];
@@ -3235,10 +3223,7 @@ struct GlobalState {
     HksObject typeNames[16];
 };
 
-struct lua_State {
-    uint8_t unk00[0x10];
-    GlobalState* m_global;
-};
+struct lua_State;
 
 }  // namespace hkbInternal
 
@@ -3402,10 +3387,7 @@ struct HashTable {
     HksObject getByString(HksObject key) const;
 };
 
-struct UserData {
-    uint8_t unk00[0x18];
-    Metatable* metatable;
-};
+struct UserData;
 
 struct StructInst {
     uint8_t unk00[0x20];
@@ -3441,10 +3423,7 @@ struct GlobalState {
     HksObject typeNames[16];
 };
 
-struct lua_State {
-    uint8_t unk00[0x10];
-    GlobalState* m_global;
-};
+struct lua_State;
 
 }  // namespace hkbInternal
 
@@ -10899,11 +10878,7 @@ public:
     unsigned char m_slotStorage[0x100];
 };
 
-class HashTable {
-public:
-    void insertString(lua_State* s, InternString* key, const HksObject* value);
-    void tableInsert(lua_State* s, const HksObject* key, const HksObject* value);
-};
+struct HashTable;
 
 class GarbageCollector {
 public:
@@ -11063,12 +11038,6 @@ public:
     uint32_t m_phase;
 
     void writeBarrier(GenericChunkHeader const* source, HksObject const* value);
-};
-
-struct HksGlobal
-{
-    uint8_t pad[0x58];
-    GarbageCollector collector;
 };
 
 namespace StructUtil
@@ -12542,13 +12511,6 @@ namespace hkbInternal
         void* ptr;
         float number;
         int boolean;
-    };
-
-    // Value slot of the Havok Script VM: type tag (low 4 bits) + payload.
-    struct HksObject
-    {
-        unsigned int t;
-        HksValue v;
     };
 
     struct lua_State;
@@ -14997,11 +14959,7 @@ struct CompilerToken
     CompilerToken() : a(0x400024) {}
 };
 
-class CompilerStateInterface
-{
-public:
-    virtual void v0();
-};
+class CompilerStateInterface;
 
 class CompilerParseAcceptor
 {
@@ -18398,11 +18356,7 @@ struct CompilerToken
     CompilerToken() : a(0x400024) {}
 };
 
-class CompilerStateInterface
-{
-public:
-    virtual void v0();
-};
+class CompilerStateInterface;
 
 class CompilerParseAcceptor
 {

@@ -41,13 +41,6 @@ public:
     const char* m_name;     // +38
     uint8_t pad40[0x10];
 };
-// A node that changes the pose or the character.  src: modding community (Buffout 4 PDB)
-class hkbModifier : public hkbNode {
-protected:
-    hkbModifier(const hkbModifier& other) : hkbNode(other), m_enable(other.m_enable) {}
-public:
-    bool m_enable;          // +50
-};
 // A list of bones.  src: modding community (Buffout 4 PDB)
 class hkbBoneIndexArray : public hkbBindable {
 public:

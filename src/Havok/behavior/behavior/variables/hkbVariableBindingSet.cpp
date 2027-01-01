@@ -15,7 +15,7 @@
 // @f4 0x1419b60e0  Havok/behavior/behavior/variables/hkbVariableBindingSet.cpp:38
 namespace ns_hkbVariableBindingSet_copyVariablesToMembers {
 class hkbBindable { public: char pad[0x29]; bool m_hasEnableChanged; };
-struct hkbSyncVariableSetup { char pad[8]; };
+struct hkbSyncVariableSetup;
 struct hkbBehaviorGraph { char pad0[0xc8]; void* m_rootGenerator; char pad1[0x1ac - 0xd0]; bool m_hasChanged; bool m_changed2; };
 
 struct hkbVariableBindingSet {

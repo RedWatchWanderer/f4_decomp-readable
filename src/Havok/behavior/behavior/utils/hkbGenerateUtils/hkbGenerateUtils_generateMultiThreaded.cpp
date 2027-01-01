@@ -64,11 +64,7 @@ struct hkJob
 class hkJobQueue
 {
 public:
-    struct JobQueueEntry : public hkJob
-    {
-        JobQueueEntry() {}
-        unsigned char m_data[240];   // 0x10
-    };
+    struct JobQueueEntry;
     enum JobPriority
     {
         JOB_HIGH_PRIORITY,
@@ -297,7 +293,6 @@ public:
 };
 
 class hkbRagdollDriver : public hkReferencedObject {};
-class hkbRagdollInterface : public hkReferencedObject {};
 class hkbCharacterControllerDriver : public hkReferencedObject {};
 class hkbFootIkDriver : public hkReferencedObject {};
 class hkbHandIkDriver : public hkReferencedObject {};

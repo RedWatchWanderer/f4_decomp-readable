@@ -154,23 +154,7 @@ public:
 class hkbCharacter;
 class hkbRigidBody : public hkReferencedObject {
 };
-// Something a character can reach for: a local frame, a rigid body or a bone.  src: PC_PDB_2019 (class name)
-class hkbHandle : public hkReferencedObject {
-public:
-    HK_FORCE_INLINE hkbHandle() {}
-    // Points at nothing.  src: reasoned
-    HK_FORCE_INLINE void clear()
-    {
-        m_frame = 0;
-        m_rigidBody = 0;
-        m_animationBoneIndex = -1;
-        m_character = 0;
-    }
-    hkLocalFrame* m_frame;                  // +10
-    hkRefPtr<hkbRigidBody> m_rigidBody;     // +18  name and type src: reasoned
-    hkbCharacter* m_character;              // +20
-    short m_animationBoneIndex;             // +28
-};
+class hkbHandle;
 
 // An event: its id and an optional payload.  src: modding community (Buffout 4 PDB)
 class hkbEventBase {
@@ -238,8 +222,8 @@ struct hkbRigidBodySetup {
   enum Type : int;
 };
 
-class hkbSymbolIdMap : public hkReferencedObject {};
-class hkbRagdollDriver : public hkReferencedObject {};
+class hkbSymbolIdMap;
+class hkbRagdollDriver;
 class hkbCharacter {
 public:
   char m_characterState[0x40];

@@ -253,13 +253,7 @@ namespace hkbInternal
 namespace hks
 {
 
-// One entry of the hash part: 24 bytes of key and value that the count steps
-// over when the table is converted to its allocation block.
-class Node
-{
-public:
-    unsigned char m_keyValue[24];
-};
+class Node;
 
 class HashTable
 {
@@ -284,7 +278,7 @@ struct lua_State;
 struct HksObject { unsigned int t; unsigned long long v; };
 namespace hks {
 class ChunkHeader { public: char pad[0x10]; };
-class GenericChunkHeader { public: char pad[0x10]; };
+class GenericChunkHeader;
 struct GarbageCollector {
   char pad[0x60]; int m_phase;
   void writeBarrier(const GenericChunkHeader* h, const HksObject* v);
@@ -944,7 +938,7 @@ void hkbInternal_hks_BytecodeWriter_dumpChildren(void* self, Method* fun, void* 
 // @f4 0x141a1d930  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:305
 namespace ns_hkbInternal_hks_BytecodeWriter_dumpDebug {
 // src: PC_PDB_2019 0x141a1d930 hkbInternal::hks::BytecodeWriter::dumpDebug (Havok/Behavior/ScriptRelease/hkbScriptInternal.cpp)
-struct InternString { char m_flags[8]; unsigned long long m_lengthbits; unsigned int m_hash; char m_data[30]; };
+struct InternString;
 struct BytecodeWriter {
   void* m_state;
   void* m_writer;

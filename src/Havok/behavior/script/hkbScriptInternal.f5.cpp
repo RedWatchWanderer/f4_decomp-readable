@@ -890,17 +890,6 @@ struct malloc_chunk
   malloc_chunk* bk;
 };
 
-struct malloc_tree_chunk
-{
-  unsigned __int64 prev_foot;
-  unsigned __int64 head;
-  malloc_tree_chunk* fd;
-  malloc_tree_chunk* bk;
-  malloc_tree_chunk* child[2];
-  malloc_tree_chunk* parent;
-  unsigned int index;
-};
-
 struct malloc_segment
 {
   char* base;
@@ -1765,12 +1754,7 @@ static int hkbInternal_hks_toIntIndex(const HksObject* key)
 class HashTable : public ChunkHeader
 {
 public:
-    class Node
-    {
-    public:
-        HksObject m_key;
-        HksObject m_value;
-    };
+    class Node;
 
     HksObject getNext(HksObject* key);
 
