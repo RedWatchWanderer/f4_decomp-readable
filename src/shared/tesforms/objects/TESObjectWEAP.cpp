@@ -1949,9 +1949,9 @@ namespace ns_TESObjectWEAP_SendWeaponFiredEvent {
 extern unsigned char WeaponUtils_WeaponFiredEventSource[];
 void* BSTEventSource_WeaponFiredEvent_Notify(void*, void*);
 
-void* TESObjectWEAP_SendWeaponFiredEvent(char* arEvt)
+void TESObjectWEAP_SendWeaponFiredEvent(char* arEvt)
 {
-    return BSTEventSource_WeaponFiredEvent_Notify(WeaponUtils_WeaponFiredEventSource, arEvt);
+    BSTEventSource_WeaponFiredEvent_Notify(WeaponUtils_WeaponFiredEventSource, arEvt);
 }
 }   // namespace ns_TESObjectWEAP_SendWeaponFiredEvent
 

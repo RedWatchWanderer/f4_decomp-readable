@@ -170,7 +170,7 @@ SoundManager* BSAudioManager_QInstance();
 bool BSAudioManager_GetSoundHandle(SoundManager* manager, SoundHandle* handle, BSISoundDescriptor* descriptor,
     float volume, uint32_t flags, const ExtraResolutionData* parameter);
 
-bool BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(SoundHandle* arhOutput, BGSSoundDescriptorForm* arDescriptor, float afDist,
+void BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(SoundHandle* arhOutput, BGSSoundDescriptorForm* arDescriptor, float afDist,
     uint32_t auiFlags, const BGSObjectInstanceT_TESObjectWEAP& weapon)
 {
     const WeaponInstance* instance = weapon.spInstanceData;
@@ -181,7 +181,7 @@ bool BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(SoundHandle* arhOutput, BGSS
 
     const ExtraResolutionData resData = { uiAutoWeaponSoundDefKey, &rate };
     BSISoundDescriptor* descriptor = arDescriptor ? &arDescriptor->descriptor : 0;
-    return BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), arhOutput, descriptor, afDist, auiFlags, &resData);
+    BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), arhOutput, descriptor, afDist, auiFlags, &resData);
 }
 }   // namespace ns_BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle
 
@@ -2240,7 +2240,7 @@ void BSTScatterTableBase_Rehash_BGSSoundDescriptor(Registry* registry);
 int atexit_atonexit(void* function);
 
 // Registers a creator with the factory manager during static initialisation.
-int init_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef() {
+void init_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef() {
     if (uiAutoWeaponSoundDefKey == 0) {
         BSCRC32_GenerateCRC_char_ForceCaseMode(&uiAutoWeaponSoundDefKey, "BGSAutoWeaponSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
     }
@@ -2258,7 +2258,7 @@ int init_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef() {
         }
     }
     registerBGSSoundDescriptorCompound = &AutoRegisterCreator_vftable_BGSAutoWeaponSoundDef;
-    return atexit_atonexit(&atexit_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef);
+    atexit_atonexit(&atexit_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef);
 }
 }   // namespace ns_init_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef
 

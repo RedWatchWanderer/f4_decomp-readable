@@ -7773,8 +7773,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSt
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStaticCollection;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStaticCollection(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStaticCollection);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStaticCollection(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStaticCollection);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStaticCollection
 
@@ -7783,8 +7783,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSta
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStaticCollection;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStaticCollection(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStaticCollection);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStaticCollection(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStaticCollection);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStaticCollection
 
@@ -7793,8 +7793,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSStaticColle
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSStaticCollection;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSStaticCollection(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSStaticCollection);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSStaticCollection(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSStaticCollection);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSStaticCollection
 
@@ -7898,10 +7898,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSStaticCollection {
 extern float fHk2BSScaleSC_BGSStaticCollection;
 extern float fBS2HkScaleSC_BGSStaticCollection;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSStaticCollection()
+void init_bhkConvert_fBS2HkScaleSC_BGSStaticCollection()
 {
     fBS2HkScaleSC_BGSStaticCollection = 1.0f / fHk2BSScaleSC_BGSStaticCollection;
-    return 1.0f / fHk2BSScaleSC_BGSStaticCollection;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSStaticCollection
 

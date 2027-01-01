@@ -4415,10 +4415,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESFaction {
 extern float fHk2BSScaleSC_TESFaction;
 extern float fBS2HkScaleSC_TESFaction;
 
-float init_bhkConvert_fBS2HkScaleSC_TESFaction()
+void init_bhkConvert_fBS2HkScaleSC_TESFaction()
 {
     fBS2HkScaleSC_TESFaction = 1.0f / fHk2BSScaleSC_TESFaction;
-    return 1.0f / fHk2BSScaleSC_TESFaction;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESFaction
 

@@ -113624,7 +113624,7 @@
 "?TESNPC_SetFacialBoneRegionTransform@ns_BGSChargenUtils_RestorePoint@@YAXPEAUTESNPC@1@IPEAUTransform@1@@Z":"0x1405b4890",
 "?TESNPC_SetFacialBoneRegionTransform@ns_ChargenUtils_lambda_3a03efb2_operator_call@@YAX_KIPEAUBGSCharacterMorph_Transform@1@@Z":"0x1405b4890",
 "?TESNPC_SetFacialBoneRegionTransform@ns_ChargenUtils_lambda_c78a9c10_operator_call@@YAXPEAXHPEBX@Z":"0x1405b4890",
-"?TESNPC_SetHairColor@ns_BGSChargenUtils_RandomizeHead@@YAPEAXPEAX0@Z":"0x1405b50b0",
+"?TESNPC_SetHairColor@ns_BGSChargenUtils_RandomizeHead@@YAXPEAX0@Z":"0x1405b50b0",
 "?TESNPC_SetHairColor@ns_BGSChargenUtils_SetHairColor@@YAXPEAVTESNPC@1@PEAUBGSColorForm@1@@Z":"0x1405b50b0",
 "?TESNPC_SetMorphWeight@ns_BGSChargenUtils_RestorePoint@@YAXPEAUTESNPC@1@PEAVNiPoint3@@@Z":"0x1405bac40",
 "?TESNPC_SetMorphWeight@ns_BGSChargenUtils_SetWeight@@YAXPEAD@Z":"0x1405bac40",

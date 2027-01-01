@@ -207,14 +207,13 @@ void* ScatterTableFindValue(Owner* table, uint32_t auiReverbClass)
 // @f4 0x1402db150  shared/tesforms/gameplay/BGSSoundKeywordMapping.cpp:42
 extern float fDefaultVATSDescriptorThreshold_uValue_str;
 
-float BGSSoundKeywordMapping_InitializeData(BGSSoundKeywordMapping* self)
+void BGSSoundKeywordMapping_InitializeData(BGSSoundKeywordMapping* self)
 {
     self->pDescriptor = nullptr;
     self->pExteriorTail = nullptr;
     self->pVATSDescriptor = nullptr;
     const float value4 = fDefaultVATSDescriptorThreshold_uValue_str;
     self->fVATSDescThreshold = value4;
-    return value4;
 }
 
 // @f4 0x1402db180  shared/tesforms/gameplay/BGSSoundKeywordMapping.cpp:51

@@ -8013,7 +8013,7 @@ struct BSTScatterTableBase {
     BSTScatterTableEntry* pTable;
 };
 
-int BSTScatterTableBase_KillTable_lambda_2c9595df(BSTScatterTableBase* self, void* aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_lambda_2c9595df(BSTScatterTableBase* self, void* aFunctor, bool abFreeMemory)
 {
     BSTScatterTableEntry* pentry = self->pTable;
     if (pentry != nullptr)
@@ -8056,7 +8056,6 @@ int BSTScatterTableBase_KillTable_lambda_2c9595df(BSTScatterTableBase* self, voi
     }
     self->uiFree = self->uiSize;
     self->uiLastFree = self->uiSize;
-    return self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_2c9595df
 
@@ -12749,7 +12748,7 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t BSTObjectArena_ClearFront_NiAVObject_BSTObjectArenaHeapAlloc_16(BSTObjectArena* self, uint8_t abFreeMemory)
+void BSTObjectArena_ClearFront_NiAVObject_BSTObjectArenaHeapAlloc_16(BSTObjectArena* self, uint8_t abFreeMemory)
 {
     const uint64_t value101 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
     const uint64_t value201 = *reinterpret_cast<const uint64_t*>(value101);
@@ -12765,11 +12764,11 @@ uint64_t BSTObjectArena_ClearFront_NiAVObject_BSTObjectArenaHeapAlloc_16(BSTObje
     const uint64_t value521 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
     if (value521 < (reinterpret_cast<uint64_t>(value401) - 0xffffffffffffff80ULL)) {
         self->Size = (self->Size - 1);
-        return (reinterpret_cast<uint64_t>(value401) - 0xffffffffffffff80ULL);
+        return;
     } else {
-        const uint64_t callResult651 = BSTObjectArena_RemoveHeadPage_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16(self, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
+        BSTObjectArena_RemoveHeadPage_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16(self, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
         self->Size = (self->Size - 1);
-        return callResult651;
+        return;
     }
 }
 }   // namespace ns_BSTObjectArena_ClearFront_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16
@@ -14911,7 +14910,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSD
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismember() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismember() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -14920,7 +14919,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDism
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismember);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismember);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismember
 
@@ -14928,8 +14927,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDism
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSDismember(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSDismember(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429bfb10  bsresource/bsresourcestreamer.h:162
@@ -14937,8 +14936,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDis
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismember;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismember(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismember);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismember(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismember);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismember
 
@@ -14947,8 +14946,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDismember;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDismember(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDismember);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDismember(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDismember);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDismember
 
@@ -14957,8 +14956,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDism
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismember;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismember(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismember);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismember(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismember);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismember
 
@@ -14966,8 +14965,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismember(v
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSDismember;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSDismember(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSDismember);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSDismember(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSDismember);
 }
 
 // @f4 0x1429bfb50  bsresource/bsresourcestreamer.h:162
@@ -14975,8 +14974,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDismem
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDismember;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDismember(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDismember);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDismember(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDismember);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDismember
 
@@ -14985,8 +14984,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismember {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismember;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismember(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismember);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismember(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismember);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismember
 
@@ -15162,10 +15161,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BSDismember {
 extern float fHk2BSScaleSC_BSDismember;
 extern float fBS2HkScaleSC_BSDismember;
 
-float init_bhkConvert_fBS2HkScaleSC_BSDismember()
+void init_bhkConvert_fBS2HkScaleSC_BSDismember()
 {
     fBS2HkScaleSC_BSDismember = 1.0f / fHk2BSScaleSC_BSDismember;
-    return 1.0f / fHk2BSScaleSC_BSDismember;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSDismember
 

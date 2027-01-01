@@ -1270,10 +1270,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLevSpell {
 extern float fHk2BSScaleSC_TESLevSpell;
 extern float fBS2HkScaleSC_TESLevSpell;
 
-float init_bhkConvert_fBS2HkScaleSC_TESLevSpell()
+void init_bhkConvert_fBS2HkScaleSC_TESLevSpell()
 {
     fBS2HkScaleSC_TESLevSpell = 1.0f / fHk2BSScaleSC_TESLevSpell;
-    return 1.0f / fHk2BSScaleSC_TESLevSpell;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLevSpell
 

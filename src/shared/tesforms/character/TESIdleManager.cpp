@@ -3921,10 +3921,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESIdleManager {
 extern float fHk2BSScaleSC_TESIdleManager;
 extern float fBS2HkScaleSC_TESIdleManager;
 
-float init_bhkConvert_fBS2HkScaleSC_TESIdleManager()
+void init_bhkConvert_fBS2HkScaleSC_TESIdleManager()
 {
     fBS2HkScaleSC_TESIdleManager = 1.0f / fHk2BSScaleSC_TESIdleManager;
-    return 1.0f / fHk2BSScaleSC_TESIdleManager;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESIdleManager
 

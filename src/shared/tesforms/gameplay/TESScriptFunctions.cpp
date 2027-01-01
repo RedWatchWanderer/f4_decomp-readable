@@ -11317,21 +11317,20 @@ uint8_t Script_StopLookFunction(uint64_t apParameters, uint64_t apCompiledParams
 namespace ns_Script_CheckFlagFunction {
 uint64_t ScriptLocals_CheckActionFlag(uint64_t, uint64_t, uint32_t);
 
-uint64_t Script_CheckFlagFunction(uint64_t aiFlag, uint64_t apRefObject, uint64_t apActionForm, uint64_t apScriptLocals, uint64_t afReturnValue)
+void Script_CheckFlagFunction(uint64_t aiFlag, uint64_t apRefObject, uint64_t apActionForm, uint64_t apScriptLocals, uint64_t afReturnValue)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
     if (apRefObject == 0) {
-        return apActionForm;
+        return;
     }
     if (apScriptLocals == 0) {
-        return apActionForm;
+        return;
     }
     const uint64_t callResult1 = ScriptLocals_CheckActionFlag(apScriptLocals, apActionForm, static_cast<uint32_t>(aiFlag));
     if (static_cast<uint8_t>(callResult1) == 0) {
-        return callResult1;
+        return;
     }
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
-    return callResult1;
 }
 }   // namespace ns_Script_CheckFlagFunction
 

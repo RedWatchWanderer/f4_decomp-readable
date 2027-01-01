@@ -2098,7 +2098,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQuestStage() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQuestStage() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2107,7 +2107,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQue
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQuestStage);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQuestStage);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQuestStage
 
@@ -2115,8 +2115,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQue
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESQuestStage(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESQuestStage(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429d7580  bsresource/bsresourcestreamer.h:162
@@ -2124,8 +2124,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQu
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuestStage;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuestStage(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuestStage);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuestStage(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuestStage);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuestStage
 
@@ -2134,8 +2134,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQue
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuestStage;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuestStage(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuestStage);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuestStage(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuestStage);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuestStage
 
@@ -2144,8 +2144,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuestStage 
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuestStage;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuestStage(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuestStage);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuestStage(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuestStage);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuestStage
 
@@ -2213,10 +2213,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESQuestStage {
 extern float fHk2BSScaleSC_TESQuestStage;
 extern float fBS2HkScaleSC_TESQuestStage;
 
-float init_bhkConvert_fBS2HkScaleSC_TESQuestStage()
+void init_bhkConvert_fBS2HkScaleSC_TESQuestStage()
 {
     fBS2HkScaleSC_TESQuestStage = 1.0f / fHk2BSScaleSC_TESQuestStage;
-    return 1.0f / fHk2BSScaleSC_TESQuestStage;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESQuestStage
 

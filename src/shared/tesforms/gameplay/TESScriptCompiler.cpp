@@ -4159,7 +4159,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScriptCompiler() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScriptCompiler() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4168,7 +4168,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScr
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScriptCompiler);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScriptCompiler);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScriptCompiler
 
@@ -4272,10 +4272,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESScriptCompiler()
 extern float fHk2BSScaleSC_TESScriptCompiler;
 extern float fBS2HkScaleSC_TESScriptCompiler;
 
-float init_bhkConvert_fBS2HkScaleSC_TESScriptCompiler()
+void init_bhkConvert_fBS2HkScaleSC_TESScriptCompiler()
 {
     fBS2HkScaleSC_TESScriptCompiler = 1.0f / fHk2BSScaleSC_TESScriptCompiler;
-    return 1.0f / fHk2BSScaleSC_TESScriptCompiler;
 }
 
 // @f4 0x1429d18e0  bspathfinding/MovementDefines.h:247

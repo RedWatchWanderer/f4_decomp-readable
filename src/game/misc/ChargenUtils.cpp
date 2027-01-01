@@ -1745,7 +1745,7 @@ struct Object4
 };
 
 unsigned char BGSHeadPart_GetMustHeadPartBeUnique(int);
-void* TESNPC_SetHairColor(void*, void*);
+void TESNPC_SetHairColor(void*, void*);
 void* TESNPC_SetFaceDetails(void*, void*);
 void* BGSChargenUtils_SetHeadPart(BGSChargenUtils*, int, int);
 int BSRandom_UnsignedInt_uint_2(int, int);

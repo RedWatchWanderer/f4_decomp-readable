@@ -1000,10 +1000,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSComponent {
 extern float fHk2BSScaleSC_BGSComponent;
 extern float fBS2HkScaleSC_BGSComponent;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSComponent()
+void init_bhkConvert_fBS2HkScaleSC_BGSComponent()
 {
     fBS2HkScaleSC_BGSComponent = 1.0f / fHk2BSScaleSC_BGSComponent;
-    return 1.0f / fHk2BSScaleSC_BGSComponent;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSComponent
 

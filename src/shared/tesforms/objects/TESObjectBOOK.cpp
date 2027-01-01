@@ -1493,13 +1493,13 @@ uint64_t TESForm_SaveGame();
 uint64_t TESValueForm_SaveGame(uint64_t, uint64_t);
 uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
-uint64_t TESObjectBOOK_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
+void TESObjectBOOK_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
     TESForm_SaveGame();
-    const uint64_t callResult311 = TESValueForm_SaveGame(self + 0xc8, apSaveGameBuffer);
+    TESValueForm_SaveGame(self + 0xc8, apSaveGameBuffer);
     const uint8_t value361 = *reinterpret_cast<const uint8_t*>(apSaveGameBuffer + 0x1b);
     if ((value361 & 0x60) == 0) {
-        return callResult311;
+        return;
     } else {
         const uint8_t value471 = *reinterpret_cast<const uint8_t*>(self + 0x170);
         const uint32_t value541 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
@@ -1511,7 +1511,7 @@ uint64_t TESObjectBOOK_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
         const uint64_t value771 = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
         *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(value741) + value771) = static_cast<uint8_t>(static_cast<uint32_t>(value471));
         *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (value541 + 1);
-        return value771;
+        return;
     }
 }
 
@@ -3360,10 +3360,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectBOOK {
 extern float fHk2BSScaleSC_TESObjectBOOK;
 extern float fBS2HkScaleSC_TESObjectBOOK;
 
-float init_bhkConvert_fBS2HkScaleSC_TESObjectBOOK()
+void init_bhkConvert_fBS2HkScaleSC_TESObjectBOOK()
 {
     fBS2HkScaleSC_TESObjectBOOK = 1.0f / fHk2BSScaleSC_TESObjectBOOK;
-    return 1.0f / fHk2BSScaleSC_TESObjectBOOK;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectBOOK
 

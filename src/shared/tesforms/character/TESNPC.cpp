@@ -4367,7 +4367,7 @@ struct TESNPC
 {
 	char pad00[0x248];
 	HeadRelatedData* pHeadRelatedData;
-    HeadRelatedData* SetHairColor(unsigned __int64 auiArg1);
+    void SetHairColor(unsigned __int64 auiArg1);
 };
 
 struct HeadRelatedData
@@ -4386,7 +4386,7 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-HeadRelatedData* TESNPC::SetHairColor(unsigned __int64 apCol)
+void TESNPC::SetHairColor(unsigned __int64 apCol)
 {
 	if (!pHeadRelatedData)
 	{
@@ -4417,7 +4417,6 @@ HeadRelatedData* TESNPC::SetHairColor(unsigned __int64 apCol)
 	{
 	p2482->pHairColor = apCol;
 	}
-	return p2482;
 }
 }   // namespace ns_TESNPC_SetHairColor
 
@@ -7219,13 +7218,12 @@ uint64_t TESDataHandler_ForEachFormOfType_lambda_3e80dd2d(uint64_t, uint32_t, ui
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-uint64_t TESNPC_ApplyChangesToTemplatedNPCs(uint64_t self)
+void TESNPC_ApplyChangesToTemplatedNPCs(uint64_t self)
 {
     uint64_t outputValue1;
     outputValue1 = self;
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-    const uint64_t callResult1 = TESDataHandler_ForEachFormOfType_lambda_3e80dd2d(value2, NPC__ID, reinterpret_cast<uintptr_t>(&outputValue1));
-    return callResult1;
+    TESDataHandler_ForEachFormOfType_lambda_3e80dd2d(value2, NPC__ID, reinterpret_cast<uintptr_t>(&outputValue1));
 }
 }   // namespace ns_TESNPC_ApplyChangesToTemplatedNPCs
 

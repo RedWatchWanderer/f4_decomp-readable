@@ -520,7 +520,7 @@ void BSTScatterTableBase_Rehash_BSIMusicTrack(Registry* registry);
 int atexit_atonexit(void* function);
 
 // Registers a creator with the factory manager during static initialisation.
-int init_registerBGSMusicSilenceTrack() {
+void init_registerBGSMusicSilenceTrack() {
     if (uiSilenceClassKey == 0) {
         BSCRC32_GenerateCRC_char_ForceCaseMode(&uiSilenceClassKey, "BGSMusicSilenceTrack", BSCRC32::FORCE_CASE_NONE, 0);
     }
@@ -538,7 +538,7 @@ int init_registerBGSMusicSilenceTrack() {
         }
     }
     registerBGSMusicSilenceTrack = &AutoRegisterCreator_vftable_BGSMusicSilenceTrack;
-    return atexit_atonexit(&atexit_registerBGSMusicSilenceTrack);
+    atexit_atonexit(&atexit_registerBGSMusicSilenceTrack);
 }
 }   // namespace ns_init_registerBGSMusicSilenceTrack
 

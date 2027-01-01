@@ -740,8 +740,8 @@ LocalBaseT& BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_char(LocalBa
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFormStreamer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSFormStreamer(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFormStreamer);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSFormStreamer(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFormStreamer);
 }
 
 // @f4 0x142b63ac0

@@ -1752,13 +1752,13 @@ void atexit_TESLevItem_iLevItemLevelDifferenceMax();
 int atexit_atonexit(void (*callback)());
 
 // src: string iLevItemLevelDifferenceMax; registers the game setting and its exit handler.
-int RegisterILevItemLevelDifferenceMax() {
+void RegisterILevItemLevelDifferenceMax() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(TESLevItem_iLevItemLevelDifferenceMax);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_TESLevItem_iLevItemLevelDifferenceMax);
+    atexit_atonexit(atexit_TESLevItem_iLevItemLevelDifferenceMax);
 }
 }   // namespace ns_init_TESLevItem_iLevItemLevelDifferenceMax
 
@@ -1767,8 +1767,8 @@ namespace ns_init_AllOverrideNamesMap {
 extern uint8_t atexit_AllOverrideNamesMap;
 void* atexit_atonexit(void*);
 
-void* init_AllOverrideNamesMap(void) {
-    return atexit_atonexit(&atexit_AllOverrideNamesMap);
+void init_AllOverrideNamesMap(void) {
+    atexit_atonexit(&atexit_AllOverrideNamesMap);
 }
 }   // namespace ns_init_AllOverrideNamesMap
 

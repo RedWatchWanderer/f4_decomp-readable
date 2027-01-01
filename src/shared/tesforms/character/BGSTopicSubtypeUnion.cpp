@@ -237,17 +237,18 @@ struct BGSTopicSubtypeUnion
     int eMode;
     int index;
 
-    int BGSTopicSubtypeUnion_GetDescription(BSString* out);
+    void BGSTopicSubtypeUnion_GetDescription(BSString* out);
 };
 
-int BGSTopicSubtypeUnion::BGSTopicSubtypeUnion_GetDescription(BSString* arBuf)
+void BGSTopicSubtypeUnion::BGSTopicSubtypeUnion_GetDescription(BSString* arBuf)
 {
     if (eMode == ::BGSTopicSubtypeUnion::TOPIC_MODE_SPECIFIC) {
         TESTopic* ptopic = TESForm_GetFormByNumericID(index);
         const char* name = ptopic ? ptopic->GetFormEditorID() : "NONE";
-        return FormatBSString(arBuf, "%s", name);
+        FormatBSString(arBuf, "%s", name);
+        return;
     }
-    return FormatBSString(arBuf, "(%s)", pTopicSubtypeData[index].name);
+    FormatBSString(arBuf, "(%s)", pTopicSubtypeData[index].name);
 }
 }   // namespace ns_BGSTopicSubtypeUnion_GetDescription
 
@@ -367,28 +368,29 @@ bool BGSTopicSubtypeUnion::Compare(const BGSTopicSubtypeUnion* apOther) const
 uint64_t BGSSaveGameBuffer_SaveDataEndian(uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
 uint64_t BGSSaveGameBuffer_SaveFormID(uint64_t, uint32_t, uint32_t);
 
-uint64_t BGSTopicSubtypeUnion_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
+void BGSTopicSubtypeUnion_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, self, 4, 4, 0);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self);
     if (!(value2 != 0)) {
         const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x4);
-        return BGSSaveGameBuffer_SaveFormID(apSaveGameBuffer, value3, 0);
+        BGSSaveGameBuffer_SaveFormID(apSaveGameBuffer, value3, 0);
+        return;
     }
-    const uint64_t callResult2 = BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, self + 0x4, 4, 4, 0);
-    return callResult2;
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, self + 0x4, 4, 4, 0);
 }
 
 // @f4 0x1405a11f0  shared/tesforms/character/BGSTopicSubtypeUnion.cpp:239
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t BGSLoadGameBuffer_LoadFormID(uint64_t, uint64_t);
 
-uint64_t BGSTopicSubtypeUnion_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void BGSTopicSubtypeUnion_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self, 4, 4);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self);
     if (!(value2 != 0)) {
-        return BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, self + 0x4);
+        BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, self + 0x4);
+        return;
     }
-    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x4, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x4, 4, 4);
 }

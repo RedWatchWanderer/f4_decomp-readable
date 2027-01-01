@@ -6267,14 +6267,13 @@ void BGSTypedKeywordValue<2>::Load(BSStreamer::ScrapStreamer& arStream, TESForm*
 uint64_t TESFile_GetChunkData_uint(uint64_t, uint64_t, uint32_t);
 uint64_t BGSTypedKeywordValue_2_Load_uint(uint64_t, uint32_t, uint64_t);
 
-uint64_t BGSTypedKeywordValue_2_Load_TESFile(uint64_t self, uint64_t apFile, uint64_t apOwner)
+void BGSTypedKeywordValue_2_Load_TESFile(uint64_t self, uint64_t apFile, uint64_t apOwner)
 {
     uint32_t uitempint;
     uitempint = 0;
     TESFile_GetChunkData_uint(apFile, reinterpret_cast<uintptr_t>(&uitempint), 4);
     const uint32_t value3 = uitempint;
-    const uint64_t callResult2 = BGSTypedKeywordValue_2_Load_uint(self, value3, apOwner);
-    return callResult2;
+    BGSTypedKeywordValue_2_Load_uint(self, value3, apOwner);
 }
 
 // @f4 0x1402f6ac0  shared/tesforms/character/BGSKeyword.h:261
@@ -6319,7 +6318,7 @@ void TESForm_AddCompileIndex(__int64, __int64);
 __int64 BGSKeyword_GetIndexForTypedKeyword(__int64, int);
 __int64 RTDynamicCast(__int64, int, __int64, __int64, int);
 
-__int64 BGSTypedKeywordValue_5_Load(BGSTypedKeywordValue* self, int auiID, __int64 apOwner)
+void BGSTypedKeywordValue_5_Load(BGSTypedKeywordValue* self, int auiID, __int64 apOwner)
 {
     __int64 v1002;
     BGSTypedKeywordValue* v1003;
@@ -6363,7 +6362,6 @@ __int64 BGSTypedKeywordValue_5_Load(BGSTypedKeywordValue* self, int auiID, __int
         v1002 = (__int64)BGSKeyword_GetIndexForTypedKeyword((__int64)(v1065), (int)((int)(v1064)));
         v1003->KeywordIndex = (unsigned short)((unsigned short)(v1002));
     }
-    return (__int64)(v1002);
 }
 }   // namespace ns_BGSTypedKeywordValue_5_Load
 
@@ -7003,8 +7001,8 @@ namespace ns_init_BGSMod_Attachment_AllLooseModMap {
 extern uint8_t atexit_BGSMod_Attachment_AllLooseModMap;
 void* atexit_atonexit(void*);
 
-void* init_BGSMod_Attachment_AllLooseModMap(void) {
-    return atexit_atonexit(&atexit_BGSMod_Attachment_AllLooseModMap);
+void init_BGSMod_Attachment_AllLooseModMap(void) {
+    atexit_atonexit(&atexit_BGSMod_Attachment_AllLooseModMap);
 }
 }   // namespace ns_init_BGSMod_Attachment_AllLooseModMap
 
@@ -7012,8 +7010,8 @@ void* init_BGSMod_Attachment_AllLooseModMap(void) {
 extern uint8_t atexit_BGSMod_Attachment_AllModAssociationsMap;
 void* atexit_atonexit(void*);
 
-void* init_BGSMod_Attachment_AllModAssociationsMap(void) {
-    return atexit_atonexit(&atexit_BGSMod_Attachment_AllModAssociationsMap);
+void init_BGSMod_Attachment_AllModAssociationsMap(void) {
+    atexit_atonexit(&atexit_BGSMod_Attachment_AllModAssociationsMap);
 }
 
 // @f4 0x1429c18d0  bsanimation/BSSubGraphDataTypes.h:71
@@ -7124,13 +7122,13 @@ void atexit_BGSMod_Attachment_iDefaultObjectModKeywordChance();
 int atexit_atonexit(void (*callback)());
 
 // src: string iDefaultObjectModKeywordChance; registers the game setting and its exit handler.
-int RegisterIDefaultObjectModKeywordChance() {
+void RegisterIDefaultObjectModKeywordChance() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(BGSMod_Attachment_iDefaultObjectModKeywordChance);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_BGSMod_Attachment_iDefaultObjectModKeywordChance);
+    atexit_atonexit(atexit_BGSMod_Attachment_iDefaultObjectModKeywordChance);
 }
 }   // namespace ns_init_BGSMod_Attachment_iDefaultObjectModKeywordChance
 
@@ -7150,13 +7148,13 @@ void atexit_iLootJoyEpicTiersAllowedBelow();
 int atexit_atonexit(void (*callback)());
 
 // src: string iLootJoyEpicTiersAllowedBelow; registers the game setting and its exit handler.
-int RegisterILootJoyEpicTiersAllowedBelow() {
+void RegisterILootJoyEpicTiersAllowedBelow() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(iLootJoyEpicTiersAllowedBelow);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_iLootJoyEpicTiersAllowedBelow);
+    atexit_atonexit(atexit_iLootJoyEpicTiersAllowedBelow);
 }
 }   // namespace ns_init_iLootJoyEpicTiersAllowedBelow
 
@@ -7176,13 +7174,13 @@ void atexit_iLootJoyLevelsPerTier();
 int atexit_atonexit(void (*callback)());
 
 // src: string iLootJoyLevelsPerTier; registers the game setting and its exit handler.
-int RegisterILootJoyLevelsPerTier() {
+void RegisterILootJoyLevelsPerTier() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(iLootJoyLevelsPerTier);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_iLootJoyLevelsPerTier);
+    atexit_atonexit(atexit_iLootJoyLevelsPerTier);
 }
 }   // namespace ns_init_iLootJoyLevelsPerTier
 
@@ -7202,13 +7200,13 @@ void atexit_iLootJoyLvlsPerTierScaledOffset();
 int atexit_atonexit(void (*callback)());
 
 // src: string iLootJoyLvlsPerTierScaledOffset; registers the game setting and its exit handler.
-int RegisterILootJoyLvlsPerTierScaledOffset() {
+void RegisterILootJoyLvlsPerTierScaledOffset() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(iLootJoyLvlsPerTierScaledOffset);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_iLootJoyLvlsPerTierScaledOffset);
+    atexit_atonexit(atexit_iLootJoyLvlsPerTierScaledOffset);
 }
 }   // namespace ns_init_iLootJoyLvlsPerTierScaledOffset
 
@@ -7228,13 +7226,13 @@ void atexit_iLootJoyMaxRankDefault();
 int atexit_atonexit(void (*callback)());
 
 // src: string iLootJoyMaxRankDefault; registers the game setting and its exit handler.
-int RegisterILootJoyMaxRankDefault() {
+void RegisterILootJoyMaxRankDefault() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(iLootJoyMaxRankDefault);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_iLootJoyMaxRankDefault);
+    atexit_atonexit(atexit_iLootJoyMaxRankDefault);
 }
 }   // namespace ns_init_iLootJoyMaxRankDefault
 
@@ -7254,7 +7252,7 @@ void SettingT_GameSettingCollection_InitCollection();
 void atexit_iLootJoyStandardTiersAllowedBelow();
 int atexit_atonexit(void (*cleanup)());
 
-int init_iLootJoyStandardTiersAllowedBelow()
+void init_iLootJoyStandardTiersAllowedBelow()
 {
     int32_t* context = &etMemContextS;
     const int32_t previous = etMemContextS;
@@ -7262,7 +7260,7 @@ int init_iLootJoyStandardTiersAllowedBelow()
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(&iLootJoyStandardTiersAllowedBelow);
     *context = previous;
-    return atexit_atonexit(atexit_iLootJoyStandardTiersAllowedBelow);
+    atexit_atonexit(atexit_iLootJoyStandardTiersAllowedBelow);
 }
 }   // namespace ns_init_iLootJoyStandardTiersAllowedBelow
 
@@ -7296,13 +7294,13 @@ void atexit_sRankSuffix00();
 int atexit_atonexit(void (*callback)());
 
 // src: string sRankSuffix00; registers the game setting and its exit handler.
-int RegisterSRankSuffix00() {
+void RegisterSRankSuffix00() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sRankSuffix00);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sRankSuffix00);
+    atexit_atonexit(atexit_sRankSuffix00);
 }
 }   // namespace ns_init_sRankSuffix00
 
@@ -7322,13 +7320,13 @@ void atexit_sRankSuffix01();
 int atexit_atonexit(void (*callback)());
 
 // src: string sRankSuffix01; registers the game setting and its exit handler.
-int RegisterSRankSuffix01() {
+void RegisterSRankSuffix01() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sRankSuffix01);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sRankSuffix01);
+    atexit_atonexit(atexit_sRankSuffix01);
 }
 }   // namespace ns_init_sRankSuffix01
 
@@ -7348,13 +7346,13 @@ void atexit_sRankSuffix02();
 int atexit_atonexit(void (*callback)());
 
 // src: string sRankSuffix02; registers the game setting and its exit handler.
-int RegisterSRankSuffix02() {
+void RegisterSRankSuffix02() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sRankSuffix02);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sRankSuffix02);
+    atexit_atonexit(atexit_sRankSuffix02);
 }
 }   // namespace ns_init_sRankSuffix02
 
@@ -7374,13 +7372,13 @@ void atexit_sRankSuffix03();
 int atexit_atonexit(void (*callback)());
 
 // src: string sRankSuffix03; registers the game setting and its exit handler.
-int RegisterSRankSuffix03() {
+void RegisterSRankSuffix03() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sRankSuffix03);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sRankSuffix03);
+    atexit_atonexit(atexit_sRankSuffix03);
 }
 }   // namespace ns_init_sRankSuffix03
 
@@ -7400,13 +7398,13 @@ void atexit_sRankSuffix04();
 int atexit_atonexit(void (*callback)());
 
 // src: string sRankSuffix04; registers the game setting and its exit handler.
-int RegisterSRankSuffix04() {
+void RegisterSRankSuffix04() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sRankSuffix04);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sRankSuffix04);
+    atexit_atonexit(atexit_sRankSuffix04);
 }
 }   // namespace ns_init_sRankSuffix04
 
@@ -7426,13 +7424,13 @@ void atexit_sRankSuffix05();
 int atexit_atonexit(void (*callback)());
 
 // src: string sRankSuffix05; registers the game setting and its exit handler.
-int RegisterSRankSuffix05() {
+void RegisterSRankSuffix05() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sRankSuffix05);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sRankSuffix05);
+    atexit_atonexit(atexit_sRankSuffix05);
 }
 }   // namespace ns_init_sRankSuffix05
 
@@ -7452,13 +7450,13 @@ void atexit_sRankSuffix06();
 int atexit_atonexit(void (*callback)());
 
 // src: string sRankSuffix06; registers the game setting and its exit handler.
-int RegisterSRankSuffix06() {
+void RegisterSRankSuffix06() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sRankSuffix06);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sRankSuffix06);
+    atexit_atonexit(atexit_sRankSuffix06);
 }
 }   // namespace ns_init_sRankSuffix06
 
@@ -7478,13 +7476,13 @@ void atexit_sRankSuffix07();
 int atexit_atonexit(void (*callback)());
 
 // src: string sRankSuffix07; registers the game setting and its exit handler.
-int RegisterSRankSuffix07() {
+void RegisterSRankSuffix07() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sRankSuffix07);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sRankSuffix07);
+    atexit_atonexit(atexit_sRankSuffix07);
 }
 }   // namespace ns_init_sRankSuffix07
 
@@ -7504,13 +7502,13 @@ void atexit_sRankSuffix08();
 int atexit_atonexit(void (*callback)());
 
 // src: string sRankSuffix08; registers the game setting and its exit handler.
-int RegisterSRankSuffix08() {
+void RegisterSRankSuffix08() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sRankSuffix08);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sRankSuffix08);
+    atexit_atonexit(atexit_sRankSuffix08);
 }
 }   // namespace ns_init_sRankSuffix08
 
@@ -7530,13 +7528,13 @@ void atexit_sRankSuffix09();
 int atexit_atonexit(void (*callback)());
 
 // src: string sRankSuffix09; registers the game setting and its exit handler.
-int RegisterSRankSuffix09() {
+void RegisterSRankSuffix09() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sRankSuffix09);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sRankSuffix09);
+    atexit_atonexit(atexit_sRankSuffix09);
 }
 }   // namespace ns_init_sRankSuffix09
 
@@ -7556,13 +7554,13 @@ void atexit_sRankSuffix10();
 int atexit_atonexit(void (*callback)());
 
 // src: string sRankSuffix10; registers the game setting and its exit handler.
-int RegisterSRankSuffix10() {
+void RegisterSRankSuffix10() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sRankSuffix10);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sRankSuffix10);
+    atexit_atonexit(atexit_sRankSuffix10);
 }
 }   // namespace ns_init_sRankSuffix10
 
@@ -7582,13 +7580,13 @@ void atexit_sRankSuffixXX();
 int atexit_atonexit(void (*callback)());
 
 // src: string sRankSuffixXX; registers the game setting and its exit handler.
-int RegisterSRankSuffixXX() {
+void RegisterSRankSuffixXX() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sRankSuffixXX);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sRankSuffixXX);
+    atexit_atonexit(atexit_sRankSuffixXX);
 }
 }   // namespace ns_init_sRankSuffixXX
 

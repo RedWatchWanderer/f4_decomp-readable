@@ -2174,7 +2174,7 @@ struct Local8
 void TESCondition_InitItem(void*);
 unsigned __int64 BSTArray_ConditionalRemove_Template(void*, void*, unsigned int);
 
-unsigned __int64 BGSCharacterTint_Template_Palette_InitItem(Palette* apThis, unsigned __int64 apOwnerForm)
+void BGSCharacterTint_Template_Palette_InitItem(Palette* apThis, unsigned __int64 apOwnerForm)
 {
 	Localm28 kLocalm28;
 	Local8 kLocal8;
@@ -2183,12 +2183,11 @@ unsigned __int64 BGSCharacterTint_Template_Palette_InitItem(Palette* apThis, uns
 	kLocal8.u0 = 0;
 	kLocalm28.__this = apThis;
 	kLocalm28.uiindex = &kLocal8;
-	unsigned __int64 r1 = BSTArray_ConditionalRemove_Template(&apThis->k30, &kLocalm28, 0);
+	BSTArray_ConditionalRemove_Template(&apThis->k30, &kLocalm28, 0);
 	if (!apThis->ColorValuesA_iSize)
 	{
 	apThis->uiDefaultIndex = 0xffffffff;
 	}
-	return r1;
 }
 }   // namespace ns_BGSCharacterTint_Template_Palette_InitItem
 

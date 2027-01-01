@@ -952,10 +952,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESFlora {
 extern float fHk2BSScaleSC_TESFlora;
 extern float fBS2HkScaleSC_TESFlora;
 
-float init_bhkConvert_fBS2HkScaleSC_TESFlora()
+void init_bhkConvert_fBS2HkScaleSC_TESFlora()
 {
     fBS2HkScaleSC_TESFlora = 1.0f / fHk2BSScaleSC_TESFlora;
-    return 1.0f / fHk2BSScaleSC_TESFlora;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESFlora
 

@@ -2187,10 +2187,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSBodyPart {
 extern float fHk2BSScaleSC_BGSBodyPart;
 extern float fBS2HkScaleSC_BGSBodyPart;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSBodyPart()
+void init_bhkConvert_fBS2HkScaleSC_BGSBodyPart()
 {
     fBS2HkScaleSC_BGSBodyPart = 1.0f / fHk2BSScaleSC_BGSBodyPart;
-    return 1.0f / fHk2BSScaleSC_BGSBodyPart;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSBodyPart
 

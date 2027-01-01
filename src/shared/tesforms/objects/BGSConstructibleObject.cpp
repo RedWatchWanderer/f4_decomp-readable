@@ -3665,8 +3665,8 @@ namespace ns_init_RecipeMenuArtMap {
 extern uint8_t atexit_RecipeMenuArtMap;
 void* atexit_atonexit(void*);
 
-void* init_RecipeMenuArtMap(void) {
-    return atexit_atonexit(&atexit_RecipeMenuArtMap);
+void init_RecipeMenuArtMap(void) {
+    atexit_atonexit(&atexit_RecipeMenuArtMap);
 }
 }   // namespace ns_init_RecipeMenuArtMap
 
@@ -3675,10 +3675,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSConstructibleObject {
 extern float fHk2BSScaleSC_BGSConstructibleObject;
 extern float fBS2HkScaleSC_BGSConstructibleObject;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSConstructibleObject()
+void init_bhkConvert_fBS2HkScaleSC_BGSConstructibleObject()
 {
     fBS2HkScaleSC_BGSConstructibleObject = 1.0f / fHk2BSScaleSC_BGSConstructibleObject;
-    return 1.0f / fHk2BSScaleSC_BGSConstructibleObject;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSConstructibleObject
 
@@ -3729,13 +3728,13 @@ void atexit_iCraftingAptitudeComponentPrimary();
 int atexit_atonexit(void (*callback)());
 
 // src: string iCraftingAptitudeComponentPrimary; registers the game setting and its exit handler.
-int RegisterICraftingAptitudeComponentPrimary() {
+void RegisterICraftingAptitudeComponentPrimary() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(iCraftingAptitudeComponentPrimary);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_iCraftingAptitudeComponentPrimary);
+    atexit_atonexit(atexit_iCraftingAptitudeComponentPrimary);
 }
 }   // namespace ns_init_iCraftingAptitudeComponentPrimary
 
@@ -3755,13 +3754,13 @@ void atexit_iCraftingAptitudeComponentSecondary();
 int atexit_atonexit(void (*callback)());
 
 // src: string iCraftingAptitudeComponentSecondary; registers the game setting and its exit handler.
-int RegisterICraftingAptitudeComponentSecondary() {
+void RegisterICraftingAptitudeComponentSecondary() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(iCraftingAptitudeComponentSecondary);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_iCraftingAptitudeComponentSecondary);
+    atexit_atonexit(atexit_iCraftingAptitudeComponentSecondary);
 }
 }   // namespace ns_init_iCraftingAptitudeComponentSecondary
 
@@ -3781,13 +3780,13 @@ void atexit_iCraftingAptitudeComponentTertiary();
 int atexit_atonexit(void (*callback)());
 
 // src: string iCraftingAptitudeComponentTertiary; registers the game setting and its exit handler.
-int RegisterICraftingAptitudeComponentTertiary() {
+void RegisterICraftingAptitudeComponentTertiary() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(iCraftingAptitudeComponentTertiary);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_iCraftingAptitudeComponentTertiary);
+    atexit_atonexit(atexit_iCraftingAptitudeComponentTertiary);
 }
 }   // namespace ns_init_iCraftingAptitudeComponentTertiary
 

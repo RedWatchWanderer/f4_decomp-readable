@@ -123,10 +123,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESRace {
 extern float fHk2BSScaleSC_TESRace;
 extern float fBS2HkScaleSC_TESRace;
 
-float init_bhkConvert_fBS2HkScaleSC_TESRace()
+void init_bhkConvert_fBS2HkScaleSC_TESRace()
 {
     fBS2HkScaleSC_TESRace = 1.0f / fHk2BSScaleSC_TESRace;
-    return 1.0f / fHk2BSScaleSC_TESRace;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESRace
 

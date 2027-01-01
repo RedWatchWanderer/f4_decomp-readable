@@ -1190,7 +1190,7 @@ struct BSTScatterTableBase {
     BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* pTable;
 };
 
-int BSTScatterTableBase_KillTable_BGSMaterialSwap(BSTScatterTableBase* table, Callback aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_BGSMaterialSwap(BSTScatterTableBase* table, Callback aFunctor, bool abFreeMemory)
 {
     BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* pentry = table->pTable;
     if (pentry != 0) {
@@ -1216,7 +1216,6 @@ int BSTScatterTableBase_KillTable_BGSMaterialSwap(BSTScatterTableBase* table, Ca
     }
     table->uiFree = table->uiSize;
     table->uiLastFree = table->uiSize;
-    return table->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSMaterialSwap
 

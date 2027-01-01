@@ -6769,7 +6769,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScriptFunctions_Console() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScriptFunctions_Console() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -6778,7 +6778,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScr
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScriptFunctions_Console);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScriptFunctions_Console);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScriptFunctions_Console
 
@@ -7242,10 +7242,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESScriptFunctions_Console {
 extern float fHk2BSScaleSC_TESScriptFunctions_Console;
 extern float fBS2HkScaleSC_TESScriptFunctions_Console;
 
-float init_bhkConvert_fBS2HkScaleSC_TESScriptFunctions_Console()
+void init_bhkConvert_fBS2HkScaleSC_TESScriptFunctions_Console()
 {
     fBS2HkScaleSC_TESScriptFunctions_Console = 1.0f / fHk2BSScaleSC_TESScriptFunctions_Console;
-    return 1.0f / fHk2BSScaleSC_TESScriptFunctions_Console;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESScriptFunctions_Console
 

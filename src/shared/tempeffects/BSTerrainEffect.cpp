@@ -2269,11 +2269,10 @@ extern unsigned char ConcreteTempEffectFactory_BSTerrainEffect_0_vftable[];
 extern void* sBSTerrainEffectFactory;
 void ITempEffectFactory_UnregisterFactory(int);
 
-void* atexit_sBSTerrainEffectFactory()
+void atexit_sBSTerrainEffectFactory()
 {
     sBSTerrainEffectFactory = ConcreteTempEffectFactory_BSTerrainEffect_0_vftable;
     ITempEffectFactory_UnregisterFactory(0);
     sBSTerrainEffectFactory = ITempEffectFactory_vftable;
-    return ITempEffectFactory_vftable;
 }
 }   // namespace ns_atexit_sBSTerrainEffectFactory

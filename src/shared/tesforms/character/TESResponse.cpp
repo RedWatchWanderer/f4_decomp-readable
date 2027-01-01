@@ -6736,7 +6736,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESResponse() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESResponse() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -6745,7 +6745,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESRes
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESResponse);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESResponse);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESResponse
 
@@ -6754,8 +6754,8 @@ namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManag
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESResponse(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESResponse(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESResponse
 
@@ -6764,8 +6764,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRe
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESResponse;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESResponse(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESResponse);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESResponse(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESResponse);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESResponse
 
@@ -6774,8 +6774,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRes
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESResponse;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESResponse(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESResponse);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESResponse(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESResponse);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESResponse
 
@@ -6784,8 +6784,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESResponse {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESResponse;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESResponse(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESResponse);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESResponse(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESResponse);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESResponse
 
@@ -6805,13 +6805,13 @@ void atexit_TESResponse_iStandardEmotionValue();
 int atexit_atonexit(void (*callback)());
 
 // src: string iStandardEmotionValue; registers the game setting and its exit handler.
-int RegisterIStandardEmotionValue() {
+void RegisterIStandardEmotionValue() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(TESResponse_iStandardEmotionValue);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_TESResponse_iStandardEmotionValue);
+    atexit_atonexit(atexit_TESResponse_iStandardEmotionValue);
 }
 }   // namespace ns_init_TESResponse_iStandardEmotionValue
 
@@ -6940,8 +6940,8 @@ namespace ns_init_AllCamLocMap {
 extern uint8_t atexit_AllCamLocMap;
 void* atexit_atonexit(void*);
 
-void* init_AllCamLocMap(void) {
-    return atexit_atonexit(&atexit_AllCamLocMap);
+void init_AllCamLocMap(void) {
+    atexit_atonexit(&atexit_AllCamLocMap);
 }
 }   // namespace ns_init_AllCamLocMap
 
@@ -6950,8 +6950,8 @@ namespace ns_init_AllCamTargetMap {
 extern uint8_t atexit_AllCamTargetMap;
 void* atexit_atonexit(void*);
 
-void* init_AllCamTargetMap(void) {
-    return atexit_atonexit(&atexit_AllCamTargetMap);
+void init_AllCamTargetMap(void) {
+    atexit_atonexit(&atexit_AllCamTargetMap);
 }
 }   // namespace ns_init_AllCamTargetMap
 
@@ -6960,8 +6960,8 @@ namespace ns_init_AllCameraPathMap {
 extern uint8_t atexit_AllCameraPathMap;
 void* atexit_atonexit(void*);
 
-void* init_AllCameraPathMap(void) {
-    return atexit_atonexit(&atexit_AllCameraPathMap);
+void init_AllCameraPathMap(void) {
+    atexit_atonexit(&atexit_AllCameraPathMap);
 }
 }   // namespace ns_init_AllCameraPathMap
 
@@ -6970,8 +6970,8 @@ namespace ns_init_AllListenIdleMap {
 extern uint8_t atexit_AllListenIdleMap;
 void* atexit_atonexit(void*);
 
-void* init_AllListenIdleMap(void) {
-    return atexit_atonexit(&atexit_AllListenIdleMap);
+void init_AllListenIdleMap(void) {
+    atexit_atonexit(&atexit_AllListenIdleMap);
 }
 }   // namespace ns_init_AllListenIdleMap
 
@@ -6980,8 +6980,8 @@ namespace ns_init_AllSpeakIdleMap {
 extern uint8_t atexit_AllSpeakIdleMap;
 void* atexit_atonexit(void*);
 
-void* init_AllSpeakIdleMap(void) {
-    return atexit_atonexit(&atexit_AllSpeakIdleMap);
+void init_AllSpeakIdleMap(void) {
+    atexit_atonexit(&atexit_AllSpeakIdleMap);
 }
 }   // namespace ns_init_AllSpeakIdleMap
 
@@ -6990,8 +6990,8 @@ namespace ns_init_AllStopOnSceneEndMap {
 extern uint8_t atexit_AllStopOnSceneEndMap;
 void* atexit_atonexit(void*);
 
-void* init_AllStopOnSceneEndMap(void) {
-    return atexit_atonexit(&atexit_AllStopOnSceneEndMap);
+void init_AllStopOnSceneEndMap(void) {
+    atexit_atonexit(&atexit_AllStopOnSceneEndMap);
 }
 }   // namespace ns_init_AllStopOnSceneEndMap
 
@@ -7000,8 +7000,8 @@ namespace ns_init_AllVoiceSoundMap {
 extern uint8_t atexit_AllVoiceSoundMap;
 void* atexit_atonexit(void*);
 
-void* init_AllVoiceSoundMap(void) {
-    return atexit_atonexit(&atexit_AllVoiceSoundMap);
+void init_AllVoiceSoundMap(void) {
+    atexit_atonexit(&atexit_AllVoiceSoundMap);
 }
 }   // namespace ns_init_AllVoiceSoundMap
 
@@ -7010,8 +7010,8 @@ namespace ns_init_CamLocMapLock {
 extern uint8_t CamLocMapLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_CamLocMapLock(void) {
-    return BSReadWriteLock_ctor(&CamLocMapLock);
+void init_CamLocMapLock(void) {
+    BSReadWriteLock_ctor(&CamLocMapLock);
 }
 }   // namespace ns_init_CamLocMapLock
 
@@ -7020,8 +7020,8 @@ namespace ns_init_CamTargetMapLock {
 extern uint8_t CamTargetMapLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_CamTargetMapLock(void) {
-    return BSReadWriteLock_ctor(&CamTargetMapLock);
+void init_CamTargetMapLock(void) {
+    BSReadWriteLock_ctor(&CamTargetMapLock);
 }
 }   // namespace ns_init_CamTargetMapLock
 
@@ -7029,8 +7029,8 @@ void* init_CamTargetMapLock(void) {
 extern uint8_t CameraPathMapLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_CameraPathMapLock(void) {
-    return BSReadWriteLock_ctor(&CameraPathMapLock);
+void init_CameraPathMapLock(void) {
+    BSReadWriteLock_ctor(&CameraPathMapLock);
 }
 
 // @f4 0x1429d8280  bscore/bscoremath.h:47
@@ -7069,8 +7069,8 @@ namespace ns_init_ListenIdleMapLock {
 extern uint8_t ListenIdleMapLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_ListenIdleMapLock(void) {
-    return BSReadWriteLock_ctor(&ListenIdleMapLock);
+void init_ListenIdleMapLock(void) {
+    BSReadWriteLock_ctor(&ListenIdleMapLock);
 }
 }   // namespace ns_init_ListenIdleMapLock
 
@@ -7079,8 +7079,8 @@ namespace ns_init_SpeakIdleMapLock {
 extern uint8_t SpeakIdleMapLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_SpeakIdleMapLock(void) {
-    return BSReadWriteLock_ctor(&SpeakIdleMapLock);
+void init_SpeakIdleMapLock(void) {
+    BSReadWriteLock_ctor(&SpeakIdleMapLock);
 }
 }   // namespace ns_init_SpeakIdleMapLock
 
@@ -7089,8 +7089,8 @@ namespace ns_init_StopOnSceneEndMapLock {
 extern uint8_t StopOnSceneEndMapLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_StopOnSceneEndMapLock(void) {
-    return BSReadWriteLock_ctor(&StopOnSceneEndMapLock);
+void init_StopOnSceneEndMapLock(void) {
+    BSReadWriteLock_ctor(&StopOnSceneEndMapLock);
 }
 }   // namespace ns_init_StopOnSceneEndMapLock
 
@@ -7099,8 +7099,8 @@ namespace ns_init_VoiceSoundMapLock {
 extern uint8_t VoiceSoundMapLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_VoiceSoundMapLock(void) {
-    return BSReadWriteLock_ctor(&VoiceSoundMapLock);
+void init_VoiceSoundMapLock(void) {
+    BSReadWriteLock_ctor(&VoiceSoundMapLock);
 }
 }   // namespace ns_init_VoiceSoundMapLock
 
@@ -7109,10 +7109,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESResponse {
 extern float fHk2BSScaleSC_TESResponse;
 extern float fBS2HkScaleSC_TESResponse;
 
-float init_bhkConvert_fBS2HkScaleSC_TESResponse()
+void init_bhkConvert_fBS2HkScaleSC_TESResponse()
 {
     fBS2HkScaleSC_TESResponse = 1.0f / fHk2BSScaleSC_TESResponse;
-    return 1.0f / fHk2BSScaleSC_TESResponse;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESResponse
 

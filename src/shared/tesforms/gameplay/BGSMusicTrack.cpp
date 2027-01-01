@@ -420,10 +420,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSMusicTrack()
 extern float fHk2BSScaleSC_BGSMusicTrack;
 extern float fBS2HkScaleSC_BGSMusicTrack;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSMusicTrack()
+void init_bhkConvert_fBS2HkScaleSC_BGSMusicTrack()
 {
     fBS2HkScaleSC_BGSMusicTrack = 1.0f / fHk2BSScaleSC_BGSMusicTrack;
-    return 1.0f / fHk2BSScaleSC_BGSMusicTrack;
 }
 
 // @f4 0x1429d0570  bspathfinding/MovementDefines.h:247

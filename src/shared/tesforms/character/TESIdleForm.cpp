@@ -2248,8 +2248,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm
 

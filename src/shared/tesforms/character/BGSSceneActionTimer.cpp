@@ -2571,8 +2571,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSc
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer
 
@@ -2581,8 +2581,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSce
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionTimer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionTimer(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionTimer);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionTimer(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionTimer);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionTimer
 
@@ -2607,8 +2607,8 @@ namespace ns_init_SceneActionTimerInternal_AllQuestStageDataMap {
 extern uint8_t atexit_SceneActionTimerInternal_AllQuestStageDataMap;
 void* atexit_atonexit(void*);
 
-void* init_SceneActionTimerInternal_AllQuestStageDataMap(void) {
-    return atexit_atonexit(&atexit_SceneActionTimerInternal_AllQuestStageDataMap);
+void init_SceneActionTimerInternal_AllQuestStageDataMap(void) {
+    atexit_atonexit(&atexit_SceneActionTimerInternal_AllQuestStageDataMap);
 }
 }   // namespace ns_init_SceneActionTimerInternal_AllQuestStageDataMap
 
@@ -2628,10 +2628,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSceneActionTimer {
 extern float fHk2BSScaleSC_BGSSceneActionTimer;
 extern float fBS2HkScaleSC_BGSSceneActionTimer;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSSceneActionTimer()
+void init_bhkConvert_fBS2HkScaleSC_BGSSceneActionTimer()
 {
     fBS2HkScaleSC_BGSSceneActionTimer = 1.0f / fHk2BSScaleSC_BGSSceneActionTimer;
-    return 1.0f / fHk2BSScaleSC_BGSSceneActionTimer;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSceneActionTimer
 

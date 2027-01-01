@@ -2271,7 +2271,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRelationship() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRelationship() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2280,7 +2280,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRel
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRelationship);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRelationship);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRelationship
 
@@ -2289,8 +2289,8 @@ namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManag
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSRelationship(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSRelationship(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSRelationship
 
@@ -2298,8 +2298,8 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRelationship;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRelationship(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRelationship);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRelationship(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRelationship);
 }
 
 // @f4 0x1429d49d0  bsresource/bsresourcestreamer.h:162
@@ -2307,8 +2307,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRel
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRelationship;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRelationship(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRelationship);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRelationship(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRelationship);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRelationship
 
@@ -2317,8 +2317,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRelationshi
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRelationship;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRelationship(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRelationship);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRelationship(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRelationship);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRelationship
 
@@ -2327,8 +2327,8 @@ namespace ns_init_BGSRelationship_RelationshipMap {
 extern uint8_t atexit_BGSRelationship_RelationshipMap;
 void* atexit_atonexit(void*);
 
-void* init_BGSRelationship_RelationshipMap(void) {
-    return atexit_atonexit(&atexit_BGSRelationship_RelationshipMap);
+void init_BGSRelationship_RelationshipMap(void) {
+    atexit_atonexit(&atexit_BGSRelationship_RelationshipMap);
 }
 }   // namespace ns_init_BGSRelationship_RelationshipMap
 
@@ -2368,10 +2368,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSRelationship {
 extern float fHk2BSScaleSC_BGSRelationship;
 extern float fBS2HkScaleSC_BGSRelationship;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSRelationship()
+void init_bhkConvert_fBS2HkScaleSC_BGSRelationship()
 {
     fBS2HkScaleSC_BGSRelationship = 1.0f / fHk2BSScaleSC_BGSRelationship;
-    return 1.0f / fHk2BSScaleSC_BGSRelationship;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSRelationship
 

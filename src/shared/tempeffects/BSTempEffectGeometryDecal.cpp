@@ -1722,11 +1722,10 @@ extern unsigned char ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_vftab
 extern void* sSkinnedDecalTempEffectFactory;
 void ITempEffectFactory_UnregisterFactory(unsigned char);
 
-void* atexit_sSkinnedDecalTempEffectFactory()
+void atexit_sSkinnedDecalTempEffectFactory()
 {
     sSkinnedDecalTempEffectFactory = ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_vftable;
     ITempEffectFactory_UnregisterFactory(3);
     sSkinnedDecalTempEffectFactory = ITempEffectFactory_vftable;
-    return ITempEffectFactory_vftable;
 }
 }   // namespace ns_atexit_sSkinnedDecalTempEffectFactory

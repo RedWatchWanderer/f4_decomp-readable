@@ -1278,10 +1278,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_DoorLock {
 extern float fHk2BSScaleSC_DoorLock;
 extern float fBS2HkScaleSC_DoorLock;
 
-float init_bhkConvert_fBS2HkScaleSC_DoorLock()
+void init_bhkConvert_fBS2HkScaleSC_DoorLock()
 {
     fBS2HkScaleSC_DoorLock = 1.0f / fHk2BSScaleSC_DoorLock;
-    return 1.0f / fHk2BSScaleSC_DoorLock;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DoorLock
 

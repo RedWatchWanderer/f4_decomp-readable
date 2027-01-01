@@ -332,7 +332,7 @@ public:
     virtual uint64_t ClearDataComponent() = 0;
 };
 
-uint64_t TESObjectARMA_ClearData(uint64_t self)
+void TESObjectARMA_ClearData(uint64_t self)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     (*reinterpret_cast<const MemberCallback_11*>(value61 + 0x18))((self + 0x50));
@@ -340,7 +340,7 @@ uint64_t TESObjectARMA_ClearData(uint64_t self)
     reinterpret_cast<DispatchInterface_2b*>(self + 0xd0)->ClearDataComponent();
     reinterpret_cast<DispatchInterface_38*>(self + 0x110)->ClearDataComponent();
     reinterpret_cast<DispatchInterface_45*>(self + 0x150)->ClearDataComponent();
-    return reinterpret_cast<DispatchInterface_57*>(self + 0x190)->ClearDataComponent();
+    reinterpret_cast<DispatchInterface_57*>(self + 0x190)->ClearDataComponent();
 }
 }   // namespace ns_TESObjectARMA_ClearData
 
@@ -2360,10 +2360,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectARMA {
 extern float fHk2BSScaleSC_TESObjectARMA;
 extern float fBS2HkScaleSC_TESObjectARMA;
 
-float init_bhkConvert_fBS2HkScaleSC_TESObjectARMA()
+void init_bhkConvert_fBS2HkScaleSC_TESObjectARMA()
 {
     fBS2HkScaleSC_TESObjectARMA = 1.0f / fHk2BSScaleSC_TESObjectARMA;
-    return 1.0f / fHk2BSScaleSC_TESObjectARMA;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectARMA
 

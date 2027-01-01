@@ -915,10 +915,9 @@ void init_FutureRetroHolotapes_DO()
 extern float fHk2BSScaleSC_BGSNote;
 extern float fBS2HkScaleSC_BGSNote;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSNote()
+void init_bhkConvert_fBS2HkScaleSC_BGSNote()
 {
     fBS2HkScaleSC_BGSNote = 1.0f / fHk2BSScaleSC_BGSNote;
-    return 1.0f / fHk2BSScaleSC_BGSNote;
 }
 
 // @f4 0x1429d3f00  bspathfinding/MovementDefines.h:247

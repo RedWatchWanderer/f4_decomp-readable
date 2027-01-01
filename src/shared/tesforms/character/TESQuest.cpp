@@ -2395,7 +2395,7 @@ uint64_t PlayerCharacter_OnQuestCompleted(uint64_t, layout::TESQuest*);
 
 extern uint64_t pPlayer;
 
-uint64_t TESQuest_SetCompleted(layout::TESQuest* self, bool abCompleted)
+void TESQuest_SetCompleted(layout::TESQuest* self, bool abCompleted)
 {
     struct LocalHelperState1 {
         uint32_t value1;
@@ -2433,8 +2433,7 @@ uint64_t TESQuest_SetCompleted(layout::TESQuest* self, bool abCompleted)
     localState1.value1 = 1;
     localState1.value2 = reinterpret_cast<uint64_t>(self);
     const uint64_t callResult2001 = TESQuestEvent_QEventSource();
-    const uint64_t callResult2131 = BSTEventSource_TESQuestEvent_Event_Notify(callResult2001, reinterpret_cast<uintptr_t>(&localState1));
-    return callResult2131;
+    BSTEventSource_TESQuestEvent_Event_Notify(callResult2001, reinterpret_cast<uintptr_t>(&localState1));
 }
 }   // namespace ns_TESQuest_SetCompleted
 

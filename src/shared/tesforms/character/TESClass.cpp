@@ -1047,8 +1047,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESClass {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESClass;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESClass(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESClass);
+void init_BSResource_StreamerTraits_MaxKeyValue_TESClass(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESClass);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESClass
 

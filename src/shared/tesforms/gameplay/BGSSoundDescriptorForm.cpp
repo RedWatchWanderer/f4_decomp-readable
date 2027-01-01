@@ -497,8 +497,8 @@ namespace ns_BGSSoundDescriptorForm_InitSDM {
 extern uint8_t s_AltsIniter;
 void* MainStatus_RegisterForStageEvents(void*);
 
-void* BGSSoundDescriptorForm_InitSDM(void) {
-    return MainStatus_RegisterForStageEvents(&s_AltsIniter);
+void BGSSoundDescriptorForm_InitSDM(void) {
+    MainStatus_RegisterForStageEvents(&s_AltsIniter);
 }
 }   // namespace ns_BGSSoundDescriptorForm_InitSDM
 
@@ -1750,9 +1750,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object s_AltsIniter is statically initialised with the `anonymous namespace'::AlternatesInitializer vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::AlternatesInitializer object.
-int RegisterExitDestructor_AlternatesInitializer()
+void RegisterExitDestructor_AlternatesInitializer()
 {
-    return atexit_atonexit(atexit_s_AltsIniter);
+    atexit_atonexit(atexit_s_AltsIniter);
 }
 }   // namespace ns_init_s_AltsIniter
 

@@ -1108,10 +1108,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSStandardSoundDef {
 extern float fHk2BSScaleSC_BGSStandardSoundDef;
 extern float fBS2HkScaleSC_BGSStandardSoundDef;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSStandardSoundDef()
+void init_bhkConvert_fBS2HkScaleSC_BGSStandardSoundDef()
 {
     fBS2HkScaleSC_BGSStandardSoundDef = 1.0f / fHk2BSScaleSC_BGSStandardSoundDef;
-    return 1.0f / fHk2BSScaleSC_BGSStandardSoundDef;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSStandardSoundDef
 
@@ -1165,7 +1164,7 @@ void BSTScatterTableBase_Rehash_BGSSoundDescriptor(Registry* registry);
 int atexit_atonexit(void* function);
 
 // Registers a creator with the factory manager during static initialisation.
-int init_registerBGSSoundDescriptorStandard() {
+void init_registerBGSSoundDescriptorStandard() {
     if (uiStandardSoundDefKey == 0) {
         BSCRC32_GenerateCRC_char_ForceCaseMode(&uiStandardSoundDefKey, "BGSStandardSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
     }
@@ -1183,7 +1182,7 @@ int init_registerBGSSoundDescriptorStandard() {
         }
     }
     registerBGSSoundDescriptorStandard = &AutoRegisterCreator_vftable_BGSStandardSoundDef;
-    return atexit_atonexit(&atexit_registerBGSSoundDescriptorStandard);
+    atexit_atonexit(&atexit_registerBGSSoundDescriptorStandard);
 }
 }   // namespace ns_init_registerBGSSoundDescriptorStandard
 

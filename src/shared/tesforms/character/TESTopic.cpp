@@ -4167,8 +4167,8 @@ namespace ns_init_TESTopic_AllTopicInSceneMap {
 extern uint8_t atexit_TESTopic_AllTopicInSceneMap;
 void* atexit_atonexit(void*);
 
-void* init_TESTopic_AllTopicInSceneMap(void) {
-    return atexit_atonexit(&atexit_TESTopic_AllTopicInSceneMap);
+void init_TESTopic_AllTopicInSceneMap(void) {
+    atexit_atonexit(&atexit_TESTopic_AllTopicInSceneMap);
 }
 }   // namespace ns_init_TESTopic_AllTopicInSceneMap
 
@@ -4179,7 +4179,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTopic() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTopic() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4188,7 +4188,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTop
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTopic);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTopic);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTopic
 
@@ -4197,8 +4197,8 @@ namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManag
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESTopic(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESTopic(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESTopic
 
@@ -4207,8 +4207,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTo
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopic;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopic(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopic);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopic(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopic);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopic
 
@@ -4217,8 +4217,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTopic;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTopic(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTopic);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTopic(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTopic);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTopic
 
@@ -4227,8 +4227,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTop
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopic;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopic(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopic);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopic(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopic);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopic
 
@@ -4237,8 +4237,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic
 
@@ -4247,8 +4247,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic
 
@@ -4287,8 +4287,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESTopic()
 extern uint8_t atexit_OldFileFormIDMap;
 void* atexit_atonexit(void*);
 
-void* init_OldFileFormIDMap(void) {
-    return atexit_atonexit(&atexit_OldFileFormIDMap);
+void init_OldFileFormIDMap(void) {
+    atexit_atonexit(&atexit_OldFileFormIDMap);
 }
 
 // @f4 0x1429d8550  shared/tesforms/character/TESTopic.cpp:68
@@ -4320,10 +4320,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESTopic {
 extern float fHk2BSScaleSC_TESTopic;
 extern float fBS2HkScaleSC_TESTopic;
 
-float init_bhkConvert_fBS2HkScaleSC_TESTopic()
+void init_bhkConvert_fBS2HkScaleSC_TESTopic()
 {
     fBS2HkScaleSC_TESTopic = 1.0f / fHk2BSScaleSC_TESTopic;
-    return 1.0f / fHk2BSScaleSC_TESTopic;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESTopic
 
@@ -4376,13 +4375,13 @@ void atexit_sDefaultPlayerAddressDisplayMiss();
 int atexit_atonexit(void (*callback)());
 
 // src: string sDefaultPlayerAddressDisplayMiss; registers the game setting and its exit handler.
-int RegisterSDefaultPlayerAddressDisplayMiss() {
+void RegisterSDefaultPlayerAddressDisplayMiss() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sDefaultPlayerAddressDisplayMiss);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sDefaultPlayerAddressDisplayMiss);
+    atexit_atonexit(atexit_sDefaultPlayerAddressDisplayMiss);
 }
 }   // namespace ns_init_sDefaultPlayerAddressDisplayMiss
 
@@ -4402,13 +4401,13 @@ void atexit_sDefaultPlayerAddressDisplayMr();
 int atexit_atonexit(void (*callback)());
 
 // src: string sDefaultPlayerAddressDisplayMr; registers the game setting and its exit handler.
-int RegisterSDefaultPlayerAddressDisplayMr() {
+void RegisterSDefaultPlayerAddressDisplayMr() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sDefaultPlayerAddressDisplayMr);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sDefaultPlayerAddressDisplayMr);
+    atexit_atonexit(atexit_sDefaultPlayerAddressDisplayMr);
 }
 }   // namespace ns_init_sDefaultPlayerAddressDisplayMr
 
@@ -4433,14 +4432,14 @@ void SettingT_GameSettingCollection_InitCollection();
 void atexit_sDefaultPlayerAddressFileMiss();
 int atexit_atonexit(void (*a_function)());
 
-int init_sDefaultPlayerAddressFileMiss()
+void init_sDefaultPlayerAddressFileMiss()
 {
     unsigned int saved = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sDefaultPlayerAddressFileMiss);
     etMemContextS = saved;
-    return atexit_atonexit(atexit_sDefaultPlayerAddressFileMiss);
+    atexit_atonexit(atexit_sDefaultPlayerAddressFileMiss);
 }
 }   // namespace ns_init_sDefaultPlayerAddressFileMiss
 
@@ -4460,13 +4459,13 @@ void atexit_sDefaultPlayerAddressFileMr();
 int atexit_atonexit(void (*callback)());
 
 // src: string sDefaultPlayerAddressFileMr; registers the game setting and its exit handler.
-int RegisterSDefaultPlayerAddressFileMr() {
+void RegisterSDefaultPlayerAddressFileMr() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sDefaultPlayerAddressFileMr);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sDefaultPlayerAddressFileMr);
+    atexit_atonexit(atexit_sDefaultPlayerAddressFileMr);
 }
 }   // namespace ns_init_sDefaultPlayerAddressFileMr
 

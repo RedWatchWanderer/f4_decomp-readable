@@ -893,10 +893,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSEntryPoint {
 extern float fHk2BSScaleSC_BGSEntryPoint;
 extern float fBS2HkScaleSC_BGSEntryPoint;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSEntryPoint()
+void init_bhkConvert_fBS2HkScaleSC_BGSEntryPoint()
 {
     fBS2HkScaleSC_BGSEntryPoint = 1.0f / fHk2BSScaleSC_BGSEntryPoint;
-    return 1.0f / fHk2BSScaleSC_BGSEntryPoint;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSEntryPoint
 

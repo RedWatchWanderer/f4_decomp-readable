@@ -6120,8 +6120,8 @@ namespace ns_init_TESNPC_AlternateHeadPartListMap {
 extern uint8_t atexit_TESNPC_AlternateHeadPartListMap;
 void* atexit_atonexit(void*);
 
-void* init_TESNPC_AlternateHeadPartListMap(void) {
-    return atexit_atonexit(&atexit_TESNPC_AlternateHeadPartListMap);
+void init_TESNPC_AlternateHeadPartListMap(void) {
+    atexit_atonexit(&atexit_TESNPC_AlternateHeadPartListMap);
 }
 }   // namespace ns_init_TESNPC_AlternateHeadPartListMap
 
@@ -6130,8 +6130,8 @@ namespace ns_init_TESNPC_CharGenPresetFaceList {
 extern uint8_t atexit_TESNPC_CharGenPresetFaceList;
 void* atexit_atonexit(void*);
 
-void* init_TESNPC_CharGenPresetFaceList(void) {
-    return atexit_atonexit(&atexit_TESNPC_CharGenPresetFaceList);
+void init_TESNPC_CharGenPresetFaceList(void) {
+    atexit_atonexit(&atexit_TESNPC_CharGenPresetFaceList);
 }
 }   // namespace ns_init_TESNPC_CharGenPresetFaceList
 
@@ -6142,7 +6142,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESNPC() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESNPC() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -6151,7 +6151,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESNPC
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESNPC);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESNPC);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESNPC
 
@@ -6160,8 +6160,8 @@ namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManag
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESNPC(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESNPC(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESNPC
 
@@ -6184,8 +6184,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESNP
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESNPC;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESNPC(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESNPC);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESNPC(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESNPC);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESNPC
 
@@ -6194,8 +6194,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESNPC;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESNPC(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESNPC);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESNPC(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESNPC);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESNPC
 
@@ -6204,8 +6204,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESNPC
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESNPC;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESNPC(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESNPC);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESNPC(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESNPC);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESNPC
 
@@ -6214,8 +6214,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESNPC {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESNPC;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESNPC(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESNPC);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESNPC(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESNPC);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESNPC
 
@@ -6224,8 +6224,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESNPC {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESNPC;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESNPC(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESNPC);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESNPC(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESNPC);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESNPC
 
@@ -6234,8 +6234,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecom
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_TESNPC;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_TESNPC(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_TESNPC);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_TESNPC(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_TESNPC);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_TESNPC
 
@@ -6243,8 +6243,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVi
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TESNPC;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TESNPC(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TESNPC);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TESNPC(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TESNPC);
 }
 
 // @f4 0x1429d5ef0  bsresource/bsresourcestreamer.h:162
@@ -6252,8 +6252,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGe
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TESNPC;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TESNPC(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TESNPC);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TESNPC(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TESNPC);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TESNPC
 
@@ -6262,8 +6262,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESNPC 
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESNPC;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESNPC(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESNPC);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESNPC(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESNPC);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESNPC
 
@@ -6272,8 +6272,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESN
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESNPC;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESNPC(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESNPC);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESNPC(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESNPC);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESNPC
 
@@ -6319,8 +6319,8 @@ namespace ns_init_AltActivateTextMap_TESNPC {
 extern uint8_t atexit_AltActivateTextMap_TESNPC;
 void* atexit_atonexit(void*);
 
-void* init_AltActivateTextMap_TESNPC(void) {
-    return atexit_atonexit(&atexit_AltActivateTextMap_TESNPC);
+void init_AltActivateTextMap_TESNPC(void) {
+    atexit_atonexit(&atexit_AltActivateTextMap_TESNPC);
 }
 }   // namespace ns_init_AltActivateTextMap_TESNPC
 
@@ -6374,8 +6374,8 @@ namespace ns_init_FacialBoneMorphIntensityMap {
 extern uint8_t atexit_FacialBoneMorphIntensityMap;
 void* atexit_atonexit(void*);
 
-void* init_FacialBoneMorphIntensityMap(void) {
-    return atexit_atonexit(&atexit_FacialBoneMorphIntensityMap);
+void init_FacialBoneMorphIntensityMap(void) {
+    atexit_atonexit(&atexit_FacialBoneMorphIntensityMap);
 }
 }   // namespace ns_init_FacialBoneMorphIntensityMap
 
@@ -6414,8 +6414,8 @@ namespace ns_init_MorphRegionMap {
 extern uint8_t atexit_MorphRegionMap;
 void* atexit_atonexit(void*);
 
-void* init_MorphRegionMap(void) {
-    return atexit_atonexit(&atexit_MorphRegionMap);
+void init_MorphRegionMap(void) {
+    atexit_atonexit(&atexit_MorphRegionMap);
 }
 }   // namespace ns_init_MorphRegionMap
 
@@ -6644,8 +6644,8 @@ namespace ns_init_UniqueActorLock {
 extern uint8_t UniqueActorLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_UniqueActorLock(void) {
-    return BSReadWriteLock_ctor(&UniqueActorLock);
+void init_UniqueActorLock(void) {
+    BSReadWriteLock_ctor(&UniqueActorLock);
 }
 }   // namespace ns_init_UniqueActorLock
 
@@ -6654,8 +6654,8 @@ namespace ns_init_UniqueActorMap {
 extern uint8_t atexit_UniqueActorMap;
 void* atexit_atonexit(void*);
 
-void* init_UniqueActorMap(void) {
-    return atexit_atonexit(&atexit_UniqueActorMap);
+void init_UniqueActorMap(void) {
+    atexit_atonexit(&atexit_UniqueActorMap);
 }
 }   // namespace ns_init_UniqueActorMap
 
@@ -6680,10 +6680,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESNPC {
 extern float fHk2BSScaleSC_TESNPC;
 extern float fBS2HkScaleSC_TESNPC;
 
-float init_bhkConvert_fBS2HkScaleSC_TESNPC()
+void init_bhkConvert_fBS2HkScaleSC_TESNPC()
 {
     fBS2HkScaleSC_TESNPC = 1.0f / fHk2BSScaleSC_TESNPC;
-    return 1.0f / fHk2BSScaleSC_TESNPC;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESNPC
 
@@ -6794,13 +6793,13 @@ void atexit_sGenderFemale();
 int atexit_atonexit(void (*callback)());
 
 // src: string sGenderFemale; registers the game setting and its exit handler.
-int RegisterSGenderFemale() {
+void RegisterSGenderFemale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sGenderFemale);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sGenderFemale);
+    atexit_atonexit(atexit_sGenderFemale);
 }
 }   // namespace ns_init_sGenderFemale
 
@@ -6820,13 +6819,13 @@ void atexit_sGenderMale();
 int atexit_atonexit(void (*callback)());
 
 // src: string sGenderMale; registers the game setting and its exit handler.
-int RegisterSGenderMale() {
+void RegisterSGenderMale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sGenderMale);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sGenderMale);
+    atexit_atonexit(atexit_sGenderMale);
 }
 }   // namespace ns_init_sGenderMale
 
@@ -6846,13 +6845,13 @@ void atexit_sPronounFemale();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPronounFemale; registers the game setting and its exit handler.
-int RegisterSPronounFemale() {
+void RegisterSPronounFemale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sPronounFemale);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sPronounFemale);
+    atexit_atonexit(atexit_sPronounFemale);
 }
 }   // namespace ns_init_sPronounFemale
 
@@ -6872,13 +6871,13 @@ void atexit_sPronounIntFemale();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPronounIntFemale; registers the game setting and its exit handler.
-int RegisterSPronounIntFemale() {
+void RegisterSPronounIntFemale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sPronounIntFemale);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sPronounIntFemale);
+    atexit_atonexit(atexit_sPronounIntFemale);
 }
 }   // namespace ns_init_sPronounIntFemale
 
@@ -6898,13 +6897,13 @@ void atexit_sPronounIntMale();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPronounIntMale; registers the game setting and its exit handler.
-int RegisterSPronounIntMale() {
+void RegisterSPronounIntMale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sPronounIntMale);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sPronounIntMale);
+    atexit_atonexit(atexit_sPronounIntMale);
 }
 }   // namespace ns_init_sPronounIntMale
 
@@ -6924,13 +6923,13 @@ void atexit_sPronounMale();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPronounMale; registers the game setting and its exit handler.
-int RegisterSPronounMale() {
+void RegisterSPronounMale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sPronounMale);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sPronounMale);
+    atexit_atonexit(atexit_sPronounMale);
 }
 }   // namespace ns_init_sPronounMale
 
@@ -6950,13 +6949,13 @@ void atexit_sPronounObjFemale();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPronounObjFemale; registers the game setting and its exit handler.
-int RegisterSPronounObjFemale() {
+void RegisterSPronounObjFemale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sPronounObjFemale);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sPronounObjFemale);
+    atexit_atonexit(atexit_sPronounObjFemale);
 }
 }   // namespace ns_init_sPronounObjFemale
 
@@ -6976,13 +6975,13 @@ void atexit_sPronounObjMale();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPronounObjMale; registers the game setting and its exit handler.
-int RegisterSPronounObjMale() {
+void RegisterSPronounObjMale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sPronounObjMale);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sPronounObjMale);
+    atexit_atonexit(atexit_sPronounObjMale);
 }
 }   // namespace ns_init_sPronounObjMale
 
@@ -7002,13 +7001,13 @@ void atexit_sPronounPosFemale();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPronounPosFemale; registers the game setting and its exit handler.
-int RegisterSPronounPosFemale() {
+void RegisterSPronounPosFemale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sPronounPosFemale);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sPronounPosFemale);
+    atexit_atonexit(atexit_sPronounPosFemale);
 }
 }   // namespace ns_init_sPronounPosFemale
 
@@ -7028,13 +7027,13 @@ void atexit_sPronounPosMale();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPronounPosMale; registers the game setting and its exit handler.
-int RegisterSPronounPosMale() {
+void RegisterSPronounPosMale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sPronounPosMale);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sPronounPosMale);
+    atexit_atonexit(atexit_sPronounPosMale);
 }
 }   // namespace ns_init_sPronounPosMale
 
@@ -7054,13 +7053,13 @@ void atexit_sPronounPosObjFemale();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPronounPosObjFemale; registers the game setting and its exit handler.
-int RegisterSPronounPosObjFemale() {
+void RegisterSPronounPosObjFemale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sPronounPosObjFemale);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sPronounPosObjFemale);
+    atexit_atonexit(atexit_sPronounPosObjFemale);
 }
 }   // namespace ns_init_sPronounPosObjFemale
 
@@ -7080,13 +7079,13 @@ void atexit_sPronounPosObjMale();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPronounPosObjMale; registers the game setting and its exit handler.
-int RegisterSPronounPosObjMale() {
+void RegisterSPronounPosObjMale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sPronounPosObjMale);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sPronounPosObjMale);
+    atexit_atonexit(atexit_sPronounPosObjMale);
 }
 }   // namespace ns_init_sPronounPosObjMale
 
@@ -7106,13 +7105,13 @@ void atexit_sPronounRefFemale();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPronounRefFemale; registers the game setting and its exit handler.
-int RegisterSPronounRefFemale() {
+void RegisterSPronounRefFemale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sPronounRefFemale);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sPronounRefFemale);
+    atexit_atonexit(atexit_sPronounRefFemale);
 }
 }   // namespace ns_init_sPronounRefFemale
 
@@ -7132,13 +7131,13 @@ void atexit_sPronounRefMale();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPronounRefMale; registers the game setting and its exit handler.
-int RegisterSPronounRefMale() {
+void RegisterSPronounRefMale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sPronounRefMale);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sPronounRefMale);
+    atexit_atonexit(atexit_sPronounRefMale);
 }
 }   // namespace ns_init_sPronounRefMale
 
