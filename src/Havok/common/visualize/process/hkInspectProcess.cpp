@@ -95,11 +95,7 @@ struct Source {
     uint32_t unk3c;
 };
 
-struct hkInspectProcess {
-    uint64_t unk00;
-    uint64_t unk08;
-    Source source;
-};
+class hkInspectProcess;
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 
@@ -657,13 +653,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

@@ -111,9 +111,7 @@ template <typename T0, typename T1, typename T2>
 class hknpHybridAabbTree
 {
 public:
-	struct Node
-	{
-	};
+	struct Node;
 };
 
 struct hkArrayUtil
@@ -1032,7 +1030,7 @@ hkResult* hkArrayBase_reserve_hknpHybridAabbTree(hkArrayBase* table, hkResult* s
 
 // @f4 0x1419173c0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_PtrPair {
-class hkMemoryAllocator {};
+class hkMemoryAllocator;
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -1067,7 +1065,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x141917410  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_setSize_LeafData {
-class hkMemoryAllocator {};
+class hkMemoryAllocator;
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -1102,7 +1100,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x141917470  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_setSize_hknpHybridAabbTree {
-class hkMemoryAllocator {};
+class hkMemoryAllocator;
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}

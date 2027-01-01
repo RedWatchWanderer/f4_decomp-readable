@@ -256,7 +256,7 @@ template <class T>
 class hkBlockStream
 {
 public:
-    class Writer { };
+    class Writer;
 };
 
 // The simulation context; only the world pointer is needed here.

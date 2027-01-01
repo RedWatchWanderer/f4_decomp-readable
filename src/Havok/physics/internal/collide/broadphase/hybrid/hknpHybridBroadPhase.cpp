@@ -728,7 +728,7 @@ template hkResult hkArrayBase<ns_hkArrayBase_hkRadixSort_SortData32_reserve::Sor
 
 // @f4 0x14179a870  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_setSize_hknpHybridBroadPhase {
-class hkMemoryAllocator {};
+class hkMemoryAllocator;
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };

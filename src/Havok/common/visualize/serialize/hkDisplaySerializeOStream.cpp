@@ -536,10 +536,6 @@ public:
     hkDisplayGeometryType m_type;
 };
 
-class hkDisplayMesh : public hkDisplayGeometry
-{
-};
-
 class hkDisplaySplineGeometry : public hkDisplayGeometry
 {
 public:

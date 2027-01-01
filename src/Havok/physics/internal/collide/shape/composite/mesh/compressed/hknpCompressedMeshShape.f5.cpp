@@ -385,12 +385,6 @@ namespace hkcdDynamicTree
 	// src: PDB 1.10.155 (class and members)
 	struct AnisotropicMetric
 	{
-		// src: PDB 1.10.155 (class and members)
-		struct MetricData
-		{
-			hkVector4 m_center;
-			hkVector4 m_extent;
-		};
 	};
 
 	// src: PDB 1.10.155 (class and members)
@@ -4400,24 +4394,7 @@ struct hknpShapeQueryInfo
 	hkVector4f m_shapeScaleOffset;
 };
 
-class hknpCollisionFilter : public hkReferencedObject
-{
-	public:
-
-		struct FilterInput
-		{
-			hknpQueryFilterData m_filterData;
-			hkPadSpu<const hknpBody*> m_body;
-			hkPadSpu<const hknpShape*> m_rootShape;
-			hkPadSpu<const hknpShape*> m_parentShape;
-			hkPadSpu<hknpShapeKey> m_shapeKey;
-			hkPadSpu<const hknpShape*> m_shape;
-		};
-
-		virtual int filterBodyPairs(void* pairs, int numPairs, void* world) const;
-		virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, bool targetShapeIsB,
-			const FilterInput& shapeInputA, const FilterInput& shapeInputB) const;
-};
+class hknpCollisionFilter;
 
 class hknpShapeTagCodec : public hkReferencedObject
 {

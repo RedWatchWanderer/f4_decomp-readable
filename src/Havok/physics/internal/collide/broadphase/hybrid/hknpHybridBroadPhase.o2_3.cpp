@@ -738,9 +738,7 @@ template <typename T0, typename T1, typename T2>
 class hknpHybridAabbTree
 {
 public:
-	struct Node
-	{
-	};
+	struct Node;
 };
 
 template <typename T, typename Allocator>

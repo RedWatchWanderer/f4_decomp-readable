@@ -76,11 +76,6 @@ struct hknpCollisionQueryContext
     unsigned int m_externallyAllocatedTriangles;
 };
 
-struct hknpMaterialId : hkHandle<hkUint16, 0x7fff, hknpMaterialId>
-{
-};
-
-
 struct hknpShapeKeyPath
 {
     hkUint32 m_key;

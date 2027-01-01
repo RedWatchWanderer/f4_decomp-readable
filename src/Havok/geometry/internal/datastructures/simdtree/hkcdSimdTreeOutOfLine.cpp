@@ -95,10 +95,6 @@ void hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_TransposedAa
 
 // @f4 0x14184bf40  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:1177
 namespace ns_hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_hkAabb {
-struct hkVector4f
-{
-    __m128 m_quad;
-};
 
 struct hkAabb
 {

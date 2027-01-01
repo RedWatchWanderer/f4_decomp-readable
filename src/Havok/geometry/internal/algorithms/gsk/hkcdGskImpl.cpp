@@ -684,12 +684,7 @@ class hkcdGskBase
 {
 public:
     class ShapeInterface;
-    // Havok/geometry/internal/algorithms/gsk/hkcdgskimpl.h:82  (size 0x8)
-    class ShapeInterface
-    {
-    public:
-        virtual ~ShapeInterface();   // the vptr at 0 (declared only)
-    };
+    class ShapeInterface;
     hkVector4f m_checkTriangleDots;   // 0x0
     hkPadSpu<int> m_lastDimB;   // 0x10
     hkcdVertex m_verticesA[4];   // 0x20

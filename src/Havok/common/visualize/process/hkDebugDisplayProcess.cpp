@@ -934,9 +934,7 @@ struct Holder {
     hkDebugDisplayHandler* handler;   // +0x00
 };
 
-struct hkDebugDisplayProcess {
-    unsigned long long opaque;
-};
+class hkDebugDisplayProcess;
 
 // src: PC_PDB_2019 0x1418ea570
 void* hkDebugDisplayProcess_displayAnnotation(hkDebugDisplayProcess* self, void* arg2, int text, int id, int tag)
@@ -1141,13 +1139,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

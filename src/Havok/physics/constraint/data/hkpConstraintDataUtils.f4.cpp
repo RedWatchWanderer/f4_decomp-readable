@@ -502,10 +502,6 @@ protected:
     hkUlong m_userData;
 };
 
-struct hkpConstraintAtom {
-    hkUint16 m_type;
-};
-
 struct hkpSetLocalTransformsConstraintAtom : hkpConstraintAtom {
     hkTransformf m_transformA;
     hkTransformf m_transformB;
