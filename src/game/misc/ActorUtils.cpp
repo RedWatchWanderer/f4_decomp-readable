@@ -1600,7 +1600,7 @@ struct Match
 extern Actor* TESObjectREFR_pPlayerRefr;
 
 extern "C" ExtraDismemberedLimbs* ExtraDataList_GetDismembermentExtra(const ExtraDataList* list);
-extern "C" bool ExtraDataList_RemoveDismembermentExtra(ExtraDataList* list);
+extern "C" void ExtraDataList_RemoveDismembermentExtra(ExtraDataList* list);
 extern "C" void* Actor_GetBodyPartData(Actor* owner);
 extern "C" Match* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(void* source, uint8_t limb);
 

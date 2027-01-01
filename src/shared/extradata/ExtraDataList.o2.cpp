@@ -1173,10 +1173,10 @@ class ExtraDataList;
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kIgnoredAttractKeywords type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveIgnoredAttractKeywordsExtraData(ExtraDataList* list)
+void RemoveIgnoredAttractKeywordsExtraData(ExtraDataList* list)
 {
     const unsigned char ignoredAttractKeywordsType = 0xc8;
-    return ExtraDataList_RemoveExtra_uchar(list, ignoredAttractKeywordsType);
+    ExtraDataList_RemoveExtra_uchar(list, ignoredAttractKeywordsType);
 }
 }   // namespace ns_ExtraDataList_ClearIgnoredAttractionKeywords
 
@@ -3936,7 +3936,7 @@ struct Node {
 void BSTObjectArenaScrapAlloc_Deallocate(BSTBTreePolicy* pool, Node* node);
 
 // Releases the node held in *slot together with its children.
-int BSTBTreePolicy_ClearNode_BSPointerHandle(BSTBTreePolicy* pool, Node** appNode, void* arFunctor, bool abFreeMemory) {
+void BSTBTreePolicy_ClearNode_BSPointerHandle(BSTBTreePolicy* pool, Node** appNode, void* arFunctor, bool abFreeMemory) {
   Node* pnode = *appNode;
   if (pnode != nullptr) {
     unsigned int uientry = pnode->uiUsedEntries;
@@ -3952,16 +3952,15 @@ int BSTBTreePolicy_ClearNode_BSPointerHandle(BSTBTreePolicy* pool, Node** appNod
       BSTObjectArenaScrapAlloc_Deallocate(pool, pnode);
       pool->uiAllocatedSize -= 8;
       *appNode = nullptr;
-      return 0;
+      return;
     }
     pnode->pNodes[0] = pool->pAvailNodes;
     pnode->uiUsedEntries = 0;
     pool->pAvailNodes = pnode;
     *appNode = nullptr;
-    return 0;
+    return;
   }
   *appNode = nullptr;
-  return 0;
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_BSPointerHandle
 
@@ -6570,7 +6569,7 @@ struct MapEntryObject {
     void* unk30;
 };
 
-int BSTScatterTableBase_KillTable_ExtraAnimSounds(BSTScatterTableBase* self, void (*aFunctor)(BSTScatterTableEntry*, void*), bool abFreeMemory)
+void BSTScatterTableBase_KillTable_ExtraAnimSounds(BSTScatterTableBase* self, void (*aFunctor)(BSTScatterTableEntry*, void*), bool abFreeMemory)
 {
     BSTScatterTableEntry* pentry = self->pTable;
     if (pentry != nullptr)
@@ -6617,7 +6616,6 @@ int BSTScatterTableBase_KillTable_ExtraAnimSounds(BSTScatterTableBase* self, voi
     }
     self->uiFree = self->uiSize;
     self->uiLastFree = self->uiSize;
-    return self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_ExtraAnimSounds
 

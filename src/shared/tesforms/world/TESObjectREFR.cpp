@@ -11938,7 +11938,7 @@ void PlayerCharacter_SetCurrentCommandTarget(PlayerCharacter* state, bool keep);
 
 int32_t ExtraDataList_GetAmmoCount(ExtraDataList* extra);
 void ExtraDataList_SetAmmoCount(ExtraDataList* extra, int32_t count);
-bool RemoveCountExtraData(ExtraDataList* extra);
+void RemoveCountExtraData(ExtraDataList* extra);
 void ExtraDataList_DuplicateExtraListForContainer(ExtraDataList* extra, ExtraDataList* source);
 bool ExtraDataList_GetExtraFlag(ExtraDataList* extra, uint32_t type);
 void ExtraDataList_SetExtraFlag(ExtraDataList* extra, uint32_t type, bool value);

@@ -867,8 +867,8 @@ public:
     TESModel* GetModelSwap() const;
 };
 
-bool RemoveObjectHealthExtraData(ExtraDataList* apList);
-bool RemoveModelSwapExtraData(ExtraDataList* apList);
+void RemoveObjectHealthExtraData(ExtraDataList* apList);
+void RemoveModelSwapExtraData(ExtraDataList* apList);
 
 class TESForm
 {

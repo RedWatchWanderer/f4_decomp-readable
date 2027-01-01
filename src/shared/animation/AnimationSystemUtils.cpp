@@ -5213,8 +5213,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Anima
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemUtils;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemUtils(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemUtils);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemUtils(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemUtils);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemUtils
 
@@ -5223,8 +5223,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Animat
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemUtils;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemUtils(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemUtils);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemUtils(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemUtils);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemUtils
 
@@ -5233,8 +5233,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSyste
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemUtils;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemUtils(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemUtils);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemUtils(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemUtils);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemUtils
 
@@ -5553,10 +5553,10 @@ void atexit_SyncPointEventNames();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_SyncPointEventNames()
+void init_SyncPointEventNames()
 {
     BSTArrayBase_ctor(&SyncPointEventNames_iSize);
-    return atexit_atonexit(atexit_SyncPointEventNames);
+    atexit_atonexit(atexit_SyncPointEventNames);
 }
 }   // namespace ns_init_SyncPointEventNames
 
@@ -5643,8 +5643,8 @@ namespace ns_init_spQueuedAnimationTextData {
 extern uint8_t atexit_spQueuedAnimationTextData;
 void* atexit_atonexit(void*);
 
-void* init_spQueuedAnimationTextData(void) {
-    return atexit_atonexit(&atexit_spQueuedAnimationTextData);
+void init_spQueuedAnimationTextData(void) {
+    atexit_atonexit(&atexit_spQueuedAnimationTextData);
 }
 }   // namespace ns_init_spQueuedAnimationTextData
 
@@ -5951,10 +5951,10 @@ void AnimationSystemUtils_QAllowRotationEvent_helper();
 int BSFixedString_dtor(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int atexit_AnimationSystemUtils_QAllowRotationEvent_allowRotationEventSC()
+void atexit_AnimationSystemUtils_QAllowRotationEvent_allowRotationEventSC()
 {
     BSFixedString_dtor(&allowRotationEventSC_PayloadC_pData);
-    return BSFixedString_dtor(AnimationSystemUtils_QAllowRotationEvent_helper);
+    BSFixedString_dtor(AnimationSystemUtils_QAllowRotationEvent_helper);
 }
 }   // namespace ns_atexit_AnimationSystemUtils_QAllowRotationEvent_allowRotationEventSC
 
@@ -5967,10 +5967,10 @@ void AnimationSystemUtils_QAnimationDrivenEvent_helper();
 int BSFixedString_dtor(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int atexit_AnimationSystemUtils_QAnimationDrivenEvent_animationDrivenEventSC()
+void atexit_AnimationSystemUtils_QAnimationDrivenEvent_animationDrivenEventSC()
 {
     BSFixedString_dtor(&animationDrivenEventSC_PayloadC_pData);
-    return BSFixedString_dtor(AnimationSystemUtils_QAnimationDrivenEvent_helper);
+    BSFixedString_dtor(AnimationSystemUtils_QAnimationDrivenEvent_helper);
 }
 }   // namespace ns_atexit_AnimationSystemUtils_QAnimationDrivenEvent_animationDrivenEventSC
 
@@ -6041,10 +6041,10 @@ void AnimationSystemUtils_QMotionDrivenEvent_helper();
 int BSFixedString_dtor(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int atexit_AnimationSystemUtils_QMotionDrivenEvent_motionDrivenEventSC()
+void atexit_AnimationSystemUtils_QMotionDrivenEvent_motionDrivenEventSC()
 {
     BSFixedString_dtor(&motionDrivenEventSC_PayloadC_pData);
-    return BSFixedString_dtor(AnimationSystemUtils_QMotionDrivenEvent_helper);
+    BSFixedString_dtor(AnimationSystemUtils_QMotionDrivenEvent_helper);
 }
 }   // namespace ns_atexit_AnimationSystemUtils_QMotionDrivenEvent_motionDrivenEventSC
 

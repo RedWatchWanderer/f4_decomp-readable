@@ -162500,7 +162500,7 @@
 "?RemoveAll@BaseExtraList@ns_TESObjectREFR_ClearData@@QEAAX_N@Z":"0x140080160",
 "?RemoveAllDefault@BaseExtraList@ns_TESObjectREFR_ClearData@@QEAAX_N@Z":"0x140080230",
 "?RemoveAllOutfitItems@TESObjectREFR@ns_TESObjectREFR_InitInventoryIfRequired@@QEAAXXZ":"0x1403fac60",
-"?RemoveCountExtraData@ns_TESObjectREFR_AddReferenceItem@@YA_NPEAVExtraDataList@1@@Z":"0x1400948b0",
+"?RemoveCountExtraData@ns_TESObjectREFR_AddReferenceItem@@YAXPEAVExtraDataList@1@@Z":"0x1400948b0",
 "?RemoveExtra@BaseExtraList@ns_TESObjectREFR_ClearData@@QEAAXPEAVBSExtraData@2@_N@Z":"0x140080480",
 "?RemoveExtra@BaseExtraList@ns_TESObjectREFR_ClearData@@QEAAXPEAVBSExtraData@@_N@Z":"0x140080480",
 "?RemoveExtra@BaseExtraList@ns_TESObjectREFR_CreateDuplicateForm@@QEAAXPEAVBSExtraData@@_N@Z":"0x140080480",

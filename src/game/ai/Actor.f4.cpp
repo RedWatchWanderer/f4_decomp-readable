@@ -22350,7 +22350,7 @@ struct ProcessTransitionState {
     bool suppressProcessUpdates;
 };
 
-extern bool RemoveSayToTopicInfoExtraData(ExtraDataList* extraData);
+extern void RemoveSayToTopicInfoExtraData(ExtraDataList* extraData);
 extern TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* process);  // Effective package, including the interrupt package.
 extern ActiveEffectList* AIProcess_GetActiveEffectList(AIProcess* process);
 extern float Calendar_GetHour(const Calendar* calendar);
@@ -22950,7 +22950,7 @@ namespace AIProcessUtils {
 bool LockDoorsatLocation(TESObjectREFR* reference, __int64 context);
 }
 
-bool RemoveSayToTopicInfoExtraData(ExtraDataList* list);
+void RemoveSayToTopicInfoExtraData(ExtraDataList* list);
 bool HasOptionalByteAt10Offset574(const unsigned char* const* process);
 bool HasOptionalByteAt10Offset577(const unsigned char* const* process);
 unsigned int* AIProcess_GetCurrentFurnitureHandle(void* process, unsigned int* handle);

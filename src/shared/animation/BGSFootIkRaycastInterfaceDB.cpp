@@ -4182,7 +4182,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSFootIkRaycastInterfaceDB() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSFootIkRaycastInterfaceDB() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4191,7 +4191,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSFoo
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSFootIkRaycastInterfaceDB);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSFootIkRaycastInterfaceDB);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSFootIkRaycastInterfaceDB
 
@@ -4199,8 +4199,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSFoo
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSFootIkRaycastInterfaceDB(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSFootIkRaycastInterfaceDB(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x142a6c360  bsresource/bsresourcestreamer.h:162
@@ -4208,8 +4208,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSFo
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSFootIkRaycastInterfaceDB;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSFootIkRaycastInterfaceDB(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSFootIkRaycastInterfaceDB);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSFootIkRaycastInterfaceDB(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSFootIkRaycastInterfaceDB);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSFootIkRaycastInterfaceDB
 
@@ -4218,8 +4218,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSFoo
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSFootIkRaycastInterfaceDB;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSFootIkRaycastInterfaceDB(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSFootIkRaycastInterfaceDB);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSFootIkRaycastInterfaceDB(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSFootIkRaycastInterfaceDB);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSFootIkRaycastInterfaceDB
 
@@ -4228,8 +4228,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRayca
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInterfaceDB;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInterfaceDB(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInterfaceDB);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInterfaceDB(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInterfaceDB);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInterfaceDB
 
@@ -4282,10 +4282,10 @@ void atexit_FootIKEnabledNameSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "FootIKEnable" string and schedules its release.  src: STRING "FootIKEnable"
-int init_FootIKEnabledNameSC()
+void init_FootIKEnabledNameSC()
 {
     BSFixedString_ctor_char(&FootIKEnabledNameSC, "FootIKEnable");
-    return atexit_atonexit(atexit_FootIKEnabledNameSC);
+    atexit_atonexit(atexit_FootIKEnabledNameSC);
 }
 }   // namespace ns_init_FootIKEnabledNameSC
 
@@ -4298,10 +4298,10 @@ void atexit_IsSyncedNameSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "bIsSynced" string and schedules its release.  src: STRING "bIsSynced"
-int init_IsSyncedNameSC()
+void init_IsSyncedNameSC()
 {
     BSFixedString_ctor_char(&IsSyncedNameSC, "bIsSynced");
-    return atexit_atonexit(atexit_IsSyncedNameSC);
+    atexit_atonexit(atexit_IsSyncedNameSC);
 }
 }   // namespace ns_init_IsSyncedNameSC
 
@@ -4314,10 +4314,10 @@ void atexit_LegCastResultsSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "bLegCastResults" string and schedules its release.  src: STRING "bLegCastResults"
-int init_LegCastResultsSC()
+void init_LegCastResultsSC()
 {
     BSFixedString_ctor_char(&LegCastResultsSC, "bLegCastResults");
-    return atexit_atonexit(atexit_LegCastResultsSC);
+    atexit_atonexit(atexit_LegCastResultsSC);
 }
 }   // namespace ns_init_LegCastResultsSC
 

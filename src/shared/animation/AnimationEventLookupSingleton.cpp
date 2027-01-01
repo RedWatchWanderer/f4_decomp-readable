@@ -2129,7 +2129,7 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationDataCleanupE
 Singleton* BSTGlobalEvent_EventSource_AnimationDataCleanupEvent_ctor(void* source, void* descriptor);
 void* BSTEventSource_AnimationDataCleanupEvent_RegisterSink(void* object, void* context);
 
-void* BSTGlobalEvent_RegisterSink_AnimationDataCleanupEvent(void* apSink)
+void BSTGlobalEvent_RegisterSink_AnimationDataCleanupEvent(void* apSink)
 {
     Singleton* singleton = BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent;
     if (singleton == NULL)
@@ -2137,7 +2137,7 @@ void* BSTGlobalEvent_RegisterSink_AnimationDataCleanupEvent(void* apSink)
         singleton = BSTGlobalEvent_EventSource_AnimationDataCleanupEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationDataCleanupEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unknown010);
         BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent = singleton;
     }
-    return BSTEventSource_AnimationDataCleanupEvent_RegisterSink(&singleton->unknown010, apSink);
+    BSTEventSource_AnimationDataCleanupEvent_RegisterSink(&singleton->unknown010, apSink);
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_AnimationDataCleanupEvent
 
@@ -5056,9 +5056,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationEventLookupSingleton(
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_AnimationEventLookupSingleton()
+void init_BSResource_StreamerTraits_MaxKeyValue_AnimationEventLookupSingleton()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationEventLookupSingleton);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationEventLookupSingleton);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AnimationEventLookupSingleton
 

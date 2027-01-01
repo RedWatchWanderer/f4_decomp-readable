@@ -463,7 +463,7 @@ uint64_t BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandl
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-uint32_t PackageLocation_SetLocReference(PackageLocation* self, TESObjectREFR* apRef)
+void PackageLocation_SetLocReference(PackageLocation* self, TESObjectREFR* apRef)
 {
     uint32_t outputValue1;
     self->eLocType = PLT_REFERENCE;
@@ -472,17 +472,16 @@ uint32_t PackageLocation_SetLocReference(PackageLocation* self, TESObjectREFR* a
         if (!((value2 & 0x3ff) != 0)) {
             const uint32_t value3 = BSUntypedPointerHandle_21_5_hNull;
             self->eObjType = value3;
-            return value3;
+            return;
         }
         const uint64_t callResult1 = BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(reinterpret_cast<uintptr_t>(&outputValue1));
         const uint32_t value4 = outputValue1;
         self->eObjType = value4;
-        return value4;
+        return;
     }
     const uint64_t callResult1 = BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value3 = outputValue1;
     self->eObjType = value3;
-    return value3;
 }
 }   // namespace ns_PackageLocation_SetLocReference
 
@@ -2308,7 +2307,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pac
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageLocation() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageLocation() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2317,7 +2316,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Packag
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageLocation);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageLocation);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageLocation
 
@@ -2409,10 +2408,10 @@ void atexit_BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeN
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName_PackageLocation()
+void init_BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName_PackageLocation()
 {
     BSFixedString_ctor(&BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName);
-    return atexit_atonexit(atexit_BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName_PackageLocation);
+    atexit_atonexit(atexit_BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName_PackageLocation);
 }
 }   // namespace ns_init_BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName_PackageLocation
 
@@ -2467,10 +2466,10 @@ void atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_PackageLocation()
+void init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_PackageLocation()
 {
     BSFixedString_ctor(&BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName);
-    return atexit_atonexit(atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_PackageLocation);
+    atexit_atonexit(atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_PackageLocation);
 }
 }   // namespace ns_init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_PackageLocation
 
